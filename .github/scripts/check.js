@@ -346,6 +346,23 @@ try {
         if (!js.includes(`'<div class="qr-go qr-try" data-act="retry"><span>Try again</span></div>'`) || /class="btn qr-go plain" data-act="retry"/.test(js)) e.push('Try again must stay words, not a button');
         if (!js.includes("if (pos !== null) { act.classList.add('sel', 'sel-in'); sense('select'); }")) e.push('an option tapped on the Try-again sheet must be chosen at once');
         return e;
+      } },
+    { what: 'the Topics path (every course): Brilliant-tall panels with a thin line and a 4 px lip, a press that goes down over the lip, one soft 3.3 px line behind them, the English label in quiet capitals over the Hindi name, the bar by the bottom, a passed chapter faded with only a grey tick, a locked one built as the others', since: '3.84.0 to 3.95.1', status: 'FINAL, the owner, 29 Nov 2026',
+      test: () => {
+        const e = [], inc = (sel, body) => { if (!rule(sel).includes(body)) e.push(sel + ' must hold ' + body); };
+        inc('.path .ch-panel', 'min-height:104px'); inc('.path .ch-panel', 'border-width:1.5px'); inc('.path .ch-panel', 'margin-top:24px!important;border-radius:var(--r-btn)');
+        inc('.path .ch-panel', 'box-shadow:04px0var(--pn-line),var(--edge-in)');
+        inc('.path .ch-panel:not(.k-locked):not(.k-soon):active,.path .ch-panel.press', 'transform:translateY(4px)');
+        inc('.path:before', 'filter:blur(.5px);width:3.3px;margin-left:-1.65px'); inc('.path:before', 'top:52px;bottom:52px');
+        inc('.path .ch-name', 'font-size:var(--fs-lg);font-weight:600'); inc('.path .ch-name', 'margin-top:4px');
+        inc('.path .ch-en', 'text-transform:uppercase'); inc('.path .ch-en', 'font-weight:800;font-size:calc(var(--fs-cap) - 1px);opacity:.8'.replace(/ /g, ''));
+        inc('.path .ch-prog', 'margin-top:auto;padding-top:12px'); inc('.path .k-done .ch-prog', 'display:none');
+        inc('.path .k-done .ch-name', 'font-weight:var(--fw-q);color:var(--ink3)'); inc('.path .k-done .chp-ic', 'opacity:.45');
+        inc('.path .ch-badge.done .seal path', 'stroke:var(--pn)');
+        inc('.path .k-locked,.path .k-soon', 'box-shadow:04px0var(--pn-line),var(--edge-in)');
+        if (/box-shadow:none/.test(rule('.path .k-locked,.path .k-soon'))) e.push('a locked chapter must keep its lip');
+        inc('.path .k-active,.path .k-revise', 'background:var(--path-on)');
+        return e;
       } }
   ];
   for (const f of FINAL) { const e = f.test(); if (e.length) bad('FINAL (' + f.since + ', ' + f.status + ') ' + f.what + ': ' + e.join('; ')); else ok('FINAL holds: ' + f.what + ' (' + f.since + ', ' + f.status + ')'); }
