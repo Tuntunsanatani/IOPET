@@ -3223,7 +3223,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.95.1',
+  VERSION: '3.96.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -8403,7 +8403,7 @@ function qHold(box, fit) {
     if (pg.classList.contains('held')) return;
     hd = pg.querySelector('.q-header'); bd = pg.querySelector('.q-body');
     if (!hd || !bd) return;
-    v = Math.max(0, zR(bd).top - zR(hd).bottom - (parseFloat(window.getComputedStyle(bd).marginTop) || 0));
+    v = Math.max(0, zR(bd).top - (zR(hd).bottom - (parseFloat(window.getComputedStyle(hd).top) || 0)) - (parseFloat(window.getComputedStyle(bd).marginTop) || 0));   // 3.96.0 the header's own nudge (3.71.0, top:-6px) is not room: counted, the question no longer drops 6 px
   } else {
     ans = pg.querySelector('.opts, .gm');
     if (!ans || !pg.classList.contains('held')) return;
@@ -8453,7 +8453,7 @@ ACTIONS.why = function (el) {                    // 3.12.0 the result panel's "W
   box.classList.toggle('open', !!it.why);
   if (box.parentNode && box.parentNode.classList) box.parentNode.classList.toggle('why', !!it.why);   // 3.58.0 a lying tablet: the reason as a panel
   if (box.closest && box.closest('.qz')) box.closest('.qz').classList.toggle('why', !!it.why);
-  if (it.why) qHold(box, true);                  //   (lifted only as far as the longer sheet needs)
+  // 3.96.0 (the owner) the question no longer lifts with the reason: since 3.70.0 it steps back blurred behind the sheet, so it stays where it is
   el.setAttribute('aria-expanded', it.why ? 'true' : 'false');
 };
 ACTIONS.quit = function () { askQuit(); };
