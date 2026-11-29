@@ -3226,7 +3226,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.97.0',
+  VERSION: '3.98.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9461,17 +9461,33 @@ function packRows(u, p) {
   }).join('');
 }
 function packSection(u) {
+  /* 3.98.0 (the owner) all the papers of a pack in one panel, built as the Topics path's: locked until the pack is had (a tap
+     opens its unlock page), then it opens the papers' own page; on the go while some are tried, passed when every paper has been */
   return packsOfCourse(u).filter(function (p) { return !PLAY || canSeePack(u, p.id); }).map(function (p) {      // 3.9.7 Play: nothing for sale
-    var own = canSeePack(u, p.id);
-    return own && packTopics(p.id).length ? '<div class="tier-label">' + esc(p.name) + '</div>' + packRows(u, p)
-      : packCard(u, p) + (own ? '<div class="skel skel-row" aria-hidden="true"></div><div class="skel skel-row" aria-hidden="true"></div><div class="skel skel-row" aria-hidden="true"></div>' : '');   // 3.16.0 its papers on their way
+    var own = canSeePack(u, p.id), ts = own ? packTopics(p.id).filter(function (t) { return t.courses.indexOf(courseOf(u)) >= 0; }) : [], n = ts.length, tried = 0, k, bar = '', badge = '';
+    ts.forEach(function (t) { if (t.mock ? paperPast(u, t).n : topicStats(u, t).attempted) tried++; });
+    k = !own ? 'locked' : n && tried === n ? 'done' : tried ? 'active' : 'ready';
+    if (k === 'active') bar = '<span class="ch-prog"><span class="ch-bar"><i style="width:' + pct(tried, n) + '%"></i></span></span>';
+    if (k === 'done') badge = '<span class="ch-badge ch-st done" aria-hidden="true">' + SEAL_TICK + '</span>';
+    else if (k === 'locked') badge = '<span class="lock-mid" aria-hidden="true"></span>';
+    return '<div class="ch-list path pack-path"><button type="button" class="topic-row ch-card ch-panel k-' + k + '" data-act="pack" data-id="' + p.id + '"' +
+      ' aria-label="Mock papers, ' + esc(p.name) + (own ? (n ? ', ' + plural(n, 'paper') : ', downloading') : ', locked, ' + p.price + ' rupees') + '">' +
+      '<span class="chp-ic chp-pack" aria-hidden="true">' + statIcon('papers', 56) + '</span><span class="topic-info"><span class="ch-en">' + esc(p.name) + '</span>' +
+      '<span class="topic-row-name ch-name">Mock papers of ' + esc(/nmms/.test(p.course) ? 'NMMS' : courseShort(p.course)) + '</span>' + bar + '</span>' + badge + '</button></div>';
   }).join('');
 }
+/* 3.98.0 the papers of a pack, on their own page */
+SCREENS.papers = function (q) {
+  var p = packById(q && q.id), u = user;
+  if (!p || !canSeePack(u, p.id)) return '<div class="page bg-topics">' + subHead('Mock papers') + '<div class="empty"><div class="empty-t">This pack is not available.</div></div></div>';
+  return '<div class="page bg-topics">' + subHead('Mock papers') + '<div class="tier-label">' + esc(p.name) + '</div>' + packRows(u, p) + '</div>';
+};
 ACTIONS.pack = function (el) {
   var p = packById(el.getAttribute('data-id') || '');
   if (!p) return;
   if (canSeePack(user, p.id)) {
-    if (!packTopics(p.id).length) { toast('Downloading the pack…'); packsRefresh(true); }
+    if (!packTopics(p.id).length) { toast('Downloading the pack…'); packsRefresh(true); return; }
+    go('papers', { id: p.id });                                     // 3.98.0 its papers on their own page
     return;
   }
   if (PLAY) return;                                                 // 3.9.7 (never shown there)
