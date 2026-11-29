@@ -274,11 +274,12 @@ try {
       test: () => {
         const e = [], js = scripts.join('\n'), has = (sel, body) => { if (rule(sel) !== body) e.push(sel + ' must be exactly ' + body); };
         has('.qz .q-result.open .qr-head', 'display:none');
-        has('.qz.why>:not(.q-dock)', 'filter:blur(5.2px)saturate(.5);opacity:.5;pointer-events:none');
+        has('.qz.why>:not(.q-dock)', 'pointer-events:none'); has('.qz.why>.q-dock::before', 'opacity:1');   // 3.97.0 one veil under the sheet, faded in (the owner: no flick)
+        if (!rule('.qz>.q-dock::before').includes('background:var(--veil);-webkit-backdrop-filter:blur(5.2px)saturate(.5);backdrop-filter:blur(5.2px)saturate(.5);transition:opacityvar(--t-sheet)var(--ease-sheet)')) e.push('the veil must blur 5.2 px, half the colour, over --veil, fading on --t-sheet / --ease-sheet');
+        if (!/(^|;)--veil:rgba\(20,20,20,\.5\)(;|$)/.test(root) || !/(^|;)--veil:rgba\(255,255,255,\.5\)(;|$)/.test(light)) e.push('--veil must be the ground at 50 % (dark rgba(20,20,20,.5), light rgba(255,255,255,.5))');
         if (!rule('.qz .qr-why.hint').includes('animation:qr-hintvar(--t-hint)linearvar(--t-sheet)infiniteboth') || !rule('.qz .qr-why.hint .qr-q').includes('animation:qr-swingvar(--t-hint)linearvar(--t-sheet)infiniteboth') || !scripts.join('').includes('function qHintFelt(')) e.push('an answered question looked at again: its circle grows a little and its ? swings once (qr-hint, qr-swing), the reason is not opened by itself');
         if (/class="page bg-practice practice qz peek why"/.test(js)) e.push('the peek must not open its reason by itself');
-        if (!rule('.qz>:not(.q-dock)').includes('transition:filtervar(--t-sheet)var(--ease-sheet),opacityvar(--t-sheet)var(--ease-sheet)')) e.push('the blur comes and goes over --t-sheet on --ease-sheet');
-        if (!rule('.calm .qz>:not(.q-dock)').includes('transition:none')) e.push('with the app\'s Reduce animations the blur must come at once');
+        if (!rule('.calm .qz>.q-dock::before').includes('transition:none')) e.push('with the app\'s Reduce animations the blur must come at once');
         return e;
       } },
     { what: 'a reason\'s figures: drawings at 60 %, figures of numbers at 80 %, small drawings (120 px or less) at 150 % with their box cut to the drawing; bright tints with a bright edge (--hl1..4); in Review answers too', since: '3.64.0, 3.65.0, 3.66.0, 3.67.0', status: 'FINAL, the owner, 27 Nov 2026',
