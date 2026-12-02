@@ -770,7 +770,8 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 @keyframes qr-nudge{0%,100%{transform:none}20%{transform:translateY(-28px)}42%{transform:none}62%{transform:translateY(-14px)}80%{transform:none}}
 .qz>.q-dock::before{content:'';position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;opacity:0;background:var(--veil);-webkit-backdrop-filter:blur(5.2px) saturate(.5);backdrop-filter:blur(5.2px) saturate(.5);transition:opacity var(--t-sheet) var(--ease-sheet)}
 .qz.why>.q-dock::before{opacity:1}
-.qz.why>:not(.q-dock){pointer-events:none}   /* 3.70.0 (the owner) while the reason is read, the question behind it steps back: blurred (52 %) and half as loud (50 %), in and out with the sheet's own curve */   /* 3.97.0 (the owner: a flick in the text) the question is no longer blurred itself, which re-drew its letters every frame and
+.qz.why>:not(.q-dock){pointer-events:none}
+.screen:has(>.qz.why){overflow:hidden}.qz.why{touch-action:none}.qz.why .qr-text{touch-action:pan-y;overscroll-behavior:contain}   /* 3.100.0 (the owner) while the reason is open, a thumb on the sheet never moves the question behind: only a long reason scrolls, and it stops at its own ends */   /* 3.70.0 (the owner) while the reason is read, the question behind it steps back: blurred (52 %) and half as loud (50 %), in and out with the sheet's own curve */   /* 3.97.0 (the owner: a flick in the text) the question is no longer blurred itself, which re-drew its letters every frame and
    switched them to another layer at the start and the end; one veil under the sheet, blurred once by the screen, only fades in and out (as iOS does):
    the same look (52 % blur, 50 % of the ground over it), the motion on the compositor alone. A phone without backdrop blur gets the veil's dim only */
 .calm .qz>.q-dock::before{transition:none}
@@ -780,9 +781,9 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qr-text .fig-fig{zoom:.6}   /* a drawing without numbers at 60 % */
 .qr-text .fig-fig.fig-sm,.rv-x .fig-fig.fig-sm{zoom:1.5}   /* 3.67.0 (the owner, C) a small drawing (a piece, a 4 x 4 square) at 150 %: its cells must be seen */
 .qr-text .fv-l,.qr-text .fv-f,.rv-x .fv-l,.rv-x .fv-f{stroke-width:1.25}
-.qr-text .fv-h,.rv-x .fv-h{stroke-width:1.5;fill-opacity:.75}   /* 3.65.0 (the owner) a clear tint with a bright edge: lively on the panel, never heavy */
+.qr-text .fv-h,.rv-x .fv-h{stroke-width:2.5;fill-opacity:.16}   /* 3.65.0 (the owner) a clear tint with a bright edge: lively on the panel, never heavy */
 .qr-text .fv-h1,.rv-x .fv-h1{fill:var(--hl1);stroke:var(--hl1-e)}.qr-text .fv-h2,.rv-x .fv-h2{fill:var(--hl2);stroke:var(--hl2-e)}.qr-text .fv-h3,.rv-x .fv-h3{fill:var(--hl3);stroke:var(--hl3-e)}.qr-text .fv-h4,.rv-x .fv-h4{fill:var(--hl4);stroke:var(--hl4-e)}
-[data-theme="light"] .qr-text .fv-h,[data-theme="light"] .rv-x .fv-h{fill-opacity:.6}
+[data-theme="light"] .qr-text .fv-h,[data-theme="light"] .rv-x .fv-h{fill-opacity:.16}   /* 3.100.0 (the owner: the yellow hid the drawing on the green sheet) the marked part said by its bright edge, 2.5 px; its tint only a breath (16 %), so the drawing inside reads on every sheet */
 .qr-go{margin-top:16px !important}
 .qr-go.ok{background:var(--good);color:var(--on-mark);box-shadow:0 4px 0 var(--good-lip)}
 .qr-go.ok:active{transform:translateY(3px);box-shadow:0 1px 0 var(--good-lip)}
@@ -3228,7 +3229,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.99.0',
+  VERSION: '3.100.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
