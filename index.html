@@ -157,7 +157,7 @@
   --t-press:120ms;--t-state:180ms;--t-fade:200ms;--ease-std:cubic-bezier(.4,0,.2,1);
   /* 3.16.0 MOTION TOKENS (DESIGN.md §7): two springs, written over at start by applyEase() as the real spring curves
      (CSS linear()); these cubic curves are what an old browser keeps. pop: small things, a little overshoot; sheet: no bounce. */
-  --try-sheet:#3A3218;--try-ink:#FFDB70;--try-ink2:#D8C79A;--try-x:rgba(255,255,255,.4);--t-pop:250ms;--t-sheet:280ms;--t-hint:1510ms;--ease-pop:cubic-bezier(.34,1.3,.64,1);--ease-sheet:cubic-bezier(.05,.7,.1,1);--skel-hi:rgba(255,255,255,.07);
+  --try-sheet:#3A3218;--try-ink:#FFDB70;--try-ink2:#D8C79A;--try-x:rgba(255,255,255,.4);--t-pop:250ms;--t-sheet:280ms;--t-nudge:1200ms;--t-hint:1510ms;--ease-pop:cubic-bezier(.34,1.3,.64,1);--ease-sheet:cubic-bezier(.05,.7,.1,1);--skel-hi:rgba(255,255,255,.07);
   /* 3.32.0 THE ANSWER'S TIMELINE, measured on Brilliant's recordings (DESIGN.md §12.15): what changes when, after Check */
   --q-ans:60ms;--q-dim:80ms;--q-mark:60ms;--q-sheet:60ms;--q-title:200ms;--q-show:240ms;--q-xp:480ms;--q-go:340ms;   /* 3.43.0 the right answer's beats follow its sound (the owner): the first soft pulse heard at ~60 ms (green, ✓, the sheet), the second at 200 ("Correct!"), E5 at 270 (the XP), the top note, its chord and the third pulse at 340 (Continue; the sparks until 3.56.0); a phone plays a sound about 60 ms late, so the eye and the ear meet */
   --t-xp:300ms;--ease-win:cubic-bezier(.34,1.7,.5,1);--q-step:40ms;--t-blink:1060ms;--t-dot:460ms;--t-dot-in:90ms;--ease-dot:cubic-bezier(.2,1.55,.36,1);   /* 3.33.0 a game's places light one after another; the caret blinks */
@@ -766,6 +766,8 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .q-result.open .qr-text{display:block}
 .qz .q-result.open .qr-head{display:none}   /* 3.63.0 (the owner) while the reason is read, only the reason: the word, ? and flag step aside; Continue stays */
 .qz .q-result.open .qr-text{margin-top:0}
+.qr-text.qr-more .qr-in{animation:qr-nudge var(--t-nudge) var(--ease-std) both}   /* 3.99.0 (the owner) a reason longer than its sheet says so: once, as it opens, it rises a little and settles back, twice, as if scrolled by an unseen thumb */
+@keyframes qr-nudge{0%,100%{transform:none}20%{transform:translateY(-28px)}42%{transform:none}62%{transform:translateY(-14px)}80%{transform:none}}
 .qz>.q-dock::before{content:'';position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;opacity:0;background:var(--veil);-webkit-backdrop-filter:blur(5.2px) saturate(.5);backdrop-filter:blur(5.2px) saturate(.5);transition:opacity var(--t-sheet) var(--ease-sheet)}
 .qz.why>.q-dock::before{opacity:1}
 .qz.why>:not(.q-dock){pointer-events:none}   /* 3.70.0 (the owner) while the reason is read, the question behind it steps back: blurred (52 %) and half as loud (50 %), in and out with the sheet's own curve */   /* 3.97.0 (the owner: a flick in the text) the question is no longer blurred itself, which re-drew its letters every frame and
@@ -3226,7 +3228,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.98.0',
+  VERSION: '3.99.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6318,7 +6320,7 @@ SCREENS.practice = function () {
       (stage === 'done' ? '<button type="button" class="qr-why' + (it.why || it.whySeen ? '' : ' hint') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (it.why ? 'true' : 'false') + '"><span class="qr-q">?</span></button>' : '') +   // 3.62.0 (the owner) a ? right by the result's word
       (ok && it.pick === q.a && it.xp ? '<span class="fb-xp num"><span class="xp-p">+</span>' + it.xp + ' XP</span>' : '') + '<span class="qr-sp"></span>' +
       '<button type="button" class="qr-flag" data-act="report" aria-label="Report a problem with this question">' + li('flag') + '</button></div>' +
-      (stage === 'done' ? '<div class="qr-text">' + figHtml(explainOf(q), true) + '</div>' : '') +
+      (stage === 'done' ? '<div class="qr-text"><div class="qr-in">' + figHtml(explainOf(q), true) + '</div></div>' : '') +
       (stage === 'miss' ? '<div class="qr-go qr-try" data-act="retry"><span>Try again</span></div>'   /* 3.78.0 (the owner) not a button: the student taps an option again */
         : '<button type="button" class="btn qr-go ' + (ok ? 'ok' : 'plain') + '" data-act="next">' + (last ? 'See results' : 'Continue') + '</button>') + '</div></div>';
   }
@@ -6568,7 +6570,7 @@ function peekHtml(k) {
   html += '<div class="q-dock res' + (open ? ' why' : '') + '"><div class="q-result ' + (ok ? 'ok' : 'bad') + (open ? ' open' : '') + '" role="status"><div class="qr-head"><span class="fb-title">' +
     (ok ? 'Correct!' : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
     '<button type="button" class="qr-why' + (hint ? ' hint' : '') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="qr-q">?</span></button><span class="qr-sp"></span></div>' +
-    '<div class="qr-text">' + figHtml(explainOf(q), true) + '</div>' +
+    '<div class="qr-text"><div class="qr-in">' + figHtml(explainOf(q), true) + '</div></div>' +
     '<button type="button" class="btn qr-go plain" data-act="q-peek-back">Back to question ' + (S.i + 1) + '</button></div></div>';
   return html + '</div>';
 }
@@ -8437,6 +8439,20 @@ ACTIONS['q-peek-back'] = function () {
   S.peek = null; S.peekWhy = false; repaint();
   if (elScreens.firstChild) elScreens.firstChild.scrollTop = 0;
 };
+/* 3.99.0 (the owner) when the reason is longer than its sheet, show once that there is more below: after the sheet has
+   opened, its words rise a little and settle, twice (1.2 s). Not if it all fits, not twice for one question, not with
+   reduced motion; a touch on the words stops it at once. */
+function qNudge(box, key) {
+  var tx = box && box.querySelector('.qr-text');
+  if (!tx || calmMotion() || !key || key.nudged) return;
+  setTimeout(function () {
+    if (!box.classList.contains('open') || tx.scrollHeight <= tx.clientHeight + 8 || tx.scrollTop > 0) return;
+    key.nudged = true;
+    var stop = function () { tx.classList.remove('qr-more'); tx.removeEventListener('animationend', stop); tx.removeEventListener('touchstart', stop); };
+    tx.addEventListener('animationend', stop); tx.addEventListener('touchstart', stop);
+    tx.classList.add('qr-more');
+  }, 360);
+}
 ACTIONS.why = function (el) {                    // 3.12.0 the result panel's "Why?"
   var it = S && S.items[S.i], box = $('fb'), pg, dock, b;
   if (S && !S.exam && typeof S.peek === 'number' && S.peek !== S.i) {   // 3.73.0 an answered question looked at again: the same sheet, the same blur
@@ -8444,6 +8460,7 @@ ACTIONS.why = function (el) {                    // 3.12.0 the result panel's "W
     if (!box) return;
     S.peekWhy = !S.peekWhy; S.items[S.peek].whySeen = true;
     box.classList.toggle('open', S.peekWhy); dock.classList.toggle('why', S.peekWhy); pg.classList.toggle('why', S.peekWhy);
+    if (S.peekWhy) qNudge(box, S.items[S.peek]);
     b = pg.querySelector('.qr-why');
     if (b) { b.classList.remove('hint'); b.setAttribute('aria-expanded', S.peekWhy ? 'true' : 'false'); }
     return;
@@ -8457,6 +8474,7 @@ ACTIONS.why = function (el) {                    // 3.12.0 the result panel's "W
   if (box.parentNode && box.parentNode.classList) box.parentNode.classList.toggle('why', !!it.why);   // 3.58.0 a lying tablet: the reason as a panel
   if (box.closest && box.closest('.qz')) box.closest('.qz').classList.toggle('why', !!it.why);
   // 3.96.0 (the owner) the question no longer lifts with the reason: since 3.70.0 it steps back blurred behind the sheet, so it stays where it is
+  if (it.why) qNudge(box, it);
   el.setAttribute('aria-expanded', it.why ? 'true' : 'false');
 };
 ACTIONS.quit = function () { askQuit(); };
