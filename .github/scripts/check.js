@@ -348,7 +348,7 @@ try {
         if (!js.includes("if (pos !== null) { act.classList.add('sel', 'sel-in'); sense('select'); }")) e.push('an option tapped on the Try-again sheet must be chosen at once');
         return e;
       } },
-    { what: 'the Topics path (every course): Brilliant-tall panels with a thin line and a 4 px lip, a press that goes down over the lip, one soft 3.3 px line behind them, the English label in quiet capitals over the Hindi name, the bar by the bottom, a passed chapter faded with only a grey tick, a locked one built as the others', since: '3.84.0 to 3.95.1, 3.106.0', status: 'FINAL, the owner, 29 Nov 2026; on the go plain, passed warmed, locked black and white at the owner\'s request 3 Dec 2026',
+    { what: 'the Topics path (every course): Brilliant-tall panels with a thin line and a 4 px lip, a press that goes down over the lip, one soft 3.3 px line behind them, the English label in quiet capitals over the Hindi name, the bar by the bottom, a passed chapter faded with only a grey tick, a locked one built as the others', since: '3.84.0 to 3.95.1, 3.106.0', status: 'FINAL, the owner, 29 Nov 2026; on the go plain, passed warmed, locked black and white at the owner\'s request 3 Dec 2026; the order of the student\'s work (3.109.0) FINAL 3 Dec 2026',
       test: () => {
         const e = [], inc = (sel, body) => { if (!rule(sel).includes(body)) e.push(sel + ' must hold ' + body); };
         inc('.path .ch-panel', 'min-height:104px'); inc('.path .ch-panel', 'border-width:1.5px'); inc('.path .ch-panel', 'margin-top:24px!important;border-radius:var(--r-btn)');
@@ -363,7 +363,10 @@ try {
         inc('.path .k-locked,.path .k-soon', 'box-shadow:04px0var(--pn-line),var(--edge-in)');
         if (/box-shadow:none/.test(rule('.path .k-locked,.path .k-soon'))) e.push('a locked chapter must keep its lip');
         inc('.path .k-active,.path .k-revise', 'background:var(--pn);border-color:var(--pn-line)');   // 3.106.0 the owner: on the go, a plain panel (colour only in its picture and bar)
-        inc('.path .k-done', 'background:var(--path-done)'); inc('.path .k-locked .chp-ic .chi,.path .k-soon .chp-ic .chi', 'filter:grayscale(1)');
+        inc('.path .k-done', 'background:var(--path-done)');
+        { const js = scripts.join('\n');   // 3.109.0 FINAL (the owner, 3 Dec 2026): the path in the order of the student's own work
+          if (!js.includes("var rank = { done: 0, active: 1, revise: 1 }") || !js.includes("a.sort(function (p, q) { return p.r - q.r || q.n - p.n || p.i - q.i; });")) e.push('the path must order: passed, then on the go (nearest to done first), then the rest in the syllabus order');
+          if ((js.match(/pathOrder\(/g) || []).length < 3) e.push('both paths (a plan\'s chapters and a course\'s topics) must be ordered by pathOrder'); } inc('.path .k-locked .chp-ic .chi,.path .k-soon .chp-ic .chi', 'filter:grayscale(1)');
         return e;
       } },
     { what: 'a wrong answer in two meanings, options and games alike: a first miss (one more chance) keeps its plain look with its border and its cross\'s disc in the Try-again colour, the cross in the page\'s colour; a last wrong answer is grey and faded with its cross, never red', since: '3.102.0 to 3.104.0', status: 'FINAL, the owner, 3 Dec 2026',
