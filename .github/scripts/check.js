@@ -321,11 +321,11 @@ try {
         if (!js.includes('ms = dt > 160 ? 12 : dt > 80 ? 7 : dt > 40 ? 3 : 0;')) e.push('the knocks must soften with speed: 12 / 7 / 3 ms, none past ~25 dots a second');
         return e;
       } },
-    { what: 'a swipe turns the question: a set back over the answered ones and forward to the open one, a paper anywhere; off while a reason is open', since: '3.72.0', status: 'FINAL, the owner, 27 Nov 2026',
+    { what: 'a swipe turns the question: a set back over the answered ones and forward to the open one, a paper anywhere; off while a reason is open; anywhere on the question, a game too (sideways the swipe\'s, up and down a card\'s)', since: '3.72.0, 3.105.0', status: 'FINAL, the owner, 27 Nov 2026; a game too FINAL 3 Dec 2026',
       test: () => {
         const e = [], js = scripts.join('\n');
         if (rule('.page.qz') .indexOf('touch-action:pan-y') < 0) e.push('.page.qz must hold touch-action:pan-y');
-        for (const line of ["if (k < 0 || k >= S.items.length || (!S.exam && k > S.i)) return -1;", "|| pg.classList.contains('why')) return;", "if (Date.now() - swEnd < 350) return;"])
+        for (const line of ["if (k < 0 || k >= S.items.length || (!S.exam && k > S.i)) return -1;", "|| pg.classList.contains('why')) return;", "if (Date.now() - swEnd < 350) return;", "if (t.closest('.q-header, .p-dots, .q-dots, .q-dock, input, textarea') || pg.classList.contains('why')) return;", "if (Math.abs(dy) >= Math.abs(dx) || (gDrag && gDrag.on)) { sw = null; return; }", "if (Math.abs(zP(ev.clientX) - d.x) > Math.abs(dy)) { gDrag = null; return; }"])
           if (!js.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } },
