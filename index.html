@@ -1829,8 +1829,8 @@ a.link{text-decoration:none}
 .path:before{top:52px;bottom:52px}
 .path .ch-panel{min-height:104px}   /* 3.91.0 (the owner, measured against Brilliant side by side) a panel as tall as Brilliant's */
 .path .k-done .ch-prog{display:none}   /* 3.91.0 (the owner) a passed chapter has nothing left to fill: no bar, only its tick */
-.path .ch-badge.done{width:24px;height:24px;right:12px;top:12px;color:var(--ink3)}   /* the tick, small, in the corner: a grey disc */
-.path .ch-badge.done .seal{width:24px;height:24px}
+.path .ch-badge.done{width:20px;height:20px;right:8px;top:8px;color:var(--ink3)}   /* 3.108.0 (the owner) smaller, deeper in the corner: seen when looked for, never in the way */   /* the tick, small, in the corner: a grey disc */
+.path .ch-badge.done .seal{width:20px;height:20px}
 .path .ch-badge.done .seal path{stroke:var(--pn)}   /* its mark the panel's own white */
 .path .ch-panel{align-items:stretch}   /* 3.92.0 (the owner, Brilliant measured) the words fill the panel: the English label at the top, bold and mid-grey; */
 .path .chp-ic{align-self:center}
@@ -3238,7 +3238,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.107.0',
+  VERSION: '3.108.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
