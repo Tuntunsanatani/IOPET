@@ -3238,7 +3238,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.108.0',
+  VERSION: '3.109.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -5858,7 +5858,9 @@ SCREENS.topics = function () {
     '<div class="mh-kick">' + esc(cn) + '</div>' +
     '<div class="mh-title" role="heading" aria-level="1">Topics</div>' +
     (subs.length ? '<div class="mh-desc">' + esc(subs.join(' · ')) + '</div>' : '') + '</div></div></div>';
-  html += packSection(u) + '<div class="ch-list path">' + topicsOf(u).filter(function (t) { return !t.pack; }).map(function (t) {
+  html += packSection(u) + '<div class="ch-list path">' + pathOrder(topicsOf(u).filter(function (t) { return !t.pack; }), function (t) {
+    var st = topicStats(u, t); return isLocked(u, t) ? 'locked' : st.pct >= 100 ? 'done' : st.attempted ? 'active' : 'ready';
+  }, function (t) { return topicStats(u, t).pct / 100; }).map(function (t) {
     var st = topicStats(u, t), lk = isLocked(u, t), k = lk ? 'locked' : st.pct >= 100 ? 'done' : st.attempted ? 'active' : 'ready', badge = '', bar = '';
     if (k === 'active' || k === 'done') bar = '<span class="ch-prog"><span class="ch-bar"><i style="width:' + (k === 'done' ? 100 : st.pct) + '%"></i></span></span>';
     if (k === 'done') badge = '<span class="ch-badge ch-st done" aria-hidden="true">' + SEAL_TICK + '</span>';
@@ -6023,9 +6025,17 @@ function levelLine(f) {
   return '<div class="lvl" role="img" aria-label="Progress through the subject: ' + Math.round(f * 100) + ' percent, ' + got + ' of 3 medals">' +
     '<div class="lvl-wrap"><div class="lvl-track"><i style="width:' + w + '%;--h:' + hue + '"></i></div>' + html + '</div></div>';
 }
+/* 3.109.0 (the owner) the path in the order of the student's own work: what is passed first (in the syllabus' order), then the
+   chapters on the go, the nearest to done first, then all the rest (to start, locked, coming) in the syllabus' order. */
+function pathOrder(list, kind, near) {
+  var rank = { done: 0, active: 1, revise: 1 }, a = list.map(function (x, i) { var k = kind(x); return { x: x, i: i, r: rank.hasOwnProperty(k) ? rank[k] : 2, n: rank[k] === 1 ? near(x) : 0 }; });
+  a.sort(function (p, q) { return p.r - q.r || q.n - p.n || p.i - q.i; });
+  return a.map(function (o) { return o.x; });
+}
 function markTopics(u, plan) {
   var mine = topicsOf(u), views, html;
   views = plan.chapters.map(function (c) { return chapterView(u, mine, c); });
+  views = pathOrder(views, function (v) { return v.k; }, function (v) { if (!v.t) return 0; var st = topicStats(u, v.t); return st.mastered / Math.max(1, passNeed(v.t)); });
   /* the subjects, as tiles: shown by their pictures, the ones still to come greyed with a small clock */
   html = '<div class="subj-row">' + SUBJECTS.map(function (sj) {
     return sj.open ? '<div class="subj on" aria-current="true"><span class="subj-ico">' + subjIcon(sj.id, 50) + '</span><span class="subj-t">' + sj.name + '</span></div>'
