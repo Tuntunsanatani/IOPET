@@ -1289,9 +1289,9 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .mh-kick{display:flex;align-items:center;font-size:var(--fs-cap);font-weight:700;color:var(--ink3);letter-spacing:var(--ls-cap);text-transform:uppercase}
 .mh-title{font-size:var(--fs-3xl);font-weight:700;line-height:1.25;letter-spacing:var(--ls-3xl);margin-top:16px}
 .mh-desc{font-size:var(--fs-lg);color:var(--ink3);line-height:1.45;margin-top:8px;letter-spacing:var(--ls-lg)}
-.mh-info{flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin:-4px 0 -4px 8px;border-radius:50%;color:var(--ink3);padding:0;position:relative}   /* 3.29.0 the line icon "info" (was a serif italic i in a ring) */
-.mh-info:before{content:'';position:absolute;top:-10px;right:-10px;bottom:-10px;left:-10px}
-.mh-info:active{background:var(--fill-2)}
+.mh-pill{position:relative;display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:0;border-radius:var(--r-pill);background:linear-gradient(var(--tap-tint),var(--tap-tint)),var(--fill-2);color:var(--primary-ink);font:inherit;letter-spacing:inherit;text-transform:inherit}   /* 3.116.0 (the owner) NMMS BIHAR is the button to how the tests work (was a line icon "info" beside it): made as the ? button is, a grey fill with a breath of the brand's orange, the words in orange */
+.mh-pill:before{content:'';position:absolute;top:-6px;right:-6px;bottom:-6px;left:-6px}   /* 44 px to touch */
+.mh-pill:active{opacity:.7}
 .lvl{margin-top:24px;padding:0 16px 0 0}
 .lvl-wrap{position:relative;height:40px}
 .lvl-track{position:absolute;left:0;right:0;top:50%;height:4px;margin-top:-2px;border-radius:var(--r-pill);background:var(--fill-2);overflow:hidden}
@@ -1304,14 +1304,14 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .calm .lvl-track>i,.calm .lvl-medal{transition:none}
 .subj-row{display:flex;overflow-x:auto;margin:0 -24px;padding:8px 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .subj-row::-webkit-scrollbar{display:none}
-.subj{flex:none;width:112px;margin-right:16px;display:flex;flex-direction:column;align-items:center;padding:0;background:none;border:0;color:var(--ink)}
-.subj-ico{position:relative;width:112px;height:80px;border-radius:var(--r-lg);border:var(--bw-edge) solid var(--edge);background:var(--surface);display:flex;align-items:center;justify-content:center;box-shadow:var(--edge-in)}
+.subj{flex:none;width:92px;margin-right:12px;display:flex;flex-direction:column;align-items:center;padding:0;background:none;border:0;color:var(--ink)}
+.subj-ico{position:relative;width:92px;height:60px;border-radius:var(--r-sm);border:var(--bw-edge) solid var(--edge);background:var(--surface);display:flex;align-items:center;justify-content:center;box-shadow:var(--edge-in)}
 .subj.on .subj-ico{border-color:var(--done-line);background:var(--done-bg);box-shadow:inset 0 0 0 .34px var(--done-line)}
-.subj-t{font-size:var(--fs-sm);font-weight:600;margin-top:8px;line-height:1.2;white-space:nowrap;letter-spacing:var(--ls-sm)}
+.subj-t{font-size:var(--fs-in);font-weight:600;margin-top:12px;line-height:1.2;white-space:nowrap;letter-spacing:var(--ls-sm)}
 .subj.on .subj-t{color:var(--ink);font-weight:700}
 .subj.soon .subj-ico .chi{opacity:.45;filter:grayscale(.85)}
 .subj.soon .subj-t{color:var(--ink3)}
-.subj-clock{position:absolute;right:-5px;top:-5px;width:24px;height:24px;border-radius:50%;background:var(--surface);border:1px solid var(--line-2);color:var(--ink2);display:flex;align-items:center;justify-content:center}
+.subj-clock{position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:var(--surface);border:1px solid var(--line-2);color:var(--ink2);display:flex;align-items:center;justify-content:center}
 .subj.soon:active .subj-ico{transform:scale(.98)}
 .ch-tile{flex:none;width:54px;height:54px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;margin-right:12px}
 .ch-list .topic-row{margin-top:12px !important}
@@ -1782,8 +1782,10 @@ a.link{text-decoration:none}
 /* 3.9.1 room to breathe: the subject tiles on top, then a wide gap — the subject's name and its line sit just above the middle of
    the screen — then another gap, then the chapters, each with space around it */
 .subj-row:after{content:'';flex:none;width:8px}
-.subj-row{position:sticky;top:0;z-index:5;margin-top:-4px;padding-top:12px;padding-bottom:16px;background:var(--bg);box-shadow:0 1px 0 var(--line-2)}   /* 3.115.0 (the owner, Brilliant's courses bar) pinned on top, a hairline under it */
-.subj-ind{position:absolute;left:0;bottom:0;width:0;height:3px;border-radius:var(--r-pill) var(--r-pill) 0 0;background:var(--primary);pointer-events:none;transition:transform var(--t-fade) var(--ease-swift),width var(--t-fade) var(--ease-swift)}   /* the line under the subject you are in */
+.subj-row{position:sticky;top:0;z-index:5;margin-top:-4px;padding-top:12px;padding-bottom:24px;background:var(--bg);box-shadow:0 1px 0 var(--line-2),0 8px 8px -6px var(--shadow)}   /* 3.115.0 (the owner, Brilliant's courses bar) pinned on top, a hairline under it. 3.116.0 (the owner) Brilliant's sizes, measured: tiles 92x60, 12 apart, corners 12, icon 30, names 16 px 12 under the tile; a soft edge under the hairline */
+.screen[data-screen="topics"]{background:linear-gradient(var(--bg) 20px,var(--done-bg) 20px,var(--done-bg) 148px,var(--bg) 380px) no-repeat,var(--bg)}   /* 3.116.0 (the owner) the subject's colour glows under the bar and fades down; it stays put while the panels scroll over it */
+.screen[data-screen="topics"] .bg-topics{background:transparent}
+.subj-ind{position:absolute;left:0;bottom:0;width:0;height:4px;border-radius:var(--r-pill) var(--r-pill) 0 0;background:var(--primary);pointer-events:none;transition:transform var(--t-fade) var(--ease-swift),width var(--t-fade) var(--ease-swift)}   /* the line under the subject you are in */
 .calm .subj-ind{transition:none}
 @media (prefers-reduced-motion:reduce){.subj-ind{transition:none}}
 .subj.on{cursor:default}
@@ -3250,7 +3252,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.115.0',
+  VERSION: '3.116.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6050,14 +6052,14 @@ function markTopics(u, plan) {
   views = pathOrder(views, function (v) { return v.k; }, function (v) { if (!v.t) return 0; var st = topicStats(u, v.t); return st.mastered / Math.max(1, passNeed(v.t)); });
   /* the subjects, as tiles: shown by their pictures, the ones still to come greyed with a small clock */
   html = '<div class="subj-row">' + SUBJECTS.map(function (sj) {
-    return sj.open ? '<button type="button" class="subj on" aria-current="true" data-act="subj-go" data-id="' + sj.id + '"><span class="subj-ico">' + subjIcon(sj.id, 50) + '</span><span class="subj-t">' + sj.name + '</span></button>'
-      : '<button type="button" class="subj soon" data-act="subj-soon" data-id="' + sj.id + '" aria-label="' + sj.en + ', coming soon"><span class="subj-ico">' + subjIcon(sj.id, 50) +
-        '<span class="subj-clock">' + li('clock', 14) + '</span></span><span class="subj-t" lang="hi">' + sj.name + '</span></button>';
+    return sj.open ? '<button type="button" class="subj on" aria-current="true" data-act="subj-go" data-id="' + sj.id + '"><span class="subj-ico">' + subjIcon(sj.id, 30) + '</span><span class="subj-t">' + sj.name + '</span></button>'
+      : '<button type="button" class="subj soon" data-act="subj-soon" data-id="' + sj.id + '" aria-label="' + sj.en + ', coming soon"><span class="subj-ico">' + subjIcon(sj.id, 30) +
+        '<span class="subj-clock">' + li('clock', 12) + '</span></span><span class="subj-t" lang="hi">' + sj.name + '</span></button>';
   }).join('') + '<i class="subj-ind" aria-hidden="true"></i></div>';   // 3.115.0 the line under the subject you are in
   /* 3.9.1 the subject's own header, like a book's cover: a small label, its name big, one line of what it is, its picture —
      then the thin progress line with the three medals. No panel around it, no counts to read. */
   html += '<div class="mat-hero" data-sec="mat"><div class="mh-row"><div class="grow">' +
-    '<div class="mh-kick">NMMS Bihar<button type="button" class="mh-info" data-act="topics-info" aria-label="How the tests work">' + li('info', 20) + '</button></div>' +
+    '<div class="mh-kick"><button type="button" class="mh-pill" data-act="topics-info" aria-label="NMMS Bihar: how the tests work">NMMS Bihar</button></div>' +
     '<div class="mh-title" lang="hi" role="heading" aria-level="1">मानसिक योग्यता</div>' +
     '<div class="mh-desc">Mental Ability</div></div>' +
     '<span class="mh-art">' + subjIcon('mat', 96) + '</span></div></div>';   // 3.26.0 only the syllabus: the medal line left (each chapter shows its own progress)
