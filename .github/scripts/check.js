@@ -348,7 +348,7 @@ try {
         if (!js.includes("if (pos !== null) { act.classList.add('sel', 'sel-in'); sense('select'); }")) e.push('an option tapped on the Try-again sheet must be chosen at once');
         return e;
       } },
-    { what: 'the Topics path (every course): Brilliant-tall panels with a thin line and a 4 px lip, a press that goes down over the lip, one sharp 3 px line behind them, the English label in quiet capitals over the Hindi name 8 px under it, the words in the panel\'s middle with the bar under them, a passed chapter faded with only a grey tick, a locked one built as the others', since: '3.84.0 to 3.95.1, 3.106.0', status: 'FINAL, the owner, 29 Nov 2026; on the go plain, passed warmed, locked black and white at the owner\'s request 3 Dec 2026; the order of the student\'s work (3.109.0) FINAL 3 Dec 2026; the words centred, 8 px apart, at the owner\'s request 3 Dec 2026 (3.111.0); the line sharp again (3.112.0)',
+    { what: 'the Topics path (every course): Brilliant-tall panels with a thin line and a 4 px lip, a press that goes down over the lip, one sharp 3 px line behind them, the English label in quiet capitals over the Hindi name 8 px under it, the words in the panel\'s middle with the bar under them, a passed chapter faded with only a grey tick, a locked one built as the others', since: '3.84.0 to 3.95.1, 3.106.0', status: 'FINAL, the owner, 29 Nov 2026; on the go plain, passed warmed, locked black and white at the owner\'s request 3 Dec 2026; the order of the student\'s work (3.109.0) FINAL 3 Dec 2026; the words centred, 8 px apart, at the owner\'s request 3 Dec 2026 (3.111.0); the line sharp again (3.112.0); a locked chapter\'s picture is a big lock with running stripes (3.113.0)',
       test: () => {
         const e = [], inc = (sel, body) => { if (!rule(sel).includes(body)) e.push(sel + ' must hold ' + body); };
         inc('.path .ch-panel', 'min-height:104px'); inc('.path .ch-panel', 'border-width:1.5px'); inc('.path .ch-panel', 'margin-top:24px!important;border-radius:var(--r-btn)');
@@ -359,7 +359,7 @@ try {
         inc('.path .ch-en', 'text-transform:uppercase'); inc('.path .ch-en', 'font-weight:800;font-size:calc(var(--fs-cap) - 1px);opacity:.8'.replace(/ /g, ''));
         inc('.path .ch-prog', 'margin-top:12px;padding-top:12px'); if (/margin-top:auto/.test(rule('.path .ch-prog'))) e.push('the bar must sit with the words, centred (3.111.0)');   // 3.111.0 the owner: the words in the middle inc('.path .k-done .ch-prog', 'display:none');
         inc('.path .k-done .ch-name', 'font-weight:var(--fw-q)'); inc('.path .k-done .ch-name', 'color:var(--ink)'); inc('.path .k-done .chp-ic,.path .k-done .ch-en', 'opacity:1'); inc('.path .ch-panel.k-done', 'border-color:var(--primary);box-shadow:04px0var(--primary)');   // 3.107.0 the owner: passed, not faded; its border and lip in the bar's colour
-        inc('.path .ch-badge.done .seal path', 'stroke:var(--pn)');
+        inc('.path .ch-badge.done .seal path', 'stroke:var(--pn)'); inc('.lk-big', 'width:56px;height:56px'); inc('.lk-big', 'animation:lk-sh1slinearinfinite'); inc('.calm .lk-big', 'animation:none'); if (!/fill-rule='evenodd'/.test(rule('.lk-big'))) e.push('the lock\'s keyhole must be cut through (3.113.0)'); if (/k === 'locked'\) badge = '<span class="lock-mid"/.test(html)) e.push('a locked chapter has no corner lock (3.113.0)');   // 3.113.0 the owner: the lock is the locked chapter's picture
         inc('.path .k-locked,.path .k-soon', 'box-shadow:04px0var(--pn-line),var(--edge-in)');
         if (/box-shadow:none/.test(rule('.path .k-locked,.path .k-soon'))) e.push('a locked chapter must keep its lip');
         inc('.path .k-active,.path .k-revise', 'background:var(--pn);border-color:var(--pn-line)');   // 3.106.0 the owner: on the go, a plain panel (colour only in its picture and bar)
@@ -410,7 +410,7 @@ function designDebt() {
     }
   })(css, '');
   const isTokens = r => /(^| )(:root|\[data-theme="light"\]|html\.on-splash)$/.test(r.sel);
-  const byHand = /\.(sp-|cele|sk-|spark|xp-fly|skel|spin\b|ripple|lock-mid)|\.screen\.sp-out|\.screen\[data-screen="splash"\]|\.splash\b/;
+  const byHand = /\.(sp-|cele|sk-|spark|xp-fly|skel|spin\b|ripple|lock-mid|lk-big)|\.screen\.sp-out|\.screen\[data-screen="splash"\]|\.splash\b/;
   const defined = new Set(), dark = new Set(), light = new Set(), used = new Map(), debt = [];
   const inScript = new Set((scripts.join('\n').match(/--[a-z][a-z0-9-]*/g) || []));          // set by the app itself (style="--i:3")
   for (const r of rules) for (const [prop, val] of r.decls) {
