@@ -770,7 +770,8 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 @keyframes qr-nudge{0%,100%{transform:none}20%{transform:translateY(-28px)}42%{transform:none}62%{transform:translateY(-14px)}80%{transform:none}}
 .qz>.q-dock::before{content:'';position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;pointer-events:none;opacity:0;background:var(--veil);-webkit-backdrop-filter:blur(5.2px) saturate(.5);backdrop-filter:blur(5.2px) saturate(.5);transition:opacity var(--t-sheet) var(--ease-sheet)}
 .qz.why>.q-dock::before{opacity:1}
-.qz.why>:not(.q-dock){pointer-events:none}   /* 3.70.0 (the owner) while the reason is read, the question behind it steps back: blurred (52 %) and half as loud (50 %), in and out with the sheet's own curve */   /* 3.97.0 (the owner: a flick in the text) the question is no longer blurred itself, which re-drew its letters every frame and
+.qz.why>:not(.q-dock){pointer-events:none}
+.screen:has(>.qz.why){overflow:hidden}.qz.why{touch-action:none}.qz.why .qr-text{touch-action:pan-y;overscroll-behavior:contain}   /* 3.100.0 (the owner) while the reason is open, a thumb on the sheet never moves the question behind: only a long reason scrolls, and it stops at its own ends */   /* 3.70.0 (the owner) while the reason is read, the question behind it steps back: blurred (52 %) and half as loud (50 %), in and out with the sheet's own curve */   /* 3.97.0 (the owner: a flick in the text) the question is no longer blurred itself, which re-drew its letters every frame and
    switched them to another layer at the start and the end; one veil under the sheet, blurred once by the screen, only fades in and out (as iOS does):
    the same look (52 % blur, 50 % of the ground over it), the motion on the compositor alone. A phone without backdrop blur gets the veil's dim only */
 .calm .qz>.q-dock::before{transition:none}
@@ -780,9 +781,9 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qr-text .fig-fig{zoom:.6}   /* a drawing without numbers at 60 % */
 .qr-text .fig-fig.fig-sm,.rv-x .fig-fig.fig-sm{zoom:1.5}   /* 3.67.0 (the owner, C) a small drawing (a piece, a 4 x 4 square) at 150 %: its cells must be seen */
 .qr-text .fv-l,.qr-text .fv-f,.rv-x .fv-l,.rv-x .fv-f{stroke-width:1.25}
-.qr-text .fv-h,.rv-x .fv-h{stroke-width:1.5;fill-opacity:.75}   /* 3.65.0 (the owner) a clear tint with a bright edge: lively on the panel, never heavy */
+.qr-text .fv-h,.rv-x .fv-h{stroke-width:2.5;fill-opacity:.16}   /* 3.65.0 (the owner) a clear tint with a bright edge: lively on the panel, never heavy */
 .qr-text .fv-h1,.rv-x .fv-h1{fill:var(--hl1);stroke:var(--hl1-e)}.qr-text .fv-h2,.rv-x .fv-h2{fill:var(--hl2);stroke:var(--hl2-e)}.qr-text .fv-h3,.rv-x .fv-h3{fill:var(--hl3);stroke:var(--hl3-e)}.qr-text .fv-h4,.rv-x .fv-h4{fill:var(--hl4);stroke:var(--hl4-e)}
-[data-theme="light"] .qr-text .fv-h,[data-theme="light"] .rv-x .fv-h{fill-opacity:.6}
+[data-theme="light"] .qr-text .fv-h,[data-theme="light"] .rv-x .fv-h{fill-opacity:.16}   /* 3.100.0 (the owner: the yellow hid the drawing on the green sheet) the marked part said by its bright edge, 2.5 px; its tint only a breath (16 %), so the drawing inside reads on every sheet */
 .qr-go{margin-top:16px !important}
 .qr-go.ok{background:var(--good);color:var(--on-mark);box-shadow:0 4px 0 var(--good-lip)}
 .qr-go.ok:active{transform:translateY(3px);box-shadow:0 1px 0 var(--good-lip)}
@@ -1617,7 +1618,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm-pos{flex:none;width:24px;margin-right:8px;text-align:center;font-size:var(--fs-sm);font-weight:700;color:var(--ink3)}
 .gm-card{position:relative;flex:1;min-width:0;display:flex;align-items:center;min-height:56px;padding:12px 12px 12px 16px;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-md);font-size:var(--fs-lg);line-height:1.4;text-align:left;color:var(--ink);touch-action:none;-webkit-user-select:none;user-select:none;
   transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift)}
-.gm-card[disabled]{cursor:default}
+.gm-card[aria-disabled="true"]{cursor:default}
 .gm-card .gm-txt{flex:1;min-width:0}
 .gm-grip{flex:none;margin-left:8px;color:var(--ink3);stroke-width:3.4}
 .gm-card.sel{border-color:var(--primary);background:var(--done-bg);box-shadow:inset 0 0 0 .34px var(--primary)}   /* picked up: the flame */
@@ -1628,12 +1629,12 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm-slots{display:grid;grid-template-columns:repeat(var(--n),minmax(0,48px));justify-content:center;gap:8px}
 .gm-slot{position:relative;height:56px;padding:0;border-radius:var(--r-sm);background:var(--fill-2)}
 .gm-slot.next{box-shadow:inset 0 -4px 0 var(--primary)}   /* the next place: a flame line under it */
-.gm-slot[disabled]{cursor:default}
+.gm-slot[aria-disabled="true"]{cursor:default}
 .gm-slot>.gm-tile{position:absolute;top:0;left:0;right:0;bottom:0;width:auto}
 .gm-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
 .gm-tile{position:relative;display:flex;align-items:center;justify-content:center;width:56px;height:56px;padding:0;background:var(--surface);border:var(--bw-edge) solid var(--edge);border-radius:var(--r-sm);box-shadow:0 2px 0 var(--edge),var(--edge-in);
   font-size:var(--fs-xl);font-weight:700;color:var(--ink);touch-action:manipulation;transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift)}
-.gm-tile:active:not([disabled]){transform:translateY(2px);box-shadow:var(--edge-in)}
+.gm-tile:active:not([aria-disabled="true"]){transform:translateY(2px);box-shadow:var(--edge-in)}
 .gm-tile.ghost{background:var(--fill-2);border-color:transparent;box-shadow:none}
 .gm-slot .gm-tile .opt-mk{top:-8px;right:-8px}
 /* num: the answer, and the app's own keys */
@@ -1646,7 +1647,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm-keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
 .gm-key{display:flex;align-items:center;justify-content:center;height:48px;padding:0;background:var(--surface);border:var(--bw-edge) solid var(--edge);border-radius:var(--r-md);box-shadow:0 2px 0 var(--edge),var(--edge-in);
   font-size:var(--fs-lg);font-weight:600;color:var(--ink);touch-action:manipulation}   /* 3.53.0 the figures as big as Brilliant's (they were 24 px) */
-.gm-key:active:not([disabled]){transform:translateY(2px);box-shadow:var(--edge-in)}
+.gm-key:active:not([aria-disabled="true"]){transform:translateY(2px);box-shadow:var(--edge-in)}
 .gm-key.nil{visibility:hidden}
 .gm-key .li{stroke-width:2.2}
 .gm-key.del{color:var(--ink3)}
@@ -3228,7 +3229,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.99.0',
+  VERSION: '3.101.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6781,7 +6782,7 @@ function gameHtml(it, stage, fresh) {
       if (ask && it.lift === k) cls += ' sel' + (S.liftIn === k ? ' sel-in' : '');
       lab = (k + 1) + ': ' + gPlain(g.tiles[x]).trim() + (/ ok/.test(cls) && !ask ? ', right' : / bad/.test(cls) ? ', wrong' : it.lock[k] ? ', right' : it.lift === k ? ', picked up' : '');
       h += '<div class="gm-row"><span class="gm-pos num" aria-hidden="true">' + (k + 1) + '</span><button type="button" class="' + cls + '" data-act="gc" data-i="' + k + '" data-tk="t' + x + '"' +
-        ' style="--i:' + k + '"' + (!ask || it.lock[k] ? ' disabled' : ' aria-pressed="' + (it.lift === k) + '"') + ' aria-label="' + esc(lab) + '">' + mark(cls) +
+        ' style="--i:' + k + '"' + (!ask || it.lock[k] ? ' aria-disabled="true"' : ' aria-pressed="' + (it.lift === k) + '"') + ' aria-label="' + esc(lab) + '">' + mark(cls) +
         '<span class="gm-txt">' + g.tiles[x] + '</span>' + (ask && !it.lock[k] ? li('grip', 20, 'gm-grip') : '') + '</button></div>';
     }
     return h + '</div>';
@@ -6792,14 +6793,14 @@ function gameHtml(it, stage, fresh) {
     x = it.slots[k];
     if (x >= 0) used[x] = 1;
     cls = look(k);
-    h += '<button type="button" class="gm-slot' + (x < 0 ? (k === nx ? ' next' : '') : ' full') + '" data-act="gs" data-i="' + k + '"' + (!ask || x < 0 || it.lock[k] ? ' disabled' : '') +
+    h += '<button type="button" class="gm-slot' + (x < 0 ? (k === nx ? ' next' : '') : ' full') + '" data-act="gs" data-i="' + k + '"' + (!ask || x < 0 || it.lock[k] ? ' aria-disabled="true"' : '') +
       ' aria-label="Letter ' + (k + 1) + (x < 0 ? ', empty' : ': ' + g.tiles[x] + (/ bad/.test(cls) ? ', wrong' : / ok/.test(cls) ? ', right' : '')) + '">' +
       (x >= 0 ? '<span class="gm-tile' + cls + '" data-tk="t' + x + '" style="--i:' + k + '">' + mark(cls) + g.tiles[x] + '</span>' : '') + '</button>';
   }
   h += '</div><div class="gm-bank">';
   it.bank.forEach(function (x) {
     h += used[x] ? '<span class="gm-tile ghost" aria-hidden="true"></span>'
-      : '<button type="button" class="gm-tile" data-act="gt" data-i="' + x + '" data-tk="t' + x + '"' + (ask ? '' : ' disabled') + '>' + g.tiles[x] + '</button>';
+      : '<button type="button" class="gm-tile" data-act="gt" data-i="' + x + '" data-tk="t' + x + '"' + (ask ? '' : ' aria-disabled="true"') + '>' + g.tiles[x] + '</button>';
   });
   return h + '</div></div>';
 }
@@ -6812,7 +6813,7 @@ function gNumHtml(it, stage, fresh, ask, ok, shown, glow) {
   bad = / bad/.test(cls);
   ['1', '2', '3', '4', '5', 'del', '6', '7', '8', '9', '0', g.key].forEach(function (c) {   // two rows by the thumb: the page keeps the question in sight
     if (!c) { keys += '<span class="gm-key nil" aria-hidden="true"></span>'; return; }
-    keys += '<button type="button" class="gm-key' + (c === 'del' ? ' del' : '') + '" data-act="gk" data-k="' + c + '"' + (ask ? '' : ' disabled') +
+    keys += '<button type="button" class="gm-key' + (c === 'del' ? ' del' : '') + '" data-act="gk" data-k="' + c + '"' + (ask ? '' : ' aria-disabled="true"') +
       (c === 'del' ? ' aria-label="Delete"' : c === '-' ? ' aria-label="Minus"' : '') + '>' + (c === 'del' ? li('del', 26) : c === '-' ? '−' : c) + '</button>';
   });
   return '<div class="gm gm-num' + (ask ? '' : ' over') + '"><div class="' + cls + '" role="status" aria-label="' + (val ? 'Your answer: ' + esc(val) : 'Type the answer') +
@@ -6874,7 +6875,7 @@ function gKeyEv(ev) {
 var gDrag = null, gDragEnd = 0;
 function gDown(ev) {
   var el = ev.target && ev.target.closest ? ev.target.closest('.gm-card') : null, it;
-  if (!el || el.disabled || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+  if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true' || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
   it = gIt();
   if (!it || it.g.t !== 'order') return;
   gDrag = { el: el, k: parseInt(el.getAttribute('data-i'), 10), x: zP(ev.clientX), y: zP(ev.clientY), id: ev.pointerId, on: false, over: -1 };   // (3.58.0 in the cards' own px)
@@ -6894,7 +6895,7 @@ function gMove(ev) {
   d.el.style.transform = 'translateY(' + dy + 'px) scale(1.02)';
   cards = elScreens.querySelectorAll('.gm-card');
   for (i = 0; i < cards.length; i++) {
-    if (cards[i] === d.el || cards[i].disabled) continue;
+    if (cards[i] === d.el || cards[i].getAttribute('aria-disabled') === 'true') continue;
     r = zR(cards[i]);
     if (zP(ev.clientY) >= r.top && zP(ev.clientY) <= r.bottom) over = i;
   }
@@ -8835,7 +8836,7 @@ function onClick(ev) {
   if (t !== elModal && !locked() && !busyOn && qTapAway(t)) return;
   if (Date.now() - swEnd < 350) return;                             // 3.72.0 the end of a swipe is not a tap
   el = upTo(t, 'data-act');
-  if (el && el.getAttribute('data-act') === 'pick' && el.getAttribute('aria-disabled') === 'true') return;   // 3.40.2 a locked option: no knock, nothing (only the options: a not-ready sign-in button still answers)
+  if (el && /^(pick|gc|gs|gt|gk)$/.test(el.getAttribute('data-act')) && el.getAttribute('aria-disabled') === 'true') return;   // 3.101.0 a game's resting keys, cards and slots too (they are not disabled, so a tap on them is heard: after Not quite it is Try again)   // 3.40.2 a locked option: no knock, nothing (only the options: a not-ready sign-in button still answers)
   if (t === elModal) {                                              // tap outside the dialog closes it —
     if (backdropDown && !locked()) hideModal();                     // but only if the press also started outside
     backdropDown = false;                                           // (dragging to select text must not close it)

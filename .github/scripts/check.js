@@ -287,8 +287,8 @@ try {
         const e = [], js = scripts.join('\n'), has = (sel, body) => { if (rule(sel) !== body) e.push(sel + ' must be exactly ' + body); };
         has('.qr-text .fig', 'zoom:.8'); has('.qr-text .fig-fig', 'zoom:.6');
         has('.qr-text .fig-fig.fig-sm,.rv-x .fig-fig.fig-sm', 'zoom:1.5');
-        has('.qr-text .fv-h,.rv-x .fv-h', 'stroke-width:1.5;fill-opacity:.75');
-        has('[data-theme="light"] .qr-text .fv-h,[data-theme="light"] .rv-x .fv-h', 'fill-opacity:.6');
+        has('.qr-text .fv-h,.rv-x .fv-h', 'stroke-width:2.5;fill-opacity:.16');   // 3.100.0 the owner: the edge says it, the tint only a breath
+        has('[data-theme="light"] .qr-text .fv-h,[data-theme="light"] .rv-x .fv-h', 'fill-opacity:.16');
         if (!/(^|;)--hl1:#FFD60A;--hl1-e:#FFD60A;--hl2:#38BDF8;--hl2-e:#38BDF8;--hl3:#F472B6;--hl3-e:#F472B6;--hl4:#4ADE80;--hl4-e:#4ADE80(;|$)/.test(root)) e.push('--hl1..4 (dark) must be #FFD60A #38BDF8 #F472B6 #4ADE80, edge the same');
         if (!/(^|;)--hl1:#FACC15;--hl1-e:#CA8A04;--hl2:#38BDF8;--hl2-e:#0284C7;--hl3:#F472B6;--hl3-e:#DB2777;--hl4:#4ADE80;--hl4-e:#16A34A(;|$)/.test(light)) e.push('--hl1..4 (light) must be #FACC15/#CA8A04 #38BDF8/#0284C7 #F472B6/#DB2777 #4ADE80/#16A34A');
         if (js.split('figHtml(explainOf(q), true)').length < 4) e.push('every reason (the sheet, the peek, Review) must draw its figures tight: figHtml(explainOf(q), true)');
