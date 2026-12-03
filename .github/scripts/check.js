@@ -321,11 +321,11 @@ try {
         if (!js.includes('ms = dt > 160 ? 12 : dt > 80 ? 7 : dt > 40 ? 3 : 0;')) e.push('the knocks must soften with speed: 12 / 7 / 3 ms, none past ~25 dots a second');
         return e;
       } },
-    { what: 'a swipe turns the question: a set back over the answered ones and forward to the open one, a paper anywhere; off while a reason is open', since: '3.72.0', status: 'FINAL, the owner, 27 Nov 2026',
+    { what: 'a swipe turns the question: a set back over the answered ones and forward to the open one, a paper anywhere; off while a reason is open; anywhere on the question, a game too (sideways the swipe\'s, up and down a card\'s)', since: '3.72.0, 3.105.0', status: 'FINAL, the owner, 27 Nov 2026; a game too FINAL 3 Dec 2026',
       test: () => {
         const e = [], js = scripts.join('\n');
         if (rule('.page.qz') .indexOf('touch-action:pan-y') < 0) e.push('.page.qz must hold touch-action:pan-y');
-        for (const line of ["if (k < 0 || k >= S.items.length || (!S.exam && k > S.i)) return -1;", "|| pg.classList.contains('why')) return;", "if (Date.now() - swEnd < 350) return;"])
+        for (const line of ["if (k < 0 || k >= S.items.length || (!S.exam && k > S.i)) return -1;", "|| pg.classList.contains('why')) return;", "if (Date.now() - swEnd < 350) return;", "if (t.closest('.q-header, .p-dots, .q-dots, .q-dock, input, textarea') || pg.classList.contains('why')) return;", "if (Math.abs(dy) >= Math.abs(dx) || (gDrag && gDrag.on)) { sw = null; return; }", "if (Math.abs(zP(ev.clientX) - d.x) > Math.abs(dy)) { gDrag = null; return; }"])
           if (!js.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } },
@@ -348,7 +348,7 @@ try {
         if (!js.includes("if (pos !== null) { act.classList.add('sel', 'sel-in'); sense('select'); }")) e.push('an option tapped on the Try-again sheet must be chosen at once');
         return e;
       } },
-    { what: 'the Topics path (every course): Brilliant-tall panels with a thin line and a 4 px lip, a press that goes down over the lip, one soft 3.3 px line behind them, the English label in quiet capitals over the Hindi name, the bar by the bottom, a passed chapter faded with only a grey tick, a locked one built as the others', since: '3.84.0 to 3.95.1', status: 'FINAL, the owner, 29 Nov 2026',
+    { what: 'the Topics path (every course): Brilliant-tall panels with a thin line and a 4 px lip, a press that goes down over the lip, one soft 3.3 px line behind them, the English label in quiet capitals over the Hindi name, the bar by the bottom, a passed chapter faded with only a grey tick, a locked one built as the others', since: '3.84.0 to 3.95.1, 3.106.0', status: 'FINAL, the owner, 29 Nov 2026; on the go plain, passed warmed, locked black and white at the owner\'s request 3 Dec 2026',
       test: () => {
         const e = [], inc = (sel, body) => { if (!rule(sel).includes(body)) e.push(sel + ' must hold ' + body); };
         inc('.path .ch-panel', 'min-height:104px'); inc('.path .ch-panel', 'border-width:1.5px'); inc('.path .ch-panel', 'margin-top:24px!important;border-radius:var(--r-btn)');
@@ -358,11 +358,12 @@ try {
         inc('.path .ch-name', 'font-size:var(--fs-lg);font-weight:600'); inc('.path .ch-name', 'margin-top:4px');
         inc('.path .ch-en', 'text-transform:uppercase'); inc('.path .ch-en', 'font-weight:800;font-size:calc(var(--fs-cap) - 1px);opacity:.8'.replace(/ /g, ''));
         inc('.path .ch-prog', 'margin-top:auto;padding-top:12px'); inc('.path .k-done .ch-prog', 'display:none');
-        inc('.path .k-done .ch-name', 'font-weight:var(--fw-q);color:var(--ink3)'); inc('.path .k-done .chp-ic', 'opacity:.45');
+        inc('.path .k-done .ch-name', 'font-weight:var(--fw-q)'); inc('.path .k-done .ch-name', 'color:var(--ink)'); inc('.path .k-done .chp-ic,.path .k-done .ch-en', 'opacity:1'); inc('.path .ch-panel.k-done', 'border-color:var(--primary);box-shadow:04px0var(--primary)');   // 3.107.0 the owner: passed, not faded; its border and lip in the bar's colour
         inc('.path .ch-badge.done .seal path', 'stroke:var(--pn)');
         inc('.path .k-locked,.path .k-soon', 'box-shadow:04px0var(--pn-line),var(--edge-in)');
         if (/box-shadow:none/.test(rule('.path .k-locked,.path .k-soon'))) e.push('a locked chapter must keep its lip');
-        inc('.path .k-active,.path .k-revise', 'background:var(--path-on)');
+        inc('.path .k-active,.path .k-revise', 'background:var(--pn);border-color:var(--pn-line)');   // 3.106.0 the owner: on the go, a plain panel (colour only in its picture and bar)
+        inc('.path .k-done', 'background:var(--path-done)'); inc('.path .k-locked .chp-ic .chi,.path .k-soon .chp-ic .chi', 'filter:grayscale(1)');
         return e;
       } },
     { what: 'a wrong answer in two meanings, options and games alike: a first miss (one more chance) keeps its plain look with its border and its cross\'s disc in the Try-again colour, the cross in the page\'s colour; a last wrong answer is grey and faded with its cross, never red', since: '3.102.0 to 3.104.0', status: 'FINAL, the owner, 3 Dec 2026',
