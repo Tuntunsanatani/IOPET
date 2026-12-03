@@ -1836,12 +1836,12 @@ a.link{text-decoration:none}
 .path .ch-badge.done .seal path{stroke:var(--pn)}   /* its mark the panel's own white */
 .path .ch-panel{align-items:stretch}   /* 3.92.0 (the owner, Brilliant measured) the words fill the panel: the English label at the top, bold and mid-grey; */
 .path .chp-ic{align-self:center}
-.path .topic-info{display:flex;flex-direction:column}
+.path .topic-info{display:flex;flex-direction:column;justify-content:center}   /* 3.111.0 (the owner) the words in the panel's middle; with a bar under them, the three rise together */
 .path .ch-en{font-weight:700;letter-spacing:var(--ls-xs)}
-.path .ch-name{margin-top:4px}   /* the Hindi name with room to breathe under it (Devanagari reads closer than Latin); */
-.path .ch-prog{margin-top:auto;padding-top:12px}   /* the bar down by the panel's bottom, clear of the name */
+.path .ch-name{margin-top:8px}   /* the Hindi name with room to breathe under it (Devanagari reads closer than Latin); 3.111.0 (the owner) 8 px, the pair less crowded */
+.path .ch-prog{margin-top:12px;padding-top:12px}   /* 3.111.0 the bar 24 px under the name, centred with the words */
 .path .ch-en{text-transform:uppercase;font-size:var(--fs-cap);letter-spacing:.06em}   /* 3.93.0 (the owner) the English label in capitals, a pair with the Hindi name under it */
-.path .ch-prog{margin-bottom:-4px}   /* the bar a little lower, apart from the pair */
+.path .ch-prog{margin-bottom:0}
 .path .ch-en{font-weight:800;font-size:calc(var(--fs-cap) - 1px);opacity:.8}   /* 3.94.0 (the owner, Brilliant's label measured) smaller, heavier, quieter */
 .path:before{filter:blur(.5px);width:3.3px;margin-left:-1.65px}
 .path .ch-panel{border-width:1.5px}   /* 3.95.0 (the owner, against Brilliant) a thinner line all round */
@@ -3240,7 +3240,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.110.0',
+  VERSION: '3.111.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
