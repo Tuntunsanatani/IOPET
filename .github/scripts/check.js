@@ -358,7 +358,7 @@ try {
         inc('.path .ch-name', 'font-size:var(--fs-lg);font-weight:600'); inc('.path .ch-name', 'margin-top:4px');
         inc('.path .ch-en', 'text-transform:uppercase'); inc('.path .ch-en', 'font-weight:800;font-size:calc(var(--fs-cap) - 1px);opacity:.8'.replace(/ /g, ''));
         inc('.path .ch-prog', 'margin-top:auto;padding-top:12px'); inc('.path .k-done .ch-prog', 'display:none');
-        inc('.path .k-done .ch-name', 'font-weight:var(--fw-q);color:var(--ink3)'); inc('.path .k-done .chp-ic', 'opacity:.45');
+        inc('.path .k-done .ch-name', 'font-weight:var(--fw-q)'); inc('.path .k-done .ch-name', 'color:var(--ink)'); inc('.path .k-done .chp-ic,.path .k-done .ch-en', 'opacity:1'); inc('.path .ch-panel.k-done', 'border-color:var(--primary);box-shadow:04px0var(--primary)');   // 3.107.0 the owner: passed, not faded; its border and lip in the bar's colour
         inc('.path .ch-badge.done .seal path', 'stroke:var(--pn)');
         inc('.path .k-locked,.path .k-soon', 'box-shadow:04px0var(--pn-line),var(--edge-in)');
         if (/box-shadow:none/.test(rule('.path .k-locked,.path .k-soon'))) e.push('a locked chapter must keep its lip');
