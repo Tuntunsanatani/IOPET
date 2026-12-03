@@ -3231,7 +3231,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.104.0',
+  VERSION: '3.105.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6501,7 +6501,7 @@ function swTarget(dir) {                            // dir +1 the next question,
 function swDown(ev) {
   var t = ev.target, pg = elScreens && elScreens.querySelector('.page.qz');
   if (!pg || !S || S.done || dScrub || (ev.pointerType === 'mouse' && ev.button !== 0) || !t || !t.closest || !pg.contains(t)) return;
-  if (t.closest('.q-header, .p-dots, .q-dots, .q-dock, .gm, input, textarea') || pg.classList.contains('why')) return;
+  if (t.closest('.q-header, .p-dots, .q-dots, .q-dock, input, textarea') || pg.classList.contains('why')) return;   // 3.105.0 (the owner) a game too: sideways is the question's, up and down a card's
   sw = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: Date.now(), dx: 0, on: false, parts: null };
 }
 function swMove(ev) {
@@ -6510,8 +6510,8 @@ function swMove(ev) {
   dx = ev.clientX - d.x0; dy = ev.clientY - d.y0;
   if (!d.on) {
     if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
-    if (Math.abs(dy) >= Math.abs(dx)) { sw = null; return; }
-    d.on = true; d.parts = swParts();
+    if (Math.abs(dy) >= Math.abs(dx) || (gDrag && gDrag.on)) { sw = null; return; }
+    d.on = true; d.parts = swParts(); gDrag = null;
   }
   if (ev.cancelable) ev.preventDefault();
   d.dx = zP(dx);
@@ -6888,6 +6888,7 @@ function gMove(ev) {
   dy = zP(ev.clientY) - d.y;
   if (!d.on) {
     if (Math.abs(dy) < 8 && Math.abs(zP(ev.clientX) - d.x) < 8) return;
+    if (Math.abs(zP(ev.clientX) - d.x) > Math.abs(dy)) { gDrag = null; return; }   // 3.105.0 sideways: the swipe's, not the card's
     it = gIt();
     if (!it || !d.el.isConnected) { gDrag = null; return; }
     d.on = true; d.el.classList.add('drag');
