@@ -1610,7 +1610,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
    Moves glide (FLIP, transform only, on the pop spring); nothing on the page jumps. */
 .qz>.gm{margin-top:48px}   /* 3.39.0 the game right under its question, one block (§12.19); 3.39.1 48 px */
 .gm .num{font-variant-numeric:tabular-nums}
-.gm .opt-mk{background:var(--wrong);color:var(--on-wrong);animation:q-mk-in var(--t-fade) var(--ease-std) var(--q-mark) backwards}
+.gm .opt-mk{background:var(--edge);color:var(--bg);animation:q-mk-in var(--t-fade) var(--ease-std) var(--q-mark) backwards}
 .gm .fly{z-index:3}
 /* order: the cards on a ladder; the place numbers stay, the cards move */
 .gm-row{display:flex;align-items:center}
@@ -1657,14 +1657,16 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 @media (max-height:720px){.qz>.gm{margin-top:32px}.gm-keys{margin-top:8px}.gm-bank{margin-top:16px}}   /* a short screen: the game a little closer together */
 /* checked: as an option speaks (§12.15) */
 .gm .ok{border-color:var(--right);background:var(--right-opt-bg);box-shadow:inset 0 0 0 .34px var(--right)}   /* 3.41.0 a game's right answer: the same family */
-.gm .bad{border-color:var(--wrong);background:var(--surface);box-shadow:inset 0 0 0 .34px var(--wrong)}
+.gm .bad{opacity:.4;border-color:var(--edge);background:var(--surface);box-shadow:var(--edge-in)}   /* 3.102.0 (the owner: one rule) a game's wrong piece speaks as a wrong option: faded, no red; the sheet says it */
+.qz.q-try .opt-btn.wrong,.qz.q-try .opt-btn.out,.qz.q-try .gm .bad{opacity:1;background:var(--try-sheet);border-color:var(--try-sheet);box-shadow:none;color:var(--try-ink)}   /* 3.103.0 (the owner) a first miss is one more chance, not a fault: the answer tried wears the Try-again sheet's own colour; only a last wrong answer turns grey with its cross */
+.qz.q-try .opt-btn.wrong .opt-mk,.qz.q-try .opt-btn.out .opt-mk,.qz.q-try .gm .bad .opt-mk{background:var(--try-ink2);color:var(--try-sheet)}
 .gm .ok-in{animation:gm-ok var(--t-fade) var(--ease-std) calc(var(--q-ans) + var(--i,0) * var(--q-step)) backwards}   /* the student's own answer: right, place by place */
 @keyframes gm-ok{from{border-color:var(--edge);background-color:var(--surface)}}   /* 3.56.0 colours only: the piece no longer swells (Brilliant's, the owner) */
 .gm-field.ok-in{animation:gm-ok-f var(--t-fade) var(--ease-std) var(--q-ans) backwards}
 @keyframes gm-ok-f{from{border-color:var(--primary);background-color:var(--done-bg)}}   /* 3.56.0 the typed answer, from the flame to the green: colours only (the spring is gone) */
 .gm .ok-show{animation:q-show var(--t-state) var(--ease-std) var(--q-show) backwards}   /* the answer, shown after a miss */
 .gm .shake{animation:gm-bad var(--t-fade) var(--ease-std) var(--q-ans) backwards}
-@keyframes gm-bad{from{border-color:var(--edge);background-color:var(--surface)}}   /* 3.56.0 a wrong piece turns red, nothing shakes (the owner) */
+@keyframes gm-bad{from{opacity:1}}   /* 3.102.0 a wrong piece fades, as a wrong option; nothing shakes (the owner) */
 .calm .gm *,.calm .gm{animation:none !important;transition:none !important}
 .calm .gm-caret{opacity:1}
 @media (prefers-reduced-motion:reduce){.gm *,.gm{animation:none !important;transition:none !important}}
@@ -3229,7 +3231,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.101.0',
+  VERSION: '3.103.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6285,7 +6287,7 @@ SCREENS.practice = function () {
   latest = it.retry ? it.pick2 : it.pick;            // the answer shown now (the second try, once there is one)
   sel = ask && typeof it.sel === 'number' ? it.sel : -1;
   ready = it.g ? ask && gReady(it) : sel >= 0;
-  html = '<div class="page bg-practice practice qz' + (it.g && (it.g.t === 'num' || it.g.t === 'spell') ? ' q-thumb' : '') + (stage === 'done' && it.why ? ' why' : '') +
+  html = '<div class="page bg-practice practice qz' + (it.g && (it.g.t === 'num' || it.g.t === 'spell') ? ' q-thumb' : '') + (stage === 'miss' || (ask && it.retry) ? ' q-try' : '') + (stage === 'done' && it.why ? ' why' : '') +
     (stage === 'done' && typeof it.held === 'number' ? ' held" style="--q-held:' + it.held + 'px' : '') + '"><div class="q-header"><button class="icon-btn" data-act="quit" aria-label="Quit session">' + li('close') + '</button>' +
     qDots(fresh) + '<span class="q-hd-sp" aria-hidden="true"></span></div>' +   /* 3.34.0 one dot a question (the owner, on Brilliant's) */
     '<div class="q-body"><div class="q-text">' + figHtml(it.g && it.g.stem ? it.g.stem : q.q) + '</div></div>' + (it.g ? gameHtml(it, stage, fresh) : '<div class="opts">');   // 3.33.0 a game in place of the options
