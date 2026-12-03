@@ -1658,8 +1658,8 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 /* checked: as an option speaks (§12.15) */
 .gm .ok{border-color:var(--right);background:var(--right-opt-bg);box-shadow:inset 0 0 0 .34px var(--right)}   /* 3.41.0 a game's right answer: the same family */
 .gm .bad{opacity:.4;border-color:var(--edge);background:var(--surface);box-shadow:var(--edge-in)}   /* 3.102.0 (the owner: one rule) a game's wrong piece speaks as a wrong option: faded, no red; the sheet says it */
-.qz.q-try .opt-btn.wrong,.qz.q-try .opt-btn.out,.qz.q-try .gm .bad{opacity:1;background:var(--try-sheet);border-color:var(--try-sheet);box-shadow:none;color:var(--try-ink)}   /* 3.103.0 (the owner) a first miss is one more chance, not a fault: the answer tried wears the Try-again sheet's own colour; only a last wrong answer turns grey with its cross */
-.qz.q-try .opt-btn.wrong .opt-mk,.qz.q-try .opt-btn.out .opt-mk,.qz.q-try .gm .bad .opt-mk{background:var(--try-ink2);color:var(--try-sheet)}
+.qz.q-try .opt-btn.wrong,.qz.q-try .opt-btn.out,.qz.q-try .gm .bad{opacity:1;background:var(--surface);border-color:var(--try-sheet);box-shadow:inset 0 0 0 .34px var(--try-sheet);color:var(--ink)}   /* 3.103.0 (the owner) a first miss is one more chance, not a fault: the answer tried wears the Try-again sheet's own colour; only a last wrong answer turns grey with its cross */
+.qz.q-try .opt-btn.wrong .opt-mk,.qz.q-try .opt-btn.out .opt-mk,.qz.q-try .gm .bad .opt-mk{background:var(--try-sheet);color:var(--bg)}
 .gm .ok-in{animation:gm-ok var(--t-fade) var(--ease-std) calc(var(--q-ans) + var(--i,0) * var(--q-step)) backwards}   /* the student's own answer: right, place by place */
 @keyframes gm-ok{from{border-color:var(--edge);background-color:var(--surface)}}   /* 3.56.0 colours only: the piece no longer swells (Brilliant's, the owner) */
 .gm-field.ok-in{animation:gm-ok-f var(--t-fade) var(--ease-std) var(--q-ans) backwards}
@@ -3231,7 +3231,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.103.0',
+  VERSION: '3.104.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
