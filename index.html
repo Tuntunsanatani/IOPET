@@ -1288,7 +1288,8 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .mh-art .chi{width:96px;height:96px}
 .mh-kick{display:flex;align-items:center;font-size:var(--fs-cap);font-weight:700;color:var(--ink3);letter-spacing:var(--ls-cap);text-transform:uppercase}
 .mh-title{font-size:var(--fs-3xl);font-weight:700;line-height:1.25;letter-spacing:var(--ls-3xl);margin-top:16px}
-.mh-desc{font-size:var(--fs-lg);color:var(--ink3);line-height:1.45;margin-top:8px;letter-spacing:var(--ls-lg)}
+.mh-title[lang=hi]{font-weight:600}   /* 3.117.0 (the owner) the subject's Hindi name a little slimmer */
+.mh-desc{font-size:var(--fs-lg);color:var(--ink3);line-height:1.45;margin-top:4px;letter-spacing:var(--ls-btn)}   /* 3.117.0 (the owner) 4 px closer to the name, its letters a little apart to read easily */
 .mh-pill{position:relative;display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border:0;border-radius:var(--r-pill);background:linear-gradient(var(--tap-tint),var(--tap-tint)),var(--fill-2);color:var(--primary-ink);font:inherit;letter-spacing:inherit;text-transform:inherit}   /* 3.116.0 (the owner) NMMS BIHAR is the button to how the tests work (was a line icon "info" beside it): made as the ? button is, a grey fill with a breath of the brand's orange, the words in orange */
 .mh-pill:before{content:'';position:absolute;top:-6px;right:-6px;bottom:-6px;left:-6px}   /* 44 px to touch */
 .mh-pill:active{opacity:.7}
@@ -3252,7 +3253,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.116.0',
+  VERSION: '3.117.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
