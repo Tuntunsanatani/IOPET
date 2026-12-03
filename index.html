@@ -1782,6 +1782,11 @@ a.link{text-decoration:none}
 /* 3.9.1 room to breathe: the subject tiles on top, then a wide gap — the subject's name and its line sit just above the middle of
    the screen — then another gap, then the chapters, each with space around it */
 .subj-row:after{content:'';flex:none;width:8px}
+.subj-row{position:sticky;top:0;z-index:5;margin-top:-4px;padding-top:12px;padding-bottom:16px;background:var(--bg);box-shadow:0 1px 0 var(--line-2)}   /* 3.115.0 (the owner, Brilliant's courses bar) pinned on top, a hairline under it */
+.subj-ind{position:absolute;left:0;bottom:0;width:0;height:3px;border-radius:var(--r-pill) var(--r-pill) 0 0;background:var(--primary);pointer-events:none;transition:transform var(--t-fade) var(--ease-swift),width var(--t-fade) var(--ease-swift)}   /* the line under the subject you are in */
+.calm .subj-ind{transition:none}
+@media (prefers-reduced-motion:reduce){.subj-ind{transition:none}}
+.subj.on{cursor:default}
 .page>.mat-hero{margin-top:72px}
 .mat-hero .lvl{margin-top:32px}
 .page>.path{margin-top:60px}
@@ -3245,7 +3250,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.114.0',
+  VERSION: '3.115.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6045,13 +6050,13 @@ function markTopics(u, plan) {
   views = pathOrder(views, function (v) { return v.k; }, function (v) { if (!v.t) return 0; var st = topicStats(u, v.t); return st.mastered / Math.max(1, passNeed(v.t)); });
   /* the subjects, as tiles: shown by their pictures, the ones still to come greyed with a small clock */
   html = '<div class="subj-row">' + SUBJECTS.map(function (sj) {
-    return sj.open ? '<div class="subj on" aria-current="true"><span class="subj-ico">' + subjIcon(sj.id, 50) + '</span><span class="subj-t">' + sj.name + '</span></div>'
+    return sj.open ? '<button type="button" class="subj on" aria-current="true" data-act="subj-go" data-id="' + sj.id + '"><span class="subj-ico">' + subjIcon(sj.id, 50) + '</span><span class="subj-t">' + sj.name + '</span></button>'
       : '<button type="button" class="subj soon" data-act="subj-soon" data-id="' + sj.id + '" aria-label="' + sj.en + ', coming soon"><span class="subj-ico">' + subjIcon(sj.id, 50) +
         '<span class="subj-clock">' + li('clock', 14) + '</span></span><span class="subj-t" lang="hi">' + sj.name + '</span></button>';
-  }).join('') + '</div>';
+  }).join('') + '<i class="subj-ind" aria-hidden="true"></i></div>';   // 3.115.0 the line under the subject you are in
   /* 3.9.1 the subject's own header, like a book's cover: a small label, its name big, one line of what it is, its picture —
      then the thin progress line with the three medals. No panel around it, no counts to read. */
-  html += '<div class="mat-hero"><div class="mh-row"><div class="grow">' +
+  html += '<div class="mat-hero" data-sec="mat"><div class="mh-row"><div class="grow">' +
     '<div class="mh-kick">NMMS Bihar<button type="button" class="mh-info" data-act="topics-info" aria-label="How the tests work">' + li('info', 20) + '</button></div>' +
     '<div class="mh-title" lang="hi" role="heading" aria-level="1">मानसिक योग्यता</div>' +
     '<div class="mh-desc">Mental Ability</div></div>' +
@@ -6065,6 +6070,7 @@ function markTopics(u, plan) {
    them. Only opacity, a small blur and a move — and not at all with "Reduce animations" or a phone set to reduce motion. */
 AFTER.topics = function (sc) {
   var hd = sc.querySelector('.mat-hero'), queued = false;
+  subjSpy(sc);
   if (!hd || calmMotion()) return;
   function draw() {
     queued = false;
@@ -6075,6 +6081,46 @@ AFTER.topics = function (sc) {
   }
   sc.addEventListener('scroll', function () { if (!queued) { queued = true; (window.requestAnimationFrame || setTimeout)(draw); } }, { passive: true });
   draw();
+};
+
+/* 3.115.0 (the owner, Brilliant's courses bar measured frame by frame) the subjects' row stays pinned on top while the chapters
+   scroll under it. Each subject's part starts at its header (data-sec); the part whose header has reached the row is the one you
+   are in: its tile lights up at once, the row slides it to the first place (about 0.2 s) and the orange line stays under it.
+   A tap on a subject goes to its part. Only the subjects that have chapters have a part; the others keep their clock. */
+function subjSpy(sc) {
+  var row = sc.querySelector('.subj-row'), ind = row && row.querySelector('.subj-ind'), secs, cur = '', queued = false;
+  if (!row || !ind) return;
+  secs = [].slice.call(sc.querySelectorAll('[data-sec]'));
+  function mark(id, glide) {
+    var t = row.querySelector('.subj[data-id="' + id + '"]'), ic, x, all, i;
+    if (!t || id === cur) return;
+    cur = id; all = row.querySelectorAll('.subj');
+    for (i = 0; i < all.length; i++) {
+      if (all[i] === t) { all[i].className = all[i].className.replace(/\s*\bon\b/g, '') + ' on'; all[i].setAttribute('aria-current', 'true'); }
+      else if (!/\bsoon\b/.test(all[i].className)) { all[i].className = all[i].className.replace(/\s*\bon\b/g, ''); all[i].removeAttribute('aria-current'); }
+    }
+    ic = t.querySelector('.subj-ico');
+    ind.style.width = Math.round(ic.offsetWidth * 0.8) + 'px';
+    ind.style.transform = 'translateX(' + Math.round(t.offsetLeft + ic.offsetWidth * 0.1) + 'px)';
+    x = Math.max(0, t.offsetLeft - (parseFloat(getComputedStyle(row).paddingLeft) || 0));
+    if (glide && !calmMotion()) row.scrollTo({ left: x, behavior: 'smooth' }); else row.scrollLeft = x;
+  }
+  function spy() {
+    queued = false;
+    var lim = row.getBoundingClientRect().bottom + 16, a = secs.length ? secs[0] : null, i;
+    for (i = 1; i < secs.length; i++) if (secs[i].getBoundingClientRect().top <= lim) a = secs[i];
+    if (secs.length > 1 && sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2) a = secs[secs.length - 1];
+    if (a) mark(a.getAttribute('data-sec'), true);
+  }
+  sc.addEventListener('scroll', function () { if (!queued) { queued = true; (window.requestAnimationFrame || setTimeout)(spy); } }, { passive: true });
+  ind.style.transition = 'none'; spy(); ind.offsetWidth; ind.style.transition = '';
+}
+ACTIONS['subj-go'] = function (el) {
+  var sc = elScreens.firstChild, id = el.getAttribute('data-id') || '', sec = sc && /^[a-z]{1,8}$/.test(id) ? sc.querySelector('[data-sec="' + id + '"]') : null, row, y;
+  if (!sec) return;
+  row = sc.querySelector('.subj-row');
+  y = sec === sc.querySelector('[data-sec]') ? 0 : sec.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - (row ? row.offsetHeight : 0) - 8;
+  if (calmMotion()) sc.scrollTop = y; else sc.scrollTo({ top: y, behavior: 'smooth' });
 };
 
 /* ── THE CHAPTER PAGE (3.9.0): what the chapter is worth in the exam, its three steps, and one button for the step that is due ── */
