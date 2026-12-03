@@ -692,7 +692,7 @@ The owner's directive names pages; these are IOPET's:
 |---|---|---|
 | Login, email login, registration, reset | `login` (+ its sheet), `signup`, `forgot`, `sent`, `verify`, `welcome` | on the system (3.21.0) |
 | Home | `home` | shared parts (3.22.0) and spaces (3.23.0) on the system |
-| Courses | `course` (the chooser), `topics` (subjects and chapters), `chapter` | the same |
+| Courses | `course` (the chooser), `topics` (subjects and chapters), `chapter` | the same; 3.115.0 (the owner, Brilliant's courses bar measured frame by frame): the subjects' row on Topics stays pinned on top with a hairline under it (`--line-2`); each subject with chapters is one part of a single scroll, starting at its header (`data-sec`); the part you are in lights its tile at once, the row slides it to the first place and a 3 px `--primary` line stays under it (`--t-fade`, none with Reduce animations or reduce-motion); a tap on a subject goes to its part; subjects still to come keep their clock. The bottom bar does not move on scroll (as Brilliant's) |
 | Premium | `pack`, `redeem` (and the pack card on Topics) | the same (the other chat owns packs' content; the look is ours) |
 | Profile | `profile`, `account`, `goals`, `achievements`, `progress` | the same |
 | Assessment | `practice`, `paper`, `paperres`, `summary`, `review` | the same; the chosen option is the owner's C (3.24.0) |
