@@ -364,6 +364,17 @@ try {
         if (/box-shadow:none/.test(rule('.path .k-locked,.path .k-soon'))) e.push('a locked chapter must keep its lip');
         inc('.path .k-active,.path .k-revise', 'background:var(--path-on)');
         return e;
+      } },
+    { what: 'a wrong answer in two meanings, options and games alike: a first miss (one more chance) keeps its plain look with its border and its cross\'s disc in the Try-again colour, the cross in the page\'s colour; a last wrong answer is grey and faded with its cross, never red', since: '3.102.0 to 3.104.0', status: 'FINAL, the owner, 3 Dec 2026',
+      test: () => {
+        const e = [], js = scripts.join('\n'), inc = (sel, body) => { if (!rule(sel).includes(body)) e.push(sel + ' must hold ' + body); };
+        inc('.qz.q-try .opt-btn.wrong,.qz.q-try .opt-btn.out,.qz.q-try .gm .bad', 'opacity:1;background:var(--surface);border-color:var(--try-sheet);box-shadow:inset0003.4pxvar(--try-sheet)'.replace('3.4px', '.34px'));
+        inc('.qz.q-try .opt-btn.wrong .opt-mk,.qz.q-try .opt-btn.out .opt-mk,.qz.q-try .gm .bad .opt-mk', 'background:var(--try-sheet);color:var(--bg)');
+        inc('.gm .bad', 'opacity:.4;border-color:var(--edge);background:var(--surface);box-shadow:var(--edge-in)');
+        if (!rule('.gm .opt-mk').includes('background:var(--edge);color:var(--bg)')) e.push('a game\'s last wrong cross must be grey (--edge) with the page\'s colour');
+        if (!js.includes("(stage === 'miss' || (ask && it.retry) ? ' q-try' : '')")) e.push('the page must say q-try while one more chance is open');
+        if (/\.gm \.bad\{[^}]*--wrong/.test(html)) e.push('a game\'s wrong piece must never be red');
+        return e;
       } }
   ];
   for (const f of FINAL) { const e = f.test(); if (e.length) bad('FINAL (' + f.since + ', ' + f.status + ') ' + f.what + ': ' + e.join('; ')); else ok('FINAL holds: ' + f.what + ' (' + f.since + ', ' + f.status + ')'); }
