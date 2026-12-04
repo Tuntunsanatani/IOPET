@@ -1849,11 +1849,11 @@ a.link{text-decoration:none}
 .path .chp-ic{align-self:center}
 .path .topic-info{display:flex;flex-direction:column;justify-content:center}   /* 3.111.0 (the owner) the words in the panel's middle; with a bar under them, the three rise together */
 .path .ch-en{font-weight:700;letter-spacing:var(--ls-xs)}
-.path .ch-name{margin-top:8px}   /* the Hindi name with room to breathe under it (Devanagari reads closer than Latin); 3.111.0 (the owner) 8 px, the pair less crowded */
+.path .ch-name{margin-top:12px}   /* the Hindi name with room to breathe under it (Devanagari reads closer than Latin); 3.111.0 (the owner) 8 px, the pair less crowded */
 .path .ch-prog{margin-top:12px;padding-top:12px}   /* 3.111.0 the bar 24 px under the name, centred with the words */
-.path .ch-en{text-transform:uppercase;font-size:var(--fs-cap);letter-spacing:.06em}   /* 3.93.0 (the owner) the English label in capitals, a pair with the Hindi name under it */
+.path .ch-en{text-transform:none;font-size:var(--fs-md);letter-spacing:var(--ls-2xl)}   /* 3.93.0 (the owner) the English label in capitals, a pair with the Hindi name under it */
 .path .ch-prog{margin-bottom:0}
-.path .ch-en{font-weight:800;font-size:calc(var(--fs-cap) - 1px);opacity:.8}   /* 3.94.0 (the owner, Brilliant's label measured) smaller, heavier, quieter */
+.path .ch-en{font-family:'IOPET Label',var(--font-display);font-weight:700;opacity:1}   /* 3.121.0 (the owner, Brilliant's "GR 4-5") the English name in Title Case, Inter bold, 15, grey: quiet by its colour, not its size */   /* 3.94.0 (the owner, Brilliant's label measured) smaller, heavier, quieter */
 .path .ch-panel{border-width:1.5px}   /* 3.95.0 (the owner, against Brilliant) a thinner line all round */
 .path .k-locked,.path .k-soon{box-shadow:0 4px 0 var(--pn-line),var(--edge-in)}   /* a locked chapter built as the others: the same lip, */
 .path .k-locked .topic-info,.path .k-soon .topic-info{opacity:1}   /* the same words; its lock and faded picture say it */
@@ -3256,7 +3256,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.120.0',
+  VERSION: '3.121.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -3387,6 +3387,13 @@ function $(id) { return document.getElementById(id); }
 function qsa(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ESC_MAP[c]; }); }
 /* 3.44.0 a range such as (A–Z) never splits at its dash: a word joiner after an en dash between two letters or digits */
+/* 3.121.0 (the owner) a chapter's English name in Title Case, as Brilliant's: the small joining words stay small, capitals stay */
+function enTitle(s) {
+  return String(s || '').replace(/[A-Za-z][A-Za-z']*/g, function (w, i) {
+    if (i && /^(and|or|of|the|a|an|in|on|to|for|with|by|at|vs)$/.test(w)) return w;
+    return w.charAt(0).toUpperCase() + w.slice(1);
+  });
+}
 function escName(s) { return esc(s).replace(/([A-Za-z0-9])\u2013([A-Za-z0-9])/g, '$1\u2013\u2060$2'); }
 function plain(html) { return String(html).replace(/<[^>]+>/g, ''); }
 function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
@@ -5885,7 +5892,7 @@ SCREENS.topics = function () {
     
     return '<button type="button" class="topic-row ch-card ch-panel k-' + k + (lk ? ' locked' : '') + '" data-act="' + (lk ? 'locked' : 'start') + '" data-topic="' + t.id + '"' +
       ' aria-label="' + esc(t.name) + (k === 'done' ? ', mastered' : lk ? ', locked' : st.attempted ? ', ' + st.pct + ' percent' : '') + '">' +
-      '<span class="chp-ic chp-emo" aria-hidden="true">' + (k === 'locked' ? '<span class="lk-big"></span>' : t.emoji) + '</span><span class="topic-info"><span class="ch-en">' + esc(t.subject || '').replace(/ (\d+)$/, '&nbsp;$1') + '</span>' +
+      '<span class="chp-ic chp-emo" aria-hidden="true">' + (k === 'locked' ? '<span class="lk-big"></span>' : t.emoji) + '</span><span class="topic-info"><span class="ch-en">' + esc(enTitle(t.subject)).replace(/ (\d+)$/, '&nbsp;$1') + '</span>' +
       '<span class="topic-row-name ch-name">' + esc(t.name) + '</span>' + bar + '</span>' + badge + '</button>';
   }).join('') + '</div>';
   return html + '</div>';
@@ -6007,7 +6014,7 @@ function chCard(u, v) {
   act = k === 'soon' ? 'ch-soon' : k === 'locked' ? 'locked' : 'chapter';
   return '<button type="button" class="topic-row ch-card ch-panel k-' + k + (k === 'locked' ? ' locked' : '') + '" data-act="' + act + '" data-ch="' + esc(c.id) + '"' + (t ? ' data-topic="' + t.id + '"' : '') +
     ' aria-label="' + esc(c.name) + (t && k !== 'soon' ? ', Mark ' + t.mark : '') + (k === 'soon' ? ', coming soon' : k === 'done' ? ', passed' : k === 'locked' ? ', locked' : '') + '">' +
-    '<span class="chp-ic">' + (k === 'locked' ? '<span class="lk-big"></span>' : chIcon(c.id, 72)) + '</span><span class="topic-info"><span class="ch-en">' + escName(c.name) + '</span>' +
+    '<span class="chp-ic">' + (k === 'locked' ? '<span class="lk-big"></span>' : chIcon(c.id, 72)) + '</span><span class="topic-info"><span class="ch-en">' + escName(enTitle(c.name)) + '</span>' +
     '<span class="topic-row-name ch-name" lang="hi">' + esc(c.hi) + '</span>' + bar + '</span>' + badge + '</button>';
 }
   '<path d="M10.5 13.5h3v3.5h-3z" fill="#CF8E00"/><rect x="7" y="17" width="10" height="3.6" rx="1.4" fill="#9E6C00"/></svg>';
@@ -9570,7 +9577,7 @@ function packSection(u) {
     else badge = '<span class="ch-new">New</span>';   // 3.110.0 (the owner) new to the app: a small green capsule in the corner (its black-and-white picture says locked)
     return '<button type="button" class="topic-row ch-card ch-panel pack-panel k-' + k + (k === 'done' ? '' : ' has-new') + '" data-act="pack" data-id="' + p.id + '"' +
       ' aria-label="Mock papers, ' + esc(p.name) + (own ? (n ? ', ' + plural(n, 'paper') : ', downloading') : ', locked, ' + p.price + ' rupees') + '">' +
-      '<span class="chp-ic chp-pack" aria-hidden="true">' + (k === 'locked' ? '<span class="lk-big"></span>' : statIcon('papers', 56)) + '</span><span class="topic-info"><span class="ch-en">' + esc(p.name) + '</span>' +
+      '<span class="chp-ic chp-pack" aria-hidden="true">' + (k === 'locked' ? '<span class="lk-big"></span>' : statIcon('papers', 56)) + '</span><span class="topic-info"><span class="ch-en">' + esc(enTitle(p.name)) + '</span>' +
       '<span class="topic-row-name ch-name">Mock papers of ' + esc(/nmms/.test(p.course) ? 'NMMS' : courseShort(p.course)) + '</span>' + bar + '</span>' + badge + '</button>';
   }).join('');
 }
