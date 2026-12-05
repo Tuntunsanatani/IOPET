@@ -1311,6 +1311,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .subj{flex:none;width:92px;margin-right:12px;display:flex;flex-direction:column;align-items:center;padding:0;background:none;border:0;color:var(--ink)}
 .subj-ico{position:relative;width:92px;height:60px;border-radius:var(--r-md);border:var(--bw-edge) solid var(--edge);background:var(--surface);display:flex;align-items:center;justify-content:center;box-shadow:var(--edge-in)}
 .subj.on .subj-ico{border-color:var(--done-line);background:var(--done-bg);box-shadow:inset 0 0 0 .34px var(--done-line)}
+.subj.soon .subj-ico{border-color:var(--off);box-shadow:inset 0 0 0 .34px var(--off)}   /* 3.130.0 (the owner, Brilliant's tiles) a tile not yet open has a very light line that melts into the bar */
 .subj-t{font-family:'IOPET Label',var(--font-display);font-size:var(--fs-md);font-weight:700;margin-top:8px;line-height:1.2;white-space:nowrap;letter-spacing:var(--ls-2xl)}   /* 3.120.0 (the owner, Brilliant's bar) the subjects in English, bold and close-set, in Inter */
 .subj.on .subj-t{color:var(--ink);font-weight:700}
 .subj.soon .subj-ico .chi{opacity:.45;filter:grayscale(.85)}
@@ -3262,7 +3263,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.129.0',
+  VERSION: '3.130.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
