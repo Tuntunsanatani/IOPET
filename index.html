@@ -1786,7 +1786,7 @@ a.link{text-decoration:none}
    the screen — then another gap, then the chapters, each with space around it */
 .subj-row:after{content:'';flex:none;width:8px}
 .subj-row{position:sticky;top:0;z-index:5;margin-top:-24px;padding-top:4px;padding-bottom:28px;background:var(--bg);box-shadow:0 6px 10px -4px var(--shadow)}   /* 3.115.0 (the owner, Brilliant's courses bar) pinned on top, a hairline under it. 3.116.0 (the owner) Brilliant's sizes, measured: tiles 92x60, 12 apart, corners 12, icon 30, names 16 px 12 under the tile; a soft edge under the hairline */
-.screen[data-screen="topics"]{background:linear-gradient(var(--done-bg) 124px,var(--bg) 356px) no-repeat,var(--bg)}   /* 3.116.0 (the owner) the subject's colour glows under the bar and fades down; it stays put while the panels scroll over it */
+.screen[data-screen="topics"]{background:linear-gradient(var(--done-bg) 196px,var(--bg) 266px) no-repeat,var(--bg)}   /* 3.126.0 (the owner, Brilliant measured) the glow full under the bar for about 55 px, gone about 100 px down, so it never spreads over the panels; 3.116.0 (the owner) the subject's colour glows under the bar and fades down; it stays put while the panels scroll over it */
 .screen[data-screen="topics"] .bg-topics{background:transparent}
 .subj-ind{position:absolute;left:0;bottom:0;width:0;height:4px;border-radius:var(--r-pill) var(--r-pill) 0 0;background:var(--primary);pointer-events:none;transition:transform var(--t-fade) var(--ease-swift),width var(--t-fade) var(--ease-swift)}   /* the line under the subject you are in */
 .calm .subj-ind{transition:none}
@@ -3260,7 +3260,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.125.0',
+  VERSION: '3.126.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
