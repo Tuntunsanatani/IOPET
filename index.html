@@ -1860,7 +1860,7 @@ a.link{text-decoration:none}
 .path .k-locked .topic-info,.path .k-soon .topic-info{opacity:1}   /* the same words; its lock and faded picture say it */
 .path .k-active,.path .k-revise{background:var(--path-on)}   /* the chapter on the go, less bright in the dark */   /* 3.112.0 (the owner) the path's line sharp again, no blur: 3 px (below) */
 .path:before{width:3px;margin-left:-1.5px}   /* 3.86.0 (the owner, Brilliant's measured) the path's line a little bolder, 3 px; the same colour */
-.path .ch-panel{box-shadow:var(--edge-in);transition:background-color var(--t-press) var(--ease-swift),transform var(--t-press) var(--ease-swift),border-bottom-width var(--t-press) var(--ease-swift),margin-bottom var(--t-press) var(--ease-swift)}   /* 3.86.0 Brilliant's lip: a thin border all round and a 4 px lip below in the border's colour says it can be pressed */
+.path .ch-panel{box-shadow:var(--edge-in);transition:background-color var(--t-press) var(--ease-swift)}   /* 3.127.0 (the owner, Brilliant recorded) the press itself is instant, every part in the same frame, so nothing below can wobble */   /* 3.86.0 Brilliant's lip: a thin border all round and a 4 px lip below in the border's colour says it can be pressed */
 .path .k-active,.path .k-revise{box-shadow:inset 0 0 0 .34px var(--done-line)}
 .path .k-done{box-shadow:inset 0 0 0 .34px var(--primary)}
 .path .ch-panel:not(.k-locked):not(.k-soon):active,.path .ch-panel.press{transform:translateY(4px);box-shadow:var(--edge-in)}   /* the press: the panel goes down over its lip, and its bottom stays where it was */
@@ -1875,7 +1875,8 @@ a.link{text-decoration:none}
 .path .k-done:not(.k-locked):not(.k-soon):active,.path .k-done.press{box-shadow:inset 0 0 0 .34px var(--primary)}
 .path .ch-panel{min-height:108px;margin-top:20px !important;border-bottom-width:5.5px;border-radius:var(--r-btn) / var(--r-btn) var(--r-btn) calc(var(--r-btn) + 4px) calc(var(--r-btn) + 4px)}   /* 3.122.0 (the owner, his zoom) the lip is the panel's own border, 5.5 px at the foot: the thin side line grows into it smoothly round a true circle inside (16 x 20 outside, 14.5 inside), no step where they meet; the panel 4 px taller and 4 px less apart, so it looks as before */
 .path .ch-panel:first-child{margin-top:0 !important}
-.path .ch-panel:not(.k-locked):not(.k-soon):active,.path .ch-panel.press{border-bottom-width:1.5px;margin-bottom:4px}   /* the press: down 4 px over its lip; the panels below stay where they are */
+.path .ch-panel:not(.k-locked):not(.k-soon):active,.path .ch-panel.press{border-bottom-width:1.5px;min-height:104px}   /* 3.127.0 (the owner, his recording against Brilliant) the press: down 4 px over its lip, the panel exactly 4 px shorter whatever its words */
+.path .ch-panel:not(.k-locked):not(.k-soon):active+.ch-panel,.path .ch-panel.press+.ch-panel{margin-top:24px !important}   /* and the next panel's gap 4 px wider, so nothing below moves (a margin on the pressed one collapsed into this gap) */
 /* 3.113.0 (the owner, his drawing) a locked chapter: its own picture gives way to a lock as big as a picture (56 px), the keyhole and the
    ring's inside cut through to the panel; in the panel's line colour, almost lost in it. Two orange stripes run across it every second. */
 .lk-big{display:block;width:56px;height:56px;pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M8.5 11.5V8.5a5.5 5.5 0 0 1 11 0v3' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3Cpath fill-rule='evenodd' d='M6 11h16a1.5 1.5 0 0 1 1.5 1.5V22a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4v-9.5A1.5 1.5 0 0 1 6 11zM14 16.2a2 2 0 0 1 1 3.73V22.5h-2v-2.57A2 2 0 0 1 14 16.2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M8.5 11.5V8.5a5.5 5.5 0 0 1 11 0v3' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3Cpath fill-rule='evenodd' d='M6 11h16a1.5 1.5 0 0 1 1.5 1.5V22a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4v-9.5A1.5 1.5 0 0 1 6 11zM14 16.2a2 2 0 0 1 1 3.73V22.5h-2v-2.57A2 2 0 0 1 14 16.2z'/%3E%3C/svg%3E") center/contain no-repeat;background:linear-gradient(110deg,var(--pn-line) 0 38%,var(--primary) 42%,var(--pn-line) 46%,var(--pn-line) 50%,var(--primary) 53%,var(--pn-line) 57%) 0 0/300% 100% no-repeat,var(--pn-line);animation:lk-sh 1s linear infinite}
@@ -3260,7 +3261,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.126.0',
+  VERSION: '3.127.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
