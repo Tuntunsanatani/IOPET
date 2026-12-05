@@ -1289,9 +1289,10 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .mh-art{flex:none;margin:0 -8px 0 12px}
 .mh-art .chi{width:96px;height:96px}
 .mh-kick{display:flex;align-items:center;font-size:var(--fs-cap);font-weight:700;color:var(--ink3);letter-spacing:var(--ls-cap);text-transform:uppercase}
-.mh-title{font-size:var(--fs-2xl);font-weight:700;line-height:1.25;letter-spacing:var(--ls-2xl);margin-top:16px}
+.mh-title{font-size:var(--fs-xl);font-weight:700;line-height:1.25;letter-spacing:var(--ls-2xl);margin-top:16px}
 .mh-title[lang=hi]{font-weight:600}   /* 3.117.0 (the owner) the subject's Hindi name a little slimmer */
 .mh-desc{font-size:var(--fs-md);color:var(--ink3);line-height:1.45;margin-top:4px;letter-spacing:var(--ls-btn)}   /* 3.117.0 (the owner) 4 px closer to the name, its letters a little apart to read easily */
+.mh-desc{text-transform:uppercase;font-family:'IOPET Label',var(--font-display);font-weight:800;opacity:.8;font-size:var(--fs-cap);letter-spacing:var(--ls-cap)}   /* 3.129.0 (the owner, Brilliant measured) the English name in small spaced capitals, as on the panels; the subject's name 20 px, the bar's names 15 px */
 .mh-pill{position:relative;display:inline-flex;align-items:center;min-height:26px;padding:0 12px;border:0;border-radius:var(--r-pill);background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge),0 2px 10px var(--glass-sh);color:var(--primary-ink);font:inherit;letter-spacing:inherit;text-transform:inherit}   /* 3.116.0 (the owner) NMMS BIHAR is the button to how the tests work. 3.119.0 (the owner) slimmer (26), in glass: see-through, the page blurred behind it, a bright top edge */
 .mh-pill:before{content:'';position:absolute;top:-9px;right:-6px;bottom:-9px;left:-6px}   /* 44 px to touch */
 .mh-pill:active{opacity:.7}
@@ -1310,7 +1311,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .subj{flex:none;width:92px;margin-right:12px;display:flex;flex-direction:column;align-items:center;padding:0;background:none;border:0;color:var(--ink)}
 .subj-ico{position:relative;width:92px;height:60px;border-radius:var(--r-md);border:var(--bw-edge) solid var(--edge);background:var(--surface);display:flex;align-items:center;justify-content:center;box-shadow:var(--edge-in)}
 .subj.on .subj-ico{border-color:var(--done-line);background:var(--done-bg);box-shadow:inset 0 0 0 .34px var(--done-line)}
-.subj-t{font-family:'IOPET Label',var(--font-display);font-size:var(--fs-in);font-weight:700;margin-top:8px;line-height:1.2;white-space:nowrap;letter-spacing:var(--ls-2xl)}   /* 3.120.0 (the owner, Brilliant's bar) the subjects in English, bold and close-set, in Inter */
+.subj-t{font-family:'IOPET Label',var(--font-display);font-size:var(--fs-md);font-weight:700;margin-top:8px;line-height:1.2;white-space:nowrap;letter-spacing:var(--ls-2xl)}   /* 3.120.0 (the owner, Brilliant's bar) the subjects in English, bold and close-set, in Inter */
 .subj.on .subj-t{color:var(--ink);font-weight:700}
 .subj.soon .subj-ico .chi{opacity:.45;filter:grayscale(.85)}
 .subj.soon .subj-t{color:var(--ink3)}
@@ -1781,7 +1782,7 @@ a.link{text-decoration:none}
 .path .k-soon{background:var(--pn)}   /* opaque, so the path's line stays behind it */
 .path .k-locked .chp-ic,.path .k-locked .topic-info,.path .k-soon .chp-ic,.path .k-soon .topic-info{opacity:.45}
 .path .k-locked .chp-ic .chi,.path .k-soon .chp-ic .chi{filter:grayscale(.7)}
-@media (max-width:370px){.chp-ic{width:64px;height:64px;margin-right:16px}.chp-ic .chi{width:64px;height:64px}.path .ch-panel{padding:20px}.mh-art .chi{width:80px;height:80px}.mh-title{font-size:var(--fs-2xl);letter-spacing:var(--ls-2xl)}}
+@media (max-width:370px){.chp-ic{width:64px;height:64px;margin-right:16px}.chp-ic .chi{width:64px;height:64px}.path .ch-panel{padding:20px}.mh-art .chi{width:80px;height:80px}.mh-title{font-size:var(--fs-xl);letter-spacing:var(--ls-2xl)}}
 /* 3.9.1 room to breathe: the subject tiles on top, then a wide gap — the subject's name and its line sit just above the middle of
    the screen — then another gap, then the chapters, each with space around it */
 .subj-row:after{content:'';flex:none;width:8px}
@@ -3261,7 +3262,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.128.0',
+  VERSION: '3.129.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
