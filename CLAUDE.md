@@ -22,6 +22,15 @@
   by itself (3.33.4). When the owner reports a bug that is already fixed, first check which version the phone is running
   (shown at the bottom of the You tab).
 
+## One rule, every course (the owner, 5 Dec 2026)
+- A feature is built once and works the same in every course: the same look, the same motion, the same conditions. A rule or fix
+  made for one course (NMMS) is made for all (NEET and every one added later), and only the content (names, pictures, words) differs.
+- Where two pages do the same job (the Topics panels of a course with Marks, and of one without), they must share one builder, or
+  the fix goes into both. Before a change is finished, open it in every course, not only the one you started from.
+- Language is the one allowed difference: Hindi text may be handled apart from English (its own weight, size, spacing).
+- `.github/scripts/check.js` ("every course alike") opens each course as a guest and measures the same things in both, with motion
+  on and off; a new course goes into COURSES there. Add a line there for every new feature that appears in more than one course.
+
 ## The identity is followed strictly
 - `DESIGN.md` is the source of truth for how IOPET looks, reads and moves. Follow it as rules in every update.
 - Add nothing new to the look on your own (colours, type, buttons, motion, icons, words). An update does what was asked

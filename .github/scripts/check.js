@@ -554,6 +554,42 @@ const server = http.createServer((req, res) => {
     if (errs.length) bad(theme + ': errors in the page:\n      ' + errs.join('\n      ')); else if (go) ok(theme + ': no script errors');
     await ctx.close();
   }
+
+  /* 3.140.0 ONE RULE, EVERY COURSE (the owner, 5 Dec 2026; CLAUDE.md). A feature is built once and works the same in every course:
+     the owner found a locked panel's lock still in NEET and the Why? mark not swinging, because each course's page was written apart.
+     Here each course is opened as a guest and the same things are measured in both: the locked panel's lock runs its stripes in
+     orange (not inside a grey box), the ? by the result swings until its reason is read; and with "Reduce animations" on, both stand
+     still in both. A course added later is added to COURSES and must pass the same. */
+  const COURSES = [['nmms', ['x', 'x-nmms', 'x-nmms-hi']], ['neet', ['x', 'x-neet']]];
+  for (const reduce of [false, true]) for (const [cname, path3] of COURSES) {
+    const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, serviceWorkers: 'block', reducedMotion: reduce ? 'reduce' : 'no-preference' });
+    const page = await ctx.newPage(), label = 'every course alike: ' + cname + (reduce ? ', motion reduced' : '');
+    try {
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
+      await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
+      for (const id of path3) { await page.locator('[data-act=course-open][data-id=' + id + ']').first().click({ timeout: 8000 }); await page.waitForTimeout(900); }
+      await page.locator('[data-act=tab][data-tab=topics]').first().click(); await page.waitForTimeout(1300);
+      // 1. a locked panel's lock: its picture box is not the grey emoji box, and its two orange stripes run (or stand still when reduced)
+      const lk = await page.evaluate(() => { const l = document.querySelector('.path .k-locked .lk-big'); if (!l) return null; const ic = l.closest('.chp-ic'), a = getComputedStyle(l).backgroundPosition;
+        return { grey: getComputedStyle(ic).filter !== 'none' || ic.classList.contains('chp-emo'), a: a, anim: getComputedStyle(l).animationName }; });
+      if (!lk) throw new Error('no locked panel to measure');
+      await page.waitForTimeout(260);
+      const lk2 = await page.evaluate(() => getComputedStyle(document.querySelector('.path .k-locked .lk-big')).backgroundPosition);
+      if (lk.grey) throw new Error("the locked panel's lock sits in the grey emoji box: its orange stripes go grey");
+      if (!reduce && (lk.anim !== 'lk-sh' || lk2 === lk.a)) throw new Error("the lock's stripes do not run (animation " + lk.anim + ')');
+      if (reduce && lk.anim !== 'none') throw new Error('with motion reduced the lock must stand still, it runs ' + lk.anim);
+      // 2. the ? by a result: skip the first question and watch it
+      await page.locator(cname === 'neet' ? '[data-act=start]' : '[data-act=chapter]').first().click(); await page.waitForTimeout(1500);
+      for (let g = 0; g < 3 && !(await page.locator('[data-act=skip]').count()); g++) { await page.locator('[data-act=start-smart], [data-act=start]').first().click(); await page.waitForTimeout(1500); }
+      await page.locator('[data-act=skip]').first().click(); await page.waitForTimeout(1500);
+      const seen = new Set(); for (let i = 0; i < 16; i++) { seen.add(await page.evaluate(() => { const w = document.querySelector('.qr-why.hint'); return w ? getComputedStyle(w).transform : 'none-element'; })); await page.waitForTimeout(150); }
+      if (seen.has('none-element')) throw new Error('the ? by the result is missing or not calling (no .hint)');
+      if (!reduce && seen.size < 3) throw new Error('the ? by the result does not swing (' + seen.size + ' look(s) in 2.4 s)');
+      if (reduce && seen.size > 1) throw new Error('with motion reduced the ? must stand still, it moved');
+      ok(label);
+    } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
+    await ctx.close();
+  }
   await browser.close(); server.close();
   console.log(failed ? '\n' + failed + ' check(s) failed' : '\nall checks passed');
   process.exit(failed ? 1 : 0);
