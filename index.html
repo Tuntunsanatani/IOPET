@@ -1856,7 +1856,7 @@ a.link{text-decoration:none}
 .path .ch-en{font-weight:700;letter-spacing:var(--ls-xs)}
 .path .ch-name{margin-top:5px}   /* the Hindi name with room to breathe under it (Devanagari reads closer than Latin); 3.111.0 (the owner) 8 px, the pair less crowded */
 .path .ch-panel:not(.pack-panel) .ch-en{color:var(--ink);opacity:.25}   /* 3.135.0 (the owner) the English name back, in the Hindi name's ink at a quarter of its strength (75 % less contrast); the Mock papers panel keeps its label */
-.path .ch-panel .ch-name{font-size:var(--fs-sm)}.path .ch-panel .ch-en,.path .ch-panel.pack-panel .ch-name{font-size:var(--fs-cap)}.path .k-done .ch-name{font-weight:600}   /* 3.136.0 (the owner) the panel's words 20 % smaller, in the same place; a passed chapter's Hindi name as bold as any other (its tick and coloured line already say it is done) */
+.path .ch-panel .ch-name{font-size:var(--fs-md)}.path .ch-panel .ch-en,.path .ch-panel.pack-panel .ch-name{font-size:var(--fs-xs)}.path .k-done .ch-name{font-weight:600}   /* 3.136.0 (the owner) the panel's words 10 % smaller (3.137.0; 20 % in 3.136.0 read too small), in the same place; a passed chapter's Hindi name as bold as any other (its tick and coloured line already say it is done) */
 .path .ch-prog{margin-top:12px;padding-top:12px}   /* 3.111.0 the bar 24 px under the name, centred with the words */
 .path .ch-en{text-transform:none;font-size:var(--fs-md);letter-spacing:var(--ls-lg)}   /* 3.133.0 (the owner, 5 Dec 2026) back to Title Case, 15 px, as big to the eye as the Hindi under it, its letters as close as the Hindi's, Inter 700 as before 3.124.0 (800 read too bold at 15 px); was 3.123.0 (the owner, 4 Dec 2026, option 2) capitals again, 20 % smaller (12) with air between the letters: a small label over the Hindi name */   /* 3.93.0 (the owner) the English label in capitals, a pair with the Hindi name under it */
 .path .ch-prog{margin-bottom:0}
@@ -3267,7 +3267,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.136.0',
+  VERSION: '3.137.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
