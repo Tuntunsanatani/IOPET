@@ -3267,7 +3267,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.139.0',
+  VERSION: '3.139.1',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -5904,7 +5904,7 @@ SCREENS.topics = function () {
     
     return '<button type="button" class="topic-row ch-card ch-panel k-' + k + (lk ? ' locked' : '') + '" data-act="' + (lk ? 'locked' : 'start') + '" data-topic="' + t.id + '"' +
       ' aria-label="' + esc(t.name) + (k === 'done' ? ', mastered' : lk ? ', locked' : st.attempted ? ', ' + st.pct + ' percent' : '') + '">' +
-      '<span class="chp-ic chp-emo" aria-hidden="true">' + (k === 'locked' ? '<span class="lk-big"></span>' : t.emoji) + '</span><span class="topic-info"><span class="ch-en">' + esc(enTitle(t.subject)).replace(/ (\d+)$/, '&nbsp;$1') + '</span>' +
+      '<span class="chp-ic' + (k === 'locked' ? '' : ' chp-emo') + '" aria-hidden="true">' + (k === 'locked' ? '<span class="lk-big"></span>' : t.emoji) + '</span><span class="topic-info"><span class="ch-en">' + esc(enTitle(t.subject)).replace(/ (\d+)$/, '&nbsp;$1') + '</span>' +
       '<span class="topic-row-name ch-name">' + esc(t.name) + '</span>' + bar + '</span>' + badge + '</button>';
   }).join('') + '</div>';
   return html + '</div>';
