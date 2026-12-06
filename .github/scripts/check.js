@@ -348,7 +348,7 @@ try {
         if (!js.includes("if (pos !== null) { act.classList.add('sel', 'sel-in'); sense('select'); }")) e.push('an option tapped on the Try-again sheet must be chosen at once');
         return e;
       } },
-    { what: 'the Topics path (every course): Brilliant-tall panels with a thin line and a 4 px lip, a press that goes down over the lip, one sharp 3 px line behind them, the English label in grey Inter bold, Title Case, over the Hindi name 12 px under it (3.121.0, the owner, 4 Dec 2026), the words in the panel\'s middle with the bar under them, a passed chapter faded with only a grey tick, a locked one built as the others', since: '3.84.0 to 3.95.1, 3.106.0', status: 'FINAL, the owner, 29 Nov 2026; on the go plain, passed warmed, locked black and white at the owner\'s request 3 Dec 2026; the order of the student\'s work (3.109.0) FINAL 3 Dec 2026; the words centred, 8 px apart, at the owner\'s request 3 Dec 2026 (3.111.0); the line sharp again (3.112.0); a locked chapter\'s picture is a big lock with running stripes (3.113.0), the mock papers\' panel too (3.114.0); the lip as the panel\'s own border, joined smoothly, a passed panel\'s line as thick as the others (3.122.0, FINAL, the owner, 4 Dec 2026); the English label in small spaced capitals, 8 px over the Hindi (3.123.0, the owner, 4 Dec 2026), Inter 800 at 80 % (3.124.0), 6 px over the Hindi (3.125.0); the glow under the bar short and full (3.126.0, FINAL, the owner, 5 Dec 2026); a press instant and nothing below moves (3.127.0); panels and subject tiles as Brilliant\'s, the header\'s words, the English name in Title Case (3.128.0 to 3.133.0, FINAL, the owner, 5 Dec 2026); the English name back, in the Hindi\'s ink at 25 % (3.135.0, the owner); the words 10 % smaller (3.137.0), a passed name as bold as the others (3.136.0, the owner); the words 12 px further from the picture, 28 px (3.138.0); 3.135.0 to 3.138.0 FINAL, the owner, 5 Dec 2026; the words 5 % bigger again, Hindi and English (3.139.0, the owner); every tick and every wrong cross drawn as Brilliant\'s, flat-cut ends and a sharp elbow (3.141.0 to 3.142.0, FINAL, the owner, 6 Dec 2026)',
+    { what: 'the Topics path (every course): Brilliant-tall panels with a thin line and a 4 px lip, a press that goes down over the lip, one sharp 3 px line behind them, the English label in grey Inter bold, Title Case, over the Hindi name 12 px under it (3.121.0, the owner, 4 Dec 2026), the words in the panel\'s middle with the bar under them, a passed chapter faded with only a grey tick, a locked one built as the others', since: '3.84.0 to 3.95.1, 3.106.0', status: 'FINAL, the owner, 29 Nov 2026; on the go plain, passed warmed, locked black and white at the owner\'s request 3 Dec 2026; the order of the student\'s work (3.109.0) FINAL 3 Dec 2026; the words centred, 8 px apart, at the owner\'s request 3 Dec 2026 (3.111.0); the line sharp again (3.112.0); a locked chapter\'s picture is a big lock with running stripes (3.113.0), the mock papers\' panel too (3.114.0); the lip as the panel\'s own border, joined smoothly, a passed panel\'s line as thick as the others (3.122.0, FINAL, the owner, 4 Dec 2026); the English label in small spaced capitals, 8 px over the Hindi (3.123.0, the owner, 4 Dec 2026), Inter 800 at 80 % (3.124.0), 6 px over the Hindi (3.125.0); the glow under the bar short and full (3.126.0, FINAL, the owner, 5 Dec 2026); a press instant and nothing below moves (3.127.0); panels and subject tiles as Brilliant\'s, the header\'s words, the English name in Title Case (3.128.0 to 3.133.0, FINAL, the owner, 5 Dec 2026); the English name back, in the Hindi\'s ink at 25 % (3.135.0, the owner); the words 10 % smaller (3.137.0), a passed name as bold as the others (3.136.0, the owner); the words 12 px further from the picture, 28 px (3.138.0); 3.135.0 to 3.138.0 FINAL, the owner, 5 Dec 2026; the words 5 % bigger again, Hindi and English (3.139.0, the owner); every tick and every wrong cross drawn as Brilliant\'s, flat-cut ends and a sharp elbow (3.141.0 to 3.142.0, FINAL, the owner, 6 Dec 2026; the bigger panel words, 3.139.0, FINAL, the owner, 6 Dec 2026)',
       test: () => {
         const e = [], inc = (sel, body) => { if (!rule(sel).includes(body)) e.push(sel + ' must hold ' + body); };
         inc('.path .ch-panel', 'min-height:104px'); inc('.path .ch-panel', 'border-width:2px'); inc('.mh-desc','text-transform:uppercase;font-family:\'IOPETLabel\',var(--font-display);font-weight:800;opacity:.8;font-size:var(--fs-cap);letter-spacing:var(--ls-cap)'); inc('.mh-title','font-size:var(--fs-xl)'); inc('.subj-t','font-size:var(--fs-sm)'); inc('.subj-ico','border-radius:var(--r-btn)'); inc('.subj.on .subj-ico','border-color:var(--primary);background:var(--path-done)'); if (/bw-ctl/.test(rule('.subj.on .subj-ico'))) e.push('the open subject\'s line is as thick as the others (3.132.0)'); inc('.phone.bar-top::after','display:none'); inc('.subj-ind','height:3px'); inc('.subj.soon .subj-ico','border-color:var(--off);box-shadow:inset000.34pxvar(--off)'); inc('.path .ch-panel', 'margin-top:24px!important;border-radius:var(--r-btn)');
@@ -592,6 +592,33 @@ const server = http.createServer((req, res) => {
       if (seen.has('none-element')) throw new Error('the ? by the result is missing or not calling (no .hint)');
       if (!reduce && seen.size < 3) throw new Error('the ? by the result does not swing (' + seen.size + ' look(s) in 2.4 s)');
       if (reduce && seen.size > 1) throw new Error('with motion reduced the ? must stand still, it moved');
+      ok(label);
+    } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
+    await ctx.close();
+  }
+  /* 3.145.3 a group's rows touch (the owner): a gap between two rows of a .menu-group showed the group's own edge as a step on its left
+     and right. Every group on the You tab and the pages behind it, in each course, at 320 and 412 px: no gap above, between or below. */
+  for (const [cname, path3] of COURSES) for (const w of [320, 412]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 800 }, serviceWorkers: 'block' });
+    const page = await ctx.newPage(), label = 'a group\'s rows touch: ' + cname + ', ' + w + ' px';
+    try {
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
+      await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
+      for (const id of path3) { await page.locator('[data-act=course-open][data-id=' + id + ']').first().click({ timeout: 8000 }); await page.waitForTimeout(900); }
+      const gaps = () => page.evaluate(() => { const o = []; document.querySelectorAll('.menu-group').forEach(g => { const gr = g.getBoundingClientRect(), bw = parseFloat(getComputedStyle(g).borderTopWidth); let y = gr.top + bw;
+        for (const e of g.children) { const r = e.getBoundingClientRect(); if (Math.abs(r.top - y) > 0.5) o.push('.' + e.className.split(' ')[0] + ' ' + (r.top - y).toFixed(1) + ' px'); y = r.bottom; }
+        if (Math.abs(gr.bottom - bw - y) > 0.5) o.push('below the last row ' + (gr.bottom - bw - y).toFixed(1) + ' px'); }); return o; });
+      const found = [];
+      await page.locator('[data-act=tab][data-tab=profile]').first().click(); await page.waitForTimeout(1200);
+      for (const x of await gaps()) found.push('You: ' + x);
+      for (const to of ['account', 'notifications', 'settings', 'help']) {
+        if (!(await page.locator('[data-act=go][data-to=settings]').count())) { await page.goBack().catch(() => {}); await page.waitForTimeout(800); }
+        if (!(await page.locator('[data-act=go][data-to=settings]').count())) { await page.locator('[data-act=tab][data-tab=profile]').first().click({ timeout: 5000 }); await page.waitForTimeout(900); }
+        const b = page.locator('[data-act=go][data-to=' + to + ']'); if (!(await b.count())) throw new Error('no ' + to + ' row on the You tab');
+        await b.first().click(); await page.waitForTimeout(900);
+        for (const x of await gaps()) found.push(to + ': ' + x);
+      }
+      if (found.length) throw new Error('gaps in a group: ' + found.slice(0, 4).join('; '));
       ok(label);
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();

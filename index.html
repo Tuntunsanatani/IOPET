@@ -1044,6 +1044,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .menu-group>*+*{border-top:var(--bw) solid var(--line) !important}
 .menu-group>.card{padding:12px 16px}   /* 3.24.0 a control in a group keeps the rows' edges */
 .menu-item{display:flex;align-items:center;width:100%;min-height:64px;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-md);padding:12px 16px;margin-top:8px !important;text-align:left}
+.menu-group>.menu-item,.menu-group>.toggle-row{margin-top:0 !important;min-height:72px;padding-top:16px;padding-bottom:16px}.menu-group>.faq-item{margin-top:0 !important;padding:4px 0}   /* 3.145.3 a row in a group has no gap above it (the 8 px gap showed the group's edge as a step, the owner); the 8 px goes inside the row, half above and half below, so the rows stay where they were */
 .menu-item:active{background:var(--surface-2)}
 .menu-ico{flex:none;width:36px;height:36px;border-radius:50%;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:18px;margin-right:12px;color:var(--ink2)}
 .menu-lbl{flex:1;min-width:0;font-size:var(--fs-md);font-weight:600;letter-spacing:var(--ls-md)}
@@ -3269,7 +3270,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.145.1',
+  VERSION: '3.145.3',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
