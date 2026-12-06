@@ -158,7 +158,7 @@ try {
         const e = [];
         if (rule('.qz .opt-btn.correct .opt-mk') !== 'background:var(--right-opt);color:var(--bg)') e.push('.qz .opt-btn.correct .opt-mk must be exactly background:var(--right-opt);color:var(--bg) (the green of the right option\'s border)');
         if (!/(^|;)--bg:#141414(;|$)/.test(root) || !/(^|;)--bg:#FFFFFF(;|$)/.test(light)) e.push('--bg must be #141414 (dark) and #FFFFFF (light): the tick is black on the dark look, white on the light');
-        if (!rule('.qz .opt-mk').includes('width:24px;height:24px;border-radius:50%')) e.push('.qz .opt-mk must stay a 24 px circle');
+        if (!rule('.qz .opt-mk').includes('width:19px;height:19px;border-radius:50%')) e.push('.qz .opt-mk must stay a 19 px circle (3.144.0, the owner)');
         if (!rule('.qz .opt-mk .li').includes('width:14px;height:14px;stroke-width:3.2')) e.push('.qz .opt-mk .li must stay 14 px, stroke 3.2');
         if (!rule('.qz .opt-btn.ok-in .opt-mk,.qz .opt-btn.ok-show .opt-mk,.qz .opt-btn.shake .opt-mk,.qz .opt-btn.fade .opt-mk').includes('animation:q-mk-invar(--t-fade)var(--ease-std)var(--q-mark)backwards')) e.push('the marks must come in by q-mk-in (--t-fade, --ease-std, after --q-mark)');
         if (!/@keyframes q-mk-in\{from\{background-color:transparent\}\}/.test(html)) e.push('@keyframes q-mk-in must be from{background-color:transparent}: the tick at once, the disc fading in, nothing growing');
