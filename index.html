@@ -1553,7 +1553,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
   transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift),color var(--t-state) var(--ease-swift),opacity var(--t-fade) var(--ease-std)}
 .qz .opt-btn:active{transform:none}   /* 3.56.0 Brilliant's (the owner): a touch on an option changes its colours only; nothing moves (felt by the knock and the sound) */
 .qz .opts.grid.short .opt-btn{min-height:64px;font-weight:400}
-.qz .opt-mk{position:absolute;top:-8px;right:-8px;z-index:1;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.qz .opt-mk{position:absolute;top:-5.5px;right:-5.5px;z-index:1;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .qz .opt-mk .li{width:14px;height:14px;stroke-width:3.2}
 .qz .opt-btn.sel{border-color:var(--primary);background:var(--done-bg);box-shadow:inset 0 0 0 .34px var(--primary);color:var(--primary)}   /* the student's choice: the flame, its border and its words alike (3.56.0, Brilliant's, the owner) */
 .qz .opt-btn.sel-in{animation:q-sel var(--t-state) var(--ease-swift)}
@@ -1643,7 +1643,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
   font-size:var(--fs-xl);font-weight:700;color:var(--ink);touch-action:manipulation;transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift)}
 .gm-tile:active:not([aria-disabled="true"]){transform:translateY(2px);box-shadow:var(--edge-in)}
 .gm-tile.ghost{background:var(--fill-2);border-color:transparent;box-shadow:none}
-.gm-slot .gm-tile .opt-mk{top:-8px;right:-8px}
+.gm-slot .gm-tile .opt-mk{top:-5.5px;right:-5.5px}
 /* num: the answer, and the app's own keys */
 .gm-field{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 16px;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-md);
   font-size:var(--fs-xl);font-weight:600;line-height:1.2;transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift)}   /* 3.53.0 one step over the keys (it was 28 px) */
@@ -1665,8 +1665,10 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 /* checked: as an option speaks (§12.15) */
 .gm .ok{border-color:var(--right);background:var(--right-opt-bg);box-shadow:inset 0 0 0 .34px var(--right)}   /* 3.41.0 a game's right answer: the same family */
 .gm .bad{opacity:.4;border-color:var(--edge);background:var(--surface);box-shadow:var(--edge-in)}   /* 3.102.0 (the owner: one rule) a game's wrong piece speaks as a wrong option: faded, no red; the sheet says it */
-.qz.q-try .opt-btn.wrong,.qz.q-try .opt-btn.out,.qz.q-try .gm .bad{opacity:1;background:var(--surface);border-color:var(--try-sheet);box-shadow:inset 0 0 0 .34px var(--try-sheet);color:var(--ink)}   /* 3.103.0 (the owner) a first miss is one more chance, not a fault: the answer tried wears the Try-again sheet's own colour; only a last wrong answer turns grey with its cross */
-.qz.q-try .opt-btn.wrong .opt-mk,.qz.q-try .opt-btn.out .opt-mk,.qz.q-try .gm .bad .opt-mk{background:var(--try-sheet);color:var(--bg)}
+.qz.q-try .opt-btn.wrong.fade,.qz.q-try .gm .bad.shake{animation:q-try-out var(--t-fade) var(--ease-std) 1s backwards}   /* 3.143.0 (the owner) a first miss wears the Try-again sheet's colour as it is checked, then after 1 s fades to the grey of any wrong answer, so the next choice is made over a quiet page; drawn again (Try again tapped) it is grey at once. Options and games alike */
+.qz.q-try .opt-btn.wrong.fade .opt-mk,.qz.q-try .gm .bad.shake .opt-mk{animation:q-try-mk var(--t-fade) var(--ease-std) 1s backwards}
+@keyframes q-try-out{from{opacity:1;background:var(--surface);border-color:var(--try-sheet);box-shadow:inset 0 0 0 .34px var(--try-sheet);color:var(--ink)}}
+@keyframes q-try-mk{from{background:var(--try-sheet);color:var(--bg)}}
 .gm .ok-in{animation:gm-ok var(--t-fade) var(--ease-std) calc(var(--q-ans) + var(--i,0) * var(--q-step)) backwards}   /* the student's own answer: right, place by place */
 @keyframes gm-ok{from{border-color:var(--edge);background-color:var(--surface)}}   /* 3.56.0 colours only: the piece no longer swells (Brilliant's, the owner) */
 .gm-field.ok-in{animation:gm-ok-f var(--t-fade) var(--ease-std) var(--q-ans) backwards}
@@ -1802,8 +1804,8 @@ a.link{text-decoration:none}
 .path .pack-panel .ch-name{font-size:var(--fs-md)}   /* 3.119.0 (the owner) the Mock papers panel's words smaller (Latin reads bigger than Devanagari at one size) */
 .subj-row+.mat-hero{margin-top:48px}.subj-row~.path{margin-top:32px}   /* 3.118.0 (the owner, Brilliant side by side on one phone) the bar at the top, no line under it (its edge blurs), rounder tiles, a bigger picture, 54 px of empty space gone */
 .path .ch-panel{min-height:112px;padding:20px 24px;margin-top:16px !important;background:var(--pn);border-color:var(--pn-line)}
-.ch-badge.done{width:28px;height:28px;right:14px;top:14px;background:none;color:var(--done-line)}
-.ch-badge .seal{display:block;width:28px;height:28px}
+.ch-badge.done{width:22px;height:22px;right:17px;top:17px;background:none;color:var(--done-line)}
+.ch-badge .seal{display:block;width:22px;height:22px}   /* 3.144.0 the owner: the disc 21 % smaller, the same centre */
 /* 3.26.0 every mark of where a chapter stands (passed, locked, to come) sits in one place, the top right corner, clear of the names */
 .path .k-done .topic-info,.path .k-locked .topic-info,.path .k-soon .topic-info{padding-right:24px}
 /* 3.9.1 a tap on the bottom bar: the icon and the name brighten at once, then settle (not with "Reduce animations") */
@@ -3267,7 +3269,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.142.0',
+  VERSION: '3.144.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
