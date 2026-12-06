@@ -596,6 +596,33 @@ const server = http.createServer((req, res) => {
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
   }
+  /* 3.145.3 a group's rows touch (the owner): a gap between two rows of a .menu-group showed the group's own edge as a step on its left
+     and right. Every group on the You tab and the pages behind it, in each course, at 320 and 412 px: no gap above, between or below. */
+  for (const [cname, path3] of COURSES) for (const w of [320, 412]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 800 }, serviceWorkers: 'block' });
+    const page = await ctx.newPage(), label = 'a group\'s rows touch: ' + cname + ', ' + w + ' px';
+    try {
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
+      await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
+      for (const id of path3) { await page.locator('[data-act=course-open][data-id=' + id + ']').first().click({ timeout: 8000 }); await page.waitForTimeout(900); }
+      const gaps = () => page.evaluate(() => { const o = []; document.querySelectorAll('.menu-group').forEach(g => { const gr = g.getBoundingClientRect(), bw = parseFloat(getComputedStyle(g).borderTopWidth); let y = gr.top + bw;
+        for (const e of g.children) { const r = e.getBoundingClientRect(); if (Math.abs(r.top - y) > 0.5) o.push('.' + e.className.split(' ')[0] + ' ' + (r.top - y).toFixed(1) + ' px'); y = r.bottom; }
+        if (Math.abs(gr.bottom - bw - y) > 0.5) o.push('below the last row ' + (gr.bottom - bw - y).toFixed(1) + ' px'); }); return o; });
+      const found = [];
+      await page.locator('[data-act=tab][data-tab=profile]').first().click(); await page.waitForTimeout(1200);
+      for (const x of await gaps()) found.push('You: ' + x);
+      for (const to of ['account', 'notifications', 'settings', 'help']) {
+        if (!(await page.locator('[data-act=go][data-to=settings]').count())) { await page.goBack().catch(() => {}); await page.waitForTimeout(800); }
+        if (!(await page.locator('[data-act=go][data-to=settings]').count())) { await page.locator('[data-act=tab][data-tab=profile]').first().click({ timeout: 5000 }); await page.waitForTimeout(900); }
+        const b = page.locator('[data-act=go][data-to=' + to + ']'); if (!(await b.count())) throw new Error('no ' + to + ' row on the You tab');
+        await b.first().click(); await page.waitForTimeout(900);
+        for (const x of await gaps()) found.push(to + ': ' + x);
+      }
+      if (found.length) throw new Error('gaps in a group: ' + found.slice(0, 4).join('; '));
+      ok(label);
+    } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
+    await ctx.close();
+  }
   await browser.close(); server.close();
   console.log(failed ? '\n' + failed + ' check(s) failed' : '\nall checks passed');
   process.exit(failed ? 1 : 0);
