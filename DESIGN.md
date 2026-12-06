@@ -266,6 +266,8 @@ Dark and light are the same design. Neither is made from the other by turning co
   uses, so buttons read as "default". Plus Jakarta Sans is geometric, has a tall x-height and tabular figures. Its English
   is drawn one step heavier than the CSS weight asks (400 → its 500, 600 → 600, 700 → its 800): its own 400 is thin on a
   cheap screen in the sun, and its 700 looked light beside the Hindi. The Hindi stays Noto Sans Devanagari 400/600/700.
+- 3.145.0 (the owner, 6 Dec 2026): every Hindi letter in Tiro Devanagari Hindi (`tiro-hi.woff2`), one weight (Regular) for every
+  weight, sizes and places unchanged; to be judged on the phone.
 - 3.38.3: one more Hindi file, `noto-hi-450.woff2`, for the question's words (`--fw-q`). It is the 450 instance of the
   very font the other three come from (Google's Noto Sans 2.015, its Devanagari part): drawn at 400 and 600 from that same
   source, it matches IOPET's own two files pixel for pixel, so the 450 is the same design, one quarter of the way to 600.

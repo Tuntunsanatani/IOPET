@@ -1,7 +1,8 @@
-The fonts of IOPET (pjs-*.woff2: Plus Jakarta Sans, Latin; noto-hi-*.woff2: Noto Sans Devanagari; inter-700.woff2: Inter, Latin, the subjects' bar) are all under the
+The fonts of IOPET (pjs-*.woff2: Plus Jakarta Sans, Latin; tiro-hi.woff2: Tiro Devanagari Hindi; noto-hi-*.woff2: Noto Sans Devanagari, kept, not in use; inter-700.woff2: Inter, Latin, the subjects' bar) are all under the
 SIL Open Font License 1.1, below.
 
 Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans)
+Copyright 2022 The Tiro Devanagari Hindi Project Authors (https://github.com/TiroTypeworks/Indigenous)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
 Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
 
