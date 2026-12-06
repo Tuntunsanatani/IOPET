@@ -135,7 +135,7 @@ try {
         if (!/(^|;)--ink-x:#5C5C5C(;|$)/.test(root) || !/(^|;)--ink-x:#A3A3A3(;|$)/.test(light)) e.push('--ink-x must be #5C5C5C (dark) and #A3A3A3 (light)');
         return e;
       } },
-    { what: 'the question\'s words at 450 (--fw-q), its Hindi in Tiro Devanagari Hindi (tiro-hi, one weight; 3.145.0, the owner, 6 Dec 2026)', since: '3.38.3', status: 'FINAL, the owner, 19 Nov 2026; the Hindi font changed at the owner\'s request, 6 Dec 2026',
+    { what: 'the question\'s words at 450 (--fw-q), its Hindi in Tiro Devanagari Hindi (tiro-hi, one weight; 3.145.0, the owner, 6 Dec 2026)', since: '3.38.3', status: 'FINAL, the owner, 19 Nov 2026; Tiro Devanagari Hindi (3.145.0) FINAL, the owner, 6 Dec 2026',
       test: () => {
         const e = [], js = scripts.join('\n'), sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
         if (!/(^|;)--fw-q:450(;|$)/.test(root)) e.push(':root must hold --fw-q:450');
