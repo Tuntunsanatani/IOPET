@@ -666,7 +666,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .ring-t{stroke:var(--mark-off)}
 .ring-v{stroke:var(--primary);stroke-linecap:round}
 .ring.done .ring-v{stroke:var(--good)}
-.ring-k{fill:none;stroke:var(--good);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ring-k{fill:none;stroke:var(--good);stroke-width:3;stroke-linecap:butt;stroke-linejoin:miter}
 @media (max-width:370px){.hero-art .chi{width:84px;height:84px}.hero-name{font-size:var(--fs-xl);letter-spacing:var(--ls-xl)}}
 .section-head{display:flex;align-items:center;justify-content:space-between;margin-top:16px !important}
 .section-head-title{font-size:var(--fs-xs);font-weight:700;letter-spacing:var(--ls-cap)}
@@ -3267,7 +3267,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.141.0',
+  VERSION: '3.142.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -5868,7 +5868,7 @@ function goalRing(n, goal) {
   var r = 19, c = 2 * Math.PI * r, f = Math.min(1, goal > 0 ? n / goal : 0);
   return '<svg class="ring' + (f >= 1 ? ' done' : '') + '" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true"><circle cx="22" cy="22" r="' + r + '" class="ring-t"/>' +
     '<circle cx="22" cy="22" r="' + r + '" class="ring-v" stroke-dasharray="' + c.toFixed(1) + '" stroke-dashoffset="' + (c * (1 - f)).toFixed(1) + '" transform="rotate(-90 22 22)"/>' +
-    (f >= 1 ? '<path d="M15.5 22.5l4.5 4.5 8.5-9" class="ring-k"/>' : '') + '</svg>';
+    (f >= 1 ? '<path d="M14.44 21.44L20 27L29.53 16.91" class="ring-k"/>' : '') + '</svg>';
 }
 SCREENS.home = function () {
   var u = user, tk = todayKey(), st = liveStreak(u), done = setsToday(u) > 0, html, t, wxp = 0, i;
@@ -5939,7 +5939,8 @@ var LI_PATHS = {
   chev: '<path d="M9.5 6l6 6-6 6"/>',
   back: '<path d="M14.5 6l-6 6 6 6"/>',
   arrow: '<path d="M12 6l-6 6 6 6M6 12h12"/>',                          /* 3.37.0 Back (the owner): an arrow in the X's own 12 x 12 box, its arms the X's half-strokes */
-  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  check: '<path d="M4.15 11.65L9.5 17L19.85 6.65" stroke-linecap="butt" stroke-linejoin="miter"/>',   /* 3.142.0 (the owner) every tick as Brilliant's: flat-cut ends, a sharp elbow (the ends reach as far as the round ones did) */
+  wrong: '<path d="M5.15 5.15L18.85 18.85M18.85 5.15L5.15 18.85" stroke-linecap="butt" stroke-linejoin="miter"/>',   /* 3.142.0 (the owner) a wrong answer's cross, cut as sharp as the tick */
   del: '<path d="M9.5 5.5H20v13H9.5L3.5 12z"/><path d="M11.75 9.75l4.5 4.5M16.25 9.75l-4.5 4.5"/>',   /* 3.33.0 delete a digit (the number game); 3.61.0 the cross in the key's optical middle (the owner: it sat to the right) */
   grip: '<path d="M9 6.5v.01M15 6.5v.01M9 12v.01M15 12v.01M9 17.5v.01M15 17.5v.01"/>',   /* 3.33.0 a card that can be moved */
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
@@ -5989,7 +5990,7 @@ function li(name, size, cls) {
 /* a status mark is solid (the locked chapter's lock, the passed tick); a thing to tap is a line icon (li). 3.29.0 the pack's lock is
    the same drawing as the locked chapter's (.lock-mid) */
 var LOCK_SVG = '<svg viewBox="0 0 24 26" width="16" height="17" aria-hidden="true"><path d="M6.6 11.2V8.1a5.4 5.4 0 0 1 10.8 0v3.1" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/><rect x="3.4" y="10.4" width="17.2" height="13.6" rx="3.4" fill="currentColor"/></svg>';
-var CHECK_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var CHECK_SVG = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M3.85 11.35L9.5 17L20.15 6.35" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="butt" stroke-linejoin="miter"/></svg>';
 /* the bar under a Mark (3.7.0): the way to the pass — its end IS the pass, a small flag marks it, and the count sits after it */
 var FLAG_SVG = '<svg viewBox="0 0 12 14" width="11" height="13" aria-hidden="true"><path d="M2 13V1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M2.6 1.6h7.6l-2 2.9 2 2.9H2.6z" fill="currentColor"/></svg>';
 function passBar(u, t) {   /* 3.44.0 never more than the pass (20/16 was shown): a pass reached reads full, need/need */
@@ -6392,13 +6393,13 @@ SCREENS.practice = function () {
   it.order.forEach(function (orig, pos) {
     var cls = 'opt-btn', mk = '', out = it.retry && orig === it.pick, dis = !ask || out;
     if (stage === 'miss') {                           // the first wrong answer: it shakes and fades; the right one is not shown yet
-      if (orig === it.pick) { cls += fresh ? ' wrong fade' : ' out'; mk = li('close', 14); }
+      if (orig === it.pick) { cls += fresh ? ' wrong fade' : ' out'; mk = li('wrong', 14); }
     } else if (ask) {
-      if (out) { cls += ' out'; mk = li('close', 14); }
+      if (out) { cls += ' out'; mk = li('wrong', 14); }
       else if (pos === sel) cls += ' sel' + (S.selIn === pos ? ' sel-in' : '');
     } else if (orig === q.a) { cls += ' correct' + (fresh ? (orig === latest ? ' ok-in' : ' ok-show') : ''); mk = li('check', 15); }
-    else if (out) { cls += ' out'; mk = li('close', 14); }
-    else if (orig === latest) { cls += ' wrong' + (fresh ? ' shake' : ''); mk = li('close', 14); }
+    else if (out) { cls += ' out'; mk = li('wrong', 14); }
+    else if (orig === latest) { cls += ' wrong' + (fresh ? ' shake' : ''); mk = li('wrong', 14); }
     else cls += ' dim' + (fresh ? ' dim-in' : '');
     html += '<button class="' + cls + '" data-act="pick" data-i="' + pos + '"' + (dis ? ' aria-disabled="true"' : ' aria-pressed="' + (pos === sel) + '"') +   // 3.40.2 not "disabled": a tap on a disabled button is never heard, and after "Not quite" a tap on an option is Try again (qTapAway)
       ' aria-label="Option ' + 'ABCD'.charAt(pos) + (out ? ', not this one' : '') + '">' + (mk ? '<span class="opt-mk" aria-hidden="true">' + mk + '</span>' : '') +
@@ -6656,8 +6657,8 @@ function peekHtml(k) {
     it.order.forEach(function (orig, pos) {
       var cls = 'opt-btn', mk = '', out = it.retry && orig === it.pick;
       if (orig === q.a) { cls += ' correct'; mk = li('check', 15); }
-      else if (out) { cls += ' out'; mk = li('close', 14); }
-      else if (orig === latest) { cls += ' wrong'; mk = li('close', 14); }
+      else if (out) { cls += ' out'; mk = li('wrong', 14); }
+      else if (orig === latest) { cls += ' wrong'; mk = li('wrong', 14); }
       else cls += ' dim';
       html += '<button class="' + cls + '" aria-disabled="true" aria-label="Option ' + 'ABCD'.charAt(pos) + (orig === q.a ? ', right' : orig === latest || out ? ', your answer' : '') + '">' +
         (mk ? '<span class="opt-mk" aria-hidden="true">' + mk + '</span>' : '') + '<span class="opt-txt">' + figHtml(q.o[orig]) + '</span></button>';
@@ -6870,7 +6871,7 @@ function gameHtml(it, stage, fresh) {
     if (ok) return ' ok' + (fresh && !it.lock[k] ? ' ok-in' : '');
     return gRight(it, k) ? ' ok' : ' bad' + (fresh ? ' shake' : '');
   }
-  function mark(c) { return / bad/.test(c) ? '<span class="opt-mk" aria-hidden="true">' + li('close', 14) + '</span>' : ''; }
+  function mark(c) { return / bad/.test(c) ? '<span class="opt-mk" aria-hidden="true">' + li('wrong', 14) + '</span>' : ''; }
   if (g.t === 'num') return gNumHtml(it, stage, fresh, ask, ok, shown, glow);
   if (g.t === 'order') {
     h = '<div class="gm gm-order' + (ask ? '' : ' over') + '">';
@@ -6914,7 +6915,7 @@ function gNumHtml(it, stage, fresh, ask, ok, shown, glow) {
       (c === 'del' ? ' aria-label="Delete"' : c === '-' ? ' aria-label="Minus"' : '') + '>' + (c === 'del' ? li('del', 26) : c === '-' ? '−' : c) + '</button>';
   });
   return '<div class="gm gm-num' + (ask ? '' : ' over') + '"><div class="' + cls + '" role="status" aria-label="' + (val ? 'Your answer: ' + esc(val) : 'Type the answer') +
-    (bad ? ', wrong' : / ok/.test(cls) ? ', right' : '') + '">' + (bad ? '<span class="opt-mk" aria-hidden="true">' + li('close', 14) + '</span>' : '') +
+    (bad ? ', wrong' : / ok/.test(cls) ? ', right' : '') + '">' + (bad ? '<span class="opt-mk" aria-hidden="true">' + li('wrong', 14) + '</span>' : '') +
     (was ? '<s class="gm-was num">' + esc(was) + '</s>' : '') + '<span class="gm-val num">' + esc(String(val || '').replace('-', '−')) + '</span>' +
     (ask ? '<i class="gm-caret" aria-hidden="true"></i>' : '') + '</div><div class="gm-keys">' + keys + '</div></div>';
 }
@@ -7129,7 +7130,7 @@ function afterCele() {
 /* REVIEW ANSWERS (3.13.0): one card per question — its number, a mark (green tick / red cross / grey skip) and the start of
    the question; a tap opens the whole question, the answers and the way to it in a sheet (‹ › go through the set). */
 function rvState(it) { return it.pick === -1 || it.pick === null ? 'skip' : it.pick === it.q.a ? 'ok' : 'bad'; }
-function rvIcon(st, size) { return li(st === 'ok' ? 'check' : st === 'bad' ? 'close' : 'chev', size || 15); }
+function rvIcon(st, size) { return li(st === 'ok' ? 'check' : st === 'bad' ? 'wrong' : 'chev', size || 15); }
 function rvText(x) { return String(x || '').replace(/\[\[[^\]]*\]\]/g, ' ').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim(); }
 /* What tells this card from the others: the start of the question — or, when the set has that same question line more
    than once (a whole chapter of "Which one is different?"), its options. */
@@ -7577,7 +7578,7 @@ SCREENS.account = function () {
       grp(menuRow('data-act="delete-ask"', '❌', 'Delete guest data', '', ' danger')) + '</div>';
   }
   html += '<div class="card"><div class="lbl">Signed in as</div><div class="acct-email">' + esc(a.email) + '</div>' +
-    '<div><span class="chip ' + (a.verified ? 'ok">✓ Email confirmed' : 'warn">Email not confirmed') + '</span></div>' +
+    '<div><span class="chip ' + (a.verified ? 'ok">' + li('check', 14) + ' Email confirmed' : 'warn">Email not confirmed') + '</span></div>' +
     (a.verified ? '' : '<button class="btn btn-primary" data-act="go" data-to="verify">Confirm email</button>') + '</div>' +
     '<div class="card"><div class="card-title">Cloud backup</div><div class="small muted" id="sync-line">' + esc(syncText()) + '</div>' +
     '<div class="small detail" id="sync-detail">' + esc(sync.err && sync.detail ? sync.detail : '') + '</div>' +
@@ -8321,7 +8322,7 @@ ACTIONS['sec-check'] = function () {
       idle();
       bad = out.filter(function (r) { return !r.ok; });
       html = '<div class="m-emoji">' + (bad.length ? '⚠️' : '🔐') + '</div><div class="m-title center">' + (bad.length ? 'Security check failed' : 'Your backup is locked to you') + '</div><div class="m-list">';
-      out.forEach(function (r) { html += '<div class="m-list-item"><b>' + (r.ok ? '✓ ' : '✗ ') + r.t + '</b>' + (r.ok ? '' : 'Server answered: ' + esc(r.st)) + '</div>'; });
+      out.forEach(function (r) { html += '<div class="m-list-item"><b>' + (r.ok ? li('check', 14) + ' ' : li('wrong', 14) + ' ') + r.t + '</b>' + (r.ok ? '' : 'Server answered: ' + esc(r.st)) + '</div>'; });
       html += '</div>' + (bad.length ? '<div class="m-text">' + (bad[0].st === 'offline' ? 'There is no internet connection. Try again when you are online.' : 'Take a screenshot of this and send it to the developer.') + '</div>' : '') +
         '<div class="m-actions"><button class="btn btn-primary" data-act="modal-close">OK</button></div>';
       showModal(html);
