@@ -376,11 +376,11 @@ try {
           if ((js.match(/pathOrder\(/g) || []).length < 3) e.push('both paths (a plan\'s chapters and a course\'s topics) must be ordered by pathOrder'); } inc('.path .k-locked .chp-ic .chi,.path .k-soon .chp-ic .chi', 'filter:grayscale(1)');
         return e;
       } },
-    { what: 'a wrong answer in two meanings, options and games alike: a first miss (one more chance) keeps its plain look with its border and its cross\'s disc in the Try-again colour, the cross in the page\'s colour; a last wrong answer is grey and faded with its cross, never red', since: '3.102.0 to 3.104.0', status: 'FINAL, the owner, 3 Dec 2026',
+    { what: 'a wrong answer in two meanings, options and games alike: a first miss (one more chance) shows its border and its cross\'s disc in the Try-again colour, then after 1 s fades to the grey of any wrong answer (3.143.0, the owner, 6 Dec 2026); a last wrong answer is grey and faded with its cross, never red', since: '3.102.0 to 3.104.0', status: 'FINAL, the owner, 3 Dec 2026',
       test: () => {
         const e = [], js = scripts.join('\n'), inc = (sel, body) => { if (!rule(sel).includes(body)) e.push(sel + ' must hold ' + body); };
-        inc('.qz.q-try .opt-btn.wrong,.qz.q-try .opt-btn.out,.qz.q-try .gm .bad', 'opacity:1;background:var(--surface);border-color:var(--try-sheet);box-shadow:inset0003.4pxvar(--try-sheet)'.replace('3.4px', '.34px'));
-        inc('.qz.q-try .opt-btn.wrong .opt-mk,.qz.q-try .opt-btn.out .opt-mk,.qz.q-try .gm .bad .opt-mk', 'background:var(--try-sheet);color:var(--bg)');
+        inc('.qz.q-try .opt-btn.wrong.fade,.qz.q-try .gm .bad.shake', 'animation:q-try-outvar(--t-fade)var(--ease-std)1sbackwards'); if (!/@keyframes q-try-out\{from\{opacity:1;background:var\(--surface\);border-color:var\(--try-sheet\)/.test(html)) e.push('a first miss starts in the Try-again colour (q-try-out, 3.143.0)');
+        inc('.qz.q-try .opt-btn.wrong.fade .opt-mk,.qz.q-try .gm .bad.shake .opt-mk', 'animation:q-try-mkvar(--t-fade)var(--ease-std)1sbackwards'); if (rule('.qz.q-try .opt-btn.wrong,.qz.q-try .opt-btn.out,.qz.q-try .gm .bad')) e.push('a first miss must not stay yellow: after 1 s it is grey (3.143.0)');
         inc('.gm .bad', 'opacity:.4;border-color:var(--edge);background:var(--surface);box-shadow:var(--edge-in)');
         if (!rule('.gm .opt-mk').includes('background:var(--edge);color:var(--bg)')) e.push('a game\'s last wrong cross must be grey (--edge) with the page\'s colour');
         if (!js.includes("(stage === 'miss' || (ask && it.retry) ? ' q-try' : '')")) e.push('the page must say q-try while one more chance is open');

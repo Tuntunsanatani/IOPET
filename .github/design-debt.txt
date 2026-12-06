@@ -40,4 +40,6 @@ rawSize   .pr-big { font-size:64px }
 rawSize   .prof-avatar { font-size:36px }
 rawSize   .sk-n { font-size:72px }
 rawSize   .topic-emoji-big { font-size:24px }
+rawTime   .qz.q-try .opt-btn.wrong.fade .opt-mk,.qz.q-try .gm .bad.shake .opt-mk { animation:q-try-mk var(--t-fade) var(--ease-std) 1s backwards }
+rawTime   .qz.q-try .opt-btn.wrong.fade,.qz.q-try .gm .bad.shake { animation:q-try-out var(--t-fade) var(--ease-std) 1s backwards }
 rawTime   input:-webkit-autofill { transition:background-color 99999s ease-out 0s }
