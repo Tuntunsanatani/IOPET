@@ -1883,9 +1883,9 @@ a.link{text-decoration:none}
 .path .k-done .chp-ic,.path .k-done .ch-en{opacity:1}.path .k-done .ch-name{color:var(--ink)}   /* nothing passed is faded: its words stay slim (450), its picture whole */
 .path .k-locked .chp-ic .chi,.path .k-soon .chp-ic .chi{filter:grayscale(1)}   /* 3.106.0 a locked chapter's picture in black and white */
 .path .k-done:not(.k-locked):not(.k-soon):active,.path .k-done.press{box-shadow:inset 0 0 0 .34px var(--primary)}
-.path .ch-panel{min-height:108px;margin-top:20px !important;border-bottom-width:6px;border-radius:var(--r-btn)}   /* 3.128.0 (the owner, Brilliant measured on his phone) a 2 px line all round, a 6 px lip, 16 px corners top and bottom alike */   /* 3.122.0 (the owner, his zoom) the lip is the panel's own border, 5.5 px at the foot: the thin side line grows into it smoothly round a true circle inside (16 x 20 outside, 14.5 inside), no step where they meet; the panel 4 px taller and 4 px less apart, so it looks as before */
+.path .ch-panel{min-height:112px;margin-top:20px !important;border-bottom-width:6px;border-radius:var(--r-btn)}   /* 3.147.0 (the owner, Brilliant's measured on his phone: 112 px, ours 108) 2 px more above and below the words */   /* 3.128.0 (the owner, Brilliant measured on his phone) a 2 px line all round, a 6 px lip, 16 px corners top and bottom alike */   /* 3.122.0 (the owner, his zoom) the lip is the panel's own border, 5.5 px at the foot: the thin side line grows into it smoothly round a true circle inside (16 x 20 outside, 14.5 inside), no step where they meet; the panel 4 px taller and 4 px less apart, so it looks as before */
 .path .ch-panel:first-child{margin-top:0 !important}
-.path .ch-panel:not(.k-locked):not(.k-soon):active,.path .ch-panel.press{border-bottom-width:2px;min-height:104px}   /* 3.127.0 (the owner, his recording against Brilliant) the press: down 4 px over its lip, the panel exactly 4 px shorter whatever its words */
+.path .ch-panel:not(.k-locked):not(.k-soon):active,.path .ch-panel.press{border-bottom-width:2px;min-height:108px}   /* 3.127.0 (the owner, his recording against Brilliant) the press: down 4 px over its lip, the panel exactly 4 px shorter whatever its words */
 .path .ch-panel:not(.k-locked):not(.k-soon):active+.ch-panel,.path .ch-panel.press+.ch-panel{margin-top:24px !important}   /* and the next panel's gap 4 px wider, so nothing below moves (a margin on the pressed one collapsed into this gap) */
 /* 3.113.0 (the owner, his drawing) a locked chapter: its own picture gives way to a lock as big as a picture (56 px), the keyhole and the
    ring's inside cut through to the panel; in the panel's line colour, almost lost in it. Two orange stripes run across it every second. */
@@ -3271,7 +3271,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.146.0',
+  VERSION: '3.147.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
