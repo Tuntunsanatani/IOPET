@@ -1810,6 +1810,7 @@ a.link{text-decoration:none}
 .page>.path{margin-top:60px}
 .path .pack-panel .ch-name{font-size:var(--fs-md)}   /* 3.119.0 (the owner) the Mock papers panel's words smaller (Latin reads bigger than Devanagari at one size) */
 .subj-row+.mat-hero{margin-top:48px}.subj-row~.path{margin-top:32px}   /* 3.118.0 (the owner, Brilliant side by side on one phone) the bar at the top, no line under it (its edge blurs), rounder tiles, a bigger picture, 54 px of empty space gone */
+.mh-kick{font-size:var(--fs-sm);font-weight:700;color:var(--ink3);letter-spacing:var(--ls-cap);text-transform:uppercase}.mat-hero .mh-pill{min-height:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit}.mh-row{margin-top:16px}.mh-title{margin-top:0;font-size:var(--fs-2xl);font-weight:800;line-height:1.2;letter-spacing:var(--ls-2xl)}.mh-title[lang=hi]{font-weight:600}.mh-desc{margin-top:8px;font-family:var(--font-body);font-size:var(--fs-in);font-weight:400;line-height:1.5;letter-spacing:0;text-transform:none;opacity:1;color:var(--ink3)}.mh-art{margin:0 0 0 16px}.mh-art .chi{width:64px;height:64px}   /* 3.157.0 (the owner, on Brilliant's course header) one header in every course: a small grey line (the exam), the name 24 px, a plain grey line under it, the picture 64 px at the right, in the middle of the name and its line */
 .path .ch-panel{min-height:112px;padding:20px 24px;margin-top:16px !important;background:var(--pn);border-color:var(--pn-line)}
 .ch-badge.done{width:22px;height:22px;right:17px;top:17px;background:none;color:var(--done-line)}
 .ch-badge .seal{display:block;width:22px;height:22px}   /* 3.144.0 the owner: the disc 21 % smaller, the same centre */
@@ -3278,7 +3279,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.156.0',
+  VERSION: '3.157.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -5902,8 +5903,7 @@ SCREENS.topics = function () {
      panels, lip, line and press. The subject small and grey above the name; a thin bar while on the go; a tick when mastered. */
   var cn = courseName(courseOf(u)), subs = [];
   topicsOf(u).forEach(function (t) { var sj = String(t.subject || '').split(' · ')[0]; if (!t.pack && sj && subs.indexOf(sj) < 0) subs.push(sj); });
-  html = '<div class="page bg-topics nav-pad"><div class="mat-hero"><div class="mh-row"><div class="grow">' +
-    '<div class="mh-kick">' + esc(cn) + '</div>' +
+  html = '<div class="page bg-topics nav-pad"><div class="mat-hero"><div class="mh-kick">' + esc(cn) + '</div><div class="mh-row"><div class="grow">' +
     '<div class="mh-title" role="heading" aria-level="1">Topics</div>' +
     (subs.length ? '<div class="mh-desc">' + esc(subs.join(' · ')) + '</div>' : '') + '</div></div></div>';
   html += '<div class="ch-list path">' + packSection(u) + pathOrder(topicsOf(u).filter(function (t) { return !t.pack; }), function (t) {
@@ -6093,8 +6093,7 @@ function markTopics(u, plan) {
   }).join('') + '<i class="subj-ind" aria-hidden="true"></i></div>';   // 3.115.0 the line under the subject you are in
   /* 3.9.1 the subject's own header, like a book's cover: a small label, its name big, one line of what it is, its picture —
      then the thin progress line with the three medals. No panel around it, no counts to read. */
-  html += '<div class="mat-hero" data-sec="mat"><div class="mh-row"><div class="grow">' +
-    '<div class="mh-kick"><button type="button" class="mh-pill" data-act="topics-info" aria-label="NMMS Bihar: how the tests work">NMMS Bihar</button></div>' +
+  html += '<div class="mat-hero" data-sec="mat"><div class="mh-kick"><button type="button" class="mh-pill" data-act="topics-info" aria-label="NMMS Bihar: how the tests work">NMMS Bihar</button></div><div class="mh-row"><div class="grow">' +
     '<div class="mh-title" lang="hi" role="heading" aria-level="1">मानसिक योग्यता</div>' +
     '<div class="mh-desc">Mental Ability</div></div>' +
     '<span class="mh-art">' + subjIcon('mat', 96) + '</span></div></div>';   // 3.26.0 only the syllabus: the medal line left (each chapter shows its own progress)
