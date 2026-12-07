@@ -386,6 +386,21 @@ try {
         if (!js.includes("(stage === 'miss' || (ask && it.retry) ? ' q-try' : '')")) e.push('the page must say q-try while one more chance is open');
         if (/\.gm \.bad\{[^}]*--wrong/.test(html)) e.push('a game\'s wrong piece must never be red');
         return e;
+      } },
+    { what: 'the Try again sheet 108 px (row 21)', since: '3.150.0', status: 'FINAL, the owner, 7 Dec 2026',
+      test: () => { const e = [];
+        if (!html.includes('.qz .q-result.try{padding-top:8px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.qz .q-dock .q-result.try .qr-go.qr-try{margin-top:4px !important;min-height:40px}')) e.push('the Try again sheet must keep 8 px above, 4 px gap, 40 px Try again, 12 px below');
+        return e;
+      } },
+    { what: 'documents: Times headings, Roboto Slab 400 text (row 24)', since: '3.148.0', status: 'FINAL, the owner, 7 Dec 2026',
+      test: () => { const e = [];
+        if (!html.includes(".doc-h{font-family:'IOPET Times','Times New Roman',Tinos,Times,serif;font-size:var(--fs-2xl);font-weight:700;")) e.push('.doc-h must be Times New Roman Bold (IOPET Times)');
+        if (!html.includes('.doc-p{margin-top:16px;font-family:var(--font-doc);font-weight:400;')) e.push('.doc-p must be Roboto Slab 400');
+        if (!html.includes('.doc-h+.doc-p{margin-top:28px}')) e.push('a heading\'s first paragraph must stand 28 px below it');
+        if (!/@font-face\{font-family:'IOPET Slab';font-style:normal;font-weight:400;[^}]*rs-400\.woff2/.test(html)) e.push('the Roboto Slab 400 face must stay');
+        if (!/@font-face\{font-family:'IOPET Times';font-style:normal;font-weight:700;[^}]*tinos-700\.woff2/.test(html)) e.push('the Times (Tinos) face must stay');
+        for (const f of ['rs-400.woff2','tinos-700.woff2']) if (!fs.existsSync(path.join(ROOT, f))) e.push(f + ' must be in the repo');
+        return e;
       } }
   ];
   for (const f of FINAL) { const e = f.test(); if (e.length) bad('FINAL (' + f.since + ', ' + f.status + ') ' + f.what + ': ' + e.join('; ')); else ok('FINAL holds: ' + f.what + ' (' + f.since + ', ' + f.status + ')'); }
