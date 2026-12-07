@@ -309,6 +309,9 @@ Dark and light are the same design. Neither is made from the other by turning co
   line and the part headings are in **Roboto Slab 500** (`rs-500.woff2`, Fontsource 5.3.0, Apache-2.0,
   `LICENSE-Roboto-Slab.txt`), the voice of a document, as Brilliant's About page sets its headings in a serif; only there.
   The words of the text and every other screen stay in IOPET Sans.
+- **3.148.0 / 3.149.0 (the owner):** in every document the part headings are **Times New Roman Bold** (Tinos, its metric twin,
+  `tinos-700.woff2`, where the phone has no Times) and all the words of the text are **Roboto Slab 400** (`rs-400.woff2`),
+  lighter so a long read is easy; a heading's first paragraph stands 28 px below it. The large line keeps Roboto Slab 500.
 - **Sign-in (3.46.0, the owner):** "By continuing, you agree to our Terms of Service and Privacy Policy." stands above the
   ways in, centred, so it is read first; the tick box is gone (it was one more step; pressing a way in after the line is
   the agreement). 3.47.0 (the owner): "Continue with email" is dressed like "Continue with Google" (white, its envelope
