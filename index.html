@@ -1606,6 +1606,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz .q-result{position:relative;z-index:1}
 .qz .q-dock .q-result .qr-go{margin-top:20px !important}
 .qz .q-result{padding:24px 16px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}   /* 3.40.0 Brilliant's 16 px sides (round ends look inset); a little more room than Brilliant's sheet (the owner: ours holds Why?, the flag, the XP) */
+.qz .q-result.try{padding-top:8px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.qz .q-dock .q-result.try .qr-go.qr-try{margin-top:4px !important;min-height:40px}   /* 3.150.0 (the owner) the Try again sheet 30% lower (156 to 108 px): it stays well clear of the options, so no one takes it for a place to tap */
 .qz .q-ghost{position:absolute;left:20px;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;pointer-events:none}   /* the buttons the sheet slides over */
 .qz .q-ghost .q-skip{flex:0 0 86px;padding-left:12px;padding-right:12px;margin-right:12px}
 @media (max-width:340px){.qz .q-ghost{left:16px;right:16px}}
@@ -1912,6 +1913,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .faq-q{font-size:var(--fs-md);letter-spacing:var(--ls-md);line-height:1.35}
 .faq-q>span:first-child{text-wrap:balance;padding-right:12px}
 .faq-a{font-size:var(--fs-sm);letter-spacing:var(--ls-sm);line-height:1.6}
+.faq-q>span:first-child{font-family:'IOPET Times','Times New Roman',Tinos,Times,serif;font-weight:700;letter-spacing:0}.faq-a{font-family:var(--font-doc);font-weight:400;letter-spacing:0}   /* 3.151.0 (the owner) the Help answers are read like a document: questions in Times, answers in Roboto Slab 400 (row 24) */
 .doc-date{color:var(--ink3)}
 .doc-hero{margin-top:112px;text-align:center;font-family:var(--font-doc);font-size:var(--fs-doc);font-weight:500;letter-spacing:0;line-height:1.25;color:var(--ink);text-wrap:balance}
 .doc-hero+.doc-sec{margin-top:84px}
@@ -3273,7 +3275,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.149.0',
+  VERSION: '3.151.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
