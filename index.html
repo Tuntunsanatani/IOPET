@@ -1855,7 +1855,7 @@ a.link{text-decoration:none}
 .path .ch-panel{min-height:104px}   /* 3.91.0 (the owner, measured against Brilliant side by side) a panel as tall as Brilliant's */
 .path .k-done .ch-prog{display:none}   /* 3.91.0 (the owner) a passed chapter has nothing left to fill: no bar, only its tick */
 .path .ch-badge.done{width:23px;height:23px;right:4.5px;top:4.5px;color:var(--ink3)}   /* 3.108.0 (the owner) smaller, deeper in the corner: seen when looked for, never in the way */   /* the tick, small, in the corner: a grey disc */
-.path .ch-badge.done .seal{width:23px;height:23px}   /* 3.146.0 the owner, Brilliant's measured on his phone: the disc 20 px (was 17.6), 8 px from the panel's outer edge (was 11) */
+.path .ch-badge.done .seal{width:23px;height:23px}.path .ch-panel.k-done .ch-badge.done{color:var(--primary)}   /* 3.156.0 (the owner, on Brilliant's) the done mark in the panel's own border colour, as Brilliant's; its tick 3.1 (was 2.8), Brilliant's weight */   /* 3.146.0 the owner, Brilliant's measured on his phone: the disc 20 px (was 17.6), 8 px from the panel's outer edge (was 11) */
 .path .ch-new{position:absolute;right:8px;top:8px;height:20px;padding:0 8px;border-radius:var(--r-pill);background:var(--right-sheet);color:var(--new-ink);font-size:var(--fs-cap);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);line-height:20px}   /* 3.110.0 (the owner) New: the right answer's sheet green, the buttons' own letters, as small as the tick */
 .path .has-new .topic-info{padding-right:40px}
 .path .ch-badge.done .seal path{stroke:var(--pn)}   /* its mark the panel's own white */
@@ -3278,7 +3278,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.155.1',
+  VERSION: '3.156.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6023,7 +6023,7 @@ function chWeight(c) {
 /* the "passed" mark (3.9.1 a toothed seal; 3.29.0 a plain green disc with the dark tick, the same mark as a right answer in the
    quiz and on Progress: one "right" mark in the app) */
 var SEAL_TICK = '<svg class="seal" viewBox="0 0 34 34" width="34" height="34" aria-hidden="true" focusable="false"><circle cx="17" cy="17" r="15" fill="currentColor"/>' +
-  '<path d="M11.25 17.75L14.75 21.5L23.1 12.75" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="butt" stroke-linejoin="miter"/></svg>';   // a dark tick on the green: 9.6:1. 3.141.0 (the owner) Brilliant's tick, measured from his picture: flat-cut ends, a sharp elbow
+  '<path d="M11.25 17.75L14.75 21.5L23.1 12.75" fill="none" stroke="#141414" stroke-width="3.1" stroke-linecap="butt" stroke-linejoin="miter"/></svg>';   // a dark tick on the green: 9.6:1. 3.141.0 (the owner) Brilliant's tick, measured from his picture: flat-cut ends, a sharp elbow
 /* one chapter panel (3.9.1): a big icon with room around it, the English name small and grey, the Hindi name — and nothing else.
    Where it stands is shown, not written: a thin bar while it is on the go, a green tick when it is passed, a lock or a clock. */
 function chCard(u, v) {
