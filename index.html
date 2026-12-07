@@ -1913,6 +1913,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .faq-q{font-size:var(--fs-md);letter-spacing:var(--ls-md);line-height:1.35}
 .faq-q>span:first-child{text-wrap:balance;padding-right:12px}
 .faq-a{font-size:var(--fs-sm);letter-spacing:var(--ls-sm);line-height:1.6}
+.faq-q>span:first-child{font-family:'IOPET Times','Times New Roman',Tinos,Times,serif;font-weight:700;letter-spacing:0}.faq-a{font-family:var(--font-doc);font-weight:400;letter-spacing:0}   /* 3.151.0 (the owner) the Help answers are read like a document: questions in Times, answers in Roboto Slab 400 (row 24) */
 .doc-date{color:var(--ink3)}
 .doc-hero{margin-top:112px;text-align:center;font-family:var(--font-doc);font-size:var(--fs-doc);font-weight:500;letter-spacing:0;line-height:1.25;color:var(--ink);text-wrap:balance}
 .doc-hero+.doc-sec{margin-top:84px}
@@ -3274,7 +3275,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.150.0',
+  VERSION: '3.151.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)

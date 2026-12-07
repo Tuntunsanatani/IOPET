@@ -399,6 +399,7 @@ try {
         if (!html.includes('.doc-h+.doc-p{margin-top:28px}')) e.push('a heading\'s first paragraph must stand 28 px below it');
         if (!/@font-face\{font-family:'IOPET Slab';font-style:normal;font-weight:400;[^}]*rs-400\.woff2/.test(html)) e.push('the Roboto Slab 400 face must stay');
         if (!/@font-face\{font-family:'IOPET Times';font-style:normal;font-weight:700;[^}]*tinos-700\.woff2/.test(html)) e.push('the Times (Tinos) face must stay');
+        if (!html.includes(".faq-q>span:first-child{font-family:'IOPET Times','Times New Roman',Tinos,Times,serif;font-weight:700;letter-spacing:0}.faq-a{font-family:var(--font-doc);font-weight:400;letter-spacing:0}")) e.push('Help: questions in Times, answers in Roboto Slab 400');
         for (const f of ['rs-400.woff2','tinos-700.woff2']) if (!fs.existsSync(path.join(ROOT, f))) e.push(f + ' must be in the repo');
         return e;
       } }
