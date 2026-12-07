@@ -404,6 +404,9 @@ try {
         return e;
       } }
   ];
+  // 3.152.0 (the owner, 7 Dec 2026), every course: the page never moves when Check is pressed or Try again goes; the question from the top, the answers at the bottom
+  { const P = '.phone:not(.wide) .page.practice.qz:not(.paper)';
+    if (!html.includes(P + '>.q-dock.res{padding:88px 0 calc(20px + env(safe-area-inset-bottom));overflow:visible;clip-path:inset(-200vh 0 0 0)}') || !html.includes(P + '>.q-dock.res>.q-result{position:absolute;left:0;right:0;bottom:0}') || !html.includes(P + '>.q-body{margin-bottom:auto}')) bad('a set: the dock must keep one height and the answers stand at the bottom (3.152.0)'); else ok('a set: one dock height, the answers at the bottom (3.152.0)'); }
   for (const f of FINAL) { const e = f.test(); if (e.length) bad('FINAL (' + f.since + ', ' + f.status + ') ' + f.what + ': ' + e.join('; ')); else ok('FINAL holds: ' + f.what + ' (' + f.since + ', ' + f.status + ')'); }
 })();
 
