@@ -47,7 +47,9 @@
 @font-face{font-family:'IOPET Q';font-style:normal;font-weight:600;font-display:swap;src:url(tiro-hi.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF}
 @font-face{font-family:'IOPET Q';font-style:normal;font-weight:700 900;font-display:swap;src:url(tiro-hi.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF}
 /* 3.46.0 Roboto Slab 500 (Fontsource 5.3.0, Apache-2.0: LICENSE-Roboto-Slab.txt): only the large lines of a document (docPage) */
+@font-face{font-family:'IOPET Slab';font-style:normal;font-weight:400;font-display:swap;src:url(rs-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'IOPET Slab';font-style:normal;font-weight:500;font-display:swap;src:url(rs-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IOPET Times';font-style:normal;font-weight:700;font-display:swap;src:local('Times New Roman Bold'),local('TimesNewRomanPS-BoldMT'),url(tinos-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}   /* 3.149.0 the owner: a document's headings in Times New Roman (the phone's own where it has it; else Tinos, drawn to its measures) */
 
 :root{
   /* TYPE SCALE (3.11.0) — every text size of the app is one of these eight; nothing in between. The cap size is only for
@@ -1914,9 +1916,9 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .doc-hero{margin-top:112px;text-align:center;font-family:var(--font-doc);font-size:var(--fs-doc);font-weight:500;letter-spacing:0;line-height:1.25;color:var(--ink);text-wrap:balance}
 .doc-hero+.doc-sec{margin-top:84px}
 .doc-sec{margin-top:56px}
-.doc-h{font-family:var(--font-doc);font-size:var(--fs-2xl);font-weight:500;letter-spacing:0;line-height:1.25;color:var(--ink);text-wrap:balance}
-.doc-p{margin-top:16px;font-size:var(--fs-lg);letter-spacing:var(--ls-lg);line-height:1.6;color:var(--ink)}
-.doc-h+.doc-p{margin-top:20px}   /* 3.47.0 (the owner): room to breathe under a heading */
+.doc-h{font-family:'IOPET Times','Times New Roman',Tinos,Times,serif;font-size:var(--fs-2xl);font-weight:700;letter-spacing:0;line-height:1.25;color:var(--ink);text-wrap:balance}
+.doc-p{margin-top:16px;font-family:var(--font-doc);font-weight:400;font-size:var(--fs-lg);letter-spacing:0;line-height:1.6;color:var(--ink)}
+.doc-h+.doc-p{margin-top:28px}   /* 3.47.0 (the owner): room to breathe under a heading */
 .doc-mk{position:relative;margin-left:.14em;white-space:nowrap}   /* the loop needs room from "stays" */
 .doc-mk svg{position:absolute;overflow:visible;pointer-events:none;fill:var(--logo-flame)}
 .doc-mk .hm-loop{left:-.265em;top:-.035em;width:2.676em;height:1.439em}   /* round "safe." in Roboto Slab with the air of the owner's loop round "yours." (the tall f gets its own) */
@@ -3271,7 +3273,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.147.0',
+  VERSION: '3.149.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
