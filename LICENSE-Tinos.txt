@@ -1,0 +1,3 @@
+tinos-700.woff2: Tinos Bold, Copyright 2010 Google Corporation (digitized data copyright Monotype Imaging).
+Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+Source: https://fonts.google.com/specimen/Tinos
