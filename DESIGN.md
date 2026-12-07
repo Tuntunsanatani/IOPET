@@ -276,6 +276,7 @@ Dark and light are the same design. Neither is made from the other by turning co
   source, it matches IOPET's own two files pixel for pixel, so the 450 is the same design, one quarter of the way to 600.
   A 450 asked of the old three would have drawn 400. The splash waits for it with the others, so a question never shows
   in a stand-in font.
+- **3.159.0 (the owner, 7 Dec 2026): the app's English letters are Figtree** (SIL OFL, `figtree-400..800.woff2`), the free face nearest Brilliant's CoFo Sans (its slanted t, its open S), in place of Plus Jakarta Sans. Each weight is Figtree's own: 400 Regular (small words light and sharp), 450 Medium (the question), 600, 700, 800/900 ExtraBold. Hindi stays Tiro.
 - 3.44.0 (the owner chose T3, 20 Nov 2026): the CSS weight 700 is drawn in Plus Jakarta Sans' own Bold (`pjs-700.woff2`,
   Fontsource 5.3.0 like the others), not its ExtraBold: the titles in the 800 face read as bold-and-cheap ("chunky"). The 800
   face stays for 800–900 (the celebration title, figures). The practice pages (`.page.practice`: a set, a game, a paper)
