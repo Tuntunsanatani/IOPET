@@ -250,7 +250,7 @@ try {
         if (/pop\(elScreens\.querySelector\('\[data-act=pick\]/.test(js)) e.push('a pick must not swell (pop) the option');
         return e;
       } },
-    { what: 'a question\'s keys, typed answer, short options and letter tiles as big as Brilliant\'s', since: '3.53.0', status: 'FINAL, the owner, 26 Nov 2026',
+    { what: 'a question\'s keys, typed answer, short options and letter tiles as big as Brilliant\'s', since: '3.53.0', status: 'FINAL, the owner, 26 Nov 2026; options 60 px, 16 px (3.158.0), the owner, 7 Dec 2026',
       test: () => {
         const e = [], inc = (sel, decl) => { if (!rule(sel).includes(decl)) e.push(sel + ' must hold ' + decl); };
         inc('.gm-key', 'height:48px'); inc('.gm-key', 'font-size:var(--fs-lg);font-weight:600');
@@ -259,7 +259,8 @@ try {
         inc('.opts.grid.short .opt-btn', 'font-size:var(--fs-lg)');
         inc('.gm-tile', 'font-size:var(--fs-xl);font-weight:700');
         for (const r of rules) for (const part of r.sel.split(',')) { const s = part.trim();
-          if (/(^|[ >])\.(gm-key|gm-field|gm-tile)$|\.opts\.grid\.short \.opt-btn$/.test(s) && /(^|;)font-size:/.test(r.body) && !/(^|;)font-size:var\(--fs-(lg|xl)\)/.test(r.body)) e.push(s + ' sets another size'); }
+          if (/(^|[ >])\.(gm-key|gm-field|gm-tile)$|\.opts\.grid\.short \.opt-btn$/.test(s) && /(^|;)font-size:/.test(r.body) && !/(^|;)font-size:var\(--fs-(lg|xl)\)/.test(r.body) && !(/\.opt-btn$/.test(s) && /(^|;)font-size:var\(--fs-in\)/.test(r.body))) e.push(s + ' sets another size'); }
+        inc('.qz .opts.grid.short .opt-btn', 'min-height:60px;font-size:var(--fs-in)');   // 3.158.0 (the owner, Brilliant measured again): an option 60 px, its words 16 px
         return e;
       } },
     { what: 'the result\'s Why? as a ? circle right after Correct! / Not quite (green on a right answer)', since: '3.62.0', status: 'FINAL, the owner, 27 Nov 2026',
