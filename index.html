@@ -2087,7 +2087,25 @@ var PLANS = {
       { id: 'fa', name: 'Figure analogy and matrix', hi: 'आकृति सादृश्यता',   per: 4.8, group: 'Non-verbal' },
       { id: 'cf', name: 'Counting figures',        hi: 'आकृतियों की गिनती',    per: 2.0, group: 'Non-verbal' },
       { id: 'mi', name: 'Mirror and water image',  hi: 'दर्पण और जल प्रतिबिंब', per: 1.0, group: 'Non-verbal' },
-      { id: 'fp', name: 'Figure from pieces',      hi: 'टुकड़ों से आकृति',      per: 1.0, group: 'Non-verbal' }
+      { id: 'fp', name: 'Figure from pieces',      hi: 'टुकड़ों से आकृति',      per: 1.0, group: 'Non-verbal' },      /* 3.162.0 Science (Class 8 Vigyan, NCERT), by how often a chapter comes in the SAT papers (per = questions per paper, 2023, 2025, 2026). The chapters of a subject follow the Marks rules among themselves: sub says which. */
+      { id: 'smo', name: 'Microorganisms: Friend and Foe', hi: 'सूक्ष्मजीव : मित्र एवं शत्रु', per: 3.7, group: 'Science', sub: 'sci' },
+      { id: 'sfp', name: 'Synthetic Fibres and Plastics', hi: 'संश्लेषित रेशे और प्लास्टिक', per: 3.7, group: 'Science', sub: 'sci' },
+      { id: 'smn', name: 'Metals and Non-Metals', hi: 'पदार्थ : धातु और अधातु', per: 3.3, group: 'Science', sub: 'sci' },
+      { id: 'scf', name: 'Combustion and Flame', hi: 'दहन और ज्वाला', per: 2.3, group: 'Science', sub: 'sci' },
+      { id: 'scp', name: 'Coal and Petroleum', hi: 'कोयला और पेट्रोलियम', per: 2.0, group: 'Science', sub: 'sci' },
+      { id: 'sfr', name: 'Force and Pressure', hi: 'बल तथा दाब', per: 2.0, group: 'Science', sub: 'sci' },
+      { id: 'slt', name: 'Light', hi: 'प्रकाश', per: 2.0, group: 'Science', sub: 'sci' },
+      { id: 'sss', name: 'Stars and the Solar System', hi: 'तारे एवं सौर परिवार', per: 2.0, group: 'Science', sub: 'sci' },
+      { id: 'scr', name: 'Crop Production and Management', hi: 'फ़सल उत्पादन एवं प्रबंध', per: 1.7, group: 'Science', sub: 'sci' },
+      { id: 'sfc', name: 'Friction', hi: 'घर्षण', per: 1.7, group: 'Science', sub: 'sci' },
+      { id: 'sra', name: 'Reproduction in Animals', hi: 'जंतुओं में जनन', per: 1.7, group: 'Science', sub: 'sci' },
+      { id: 'scl', name: 'Cell: Structure and Functions', hi: 'कोशिका : संरचना एवं प्रकार्य', per: 1.3, group: 'Science', sub: 'sci' },
+      { id: 'sad', name: 'Reaching the Age of Adolescence', hi: 'किशोरावस्था की ओर', per: 1.3, group: 'Science', sub: 'sci' },
+      { id: 'sce', name: 'Chemical Effects of Electric Current', hi: 'विद्युत धारा के रासायनिक प्रभाव', per: 1.3, group: 'Science', sub: 'sci' },
+      { id: 'snp', name: 'Some Natural Phenomena', hi: 'कुछ प्राकृतिक परिघटनाएँ', per: 1.3, group: 'Science', sub: 'sci' },
+      { id: 'spo', name: 'Pollution of Air and Water', hi: 'वायु तथा जल का प्रदूषण', per: 1.3, group: 'Science', sub: 'sci' },
+      { id: 'scv', name: 'Conservation of Plants and Animals', hi: 'पौधे एवं जंतुओं का संरक्षण', per: 1.0, group: 'Science', sub: 'sci' },
+      { id: 'ssd', name: 'Sound', hi: 'ध्वनि', per: 0.3, group: 'Science', sub: 'sci' }
     ]
   }
 };
@@ -2166,6 +2184,10 @@ var TOPICS = [
   { id: 'nmfs1', name: 'Figure series · Mark 1', short: 'Fig. series · M1', emoji: '📈', subject: 'MAT', courses: ['x-nmms-hi'], ch: 'fs', mark: 1, size: 12, tint: 'rgba(167,139,250,.20)' },
   { id: 'nmfa1', name: 'Figure analogy · Mark 1', short: 'Fig. analogy · M1', emoji: '🔍', subject: 'MAT', courses: ['x-nmms-hi'], ch: 'fa', mark: 1, size: 12, tint: 'rgba(56,189,248,.20)' },
   { id: 'nmfp1', name: 'Figure from pieces · Mark 1', short: 'Pieces · M1', emoji: '🧩', subject: 'MAT', courses: ['x-nmms-hi'], ch: 'fp', mark: 1, size: 10, tint: 'rgba(52,211,153,.18)' },      // 3.9.8
+  { id: 'nsmo1', name: 'Microorganisms: Friend and Foe · Mark 1', short: 'Microbes · M1', emoji: '🦠', subject: 'Science', courses: ['x-nmms-hi'], ch: 'smo', mark: 1, size: 12, tint: 'rgba(56,189,248,.18)' },
+  { id: 'nsfp1', name: 'Synthetic Fibres and Plastics · Mark 1', short: 'Fibres · M1', emoji: '🧵', subject: 'Science', courses: ['x-nmms-hi'], ch: 'sfp', mark: 1, size: 12, tint: 'rgba(244,114,182,.18)' },
+  { id: 'nsmn1', name: 'Metals and Non-Metals · Mark 1', short: 'Metals · M1', emoji: '🔩', subject: 'Science', courses: ['x-nmms-hi'], ch: 'smn', mark: 1, size: 12, tint: 'rgba(251,146,60,.18)' },
+  { id: 'nscf1', name: 'Combustion and Flame · Mark 1', short: 'Combustion · M1', emoji: '🔥', subject: 'Science', courses: ['x-nmms-hi'], ch: 'scf', mark: 1, size: 12, tint: 'rgba(251,191,36,.18)' },
   /* NMMS-POOLS-TOPICS: end */
 ];
 
@@ -2835,6 +2857,66 @@ var BANK = {
     { id: "nmfp1_14", d: "hard", q: "नीचे दिए गए <b>टुकड़ों को जोड़ने</b> पर उत्तर आकृतियों में से कौन-सा वर्ग बनेगा? (टुकड़े को <b>घुमाया</b> जा सकता है, <b>पलटा</b> नहीं।)<br>[[fig:126,64;P 6 14 54 14 54 50 42 50 42 26 30 26 30 50 18 50 18 26 6 26;P 72 14 120 14 120 50 108 50 108 26 96 26 96 50 84 50 84 26 72 26]]", o: ["[[fig:56,56;P 4 4 52 4 52 52 4 52;L 40 4 40 16;L 40 40 40 52;L 16 28 16 40;L 16 40 40 40;L 28 16 28 28;L 28 16 40 16;L 16 28 28 28]]", "[[fig:56,56;P 4 4 52 4 52 52 4 52;L 40 4 40 16;L 28 16 28 40;L 28 16 40 16;L 16 40 28 40;L 16 40 16 52]]", "[[fig:56,56;P 4 4 52 4 52 52 4 52;L 16 16 40 16;L 40 4 40 16;L 16 40 40 40;L 40 28 40 40;L 16 40 16 52;L 16 28 40 28;L 16 16 16 28]]", "[[fig:56,56;P 4 4 52 4 52 52 4 52;L 16 16 28 16;L 40 40 40 52;L 28 40 40 40;L 16 4 16 16;L 28 16 28 40]]"], a: 2, x: "[[fig:64,64;P 4 4 60 4 60 60 4 60;K 18 4 18 60;K 4 18 60 18;K 32 4 32 60;K 4 32 60 32;K 46 4 46 60;K 4 46 60 46;L 18 18 46 18;L 46 4 46 18;L 18 46 46 46;L 46 32 46 46;L 18 46 18 60;L 18 32 46 32;L 18 18 18 32]]<br>दोनों टुकड़े <b>कंघी</b> जैसे हैं — हर एक में 8 खाने और दो दाँत; एक के दाँत दूसरे के खाँचों में बैठते हैं।<br>ऊपर दिखाए वर्ग में कटी रेखा ठीक ऐसे ही दाँते बनाती है। एक विकल्प में भी कटाव है, पर टुकड़े <b>9 और 7</b> खानों के बनते हैं। दो विकल्पों में रेखा <b>सीढ़ी</b> जैसी है — <b>जाल:</b> वहाँ भी 8 + 8 खाने हैं, इसलिए सिर्फ़ गिनती से नहीं, आकार से पहचानो।<br><b>तरकीब:</b> हर टुकड़े के <b>खाने गिनो</b> — सबका जोड़ 16 (4 × 4) होना चाहिए; फिर हर विकल्प में देखो कि कटी रेखा वैसे ही टुकड़े बनाती है या नहीं।" },
     { id: "nmfp1_15", d: "medium", q: "नीचे दिए गए <b>टुकड़ों को जोड़ने</b> पर उत्तर आकृतियों में से कौन-सा वर्ग बनेगा? (टुकड़े को <b>घुमाया</b> जा सकता है, <b>पलटा</b> नहीं।)<br>[[fig:126,64;P 6 32 18 32 18 20 42 20 42 32 54 32 54 44 6 44;P 72 14 84 14 84 26 108 26 108 14 120 14 120 50 72 50]]", o: ["[[fig:56,56;P 4 4 52 4 52 52 4 52;L 16 16 40 16;L 40 28 52 28;L 4 28 16 28;L 40 16 40 28;L 16 16 16 28]]", "[[fig:56,56;P 4 4 52 4 52 52 4 52;L 4 16 28 16;L 28 16 28 28;L 40 16 52 16;L 40 16 40 28;L 28 28 40 28]]", "[[fig:56,56;P 4 4 52 4 52 52 4 52;L 16 28 52 28;L 4 16 16 16;L 16 16 16 28]]", "[[fig:56,56;P 4 4 52 4 52 52 4 52;L 40 16 40 28;L 40 16 52 16;L 16 28 40 28;L 4 16 16 16;L 16 16 16 28]]"], a: 3, x: "[[fig:64,64;P 4 4 60 4 60 60 4 60;K 18 4 18 60;K 4 18 60 18;K 32 4 32 60;K 4 32 60 32;K 46 4 46 60;K 4 46 60 46;L 46 18 46 32;L 46 18 60 18;L 18 32 46 32;L 4 18 18 18;L 18 18 18 32]]<br>छोटा टुकड़ा <b>6 खानों</b> का है: ऊपर 4 खाने और उनके नीचे बीच के 2 खाने (चौड़े T जैसा)। प्रश्न में यह आधा चक्कर घूमा हुआ है, इसलिए उलटे T जैसा दिखता है। बड़ा टुकड़ा बाक़ी 10 खानों का है।<br>ऊपर दिखाए वर्ग में ऊपर की कटी रेखा ठीक यही आकार बनाती है। बाक़ी विकल्पों में: एक में नीचे के 2 खाने किनारों पर हैं, एक में नीचे सिर्फ़ 1 खाना है, एक में 3।<br><b>तरकीब:</b> हर टुकड़े के <b>खाने गिनो</b> — सबका जोड़ 16 (4 × 4) होना चाहिए; फिर हर विकल्प में देखो कि कटी रेखा वैसे ही टुकड़े बनाती है या नहीं।" }
   ],
+  /* ── NMMS Bihar · Science · Microorganisms: Friend and Foe · Mark 1 (Hindi) ── */
+  nsmo1: [
+    { id: 'nsmo1_01', d: 'easy', q: 'ब्रेड या इडली का आटा रखने पर फूल जाता है। इसमें कौन-सा सूक्ष्मजीव काम करता है?', o: ['राइज़ोबियम', 'अमीबा', 'लैक्टोबैसिलस', 'यीस्ट'], a: 3, x: '<b>यीस्ट</b> (एक कवक) आटे की शर्करा को तोड़ता है और <b>कार्बन डाइऑक्साइड</b> गैस बनाता है। गैस के बुलबुले आटे में फँसते हैं, इसलिए आटा फूलता है।<br>याद रखने का तरीका: फूलना = गैस = यीस्ट। दही जमना = लैक्टोबैसिलस।' },
+    { id: 'nsmo1_02', d: 'easy', q: 'मलेरिया फैलाने वाला वाहक कौन है?', o: ['मादा एनाफ़िलीज़ मच्छर', 'नर एनाफ़िलीज़ मच्छर', 'घरेलू मक्खी', 'एडीज़ मच्छर'], a: 0, x: 'मलेरिया का रोगाणु एक <b>प्रोटोज़ोआ</b> (प्लाज़्मोडियम) है। उसे एक व्यक्ति से दूसरे तक <b>मादा एनाफ़िलीज़ मच्छर</b> पहुँचाती है, क्योंकि खून केवल मादा मच्छर चूसती है।<br>एडीज़ मच्छर डेंगू फैलाता है — दोनों को अलग-अलग याद रखो।' },
+    { id: 'nsmo1_03', d: 'easy', q: 'पेनिसिलिन नामक प्रतिजैविक (एंटीबायोटिक) की खोज किसने की?', o: ['अलेक्ज़ेंडर फ़्लेमिंग', 'एडवर्ड जेनर', 'लुई पाश्चर', 'रॉबर्ट कोच'], a: 0, x: '<b>अलेक्ज़ेंडर फ़्लेमिंग</b> ने 1929 में देखा कि एक <b>फफूँद (कवक)</b> जीवाणुओं को बढ़ने नहीं देती। उसी से पेनिसिलिन बनी।<br>एडवर्ड जेनर — चेचक का टीका · लुई पाश्चर — पाश्चरीकरण, किण्वन · रॉबर्ट कोच — एंथ्रेक्स का जीवाणु।' },
+    { id: 'nsmo1_04', d: 'easy', q: 'दलहनी पौधों (मटर, चना) की जड़ों की ग्रंथिकाओं में रहकर वायु की नाइट्रोजन को स्थिर करने वाला जीवाणु है —', o: ['यीस्ट', 'प्लाज़्मोडियम', 'राइज़ोबियम', 'लैक्टोबैसिलस'], a: 2, x: '<b>राइज़ोबियम</b> जीवाणु दलहनी पौधों की जड़ों की गाँठों (ग्रंथिकाओं) में रहता है और हवा की नाइट्रोजन को ऐसे रूप में बदलता है जिसे पौधा ले सके।<br>इसीलिए दालें बोने से खेत की उर्वरता बढ़ती है।' },
+    { id: 'nsmo1_05', d: 'medium', q: 'विषाणु (वायरस) केवल कहाँ गुणन (संख्या में वृद्धि) करते हैं?', o: ['पानी में', 'हवा में', 'मिट्टी में', 'किसी जीवित कोशिका (परपोषी) के अंदर'], a: 3, x: 'विषाणु अपने-आप जनन नहीं कर सकते। वे केवल किसी <b>जीवित कोशिका के अंदर</b> (जीवाणु, पौधे या जंतु की कोशिका में) ही संख्या बढ़ाते हैं।<br>इसीलिए विषाणु को सजीव और निर्जीव के बीच की कड़ी कहा जाता है।' },
+    { id: 'nsmo1_06', d: 'easy', q: 'पाश्चरीकरण में दूध को लगभग कितने ताप पर 15–30 सेकंड गर्म करके तुरंत ठंडा किया जाता है?', o: ['लगभग 30°C', 'लगभग 100°C', 'लगभग 70°C', 'लगभग 0°C'], a: 2, x: 'पाश्चरीकरण में दूध को <b>लगभग 70°C</b> पर 15–30 सेकंड गर्म करके अचानक ठंडा कर देते हैं। इससे सूक्ष्मजीव नष्ट हो जाते हैं और दूध जल्दी खराब नहीं होता।<br>यह तरीका <b>लुई पाश्चर</b> ने खोजा था, इसलिए नाम "पाश्चरीकरण" है।' },
+    { id: 'nsmo1_07', d: 'medium', q: 'निम्नलिखित में से कौन-सा रोग जीवाणु से होता है?', o: ['छोटी माता (चिकनपॉक्स)', 'पोलियो', 'क्षय रोग (TB)', 'खसरा'], a: 2, x: '<b>क्षय रोग (TB)</b>, टाइफ़ाइड और हैज़ा <b>जीवाणु</b> से होते हैं।<br>पोलियो, खसरा, छोटी माता, सर्दी-ज़ुकाम <b>विषाणु</b> से होते हैं।<br>तरीका: पहले विषाणु वाले रोग पक्के कर लो, जो बचे उन्हें जाँचो।' },
+    { id: 'nsmo1_08', d: 'easy', q: 'शर्करा को एल्कोहॉल में बदलने की प्रक्रिया क्या कहलाती है?', o: ['किण्वन', 'टीकाकरण', 'पाश्चरीकरण', 'नाइट्रोजन स्थिरीकरण'], a: 0, x: 'यीस्ट शर्करा को <b>एल्कोहॉल</b> (और कार्बन डाइऑक्साइड) में बदलता है। इस प्रक्रिया को <b>किण्वन</b> कहते हैं। इसकी खोज लुई पाश्चर ने 1857 में की।' },
+    { id: 'nsmo1_09', d: 'medium', q: 'गेहूँ का किट्ट (रस्ट) रोग किस सूक्ष्मजीव से होता है?', o: ['जीवाणु', 'कवक', 'विषाणु', 'प्रोटोज़ोआ'], a: 1, x: 'गेहूँ का <b>किट्ट (रस्ट)</b> एक <b>कवक</b> से होता है और हवा व बीजों से फैलता है।<br>पौधों के रोग जोड़ी में याद करो: नींबू का कैंकर — जीवाणु · गेहूँ का रस्ट — कवक · भिंडी का पीत शिरा मोज़ेक — विषाणु।' },
+    { id: 'nsmo1_10', d: 'easy', q: 'अमीबा किस वर्ग का सूक्ष्मजीव है?', o: ['विषाणु', 'शैवाल', 'प्रोटोज़ोआ', 'कवक'], a: 2, x: '<b>अमीबा</b> और पैरामीशियम <b>प्रोटोज़ोआ</b> हैं।<br>क्लैमाइडोमोनास और स्पाइरोगाइरा शैवाल हैं; ब्रेड की फफूँद और यीस्ट कवक हैं।' },
+    { id: 'nsmo1_11', d: 'medium', q: 'मवेशियों में खुरपका और मुँहपका रोग किससे होता है?', o: ['प्रोटोज़ोआ', 'विषाणु', 'जीवाणु', 'कवक'], a: 1, x: 'मवेशियों का <b>खुरपका-मुँहपका</b> रोग <b>विषाणु</b> से होता है।<br>मनुष्य और मवेशी दोनों का <b>एंथ्रेक्स</b> जीवाणु से होता है — इसे अलग याद रखो।' },
+    { id: 'nsmo1_12', d: 'medium', q: 'टीका (वैक्सीन) लगने पर शरीर में क्या होता है?', o: ['शरीर का ताप बढ़ जाता है', 'शरीर के सारे सूक्ष्मजीव तुरंत मर जाते हैं', 'शरीर रोग से लड़ने वाली प्रतिरक्षी (एंटीबॉडी) बनाना सीख जाता है', 'रोगाणु शरीर में कभी प्रवेश नहीं कर पाते'], a: 2, x: 'टीके में <b>मृत या कमज़ोर रोगाणु</b> होते हैं। उनसे शरीर <b>प्रतिरक्षी (एंटीबॉडी)</b> बनाता है और रोगाणु को पहचानना सीख लेता है।<br>बाद में असली रोगाणु आए तो शरीर उसे पहले से पहचानकर हरा देता है।' },
+  ],
+  /* ── NMMS Bihar · Science · Synthetic Fibres and Plastics · Mark 1 (Hindi) ── */
+  nsfp1: [
+    { id: 'nsfp1_01', d: 'easy', q: 'पूरी तरह से कोयला, जल और वायु से बनाया गया पहला संश्लेषित रेशा कौन-सा है?', o: ['नायलॉन', 'कपास', 'रेयॉन', 'ऊन'], a: 0, x: '<b>नायलॉन</b> (1931) पहला पूरी तरह संश्लेषित रेशा है, जो कोयला, जल और वायु से बना।<br>रेयॉन भी मनुष्य बनाता है, पर वह <b>लकड़ी की लुगदी</b> (प्राकृतिक स्रोत) से बनता है, इसलिए उसे पूरी तरह संश्लेषित नहीं कहते।' },
+    { id: 'nsfp1_02', d: 'easy', q: 'रेयॉन किससे बनाया जाता है?', o: ['रेशम के कीट से', 'पेट्रोलियम से', 'कोयले से', 'लकड़ी की लुगदी (सेलुलोज़) से'], a: 3, x: '<b>रेयॉन</b> लकड़ी की लुगदी (सेलुलोज़) को रासायनिक रूप से बदलकर बनाते हैं। यह रेशम जैसा दिखता है, इसलिए इसे <b>कृत्रिम रेशम</b> कहते हैं।' },
+    { id: 'nsfp1_03', d: 'easy', q: 'ऊन जैसा दिखने वाला और ऊन से सस्ता संश्लेषित रेशा कौन-सा है?', o: ['पॉलिएस्टर', 'रेयॉन', 'नायलॉन', 'एक्रिलिक'], a: 3, x: 'स्वेटर और शॉल में मिलने वाला <b>एक्रिलिक</b> ऊन जैसा दिखता है और उससे सस्ता होता है।<br>जोड़ी में याद करो: रेशम जैसा = रेयॉन, ऊन जैसा = एक्रिलिक।' },
+    { id: 'nsfp1_04', d: 'medium', q: 'गरम करने पर जो प्लास्टिक आसानी से मुड़ जाए और आकार बदल ले, उसे क्या कहते हैं?', o: ['थर्मोप्लास्टिक', 'थर्मोसेटिंग प्लास्टिक', 'प्राकृतिक रेशा', 'धातु'], a: 0, x: '<b>थर्मोप्लास्टिक</b> (जैसे पॉलिथीन, PVC) गरम करने पर नरम होकर मुड़ जाते हैं, इसलिए इनसे बार-बार नई चीज़ें बन सकती हैं।<br><b>थर्मोसेटिंग</b> प्लास्टिक (बैकेलाइट, मेलामाइन) एक बार साँचे में ढलने के बाद गरम करने पर नरम नहीं होते।' },
+    { id: 'nsfp1_05', d: 'medium', q: 'बिजली के स्विच बनाने में बैकेलाइट का उपयोग क्यों होता है?', o: ['यह ऊष्मा और विद्युत का कुचालक है', 'यह विद्युत का सुचालक है', 'यह गरम करने पर पिघल जाता है', 'यह पानी में घुल जाता है'], a: 0, x: '<b>बैकेलाइट</b> ऊष्मा और विद्युत दोनों का <b>कुचालक</b> है और थर्मोसेटिंग है (गरम होकर नरम नहीं होता)।<br>इसीलिए स्विच और बर्तनों के हैंडल इससे बनाते हैं: करंट नहीं लगता, हाथ नहीं जलता।' },
+    { id: 'nsfp1_06', d: 'medium', q: 'अग्निशमन कर्मियों (फ़ायरमैन) की पोशाक पर आग से बचाने के लिए किसकी परत चढ़ाई जाती है?', o: ['पॉलिथीन', 'PVC', 'नायलॉन', 'मेलामाइन'], a: 3, x: '<b>मेलामाइन</b> एक थर्मोसेटिंग प्लास्टिक है जो <b>आग का प्रतिरोध</b> करता है और गर्मी सह लेता है। इसलिए फ़ायरमैन की पोशाक पर इसकी परत होती है।<br>फ़र्श की टाइलें और रसोई के बर्तन भी इससे बनते हैं।' },
+    { id: 'nsfp1_07', d: 'easy', q: 'नॉन-स्टिक बर्तनों पर किस प्लास्टिक की परत होती है, जिस पर तेल और पानी नहीं चिपकते?', o: ['मेलामाइन', 'पॉलिथीन', 'टेफ़्लॉन', 'बैकेलाइट'], a: 2, x: '<b>टेफ़्लॉन</b> एक विशेष प्लास्टिक है जिस पर तेल और पानी नहीं चिपकते, इसलिए नॉन-स्टिक बर्तनों पर इसकी परत चढ़ाते हैं।' },
+    { id: 'nsfp1_08', d: 'medium', q: 'रसोई में खाना बनाते समय संश्लेषित (सिंथेटिक) कपड़े पहनना क्यों ख़तरनाक है?', o: ['ये बहुत भारी होते हैं', 'गरम होने पर ये पिघलकर शरीर से चिपक जाते हैं', 'ये पानी सोख लेते हैं', 'इनसे बिजली का करंट लगता है'], a: 1, x: 'संश्लेषित रेशे गरम होने पर <b>पिघल जाते हैं</b>। आग लगने पर पिघला कपड़ा शरीर से चिपककर गंभीर जलन देता है।<br>इसलिए रसोई या प्रयोगशाला में सूती कपड़े पहनना सुरक्षित है।' },
+    { id: 'nsfp1_09', d: 'easy', q: 'प्लास्टिक पर्यावरण के लिए हानिकारक है, क्योंकि वह —', o: ['बहुत जल्दी सड़ जाता है', 'पानी में घुल जाता है', 'जैव-अनिम्नीकरणीय है, यानी आसानी से सड़ता-गलता नहीं', 'हवा में उड़ जाता है'], a: 2, x: 'जो पदार्थ जीवाणु से जल्दी सड़-गल जाए, वह <b>जैव-निम्नीकरणीय</b> है (जैसे सब्ज़ी के छिलके)।<br>प्लास्टिक <b>जैव-अनिम्नीकरणीय</b> है: वर्षों तक नष्ट नहीं होता और मिट्टी, नालियाँ, जानवरों का पेट सब ख़राब करता है।' },
+    { id: 'nsfp1_10', d: 'medium', q: '"पॉलीमर" शब्द का अर्थ है —', o: ['अनेक छोटी इकाइयों से बनी लंबी शृंखला', 'एक ही परमाणु', 'केवल प्राकृतिक रेशा', 'केवल धातु का यौगिक'], a: 0, x: '"पॉली" = <b>अनेक</b>, "मर" = <b>इकाई</b>। अनेक छोटी इकाइयाँ जुड़कर एक लंबी शृंखला बनाती हैं, वही <b>पॉलीमर</b> है।<br>संश्लेषित रेशे पॉलीमर हैं, और कपास (सेलुलोज़) भी एक प्राकृतिक पॉलीमर है।' },
+    { id: 'nsfp1_11', d: 'easy', q: 'PET (पॉलिएस्टर का एक प्रकार) का उपयोग अधिकतर किस चीज़ में होता है?', o: ['बोतलें और बर्तन बनाने में', 'बिजली के स्विच बनाने में', 'नॉन-स्टिक परत में', 'फ़ायरमैन की पोशाक में'], a: 0, x: '<b>PET</b> पॉलिएस्टर का एक जाना-माना रूप है। इससे <b>बोतलें, बर्तन, फ़िल्म और तार</b> बनते हैं।<br>स्विच = बैकेलाइट · फ़ायरमैन की पोशाक = मेलामाइन · नॉन-स्टिक = टेफ़्लॉन।' },
+    { id: 'nsfp1_12', d: 'medium', q: 'निम्नलिखित में से कौन-सा थर्मोसेटिंग प्लास्टिक है?', o: ['मेलामाइन', 'पॉलिथीन', 'PET', 'PVC'], a: 0, x: '<b>थर्मोसेटिंग</b> दो ही याद रखो: <b>बैकेलाइट</b> और <b>मेलामाइन</b>। ये गरम करने पर नरम नहीं होते।<br>पॉलिथीन, PVC, PET थर्मोप्लास्टिक हैं।' },
+  ],
+  /* ── NMMS Bihar · Science · Metals and Non-Metals · Mark 1 (Hindi) ── */
+  nsmn1: [
+    { id: 'nsmn1_01', d: 'easy', q: 'धातु को पीटकर पतली चादर (शीट) बनाया जा सकता है। धातु के इस गुण को क्या कहते हैं?', o: ['ध्वानिक गुण', 'आघातवर्धनीयता', 'तन्यता', 'चालकता'], a: 1, x: 'पीटकर चादर बनना = <b>आघातवर्धनीयता</b> (आघात = चोट)।<br>खींचकर तार बनना = <b>तन्यता</b>। ठोकने पर बजना = ध्वानिक। जोड़ी में याद करो: चादर ↔ आघातवर्धनीय, तार ↔ तन्य।' },
+    { id: 'nsmn1_02', d: 'easy', q: 'कमरे के ताप पर द्रव अवस्था में पाई जाने वाली धातु कौन-सी है?', o: ['एल्यूमिनियम', 'पारा (मर्करी)', 'लोहा', 'सोडियम'], a: 1, x: 'सामान्य ताप पर लगभग सभी धातुएँ ठोस हैं, केवल <b>पारा (मर्करी)</b> द्रव है। इसी कारण थर्मामीटर में इसका उपयोग होता था।' },
+    { id: 'nsmn1_03', d: 'medium', q: 'सोडियम धातु को किसमें डुबोकर रखा जाता है?', o: ['खुली हवा में', 'पानी में', 'दूध में', 'मिट्टी के तेल (किरोसीन) में'], a: 3, x: '<b>सोडियम</b> बहुत क्रियाशील है: हवा और पानी से तेज़ अभिक्रिया करके आग पकड़ लेता है। इसलिए इसे <b>किरोसीन</b> में रखते हैं।<br>उलटी जोड़ी याद रखो: फ़ॉस्फ़ोरस हवा में आग पकड़ता है, इसलिए उसे <b>पानी</b> में रखते हैं।' },
+    { id: 'nsmn1_04', d: 'medium', q: 'धातु के ऑक्साइड को पानी में घोलकर लाल लिटमस पर डालने से वह नीला हो जाता है। इसका अर्थ है कि धातु के ऑक्साइड —', o: ['उदासीन होते हैं', 'क्षारीय होते हैं', 'अम्लीय होते हैं', 'लवण होते हैं'], a: 1, x: 'लाल लिटमस <b>नीला</b> = <b>क्षार</b>। इसलिए धातुओं के ऑक्साइड क्षारीय होते हैं (जैसे मैग्नीशियम ऑक्साइड)।<br>अधातुओं के ऑक्साइड (जैसे सल्फ़र डाइऑक्साइड) अम्लीय होते हैं और नीले लिटमस को लाल करते हैं।' },
+    { id: 'nsmn1_05', d: 'medium', q: 'कॉपर सल्फ़ेट के नीले विलयन में लोहे की कील डालने पर कुछ समय बाद विलयन का रंग क्या हो जाता है?', o: ['हरा', 'लाल', 'रंगहीन से काला', 'पीला'], a: 0, x: 'लोहा, कॉपर से <b>अधिक क्रियाशील</b> है, इसलिए वह कॉपर को विलयन से हटा देता है:<br>कॉपर सल्फ़ेट (नीला) + लोहा → <b>आयरन सल्फ़ेट (हरा)</b> + कॉपर<br>कील पर भूरे रंग का कॉपर जम जाता है और विलयन हरा हो जाता है।' },
+    { id: 'nsmn1_06', d: 'hard', q: 'ज़िंक सल्फ़ेट के विलयन में ताँबे का टुकड़ा डालने पर क्या होगा?', o: ['कोई अभिक्रिया नहीं होगी', 'ज़िंक ताँबे पर जम जाएगा', 'विलयन नीला हो जाएगा', 'गैस निकलेगी'], a: 0, x: 'विस्थापन तभी होता है जब <b>अधिक क्रियाशील</b> धातु, कम क्रियाशील को हटाए।<br>क्रम: ज़िंक > लोहा > ताँबा। ताँबा, ज़िंक से <b>कम</b> क्रियाशील है, इसलिए ज़िंक को नहीं हटा सकता — <b>कोई अभिक्रिया नहीं</b>।' },
+    { id: 'nsmn1_07', d: 'easy', q: 'लोहे में जंग लगने के लिए किन दो चीज़ों का होना आवश्यक है?', o: ['केवल जल', 'वायु (ऑक्सीजन) और जल', 'केवल धूप', 'केवल मिट्टी'], a: 1, x: 'जंग तभी लगती है जब लोहे को <b>ऑक्सीजन और नमी (जल)</b> दोनों मिलें।<br>इसीलिए पेंट करना, ग्रीज़ लगाना या ज़िंक की परत चढ़ाना (यशदलेपन) — ये सब हवा और पानी को लोहे से दूर रखते हैं।' },
+    { id: 'nsmn1_08', d: 'medium', q: 'खुले में रखे ताँबे के बर्तन पर हरी परत जम जाती है। यह परत किसकी होती है?', o: ['कॉपर हाइड्रॉक्साइड और कॉपर कार्बोनेट के मिश्रण की', 'ज़िंक ऑक्साइड की', 'शुद्ध ताँबे की', 'आयरन ऑक्साइड (जंग) की'], a: 0, x: 'नम हवा में ताँबा ऑक्सीजन, कार्बन डाइऑक्साइड और जल से अभिक्रिया करता है और <b>कॉपर हाइड्रॉक्साइड व कॉपर कार्बोनेट</b> के मिश्रण की हरी परत बनती है।<br>जंग (आयरन ऑक्साइड) केवल लोहे पर लगती है।' },
+    { id: 'nsmn1_09', d: 'easy', q: 'पानी को शुद्ध (कीटाणु रहित) करने में किस अधातु का उपयोग होता है?', o: ['फ़ॉस्फ़ोरस', 'कार्बन', 'सल्फ़र', 'क्लोरीन'], a: 3, x: '<b>क्लोरीन</b> पानी के कीटाणु मार देती है, इसलिए जल शुद्ध करने में इसका उपयोग होता है।<br>अन्य उपयोग: आयोडीन का घोल घाव पर (एंटीसेप्टिक) · नाइट्रोजन, फ़ॉस्फ़ोरस उर्वरक में · सल्फ़र पटाखों में।' },
+    { id: 'nsmn1_10', d: 'medium', q: 'धातुएँ तनु अम्ल से अभिक्रिया करके कौन-सी गैस बनाती हैं, जो जलती तीली पास लाने पर "पॉप" की आवाज़ करती है?', o: ['कार्बन डाइऑक्साइड', 'ऑक्सीजन', 'हाइड्रोजन', 'नाइट्रोजन'], a: 2, x: 'धातु + तनु अम्ल → लवण + <b>हाइड्रोजन गैस</b>।<br>हाइड्रोजन की पहचान: जलती तीली पास लाने पर <b>"पॉप"</b> की आवाज़ के साथ जलती है।' },
+    { id: 'nsmn1_11', d: 'easy', q: 'खाने की चीज़ें लपेटने के लिए किस धातु की पन्नी (फ़ॉयल) का उपयोग होता है?', o: ['सीसा (लेड)', 'लोहा', 'एल्यूमिनियम', 'पारा'], a: 2, x: '<b>एल्यूमिनियम</b> आघातवर्धनीय है (बहुत पतली पन्नी बन जाती है), हल्का है और भोजन को हानि नहीं पहुँचाता। इसलिए भोजन लपेटने की फ़ॉयल इसी की होती है।' },
+    { id: 'nsmn1_12', d: 'medium', q: 'निम्नलिखित में से कौन-सा गुण अधातुओं का है?', o: ['ये विद्युत के सुचालक होते हैं', 'ये प्रायः भंगुर होते हैं, यानी चोट से टूट जाते हैं', 'ये चमकदार होते हैं', 'इनसे तार खींचे जा सकते हैं'], a: 1, x: '<b>अधातु</b> प्रायः <b>भंगुर</b> (चोट से टूटने वाले), मंद (बिना चमक के) और ऊष्मा-विद्युत के कुचालक होते हैं। जैसे कोयला और सल्फ़र।<br>चमक, चालकता और तार बनना — ये धातुओं के गुण हैं।' },
+  ],
+  /* ── NMMS Bihar · Science · Combustion and Flame · Mark 1 (Hindi) ── */
+  nscf1: [
+    { id: 'nscf1_01', d: 'easy', q: 'दहन (जलने) के लिए इनमें से कौन-सा आवश्यक नहीं है?', o: ['कार्बन डाइऑक्साइड', 'ज्वलन ताप तक ताप', 'वायु (ऑक्सीजन)', 'ईंधन (जलने वाला पदार्थ)'], a: 0, x: 'आग के लिए तीन चीज़ें ज़रूरी हैं: <b>ईंधन, ऑक्सीजन और ज्वलन ताप</b>। इनमें से एक भी हटा दो तो आग बुझ जाती है।<br>कार्बन डाइऑक्साइड जलने में मदद नहीं करती, उल्टे आग बुझाती है।' },
+    { id: 'nscf1_02', d: 'easy', q: 'वह न्यूनतम ताप जिस पर कोई पदार्थ आग पकड़ लेता है, क्या कहलाता है?', o: ['गलनांक', 'ज्वलन ताप', 'कैलोरी मान', 'क्वथनांक'], a: 1, x: '<b>ज्वलन ताप</b> = वह सबसे कम ताप जिस पर पदार्थ जलने लगे।<br>जिसका ज्वलन ताप जितना कम, वह उतनी जल्दी आग पकड़ता है (जैसे पेट्रोल, LPG)।' },
+    { id: 'nscf1_03', d: 'medium', q: 'बिजली के उपकरणों और पेट्रोल में लगी आग बुझाने के लिए सबसे अच्छा अग्निशामक कौन-सा है?', o: ['मिट्टी का तेल', 'पानी', 'ऑक्सीजन', 'कार्बन डाइऑक्साइड'], a: 3, x: '<b>पानी</b> बिजली का चालक है (करंट लग सकता है), और तेल पानी के ऊपर तैरकर जलता रहता है।<br><b>कार्बन डाइऑक्साइड</b> ऑक्सीजन से भारी है: आग को कंबल की तरह ढककर ऑक्सीजन रोक देती है, और उपकरण भी ख़राब नहीं होते।' },
+    { id: 'nscf1_04', d: 'medium', q: 'मोमबत्ती की ज्वाला का सबसे गरम भाग कौन-सा है?', o: ['सबसे भीतरी (काला) भाग', 'बत्ती के ठीक पास वाला भाग', 'बीच का (दीप्त, पीला) भाग', 'सबसे बाहरी (अदीप्त) भाग'], a: 3, x: 'ज्वाला के तीन भाग:<br>भीतरी काला भाग — बिना जली मोम की भाप, सबसे कम गरम।<br>बीच का पीला (दीप्त) भाग — अधूरा दहन।<br><b>सबसे बाहरी नीला (अदीप्त) भाग</b> — पूर्ण दहन, <b>सबसे गरम</b>। सुनार सोना-चाँदी पिघलाने के लिए यही भाग इस्तेमाल करते हैं।' },
+    { id: 'nscf1_05', d: 'easy', q: 'हवा में रखते ही अपने-आप आग पकड़ लेने वाला पदार्थ कौन-सा है?', o: ['मिट्टी का तेल', 'कोयला', 'सफ़ेद फ़ॉस्फ़ोरस', 'लकड़ी'], a: 2, x: '<b>सफ़ेद फ़ॉस्फ़ोरस</b> का ज्वलन ताप बहुत कम है, इसलिए वह कमरे के ताप पर हवा में अपने-आप जलने लगता है। इसे <b>स्वतः दहन</b> कहते हैं।<br>इसीलिए फ़ॉस्फ़ोरस को पानी में रखते हैं।' },
+    { id: 'nscf1_06', d: 'medium', q: 'माचिस की डिब्बी की रगड़ने वाली सतह पर क्या लगा होता है?', o: ['लाल फ़ॉस्फ़ोरस (पिसे काँच के साथ)', 'सफ़ेद फ़ॉस्फ़ोरस', 'कोयला', 'सल्फ़र'], a: 0, x: 'आज की सुरक्षा माचिस में:<br>तीली के सिर पर — <b>एंटीमनी ट्राइसल्फ़ाइड और पोटैशियम क्लोरेट</b>।<br>डिब्बी की रगड़ने वाली सतह पर — <b>पिसा काँच और थोड़ा लाल फ़ॉस्फ़ोरस</b>।<br>रगड़ने पर लाल फ़ॉस्फ़ोरस का थोड़ा भाग सफ़ेद में बदलकर तीली को जला देता है।' },
+    { id: 'nscf1_07', d: 'medium', q: 'गैस-चूल्हे पर LPG का तुरंत जल उठना किस प्रकार का दहन है?', o: ['विस्फोट', 'मंद दहन', 'तीव्र दहन', 'स्वतः दहन'], a: 2, x: 'जलती तीली पास लाते ही गैस तेज़ी से जलकर ऊष्मा और प्रकाश देती है — यह <b>तीव्र दहन</b> है।<br>स्वतः दहन = बिना किसी आग के अपने-आप जलना (सफ़ेद फ़ॉस्फ़ोरस)। विस्फोट = एकदम से भारी ऊष्मा, प्रकाश और आवाज़ (पटाखे)।' },
+    { id: 'nscf1_08', d: 'medium', q: 'ईंधन के कैलोरी मान की इकाई क्या है?', o: ['किलोग्राम (kg)', 'किलोजूल प्रति किलोग्राम (kJ/kg)', 'डिग्री सेल्सियस (°C)', 'न्यूटन (N)'], a: 1, x: '<b>कैलोरी मान</b> = 1 किलोग्राम ईंधन के पूरा जलने पर निकलने वाली ऊष्मा। इसलिए इकाई है <b>किलोजूल प्रति किलोग्राम (kJ/kg)</b>।' },
+    { id: 'nscf1_09', d: 'hard', q: 'इनमें से किस ईंधन का कैलोरी मान सबसे अधिक है?', o: ['कोयला', 'हाइड्रोजन', 'लकड़ी', 'LPG'], a: 1, x: 'पाठ्यपुस्तक की सारणी से (kJ/kg): लकड़ी 17000–22000 · कोयला 25000–33000 · LPG 55000 · <b>हाइड्रोजन 150000</b>।<br>हाइड्रोजन का कैलोरी मान सबसे अधिक है, और जलने पर केवल पानी बनता है, प्रदूषण नहीं।' },
+    { id: 'nscf1_10', d: 'medium', q: 'बंद कमरे में कोयला जलाकर सोना ख़तरनाक क्यों है?', o: ['कोयला पानी छोड़ता है', 'इससे कमरे में ऑक्सीजन बढ़ जाती है', 'अपूर्ण दहन से ज़हरीली कार्बन मोनोऑक्साइड गैस बनती है', 'इससे कमरा बहुत ठंडा हो जाता है'], a: 2, x: 'कम हवा में ईंधन का <b>अपूर्ण दहन</b> होता है और <b>कार्बन मोनोऑक्साइड (CO)</b> बनती है।<br>यह गैस रंगहीन और गंधहीन है, इसलिए पता नहीं चलता, और सोते हुए व्यक्ति की जान ले सकती है।' },
+    { id: 'nscf1_11', d: 'easy', q: 'सुनार सोना-चाँदी पिघलाने के लिए ज्वाला का कौन-सा भाग उपयोग करते हैं?', o: ['बीच का पीला भाग', 'ज्वाला का धुआँ', 'सबसे बाहरी भाग', 'सबसे भीतरी भाग'], a: 2, x: 'सुनार धातु की नली से फूँककर ज्वाला का <b>सबसे बाहरी भाग</b> धातु पर डालते हैं, क्योंकि वहाँ पूर्ण दहन होता है और वही <b>सबसे गरम</b> भाग है।' },
+    { id: 'nscf1_12', d: 'medium', q: 'पेट्रोल और मिट्टी के तेल जैसे ईंधनों में आग लगने पर पानी क्यों नहीं डाला जाता?', o: ['पानी ऑक्सीजन बनाता है', 'तेल पानी से हल्का है, पानी के ऊपर तैरकर जलता रहता है', 'पानी तेल से हल्का है', 'पानी जलने लगता है'], a: 1, x: 'तेल <b>पानी से हल्का</b> है। पानी डालने पर तेल ऊपर तैरता है और जलता रहता है, उल्टे आग फैल जाती है।<br>ऐसी आग पर <b>कार्बन डाइऑक्साइड</b>, रेत या फ़ोम डालते हैं, जो ऑक्सीजन का रास्ता रोकते हैं।' },
+  ],
   /* NMMS-POOLS-BANK: end */
 };
 
@@ -3151,9 +3233,18 @@ function subjIcon(id, size, cls) {
    progress, not of the chapter (the shape tells the chapters apart) */
 var ICON_HUE = {};
 (function () { for (var k in ICONS) if (Object.prototype.hasOwnProperty.call(ICONS, k)) ICON_HUE[k] = 'orange'; })();
+/* 3.162.0 a chapter with no drawing of its own (the Science chapters, so far) wears its subject's drawing: the same plate, the same size */
+function chArt(ch) {
+  if (has(ICONS, ch)) return ICONS[ch];
+  var p = PLANS.nmms, i;
+  for (i = 0; i < p.chapters.length; i++) if (p.chapters[i].id === ch && p.chapters[i].sub && has(SUBJ_ICONS, p.chapters[i].sub)) return SUBJ_ICONS[p.chapters[i].sub];
+  return null;
+}
+function chHasArt(ch) { return !!chArt(ch); }
 function chIcon(ch, size, cls) {
-  if (!has(ICONS, ch)) return '';
-  return '<svg class="chi' + (cls ? ' ' + cls : '') + '" viewBox="0 0 64 64" width="' + size + '" height="' + size + '" aria-hidden="true" focusable="false">' + icBody(ICONS[ch]()) + '</svg>';
+  var art = chArt(ch);
+  if (!art) return '';
+  return '<svg class="chi' + (cls ? ' ' + cls : '') + '" viewBox="0 0 64 64" width="' + size + '" height="' + size + '" aria-hidden="true" focusable="false">' + icBody(art()) + '</svg>';
 }
 /* a glyph drawn ON a coloured fill (the tick on green): dark ink, never white (3.10.0) */
 var IC_INK = '#141414';
@@ -3875,24 +3966,26 @@ function markTopic(mine, ch, mark) { for (var i = 0; i < mine.length; i++) if (m
    Mark 1 (2) of SPACING other chapters, so the student comes back to it a few days later (a "big" chapter does not wait). */
 var SLOTS = 2, SPACING = 2;
 /* the Mark 1s of this course that are on the go right now, in study order */
-function markActive(u) {
+function chSub(c) { return c && c.sub ? c.sub : 'mat'; }   // 3.162.0 the subject of a chapter of the plan (MAT, or Science): the rules below count within one subject
+function markActive(u, sub) {
   var plan = planOf(courseOf(u)), mine = topicsOf(u);
   if (!plan) return [];
-  return plan.chapters.map(function (c) { return markTopic(mine, c.id, 1); }).filter(function (t) {
+  return plan.chapters.filter(function (c) { return !sub || chSub(c) === sub; }).map(function (c) { return markTopic(mine, c.id, 1); }).filter(function (t) {
     return t && topicStats(u, t).attempted > 0 && !markPassed(u, t) && !markWorked(u, t);
   });
 }
 /* null when open; otherwise { kind: 'slots' | 'pass' | 'gap', by: the Mark to work on (may be null), wait: [the Marks it waits for], need: how many more } */
 function markLock(u, t) {
-  var cid = courseOf(u), plan = planOf(cid), mine, chs, i, own, act, done, by;
+  var cid = courseOf(u), plan = planOf(cid), mine, chs, i, own, act, done, by, sub;
   if (!plan || !Array.isArray(t.courses) || t.courses.indexOf(cid) < 0) return null;
   if (markPassed(u, t) || topicStats(u, t).attempted > 0) return null;   // once a Mark was opened and worked on, it never locks again
   mine = topicsOf(u);
-  chs = plan.chapters.filter(function (c) { return !!markTopic(mine, c.id, t.mark === 1 ? 1 : t.mark - 1); });
+  sub = chSub(byId(plan.chapters, t.ch));
+  chs = plan.chapters.filter(function (c) { return chSub(c) === sub && !!markTopic(mine, c.id, t.mark === 1 ? 1 : t.mark - 1); });
   for (i = 0; i < chs.length; i++) if (chs[i].id === t.ch) break;
   if (i === chs.length) return null;                              // not in the plan: never locked by it
   if (t.mark === 1) {
-    act = markActive(u);
+    act = markActive(u, sub);
     return act.length < SLOTS ? null : { kind: 'slots', by: act[0], wait: act, need: 1 };
   }
   own = markTopic(mine, t.ch, t.mark - 1);
@@ -3901,7 +3994,7 @@ function markLock(u, t) {
   done = chs.filter(function (c) { return c.id !== t.ch && markPassed(u, markTopic(mine, c.id, t.mark - 1)); }).length;
   if (done >= SPACING) return null;
   /* what to practise meanwhile: a chapter on the go, else the first one of the plan whose previous-level Mark is still open to pass */
-  by = markActive(u)[0] || null;
+  by = markActive(u, sub)[0] || null;
   for (i = 0; !by && i < chs.length; i++) {
     own = markTopic(mine, chs[i].id, t.mark - 1);
     if (chs[i].id !== t.ch && !markPassed(u, own) && !markLock(u, own)) by = own;
@@ -5847,7 +5940,7 @@ function markOpens(u, t) {
   if (!nx) return '';
   c = byId(plan.chapters, t.ch);
   if (c && c.big) return 'Unlocks M' + nx.mark;
-  done = plan.chapters.filter(function (x) { var m = x.id !== t.ch && markTopic(mine, x.id, t.mark); return m && markPassed(u, m); }).length;
+  done = plan.chapters.filter(function (x) { var m = x.id !== t.ch && chSub(x) === chSub(c) && markTopic(mine, x.id, t.mark); return m && markPassed(u, m); }).length;
   return done >= SPACING ? 'Unlocks M' + nx.mark : 'M' + nx.mark + ' after ' + plural(SPACING - done, 'more chapter');
 }
 /* 3.9.1 "today's practice" is ONE whole set: done once a set was finished today (the sessions log keeps only finished sets) */
@@ -5863,7 +5956,7 @@ function homeTop(u, st, wxp) {
 }
 function homeToday(u, t, line) {
   var st = topicStats(u, t), n = setSize(u, t), c = t.mark ? chapterOf(t) : null, art, mid;
-  art = t.ch && has(ICONS, t.ch) ? chIcon(t.ch, 160) : '<span class="hero-emoji">' + esc(t.emoji || '') + '</span>';
+  art = t.ch && chHasArt(t.ch) ? chIcon(t.ch, 160) : '<span class="hero-emoji">' + esc(t.emoji || '') + '</span>';
   mid = '<span class="hm-art">' + art + '</span>' + (c && c.hi ? '<span class="hm-en">' + escName(c.name) + '</span><span class="hm-name" lang="hi">' + esc(c.hi) + '</span>'
     : '<span class="hm-name">' + esc(c ? c.name : t.name) + '</span>');
   return (c ? '<button type="button" class="hm-mid" data-act="chapter" data-ch="' + esc(c.id) + '" aria-label="' + esc(c.name) + ', open the chapter">' + mid + '</button>'
@@ -6046,7 +6139,7 @@ function chCard(u, v) {
 }
   '<path d="M10.5 13.5h3v3.5h-3z" fill="#CF8E00"/><rect x="7" y="17" width="10" height="3.6" rx="1.4" fill="#9E6C00"/></svg>';
 /* the subjects of the NMMS course: MAT has its chapters; the SAT parts come later */
-var SUBJECTS = [{ id: 'mat', name: 'MAT', open: true }, { id: 'sci', name: 'Science', en: 'Science' }, { id: 'sst', name: 'SST', en: 'Social science' }, { id: 'math', name: 'Maths', en: 'Maths' }];
+var SUBJECTS = [{ id: 'mat', name: 'MAT', open: true }, { id: 'sci', name: 'Science', en: 'Science', open: true }, { id: 'sst', name: 'SST', en: 'Social science' }, { id: 'math', name: 'Maths', en: 'Maths' }];
 /* How far the student is through the whole subject, 0..1: every chapter has three steps (M1, M2, M3), and each step counts from
    nothing to one — a passed step is one, a step on the way counts its right answers out of those its pass needs. Steps that have no
    questions yet count as nothing, so the line never claims more than was done. */
@@ -6084,39 +6177,45 @@ function pathOrder(list, kind, near) {
   a.sort(function (p, q) { return p.r - q.r || q.n - p.n || p.i - q.i; });
   return a.map(function (o) { return o.x; });
 }
+var SECTIONS = [{ id: 'mat', hi: 'मानसिक योग्यता', en: 'Mental Ability' }, { id: 'sci', hi: 'विज्ञान', en: 'Science' }];   // 3.162.0 the parts of the Topics page of an exam: one builder for each
 function markTopics(u, plan) {
-  var mine = topicsOf(u), views, html;
-  views = plan.chapters.map(function (c) { return chapterView(u, mine, c); });
-  views = pathOrder(views, function (v) { return v.k; }, function (v) { if (!v.t) return 0; var st = topicStats(u, v.t); return st.mastered / Math.max(1, passNeed(v.t)); });
+  var mine = topicsOf(u), html;
   /* the subjects, as tiles: shown by their pictures, the ones still to come greyed with a small clock */
   html = '<div class="subj-row">' + SUBJECTS.map(function (sj) {
     return sj.open ? '<button type="button" class="subj on" aria-current="true" data-act="subj-go" data-id="' + sj.id + '"><span class="subj-ico">' + subjIcon(sj.id, 36) + '</span><span class="subj-t">' + sj.name + '</span></button>'
       : '<button type="button" class="subj soon" data-act="subj-soon" data-id="' + sj.id + '" aria-label="' + sj.en + ', coming soon"><span class="subj-ico">' + subjIcon(sj.id, 36) +
         '<span class="subj-clock">' + li('clock', 12) + '</span></span><span class="subj-t">' + sj.name + '</span></button>';
   }).join('') + '<i class="subj-ind" aria-hidden="true"></i></div>';   // 3.115.0 the line under the subject you are in
-  /* 3.9.1 the subject's own header, like a book's cover: a small label, its name big, one line of what it is, its picture —
-     then the thin progress line with the three medals. No panel around it, no counts to read. */
-  html += '<div class="mat-hero" data-sec="mat"><div class="mh-kick"><button type="button" class="mh-pill" data-act="topics-info" aria-label="NMMS Bihar: how the tests work">NMMS Bihar</button></div><div class="mh-row"><div class="grow">' +
-    '<div class="mh-title" lang="hi" role="heading" aria-level="1">मानसिक योग्यता</div>' +
-    '<div class="mh-desc">Mental Ability</div></div>' +
-    '<span class="mh-art">' + subjIcon('mat', 96) + '</span></div></div>';   // 3.26.0 only the syllabus: the medal line left (each chapter shows its own progress)
-  /* one path, in the order of study — a chapter keeps its place; where it stands is shown on its own panel. 3.110.0 (the owner) the
-     mock papers' panel is its first stop, joined to it */
-  html += '<div class="ch-list path">' + packSection(u) + views.map(function (v) { return chCard(u, v); }).join('') + '</div>';
+  SECTIONS.forEach(function (sec, n) {
+    var views = plan.chapters.filter(function (c) { return chSub(c) === sec.id; }).map(function (c) { return chapterView(u, mine, c); });
+    if (!views.length) return;
+    views = pathOrder(views, function (v) { return v.k; }, function (v) { if (!v.t) return 0; var st = topicStats(u, v.t); return st.mastered / Math.max(1, passNeed(v.t)); });
+    /* 3.9.1 the subject's own header, like a book's cover: a small label, its name big, one line of what it is, its picture.
+       No panel around it, no counts to read. */
+    html += '<div class="mat-hero" data-sec="' + sec.id + '"><div class="mh-kick"><button type="button" class="mh-pill" data-act="topics-info" aria-label="NMMS Bihar: how the tests work">NMMS Bihar</button></div><div class="mh-row"><div class="grow">' +
+      '<div class="mh-title" lang="hi" role="heading" aria-level="1">' + sec.hi + '</div>' +
+      '<div class="mh-desc">' + sec.en + '</div></div>' +
+      '<span class="mh-art">' + subjIcon(sec.id, 96) + '</span></div></div>';   // 3.26.0 only the syllabus: the medal line left (each chapter shows its own progress)
+    /* one path, in the order of study — a chapter keeps its place; where it stands is shown on its own panel. 3.110.0 (the owner) the
+       mock papers' panel is the first stop of the first part, joined to it */
+    html += '<div class="ch-list path">' + (n === 0 ? packSection(u) : '') + views.map(function (v) { return chCard(u, v); }).join('') + '</div>';
+  });
   return html;
 }
 /* 3.9.1 as the chapters scroll up, the name and the line above them fade, soften and stay a little behind: the chapters rise over
    them. Only opacity, a small blur and a move — and not at all with "Reduce animations" or a phone set to reduce motion. */
 AFTER.topics = function (sc) {
-  var hd = sc.querySelector('.mat-hero'), queued = false;
+  var heads = [].slice.call(sc.querySelectorAll('.mat-hero')), queued = false;
   subjSpy(sc);
-  if (!hd || calmMotion()) return;
+  if (!heads.length || calmMotion()) return;
   function draw() {
     queued = false;
-    var h = hd.offsetHeight || 1, t = Math.max(0, Math.min(1, (sc.scrollTop - hd.offsetTop + 24) / (h * 0.8)));   // from the moment it reaches the top
-    hd.style.opacity = String(1 - t);
-    hd.style.transform = t ? 'translateY(' + (t * h * 0.35).toFixed(1) + 'px) scale(' + (1 - 0.04 * t).toFixed(3) + ')' : '';
-    hd.style.filter = t > 0.05 ? 'blur(' + (t * 3).toFixed(1) + 'px)' : '';
+    heads.forEach(function (hd) {   // 3.162.0 every part's header (MAT, Science) does the same
+      var h = hd.offsetHeight || 1, t = Math.max(0, Math.min(1, (sc.scrollTop - hd.offsetTop + 24) / (h * 0.8)));   // from the moment it reaches the top
+      hd.style.opacity = String(1 - t);
+      hd.style.transform = t ? 'translateY(' + (t * h * 0.35).toFixed(1) + 'px) scale(' + (1 - 0.04 * t).toFixed(3) + ')' : '';
+      hd.style.filter = t > 0.05 ? 'blur(' + (t * 3).toFixed(1) + 'px)' : '';
+    });
   }
   sc.addEventListener('scroll', function () { if (!queued) { queued = true; (window.requestAnimationFrame || setTimeout)(draw); } }, { passive: true });
   draw();
@@ -6215,8 +6314,8 @@ ACTIONS['topics-info'] = function () {
   var plan = planOf(courseOf(user)), mine = topicsOf(user), size = (mine[0] && mine[0].size) || user.settings.size;
   if (!plan) return;
   showModal('<div class="m-title center">How the tests work</div><div class="m-text">Each test has ' + plural(size, 'question') + '; the ones you got wrong come back first. ' +
-    'Right answers add up across tests, so a bad test never wipes out earlier work. You can have ' + SLOTS + ' chapters on the go at a time.</div>' +
-    '<div class="m-text">' + esc(plan.note) + ' SAT (Science 35, Social Science 35, Maths 20) comes after the MAT chapters.</div>' +
+    'Right answers add up across tests, so a bad test never wipes out earlier work. You can have ' + SLOTS + ' chapters on the go at a time in each subject.</div>' +
+    '<div class="m-text">' + esc(plan.note) + ' SAT is Science 35, Social Science 35 and Maths 20: the Science chapters are in the Science part, the others come later.</div>' +
     '<div class="m-actions"><button class="btn btn-primary" data-act="modal-close">Got it</button></div>');
 };
 ACTIONS['subj-soon'] = function (el) {
@@ -7063,7 +7162,7 @@ SCREENS.summary = function () {
     acc = n ? Math.round(S.correct * 100 / n) : 0,
     stat = function (ico, val, key) { return '<div class="sm-stat">' + statIcon(ico, 36) + '<div class="sm-v num">' + val + '</div>' + (key ? '<div class="sm-k">' + key + '</div>' : '') + '</div>'; };
   html = '<div class="page bg-dash summary sm2"><div class="sm-top"><button type="button" class="icon-btn" data-act="home" aria-label="Close">' + li('close') + '</button></div>' +
-    '<div class="sm-hero">' + (t.ch && has(ICONS, t.ch) ? '<div class="sm-art">' + chIcon(t.ch, 88) + '</div>' : '') +
+    '<div class="sm-hero">' + (t.ch && chHasArt(t.ch) ? '<div class="sm-art">' + chIcon(t.ch, 88) + '</div>' : '') +
     '<div class="sm-title" role="heading" aria-level="1">' + (S.correct === n ? 'Perfect!' : good ? 'Well done!' : 'Set complete') + '</div><div class="sm-sub">' + esc(String(t.name).split(' · ')[0]) + (t.mark ? '<span class="mk">Mark ' + t.mark + '</span>' : '') + '</div></div>' +
     /* 3.13.0 three blocks: how right (the share, and the count under it), how long, how much XP (it counts up) */
     '<div class="sm-stats">' + stat('tick', acc + '%', S.correct + '/' + n) + stat('clock', fmtTime(S.elapsed), '') +
@@ -7082,7 +7181,7 @@ SCREENS.summary = function () {
   nx = recommendTopic(u); same = !nx || nx.id === t.id;
   if (same) nx = t;
   nn2 = setSize(u, nx);
-  html += '<div class="sm-cap">UP NEXT</div><div class="next-card">' + (nx.ch && has(ICONS, nx.ch) ? chTile(nx.ch, 40) : '') +
+  html += '<div class="sm-cap">UP NEXT</div><div class="next-card">' + (nx.ch && chHasArt(nx.ch) ? chTile(nx.ch, 40) : '') +
     '<div class="grow"><div class="next-t"' + (nx.ch ? ' lang="hi"' : '') + '>' + esc(nx.ch ? (chapterOf(nx).hi || chapterOf(nx).name) : nx.name) + (nx.mark ? '<span class="mk">M' + nx.mark + '</span>' : '') + '</div>' +
     '</div></div>' +
     '<div class="sm-dock">' + (same ? '<button type="button" class="btn btn-primary" data-act="again">Next set</button>'
@@ -7497,7 +7596,7 @@ SCREENS.progress = function () {
     wt = weakestTopic(u); n = wt ? 'Weakest' : 'Up next'; wt = wt || recommendTopic(u);   /* 3.44.0 "Weakest" only when it is */
     if (wt) {
       ws = topicStats(u, wt);
-      html += '<div class="hero next-step"><div class="cp hero-kick">' + n + '</div><div class="row ns-row">' + (wt.ch && has(ICONS, wt.ch) ? chTile(wt.ch, 40) : '') +
+      html += '<div class="hero next-step"><div class="cp hero-kick">' + n + '</div><div class="row ns-row">' + (wt.ch && chHasArt(wt.ch) ? chTile(wt.ch, 40) : '') +
         '<div class="grow"><div class="ns-name"' + (wt.ch ? ' lang="hi"' : '') + '>' + esc(wt.ch ? (chapterOf(wt).hi || chapterOf(wt).name) : wt.name) + '</div>' +
         (wt.mark && topicTodo(u, wt) ? passBar(u, wt) : '<div class="ns-l">' + ws.pct + '% mastered</div>') + '</div></div>' +
         '<button class="btn btn-primary btn-cta" data-act="start" data-topic="' + wt.id + '">Practice</button></div>';
