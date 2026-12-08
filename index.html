@@ -260,6 +260,7 @@ sub,sup{font-size:.72em;line-height:0}
 .screen::-webkit-scrollbar{display:none}
 /* one light fade per screen; never starts invisible, so a throttled WebView still shows content */
 @keyframes scr{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+.screen.qn{animation:none}.screen.qn .qz>:not(.q-header){animation:qn-in var(--t-fade) var(--ease-std) both}.qz.qn-out>:not(.q-header){opacity:0;transition:opacity var(--t-in) var(--ease-std)}@keyframes qn-in{from{opacity:0}}   /* 3.160.0 (the owner, on Brilliant's) one question to the next: a calm fade out and in, in place; the X and the dots stay */
 /* 3.17.0 TAB SWITCH (the owner's timeline; see tabTo). Native View Transitions: the browser keeps a still picture of the old
    page, the new one is built behind it, so no frame is ever empty or half-drawn. Only the page moves: it leaves (120 ms,
    fading, 10 px down), then the next one comes (150 ms, fading in and rising 10 px into place). Everything else is shown
@@ -3280,7 +3281,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.159.0',
+  VERSION: '3.160.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -4968,6 +4969,7 @@ function paint(quiet) {
   }
   elScreens.innerHTML = '<div class="screen' + (quiet ? ' quiet' : '') + (off ? ' still' : '') + '" data-screen="' + e.s + '">' + html + '</div>';
   sc = elScreens.firstChild;
+  if (qTurnIn) { qTurnIn = false; if (e.s === 'practice') sc.classList.add('qn'); }   // 3.160.0 the next question fades in, nothing moves
   if (elPhone) elPhone.classList.toggle('bar-top', !!sc.querySelector('.subj-row'));   // 3.131.0 the subject bar is pinned at the top: no fade over it
   if (elPhone) elPhone.classList.toggle('wide', !!sc.querySelector('.page.qz') && wideNow());   // 3.58.0 a lying tablet: a set or a paper across the screen
   if (quiet) sc.scrollTop = keep; else if (e.scroll) sc.scrollTop = e.scroll;
@@ -8499,7 +8501,7 @@ ACTIONS.next = function () {
   if (!S || S.done) return;
   it = S.items[S.i];
   if (!it || qStage(it) !== 'done') return;
-  if (S.i < S.items.length - 1) { S.i++; paint(); }
+  if (S.i < S.items.length - 1) { qTurn(function () { S.i++; qTurnIn = true; paint(); }); }
   else {
     finishSession(); stack[stack.length - 1] = { s: 'summary' }; paint();
     S.skPending = liveStreak(user) > S.streak0;      // 3.13.0 the first set of the day: the streak moment
@@ -8511,6 +8513,17 @@ ACTIONS.next = function () {
 /* 3.39.0 the room above the question block is held at its size, so a longer result sheet (Why?) takes the room below the
    block instead of lifting the question away from the eye. Only if the sheet would then cover the answers is the block
    lifted, and only as far as it must (16 px clear of the sheet), in the same frame. */
+/* 3.160.0 (the owner, on Brilliant's) from one question to the next: the question, its answers and the sheet fade out (150 ms)
+   and the next ones fade in where they stand (200 ms). Nothing moves: the X and the dots stay, the page does not rise or shake.
+   With Reduce animations, or the phone's reduce-motion, the next question is simply there. */
+var qTurnIn = false;
+function qTurn(go) {
+  var pg = elScreens.querySelector('.page.qz');
+  if (!pg || motionOff() || (user && user.settings.calm)) { go(); return; }
+  lock(150);
+  pg.classList.add('qn-out');
+  setTimeout(go, 150);
+}
 function qHold(box, fit) {
   var pg = box && box.closest ? box.closest('.qz') : null, it = S && S.items[S.i], hd, bd, ans, over, v;
   if (!pg || elPhone.classList.contains('wide')) return;   // 3.58.0 laid across a lying tablet, the sheet has its own place: nothing to hold
