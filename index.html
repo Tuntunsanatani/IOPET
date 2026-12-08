@@ -260,7 +260,7 @@ sub,sup{font-size:.72em;line-height:0}
 .screen::-webkit-scrollbar{display:none}
 /* one light fade per screen; never starts invisible, so a throttled WebView still shows content */
 @keyframes scr{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
-.screen.qn{animation:none}.screen.qn .qz>:not(.q-header){animation:qn-in var(--t-fade) var(--ease-std) both}.qz.qn-out>:not(.q-header){opacity:0;transition:opacity var(--t-in) var(--ease-std)}@keyframes qn-in{from{opacity:0}}   /* 3.160.0 (the owner, on Brilliant's) one question to the next: a calm fade out and in, in place; the X and the dots stay */
+.screen.qn{animation:none}.screen.qn .qz>:not(.q-header){animation:qn-in 220ms var(--ease-std) both}.qz.qn-out>:not(.q-header){opacity:0;transition:opacity 270ms var(--ease-std)}@keyframes qn-in{from{opacity:0}}   /* 3.160.0 (the owner, on Brilliant's) one question to the next: a calm fade out and in, in place; the X and the dots stay */
 /* 3.17.0 TAB SWITCH (the owner's timeline; see tabTo). Native View Transitions: the browser keeps a still picture of the old
    page, the new one is built behind it, so no frame is ever empty or half-drawn. Only the page moves: it leaves (120 ms,
    fading, 10 px down), then the next one comes (150 ms, fading in and rising 10 px into place). Everything else is shown
@@ -3281,7 +3281,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.160.0',
+  VERSION: '3.160.1',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -8513,16 +8513,16 @@ ACTIONS.next = function () {
 /* 3.39.0 the room above the question block is held at its size, so a longer result sheet (Why?) takes the room below the
    block instead of lifting the question away from the eye. Only if the sheet would then cover the answers is the block
    lifted, and only as far as it must (16 px clear of the sheet), in the same frame. */
-/* 3.160.0 (the owner, on Brilliant's) from one question to the next: the question, its answers and the sheet fade out (150 ms)
-   and the next ones fade in where they stand (200 ms). Nothing moves: the X and the dots stay, the page does not rise or shake.
+/* 3.160.0 (the owner, on Brilliant's) from one question to the next: the question, its answers and the sheet fade out (270 ms), the page
+   rests white for 150 ms, and the next ones fade in where they stand (220 ms): Brilliant's timing, measured from its video. Nothing moves: the X and the dots stay, the page does not rise or shake.
    With Reduce animations, or the phone's reduce-motion, the next question is simply there. */
 var qTurnIn = false;
 function qTurn(go) {
   var pg = elScreens.querySelector('.page.qz');
   if (!pg || motionOff() || (user && user.settings.calm)) { go(); return; }
-  lock(150);
+  lock(420);
   pg.classList.add('qn-out');
-  setTimeout(go, 150);
+  setTimeout(go, 420);   // 270 ms out, then 150 ms of white: the pause before the next question (Brilliant's, measured frame by frame)
 }
 function qHold(box, fit) {
   var pg = box && box.closest ? box.closest('.qz') : null, it = S && S.items[S.i], hd, bd, ans, over, v;
