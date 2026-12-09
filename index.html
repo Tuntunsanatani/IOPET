@@ -131,7 +131,7 @@
   --glow-a:rgba(255,159,10,.20);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.12);   /* only the celebration glows (--glow-a) */
   --bar:#141414;                    /* the phone's top bar (BAR in app.js, the same value) = the page colour */
   --ic-p:#FFF8E7;--ic-ps:#CFC8B6;--ic-pes:#A39C8C;--ic-pef:#E6DFCC;--ic-pedge:transparent;   /* the drawings' paper: the cream of the diya's bowl */
-  --r-sm:12px;--word-shadow:0 1px 2px rgba(0,0,0,.2);--r-md:18px;--r-lg:24px;--r-xl:32px;--r-pill:999px;--r-btn:16px;
+  --r-sm:12px;--word-shadow:0 1px 2px rgba(0,0,0,.2);--btn-light:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,0) 50%);--r-md:18px;--r-lg:24px;--r-xl:32px;--r-pill:999px;--r-btn:16px;
   /* 3.49.0 the NMMS card (the owner): light mint in both looks; the name in the dark of the boy's bag; WIN in green; the
      prize in steel, raised, a glint crossing it; the orange disc behind the boy reaches under the prize's last figures */
   --nm-bg:linear-gradient(170deg,#EAF8F1 0%,#D5F1E4 100%);--nm-ink:#2A2530;--nm-win:#0E8A4E;--nm-steel-flat:#4E585E;
@@ -1705,6 +1705,11 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 /* 3.172.0 (the owner, 9 Dec 2026, Brilliant's Continue beside ours): the words on every quiz button with a lip (Continue, Check, See results, Back, Submit) are 16 px (were 17; the .03em spacing is FINAL and stays), with a soft shadow under them so they stand off the colour */
 .qz .qr-go,.qz .btn-check,.qz .btn-neutral{font-size:var(--fs-in);text-shadow:var(--word-shadow)}
 .qz .qr-go.qr-try{text-shadow:none}
+/* 3.173.0 (the owner, 9 Dec 2026): every button in the app reads as the quiz's Continue (3.172.0, FINAL): 16 px words, and the soft word shadow where the words are light on a lipped button (orange keeps its dark words clean, a shadow under dark words only blurs them); and the light falls from above: each lipped button is a little darker at its top edge, fading out by its middle. A button that cannot be pressed keeps neither */
+.btn,.au-go{font-size:var(--fs-in)}
+.btn.btn.btn-neutral,.btn.btn.qr-go.ok,.btn.btn.qr-go.plain{text-shadow:var(--word-shadow)}
+.btn.btn.btn-primary,.btn.btn.btn-neutral,.btn.btn.qr-go.ok,.btn.btn.qr-go.plain,.au-go.au-go.on,.pack-hero-price.pack-hero-price,.qz .q-dock .btn.btn-check:not([disabled]),.qz .btn.btn.q-skip{background-image:var(--btn-light)}
+.qz .btn-check[disabled],.btn.btn.btn[disabled],.btn.btn.btn[aria-disabled="true"],.au-go.au-go:not(.on){text-shadow:none;background-image:none}
 .gm .gm-card,.gm .gm-tile,.gm .gm-key{border-width:0}
 .gm .gm-card{padding:calc(12px + var(--bw-edge)) calc(12px + var(--bw-edge)) calc(12px + var(--bw-edge)) calc(16px + var(--bw-edge));box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
 .gm .gm-tile,.gm .gm-key{box-shadow:0 2px 0 var(--edge),inset 0 0 0 var(--bw-opt) var(--edge)}
@@ -3632,7 +3637,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.172.0',
+  VERSION: '3.173.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
