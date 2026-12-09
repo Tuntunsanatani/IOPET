@@ -229,10 +229,10 @@ try {
         if (!js.includes("window.getComputedStyle(b).position === 'sticky') return;")) e.push('choosing must not scroll the page while the row is pinned (showCheck)');
         return e;
       } },
-    { what: 'an option answers in colour only, as Brilliant\'s: chosen in the flame (border and words), right in one green, wrong faded with its cross merged into its border; nothing swells, springs, sparkles or shakes', since: '3.56.0, 3.57.0; the cross\'s colour 3.59.0', status: 'FINAL, the owner, 26 Nov 2026; the cross\'s colour changed at the owner\'s request 26 Nov 2026; the chosen border thinner (1.5 px) at the owner\'s request 27 Nov 2026; the chosen border 1 px with the words still (3.167.0) FINAL (9 Dec 2026); a drawn option\'s lines in its colour (3.81.0) FINAL 28 Nov 2026',
+    { what: 'an option answers in colour only, as Brilliant\'s: chosen in Check\'s charcoal (border and words, 3.168.0), right in one green, wrong faded with its cross merged into its border; nothing swells, springs, sparkles or shakes', since: '3.56.0, 3.57.0; the cross\'s colour 3.59.0', status: 'FINAL, the owner, 26 Nov 2026; the cross\'s colour changed at the owner\'s request 26 Nov 2026; the chosen border thinner (1.5 px) at the owner\'s request 27 Nov 2026; the chosen border 1 px with the words still (3.167.0) FINAL (9 Dec 2026); a drawn option\'s lines in its colour (3.81.0) FINAL 28 Nov 2026',
       test: () => {
         const e = [], js = scripts.join('\n'), has = (sel, body) => { if (rule(sel) !== body) e.push(sel + ' must be exactly ' + body); };
-        has('.qz .opt-btn.sel', 'border-color:var(--primary);background:var(--done-bg);box-shadow:inset000.34pxvar(--primary);color:var(--primary)');
+        has('.qz .opt-btn.sel', 'border-color:var(--neutral);background:var(--off);box-shadow:inset000.34pxvar(--neutral);color:var(--neutral)');   // 3.168.0 (the owner): Check's charcoal, not the flame
         has('.qz .opt-btn:active', 'transform:none');
         has('.qz .opt-btn.sel-in', 'animation:q-selvar(--t-state)var(--ease-swift)');
         has('.qz .opt-btn.sel,.gm-field.has', 'border-width:var(--bw)');
