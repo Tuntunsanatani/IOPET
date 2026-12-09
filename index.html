@@ -1570,7 +1570,12 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz .opt-btn.sel .fv-f,.qz .opt-btn.sel .fig-hub,.qz .opt-btn.correct .fv-f,.qz .opt-btn.correct .fig-hub{stroke:currentColor}
 .qz .opt-btn.sel .fv-f,.qz .opt-btn.correct .fv-f{fill:currentColor}
 .qz .opt-btn.sel .fig,.qz .opt-btn.correct .fig{color:inherit}   /* the drawing takes the option's colour, not its own ink */
-.qz .opt-btn.sel,.gm-field.has{border-width:var(--bw-ctl)}   /* 3.69.0 (the owner) a choice answers the tap: its border one step thinner (2 to 1.5 px), the box the same size */
+.qz .opt-btn.sel,.gm-field.has{border-width:var(--bw)}   /* 3.69.0 (the owner) a choice answers the tap: its border one step thinner (2 to 1.5 px), the box the same size */
+/* 3.167.0 (the owner, 9 Dec 2026: only the colour answers the tap, nothing moves): the chosen border is 1 px (a phone drew the 1.5 px as 1 px anyway) and the pixel it gives back goes to the padding, so the words stay where they were */
+.qz .opts .opt-btn.sel{padding:calc(12px + var(--bw-edge) - var(--bw)) calc(16px + var(--bw-edge) - var(--bw))}
+.qz .opts.grid .opt-btn.sel{padding:calc(24px + var(--bw-edge) - var(--bw)) calc(8px + var(--bw-edge) - var(--bw)) calc(12px + var(--bw-edge) - var(--bw))}
+.qz .opts.grid.short .opt-btn.sel{padding:calc(12px + var(--bw-edge) - var(--bw)) calc(8px + var(--bw-edge) - var(--bw))}
+.gm-field.has{padding:calc(8px + var(--bw-edge) - var(--bw)) calc(16px + var(--bw-edge) - var(--bw))}
 @keyframes q-sel{from{border-color:var(--edge);background-color:var(--surface);color:var(--ink)}}
 .qz .opt-btn.correct{border-color:var(--right-opt);background:var(--right-opt-bg);box-shadow:inset 0 0 0 .34px var(--right-opt);opacity:1;color:var(--right-opt-ink)}   /* 3.41.0 the right option in the sheet's colours (the owner: one family); 3.56.0 its border, words and mark in one green (Brilliant's, the owner) */
 .qz .opt-btn.correct .opt-mk{background:var(--right-opt);color:var(--bg)}   /* FINAL 7, changed at the owner's request (26 Nov 2026, Brilliant's): the mark in the right border's own green, its ✓ black on the dark look and white on the light (--bg) */
@@ -3596,7 +3601,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.166.0',
+  VERSION: '3.167.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
