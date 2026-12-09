@@ -400,6 +400,13 @@ try {
         if (!html.includes('.qz .q-result.try{padding-top:8px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.qz .q-dock .q-result.try .qr-go.qr-try{margin-top:4px !important;min-height:40px}')) e.push('the Try again sheet must keep 8 px above, 4 px gap, 40 px Try again, 12 px below');
         return e;
       } },
+    { what: 'the words on a quiz button with a lip: 16 px with a soft shadow, as Brilliant\'s Continue (row 25)', since: '3.172.0', status: 'FINAL (9 Dec 2026)',
+      test: () => { const e = [];
+        if (!html.includes('--word-shadow:0 1px 2px rgba(0,0,0,.2);')) e.push('--word-shadow must stay 0 1px 2px rgba(0,0,0,.2)');
+        if (!html.includes('.qz .qr-go,.qz .btn-check,.qz .btn-neutral{font-size:var(--fs-in);text-shadow:var(--word-shadow)}')) e.push('quiz button words must be 16 px with the word shadow');
+        if (!html.includes('.qz .qr-go.qr-try{text-shadow:none}')) e.push('Try again (not a button) has no shadow');
+        return e;
+      } },
     { what: 'documents: Times headings, Roboto Slab 400 text (row 24)', since: '3.148.0', status: 'FINAL, the owner, 7 Dec 2026',
       test: () => { const e = [];
         if (!html.includes(".doc-h{font-family:'IOPET Times','Times New Roman',Tinos,Times,serif;font-size:var(--fs-2xl);font-weight:700;")) e.push('.doc-h must be Times New Roman Bold (IOPET Times)');
