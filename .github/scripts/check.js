@@ -235,8 +235,10 @@ try {
         has('.qz .opt-btn.sel', 'border-color:var(--neutral);background:var(--off);box-shadow:inset000.34pxvar(--neutral);color:var(--neutral)');   // 3.168.0 (the owner): Check's charcoal, not the flame
         has('.qz .opt-btn:active', 'transform:none');
         has('.qz .opt-btn.sel-in', 'animation:q-selvar(--t-state)var(--ease-swift)');
-        has('.qz .opt-btn.sel,.gm-field.has', 'border-width:var(--bw)');
-        has('.qz .opts .opt-btn.sel', 'padding:calc(12px+var(--bw-edge)-var(--bw))calc(16px+var(--bw-edge)-var(--bw))');   // 3.167.0 (the owner): the words do not move on the tap
+        has('.qz .opts .opt-btn,.qz .opts .opt-btn.sel,.gm .gm-field,.gm .gm-field.has', 'border-width:0');   // 3.169.0 (the owner): the line is drawn inside, --bw-opt in every state
+        has('.qz .opts .opt-btn.sel,.gm .gm-field.has', 'box-shadow:inset000var(--bw-opt)var(--neutral)');
+        has('.qz .opts .opt-btn.correct,.gm .gm-field.ok', 'box-shadow:inset000var(--bw-opt)var(--right-opt)');
+        has('.qz .opts .opt-btn.wrong,.qz .opts .opt-btn.out,.gm .gm-field.bad', 'box-shadow:inset000var(--bw-opt)var(--edge)');
         has('.qz .opt-btn.sel .fig,.qz .opt-btn.correct .fig', 'color:inherit');
         if (!rule('.qz .opt-btn.sel .fv-l,.qz .opt-btn.sel .fv-k,.qz .opt-btn.sel .fig-line,.qz .opt-btn.correct .fv-l,.qz .opt-btn.correct .fv-k,.qz .opt-btn.correct .fig-line').includes('stroke:currentColor')) e.push('a drawn option\'s lines must take the option\'s colour (stroke:currentColor)');
         has('.qz .opt-btn.ok-in', 'animation:q-okvar(--t-fade)var(--ease-std)var(--q-ans)backwards');
