@@ -407,6 +407,15 @@ try {
         if (!html.includes('.qz .qr-go.qr-try{text-shadow:none}')) e.push('Try again (not a button) has no shadow');
         return e;
       } },
+    { what: 'every button as the quiz\'s Continue: 16 px words, the word shadow on light words, light from above on each lipped button, none on a disabled one (row 26)', since: '3.173.0', status: 'FINAL (9 Dec 2026)',
+      test: () => { const e = [];
+        if (!html.includes('--btn-light:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,0) 50%);')) e.push('--btn-light must stay');
+        if (!html.includes('.btn,.au-go{font-size:var(--fs-in)}')) e.push('every button\'s words 16 px');
+        if (!html.includes('.btn.btn.btn-neutral,.btn.btn.qr-go.ok,.btn.btn.qr-go.plain{text-shadow:var(--word-shadow)}')) e.push('the word shadow on light words');
+        if (!html.includes('.btn.btn.btn-primary,.btn.btn.btn-neutral,.btn.btn.qr-go.ok,.btn.btn.qr-go.plain,.au-go.au-go.on,.pack-hero-price.pack-hero-price,.qz .q-dock .btn.btn-check:not([disabled]){background-image:var(--btn-light)}')) e.push('light from above on each lipped button (not Skip)');
+        if (!html.includes('.qz .btn-check[disabled],.btn.btn.btn[disabled],.btn.btn.btn[aria-disabled="true"],.au-go.au-go:not(.on){text-shadow:none;background-image:none}')) e.push('a disabled button plain');
+        return e;
+      } },
     { what: 'documents: Times headings, Roboto Slab 400 text (row 24)', since: '3.148.0', status: 'FINAL, the owner, 7 Dec 2026',
       test: () => { const e = [];
         if (!html.includes(".doc-h{font-family:'IOPET Times','Times New Roman',Tinos,Times,serif;font-size:var(--fs-2xl);font-weight:700;")) e.push('.doc-h must be Times New Roman Bold (IOPET Times)');
