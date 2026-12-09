@@ -237,6 +237,9 @@ try {
         has('.qz .opt-btn.sel-in', 'animation:q-selvar(--t-state)var(--ease-swift)');
         has('.qz .opts .opt-btn,.qz .opts .opt-btn.sel,.gm .gm-field,.gm .gm-field.has', 'border-width:0');   // 3.169.0 (the owner): the line is drawn inside, --bw-opt in every state
         has('.qz .opts .opt-btn.sel,.gm .gm-field.has', 'box-shadow:inset000var(--bw-opt)var(--neutral)');
+  has('.gm .gm-card,.gm .gm-tile,.gm .gm-key', 'border-width:0');
+  has('.gm .gm-tile,.gm .gm-key', 'box-shadow:02px0var(--edge),inset000var(--bw-opt)var(--edge)');
+  has('.gm .gm-card.sel,.gm .gm-card.drag,.gm .gm-card.drop', 'background:var(--off);box-shadow:inset000var(--bw-opt)var(--neutral)');
         has('.qz .opts .opt-btn.correct,.gm .gm-field.ok', 'box-shadow:inset000var(--bw-opt)var(--right-opt)');
         has('.qz .opts .opt-btn.wrong,.qz .opts .opt-btn.out,.gm .gm-field.bad', 'box-shadow:inset000var(--bw-opt)var(--edge)');
         has('.qz .opt-btn.sel .fig,.qz .opt-btn.correct .fig', 'color:inherit');
