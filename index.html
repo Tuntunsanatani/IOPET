@@ -1699,6 +1699,9 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm .ok-in{animation:gm-ok var(--t-fade) var(--ease-std) calc(var(--q-ans) + var(--i,0) * var(--q-step)) backwards}   /* the student's own answer: right, place by place */
 @keyframes gm-ok{from{border-color:var(--edge);background-color:var(--surface);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}}   /* 3.56.0 colours only: the piece no longer swells (Brilliant's, the owner) */
 /* 3.170.0 (the owner, 9 Dec 2026: one rule everywhere) every piece a student taps, a key, a letter tile, a card, as an option and a typed answer are (3.169.0): its line drawn inside at --bw-opt, the same in every state, only its colour changing; the chosen one in Check's charcoal */
+/* 3.171.0 (the owner, 9 Dec 2026, Brilliant beside ours): every tap piece has the same, tighter corner (12 px, was 18), and an option in a column is 52 px tall (was 60), its words unchanged */
+.qz .opts .opt-btn,.gm .gm-field,.gm .gm-card,.gm .gm-tile,.gm .gm-key,.gm .gm-slot{border-radius:var(--r-sm)}
+.qz .opts:not(.grid) .opt-btn{min-height:52px}
 .gm .gm-card,.gm .gm-tile,.gm .gm-key{border-width:0}
 .gm .gm-card{padding:calc(12px + var(--bw-edge)) calc(12px + var(--bw-edge)) calc(12px + var(--bw-edge)) calc(16px + var(--bw-edge));box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
 .gm .gm-tile,.gm .gm-key{box-shadow:0 2px 0 var(--edge),inset 0 0 0 var(--bw-opt) var(--edge)}
@@ -3626,7 +3629,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.170.0',
+  VERSION: '3.171.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
