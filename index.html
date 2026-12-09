@@ -155,7 +155,7 @@
        motion    --t-press a finger down · --t-state one thing changes colour (focus, right, wrong, ready) · --t-fade a
                  thing appears or goes in place; --ease-swift what answers a touch, --ease-std a fade or a two-way move */
   --outline-on:#A0A0A0;--ctl-on:#282828;
-  --bw:1px;--bw-ctl:1.5px;--ring:1px;
+  --bw:1px;--bw-ctl:1.5px;--ring:1px;--bw-opt:1.6px;   /* 3.169.0 (the owner): an option's and a typed answer's line, 20 % under the 2 px edge, the same in every state */
   --h-ctl:56px;--h-btn:48px;--h-row:48px;--tap:44px;--ic:24px;--ic-sm:20px;--ic-xs:16px;
   --sp-icon:8px;--sp-rel:8px;--sp-in:16px;--sp-grp:16px;--sp-sec:24px;
   --t-press:120ms;--t-state:180ms;--t-fade:200ms;--t-q-out:200ms;--t-q-in:220ms;--t-q-in-o:130ms;--ease-q-out:cubic-bezier(.4,0,1,1);--q-out-x:-8%;--q-in-x:50%;--ease-std:cubic-bezier(.4,0,.2,1);
@@ -1570,12 +1570,25 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz .opt-btn.sel .fv-f,.qz .opt-btn.sel .fig-hub,.qz .opt-btn.correct .fv-f,.qz .opt-btn.correct .fig-hub{stroke:currentColor}
 .qz .opt-btn.sel .fv-f,.qz .opt-btn.correct .fv-f{fill:currentColor}
 .qz .opt-btn.sel .fig,.qz .opt-btn.correct .fig{color:inherit}   /* the drawing takes the option's colour, not its own ink */
-.qz .opt-btn.sel,.gm-field.has{border-width:var(--bw)}   /* 3.69.0 (the owner) a choice answers the tap: its border one step thinner (2 to 1.5 px), the box the same size */
-/* 3.167.0 (the owner, 9 Dec 2026: only the colour answers the tap, nothing moves): the chosen border is 1 px (a phone drew the 1.5 px as 1 px anyway) and the pixel it gives back goes to the padding, so the words stay where they were */
-.qz .opts .opt-btn.sel{padding:calc(12px + var(--bw-edge) - var(--bw)) calc(16px + var(--bw-edge) - var(--bw))}
-.qz .opts.grid .opt-btn.sel{padding:calc(24px + var(--bw-edge) - var(--bw)) calc(8px + var(--bw-edge) - var(--bw)) calc(12px + var(--bw-edge) - var(--bw))}
-.qz .opts.grid.short .opt-btn.sel{padding:calc(12px + var(--bw-edge) - var(--bw)) calc(8px + var(--bw-edge) - var(--bw))}
-.gm-field.has{padding:calc(8px + var(--bw-edge) - var(--bw)) calc(16px + var(--bw-edge) - var(--bw))}
+/* 3.169.0 (the owner, 9 Dec 2026, on Brilliant's): an option's line and a typed answer's is drawn inside (a phone draws a 1.5 or 1.6 px border as 1 px), --bw-opt thick in every state (plain, chosen, right, wrong): only its colour changes, and the box's 2 px edge is padding, so nothing in it ever moves */
+.qz .opts .opt-btn,.qz .opts .opt-btn.sel,.gm .gm-field,.gm .gm-field.has{border-width:0}
+.qz .opts .opt-btn{padding:calc(12px + var(--bw-edge)) calc(16px + var(--bw-edge));box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
+.qz .opts.grid .opt-btn{padding:calc(24px + var(--bw-edge)) calc(8px + var(--bw-edge)) calc(12px + var(--bw-edge))}
+.qz .opts.grid.short .opt-btn{padding:calc(12px + var(--bw-edge)) calc(8px + var(--bw-edge))}
+.gm .gm-field{padding:calc(8px + var(--bw-edge)) calc(16px + var(--bw-edge));box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
+.qz .opts .opt-btn.sel,.gm .gm-field.has{box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral)}
+.qz .opts .opt-btn.correct,.gm .gm-field.ok{box-shadow:inset 0 0 0 var(--bw-opt) var(--right-opt)}
+.qz .opts .opt-btn.wrong,.qz .opts .opt-btn.out,.gm .gm-field.bad{box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
+.qz .opts .opt-btn.sel-in{animation-name:q-sel-r}
+.qz .opts .opt-btn.ok-in{animation-name:q-ok-r}
+.qz .opts .opt-btn.ok-show{animation-name:q-show-r}
+.qz .opts .opt-btn.wrong.shake,.qz .opts .opt-btn.wrong.fade{animation-name:q-bad-r}
+.qz.q-try .opts .opt-btn.wrong.fade{animation-name:q-try-out-r}
+@keyframes q-sel-r{from{background-color:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}}
+@keyframes q-ok-r{from{background-color:var(--off);color:var(--neutral);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral)}}
+@keyframes q-show-r{from{background-color:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}}
+@keyframes q-bad-r{from{opacity:1;background-color:var(--off);color:var(--neutral);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral)}}
+@keyframes q-try-out-r{from{opacity:1;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--try-sheet)}}
 @keyframes q-sel{from{border-color:var(--edge);background-color:var(--surface);color:var(--ink)}}
 .qz .opt-btn.correct{border-color:var(--right-opt);background:var(--right-opt-bg);box-shadow:inset 0 0 0 .34px var(--right-opt);opacity:1;color:var(--right-opt-ink)}   /* 3.41.0 the right option in the sheet's colours (the owner: one family); 3.56.0 its border, words and mark in one green (Brilliant's, the owner) */
 .qz .opt-btn.correct .opt-mk{background:var(--right-opt);color:var(--bg)}   /* FINAL 7, changed at the owner's request (26 Nov 2026, Brilliant's): the mark in the right border's own green, its ✓ black on the dark look and white on the light (--bg) */
@@ -1686,7 +1699,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm .ok-in{animation:gm-ok var(--t-fade) var(--ease-std) calc(var(--q-ans) + var(--i,0) * var(--q-step)) backwards}   /* the student's own answer: right, place by place */
 @keyframes gm-ok{from{border-color:var(--edge);background-color:var(--surface)}}   /* 3.56.0 colours only: the piece no longer swells (Brilliant's, the owner) */
 .gm-field.ok-in{animation:gm-ok-f var(--t-fade) var(--ease-std) var(--q-ans) backwards}
-@keyframes gm-ok-f{from{border-color:var(--neutral);background-color:var(--off)}}   /* 3.56.0 the typed answer, from the flame to the green: colours only (the spring is gone) */
+@keyframes gm-ok-f{from{border-color:var(--neutral);background-color:var(--off);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral)}}   /* 3.56.0 the typed answer, from the flame to the green: colours only (the spring is gone) */
 .gm .ok-show{animation:q-show var(--t-state) var(--ease-std) var(--q-show) backwards}   /* the answer, shown after a miss */
 .gm .shake{animation:gm-bad var(--t-fade) var(--ease-std) var(--q-ans) backwards}
 @keyframes gm-bad{from{opacity:1}}   /* 3.102.0 a wrong piece fades, as a wrong option; nothing shakes (the owner) */
@@ -3601,7 +3614,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.168.0',
+  VERSION: '3.169.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
