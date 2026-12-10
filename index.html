@@ -124,7 +124,7 @@
   --warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);   /* a warning or an info box has no hue of its own; 3.29.0 a panel like any other */
   --info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);
   --pur-bg:var(--primary-soft);--pur-line:var(--line-2);
-  --nav:#1C1C1C;--nav-0:rgba(28,28,28,0);--flash:#FFFFFF;--flash-glow:rgba(255,255,255,.55);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#2C2C2C;--pn:#1C1C1C;--pn-line:#333333;
+  --nav:#1C1C1C;--nav-0:rgba(28,28,28,0);--flash:#FFFFFF;--flash-glow:rgba(255,255,255,.55);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#2C2C2C;--pn:#1C1C1C;--pn-line:#333333;--pn-shade:linear-gradient(to top,rgba(0,0,0,.34),rgba(0,0,0,0) 6px),linear-gradient(to top,rgba(0,0,0,.05),rgba(0,0,0,0) 50%),linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,0) 2px),linear-gradient(to right,rgba(0,0,0,.14),rgba(0,0,0,0) 2px),linear-gradient(to left,rgba(0,0,0,.14),rgba(0,0,0,0) 2px);--press-hi:rgba(255,255,255,.1);--press-lo:rgba(255,255,255,0);
   --pn-on:#241D12;--pn-on-line:#4A3A1F;   /* a chapter on the go or passed: a faint warmth of the flame on its panel */
   --ripple:rgba(255,255,255,.14);--tap-line:var(--primary);--tap-tint:rgba(255,159,10,.14);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--tap-ring:rgba(255,159,10,.34);   /* a touch on a chapter: the course colour (green is for "right") */
   --modal:var(--surface);--scrim:rgba(0,0,0,.66);--toast:#2A2A2A;--shadow:rgba(0,0,0,.5);
@@ -200,7 +200,7 @@
   --purple-dark:#A35200;
   --green:var(--good-ink);--red:var(--wrong-ink);--blue:#1F58CC;--orange:var(--primary-ink);
   --ok-line:#B4E6D3;--bad-line:#F5C2BD;--warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);--info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);--pur-line:var(--line-2);
-  --nav:#FFFFFF;--nav-0:rgba(255,255,255,0);--flash:#141414;--flash-glow:rgba(20,20,20,.16);--lock:#141414;--lock-hi:#FF8D23;--navsel:#E3E3E3;--pn:var(--surface);--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-on-line:#F5D3A3;
+  --nav:#FFFFFF;--nav-0:rgba(255,255,255,0);--flash:#141414;--flash-glow:rgba(20,20,20,.16);--lock:#141414;--lock-hi:#FF8D23;--navsel:#E3E3E3;--pn:var(--surface);--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:linear-gradient(to top,rgba(0,0,0,.09),rgba(0,0,0,0) 6px),linear-gradient(to top,rgba(0,0,0,.025),rgba(0,0,0,0) 50%),linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,0) 2px),linear-gradient(to right,rgba(0,0,0,.04),rgba(0,0,0,0) 2px),linear-gradient(to left,rgba(0,0,0,.04),rgba(0,0,0,0) 2px);--press-hi:rgba(0,0,0,0);--press-lo:rgba(0,0,0,.06);--pn-on-line:#F5D3A3;
   --ripple:rgba(20,20,20,.09);--tap-line:var(--primary);--tap-tint:rgba(255,159,10,.10);--glass:rgba(255,255,255,.5);--glass-hi:rgba(255,255,255,.95);--glass-edge:rgba(255,255,255,.6);--glass-sh:rgba(163,82,0,.14);--tap-ring:rgba(255,159,10,.26);--scrim:rgba(20,20,20,.40);--toast:#141414;--shadow:rgba(20,20,20,.14);
   --glow-a:rgba(255,159,10,.14);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.10);
   --bar:#FFFFFF;
@@ -1715,6 +1715,9 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 /* 3.175.0 (the owner, 9 Dec 2026): a passed chapter's mark is its tick alone, no disc, its centre where the disc's was, larger, in the panel's own border colour. And the orange is Brilliant's brick orange, measured (#FF8D23 lines and buttons, #FFAA5C words on dark, #A3520A words on light and the lip, #CC6A0C, #663300 and #FFCB9C the drawings' sides and lights, #2A1502 / #FEF4EA a chosen panel's ground); the logo's flame keeps its own */
 [data-theme="light"] .pi-kick{color:var(--primary-ink)}
 .path .ch-badge.done .seal circle{fill:none}.path .ch-panel .ch-badge.done .seal path{stroke:var(--primary)}.path .ch-panel .ch-badge.done,.path .ch-panel .ch-badge.done .seal{width:32px;height:32px}.path .ch-panel .ch-badge.done{right:0;top:0}
+/* 3.177.0 (the owner, 10 Dec 2026, Brilliant's panels): a panel is lit from above inside its edges, whatever its state: a deep shade rises from its bottom edge as high as that edge is thick (6 px) and fades smoothly, a faint one (5 %) reaches half its height, and a thin one (2 px) falls from its top and its sides. Pressed, it brightens where the thumb is and stays dark at the corners (--px / --py, set as the thumb comes down) */
+.path .ch-panel.ch-panel{background-image:var(--pn-shade)}
+.path .ch-panel.ch-panel:not(.k-locked):not(.k-soon):active,.path .ch-panel.ch-panel.press{background-image:radial-gradient(circle at var(--px,50%) var(--py,50%),var(--press-hi),var(--press-lo) 75%),var(--pn-shade)}
 .gm .gm-card,.gm .gm-tile,.gm .gm-key{border-width:0}
 .gm .gm-card{padding:calc(12px + var(--bw-edge)) calc(12px + var(--bw-edge)) calc(12px + var(--bw-edge)) calc(16px + var(--bw-edge));box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
 .gm .gm-tile,.gm .gm-key{box-shadow:0 2px 0 var(--edge),inset 0 0 0 var(--bw-opt) var(--edge)}
@@ -3653,7 +3656,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.176.0',
+  VERSION: '3.177.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9291,6 +9294,19 @@ function run(name, el, ev) {
 }
 /* 3.9.1 the finger leaves a mark: a soft ring spreads from where it touched — grey on the bottom bar, green on a chapter.
    Nothing of it with "Reduce animations" or a phone set to reduce motion. */
+/* 3.177.0 where the thumb comes down on a chapter panel: its light starts there */
+function panelPress(ev) {
+  var t = ev.target, p, r, pt;
+  if (t && t.nodeType === 3) t = t.parentNode;
+  for (p = t; p && p.classList && !p.classList.contains('ch-panel'); p = p.parentNode) {}
+  if (!p || !p.classList || !p.getBoundingClientRect) return;
+  pt = ev.touches && ev.touches[0] ? ev.touches[0] : ev;
+  r = p.getBoundingClientRect();
+  p.style.setProperty('--px', Math.round(pt.clientX - r.left) + 'px');
+  p.style.setProperty('--py', Math.round(pt.clientY - r.top) + 'px');
+}
+document.addEventListener('touchstart', panelPress, { passive: true });
+document.addEventListener('mousedown', panelPress);
 function splash(el, ev, cls) {
   if (calmMotion() || !el.getBoundingClientRect) return;
   var r = zR(el), clip = document.createElement('span'), dot = document.createElement('span');
