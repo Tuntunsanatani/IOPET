@@ -3232,11 +3232,22 @@ function icDep(size) { return size < 9 ? IC_DS : IC_D; }
 function icSide(size) { return ' transform="translate(0 ' + icDep(size === undefined ? 99 : size) + ')"'; }
 /* a block: its side (the darker copy, one depth lower) and its flat face (3.10.0: no shine bar). The old last argument (each
    drawing's own depth, 1.5 to 5) is not read any more: the depth comes from the size */
+/* 3.176.0 (the owner, 10 Dec 2026, Brilliant's drawings): depth by shades of one colour. A solid is now four tones of its colour,
+   lit from above as the buttons are: its side's foot in the deepest tone (d), its side (s), its face (f), and along the face's
+   top edge a thin light rim (l), so a block reads as a lit solid, not a flat sticker. Paper keeps its two theme tones */
+var IC_RIM = 1.5;
 function icBlk(x, y, w, h, r, c) {
-  var s = c === 'paper' ? '.ps' : c.s, f = c === 'paper' ? '.p' : c.f;
-  return icR(x, y + icDep(Math.max(w, h)), w, h, r, s) + icR(x, y, w, h, r, f);
+  var dp = icDep(Math.max(w, h));
+  if (c === 'paper') return icR(x, y + dp, w, h, r, '.ps') + icR(x, y, w, h, r, '.p');
+  var rim = Math.max(w, h) < 9 ? 1 : IC_RIM;
+  return icR(x, y + dp, w, h, r, c.d) + icR(x, y + dp - 1, w, h, r, c.s) + icR(x, y, w, h, r, c.l) + icR(x, y + rim, w, h - rim, Math.min(r, (h - rim) / 2), c.f);
 }
-function icDisc(cx, cy, r, c) { return icC(cx, cy + icDep(2 * r), r, c === 'paper' ? '.ps' : c.s) + icC(cx, cy, r, c === 'paper' ? '.p' : c.f); }
+function icDisc(cx, cy, r, c) {
+  var dp = icDep(2 * r);
+  if (c === 'paper') return icC(cx, cy + dp, r, '.ps') + icC(cx, cy, r, '.p');
+  var rim = 2 * r < 9 ? .8 : IC_RIM;
+  return icC(cx, cy + dp, r, c.d) + icC(cx, cy + dp - 1, r, c.s) + icC(cx, cy, r, c.l) + icC(cx, cy + rim * .5, r - rim * .5, c.f);
+}
 function icT(x, y, t, size, fill, weight) {
   return '<text x="' + x + '" y="' + y + '" dy=".36em" text-anchor="middle" font-size="' + size + '" font-weight="' + (weight || 900) + '"' +
     (fill.charAt(0) === '.' ? ' class="' + fill.slice(1) + '"' : ' fill="' + fill + '"') + '>' + t + '</text>';
@@ -3642,7 +3653,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.175.0',
+  VERSION: '3.176.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
