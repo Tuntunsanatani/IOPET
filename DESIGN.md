@@ -984,6 +984,14 @@ off in 3.26.0 and was only told by its tone.
 Not taken: Brilliant's bottom lip on the course cards it lists (a thicker border at the foot): 3.26.0 took the lip off
 IOPET's chapter cards on the owner's word; it waits for the owner's call.
 
+
+**Style B (the owner, 10 Dec 2026)**: new chapter drawings are made in style B, written at `tools/icon-kit/README.md`:
+a 960 box, an orange body with one blue accent, the side to the left in two tones, light from the top right (a rim on the
+top and right edges, one diagonal band), cuts as real gaps, every shape from a number and checked (`circcheck.py`). The
+first four (Maths: fractions, squares and roots, mensuration, rational numbers) are in `tools/icon-kit/svg/`; they are not
+in the app, as the Maths chapters are not. The drawings in the app (MAT, Science, subjects) are still in the five rules
+above; when style B goes into the app, they are redrawn in it together, so every course stays alike.
+
 ### 12.14 Brilliant's cards, and fewer words (3.31.0)
 
 The owner's word: the lip on the cards (yes), Brilliant's tactics without compromise, and as few words as possible:
