@@ -198,7 +198,7 @@ Every part that can be touched has these, in both looks, from tokens only:
 
 | Role | Token | Dark | Light | Used for |
 |---|---|---|---|---|
-| Brand action / current / progress / selected | `--primary`, `--cta` | `#FF9F0A` | `#A35200` text, `#D96C00` lines, `#FF9F0A` button fill | main button, current item (e.g. the subject), progress bars, switches that are on, the "?" in a figure |
+| Brand action / current / progress / selected | `--primary`, `--cta` | `#FF8D23` | `#A3520A` text, `#FF8D23` lines and button fill (3.175.0, Brilliant's brick orange) | main button, current item (e.g. the subject), progress bars, switches that are on, the "?" in a figure |
 | Reward | `--gold` | `#FFD84D` | `#8A5A00` (fill `#FFC400`) | XP, streak (lit), badges |
 | Correct / done | `--good` | `#2FD39A` | `#0B9468` | right answer, passed, "done" ticks |
 | Wrong answer / error / destructive | `--wrong` (panel `--wrong-soft`) | `#FF453A` (panel `#2C1A1A`) | `#D92D20` (panel `#FDECEA`) | the wrong option, the result panel after a wrong answer, review marks, form errors, delete |
@@ -234,7 +234,7 @@ Every part that can be touched has these, in both looks, from tokens only:
   - What is learned: a brighter green and white words pull against each other; and a colour is judged on the phone, not
     on a screenshot. Which green moves students most is measured on students (how fast they tap Continue, how many sets
     they finish), not chosen in advance.
-- The action orange stays `#FF9F0A`, the logo's flame. A suggested `#FFAB00` measured ΔE 2.9 from it, which is the same
+- The action orange is `#FF8D23` (3.175.0, the owner: Brilliant's brick orange, measured; before it `#FF9F0A`, the logo's flame, which keeps its own `--logo-flame`). A suggested `#FFAB00` measured ΔE 2.9 from it, which is the same
   colour to the eye, and it sits closer to the reward gold.
 - Gradients are not used, except the splash light and the skeleton's passing light.
 - Contrast: normal text ≥ 4.5 : 1, large text and icons ≥ 3 : 1, in both themes.
@@ -250,8 +250,8 @@ Dark and light are the same design. Neither is made from the other by turning co
   no button has one). A control that is only a line (`--outline`) must show on the page and on a sheet: 3 : 1 on both
   (`#8A8A8A`; dark `#6B6B6B`). In use it goes to `--outline-on` (`#5E5E5E`; dark `#A0A0A0`), never to ink.
 - **Dark**: charcoal page, lighter charcoal surfaces, off-white ink, no shadows: a surface is lifted by its grey.
-- **Orange** is not one value: the button's fill is `#FF9F0A` in both looks; orange words and thin marks are lighter on
-  dark (`#FFB340`) and deeper on light (`#A35200`, `#D96C00`); the logo's flame is `--logo-flame`. Orange is for the
+- **Orange** is not one value: the button's fill is `#FF8D23` in both looks; orange words and thin marks are lighter on
+  dark (`#FFAA5C`) and deeper on light (`#A3520A`); the drawings' shades #FFCB9C, #FF8D23, #CC6A0C, #663300; the logo's flame is `--logo-flame`. Orange is for the
   brand, the button to press and links. An icon that only shows a state (the eye of "show password") is ink, not orange.
 - **The dim behind the sign-in sheet** is `--scrim-soft`: 50 % black on dark, 40 % on light, so the brand stays readable
   above the sheet. It covers the whole page, top edge included.
