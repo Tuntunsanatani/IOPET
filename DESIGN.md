@@ -199,6 +199,7 @@ Every part that can be touched has these, in both looks, from tokens only:
 | Role | Token | Dark | Light | Used for |
 |---|---|---|---|---|
 | Brand action / current / progress / selected | `--primary`, `--cta` | `#FF8D23` | `#A3520A` text, `#FF8D23` lines and button fill (3.175.0, Brilliant's brick orange) | main button, current item (e.g. the subject), progress bars, switches that are on, the "?" in a figure |
+| Selected / on-the-go / passed panel ground, the subject glow | `--done-bg`, `--path-on`, `--path-done` | `#261E15` | `#F7F0E8` | 3.178.0 (the owner, 10 Dec 2026, on Brilliant's navy): grey first, only a faint orange tint over it, so the colour is felt, not seen, and words and pictures read easily (was `#2A1502` / `#FEF4EA`) |
 | Reward | `--gold` | `#FFD84D` | `#8A5A00` (fill `#FFC400`) | XP, streak (lit), badges |
 | Correct / done | `--good` | `#2FD39A` | `#0B9468` | right answer, passed, "done" ticks |
 | Wrong answer / error / destructive | `--wrong` (panel `--wrong-soft`) | `#FF453A` (panel `#2C1A1A`) | `#D92D20` (panel `#FDECEA`) | the wrong option, the result panel after a wrong answer, review marks, form errors, delete |
