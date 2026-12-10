@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960"><mask id="mo"><rect width="960" height="960" fill="#fff"/><line x1="440" y1="520" x2="440" y2="880" stroke="#000" stroke-width="20"/><line x1="440" y1="520" x2="80" y2="520" stroke="#000" stroke-width="20"/>
+</mask>
+ <clipPath id="co"><path d="M440 520L740 520A300 300 0 1 1 440 220Z"/></clipPath>
+ <clipPath id="uo"><rect width="960" height="520"/></clipPath>
+ <g mask="url(#mo)">
+  <path d="M400 520L700 520A300 300 0 1 1 400 220Z" fill="#A55307"/><path d="M400 520L700 520A300 300 0 1 1 400 220Z" fill="#CE6809" clip-path="url(#uo)"/>
+  <path d="M440 520L740 520A300 300 0 1 1 440 220Z" fill="#FF8D23"/>
+  <g clip-path="url(#co)">
+   <circle cx="440" cy="520" r="300" fill="none" stroke="#FFA95A" stroke-width="56" stroke-dasharray="575.96 9999" transform="rotate(-80 440 520)"/>
+   <path d="M140 560L480 220L570 220L140 650Z" fill="#FFA95A"/>
+  </g></g><mask id="mb"><rect width="960" height="960" fill="#fff"/>
+</mask>
+ <clipPath id="cb"><path d="M517.78 442.22L517.78 142.22A300 300 0 0 1 817.78 442.22Z"/></clipPath>
+ <clipPath id="ub"><rect width="960" height="442.22"/></clipPath>
+ <g mask="url(#mb)">
+  <path d="M477.78 442.22L477.78 142.22A300 300 0 0 1 777.78 442.22Z" fill="#223B9F"/><path d="M477.78 442.22L477.78 142.22A300 300 0 0 1 777.78 442.22Z" fill="#294BC6" clip-path="url(#ub)"/>
+  <path d="M517.78 442.22L517.78 142.22A300 300 0 0 1 817.78 442.22Z" fill="#456DFF"/>
+  <g clip-path="url(#cb)">
+   <circle cx="517.78" cy="442.22" r="300" fill="none" stroke="#7591FF" stroke-width="56" stroke-dasharray="575.96 9999" transform="rotate(-80 517.78 442.22)"/>
+   <path d="M217.77999999999997 482.22L557.78 142.22000000000003L647.78 142.22000000000003L217.77999999999997 572.22Z" fill="#7591FF"/>
+  </g></g></svg>
