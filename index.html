@@ -82,7 +82,7 @@
      The old names (--cream60, --pur-bg, --flame …) stay as aliases, so every rule keeps working. */
   --hl1:#FFD60A;--hl1-e:#FFD60A;--hl2:#38BDF8;--hl2-e:#38BDF8;--hl3:#F472B6;--hl3-e:#F472B6;--hl4:#4ADE80;--hl4-e:#4ADE80;   /* 3.65.0 a reason's coloured parts: bright on the dark panel */
   --bg:#141414;--bg-deep:#0E0E0E;--surface:#141414;--surface-2:#282828;--surface-3:#323232;
-  --done-bg:#2A1502;--path-on:#2A1502;--new-ink:#FFFFFF;--path-done:#2A1502;--veil:rgba(20,20,20,.5);--done-line:#FF8D23;--lip:6px;
+  --done-bg:#261E15;--path-on:#261E15;--new-ink:#FFFFFF;--path-done:#261E15;--veil:rgba(20,20,20,.5);--done-line:#FF8D23;--lip:6px;
   --win:#2DCC5A;--miss-sheet:#262626;--off:#1A1A1A;   /* 3.32.0 a right answer, as vivid as Brilliant's (measured: sheet #00350D, button #22B14C); a miss is neutral; not ready lies faint */
   --right:#2FEB64;--right-opt:var(--right);--right-opt-ink:var(--right);--right-lip:#1C9E42;--right-sheet:#0E4520;--right-opt-bg:#0A2914;--right-ink:#6CF294;--on-right:#FFFFFF;   /* 3.42.0 a right answer: Brilliant's green one step brighter (the owner, back from the leaf of 3.41.0, which looked dull on the phone). Same hue (137°) and saturation as 3.40's #2DCC5A, more light: brighter colours are felt as more pleasant, saturated ones as more exciting (Valdez & Mehrabian 1994), so it keeps both. White words (1.6:1 dark, 1.8:1 light, the owner's choice); the ✓ white on the deeper green (FINAL 7). --win stays for the set's dots (FINAL 4) */
   --edge:#2C2C2C;--bw-edge:2px;--edge-in:inset 0 0 0 .34px var(--edge);   /* 3.30.0 Brilliant's rule, measured on the owner's phone: the panel IS the ground and its border
@@ -124,7 +124,7 @@
   --warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);   /* a warning or an info box has no hue of its own; 3.29.0 a panel like any other */
   --info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);
   --pur-bg:var(--primary-soft);--pur-line:var(--line-2);
-  --nav:#1C1C1C;--nav-0:rgba(28,28,28,0);--flash:#FFFFFF;--flash-glow:rgba(255,255,255,.55);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#2C2C2C;--pn:#1C1C1C;--pn-line:#333333;
+  --nav:#1C1C1C;--nav-0:rgba(28,28,28,0);--flash:#FFFFFF;--flash-glow:rgba(255,255,255,.55);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#2C2C2C;--pn:#1C1C1C;--pn-line:#333333;--pn-shade:linear-gradient(to top,rgba(0,0,0,0.41) 0,rgba(0,0,0,0.3) 2px,rgba(0,0,0,0.21) 4px,rgba(0,0,0,0.14) 7px,rgba(0,0,0,0.095) 11px,rgba(0,0,0,0.065) 17px,rgba(0,0,0,0.045) 26px,rgba(0,0,0,0.03) 35%,rgba(0,0,0,0.017) 44%,rgba(0,0,0,0.007) 52%,rgba(0,0,0,0) 60%),linear-gradient(to bottom,rgba(0,0,0,0.2) 0,rgba(0,0,0,0.11) 1px,rgba(0,0,0,0.045) 2.5px,rgba(0,0,0,0.012) 4px,rgba(0,0,0,0) 6px),linear-gradient(to right,rgba(0,0,0,0.14) 0,rgba(0,0,0,0.07) 1px,rgba(0,0,0,0.025) 2.5px,rgba(0,0,0,0) 4.5px),linear-gradient(to left,rgba(0,0,0,0.14) 0,rgba(0,0,0,0.07) 1px,rgba(0,0,0,0.025) 2.5px,rgba(0,0,0,0) 4.5px);--press-hi:rgba(255,255,255,.1);--press-lo:rgba(255,255,255,0);
   --pn-on:#241D12;--pn-on-line:#4A3A1F;   /* a chapter on the go or passed: a faint warmth of the flame on its panel */
   --ripple:rgba(255,255,255,.14);--tap-line:var(--primary);--tap-tint:rgba(255,159,10,.14);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--tap-ring:rgba(255,159,10,.34);   /* a touch on a chapter: the course colour (green is for "right") */
   --modal:var(--surface);--scrim:rgba(0,0,0,.66);--toast:#2A2A2A;--shadow:rgba(0,0,0,.5);
@@ -180,7 +180,7 @@
   /* LIGHT: a matte light grey page, white cards, the same meanings. The flame is too light for letters on white, so text and
      thin marks use its deeper tones (--primary-ink 5.6:1, --primary for marks 3.5:1); the button keeps the bright flame. */
   --bg:#FFFFFF;--bg-deep:#E6E6E6;--surface:#FFFFFF;--surface-2:#F7F7F7;--surface-3:#EDEDED;
-  --edge:#E5E5E5;--done-bg:#FEF4EA;--path-on:#FEF4EA;--new-ink:#0E4520;--path-done:#FEF4EA;--veil:rgba(255,255,255,.5);--win:#29CC57;--miss-sheet:#EBEBEB;--off:#F5F5F5;--right:#2DE060;--right-opt:var(--right);--right-opt-ink:var(--right-lip);--right-lip:#18B348;--right-sheet:#CFF8DB;--right-opt-bg:#EFFCF3;--right-ink:#0E7C3A;   /* 3.32.0 Brilliant's, measured: sheet #D3F5DD, button #29CC57 on #15B440; not ready #F2F2F2 with #C2C2C2 */   /* 3.30.0 Brilliant's rule: white panel on the white page, a #E5E5E5 border */
+  --edge:#E5E5E5;--done-bg:#F7F0E8;--path-on:#F7F0E8;--new-ink:#0E4520;--path-done:#F7F0E8;--veil:rgba(255,255,255,.5);--win:#29CC57;--miss-sheet:#EBEBEB;--off:#F5F5F5;--right:#2DE060;--right-opt:var(--right);--right-opt-ink:var(--right-lip);--right-lip:#18B348;--right-sheet:#CFF8DB;--right-opt-bg:#EFFCF3;--right-ink:#0E7C3A;   /* 3.32.0 Brilliant's, measured: sheet #D3F5DD, button #29CC57 on #15B440; not ready #F2F2F2 with #C2C2C2 */   /* 3.30.0 Brilliant's rule: white panel on the white page, a #E5E5E5 border */
   --line:#E5E5E5;--outline:#8A8A8A;--ok-tint:rgba(11,148,104,.08);--field-bad:#C9584E;--bad-tint:rgba(217,45,32,.04);--line-2:#C7C7C7;--fill:rgba(20,20,20,.05);--dot-ring:rgba(20,20,20,.04);--fill-2:rgba(20,20,20,.09);--ink-skip:rgba(20,20,20,.75);
   --ink:#141414;--ink2:#4D4D4D;--ink3:#6A6A6A;--ink-deco:#A3A3A3;--ink-off:#D2D2D2;--ink-x:#A3A3A3;   /* 18.4, 8.4 and 5.4:1 on white (3.22.0: secondary was #5E5E5E, 6.5:1, one small step from tertiary; dark has 14.9 / 8.0 / 5.2) */
   --mark-off:#858585;
@@ -200,7 +200,7 @@
   --purple-dark:#A35200;
   --green:var(--good-ink);--red:var(--wrong-ink);--blue:#1F58CC;--orange:var(--primary-ink);
   --ok-line:#B4E6D3;--bad-line:#F5C2BD;--warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);--info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);--pur-line:var(--line-2);
-  --nav:#FFFFFF;--nav-0:rgba(255,255,255,0);--flash:#141414;--flash-glow:rgba(20,20,20,.16);--lock:#141414;--lock-hi:#FF8D23;--navsel:#E3E3E3;--pn:var(--surface);--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-on-line:#F5D3A3;
+  --nav:#FFFFFF;--nav-0:rgba(255,255,255,0);--flash:#141414;--flash-glow:rgba(20,20,20,.16);--lock:#141414;--lock-hi:#FF8D23;--navsel:#E3E3E3;--pn:var(--surface);--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:linear-gradient(to top,rgba(0,0,0,0.111) 0,rgba(0,0,0,0.081) 2px,rgba(0,0,0,0.057) 4px,rgba(0,0,0,0.038) 7px,rgba(0,0,0,0.026) 11px,rgba(0,0,0,0.018) 17px,rgba(0,0,0,0.012) 26px,rgba(0,0,0,0.008) 35%,rgba(0,0,0,0.005) 44%,rgba(0,0,0,0.002) 52%,rgba(0,0,0,0) 60%),linear-gradient(to bottom,rgba(0,0,0,0.054) 0,rgba(0,0,0,0.03) 1px,rgba(0,0,0,0.012) 2.5px,rgba(0,0,0,0.003) 4px,rgba(0,0,0,0) 6px),linear-gradient(to right,rgba(0,0,0,0.038) 0,rgba(0,0,0,0.019) 1px,rgba(0,0,0,0.007) 2.5px,rgba(0,0,0,0) 4.5px),linear-gradient(to left,rgba(0,0,0,0.038) 0,rgba(0,0,0,0.019) 1px,rgba(0,0,0,0.007) 2.5px,rgba(0,0,0,0) 4.5px);--press-hi:rgba(0,0,0,0);--press-lo:rgba(0,0,0,.06);--pn-on-line:#F5D3A3;
   --ripple:rgba(20,20,20,.09);--tap-line:var(--primary);--tap-tint:rgba(255,159,10,.10);--glass:rgba(255,255,255,.5);--glass-hi:rgba(255,255,255,.95);--glass-edge:rgba(255,255,255,.6);--glass-sh:rgba(163,82,0,.14);--tap-ring:rgba(255,159,10,.26);--scrim:rgba(20,20,20,.40);--toast:#141414;--shadow:rgba(20,20,20,.14);
   --glow-a:rgba(255,159,10,.14);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.10);
   --bar:#FFFFFF;
@@ -1715,6 +1715,9 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 /* 3.175.0 (the owner, 9 Dec 2026): a passed chapter's mark is its tick alone, no disc, its centre where the disc's was, larger, in the panel's own border colour. And the orange is Brilliant's brick orange, measured (#FF8D23 lines and buttons, #FFAA5C words on dark, #A3520A words on light and the lip, #CC6A0C, #663300 and #FFCB9C the drawings' sides and lights, #2A1502 / #FEF4EA a chosen panel's ground); the logo's flame keeps its own */
 [data-theme="light"] .pi-kick{color:var(--primary-ink)}
 .path .ch-badge.done .seal circle{fill:none}.path .ch-panel .ch-badge.done .seal path{stroke:var(--primary)}.path .ch-panel .ch-badge.done,.path .ch-panel .ch-badge.done .seal{width:32px;height:32px}.path .ch-panel .ch-badge.done{right:0;top:0}
+/* 3.177.0 (the owner, 10 Dec 2026, Brilliant's panels): a panel is lit from above inside its edges, whatever its state: one shade rises from its bottom edge, deepest at the edge (.41), mostly gone by the edge's own thickness and then thinning on, eased, until it melts away past half the panel's height with no line where it ends (3.177.0 second look), and a thin one (2 px) falls from its top and its sides. Pressed, it brightens where the thumb is and stays dark at the corners (--px / --py, set as the thumb comes down) */
+.path .ch-panel.ch-panel{background-image:var(--pn-shade)}
+.path .ch-panel.ch-panel:not(.k-locked):not(.k-soon):active,.path .ch-panel.ch-panel.press{background-image:radial-gradient(circle at var(--px,50%) var(--py,50%),var(--press-hi),var(--press-lo) 75%),var(--pn-shade)}
 .gm .gm-card,.gm .gm-tile,.gm .gm-key{border-width:0}
 .gm .gm-card{padding:calc(12px + var(--bw-edge)) calc(12px + var(--bw-edge)) calc(12px + var(--bw-edge)) calc(16px + var(--bw-edge));box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
 .gm .gm-tile,.gm .gm-key{box-shadow:0 2px 0 var(--edge),inset 0 0 0 var(--bw-opt) var(--edge)}
@@ -3232,11 +3235,22 @@ function icDep(size) { return size < 9 ? IC_DS : IC_D; }
 function icSide(size) { return ' transform="translate(0 ' + icDep(size === undefined ? 99 : size) + ')"'; }
 /* a block: its side (the darker copy, one depth lower) and its flat face (3.10.0: no shine bar). The old last argument (each
    drawing's own depth, 1.5 to 5) is not read any more: the depth comes from the size */
+/* 3.176.0 (the owner, 10 Dec 2026, Brilliant's drawings): depth by shades of one colour. A solid is now four tones of its colour,
+   lit from above as the buttons are: its side's foot in the deepest tone (d), its side (s), its face (f), and along the face's
+   top edge a thin light rim (l), so a block reads as a lit solid, not a flat sticker. Paper keeps its two theme tones */
+var IC_RIM = 1.5;
 function icBlk(x, y, w, h, r, c) {
-  var s = c === 'paper' ? '.ps' : c.s, f = c === 'paper' ? '.p' : c.f;
-  return icR(x, y + icDep(Math.max(w, h)), w, h, r, s) + icR(x, y, w, h, r, f);
+  var dp = icDep(Math.max(w, h));
+  if (c === 'paper') return icR(x, y + dp, w, h, r, '.ps') + icR(x, y, w, h, r, '.p');
+  var rim = Math.max(w, h) < 9 ? 1 : IC_RIM;
+  return icR(x, y + dp, w, h, r, c.d) + icR(x, y + dp - 1, w, h, r, c.s) + icR(x, y, w, h, r, c.l) + icR(x, y + rim, w, h - rim, Math.min(r, (h - rim) / 2), c.f);
 }
-function icDisc(cx, cy, r, c) { return icC(cx, cy + icDep(2 * r), r, c === 'paper' ? '.ps' : c.s) + icC(cx, cy, r, c === 'paper' ? '.p' : c.f); }
+function icDisc(cx, cy, r, c) {
+  var dp = icDep(2 * r);
+  if (c === 'paper') return icC(cx, cy + dp, r, '.ps') + icC(cx, cy, r, '.p');
+  var rim = 2 * r < 9 ? .8 : IC_RIM;
+  return icC(cx, cy + dp, r, c.d) + icC(cx, cy + dp - 1, r, c.s) + icC(cx, cy, r, c.l) + icC(cx, cy + rim * .5, r - rim * .5, c.f);
+}
 function icT(x, y, t, size, fill, weight) {
   return '<text x="' + x + '" y="' + y + '" dy=".36em" text-anchor="middle" font-size="' + size + '" font-weight="' + (weight || 900) + '"' +
     (fill.charAt(0) === '.' ? ' class="' + fill.slice(1) + '"' : ' fill="' + fill + '"') + '>' + t + '</text>';
@@ -3642,7 +3656,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.175.0',
+  VERSION: '3.178.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9280,6 +9294,19 @@ function run(name, el, ev) {
 }
 /* 3.9.1 the finger leaves a mark: a soft ring spreads from where it touched — grey on the bottom bar, green on a chapter.
    Nothing of it with "Reduce animations" or a phone set to reduce motion. */
+/* 3.177.0 where the thumb comes down on a chapter panel: its light starts there */
+function panelPress(ev) {
+  var t = ev.target, p, r, pt;
+  if (t && t.nodeType === 3) t = t.parentNode;
+  for (p = t; p && p.classList && !p.classList.contains('ch-panel'); p = p.parentNode) {}
+  if (!p || !p.classList || !p.getBoundingClientRect) return;
+  pt = ev.touches && ev.touches[0] ? ev.touches[0] : ev;
+  r = p.getBoundingClientRect();
+  p.style.setProperty('--px', Math.round(pt.clientX - r.left) + 'px');
+  p.style.setProperty('--py', Math.round(pt.clientY - r.top) + 'px');
+}
+document.addEventListener('touchstart', panelPress, { passive: true });
+document.addEventListener('mousedown', panelPress);
 function splash(el, ev, cls) {
   if (calmMotion() || !el.getBoundingClientRect) return;
   var r = zR(el), clip = document.createElement('span'), dot = document.createElement('span');
