@@ -236,7 +236,7 @@ try {
         has('.qz .opt-btn:active', 'transform:none');
         has('.qz .opt-btn.sel-in', 'animation:q-selvar(--t-state)var(--ease-swift)');
         has('.qz .opts .opt-btn,.qz .opts .opt-btn.sel,.gm .gm-field,.gm .gm-field.has', 'border-width:0');   // 3.169.0 (the owner): the line is drawn inside, --bw-opt in every state
-        has('.qz .opts .opt-btn.sel,.gm .gm-field.has', 'box-shadow:inset000var(--bw-opt)var(--neutral)');
+        has('.qz .opts .opt-btn.sel,.gm .gm-field.has', 'box-shadow:inset000var(--bw-opt)var(--neutral),var(--opt-shade);text-shadow:var(--word-shadow)');   // 3.192.0 (the owner): Continue's shadow on the chosen line, inside and out, and on its words
   has('.gm .gm-card,.gm .gm-tile,.gm .gm-key', 'border-width:0');
   has('.gm .gm-tile,.gm .gm-key', 'box-shadow:02px0var(--edge),inset000var(--bw-opt)var(--edge)');
   has('.gm .gm-card.sel,.gm .gm-card.drag,.gm .gm-card.drop', 'background:var(--off);box-shadow:inset000var(--bw-opt)var(--neutral)');
