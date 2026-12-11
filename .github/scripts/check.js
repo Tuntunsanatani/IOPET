@@ -229,7 +229,7 @@ try {
         if (!js.includes("window.getComputedStyle(b).position === 'sticky') return;")) e.push('choosing must not scroll the page while the row is pinned (showCheck)');
         return e;
       } },
-    { what: 'an option answers in colour only, as Brilliant\'s: chosen in Check\'s charcoal (border and words, 3.168.0), right in one green, wrong faded with its cross merged into its border; nothing swells, springs, sparkles or shakes', since: '3.56.0, 3.57.0; the cross\'s colour 3.59.0', status: 'FINAL, the owner, 26 Nov 2026; the cross\'s colour changed at the owner\'s request 26 Nov 2026; the chosen border thinner (1.5 px) at the owner\'s request 27 Nov 2026; the chosen border 1 px with the words still (3.167.0) FINAL (9 Dec 2026); a drawn option\'s lines in its colour (3.81.0) FINAL 28 Nov 2026',
+    { what: 'an option answers in colour only, as Brilliant\'s: chosen in Check\'s charcoal (border and words, 3.168.0), right in one green, wrong faded with its cross merged into its border; nothing swells, springs, sparkles or shakes', since: '3.56.0, 3.57.0; the cross\'s colour 3.59.0', status: 'FINAL, the owner, 26 Nov 2026; the cross\'s colour changed at the owner\'s request 26 Nov 2026; the chosen border thinner (1.5 px) at the owner\'s request 27 Nov 2026; the chosen border 1 px with the words still (3.167.0) FINAL (9 Dec 2026); a drawn option\'s lines in its colour (3.81.0) FINAL 28 Nov 2026; Continue\'s shadow on the chosen, right and other wrong options, not on the faded wrong pick (3.192.0 to 3.194.0, FINAL, the owner, 11 Dec 2026)',
       test: () => {
         const e = [], js = scripts.join('\n'), has = (sel, body) => { if (rule(sel) !== body) e.push(sel + ' must be exactly ' + body); };
         has('.qz .opt-btn.sel', 'border-color:var(--neutral);background:var(--off);box-shadow:inset000.34pxvar(--neutral);color:var(--neutral)');   // 3.168.0 (the owner): Check's charcoal, not the flame
@@ -242,6 +242,7 @@ try {
   has('.gm .gm-card.sel,.gm .gm-card.drag,.gm .gm-card.drop', 'background:var(--off);box-shadow:inset000var(--bw-opt)var(--neutral)');
         has('.qz .opts .opt-btn.correct,.gm .gm-field.ok', 'box-shadow:inset000var(--bw-opt)var(--right-opt),var(--opt-shade);text-shadow:var(--word-shadow)');   // 3.193.0 (the owner)
         has('.qz .opts .opt-btn.wrong,.qz .opts .opt-btn.out,.gm .gm-field.bad', 'box-shadow:inset000var(--bw-opt)var(--edge),var(--opt-shade);text-shadow:var(--word-shadow)');   // 3.193.0 (the owner)
+        has('.qz .opts .opt-btn.wrong', 'box-shadow:inset000var(--bw-opt)var(--edge);text-shadow:none');   // 3.194.0 (the owner): the faded wrong pick keeps its plain thin line, no shadow
         has('.qz .opt-btn.sel .fig,.qz .opt-btn.correct .fig', 'color:inherit');
         if (!rule('.qz .opt-btn.sel .fv-l,.qz .opt-btn.sel .fv-k,.qz .opt-btn.sel .fig-line,.qz .opt-btn.correct .fv-l,.qz .opt-btn.correct .fv-k,.qz .opt-btn.correct .fig-line').includes('stroke:currentColor')) e.push('a drawn option\'s lines must take the option\'s colour (stroke:currentColor)');
         has('.qz .opt-btn.ok-in', 'animation:q-okvar(--t-fade)var(--ease-std)var(--q-ans)backwards');
