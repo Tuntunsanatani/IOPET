@@ -124,7 +124,7 @@
   --warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);   /* a warning or an info box has no hue of its own; 3.29.0 a panel like any other */
   --info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);
   --pur-bg:var(--primary-soft);--pur-line:var(--line-2);
-  --nav:#1C1C1C;--nav-0:rgba(28,28,28,0);--flash:#FFFFFF;--flash-glow:rgba(255,255,255,.55);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#2C2C2C;--pn:#1C1C1C;--bar-track:#494949;--pn-line:#333333;--pn-shade:0 0 3px rgba(0,0,0,.45),inset 0 0 3px rgba(0,0,0,.45);--press-hi:rgba(255,255,255,.1);--press-lo:rgba(255,255,255,0);
+  --nav:#1C1C1C;--nav-0:rgba(28,28,28,0);--flash:#FFFFFF;--flash-glow:rgba(255,255,255,.55);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#2C2C2C;--pn:#1C1C1C;--bar-track:#494949;--pn-line:#333333;--pn-shade:none;--press-hi:rgba(255,255,255,.1);--press-lo:rgba(255,255,255,0);
   --pn-on:#241D12;--pn-on-line:#4A3A1F;   /* a chapter on the go or passed: a faint warmth of the flame on its panel */
   --ripple:rgba(255,255,255,.14);--tap-line:var(--primary);--tap-tint:rgba(255,159,10,.14);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--tap-ring:rgba(255,159,10,.34);   /* a touch on a chapter: the course colour (green is for "right") */
   --modal:var(--surface);--scrim:rgba(0,0,0,.66);--toast:#2A2A2A;--shadow:rgba(0,0,0,.5);
@@ -3644,7 +3644,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.190.0',
+  VERSION: '3.191.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
