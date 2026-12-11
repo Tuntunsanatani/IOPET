@@ -1578,7 +1578,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm .gm-field{padding:calc(8px + var(--bw-edge)) calc(16px + var(--bw-edge));box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
 .qz .opts .opt-btn.sel,.gm .gm-field.has{box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral),var(--opt-shade);text-shadow:var(--word-shadow)}
 .qz .opts .opt-btn.correct,.gm .gm-field.ok{box-shadow:inset 0 0 0 var(--bw-opt) var(--right-opt),var(--opt-shade);text-shadow:var(--word-shadow)}
-.qz .opts .opt-btn.wrong,.qz .opts .opt-btn.out,.gm .gm-field.bad{box-shadow:inset 0 0 0 var(--bw-opt) var(--edge),var(--opt-shade);text-shadow:var(--word-shadow)}
+.qz .opts .opt-btn.wrong,.qz .opts .opt-btn.out,.gm .gm-field.bad{box-shadow:inset 0 0 0 var(--bw-opt) var(--edge),var(--opt-shade);text-shadow:var(--word-shadow)}.qz .opts .opt-btn.wrong{box-shadow:inset 0 0 0 var(--bw-opt) var(--edge);text-shadow:none}
 .qz .opts .opt-btn.sel-in{animation-name:q-sel-r}
 .qz .opts .opt-btn.ok-in{animation-name:q-ok-r}
 .qz .opts .opt-btn.ok-show{animation-name:q-show-r}
@@ -3644,7 +3644,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.193.0',
+  VERSION: '3.194.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
