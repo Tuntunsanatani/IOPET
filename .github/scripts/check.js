@@ -240,8 +240,8 @@ try {
   has('.gm .gm-card,.gm .gm-tile,.gm .gm-key', 'border-width:0');
   has('.gm .gm-tile,.gm .gm-key', 'box-shadow:02px0var(--edge),inset000var(--bw-opt)var(--edge)');
   has('.gm .gm-card.sel,.gm .gm-card.drag,.gm .gm-card.drop', 'background:var(--off);box-shadow:inset000var(--bw-opt)var(--neutral)');
-        has('.qz .opts .opt-btn.correct,.gm .gm-field.ok', 'box-shadow:inset000var(--bw-opt)var(--right-opt)');
-        has('.qz .opts .opt-btn.wrong,.qz .opts .opt-btn.out,.gm .gm-field.bad', 'box-shadow:inset000var(--bw-opt)var(--edge)');
+        has('.qz .opts .opt-btn.correct,.gm .gm-field.ok', 'box-shadow:inset000var(--bw-opt)var(--right-opt),var(--opt-shade);text-shadow:var(--word-shadow)');   // 3.193.0 (the owner)
+        has('.qz .opts .opt-btn.wrong,.qz .opts .opt-btn.out,.gm .gm-field.bad', 'box-shadow:inset000var(--bw-opt)var(--edge),var(--opt-shade);text-shadow:var(--word-shadow)');   // 3.193.0 (the owner)
         has('.qz .opt-btn.sel .fig,.qz .opt-btn.correct .fig', 'color:inherit');
         if (!rule('.qz .opt-btn.sel .fv-l,.qz .opt-btn.sel .fv-k,.qz .opt-btn.sel .fig-line,.qz .opt-btn.correct .fv-l,.qz .opt-btn.correct .fv-k,.qz .opt-btn.correct .fig-line').includes('stroke:currentColor')) e.push('a drawn option\'s lines must take the option\'s colour (stroke:currentColor)');
         has('.qz .opt-btn.ok-in', 'animation:q-okvar(--t-fade)var(--ease-std)var(--q-ans)backwards');
