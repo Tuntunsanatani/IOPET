@@ -427,6 +427,12 @@ try {
         for (const f of ['rs-400.woff2','tinos-700.woff2']) if (!fs.existsSync(path.join(ROOT, f))) e.push(f + ' must be in the repo');
         return e;
       } }
+    ,{ what: 'the Topics panels as Brilliant\'s: night #1C1C1C inside, #333333 line and lip; day white with --edge lines; no shadow', since: '3.187.0-3.191.0', status: 'FINAL, the owner, 11 Dec 2026',
+      test: () => { const e = [];
+        if (!html.includes('--pn:#1C1C1C;--bar-track:#494949;--pn-line:#333333;--pn-shade:none;')) e.push('night panels must be --pn #1C1C1C, --pn-line #333333, no shadow');
+        if (!html.includes('--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;')) e.push('day panels must use --edge lines and no shadow');
+        return e;
+      } }
   ];
   // 3.152.0 (the owner, 7 Dec 2026), every course: the page never moves when Check is pressed or Try again goes; the question from the top, the answers at the bottom
   { const P = '.phone:not(.wide) .page.practice.qz:not(.paper)';
