@@ -316,7 +316,7 @@ try {
     { what: 'the practice X, its dots and every Back on one line: their centres 40 px down', since: '3.71.0', status: 'FINAL, the owner, 27 Nov 2026',
       test: () => {
         const e = [], has = (sel, body) => { if (rule(sel) !== body) e.push(sel + ' must be exactly ' + body); };
-        has('.qz:not(.paper)>.q-header', 'padding-top:16px;border-top:2pxsolidtransparent');   // 3.198.0 (the owner): the bar is pinned; the centre stays 40 px down
+        has('.qz:not(.paper)>.q-header', 'padding-top:0;border-top:2pxsolidtransparent');   // 3.198.0 (the owner): the bar is pinned; the centre stays 40 px down
         if (!rule('.icon-btn[data-act=back]').includes('position:relative;top:-6px;left:-12px')) e.push('.icon-btn[data-act=back] must stand top:-6px;left:-12px');
         has('.sub-header.titled', 'margin-top:-6px');
         return e;
