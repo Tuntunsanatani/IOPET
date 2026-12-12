@@ -662,6 +662,79 @@ const server = http.createServer((req, res) => {
         if (!(await page.locator('.mp-n.tr-step.done').count())) throw new Error('after the last level the chapter page does not show Training done');
         await click('[data-act=back]', 900);
       })
+      && await step('Training (3.210.0): दर्पण प्रतिबिंब, गिनती, शृंखला, सादृश्यता: every level played in the browser (letters turned and dragged, corners tapped, pieces carried in, one by touch), Check as the quiz\'s, a miss, the answer shown after two', async () => {
+        const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+        const drag = async (g, t, touch) => {
+          if (touch) {
+            await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: g.x, y: g.y }] });
+            for (let k = 1; k <= 10; k++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: g.x + (t.x - g.x) * k / 10, y: g.y + (t.y + 28 - g.y) * k / 10 }] });
+            await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+          } else { await page.mouse.move(g.x, g.y); await page.mouse.down(); await page.mouse.move(t.x, t.y, { steps: 10 }); await page.mouse.up(); }
+          await page.waitForTimeout(500);
+        };
+        const mid = sel => page.evaluate(sel => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, l: r.left, r: r.right, w: innerWidth }; }, sel);
+        const tap = async sel => { const a = await mid(sel); await page.mouse.click(a.x, a.y); await page.waitForTimeout(250); };
+        const checkOff = async n => { if (!(await page.locator('.trm-bar .btn-check[disabled]').count())) throw new Error(n + ': Check is not waiting (disabled) before an answer'); };
+        const press = async () => { await page.locator('.trm-bar .btn-check:not([disabled])').first().waitFor({ state: 'visible', timeout: 3000 }); await click('.trm-bar .btn-check', 700); };
+        const won = async n => { if (!(await page.locator('.trm-mfig.won, .trm-cbox.won, .trm-big.won').count())) throw new Error(n + ': no green figure'); };
+        const v = () => page.evaluate(() => { const w = window.__iopetTrain.view(), l = window.__iopetTrain.data(); return { kind: l.kind, ans: l.ans }; });
+        const pickDrag = async (k, touch) => { const g = await mid('.trm-pool .trm-home:nth-child(' + (k + 1) + ') .trm-pc'); const t = await page.evaluate(() => { const f = window.__iopetTrain.view().fig.getBoundingClientRect(); return { x: f.left + f.width / 2, y: f.top + f.height / 2 }; }); await drag(g, t, touch); };
+        for (const ch of ['mi', 'cf', 'fs', 'fa']) {
+          await page.evaluate(ch => window.__iopetOpenTrain(ch), ch); await page.waitForTimeout(900);
+          if (ch === 'mi') await geo('a mirror training');
+          for (let i = 0; i < 10; i++) {
+            const n = ch + ' level ' + (i + 1), lv = await page.evaluate(() => window.__iopetTrain.level());
+            if (lv !== i) throw new Error(n + ' did not open');
+            const words = await page.evaluate(() => (document.querySelector('.tr-stage').innerText || '').replace(/\s+/g, ''));
+            if (/[ऀ-ॿa-z]/.test(words)) throw new Error(n + ' shows words: "' + words.slice(0, 40) + '"');
+            await checkOff(n);
+            const k = await v(), misses = i === 2 ? 1 : i === 9 ? 2 : 0;
+            const wide = await page.evaluate(() => { const st = document.querySelector('.tr-stage'); return [...st.querySelectorAll('.trm-figwrap,.trm-pool,.trm-tray,.trm-brow')].some(e => { const r = e.getBoundingClientRect(); return r.left < -1 || r.right > innerWidth + 1; }); });
+            if (wide) throw new Error(n + ': wider than the screen');
+            if (k.kind === 'mopts' || k.kind === 'fopts' || k.kind === 'cnum') {
+              if (k.kind === 'cnum' && i < 2) {   /* the counting aid: tap the corners of every shape */
+                const pts = await page.evaluate(() => { const w = window.__iopetTrain.view(), b = w.board.getBoundingClientRect(); return w.all.map(s => (s.length === 3 ? s : [s[0], s[2]]).map(j => ({ x: b.left + w.F.pts[j][0] * w.sc, y: b.top + w.F.pts[j][1] * w.sc }))); });
+                for (const sh of pts) for (const q of sh) { await page.mouse.click(q.x, q.y); await page.waitForTimeout(60); }
+                const f = await page.evaluate(() => window.__iopetTrain.view().found());
+                if (f !== pts.length) throw new Error(n + ': tapping corners found ' + f + ' of ' + pts.length + ' shapes');
+              }
+              for (let m = 0; m < misses; m++) {
+                const w = (k.ans + 1 + m) % 4;
+                await pickDrag(w, false); await press(); await page.waitForTimeout(700);
+                if (m === 0 && misses === 1) {
+                  if (!(await page.locator('.tr-sheet.try').count())) throw new Error(n + ': no Try again after a wrong answer');
+                  if (!(await page.locator('.trm-pool .trm-home:nth-child(' + (w + 1) + ') .trm-pc.tried').count())) throw new Error(n + ': the wrong piece did not go home dimmed');
+                }
+              }
+              if (misses === 2) { await page.waitForTimeout(900); await won(n); await click('.btn.tr-plain', 600); continue; }
+              await pickDrag(k.ans, i === 0); await press(); await won(n);
+              if (i === 0) await geo('a ' + ch + ' level answered');
+              await click('.btn.tr-go', 600); continue;
+            }
+            if (misses === 2) { await click('.trm-bar .trm-skip', 900); await won(n); await click('.btn.tr-plain', 600); continue; }   // Skip shows the answer
+            if (k.kind === 'mtiles') {
+              const plan = await page.evaluate(() => { const w = window.__iopetTrain.view(), z = w.zone.getBoundingClientRect(); return w.img.t.split('').map((ch, i) => ({ id: w.tiles.filter(t => t.ch === ch)[0].id, x: z.left + i * w.s + w.s / 2, y: z.top + w.s * 0.6 })); });
+              for (const st of plan) {
+                const sel = '.trm-tray .trm-slot[data-id="' + st.id + '"] .trm-pc';
+                const need = await page.evaluate(id => { const w = window.__iopetTrain.view(), l = window.__iopetTrain.data(), t = w.tiles[id]; return t.f === 'n' ? 1 : 0; }, st.id);
+                if (need) await tap(sel);
+                await drag(await mid(sel), st, i === 1 && st === plan[0]);
+              }
+            } else {   // fbuild
+              const plan = await page.evaluate(() => { const w = window.__iopetTrain.view(), b = w.big.getBoundingClientRect(), POS = [[16, 16], [50, 16], [84, 16], [84, 50], [84, 84], [50, 84], [16, 84], [16, 50]];
+                return w.pieces.map(p => { const q = p.goal.k === 'arrow' ? [50, 50] : POS[p.goal.p]; return { id: p.id, taps: p.goal.k === 'arrow' ? ((p.goal.a - p.cur.a) / 45 + 8) % 8 : (p.goal.f !== p.cur.f ? 1 : 0), x: b.left + (q[0] + 2) / 104 * w.T, y: b.top + (q[1] + 2) / 104 * w.T }; }); });
+              for (const st of plan) {
+                const sel = '.trm-tray .trm-slot[data-id="' + st.id + '"] .trm-pc';
+                for (let t = 0; t < st.taps; t++) await tap(sel);
+                await drag(await mid(sel), st, i === 0 && st === plan[0]);
+              }
+            }
+            await press(); await won(n); await click('.btn.tr-go', 600);
+          }
+          await page.locator('.tr-medal').first().waitFor({ state: 'visible', timeout: 3000 });
+          await click('.tr-dock .btn', 900);
+        }
+      })
       && await step('a chapter and one question checked', async () => {
         await click('[data-act=tab][data-tab=topics]'); await click('[data-act=chapter][data-ch=cl]'); await geo('a chapter'); await click('.chapter [data-act=start].btn', 1200); await geo('a question before a choice');
         await click('[data-act=pick][data-i="0"]', 400); await click('[data-act=check]', 900);
