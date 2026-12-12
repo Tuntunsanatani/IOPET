@@ -681,7 +681,7 @@ const server = http.createServer((req, res) => {
             for (let k = 1; k <= 10; k++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: g.x + (t.x - g.x) * k / 10, y: g.y + (t.y + 28 - g.y) * k / 10 }] });
             await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
           } else { await page.mouse.move(g.x, g.y); await page.mouse.down(); await page.mouse.move(t.x, t.y, { steps: 10 }); await page.mouse.up(); }
-          await page.waitForTimeout(350);
+          await page.waitForTimeout(500);   // a tap within 400 ms of a drag's end is the drag's, not a tap (as in टुकड़ों से आकृति)
         };
         const mid = sel => page.evaluate(sel => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, sel);
         const tap = async sel => { const a = await mid(sel); if (!a) throw new Error('nothing to tap at ' + sel); await page.mouse.click(a.x, a.y); await page.waitForTimeout(300); };
