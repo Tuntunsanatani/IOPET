@@ -602,45 +602,60 @@ const server = http.createServer((req, res) => {
           for (let i = 0; i < way.length; i++) await click('[data-act=back]');
         }
       })
-      && await step('Training (3.206.0): every level of टुकड़ों से आकृति played, pieces dragged and turned, a touch drag too', async () => {
+      && await step('Training (3.209.0): no words; every level of टुकड़ों से आकृति played by turning and dragging the pieces (one by touch), a miss, and the answer shown after two', async () => {
         await click('[data-act=tab][data-tab=topics]'); await click('[data-act=chapter][data-ch=fp]');
         if (!(await page.locator('.mp-n.tr-step.locked').count())) throw new Error('the chapter has no Training row between Mark 1 and Mark 2 (locked until Mark 1 is passed)');
         await page.evaluate(() => window.__iopetOpenTrain('fp')); await page.waitForTimeout(900);
         await geo('the training');
-        const plan = () => page.evaluate(() => { const H = window.__iopetTrain, G = H.view().G, real = G.pieces.filter(p => !p.decoy);
-          const sol = H.solve(G.level.target, real.map(p => ({ id: p.id, cells: p.base })));
-          return real.map(p => { let t = 0, k = p.k; while (H.key(H.rotK(p.base, k)) !== H.key(H.rotK(p.base, sol[p.id].k)) && t < 4) { k = (k + 1) % 4; t++; } return { id: p.id, turns: t, r: sol[p.id].r, c: sol[p.id].c }; }); });
-        const where = id => page.evaluate(id => { const H = window.__iopetTrain, v = H.view(), e = document.querySelector('.tr-tray .tr-pc[data-id="' + id + '"]'), r = e.getBoundingClientRect(), b = v.board.getBoundingClientRect();
-          const cells = e.querySelectorAll('.tr-pcell'), c0 = cells[0], s = c0.offsetWidth, cx = r.left + c0.offsetLeft + s / 2, cy = r.top + c0.offsetTop + s / 2, hit = document.elementFromPoint(cx, cy);
-          return { x: r.left, y: r.top, w: r.width, h: r.height, s: s, gx: cx, gy: cy, ux: (c0.offsetLeft + s / 2) / s, uy: (c0.offsetTop + s / 2) / s, hit: hit ? String(hit.className) : 'none', bx: b.left, by: b.top, bc: v.bc, vw: innerWidth, bw: b.width }; }, id);
         const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+        const at = (id, z, r, c) => page.evaluate(([id, z, r, c]) => {   /* where to hold the piece (its first cell) and where to let it go */
+          const v = window.__iopetTrain.view(), e = [...document.querySelectorAll('.tr-pc[data-id="' + id + '"]')].filter(x => !x.classList.contains('float'))[0];
+          const er = e.getBoundingClientRect(), cr = e.querySelector('rect.tr-c').getBoundingClientRect(), zr = v.zones[z].el.getBoundingClientRect();
+          const s = cr.width, ux = (cr.left - er.left - 3) / s + 0.5, uy = (cr.top - er.top - 3) / s + 0.5;
+          return { gx: cr.left + s / 2, gy: cr.top + s / 2, tx: zr.left + 3 + (c + ux) * v.bc, ty: zr.top + 3 + (r + uy) * v.bc, vw: innerWidth, zl: zr.left, zr: zr.right, el: er.left, er: er.right };
+        }, [id, z, r, c]);
+        const drag = async (a, touch) => {
+          if (touch) {
+            await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: a.gx, y: a.gy }] });
+            for (let k = 1; k <= 10; k++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: a.gx + (a.tx - a.gx) * k / 10, y: a.gy + (a.ty + 28 - a.gy) * k / 10 }] });
+            await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+          } else { await page.mouse.move(a.gx, a.gy); await page.mouse.down(); await page.mouse.move(a.tx, a.ty, { steps: 10 }); await page.mouse.up(); }
+          await page.waitForTimeout(600);
+        };
         for (let i = 0; i < 10; i++) {
-          const info = await page.evaluate(() => { const H = window.__iopetTrain, l = H.data(); return { kind: l.kind, ans: l.ans, n: H.level() }; });
-          if (info.n !== i) throw new Error('level ' + (i + 1) + ' did not open');
-          if (info.kind === 'build') {
-            const steps = await plan();
-            for (const st of steps) {
-              for (let t = 0; t < st.turns; t++) { const a = await where(st.id); await page.mouse.click(a.x + a.w / 2, a.y + a.h / 2); await page.waitForTimeout(260); }
-              const a = await where(st.id);
-              if (a.bx < 0 || a.bx + a.bw > a.vw || a.x < 0 || a.x + a.w > a.vw) throw new Error('level ' + (i + 1) + ': the board or a piece is wider than the screen');
-              const gx = a.gx, gy = a.gy, tx = a.bx + st.c * a.bc + a.ux * a.bc, ty = a.by + st.r * a.bc + a.uy * a.bc;   /* held by its first cell, as a finger does */
-              if (i === 0 && st === steps[0]) {   /* a finger: the piece is held 28 px over it */
-                await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: gx, y: gy }] });
-                for (let k = 1; k <= 8; k++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: gx + (tx - gx) * k / 8, y: gy + (ty + 28 - gy) * k / 8 }] });
-                await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-              } else { await page.mouse.move(gx, gy); await page.mouse.down(); await page.mouse.move(tx, ty, { steps: 8 }); await page.mouse.up(); }
-              await page.waitForTimeout(250);
-              const placed = await page.evaluate(id => !!window.__iopetTrain.view().G.piece(id).at, st.id);
-              if (!placed) { const why = await page.evaluate(id => { const G = window.__iopetTrain.view().G, p = G.piece(id); return 'k=' + p.k + ' at=' + JSON.stringify(p.at) + ' log: ' + (window.__trLog || []).slice(-6).join(' | '); }, st.id);
-                throw new Error('level ' + (i + 1) + ': piece ' + st.id + ' did not go in (' + (i === 0 && st === steps[0] ? 'a touch drag' : 'a mouse drag') + ', ' + st.turns + ' turn(s), aimed at ' + st.r + ',' + st.c + ' via ' + Math.round(tx) + ',' + Math.round(ty) + ', held at ' + Math.round(gx) + ',' + Math.round(gy) + ' on ' + a.hit + '): "' + await page.locator('.tr-fb').first().textContent() + '" ' + why); }
-            }
-          } else {
-            await click('.tr-opt >> nth=' + info.ans, 300); await click('.btn.tr-check', 500);
-            if (!(await page.locator('.tr-opt.right').count())) throw new Error('level ' + (i + 1) + ': the right option was not marked right');
+          const n = await page.evaluate(() => window.__iopetTrain.level());
+          if (n !== i) throw new Error('level ' + (i + 1) + ' did not open');
+          const words = await page.evaluate(() => (document.querySelector('.tr-stage').innerText || '').trim());
+          if (words) throw new Error('level ' + (i + 1) + ' shows words: "' + words.slice(0, 40) + '"');
+          if (await page.locator('.btn.tr-check:visible').count()) throw new Error('level ' + (i + 1) + ': Check shows before the figure is full');
+          const misses = i === 9 ? 2 : i === 3 ? 1 : 0;
+          for (let m = 0; m < misses; m++) {
+            const w = await page.evaluate(() => window.__iopetTrain.wrong());
+            await drag(await at(w.id, w.z, 0, 0), false);
+            const st = await page.evaluate(id => { const p = window.__iopetTrain.view().piece(id); return { at: !!p.at, k: p.k, st: p.st }; }, w.id);
+            if (st.at || st.k !== 0 || st.st !== 'tried') throw new Error('level ' + (i + 1) + ': a wrong piece must go back as it was, dimmed (' + JSON.stringify(st) + ')');
+            if (m === 0 && misses === 1 && !(await page.locator('.tr-sheet.try').count())) throw new Error('level ' + (i + 1) + ': no Try again after a wrong piece');
           }
-          await page.locator('.tr-sheet.ok .btn.tr-go').first().waitFor({ state: 'visible', timeout: 3000 });
-          if (i === 0 || i === 9) await geo('a training level done');
-          await click('.tr-sheet.ok .btn.tr-go', 500);
+          if (misses === 2) {
+            await page.locator('.tr-zone.won').first().waitFor({ state: 'attached', timeout: 5000 });
+            await geo('the answer shown');
+            await click('.btn.tr-plain', 500); continue;
+          }
+          const plan = await page.evaluate(() => window.__iopetTrain.plan());
+          for (const st of plan) {
+            for (let k = 0; k < st.turns; k++) { const a = await at(st.id, st.z, st.r, st.c); await page.mouse.click(a.gx, a.gy); await page.waitForTimeout(300); }
+            const a = await at(st.id, st.z, st.r, st.c);
+            if (a.zl < 0 || a.zr > a.vw || a.el < 0 || a.er > a.vw) throw new Error('level ' + (i + 1) + ': a figure or a piece is wider than the screen');
+            const touch = i === 0 && st === plan[0];
+            await drag(a, touch);
+            const ok2 = await page.evaluate(id => !!window.__iopetTrain.view().piece(id).at, st.id);
+            if (!ok2) throw new Error('level ' + (i + 1) + ': piece ' + st.id + ' did not go in (' + (touch ? 'a touch drag' : 'a mouse drag') + ', ' + st.turns + ' turn(s)); log: ' + (await page.evaluate(() => (window.__trLog || []).slice(-4).join(' | '))));
+          }
+          await page.locator('.btn.tr-check').first().waitFor({ state: 'visible', timeout: 3000 });
+          if (i === 0) await geo('a full figure, Check showing');
+          await click('.btn.tr-check', 500);
+          if (!(await page.locator('.tr-zone.won').count())) throw new Error('level ' + (i + 1) + ': Check did not turn the figure green');
+          await click('.btn.tr-go', 600);
         }
         await page.locator('.tr-medal').first().waitFor({ state: 'visible', timeout: 3000 });
         await click('.tr-dock .btn', 900);
