@@ -11,14 +11,10 @@ function body(id,x,y,a0,a1,C,cuts){
  return `<mask id="m${id}"><rect width="960" height="960" fill="#fff"/>${m}
 </mask>
  <clipPath id="c${id}"><path d="${face}"/></clipPath>
- <clipPath id="u${id}"><rect width="960" height="${y}"/></clipPath>
- <g mask="url(#m${id})">
-  <path d="${side}" fill="${C[0]}"/><path d="${side}" fill="${C[1]}" clip-path="url(#u${id})"/>
-  <path d="${face}" fill="${C[2]}"/>
-  <g clip-path="url(#c${id})">
-   <circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${C[3]}" stroke-width="56" stroke-dasharray="${f(Math.PI*2*r*110/360)} 9999" transform="rotate(-80 ${x} ${y})"/>
-   <path d="M${x-r} ${y+40}L${x+40} ${y-r}L${x+130} ${y-r}L${x-r} ${y+130}Z" fill="${C[3]}"/>
-  </g></g>`;}
+ <g mask="url(#m${id})"><g clip-path="url(#c${id})">
+  <path d="${face}" fill="${C[0]}"/><path d="${face}" fill="${C[1]}" transform="translate(0 -30)"/>
+  <path d="${face}" fill="${C[2]}" transform="translate(30 -30)"/>
+ </g></g>`;}
 const OR=['#A55307','#CE6809','#FF8D23','#FFA95A'], BL=['#223B9F','#294BC6','#456DFF','#7591FF'];
 const L=lift/Math.SQRT2;
 let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">`

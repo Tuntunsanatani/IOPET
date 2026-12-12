@@ -3,7 +3,9 @@
 const L = require('./lib.js'), { rr, svg, OR, BL, f } = L, fs = require('fs');
 let uid = 0;
 const BAND = 'M-200 760L760 -200L880 -200L-200 880Z';
-function scene(pieces, D) {
+const sceneC = L.sceneC; let SN = 0;
+function scene(pieces, D) { return sceneC(pieces, D, 'p' + (SN++) + '_'); }
+function sceneOld(pieces, D) {
   let sides = '', faces = '';
   for (const p of pieces) {
     const id = 'q' + (uid++), d = p.D != null ? p.D : D;
@@ -16,11 +18,15 @@ const tile = (x, y, w, h, r, C, R = Math.round(Math.min(w, h) * 0.16)) => ({ C, 
   rim: `<path d="${rr(x, y, w, h, r)}" fill="${C.hi}"/><path d="${rr(x, y + R, w - R, h - R, Math.max(r - R / 2, 2))}" fill="${C.face}"/>` });
 const circ = (cx, cy, r) => dx => `M${f(cx + dx - r)} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`;
 const out = {};
+const mark = m => ({ C: OR, D: 0, mid: 0, path: () => '', mark: m });
 
-// kdh Data handling: four bars on one base line, the tallest blue (the one a question asks about)
-{ const T = 132, G = 40, D = 28, hs = [260, 420, 560, 340], W = 4 * T + 3 * G, x0 = (960 - W) / 2 + D / 2, yb = 800, P = [];
-  hs.forEach((h, i) => P.push(tile(x0 + i * (T + G), yb - h, T, h, 18, i === 2 ? BL : OR)));
-  P.push(tile(x0 - 40, yb + 24, W + 80, 44, 22, OR));
+// kdh Data handling (style C, 12 Dec 2026): five slim bars on axes over a pale grid, the tallest blue.
+// No arrow: the rising bars with an arrow are the Series drawing (MAT se).
+{ const T = 96, G = 44, D = 26, hs = [200, 330, 260, 440, 560], n = hs.length, W = n * T + (n - 1) * G, x0 = (960 - W) / 2 + 30, yb = 790, P = [];
+  let grid = ''; for (let k = 1; k <= 4; k++) grid += `<rect x="${x0 - 20}" y="${yb - k * 140 - 8}" width="${W + 40}" height="16" rx="8" fill="${OR.hi}" opacity=".35"/>`;
+  P.push(mark(grid));
+  hs.forEach((h, i) => P.push(tile(x0 + i * (T + G), yb - h, T, h, 24, i === 4 ? BL : OR)));
+  P.push(mark(`<path d="M${x0 - 50} 140V${yb + 40}H${x0 + W + 40}" fill="none" stroke="${OR.hi}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>`));
   out.kdh = svg(scene(P, D)); }
 
 // kle Linear equations: a level balance; x (blue box) on the left pan = two weights on the right
