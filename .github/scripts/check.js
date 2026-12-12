@@ -631,7 +631,8 @@ const server = http.createServer((req, res) => {
               } else { await page.mouse.move(gx, gy); await page.mouse.down(); await page.mouse.move(tx, ty, { steps: 8 }); await page.mouse.up(); }
               await page.waitForTimeout(250);
               const placed = await page.evaluate(id => !!window.__iopetTrain.view().G.piece(id).at, st.id);
-              if (!placed) throw new Error('level ' + (i + 1) + ': piece ' + st.id + ' did not go in (' + (i === 0 && st === steps[0] ? 'a touch drag' : 'a mouse drag') + '): ' + await page.locator('.tr-fb').first().textContent());
+              if (!placed) { const why = await page.evaluate(id => { const G = window.__iopetTrain.view().G, p = G.piece(id); return 'k=' + p.k + ' at=' + JSON.stringify(p.at) + ' log: ' + (window.__trLog || []).slice(-6).join(' | '); }, st.id);
+                throw new Error('level ' + (i + 1) + ': piece ' + st.id + ' did not go in (' + (i === 0 && st === steps[0] ? 'a touch drag' : 'a mouse drag') + ', ' + st.turns + ' turn(s), aimed at ' + st.r + ',' + st.c + ' via ' + Math.round(tx) + ',' + Math.round(ty) + '): "' + await page.locator('.tr-fb').first().textContent() + '" ' + why); }
             }
           } else {
             await click('.tr-opt >> nth=' + info.ans, 300); await click('.btn.tr-check', 500);

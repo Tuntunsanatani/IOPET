@@ -8965,6 +8965,7 @@ function trMount(root, ch, p) {
         if (won || (ev.button && ev.button > 0)) return;
         if (ev.preventDefault) ev.preventDefault();
         var id = e.getAttribute('data-id'), pc = G.piece(id), rc = e.getBoundingClientRect();
+        if (window.__trLog) window.__trLog.push('down ' + id + ' ' + ev.pointerType + ' ' + Math.round(ev.clientX) + ',' + Math.round(ev.clientY));
         var d = { x0: ev.clientX, y0: ev.clientY, ux: (ev.clientX - rc.left) / s, uy: (ev.clientY - rc.top) / s, moved: false, lift: ev.pointerType === 'touch' ? 28 : 0, fl: null, at: null, from: null };
         function move(m) {
           var dx = m.clientX - d.x0, dy = m.clientY - d.y0;
@@ -8984,8 +8985,9 @@ function trMount(root, ch, p) {
           d.at = { r: r, c: c, near: cx > br.left - bc && cx < br.right + bc && cy > br.top - bc && cy < br.bottom + bc };
           if (!G.check(id, pc.k, r, c)) showGhost(pc, pc.k, r, c, 'g'); else clearGhost();
         }
-        function up() {
+        function up(ev2) {
           off();
+          if (window.__trLog) window.__trLog.push('up ' + id + ' moved=' + d.moved + ' at=' + (d.at ? d.at.r + ',' + d.at.c + (d.at.near ? ' near' : ' far') : '-') + ' ' + (ev2 ? Math.round(ev2.clientX) + ',' + Math.round(ev2.clientY) : ''));
           if (!d.moved) { turn(); return; }
           clearGhost(); if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl);
           var res = null, a = {};
@@ -8995,7 +8997,7 @@ function trMount(root, ch, p) {
           if (res) { var why = res.why; if (res.nowhere && !pc.decoy && why !== 'out') why = 'room'; say(WHY[why] || WHY.out); sense('refuse'); }
           a[id] = 'back'; render(a);
         }
-        function cancel() { off(); clearGhost(); if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); if (d.moved && d.from) pc.at = d.from; render(); }
+        function cancel() { if (window.__trLog) window.__trLog.push('cancel ' + id); off(); clearGhost(); if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); if (d.moved && d.from) pc.at = d.from; render(); }
         function turn() {
           var r = G.turn(id), a = {}; a[id] = 'spin';
           if (r === 'back') { say('घुमाने पर जगह नहीं बची, टुकड़ा वापस आ गया'); a[id] = 'back'; }
@@ -9121,6 +9123,7 @@ function trMount(root, ch, p) {
     build(fl, { kick: 'Level ' + (cur + 1) + ' · हाथ से जाँचो', byHand: true, winText: 'सही उत्तर ' + TR_LETTER[l.ans] + ' था। आपने सीखा: ' + l.skill });
   }
   /* the checks drive the levels from here (a browser run by a test only: navigator.webdriver) */
+  if (navigator.webdriver) { window.__trLog = []; }
   if (navigator.webdriver) window.__iopetTrain = { level: function () { return cur; }, view: function () { return view; }, data: function () { return LV[cur]; }, solve: TRE.solve, rotK: TRE.rotK, key: TRE.key, play: play };
   play(cur);
 }
