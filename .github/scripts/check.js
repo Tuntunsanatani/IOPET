@@ -241,8 +241,7 @@ try {
   has('.gm .gm-tile,.gm .gm-key', 'box-shadow:02px0var(--edge),inset000var(--bw-opt)var(--edge)');
   has('.gm .gm-card.sel,.gm .gm-card.drag,.gm .gm-card.drop', 'background:var(--off);box-shadow:inset000var(--bw-opt)var(--neutral)');
         has('.qz .opts .opt-btn.correct,.gm .gm-field.ok', 'box-shadow:inset000var(--bw-opt)var(--right-opt),var(--opt-shade);text-shadow:var(--word-shadow)');   // 3.193.0 (the owner)
-        has('.qz .opts .opt-btn.wrong,.qz .opts .opt-btn.out,.gm .gm-field.bad', 'box-shadow:inset000var(--bw-opt)var(--edge),var(--opt-shade);text-shadow:var(--word-shadow)');   // 3.193.0 (the owner)
-        has('.qz .opts .opt-btn.out,.qz.q-try .opts .opt-btn.wrong,.qz.q-try .gm .gm-field.bad', 'box-shadow:inset000var(--bw-opt)var(--edge);text-shadow:none');   // 3.205.0 (the owner, 12 Dec 2026): a try-again miss keeps its plain thin line, no shadow; the right and the fully wrong pick keep it
+        has('.qz .opts .opt-btn.wrong,.qz .opts .opt-btn.out,.qz .gm .gm-field.bad', 'box-shadow:inset000var(--bw-opt)var(--edge);text-shadow:none');   // 3.216.0 (the owner, 12 Dec 2026): every wrong answer, first miss and second alike, a plain thin line, no shadow (was 3.193.0 / 3.205.0)
         has('.qz .opt-btn.sel .fig,.qz .opt-btn.correct .fig', 'color:inherit');
         if (!rule('.qz .opt-btn.sel .fv-l,.qz .opt-btn.sel .fv-k,.qz .opt-btn.sel .fig-line,.qz .opt-btn.correct .fv-l,.qz .opt-btn.correct .fv-k,.qz .opt-btn.correct .fig-line').includes('stroke:currentColor')) e.push('a drawn option\'s lines must take the option\'s colour (stroke:currentColor)');
         has('.qz .opt-btn.ok-in', 'animation:q-okvar(--t-fade)var(--ease-std)var(--q-ans)backwards');
@@ -317,7 +316,7 @@ try {
       test: () => {
         const e = [], has = (sel, body) => { if (rule(sel) !== body) e.push(sel + ' must be exactly ' + body); };
         has('.qz:not(.paper)>.q-header', 'padding-top:0;border-top:2pxsolidtransparent');   // 3.198.0 (the owner): the bar is pinned; the centre stays 40 px down
-        if (!rule('.icon-btn[data-act=back]').includes('position:relative;top:-6px;left:-12px')) e.push('.icon-btn[data-act=back] must stand top:-6px;left:-12px');
+        if (!rule('.icon-btn[data-act=back]').includes('position:relative;top:-22px;left:-12px')) e.push('.icon-btn[data-act=back] must stand top:-22px;left:-12px (3.217.0: on the quiz X\'s line)');
         has('.sub-header.titled', 'margin-top:-6px');
         return e;
       } },
@@ -543,7 +542,7 @@ const server = http.createServer((req, res) => {
       if (l !== 24 || g !== 24) out.push(String(e.className).split(' ')[0] + ' ' + name(e) + ' stands ' + l + ' / ' + g + ' px from the sides, not 24');
     });
     var back = root.querySelector('.sub-header [data-act=back], .au-top [data-act=back], .sm-top [data-act=home]');
-    if (back && shown(back)) { var br = back.getBoundingClientRect(); if (Math.round(br.left) !== 12 || Math.round(br.top) !== 18) out.push('the top-left mark stands at ' + Math.round(br.left) + ',' + Math.round(br.top) + ', not 12,18 (the place of the X, 3.37.0)'); }
+    if (back && shown(back)) { var br = back.getBoundingClientRect(); if (Math.round(br.left) !== 12 || Math.round(br.top) !== 2) out.push('the top-left mark stands at ' + Math.round(br.left) + ',' + Math.round(br.top) + ', not 12,2 (the place of the quiz X, 3.217.0)'); }
     var sh = root.querySelector('.sub-header');
     if (sh && shown(sh)) { var n = sh.nextElementSibling; while (n && !shown(n)) n = n.nextElementSibling;
       if (n && !n.classList.contains('sub')) { var gap = Math.round(n.getBoundingClientRect().top - sh.getBoundingClientRect().bottom); if (gap !== 16) out.push('the header is ' + gap + ' px over the first block, not 16'); } }
@@ -813,7 +812,7 @@ const server = http.createServer((req, res) => {
   const outer = bs => bs.split(/,(?![^()]*\))/).filter(x => x.trim() && x.trim() !== 'none' && !/inset/.test(x)).length;
   for (const [cname, path3] of COURSES) {
     const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
-    const page = await ctx.newPage(), label = 'a try-again miss has no shadow, the right and the fully wrong pick have it: ' + cname;
+    const page = await ctx.newPage(), label = 'every wrong pick has no shadow, the right one has it: ' + cname;
     try {
       await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
       await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
@@ -845,7 +844,7 @@ const server = http.createServer((req, res) => {
           plain(v[0], 'on the result the try-again miss');
           const right = v.find(x => /\bcorrect\b/.test(x.c)); if (!right) throw new Error('the right option is not shown on the result');
           shaded(right, 'the right option');
-          if (/\bwrong\b/.test(v[1].c)) { shaded(v[1], 'the last, fully wrong pick'); seen = 2; } else seen = Math.max(seen, 1);
+          if (/\bwrong\b/.test(v[1].c)) { plain(v[1], 'the last, fully wrong pick (3.216.0, the owner: as the first miss)'); seen = 2; } else seen = Math.max(seen, 1);
         } else shaded(v[0], 'the right option');
         if (seen < 2) { await page.locator('[data-act=next]').first().click(); await page.waitForTimeout(1200); }
       }
