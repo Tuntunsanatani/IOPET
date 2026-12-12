@@ -602,17 +602,19 @@ const server = http.createServer((req, res) => {
           for (let i = 0; i < way.length; i++) await click('[data-act=back]');
         }
       })
-      && await step('Training (3.209.0): no words; every level of टुकड़ों से आकृति played by turning and dragging the pieces (one by touch), a miss, and the answer shown after two', async () => {
+      && await step('Training (3.211.0): a set of the quiz itself (dots, Skip, Check, result sheet, Try again, Continue) with no words; every level of टुकड़ों से आकृति played by turning and dragging the pieces (one by touch), misses, and the answer shown after two', async () => {
         await click('[data-act=tab][data-tab=topics]'); await click('[data-act=chapter][data-ch=fp]');
         if (!(await page.locator('.mp-n.tr-step.locked').count())) throw new Error('the chapter has no Training row between Mark 1 and Mark 2 (locked until Mark 1 is passed)');
         await page.evaluate(() => window.__iopetOpenTrain('fp')); await page.waitForTimeout(900);
+        if (!(await page.locator('.page.qz .q-dots').count()) || !(await page.locator('.page.qz .gm-fit').count())) throw new Error('Training did not open as a set of the quiz (dots and the figure game)');
         await geo('the training');
         const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
+        const item = () => page.evaluate(() => window.__iopetFit.item());
         const at = (id, z, r, c) => page.evaluate(([id, z, r, c]) => {   /* where to hold the piece (its first cell) and where to let it go */
-          const v = window.__iopetTrain.view(), e = [...document.querySelectorAll('.tr-pc[data-id="' + id + '"]')].filter(x => !x.classList.contains('float'))[0];
-          const er = e.getBoundingClientRect(), cr = e.querySelector('rect.tr-c').getBoundingClientRect(), zr = v.zones[z].el.getBoundingClientRect();
+          const e = document.querySelector('.gf-tray .gf-pc[data-id="' + id + '"]') || document.querySelector('.gf-zone .gf-pc[data-id="' + id + '"]');
+          const bc = window.__iopetFit.item().bc, er = e.getBoundingClientRect(), cr = e.querySelector('rect.gf-c').getBoundingClientRect(), zr = document.querySelector('.gf-zone[data-z="' + z + '"]').getBoundingClientRect();
           const s = cr.width, ux = (cr.left - er.left - 3) / s + 0.5, uy = (cr.top - er.top - 3) / s + 0.5;
-          return { gx: cr.left + s / 2, gy: cr.top + s / 2, tx: zr.left + 3 + (c + ux) * v.bc, ty: zr.top + 3 + (r + uy) * v.bc, vw: innerWidth, zl: zr.left, zr: zr.right, el: er.left, er: er.right };
+          return { gx: cr.left + s / 2, gy: cr.top + s / 2, tx: zr.left + 3 + (c + ux) * bc, ty: zr.top + 3 + (r + uy) * bc, vw: innerWidth, zl: zr.left, zr: zr.right, el: er.left, er: er.right };
         }, [id, z, r, c]);
         const drag = async (a, touch) => {
           if (touch) {
@@ -620,45 +622,55 @@ const server = http.createServer((req, res) => {
             for (let k = 1; k <= 10; k++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: a.gx + (a.tx - a.gx) * k / 10, y: a.gy + (a.ty + 28 - a.gy) * k / 10 }] });
             await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
           } else { await page.mouse.move(a.gx, a.gy); await page.mouse.down(); await page.mouse.move(a.tx, a.ty, { steps: 10 }); await page.mouse.up(); }
-          await page.waitForTimeout(600);
+          await page.waitForTimeout(500);
         };
+        const play = async (moves, lv, touchFirst) => {
+          for (const st of moves) {
+            for (let k = 0; k < st.turns; k++) { const a = await at(st.id, st.z, st.r, st.c); await page.mouse.click(a.gx, a.gy); await page.waitForTimeout(350); }
+            const a = await at(st.id, st.z, st.r, st.c);
+            if (a.zl < 0 || a.zr > a.vw || a.el < 0 || a.er > a.vw) throw new Error('level ' + lv + ': a figure or a piece is wider than the screen');
+            const touch = touchFirst && st === moves[0];
+            await drag(a, touch);
+            const inn = await page.evaluate(id => !!document.querySelector('.gf-zone .gf-pc[data-id="' + id + '"]'), st.id);
+            if (!inn) throw new Error('level ' + lv + ': piece ' + st.id + ' did not go into the figure (' + (touch ? 'a touch drag' : 'a mouse drag') + ', ' + st.turns + ' turn(s)); log: ' + (await page.evaluate(() => (window.__trLog || []).slice(-4).join(' | '))));
+          }
+          await page.locator('.q-dock .btn-check:not([disabled])').first().waitFor({ state: 'visible', timeout: 3000 });
+        };
+        const n0 = (await item()).count;
+        if (n0 !== 10) throw new Error('the training set has ' + n0 + ' levels, not 10');
         for (let i = 0; i < 10; i++) {
-          const n = await page.evaluate(() => window.__iopetTrain.level());
-          if (n !== i) throw new Error('level ' + (i + 1) + ' did not open');
-          const words = await page.evaluate(() => (document.querySelector('.tr-stage').innerText || '').trim());
-          if (words) throw new Error('level ' + (i + 1) + ' shows words: "' + words.slice(0, 40) + '"');
-          if (await page.locator('.btn.tr-check:visible').count()) throw new Error('level ' + (i + 1) + ': Check shows before the figure is full');
-          const misses = i === 9 ? 2 : i === 3 ? 1 : 0;
+          const it = await item(), lv = i + 1;
+          if (!it || it.i !== i || it.n !== i) throw new Error('level ' + lv + ' did not open');
+          const words = await page.evaluate(() => ((document.querySelector('.page.qz .q-body') || {}).innerText || '').trim() + ((document.querySelector('.page.qz .gm-fit') || {}).innerText || '').trim());
+          if (words) throw new Error('level ' + lv + ' shows words: "' + words.slice(0, 40) + '"');
+          if (!(await page.locator('.q-dock .btn-check[disabled]').count()) || !(await page.locator('.q-dock .q-skip').count())) throw new Error('level ' + lv + ': no Skip, or Check is not waiting for a full figure');
+          const misses = i === 9 ? 2 : (i === 3 || i === 6 || i === 7) ? 1 : 0;
           for (let m = 0; m < misses; m++) {
-            const w = await page.evaluate(() => window.__iopetTrain.wrong());
-            await drag(await at(w.id, w.z, 0, 0), false);
-            const st = await page.evaluate(id => { const p = window.__iopetTrain.view().piece(id); return { at: !!p.at, k: p.k, st: p.st }; }, w.id);
-            if (st.at || st.k !== 0 || st.st !== 'tried') throw new Error('level ' + (i + 1) + ': a wrong piece must go back as it was, dimmed (' + JSON.stringify(st) + ')');
-            if (m === 0 && misses === 1 && !(await page.locator('.tr-sheet.try').count())) throw new Error('level ' + (i + 1) + ': no Try again after a wrong piece');
+            const w = await page.evaluate(() => window.__iopetFit.wrong());
+            if (!w) throw new Error('level ' + lv + ': no wrong move to try');
+            await play(w, lv, false);
+            await click('.q-dock .btn-check', 600);
+            if (m === 0 && !(await page.locator('.gf-pc.gf-bad').count())) throw new Error('level ' + lv + ': a wrong piece is not marked after Check');
+            if (m === 0) {
+              if (!(await page.locator('.qr-try').count())) throw new Error('level ' + lv + ': no Try again after a wrong Check');
+              await click('.qr-try', 600);
+              const back = await page.evaluate(() => document.querySelectorAll('.gf-tray .gf-pc.gf-out').length + document.querySelectorAll('.gf-zone.gf-zout').length);
+              if (!back) throw new Error('level ' + lv + ': after Try again the wrong piece (or figure) is not dimmed');
+            }
           }
           if (misses === 2) {
-            await page.locator('.tr-zone.won').first().waitFor({ state: 'attached', timeout: 5000 });
+            await page.locator('.gf-zone.gf-won-z').first().waitFor({ state: 'attached', timeout: 5000 });
             await geo('the answer shown');
-            await click('.btn.tr-plain', 500); continue;
+            await click('.q-dock .qr-go', 900); continue;
           }
-          const plan = await page.evaluate(() => window.__iopetTrain.plan());
-          for (const st of plan) {
-            for (let k = 0; k < st.turns; k++) { const a = await at(st.id, st.z, st.r, st.c); await page.mouse.click(a.gx, a.gy); await page.waitForTimeout(300); }
-            const a = await at(st.id, st.z, st.r, st.c);
-            if (a.zl < 0 || a.zr > a.vw || a.el < 0 || a.er > a.vw) throw new Error('level ' + (i + 1) + ': a figure or a piece is wider than the screen');
-            const touch = i === 0 && st === plan[0];
-            await drag(a, touch);
-            const ok2 = await page.evaluate(id => !!window.__iopetTrain.view().piece(id).at, st.id);
-            if (!ok2) throw new Error('level ' + (i + 1) + ': piece ' + st.id + ' did not go in (' + (touch ? 'a touch drag' : 'a mouse drag') + ', ' + st.turns + ' turn(s)); log: ' + (await page.evaluate(() => (window.__trLog || []).slice(-4).join(' | '))));
-          }
-          await page.locator('.btn.tr-check').first().waitFor({ state: 'visible', timeout: 3000 });
-          if (i === 0) await geo('a full figure, Check showing');
-          await click('.btn.tr-check', 500);
-          if (!(await page.locator('.tr-zone.won').count())) throw new Error('level ' + (i + 1) + ': Check did not turn the figure green');
-          await click('.btn.tr-go', 600);
+          await play(await page.evaluate(() => window.__iopetFit.plan()), lv, i === 0);
+          if (i === 0) await geo('a full figure, Check ready');
+          await click('.q-dock .btn-check', 600);
+          if (!(await page.locator('.gf-zone.gf-won-z').count()) || !(await page.locator('.q-dock .qr-go.ok').count())) throw new Error('level ' + lv + ': Check did not turn the figure green with Correct');
+          await click('.q-dock .qr-go', 900);
         }
-        await page.locator('.tr-medal').first().waitFor({ state: 'visible', timeout: 3000 });
-        await click('.tr-dock .btn', 900);
+        await page.waitForTimeout(600);
+        if (await page.locator('[data-act=cele-close]').count()) await click('[data-act=cele-close]', 600);
         if (!(await page.locator('.mp-n.tr-step.done').count())) throw new Error('after the last level the chapter page does not show Training done');
         await click('[data-act=back]', 900);
       })
