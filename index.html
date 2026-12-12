@@ -10293,7 +10293,7 @@ if (navigator.webdriver) window.__iopetTrm = {
   },
   fig: function () { var f = elScreens.querySelector('.gm-trm .trm-drop').getBoundingClientRect(); return { x: f.left + f.width / 2, y: f.top + f.height / 2 }; },
   count: function (ch) { return user ? trCount(user, ch) : -1; },
-  state: function () { var it = S.items[S.i]; return JSON.stringify({ at: it.at, T: it.T, B: it.B && it.B.map(function (p) { return p.at; }), log: (window.__trLog || []).slice(-8) }); }
+  state: function () { var it = S.items[S.i], z = elScreens.querySelector('.gm-trm .trm-zone'), m = elScreens.querySelector('.gm-trm .trm-mfig'); return JSON.stringify({ zK: zK, zRK: zRectK, s: it.g.s, cw: it.g.cw, zone: z && [z.getBoundingClientRect().left, z.getBoundingClientRect().right, zR(z).left, zR(z).right, z.style.width], fig: m && [m.getBoundingClientRect().left, m.getBoundingClientRect().right], at: it.at, T: it.T, B: it.B && it.B.map(function (p) { return p.at; }), log: (window.__trLog || []).slice(-8) }); }
 };
 /* ── THE CHAPTER PAGE (3.9.0): what the chapter is worth in the exam, its three steps, and one button for the step that is due ── */
 ACTIONS.chapter = function (el) {
