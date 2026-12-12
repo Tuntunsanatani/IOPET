@@ -662,22 +662,33 @@ const server = http.createServer((req, res) => {
       for (let g = 0; g < 3 && !(await page.locator('[data-act=skip]').count()); g++) { await page.locator('[data-act=start-smart], [data-act=start]').first().click(); await page.waitForTimeout(1500); }
       for (let g = 0; g < 15 && !(await page.locator('.qz .opts .opt-btn').count()); g++) { await page.locator('[data-act=skip]').first().click(); await page.waitForTimeout(900); await page.locator('[data-act=next]').first().click(); await page.waitForTimeout(1200); }
       if (!(await page.locator('.qz .opts .opt-btn').count())) throw new Error('no question with options in reach');
-      const wrongs = await page.evaluate(() => { const it = S.items[S.i], o = []; it.order.forEach((orig, pos) => { if (orig !== it.q.a) o.push(pos); }); return o; });
       const look = () => page.evaluate(() => Array.prototype.map.call(document.querySelectorAll('.qz .opts .opt-btn'), b => ({ c: b.className, bs: getComputedStyle(b).boxShadow, ts: getComputedStyle(b).textShadow })));
       const pick = async pos => { await page.locator('[data-act=pick][data-i="' + pos + '"]').first().click(); await page.waitForTimeout(400); await page.locator('[data-act=check]').first().click(); await page.waitForTimeout(1800); };
-      await pick(wrongs[0]);
-      let v = await look(), m = v[wrongs[0]];
-      if (!/\bwrong\b/.test(m.c)) throw new Error('the first miss is not marked wrong (' + m.c + ')');
-      if (outer(m.bs) || m.ts !== 'none') throw new Error('the first miss, under the Try-again sheet, has a shadow: ' + m.bs + ' / ' + m.ts);
-      await page.locator('[data-act=retry]').first().click(); await page.waitForTimeout(1200);
-      v = await look(); m = v[wrongs[0]];
-      if (!/\bout\b/.test(m.c) || outer(m.bs) || m.ts !== 'none') throw new Error('after Try again the first miss has a shadow: ' + m.c + ' ' + m.bs);
-      await pick(wrongs[1]);
-      v = await look();
-      const first = v[wrongs[0]], last = v[wrongs[1]], right = v.find(x => /\bcorrect\b/.test(x.c));
-      if (!/\bout\b/.test(first.c) || outer(first.bs) || first.ts !== 'none') throw new Error('on the result the try-again miss has a shadow: ' + first.c + ' ' + first.bs);
-      if (!/\bwrong\b/.test(last.c) || !outer(last.bs) || last.ts === 'none') throw new Error('the last, fully wrong pick has no shadow: ' + last.c + ' ' + last.bs);
-      if (!right || !outer(right.bs) || right.ts === 'none') throw new Error('the right option has no shadow: ' + (right ? right.bs : 'not shown'));
+      const plain = (m, where) => { if (outer(m.bs) || m.ts !== 'none') throw new Error(where + ' has a shadow: ' + m.c + ' / ' + m.bs + ' / ' + m.ts); };
+      const shaded = (m, where) => { if (!outer(m.bs) || m.ts === 'none') throw new Error(where + ' has no shadow: ' + m.c + ' / ' + m.bs); };
+      let seen = 0;   // 1: a first miss and Try again seen; 2: a fully wrong pick seen too
+      for (let n = 0; n < 12 && seen < 2; n++) {
+        for (let g = 0; g < 15 && !(await page.locator('.qz .opts .opt-btn').count()); g++) { await page.locator('[data-act=skip]').first().click(); await page.waitForTimeout(900); await page.locator('[data-act=next]').first().click(); await page.waitForTimeout(1200); }
+        if (!(await page.locator('.qz .opts .opt-btn').count())) break;
+        await pick(0);
+        let v = await look();
+        if (!/\bcorrect\b/.test(v[0].c)) {   // a first miss: one more try
+          if (!/\bwrong\b/.test(v[0].c)) throw new Error('the first miss is not marked wrong (' + v[0].c + ')');
+          plain(v[0], 'the first miss, under the Try-again sheet,');
+          await page.locator('[data-act=retry]').first().click(); await page.waitForTimeout(1200);
+          v = await look();
+          if (!/\bout\b/.test(v[0].c)) throw new Error('after Try again the first miss is not marked out (' + v[0].c + ')');
+          plain(v[0], 'after Try again the first miss');
+          await pick(1);
+          v = await look();
+          plain(v[0], 'on the result the try-again miss');
+          const right = v.find(x => /\bcorrect\b/.test(x.c)); if (!right) throw new Error('the right option is not shown on the result');
+          shaded(right, 'the right option');
+          if (/\bwrong\b/.test(v[1].c)) { shaded(v[1], 'the last, fully wrong pick'); seen = 2; } else seen = Math.max(seen, 1);
+        } else shaded(v[0], 'the right option');
+        if (seen < 2) { await page.locator('[data-act=next]').first().click(); await page.waitForTimeout(1200); }
+      }
+      if (seen < 2) throw new Error('no question in reach gave a try-again miss and then a fully wrong pick (' + seen + ')');
       ok(label);
     } catch (e) {
       bad(label + ' — ' + String(e.message).split('\n')[0]);
