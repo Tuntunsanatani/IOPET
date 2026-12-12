@@ -9908,6 +9908,12 @@ var TRM = { mtiles: 1, mopts: 1, cnum: 1, fbuild: 1, fopts: 1 };
    before Check: a piece touched looks chosen; a full answer lifts Check. Check, right: the figure turns green with the option
    panel's shadow. Wrong: the wrong pieces turn yellow and Try again comes; Try again keeps what was right (green), the rest go
    back to their places as they were, a tried option dimmed. The second miss, or Skip: the answer moves into place. */
+function trmGm() {                                  // the game of the question being answered (not one looked at again)
+  var all = elScreens.querySelectorAll('.gm-trm'), i;
+  for (i = 0; i < all.length; i++) if (!all[i].closest('.peek')) return all[i];
+  return null;
+}
+function trmQ(sel) { var gm = trmGm(); return gm ? gm.querySelector(sel) : null; }
 function trmCopy(o) { return JSON.parse(JSON.stringify(o)); }
 function trmPick(k) { return k === 'mopts' || k === 'fopts' || k === 'cnum'; }
 function trmItem(ch, n) {
@@ -10139,7 +10145,7 @@ ACTIONS.gtm = function (el) {
       it.touch = id;
     });
   }
-  if (anim && !calmMotion() && (el = elScreens.querySelector('.gm-trm .trm-tray .trm-pc[data-id="' + id + '"]'))) el.classList.add(anim);
+  if (anim && !calmMotion() && (el = trmQ('.trm-tray .trm-pc[data-id="' + id + '"]'))) el.classList.add(anim);
 };
 ACTIONS.gtmth = function (el) {                       // a kept shape tapped: it lights up again on the figure
   var it = gIt(), j = parseInt(el.getAttribute('data-k'), 10);
@@ -10200,7 +10206,7 @@ function trmMove(ev) {
   x = zP(ev.clientX); y = zP(ev.clientY);
   if (!d.on) {
     if ((x - d.x0) * (x - d.x0) + (y - d.y0) * (y - d.y0) < 49) return;
-    it = gIt(); gm = elScreens.querySelector('.gm-trm');
+    it = gIt(); gm = trmGm();
     if (!it || !gm || !d.el.isConnected) { tDrag = null; return; }
     d.on = true; d.it = it; d.gm = gm;
     d.fl = d.el.cloneNode(true); d.fl.removeAttribute('data-tk'); d.fl.removeAttribute('data-act'); d.fl.removeAttribute('style');
@@ -10215,7 +10221,7 @@ function trmMove(ev) {
   d.fl.style.transform = 'translate(' + (d.L - gr.left) + 'px,' + (d.T - gr.top) + 'px)';
 }
 function trmOver(sel, x, y, pad) {
-  var e = elScreens.querySelector('.gm-trm ' + sel), r;
+  var e = trmQ(sel), r;
   if (!e) return null;
   r = zR(e);
   return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad ? r : null;
@@ -10268,13 +10274,13 @@ function trmUp(ev) {
 if (navigator.webdriver) window.__iopetTrm = {
   item: function () { var it = S && S.train && S.items[S.i]; return it && it.g.t === 'trm' ? { kind: it.g.kind, n: it.g.n, ans: it.g.l.ans, stage: qStage(it), ready: gReady(it), count: S.items.length, i: S.i } : null; },
   board: function () {   /* a counting figure: where each corner is now, and the corners of every shape */
-    var it = S.items[S.i], g = it.g, b = elScreens.querySelector('.gm-trm .trm-board').getBoundingClientRect();
+    var it = S.items[S.i], g = it.g, b = trmQ('.trm-board').getBoundingClientRect();
     return { top: b.top, pts: g.F.pts.map(function (p) { return [b.left + p[0] * g.sc, b.top + p[1] * g.sc]; }), all: TRM_CFG.shapes(g.F, g.l.shape).map(function (s) { return s.length === 3 ? s : [s[0], s[2]]; }), found: it.found.length };
   },
   plan: function () {   /* the moves that build the answer: which piece, how many taps, where to let it go */
     var it = S.items[S.i], g = it.g, out = [], z, b, s;
     if (g.kind === 'mtiles') {
-      z = elScreens.querySelector('.gm-trm .trm-zone').getBoundingClientRect(); s = g.s;
+      z = trmQ('.trm-zone').getBoundingClientRect(); s = g.s;
       g.img.t.split('').forEach(function (ch, i) {
         var j, t;
         for (j = 0; j < it.T.length; j++) if (it.T[j].ch === ch && !it.T[j].lock && out.every(function (o) { return o.id !== 't' + j; })) break;
@@ -10282,7 +10288,7 @@ if (navigator.webdriver) window.__iopetTrm = {
         out.push({ id: 't' + j, taps: TRM_MIE.look(t.ch, t.f) === TRM_MIE.look(t.ch, g.FL) ? 0 : 1, x: z.left + i * s + s / 2, y: z.top + s * 0.65 });
       });
     } else if (g.kind === 'fbuild') {
-      b = elScreens.querySelector('.gm-trm .trm-big').getBoundingClientRect();
+      b = trmQ('.trm-big').getBoundingClientRect();
       it.B.forEach(function (p, i) {
         var q = p.goal.k === 'arrow' ? [50, 50] : TRM_FFE.POS[p.goal.p];
         if (p.lock) return;
@@ -10291,9 +10297,9 @@ if (navigator.webdriver) window.__iopetTrm = {
     }
     return out;
   },
-  fig: function () { var f = elScreens.querySelector('.gm-trm .trm-drop').getBoundingClientRect(); return { x: f.left + f.width / 2, y: f.top + f.height / 2 }; },
+  fig: function () { var f = trmQ('.trm-drop').getBoundingClientRect(); return { x: f.left + f.width / 2, y: f.top + f.height / 2 }; },
   count: function (ch) { return user ? trCount(user, ch) : -1; },
-  state: function () { var it = S.items[S.i], z = elScreens.querySelector('.gm-trm .trm-zone'), m = elScreens.querySelector('.gm-trm .trm-mfig'); return JSON.stringify({ zK: zK, zRK: zRectK, s: it.g.s, cw: it.g.cw, zone: z && [z.getBoundingClientRect().left, z.getBoundingClientRect().right, zR(z).left, zR(z).right, z.style.width], fig: m && [m.getBoundingClientRect().left, m.getBoundingClientRect().right], at: it.at, T: it.T, B: it.B && it.B.map(function (p) { return p.at; }), log: (window.__trLog || []).slice(-8) }); }
+  state: function () { var it = S.items[S.i], z = trmQ('.trm-zone'), m = trmQ('.trm-mfig'); return JSON.stringify({ zK: zK, zRK: zRectK, s: it.g.s, cw: it.g.cw, zone: z && [z.getBoundingClientRect().left, z.getBoundingClientRect().right, zR(z).left, zR(z).right, z.style.width], fig: m && [m.getBoundingClientRect().left, m.getBoundingClientRect().right], at: it.at, T: it.T, B: it.B && it.B.map(function (p) { return p.at; }), log: (window.__trLog || []).slice(-8) }); }
 };
 /* ── THE CHAPTER PAGE (3.9.0): what the chapter is worth in the exam, its three steps, and one button for the step that is due ── */
 ACTIONS.chapter = function (el) {
@@ -10748,7 +10754,7 @@ function swDown(ev) {
   var t = ev.target, pg = elScreens && elScreens.querySelector('.page.qz');
   if (!pg || !S || S.done || dScrub || (ev.pointerType === 'mouse' && ev.button !== 0) || !t || !t.closest || !pg.contains(t)) return;
   if (t.closest('.q-header, .p-dots, .q-dots, .q-dock, input, textarea') || pg.classList.contains('why')) return;   // 3.105.0 (the owner) a game too: sideways is the question's, up and down a card's
-  if (t.closest('.gm-fit')) return;                  // 3.211.0 a Training figure: its pieces are dragged every way, so no swipe there
+  if (t.closest('.gm-fit, .gm-trm')) return;         // 3.211.0 a Training figure: its pieces are dragged every way, so no swipe there (3.212.0 every figure chapter's)
   sw = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: Date.now(), dx: 0, on: false, parts: null };
 }
 function swMove(ev) {
