@@ -1543,7 +1543,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
    the middle, never touches the dots (40 px at least) and lands where a thumb taps most surely. A question too long for the
    room starts 40 px under the dots and the page scrolls, as before. The two shares are the page's own ::before / ::after. */
 .qz>.q-header{order:-2}
-.qz>.q-header{position:sticky;top:0;z-index:5;margin:-24px -24px 0;padding:24px 24px 8px;background:var(--bg);box-shadow:var(--bar-shade)}   /* 3.198.0 (the owner) the X and the dots are the top bar: pinned while the page scrolls, over the bg, with the Topics row's line of shade under them */
+.qz>.q-header{position:sticky;top:0;z-index:5;margin:-24px -24px 0;padding:24px 24px 8px;background:var(--bg)}   /* 3.198.0 (the owner) the X and the dots are the top bar: pinned while the page scrolls, over the bg, with no line under them (3.200.0, the owner) */
 .qz:not(.paper)>.q-header{padding-top:0;border-top:2px solid transparent}   /* 3.199.0 (the owner, as Brilliant's) the X and the dots centred 24 px down, the bar's line 16 px higher */
 .qz.paper>.q-header{padding-top:8px}   /* 3.71.0 (the owner) the X, the dots and every Back on one line, 40 px down (the centre): the X and the dots 6 px up, the Back 6 px down, so nothing jumps from page to page */
 .page.practice.qz::before{content:'';order:-1;flex:2 1 0}
@@ -3864,7 +3864,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.199.0',
+  VERSION: '3.200.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
