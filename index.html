@@ -6122,7 +6122,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.218.0',
+  VERSION: '3.219.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -8861,7 +8861,7 @@ function passBar(u, t) {   /* 3.44.0 never more than the pass (20/16 was shown):
 function chTile(ch, size) {
   return '<span class="ch-tile" style="background:var(--t-violet)">' + chIcon(ch, size || 40) + '</span>';
 }
-var STEP_NAME = { 1: 'Learn', 2: 'Revise', 3: 'Master' };
+var STEP_NAME = { 1: 'Basics', 2: 'Moderate', 3: 'Advanced' };   // 3.219.0 (the owner, 12 Dec 2026): Learning, Basics, Training, Moderate, Advanced; the mock papers are the final verdict
 /* how much a chapter weighs in the exam, from the plan (questions per paper, on average); '' when not known */
 function chWeight(c) {
   if (!c.per) return '';
