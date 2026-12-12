@@ -693,8 +693,14 @@ const server = http.createServer((req, res) => {
             if (wide) throw new Error(n + ': wider than the screen');
             if (k.kind === 'mopts' || k.kind === 'fopts' || k.kind === 'cnum') {
               if (k.kind === 'cnum' && i < 2) {   /* the counting aid: tap the corners of every shape */
-                const pts = await page.evaluate(() => { const w = window.__iopetTrain.view(), b = w.board.getBoundingClientRect(); return w.all.map(s => (s.length === 3 ? s : [s[0], s[2]]).map(j => ({ x: b.left + w.F.pts[j][0] * w.sc, y: b.top + w.F.pts[j][1] * w.sc }))); });
-                for (const sh of pts) for (const q of sh) { await page.mouse.click(q.x, q.y); await page.waitForTimeout(60); }
+                const pts = await page.evaluate(() => { const w = window.__iopetTrain.view(); return w.all.map(s => s.length === 3 ? s : [s[0], s[2]]); });
+                const y0 = await page.evaluate(() => window.__iopetTrain.view().board.getBoundingClientRect().top);
+                for (const sh of pts) for (const j of sh) {   /* each tap where the corner is now */
+                  const q = await page.evaluate(j => { const w = window.__iopetTrain.view(), b = w.board.getBoundingClientRect(); return { x: b.left + w.F.pts[j][0] * w.sc, y: b.top + w.F.pts[j][1] * w.sc }; }, j);
+                  await page.mouse.click(q.x, q.y); await page.waitForTimeout(60);
+                }
+                const y1 = await page.evaluate(() => window.__iopetTrain.view().board.getBoundingClientRect().top);
+                if (Math.abs(y1 - y0) > 1) throw new Error(n + ': the figure moved by ' + Math.round(y1 - y0) + ' px while shapes were found');
                 const f = await page.evaluate(() => window.__iopetTrain.view().found());
                 if (f !== pts.length) throw new Error(n + ': tapping corners found ' + f + ' of ' + pts.length + ' shapes');
               }
