@@ -17,3 +17,25 @@ function slab(x,y,w,h,r,C,opt={}){ // rounded box: rim = L-shape on top & right 
   return solid(rr(x,y,w,h,r),rr(x-D,y,w,h,r),C,{mid:y+h/2,rim:opt.rim===false?'':rim,band:opt.band});}
 const svg=b=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960">${b}</svg>`;
 module.exports={D,RIM,f,OR,BL,rr,solid,slab,svg};
+// Style C (the owner, 12 Dec 2026, "right wala naya tarika"): the depth is inside the shape, as Brilliant draws it.
+// Each solid: the whole shape in the side tone, a strip along its left in side-top, and the face moved s right and s up,
+// cut to the shape. No outer side, no rim, no diagonal band. Flat marks (D 0) stay flat.
+function sceneC(pieces, D, pre) {
+  let o = '', n = 0;
+  for (const p of pieces) {
+    const id = (pre || 'c') + (n++), d = p.D != null ? p.D : D, s = f(d * 0.75);
+    if (p.sw) {
+      o += d ? `<path d="${p.path(0)}" fill="none" stroke="${p.C.sideHi}" stroke-width="${p.sw}" stroke-linecap="round" stroke-linejoin="round"/>` +
+        `<path d="${p.path(0)}" fill="none" stroke="${p.C.face}" stroke-width="${f(p.sw - s)}" stroke-linecap="round" stroke-linejoin="round" transform="translate(${f(s / 2)} ${f(-s / 2)})"/>`
+        : `<path d="${p.path(0)}" fill="none" stroke="${p.C.face}" stroke-width="${p.sw}" stroke-linecap="round" stroke-linejoin="round"/>`;
+      o += p.mark || ''; continue;
+    }
+    if (!p.path(0)) { o += p.mark || ''; continue; }
+    if (!d) { o += `<path d="${p.path(0)}" fill="${p.C.face}"/>` + (p.mark || ''); continue; }
+    o += `<clipPath id="k${id}"><path d="${p.path(0)}"/></clipPath><g clip-path="url(#k${id})">` +
+      `<path d="${p.path(0)}" fill="${p.C.side}"/><path d="${p.path(0)}" fill="${p.C.sideHi}" transform="translate(0 ${-s})"/>` +
+      `<path d="${p.path(0)}" fill="${p.C.face}" transform="translate(${s} ${-s})"/></g>` + (p.mark || '');
+  }
+  return o;
+}
+module.exports.sceneC = sceneC;

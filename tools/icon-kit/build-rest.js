@@ -3,7 +3,9 @@
 const L = require('./lib.js'), { rr, svg, OR, BL, f } = L, fs = require('fs');
 let uid = 0;
 const BAND = 'M-200 760L760 -200L880 -200L-200 880Z';
-function scene(pieces, D) {
+const sceneC = L.sceneC; let SN = 0;
+function scene(pieces, D) { return sceneC(pieces, D, 'r' + (SN++) + '_'); }
+function sceneOld(pieces, D) {
   let sides = '', faces = '';
   for (const p of pieces) {
     const id = 'r' + (uid++), d = p.D != null ? p.D : D;
