@@ -2145,9 +2145,54 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 @keyframes tr-pop{from{opacity:0;transform:scale(.6)}}
 .tr-spark{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:var(--r-pill);background:var(--sc);animation:tr-spark var(--t-sheet) var(--ease-std) var(--t-fade) both}
 @keyframes tr-spark{0%{transform:rotate(var(--a)) translateY(0) scale(.4);opacity:1}100%{transform:rotate(var(--a)) translateY(-80px) scale(1);opacity:0}}
+/* 3.211.0 TRAINING IN THE QUIZ (the owner, 12 Dec 2026): a Training level is a question of the app's own set, its game a figure to
+   fill with pieces (the "fit" game, DESIGN.md §12.26). The set's X, dots, Skip, Check, result sheet, Try again and Continue are the
+   quiz's own; here only the figure and the pieces. No words on the page. */
+.gm-fit{position:relative;display:flex;flex-direction:column;gap:40px;padding-top:8px;touch-action:none}
+.gm-fit.join{flex-direction:column-reverse}
+.gf-zones{display:flex;justify-content:center}
+.gf-zones.four{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 16px}
+.gf-zc{display:flex;align-items:center;justify-content:center}
+.gf-zone{position:relative;transition:opacity var(--t-state) var(--ease-std)}
+.gf-zone.gf-zout{opacity:.4}
+.gf-zone>svg,.gf-pc>svg{position:absolute;left:0;top:0;overflow:visible}
+.gf-tray.row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:16px}
+.gf-tray.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;justify-items:center;align-items:center}
+.gf-slot{position:relative;display:flex;align-items:center;justify-content:center}
+.gf-c{fill:none;stroke:var(--ink);stroke-width:1;stroke-opacity:.5;vector-effect:non-scaling-stroke}
+.gf-o{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:square;vector-effect:non-scaling-stroke}
+.gf-empty .gf-c{stroke-opacity:.18}
+.gf-empty .gf-o{stroke:var(--ink3);stroke-width:1.6}
+.gf-pc{display:block;padding:0;border:0;background:none;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.gf-slot>.gf-pc{position:relative}
+.gf-zone>.gf-pc{position:absolute;z-index:2}
+.gf-pc .gf-c{fill:var(--surface);transition:fill var(--t-state) var(--ease-std),stroke var(--t-state) var(--ease-std)}
+.gf-pc .gf-o{transition:stroke var(--t-state) var(--ease-std)}
+.gf-pc.gf-sel{filter:var(--tr-drop)}
+.gf-pc.gf-sel .gf-c{fill:var(--off);stroke:var(--neutral)}
+.gf-pc.gf-sel .gf-o{stroke:var(--neutral)}
+.gf-pc.gf-bad .gf-c,.gf-pc.gf-bad .gf-o{stroke:var(--hl1-e);stroke-opacity:1}
+.gf-pc.gf-ok .gf-c{stroke:var(--right-opt);stroke-opacity:.5}
+.gf-pc.gf-ok .gf-o{stroke:var(--right-opt)}
+.gf-pc.gf-out{opacity:.4;cursor:default}
+.gf-pc.gf-float{position:absolute;left:0;top:0;z-index:50;cursor:grabbing;pointer-events:none}
+.gf-pc.gf-spin>svg{animation:gf-spin var(--t-state) var(--ease-pop)}
+@keyframes gf-spin{from{transform:rotate(-90deg)}}
+.gf-zone.gf-won-z{filter:var(--tr-drop)}
+.gf-zone.gf-won-z>.gf-fig{visibility:hidden}
+.gf-zone.gf-won-z>.gf-pc .gf-c{fill:none;stroke:var(--right-opt);stroke-opacity:.5}
+.gf-zone.gf-won-z>.gf-pc .gf-o{stroke:var(--right-opt);stroke-opacity:.8}
+.gf-zone.gf-won-z>.gf-pc{filter:none;cursor:default}
+.gf-won{animation:gf-won var(--t-state) var(--ease-std)}
+@keyframes gf-won{from{opacity:0}}
+.gf-wf{fill:var(--right-opt-bg)}
+.gf-wl .gf-c{fill:none;stroke:var(--right-opt);stroke-opacity:.5}
+.gf-wl .gf-o{stroke:var(--right-opt);stroke-opacity:.8}
+.gf-wl.gf-wo .gf-c{stroke-opacity:0}
+.gf-wl.gf-wo .gf-o{stroke-opacity:1}
 .mp-n.tr-step .mp-dot .li{stroke-width:1.8}
-.calm .page.tr *,.calm .page.tr *::before,.calm .page.tr *::after{animation:none !important;transition:none !important}
-@media (prefers-reduced-motion:reduce){.page.tr *,.page.tr *::before,.page.tr *::after{animation:none !important;transition:none !important}}
+.calm .gm-fit *{animation:none !important;transition:none !important}
+@media (prefers-reduced-motion:reduce){.gm-fit *{animation:none !important;transition:none !important}}
 </style>
 </head>
 <body>
@@ -6072,7 +6117,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.210.0',
+  VERSION: '3.211.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9109,8 +9154,8 @@ var TRE = (function () {   /* 3.206.0 the Training step (the owner, 12 Dec 2026)
    then joins in the head, up to a Mark 3 question. It opens once Mark 1 is passed and never blocks Mark 2. A level done is a flag
    ("tr" + chapter + the level as a letter), so it is kept and synced like a passed Mark. The levels are as the owner tested them. ── */
 var TRAIN = { fp: { levels: [{"kind":"build","stage":1,"guide":"दोनों टुकड़े खींचकर आकृति में रखो","tip":"पहले खाने गिनो: 4 + 2 = 6, पूरी आकृति","skill":"खाने गिनना","W":3,"H":2,"target":[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]],"frame":[],"pieces":[{"id":"p1","cells":[[0,0],[1,0],[1,1],[1,2]]},{"id":"p2","cells":[[0,0],[0,1]]}]},{"kind":"build","stage":1,"guide":"वर्ग पूरा करो। टुकड़े को छूकर घुमाओ","tip":"घुमाने से टुकड़े का आकार नहीं बदलता, सिर्फ़ दिशा बदलती है","skill":"घुमाकर देखना","W":3,"H":3,"target":[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]],"frame":[],"pieces":[{"id":"p1","cells":[[0,0],[0,1],[1,0],[1,1],[2,0]]},{"id":"p2","cells":[[0,0],[0,1],[0,2],[1,2]]}]},{"kind":"build","stage":1,"guide":"तीनों टुकड़ों से आयत बनाओ","tip":"कोने से शुरू करो: कोने में कौन-सा टुकड़ा बैठेगा?","skill":"कोने से शुरू करना","W":4,"H":3,"target":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3]],"frame":[],"pieces":[{"id":"p1","cells":[[0,0],[0,1],[0,2],[1,0]]},{"id":"p2","cells":[[0,1],[0,2],[1,0],[1,1]]},{"id":"p3","cells":[[0,0],[1,0],[1,1],[1,2]]}]},{"kind":"build","stage":2,"guide":"वर्ग का कटा भाग भरो","tip":"दो टुकड़े एक जैसे दिखते हैं। उलटा (दर्पण) टुकड़ा घुमाने से कभी सीधा नहीं होता","skill":"उलटा टुकड़ा पहचानना","W":4,"H":4,"target":[[2,3],[3,1],[3,2],[3,3]],"frame":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[3,0]],"pieces":[{"id":"p1","cells":[[0,0],[0,1],[1,0],[2,0]],"decoy":"mirror"},{"id":"p2","cells":[[0,0],[0,1],[1,1],[2,1]]}]},{"kind":"build","stage":2,"guide":"सही टुकड़ा चुनो और कटा भाग भरो","tip":"खाने गिनो, फिर कटे भाग का सबसे लंबा किनारा और उसके मोड़ मिलाओ","skill":"किनारे और मोड़ मिलाना","W":5,"H":5,"target":[[0,0],[1,0],[2,0],[1,1],[3,0],[1,2]],"frame":[[0,1],[0,2],[0,3],[0,4],[1,3],[1,4],[2,1],[2,2],[2,3],[2,4],[3,1],[3,2],[3,3],[3,4],[4,0],[4,1],[4,2],[4,3],[4,4]],"pieces":[{"id":"p1","cells":[[0,0],[0,1],[1,1],[2,1],[2,2],[2,3]],"decoy":"shape"},{"id":"p2","cells":[[0,2],[1,2],[2,0],[2,1],[2,2],[3,2]]},{"id":"p3","cells":[[0,0],[0,1],[0,2],[0,3],[1,1],[2,1]],"decoy":"mirror"}]},{"kind":"build","stage":2,"guide":"चारों टुकड़ों से वर्ग बनाओ","tip":"सबसे अटपटा टुकड़ा पहले रखो: उसके लिए जगहें सबसे कम होती हैं","skill":"अटपटा टुकड़ा पहले","W":4,"H":4,"target":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[3,0],[3,1],[3,2],[3,3]],"frame":[],"pieces":[{"id":"p1","cells":[[0,1],[1,0],[1,1],[2,1]]},{"id":"p2","cells":[[0,0],[1,0],[1,1]]},{"id":"p3","cells":[[0,1],[1,0],[1,1],[2,0],[2,1]]},{"id":"p4","cells":[[0,0],[1,0],[1,1],[2,1]]}]},{"kind":"pick","type":"join","stage":3,"guide":"इन 2 टुकड़ों को जोड़कर कौन-सी आकृति बनेगी?","rule":"घुमा सकते हो, पलट नहीं","tip":"हर विकल्प में पहले खाने गिनो: 5 + 4 = 9","skill":"मन में जोड़ना","pieces":[{"id":"p1","cells":[[0,0],[0,1],[1,0],[1,1],[2,0]]},{"id":"p2","cells":[[0,0],[1,0],[2,0],[2,1]]}],"opts":[{"cells":[[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,2],[3,0],[3,1]],"why":"shape"},{"cells":[[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1]],"why":"right"},{"cells":[[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1],[4,0]],"why":"count"},{"cells":[[0,1],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1]],"why":"mirror"}],"ans":1},{"kind":"pick","type":"hole","stage":3,"guide":"कौन-सा टुकड़ा वर्ग को पूरा करेगा?","rule":"घुमा सकते हो, पलट नहीं","tip":"टुकड़े को मन में घुमाओ, पलटो नहीं","skill":"मन में घुमाना","N":5,"given":[[0,3],[0,4],[1,0],[1,4],[2,0],[2,1],[2,2],[2,4],[3,0],[3,1],[3,2],[3,3],[3,4],[4,0],[4,1],[4,2],[4,3],[4,4]],"hole":[[0,2],[0,1],[1,1],[1,2],[1,3],[0,0],[2,3]],"opts":[{"cells":[[0,3],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2]],"why":"mirror"},{"cells":[[0,2],[1,1],[1,2],[2,1],[3,0],[3,1],[3,2]],"why":"shape"},{"cells":[[0,0],[0,1],[0,2],[1,1],[2,1],[2,2],[3,2]],"why":"mirror-shape"},{"cells":[[0,2],[1,1],[1,2],[2,1],[2,2],[3,0],[3,1]],"why":"right","k":1}],"ans":3},{"kind":"pick","type":"join","stage":3,"guide":"इन 3 टुकड़ों को जोड़कर कौन-सी आकृति बनेगी?","rule":"घुमा सकते हो, पलट नहीं","tip":"गिनो, फिर हर आकृति में सबसे अटपटा टुकड़ा ढूँढो","skill":"टुकड़ा ढूँढना","pieces":[{"id":"p1","cells":[[0,0],[0,1],[0,2],[1,1]]},{"id":"p2","cells":[[0,1],[0,2],[1,0],[1,1]]},{"id":"p3","cells":[[0,0],[1,0],[2,0],[2,1]]}],"opts":[{"cells":[[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[2,3],[3,1],[3,2]],"why":"right"},{"cells":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[2,3],[3,1],[3,2]],"why":"count"},{"cells":[[0,1],[0,2],[0,3],[1,0],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[3,1],[3,2]],"why":"mirror"},{"cells":[[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,2],[2,3],[3,1],[3,2]],"why":"shape"}],"ans":0},{"kind":"pick","type":"hole","stage":4,"guide":"कौन-सा टुकड़ा वर्ग को पूरा करेगा?","rule":"घुमा सकते हो, पलट नहीं","tip":"Mark 3 जैसा: दो टुकड़े उलटे हैं, एक का आकार अलग, सही सिर्फ़ एक","skill":"Mark 3 का प्रश्न","N":6,"given":[[0,0],[0,1],[0,2],[0,3],[0,4],[1,0],[1,1],[1,2],[1,3],[1,4],[2,0],[2,1],[2,2],[2,3],[3,0],[3,1],[3,2],[3,3],[3,4],[4,0],[4,1],[4,2],[4,3],[4,4],[5,0],[5,1]],"hole":[[5,5],[5,4],[4,5],[3,5],[2,5],[5,3],[1,5],[5,2],[2,4],[0,5]],"opts":[{"cells":[[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[3,2],[3,3],[4,3],[5,3]],"why":"mirror"},{"cells":[[0,0],[0,1],[0,2],[1,2],[1,3],[2,2],[3,1],[3,2],[4,2],[5,2]],"why":"mirror-shape"},{"cells":[[0,0],[0,1],[0,2],[0,3],[1,0],[2,0],[3,0],[3,1],[4,0],[5,0]],"why":"right","k":2},{"cells":[[0,4],[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[2,2],[2,5],[3,5]],"why":"shape"}],"ans":2}] } };
-var TR_COL = ['var(--primary)', 'var(--hl2)', 'var(--hl3)', 'var(--hl4)', 'var(--hl1)'];
 function trKey(ch, i) { return 'tr' + ch + 'abcdefghijklmnop'.charAt(i); }
+var TR_COL = ['var(--primary)', 'var(--hl2)', 'var(--hl3)', 'var(--hl4)', 'var(--hl1)'];
 function trDone(u, ch, i) { return !!(u && u.flags[trKey(ch, i)]); }
 function trCount(u, ch) { var n = 0, i; if (!has(TRAIN, ch)) return 0; for (i = 0; i < TRAIN[ch].levels.length; i++) if (trDone(u, ch, i)) n++; return n; }
 function trFirst(u, ch) { var i, L = TRAIN[ch].levels; for (i = 0; i < L.length; i++) if (!trDone(u, ch, i)) return i; return 0; }
@@ -9124,9 +9169,12 @@ function trRow(u, mine, c, due) {
     '<span class="mp-b"><span class="mp-t">Training</span>' + (open && n && !ok ? '<span class="ch-prog"><span class="ch-bar"><i style="width:' + pct(n, L) + '%"></i></span>' +
     '<span class="ch-n num" aria-hidden="true">' + n + '/' + L + '</span></span>' : '') + '</span></button>';
 }
-ACTIONS.train = function (el) { var ch = el.getAttribute('data-ch') || ''; if (has(TRAIN, ch) && trOpen(user, topicsOf(user), ch)) go('train', { ch: ch, lv: trFirst(user, ch) }); };
+/* 3.211.0 a training of figures and pieces (build, pick) is a set of the quiz itself (trStart); the other chapters' levels keep their screen */
+function trFit(ch) { return TRAIN[ch].levels.every(function (l) { return l.kind === 'build' || l.kind === 'pick'; }); }
+function trGo(ch, lv) { if (trFit(ch)) trStart(ch); else go('train', { ch: ch, lv: lv }); }
+ACTIONS.train = function (el) { var ch = el.getAttribute('data-ch') || ''; if (has(TRAIN, ch) && trOpen(user, topicsOf(user), ch)) trGo(ch, trFirst(user, ch)); };
 /* the checks open a training directly (a browser run by a test only: navigator.webdriver) */
-if (navigator.webdriver) window.__iopetOpenTrain = function (ch) { if (has(TRAIN, ch)) go('train', { ch: ch, lv: 0 }); };
+if (navigator.webdriver) window.__iopetOpenTrain = function (ch) { if (has(TRAIN, ch)) trGo(ch, 0); };
 ACTIONS['train-locked'] = function () { sense('refuse'); toast('Training opens when you pass Mark 1.', li('lock', 18)); };
 SCREENS.train = function (p) {
   var ch = p && has(TRAIN, p.ch) ? p.ch : '';
@@ -9420,6 +9468,316 @@ function trMount(root, ch, p) {
   }
   play(cur);
 }
+/* 3.211.0 TRAINING IN THE QUIZ (the owner, 12 Dec 2026: "follow the actual app's structure… look at the app's Check button").
+   Training is a set of the app's own quiz: the X and one dot a level on top, Skip and Check below, the result sheet (Correct!,
+   Not quite), Try again and Continue, the turn to the next level, all as in a Mark. Each level is a question whose game is a
+   figure to fill with pieces (the "fit" game). No words on the page: the child finds out by hand that a tap turns a piece (90°,
+   four taps round) and that a piece is dragged into the figure, where it settles on the grid. Nothing is judged before Check,
+   as with an option: a piece touched looks chosen (charcoal line, light grey inside), a full figure lifts Check. Check: right,
+   the whole figure turns green with the option panel's shadow; wrong, the wrong pieces' lines turn yellow and Try again comes.
+   Try again: what was right stays (green lines), the rest go back to their places as they were, a piece that is no part of the
+   answer dimmed as a tried option (a wrong figure of a join level dims too). The second miss, or Skip: the right pieces turn and
+   glide into place. The levels are data (TRAIN), so any figure chapter can have its own (DESIGN.md §12.26). Nothing is counted
+   as a Mark's answer; a level done is a flag. */
+function trStart(ch) {
+  var u = user, mine, m1, L, from = [], i;
+  if (!u || !has(TRAIN, ch)) return;
+  mine = topicsOf(u); m1 = markTopic(mine, ch, 1);
+  if (!m1) { toast('That chapter is not part of your course.'); return; }
+  L = TRAIN[ch].levels;
+  for (i = 0; i < L.length; i++) if (!trDone(u, ch, i)) from.push(i);
+  if (!from.length) for (i = 0; i < L.length; i++) from.push(i);       // all done: the whole training again
+  hideModal();
+  if (stack.length && !SESSION_SCREENS[top().s]) top().scroll = curScroll();
+  S = {
+    train: ch, topic: m1.id, i: 0, correct: 0, wrong: 0, skipped: 0, xp: 0, elapsed: 0, tick0: Date.now(), done: false,
+    newAch: [], unlocked: [], lockedBefore: {}, streak0: liveStreak(u), passed0: true, trAll0: from.length === L.length && trCount(u, ch) >= L.length,
+    items: from.map(function (n) { return fitItem(ch, n); })
+  };
+  stack.push({ s: 'practice' });
+  paint();
+}
+/* a level done (right, after two tries, or skipped) is kept at once; the last Continue goes back to the chapter, the first time the
+   whole training is done with the big celebration */
+function trPass(it) { if (qStage(it) !== 'done' || !user || user.flags[it.q.id]) return; user.flags[it.q.id] = 1; save(); }
+function trEnd() {
+  var ch = S.train, t = topicById(S.topic), c = t && chapterOf(t), first = !S.trAll0 && trCount(user, ch) >= TRAIN[ch].levels.length;
+  quitNow();
+  if (first && c) celebrate({ ch: ch, title: 'Training done!', sub: '<b lang="hi">' + esc(c.hi || c.name) + '</b>', hue: chHue(ch) });
+  else sense('complete');
+}
+function fitItem(ch, n) {
+  var l = TRAIN[ch].levels[n], g = { t: 'fit', ch: ch, n: n, zones: [], pcs: [], ans: 0, tray: 'row', join: false }, it, sol, k;
+  if (l.kind === 'build' || l.type === 'hole') {
+    g.zones.push(l.kind === 'build' ? { target: l.target, frame: l.frame, W: l.W, H: l.H } : { target: l.hole, frame: l.given, W: l.N, H: l.N });
+    g.pcs = l.kind === 'build' ? l.pieces.map(function (p) { return { id: p.id, base: TRE.norm(p.cells) }; })
+      : l.opts.map(function (o, j) { return { id: 'o' + j, base: TRE.norm(o.cells) }; });
+    g.tray = l.kind === 'build' ? 'row' : 'grid';
+  } else {                                            // join: the pieces above, the four figures (the options) to build one of
+    l.opts.forEach(function (o) { var c = TRE.norm(o.cells), b = TRE.bbox(c); g.zones.push({ target: c, frame: [], W: b.w, H: b.h }); });
+    g.pcs = l.pieces.map(function (p) { return { id: p.id, base: TRE.norm(p.cells) }; });
+    g.ans = l.ans; g.join = true;
+  }
+  sol = TRE.solve(g.zones[g.ans].target, fitPool(g)) || {};
+  g.sol = sol; g.need = 0;
+  for (k in sol) if (has(sol, k)) g.need++;
+  it = { q: { id: trKey(ch, n), q: '', o: ['', '', '', ''], a: 0 }, order: [0, 1, 2, 3], pick: null, sel: null, xp: 0, g: g, lock: [], P: {}, zout: {}, touch: '' };
+  g.pcs.forEach(function (p) { it.P[p.id] = { k: 0, z: -1, r: 0, c: 0, out: false, lock: false }; });
+  return it;
+}
+function fitPool(g, skip) { return g.pcs.filter(function (p) { return !skip || !skip[p.id]; }).map(function (p) { return { id: p.id, cells: p.base }; }); }
+function fitBase(g, id) { for (var i = 0; i < g.pcs.length; i++) if (g.pcs[i].id === id) return g.pcs[i].base; return []; }
+function fitCells(it, id, p) { p = p || it.P[id]; return TRE.placeCells(fitBase(it.g, id), { k: p.k, r: p.r, c: p.c }); }
+function fitIn(it, z) { return it.g.pcs.filter(function (p) { return it.P[p.id].z === z; }).map(function (p) { return p.id; }); }
+function fitPlaced(it) { return it.g.pcs.filter(function (p) { return it.P[p.id].z >= 0; }).map(function (p) { return p.id; }); }
+/* piece id, turned k, at (r,c) of figure z: inside the figure's grid and on no other piece there (a piece may lie over the drawn part of
+   a figure: whether it is right is for Check to say) */
+function fitFree(it, id, z, k, r, c) {
+  var Z = it.g.zones[z], cs = TRE.placeCells(fitBase(it.g, id), { k: k, r: r, c: c }), used = {}, i;
+  fitIn(it, z).forEach(function (o) { if (o !== id) fitCells(it, o).forEach(function (q) { used[q[0] + ',' + q[1]] = 1; }); });
+  for (i = 0; i < cs.length; i++) if (cs[i][0] < 0 || cs[i][1] < 0 || cs[i][0] >= Z.H || cs[i][1] >= Z.W || used[cs[i][0] + ',' + cs[i][1]]) return false;
+  return true;
+}
+/* where a piece let go at (fr,fc) settles: the nearest free place on the grid, within a cell */
+function fitNear(it, id, z, fr, fc) {
+  var p = it.P[id], R = Math.round(fr), C = Math.round(fc), tg = TRE.setOf(it.g.zones[z].target), best = null, bd = 1e9, r, c, d;
+  for (r = R - 1; r <= R + 1; r++) for (c = C - 1; c <= C + 1; c++) {
+    d = (r - fr) * (r - fr) + (c - fc) * (c - fc);
+    if (d > 1.21 || !fitFree(it, id, z, p.k, r, c)) continue;
+    d -= TRE.placeCells(fitBase(it.g, id), { k: p.k, r: r, c: c }).filter(function (q) { return tg[q[0] + ',' + q[1]]; }).length * 0.001;
+    if (d < bd) { bd = d; best = { r: r, c: c }; }
+  }
+  return best;
+}
+function fitReady(it) {                               // Check can be pressed: as many pieces as the answer has, all in one figure
+  var on = fitPlaced(it), z = on.length ? it.P[on[0]].z : -1;
+  return on.length >= it.g.need && on.every(function (id) { return it.P[id].z === z; });
+}
+function fitRight(it) {
+  var g = it.g, on = fitPlaced(it), tg = TRE.setOf(g.zones[g.ans].target), seen = {}, n = 0, ok = true;
+  on.forEach(function (id) {
+    if (it.P[id].z !== g.ans) { ok = false; return; }
+    fitCells(it, id).forEach(function (q) { var k = q[0] + ',' + q[1]; if (!tg[k] || seen[k]) ok = false; seen[k] = 1; n++; });
+  });
+  return ok && n === g.zones[g.ans].target.length;
+}
+/* placed pieces that are part of the answer as they lie (with the ones already kept), the rest of the answer still possible */
+function fitGood(it) {
+  var g = it.g, tg = TRE.setOf(g.zones[g.ans].target), fixed = {}, good = {}, out = {};
+  g.pcs.forEach(function (p) { if (it.P[p.id].out) out[p.id] = 1; });
+  fitPlaced(it).sort(function (a, b) { return (it.P[b].lock ? 1 : 0) - (it.P[a].lock ? 1 : 0); }).forEach(function (id) {
+    var p = it.P[id], try1 = {}, k;
+    if (p.z !== g.ans || !fitCells(it, id).every(function (q) { return tg[q[0] + ',' + q[1]]; })) return;
+    for (k in fixed) if (has(fixed, k)) try1[k] = fixed[k];
+    try1[id] = { k: p.k, r: p.r, c: p.c };
+    if (TRE.solve(g.zones[g.ans].target, fitPool(g, out), try1)) { fixed = try1; good[id] = 1; }
+  });
+  return good;
+}
+function fitAnswer(it) { return fitRight(it) ? [0, 'right'] : [-2, '']; }
+/* one more try: the right pieces stay (kept, green lines); the rest go back as they were; a piece that is no part of the answer, or a
+   wrong figure, is dimmed as a tried option */
+function fitRetry(it) {
+  var g = it.g, good = fitGood(it);
+  fitPlaced(it).forEach(function (id) {
+    var p = it.P[id];
+    if (good[id]) { p.lock = true; return; }
+    if (g.join && p.z !== g.ans) it.zout[p.z] = true;
+    else if (!has(g.sol, id)) p.out = true;
+    p.z = -1; p.k = 0;
+  });
+  it.touch = '';
+}
+/* the answer, put in place: the right pieces turn and glide in (the kept ones do not move) */
+function fitSolve(it) {
+  var g = it.g, good = fitGood(it), fixed = {}, sol;
+  it.fixed = true; it.touch = '';
+  g.pcs.forEach(function (p) { var P = it.P[p.id]; if (good[p.id]) fixed[p.id] = { k: P.k, r: P.r, c: P.c }; });
+  sol = TRE.solve(g.zones[g.ans].target, fitPool(g), fixed) || g.sol;
+  g.pcs.forEach(function (p) {
+    var P = it.P[p.id], s = sol[p.id];
+    if (s) { P.k = s.k; P.r = s.r; P.c = s.c; P.z = g.ans; }
+    else { P.z = -1; P.k = 0; P.out = true; }
+  });
+}
+/* sizes, fixed for the question once measured: the figure as big as the page allows (a cell up to 48 px; a join level's four figures
+   up to 36 px), the pieces in their places a little smaller */
+function fitSize(it) {
+  var g = it.g, cw, vh, dims, maxd, sum, md = 1;
+  if (g.bc) return;
+  cw = Math.min((elScreens && elScreens.clientWidth) || window.innerWidth || 360, 412) - 48; vh = window.innerHeight || 700;
+  if (!g.join) g.bc = Math.max(28, Math.min(48, Math.floor(cw / g.zones[0].W), Math.floor(vh * 0.34 / g.zones[0].H)));
+  else { g.zones.forEach(function (z) { md = Math.max(md, z.W, z.H); }); g.bc = Math.max(20, Math.min(36, Math.floor(((cw - 16) / 2 - 8) / md))); }
+  dims = g.pcs.map(function (p) { var b = TRE.bbox(p.base); return Math.max(b.w, b.h); });
+  maxd = Math.max.apply(null, dims); sum = dims.reduce(function (a, b) { return a + b; }, 0);
+  g.dims = dims; g.maxd = maxd;
+  g.tc = g.tray === 'grid' ? Math.max(16, Math.min(Math.round(g.bc * 0.72), Math.floor(((cw - 16) / 2 - 8) / maxd)))
+    : Math.max(16, Math.min(Math.round(g.bc * 0.8), Math.floor((cw - 16 * (g.pcs.length - 1)) / sum)));
+}
+/* a figure drawn as the exam draws it: thin lines between the cells, the outline heavier */
+function fitDraw(cells, s, cls) {
+  var set = TRE.setOf(cells), d = '', h = '<g class="' + cls + '">';
+  cells.forEach(function (q) { h += '<rect x="' + q[1] * s + '" y="' + q[0] * s + '" width="' + s + '" height="' + s + '" class="gf-c"/>'; });
+  cells.forEach(function (q) {
+    var r = q[0], c = q[1];
+    if (!set[(r - 1) + ',' + c]) d += 'M' + c * s + ' ' + r * s + 'h' + s;
+    if (!set[(r + 1) + ',' + c]) d += 'M' + c * s + ' ' + (r + 1) * s + 'h' + s;
+    if (!set[r + ',' + (c - 1)]) d += 'M' + c * s + ' ' + r * s + 'v' + s;
+    if (!set[r + ',' + (c + 1)]) d += 'M' + (c + 1) * s + ' ' + r * s + 'v' + s;
+  });
+  return h + '<path d="' + d + '" class="gf-o"/></g>';
+}
+function fitSvg(w, h, inner, cls) { return '<svg class="' + (cls || '') + '" width="' + (w + 6) + '" height="' + (h + 6) + '" viewBox="-3 -3 ' + (w + 6) + ' ' + (h + 6) + '" aria-hidden="true" focusable="false">' + inner + '</svg>'; }
+function fitPieceHtml(it, id, s, cls, at, dis, lab) {
+  var cs = TRE.rotK(fitBase(it.g, id), it.P[id].k), b = TRE.bbox(cs);
+  return '<button type="button" class="gf-pc' + cls + '" data-act="gf" data-id="' + id + '" data-tk="p' + id + '" style="width:' + (b.w * s + 6) + 'px;height:' + (b.h * s + 6) + 'px' +
+    (at ? ';left:' + at.c * s + 'px;top:' + at.r * s + 'px' : '') + '"' + (dis ? ' aria-disabled="true"' : '') + ' aria-label="' + lab + '">' + fitSvg(b.w * s, b.h * s, fitDraw(cs, s, 'gf-pv')) + '</button>';
+}
+function fitHtml(it, stage, fresh) {
+  var g = it.g, ask = stage === 'ask' || stage === 'ask2', latest = it.retry ? it.pick2 : it.pick, ok = !ask && latest === it.q.a,
+    won = ok || (!ask && it.fixed), good = stage === 'miss' || (!ask && !won) ? fitGood(it) : null, h, bc, tc;
+  fitSize(it); bc = g.bc; tc = g.tc;
+  h = '<div class="gm gm-fit' + (g.join ? ' join' : '') + (ask ? '' : ' over') + '"><div class="gf-zones' + (g.join ? ' four' : '') + '">';
+  g.zones.forEach(function (Z, z) {
+    var w = Z.W * bc, hh = Z.H * bc, me = won && z === g.ans, inner = Z.frame.length ? fitDraw(Z.frame, bc, 'gf-fig') : fitDraw(Z.target, bc, 'gf-fig' + (g.join ? '' : ' gf-empty')), all, fid;
+    h += '<div class="gf-zc"><div class="gf-zone' + (it.zout[z] ? ' gf-zout' : '') + (me ? ' gf-won-z' : '') + '" data-z="' + z + '" style="width:' + (w + 6) + 'px;height:' + (hh + 6) + 'px">' +
+      fitSvg(w, hh, inner, 'gf-fig');
+    if (me) {                                         // the whole figure green, with the option panel's shadow inside and out
+      all = Z.frame.concat(Z.target); fid = 'gfin' + g.n;
+      h += fitSvg(w, hh, '<defs><filter id="' + fid + '" x="-20%" y="-20%" width="140%" height="140%"><feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>' +
+        '<feGaussianBlur in="inv" stdDeviation="1.2"/><feOffset dy="1" result="sh"/><feFlood flood-color="#000" flood-opacity=".2"/><feComposite in2="sh" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="ins"/>' +
+        '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="ins"/></feMerge></filter></defs><g filter="url(#' + fid + ')">' +
+        all.map(function (q) { return '<rect x="' + q[1] * bc + '" y="' + q[0] * bc + '" width="' + bc + '" height="' + bc + '" class="gf-wf"/>'; }).join('') + '</g>' +
+        (Z.frame.length ? fitDraw(Z.frame, bc, 'gf-wl') : '') + fitDraw(all, bc, 'gf-wl gf-wo'), 'gf-won' + (fresh || S.fixIn ? '' : ' still'));
+    }
+    fitIn(it, z).forEach(function (id) {
+      var P = it.P[id], cls = me ? '' : P.lock ? ' gf-ok' : good && !good[id] ? ' gf-bad' : ask ? ' gf-sel' : '';
+      h += fitPieceHtml(it, id, bc, cls, P, !ask || P.lock, 'Piece in the figure' + (/bad/.test(cls) ? ', not right' : P.lock || me ? ', right' : ''));
+    });
+    h += '</div></div>';
+  });
+  h += '</div><div class="gf-tray ' + g.tray + '">';
+  g.pcs.forEach(function (p, i) {
+    var P = it.P[p.id], side = (g.tray === 'grid' ? g.maxd : g.dims[i]) * tc + 6;
+    h += '<div class="gf-slot" style="width:' + side + 'px;height:' + side + 'px">' +
+      (P.z < 0 ? fitPieceHtml(it, p.id, tc, P.out ? ' gf-out' : ask && it.touch === p.id ? ' gf-sel' : '', null, !ask || P.out, 'Piece ' + (i + 1) + (P.out ? ', not this one' : '')) : '') + '</div>';
+  });
+  return h + '</div></div>';
+}
+/* a tap: on a piece in its place it turns 90°; on a piece in the figure it goes back to its place */
+ACTIONS.gf = function (el) {
+  var it = gIt(), id = el.getAttribute('data-id'), P;
+  if (!it || it.g.t !== 'fit' || !has(it.P, id) || Date.now() - gDragEnd < 400) return;
+  P = it.P[id];
+  if (P.lock || P.out) return;
+  sense('select');
+  if (P.z >= 0) { fitPaint(it, null, function () { P.z = -1; it.touch = id; }); return; }
+  fitPaint(it, null, function () { P.k = (P.k + 1) % 4; it.touch = id; });
+  if (!calmMotion() && (el = elScreens.querySelector('.gf-tray .gf-pc[data-id="' + id + '"]'))) el.classList.add('gf-spin');
+};
+function fitPaint(it, from, fn) {
+  var before = gRects(), was = gReady(it);
+  if (from) before[from.tk] = from.r;                 // a piece let go: it settles from where the finger left it
+  fn(); S.ckRise = !was && gReady(it); repaint(); S.ckRise = false; gFly(before);
+}
+/* a drag: the piece follows the finger (a little above it, under a thumb), and settles on the grid of the figure it is let go over */
+var fDrag = null;
+function fitDown(ev) {
+  var el = ev.target && ev.target.closest ? ev.target.closest('.gf-pc') : null, it, id, P, r, s, x, y;
+  if (!el || el.getAttribute('aria-disabled') === 'true' || (ev.pointerType === 'mouse' && ev.button !== 0)) return false;
+  it = gIt();
+  if (!it || it.g.t !== 'fit') return false;
+  id = el.getAttribute('data-id'); P = it.P[id];
+  if (!P || P.lock || P.out) return false;
+  r = zR(el); s = P.z >= 0 ? it.g.bc : it.g.tc; x = zP(ev.clientX); y = zP(ev.clientY);
+  fDrag = { el: el, id: id, x0: x, y0: y, ux: (x - r.left - 3) / s, uy: (y - r.top - 3) / s, pid: ev.pointerId, on: false, lift: ev.pointerType === 'touch' ? 28 : 0 };
+  if (window.__trLog) window.__trLog.push('down ' + id + ' ' + ev.pointerType);
+  return true;
+}
+function fitMove(ev) {
+  var d = fDrag, it, x, y, gm, gr, L, T, tmp;
+  if (!d || ev.pointerId !== d.pid) return;
+  x = zP(ev.clientX); y = zP(ev.clientY);
+  if (!d.on) {
+    if ((x - d.x0) * (x - d.x0) + (y - d.y0) * (y - d.y0) < 49) return;
+    it = gIt(); gm = elScreens.querySelector('.gm-fit');
+    if (!it || !gm || !d.el.isConnected) { fDrag = null; return; }
+    d.on = true; d.it = it; d.gm = gm;
+    tmp = document.createElement('div'); tmp.innerHTML = fitPieceHtml(it, d.id, it.g.bc, ' gf-sel gf-float', null, true, '');
+    d.fl = tmp.firstChild; d.fl.removeAttribute('data-tk'); d.fl.removeAttribute('data-act'); gm.appendChild(d.fl);
+    d.el.style.visibility = 'hidden';
+    try { d.el.setPointerCapture(d.pid); } catch (e) { /* */ }
+    buzz(4);
+  }
+  if (ev.cancelable) ev.preventDefault();
+  gr = zR(d.gm); L = x - d.ux * d.it.g.bc; T = y - d.uy * d.it.g.bc - d.lift;
+  d.L = L; d.T = T;
+  d.fl.style.transform = 'translate(' + (L - 3 - gr.left) + 'px,' + (T - 3 - gr.top) + 'px)';
+}
+function fitUp(ev) {
+  var d = fDrag, it, g, P, b, cx, cy, zs, z = -1, i, r, n, from;
+  if (!d || ev.pointerId !== d.pid) return;
+  fDrag = null;
+  if (!d.on) return;                                  // a tap: the click does the rest
+  gDragEnd = Date.now();
+  it = gIt();
+  from = d.fl && d.fl.parentNode ? { tk: 'p' + d.id, r: zR(d.fl) } : null;
+  if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl);
+  d.el.style.visibility = '';
+  if (window.__trLog) window.__trLog.push('up ' + d.id);
+  if (!it || it !== d.it || ev.type === 'pointercancel') { repaint(); return; }
+  g = it.g; P = it.P[d.id]; b = TRE.bbox(TRE.rotK(fitBase(g, d.id), P.k));
+  cx = d.L + b.w * g.bc / 2; cy = d.T + b.h * g.bc / 2;
+  zs = elScreens.querySelectorAll('.gm-fit .gf-zone');
+  for (i = 0; i < zs.length; i++) {
+    if (it.zout[i]) continue;
+    r = zR(zs[i]);
+    if (cx > r.left - g.bc * 0.6 && cx < r.right + g.bc * 0.6 && cy > r.top - g.bc * 0.6 && cy < r.bottom + g.bc * 0.6) { z = i; break; }
+  }
+  n = z >= 0 ? fitNear(it, d.id, z, (d.T - zR(zs[z]).top - 3) / g.bc, (d.L - zR(zs[z]).left - 3) / g.bc) : null;
+  if (window.__trLog) window.__trLog.push('drop ' + d.id + ' z=' + z + ' at=' + (n ? n.r + ',' + n.c : '-'));
+  if (n) {
+    sense('select'); buzz(10);
+    fitPaint(it, from, function () {
+      g.pcs.forEach(function (p) { var Q = it.P[p.id]; if (Q.z >= 0 && Q.z !== z && !Q.lock) { Q.z = -1; } });   // one figure at a time
+      P.z = z; P.r = n.r; P.c = n.c; it.touch = d.id;
+    });
+    return;
+  }
+  fitPaint(it, from, function () { P.z = -1; it.touch = d.id; });    // let go elsewhere: back to its place
+}
+/* the checks drive a level from here (a browser run by a test only: navigator.webdriver) */
+if (navigator.webdriver) window.__iopetFit = {
+  item: function () { var it = S && S.train && S.items[S.i]; return it ? { n: it.g.n, need: it.g.need, ans: it.g.ans, bc: it.g.bc, join: it.g.join, stage: qStage(it), ready: gReady(it), placed: fitPlaced(it).length, count: S.items.length, i: S.i } : null; },
+  plan: function () {   /* the moves that build the answer: which piece, how many taps, into which figure, where */
+    var it = S.items[S.i], g = it.g, out = [], id, P, t, k, want;
+    for (id in g.sol) if (has(g.sol, id)) {
+      P = it.P[id]; if (P.lock) continue;
+      want = TRE.key(TRE.rotK(fitBase(g, id), g.sol[id].k)); t = 0; k = P.k;
+      while (TRE.key(TRE.rotK(fitBase(g, id), k)) !== want && t < 4) { k = (k + 1) % 4; t++; }
+      out.push({ id: id, turns: t, z: g.ans, r: g.sol[id].r, c: g.sol[id].c });
+    }
+    return out;
+  },
+  wrong: function () {  /* moves that fill a figure wrongly, for a miss: a piece that is no part of the answer, or a wrong figure */
+    var it = S.items[S.i], g = it.g, zs = [], z, i, ids, out, used, ok;
+    for (z = 0; z < g.zones.length; z++) if (!g.join || (z !== g.ans && !it.zout[z])) zs.push(z);
+    ids = g.join ? g.pcs.map(function (p) { return p.id; }) : g.pcs.filter(function (p) { return !has(g.sol, p.id) && !it.P[p.id].out; }).map(function (p) { return p.id; }).slice(0, 1);
+    if (!ids.length) return null;
+    for (i = 0; i < zs.length; i++) {
+      z = zs[i]; out = []; used = {};
+      ok = ids.every(function (id) {
+        var Z = g.zones[z], cs = TRE.rotK(fitBase(g, id), it.P[id].k), b = TRE.bbox(cs), r, c;
+        for (r = 0; r + b.h <= Z.H; r++) for (c = 0; c + b.w <= Z.W; c++) {
+          if (cs.every(function (q) { return !used[(q[0] + r) + ',' + (q[1] + c)]; })) { cs.forEach(function (q) { used[(q[0] + r) + ',' + (q[1] + c)] = 1; }); out.push({ id: id, turns: 0, z: z, r: r, c: c }); return true; }
+        }
+        return false;
+      });
+      if (ok) return out;
+    }
+    return null;
+  }
+};
 
 /* ── 3.210.0 TRAINING FOR FOUR MORE MAT CHAPTERS (the owner, 12 Dec 2026): दर्पण / जल प्रतिबिंब (mi), आकृतियों की गिनती (cf),
      आकृति शृंखला (fs), आकृति सादृश्यता (fa). The same screen, words and rules as टुकड़ों से आकृति, and the quiz's own Check:
@@ -10096,7 +10454,7 @@ SCREENS.practice = function () {
   html = '<div class="page bg-practice practice qz' + (it.g && (it.g.t === 'num' || it.g.t === 'spell') ? ' q-thumb' : '') + (stage === 'miss' || (ask && it.retry) ? ' q-try' : '') + (stage === 'done' && it.why ? ' why' : '') +
     (stage === 'done' && typeof it.held === 'number' ? ' held" style="--q-held:' + it.held + 'px' : '') + '"><div class="q-header"><button class="icon-btn" data-act="quit" aria-label="Quit session">' + li('close') + '</button>' +
     qDots(fresh) + '<span class="q-hd-sp" aria-hidden="true"></span></div>' +   /* 3.34.0 one dot a question (the owner, on Brilliant's) */
-    '<div class="q-body"><div class="q-text">' + figHtml(it.g && it.g.stem ? it.g.stem : q.q) + '</div></div>' + (it.g ? gameHtml(it, stage, fresh) : '<div class="opts">');   // 3.33.0 a game in place of the options
+    (S.train ? '<div class="q-body"></div>' : '<div class="q-body"><div class="q-text">' + figHtml(it.g && it.g.stem ? it.g.stem : q.q) + '</div></div>') + (it.g ? gameHtml(it, stage, fresh) : '<div class="opts">');   // 3.211.0 Training: no words   // 3.33.0 a game in place of the options
   if (!it.g) {
   if (q.o.every(function (o) { return /^\[\[[a-z0-9]+:[^\[\]]*\]\]$/.test(o); })) html = html.slice(0, -'<div class="opts">'.length) + '<div class="opts grid">';   /* four drawings: a 2 x 2 grid */
   else if (q.o.length === 4 && q.o.every(function (o) { return o.indexOf('[[') < 0 && o.indexOf('<') < 0 && o.length <= 8; })) html = html.slice(0, -'<div class="opts">'.length) + '<div class="opts grid short">';   /* 3.9.0 four short answers: a 2 x 2 grid */
@@ -10126,10 +10484,10 @@ SCREENS.practice = function () {
        answer is one tap away, "Why?", once the answer is shown) */
     html += '<div class="q-dock res' + (stage === 'done' && it.why ? ' why' : '') + '">' + (fresh ? '<div class="q-ghost" aria-hidden="true"><span class="btn q-skip">Skip</span><span class="btn btn-check">Check</span></div>' : '') + '<div class="q-result ' + (ok ? 'ok' : 'bad') + (stage === 'miss' ? ' try' : '') + (it.why ? ' open' : '') + (fresh ? ' fresh' : '') +
       '" id="fb" role="status"><div class="qr-head"><span class="fb-title">' + (ok ? 'Correct!' : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
-      (stage === 'done' ? '<button type="button" class="qr-why' + (it.why || it.whySeen ? '' : ' hint') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (it.why ? 'true' : 'false') + '"><span class="qr-q">?</span></button>' : '') +   // 3.62.0 (the owner) a ? right by the result's word
+      (stage === 'done' && !S.train ? '<button type="button" class="qr-why' + (it.why || it.whySeen ? '' : ' hint') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (it.why ? 'true' : 'false') + '"><span class="qr-q">?</span></button>' : '') +   // 3.62.0 (the owner) a ? right by the result's word
       (ok && it.pick === q.a && it.xp ? '<span class="fb-xp num"><span class="xp-p">+</span>' + it.xp + ' XP</span>' : '') + '<span class="qr-sp"></span>' +
-      '<button type="button" class="qr-flag" data-act="report" aria-label="Report a problem with this question">' + li('flag') + '</button></div>' +
-      (stage === 'done' ? '<div class="qr-text"><div class="qr-in">' + figHtml(explainOf(q), true) + '</div></div>' : '') +
+      (S.train ? '' : '<button type="button" class="qr-flag" data-act="report" aria-label="Report a problem with this question">' + li('flag') + '</button>') + '</div>' +
+      (stage === 'done' && !S.train ? '<div class="qr-text"><div class="qr-in">' + figHtml(explainOf(q), true) + '</div></div>' : '') +
       (stage === 'miss' ? '<div class="qr-go qr-try" data-act="retry"><span>Try again</span></div>'   /* 3.78.0 (the owner) not a button: the student taps an option again */
         : '<button type="button" class="btn qr-go ' + (ok ? 'ok' : 'plain') + '" data-act="next">' + (last ? 'See results' : 'Continue') + '</button>') + '</div></div>';
   }
@@ -10308,6 +10666,7 @@ function swDown(ev) {
   var t = ev.target, pg = elScreens && elScreens.querySelector('.page.qz');
   if (!pg || !S || S.done || dScrub || (ev.pointerType === 'mouse' && ev.button !== 0) || !t || !t.closest || !pg.contains(t)) return;
   if (t.closest('.q-header, .p-dots, .q-dots, .q-dock, input, textarea') || pg.classList.contains('why')) return;   // 3.105.0 (the owner) a game too: sideways is the question's, up and down a card's
+  if (t.closest('.gm-fit')) return;                  // 3.211.0 a Training figure: its pieces are dragged every way, so no swipe there
   sw = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: Date.now(), dx: 0, on: false, parts: null };
 }
 function swMove(ev) {
@@ -10360,7 +10719,7 @@ function peekHtml(k) {
   S.peekHint = false;
   html = '<div class="page bg-practice practice qz peek' + (open ? ' why' : '') + '"><div class="q-header"><button class="icon-btn" data-act="quit" aria-label="Quit session">' + li('close') + '</button>' +
     qDots(false, k) + '<span class="q-hd-sp" aria-hidden="true"></span></div>' +
-    '<div class="q-body"><div class="q-text">' + figHtml(it.g && it.g.stem ? it.g.stem : q.q) + '</div></div>';
+    (S.train ? '<div class="q-body"></div>' : '<div class="q-body"><div class="q-text">' + figHtml(it.g && it.g.stem ? it.g.stem : q.q) + '</div></div>');
   if (it.g) html += gameHtml(it, 'done', false);
   else {
     html += '<div class="' + optsClass(q) + '">';
@@ -10378,8 +10737,8 @@ function peekHtml(k) {
   /* 3.73.0 (the owner) the reason is not opened by itself: the ? waits by the result's word, as on the open question */
   html += '<div class="q-dock res' + (open ? ' why' : '') + '"><div class="q-result ' + (ok ? 'ok' : 'bad') + (open ? ' open' : '') + '" role="status"><div class="qr-head"><span class="fb-title">' +
     (ok ? 'Correct!' : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
-    '<button type="button" class="qr-why' + (hint ? ' hint' : '') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="qr-q">?</span></button><span class="qr-sp"></span></div>' +
-    '<div class="qr-text"><div class="qr-in">' + figHtml(explainOf(q), true) + '</div></div>' +
+    (S.train ? '' : '<button type="button" class="qr-why' + (hint ? ' hint' : '') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="qr-q">?</span></button>') + '<span class="qr-sp"></span></div>' +
+    (S.train ? '' : '<div class="qr-text"><div class="qr-in">' + figHtml(explainOf(q), true) + '</div></div>') +
     '<button type="button" class="btn qr-go plain" data-act="q-peek-back">Back to question ' + (S.i + 1) + '</button></div></div>';
   return html + '</div>';
 }
@@ -10497,12 +10856,14 @@ function gStart(it, t) {
 }
 function gReady(it) {                                 // Check can be pressed
   var g = it.g;
+  if (g.t === 'fit') return fitReady(it);
   if (g.t === 'num') return /\d/.test(it.typed);
   if (g.t === 'order') return !!it.moved;             // (the first order is never the right one: one move at least)
   return it.slots.every(function (x) { return x >= 0; });
 }
 function gAnswer(it) {                                // → [the option it is (-2: none of them), the answer as text]
   var g = it.g, q = it.q, txt, k;
+  if (g.t === 'fit') return fitAnswer(it);
   if (g.t === 'num') { txt = it.typed.replace(/\.$/, ''); for (k = 0; k < 4; k++) if (Number(q.o[k]) === Number(txt)) return [k, txt]; return [-2, txt]; }
   if (g.t === 'order') { txt = it.at.map(function (x) { return x + 1; }).join(', '); for (k = 0; k < 4; k++) if (g.opts[k].join(', ') === txt) return [k, txt]; return [-2, txt]; }
   txt = it.slots.map(function (x) { return g.tiles[x]; }).join('');
@@ -10518,6 +10879,7 @@ function gNext(it) { for (var k = 0; k < it.slots.length; k++) if (it.slots[k] <
 /* one more try: the places found right stay (locked, green); the wrong letters go back to the tray, the wrong cards stay to be swapped */
 function gRetry(it) {
   var g = it.g, k;
+  if (g.t === 'fit') { fitRetry(it); return; }
   if (g.t === 'num') { it.was = it.typed; it.typed = ''; return; }
   for (k = 0; k < g.n; k++) { if (gRight(it, k)) it.lock[k] = true; else if (g.t === 'spell') it.slots[k] = -1; }
   it.moved = false; it.lift = -1;
@@ -10526,6 +10888,7 @@ function gRetry(it) {
 function gSolve(it) {
   var g = it.g, used = {}, out = [], k, j;
   it.fixed = true;
+  if (g.t === 'fit') { fitSolve(it); return; }
   if (g.t === 'num') return;
   if (g.t === 'order') { it.at = g.ans.slice(); it.lift = -1; return; }
   for (k = 0; k < g.n; k++) { if (gRight(it, k)) { out[k] = it.slots[k]; used[it.slots[k]] = 1; } else out[k] = -1; }
@@ -10581,6 +10944,7 @@ function gameHtml(it, stage, fresh) {
     if (ok) return ' ok' + (fresh && !it.lock[k] ? ' ok-in' : '');
     return gRight(it, k) ? ' ok' : ' bad' + (fresh ? ' shake' : '');
   }
+  if (g.t === 'fit') return fitHtml(it, stage, fresh);
   function mark(c) { return / bad/.test(c) ? '<span class="opt-mk" aria-hidden="true">' + li('wrong', 14) + '</span>' : ''; }
   if (g.t === 'num') return gNumHtml(it, stage, fresh, ask, ok, shown, glow);
   if (g.t === 'order') {
@@ -10683,6 +11047,7 @@ function gKeyEv(ev) {
 var gDrag = null, gDragEnd = 0;
 function gDown(ev) {
   var el = ev.target && ev.target.closest ? ev.target.closest('.gm-card') : null, it;
+  if (fitDown(ev)) return;                            // 3.211.0 a Training piece
   if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true' || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
   it = gIt();
   if (!it || it.g.t !== 'order') return;
@@ -10690,6 +11055,7 @@ function gDown(ev) {
 }
 function gMove(ev) {
   var d = gDrag, dy, over = -1, cards, i, r, it;
+  if (fDrag) { fitMove(ev); return; }
   if (!d || ev.pointerId !== d.id) return;
   dy = zP(ev.clientY) - d.y;
   if (!d.on) {
@@ -10716,6 +11082,7 @@ function gMove(ev) {
 }
 function gUp(ev) {
   var d = gDrag, it, an;
+  if (fDrag) { fitUp(ev); return; }
   if (!d || ev.pointerId !== d.id) return;
   gDrag = null;
   if (!d.on) return;                                  // a tap: the click does the rest
@@ -10733,7 +11100,7 @@ function gFit(sc) {
   var it = S && !S.exam && !S.done ? S.items[S.i] : null, body, dock, all, over, room;
   if (!it || !it.g || S.gFit === S.i || !sc) return;
   S.gFit = S.i;
-  body = sc.querySelector('.q-body'); dock = sc.querySelector('.q-dock'); all = sc.querySelectorAll('.gm-card,.gm-key,.gm-slot,.gm-bank .gm-tile');
+  body = sc.querySelector('.q-body'); dock = sc.querySelector('.q-dock'); all = sc.querySelectorAll('.gm-card,.gm-key,.gm-slot,.gm-bank .gm-tile,.gf-tray .gf-slot');
   if (!body || !dock || !all.length) return;
   over = zR(all[all.length - 1]).bottom - zR(dock).top;
   room = zR(body).top - zR(sc).top - 8;
@@ -11682,7 +12049,7 @@ function askQuit() {
     confirmModal({ title: 'Leave the paper?', text: 'Your answers and time are saved. Open the paper to go on.', no: 'Stay', yes: 'Leave', act: 'quit-yes' });
     return;
   }
-  if (!S || S.done) { quitNow(); return; }
+  if (!S || S.done || S.train) { quitNow(); return; }   // (3.211.0 a Training level done is kept the moment it is done)
   if (S.correct + S.wrong === 0) { quitNow(); return; }
   confirmModal({ title: 'Quit this session?', text: 'Your answers are saved, but you won’t see a result.', no: 'Keep going', yes: 'Quit', act: 'quit-yes', stay: true });   // nothing is lost: not a red button (3.10.0)
 }
@@ -12129,12 +12496,16 @@ ACTIONS.check = function () {
   else {
     it.pick = orig;
     if (r) it.given = r[1];
+    if (S.train) { it.xp = 0; if (ok) S.correct++; else S.wrong++; }   // 3.211.0 a Training level is not a Mark's answer
+    else {
     it.xp = recordAnswer(user, it.q, ok);
     if (topicById(S.topic).mark && markReached(user, topicById(S.topic))) user.flags[markKey(topicById(S.topic))] = 1;   // a pass is kept the moment it is reached
     if (ok) { S.correct++; S.xp += it.xp; } else { S.wrong++; }
     noteAch();
+    }
     save();
   }
+  if (S.train) trPass(it);
   S.fresh = true;                                // the next drawing shows the answer arriving (once, not on later redraws)
   repaint(); revealEnd(); qSettle();             // show the result first, then sound and vibration
   sense(ok ? 'correct' : 'wrong');
@@ -12152,6 +12523,7 @@ ACTIONS.skip = function () {
   else return;
   S.fresh = true;
   if (it.g) { before = gRects(); gSolve(it); }        // 3.33.0 a game skipped: its answer glides into place
+  if (S.train) trPass(it);
   repaint(); revealEnd(); gFly(before); qSettle();
 };
 /* 3.43.0 the XP counts up on its note (E5, --q-xp), six steps in about a sixth of a second. Seen, not heard: a screen reader
@@ -12200,6 +12572,7 @@ ACTIONS.next = function () {
   it = S.items[S.i];
   if (!it || qStage(it) !== 'done') return;
   if (S.i < S.items.length - 1) { qTurn(function () { S.i++; qTurnIn = true; paint(); }); }
+  else if (S.train) trEnd();
   else {
     finishSession(); stack[stack.length - 1] = { s: 'summary' }; paint();
     S.skPending = liveStreak(user) > S.streak0;      // 3.13.0 the first set of the day: the streak moment
