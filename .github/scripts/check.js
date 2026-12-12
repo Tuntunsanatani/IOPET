@@ -802,7 +802,7 @@ const server = http.createServer((req, res) => {
   const outer = bs => bs.split(/,(?![^()]*\))/).filter(x => x.trim() && x.trim() !== 'none' && !/inset/.test(x)).length;
   for (const [cname, path3] of COURSES) {
     const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
-    const page = await ctx.newPage(), label = 'a try-again miss has no shadow, the right and the fully wrong pick have it: ' + cname;
+    const page = await ctx.newPage(), label = 'every wrong pick has no shadow, the right one has it: ' + cname;
     try {
       await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
       await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
@@ -834,7 +834,7 @@ const server = http.createServer((req, res) => {
           plain(v[0], 'on the result the try-again miss');
           const right = v.find(x => /\bcorrect\b/.test(x.c)); if (!right) throw new Error('the right option is not shown on the result');
           shaded(right, 'the right option');
-          if (/\bwrong\b/.test(v[1].c)) { shaded(v[1], 'the last, fully wrong pick'); seen = 2; } else seen = Math.max(seen, 1);
+          if (/\bwrong\b/.test(v[1].c)) { plain(v[1], 'the last, fully wrong pick (3.216.0, the owner: as the first miss)'); seen = 2; } else seen = Math.max(seen, 1);
         } else shaded(v[0], 'the right option');
         if (seen < 2) { await page.locator('[data-act=next]').first().click(); await page.waitForTimeout(1200); }
       }
