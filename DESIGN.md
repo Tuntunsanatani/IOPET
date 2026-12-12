@@ -1470,6 +1470,14 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
   pieces turn and glide into place by themselves; Continue then has no green.
 - **Join level (2 or 3 pieces → which figure):** the given pieces sit below, the four answer figures are outlines with no tile;
   the child builds the right figure by dragging the pieces into it. A piece only fits a figure it can complete.
+- **Four more chapters (3.210.0, the owner, 12 Dec 2026):** दर्पण / जल प्रतिबिंब (`mi`), आकृतियों की गिनती (`cf`), आकृति शृंखला
+  (`fs`) and आकृति सादृश्यता (`fa`) have Training in the same screen (`trmLevel`, level kinds `mtiles`, `mopts`, `cnum`, `fbuild`,
+  `fopts`), with no words. Their bottom is the quiz's own: Skip, and Check that waits (disabled) until the figure holds an answer;
+  only Check judges. Right: the figure turns green, Continue. Wrong: only the wrong pieces turn yellow, go home as they were and
+  dim, and the Try-again sheet shows. A second wrong Check, or Skip: the right pieces move in by themselves, Continue with no green.
+  A letter tapped turns as a mirror (left-right) or as water (upside down); an arrow tapped turns 45°, a mark tapped turns black or
+  white; a counting figure's corners are tapped to light up each shape (kept below as small pictures), then a number is carried
+  onto the figure. The letters are the exam's (`[[word:]]`), the boxes and marks are drawn as the series questions draw them.
 - **Kept:** a level done is a flag (`tr` + chapter + the level as a letter), synced like a passed Mark.
 - **Checked:** `check.js` plays every level in the browser, turning and dragging the pieces (one drag by touch), one miss, one
   answer shown after two misses, and that no level shows words.

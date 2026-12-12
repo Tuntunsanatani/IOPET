@@ -2049,6 +2049,96 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 @keyframes tr-up{from{transform:translateY(100%)}}
 .tr-sheet.try{background:var(--try-sheet);padding:24px 16px;padding-bottom:calc(24px + env(safe-area-inset-bottom));pointer-events:none}
 .tr-sheet.try .tr-sh-t{font-size:var(--fs-2xl);font-weight:700;line-height:1.3;color:var(--try-ink);animation:q-try var(--t-sheet) var(--ease-std) var(--q-show) backwards}
+.tr-stage>.trm-figwrap,.tr-stage>.trm-brow,.tr-stage>.trm-series{flex:0 0 auto}   /* 3.210.0 the four other MAT chapters: the same screen, the same parts */
+.trm-figwrap{display:flex;justify-content:center}
+.trm-pc{position:relative;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;color:var(--ink);border-radius:var(--r-sm);transition:opacity var(--t-state) var(--ease-std),background var(--t-state) var(--ease-std),box-shadow var(--t-state) var(--ease-std)}
+.trm-pc.sel,.trm-float.sel{background:var(--off);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral);color:var(--neutral);filter:var(--tr-drop)}   /* touched: as a chosen option */
+.trm-pc.bad,.trm-pc.bad .trm-ch{color:var(--hl1-e)}
+.trm-pc.tried{opacity:.4}
+.trm-float{position:absolute;left:0;top:0;z-index:50;pointer-events:none;margin:0}
+.trm-float.glide{transition:transform var(--t-dot) var(--ease-std)}
+.trm-pc.back{animation:tr-back var(--t-q-in) var(--ease-std)}
+.trm-lt{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.trm-ch{display:block;line-height:1;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;pointer-events:none}   /* the exam's letters, as [[word:]] draws them */
+.trm-lt.fliph .trm-ch,.trm-lt.flipv .trm-ch{animation:tr-back var(--t-state) var(--ease-std)}
+.trm-word{display:flex;padding:8px}
+.trm-word.given,.trm-zone>.trm-word{padding:0}
+.trm-mfig{display:flex;align-items:center;gap:8px;padding:12px 8px;border-radius:var(--r-btn);color:var(--ink)}
+.trm-mfig.water{flex-direction:column;gap:8px}
+.trm-mline{position:relative;align-self:stretch;width:0;border-left:2px dashed var(--ink3);margin:0 8px}
+.trm-mline span{position:absolute;left:-5px;font-size:var(--fs-cap);color:var(--ink3);font-weight:600}
+.trm-mline span:first-child{top:-14px}.trm-mline span:last-child{bottom:-14px}
+.trm-mfig.water .trm-mline{width:auto;height:0;border-left:0;border-top:2px dashed var(--ink3);margin:2px 0}
+.trm-zone{position:relative;display:flex}
+.trm-zone>.trm-pc{position:absolute;left:0;top:0;padding:0}
+.trm-zone>.trm-lt{position:absolute;top:0}
+.trm-tray{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;touch-action:none}
+.trm-slot{display:flex;align-items:center;justify-content:center}
+.trm-pool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;touch-action:none}
+.trm-home{display:flex;align-items:center;justify-content:center}
+.trm-num{display:flex;align-items:center;justify-content:center;min-width:72px;height:56px;padding:0 16px;font-size:var(--fs-2xl);font-weight:700;color:var(--ink)}
+.trm-cslot .trm-num{min-width:56px;height:48px}
+/* the answer: green, the inside the right option's dark green, with the option panel's shadow */
+.trm-mfig.won{background:var(--right-opt-bg);box-shadow:inset 0 0 0 var(--bw-opt) var(--right-opt),var(--opt-shade);color:var(--right-opt)}
+.trm-mfig.won .trm-pc,.trm-mfig.won .trm-ch{color:var(--right-opt);background:none;box-shadow:none;filter:none}
+.trm-mfig.won .trm-mline{border-color:var(--right-opt)}.trm-mfig.won .trm-mline span{color:var(--right-opt)}
+.trm-cbox{display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--ink)}
+.trm-cfig{overflow:visible;display:block}
+.trm-board{touch-action:none;cursor:pointer}
+.trm-ln{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.trm-cin{fill:none;stroke:none}
+.trm-hp{stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.trm-pt{fill:var(--ink3)}
+.trm-pt.on{fill:var(--neutral);stroke:var(--bg);stroke-width:2;vector-effect:non-scaling-stroke}
+.trm-csel{stroke:var(--neutral);stroke-width:2.5;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
+.trm-cbad{fill:none;stroke:var(--hl1-e);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.trm-flash{animation:trm-flash var(--t-hint) var(--ease-std) both}
+@keyframes trm-flash{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}
+.trm-cans{display:flex;align-items:center;gap:8px;min-height:48px}
+.trm-cic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.trm-cslot{display:flex;min-width:56px}
+.trm-cbox.won .trm-cin{fill:var(--right-opt-bg);stroke:var(--right-opt);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.trm-cbox.won .trm-ln{stroke:var(--right-opt)}
+.trm-cbox.won .trm-pt{fill:var(--right-opt)}
+.trm-cbox.won .trm-board{filter:var(--tr-drop)}
+.trm-cbox.won .trm-cans,.trm-cbox.won .trm-num{color:var(--right-opt);background:none;box-shadow:none;filter:none}
+.trm-thumbs{display:flex;flex-wrap:nowrap;gap:8px;min-height:56px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}   /* one strip that never changes height: the figure above it never moves as shapes are found */
+.trm-thumbs::-webkit-scrollbar{display:none}
+.trm-thumbs>:first-child{margin-left:auto}.trm-thumbs>:last-child{margin-right:auto}
+.trm-thumb{flex:0 0 auto}
+.trm-thumb{padding:4px;border-radius:var(--r-sm);box-shadow:inset 0 0 0 1px var(--edge)}
+.trm-thumb .trm-ln{stroke-width:1}
+.trm-thumb.again{animation:tr-back var(--t-state) var(--ease-std)}
+.trm-series{display:flex;justify-content:center;gap:20px}
+.trm-sn{text-align:center;font-size:var(--fs-lg);font-weight:600;margin-top:4px;color:var(--ink2)}
+.trm-brow{display:flex;justify-content:center;align-items:center;gap:4px;color:var(--ink)}
+.trm-pp{font-size:var(--fs-lg);font-weight:700;color:var(--ink2);padding:0 2px}
+.trm-box{display:inline-flex;color:var(--ink);line-height:0}
+.trm-bx{fill:none;stroke:currentColor;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.trm-box.q .trm-bx{stroke:var(--ink3)}
+.trm-qm{fill:var(--ink3);font-family:var(--font-body);font-weight:600}
+.trm-big{position:relative}
+.trm-big .trm-bx{stroke-width:2}
+.trm-big .trm-box.sel .trm-bx{fill:var(--off);stroke:var(--neutral)}
+.trm-big .trm-box.sel{color:var(--neutral);background:none;box-shadow:none}
+.trm-big .trm-box.bad{color:var(--hl1-e)}
+.trm-bad{color:var(--hl1-e)}
+.trm-big.won .trm-box{color:var(--right-opt);background:none;box-shadow:none}
+.trm-big.won .trm-bx{fill:var(--right-opt-bg);stroke:var(--right-opt)}
+.trm-big.won svg{filter:var(--tr-drop)}
+.trm-el{display:inline-flex;align-items:center;justify-content:center;line-height:0;padding:4px}
+.trm-el.turn svg{animation:trm-turn var(--t-state) var(--ease-pop)}
+@keyframes trm-turn{from{transform:rotate(-45deg)}}
+.trm-box.trm-pc{padding:8px}
+.trm-bar{display:flex;gap:12px}
+.trm-bar .btn{margin:0}
+.trm-bar .trm-skip{flex:0 0 86px;padding-left:12px;padding-right:12px;border:var(--bw-edge) solid var(--edge);color:var(--ink-skip);font-weight:var(--fw-btn);box-shadow:0 2px 0 var(--edge),var(--edge-in);background:transparent}   /* the quiz's own Skip and Check */
+.trm-bar .trm-skip:active{transform:translateY(2px);box-shadow:var(--edge-in)}
+.trm-bar .btn-check{flex:1;min-width:0;margin:0 !important}
+.trm-bar .btn-check:not([disabled]){background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}
+.trm-bar .btn-check:not([disabled]):active{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
+.calm .trm-pc,.calm .trm-ch,.calm .trm-flash,.calm .trm-el svg,.calm .trm-thumb{animation:none !important;transition:none !important}
+@media (prefers-reduced-motion:reduce){.trm-pc,.trm-ch,.trm-flash,.trm-el svg,.trm-thumb{animation:none !important;transition:none !important}}
 .tr-end{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:32px}
 .tr-medal{position:relative;width:96px;height:96px;border-radius:var(--r-pill);background:var(--right);display:flex;align-items:center;justify-content:center;color:var(--on-right);animation:tr-pop var(--t-xp) var(--ease-win) both}
 .tr-medal .li{width:48px;height:48px;stroke-width:3}
@@ -5982,7 +6072,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.209.0',
+  VERSION: '3.210.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9100,7 +9190,11 @@ function trMount(root, ch, p) {
   function svgBox(w, h2) { var pad = 3; return sv('svg', { width: w + pad * 2, height: h2 + pad * 2, viewBox: (-pad) + ' ' + (-pad) + ' ' + (w + pad * 2) + ' ' + (h2 + pad * 2), 'aria-hidden': 'true' }); }
 
   /* ---------- one level: zones to fill, pieces to place ---------- */
+  /* the four other MAT chapters draw their own levels in this same screen (3.210.0, trmLevel) */
+  var trmCtx = { root: root, stage: $stage, dock: $dock, h: h, button: button, contentW: contentW, calm: calm, pass: function () { pass(); }, next: function () { next(); },
+    sense: sense, buzz: buzz, view: function (o, merge) { var k; if (!merge || !view) view = {}; for (k in o) if (has(o, k)) view[k] = o[k]; view.l = LV[cur]; } };
   function level(l) {
+    if (has(TRM, l.kind)) { trmLevel(trmCtx, l); return; }
     var cw = contentW(), vh = window.innerHeight || 700, zones = [], pieces = [], bc, tc, homeKind;
     if (l.kind === 'build' || l.type === 'hole') {
       var W = l.kind === 'build' ? l.W : l.N, H = l.kind === 'build' ? l.H : l.N;
@@ -9325,6 +9419,440 @@ function trMount(root, ch, p) {
       } };
   }
   play(cur);
+}
+
+/* ── 3.210.0 TRAINING FOR FOUR MORE MAT CHAPTERS (the owner, 12 Dec 2026): दर्पण / जल प्रतिबिंब (mi), आकृतियों की गिनती (cf),
+     आकृति शृंखला (fs), आकृति सादृश्यता (fa). The same screen, words and rules as टुकड़ों से आकृति, and the quiz's own Check:
+     Skip and Check stand at the bottom; Check wakes once the figure holds an answer, and only Check judges it. Right: the figure
+     turns green, Continue. Wrong: only the wrong pieces turn yellow, go home as they were and dim; the Try-again sheet shows.
+     Second wrong (or Skip): the right pieces move in by themselves, Continue with no green. ── */
+var TRM_MIE = (function () {   /* a letter's looks: n as it is, h left-right (a mirror), v upside down (water), r both */
+  var VS = 'AHIMOTUVWXY08', HS = 'BCDEHIKOX038', PS = 'HINOSXZ08', ORD = 'nhvr', MUL = { nn: 'n', nh: 'h', nv: 'v', nr: 'r', hh: 'n', hv: 'r', hr: 'v', vv: 'n', vr: 'h', rr: 'n' };
+  function mul(a, b) { return MUL[a + b] || MUL[b + a]; }
+  function look(ch, f) {
+    var same = ['n'];
+    if (VS.indexOf(ch) >= 0) same.push('h');
+    if (HS.indexOf(ch) >= 0) same.push('v');
+    if (PS.indexOf(ch) >= 0) same.push('r');
+    return ch + same.map(function (s) { return mul(f, s); }).sort(function (a, b) { return ORD.indexOf(a) - ORD.indexOf(b); })[0];
+  }
+  function image(word, water) { var t = water ? word : word.split('').reverse().join(''), f = '', i; for (i = 0; i < t.length; i++) f += water ? 'v' : 'h'; return { t: t, f: f }; }
+  return { look: look, image: image };
+})();
+var TRM_CFG = (function () {   /* a counting figure: its corners (ends and crossings) and which corners a drawn line joins */
+  var EPS = 0.6;
+  function near(a, b) { return Math.abs(a - b) < EPS; }
+  function cross(ax, ay, bx, by) { return ax * by - ay * bx; }
+  function inter(s, t) {
+    var rx = s[2] - s[0], ry = s[3] - s[1], qx = t[2] - t[0], qy = t[3] - t[1], d = cross(rx, ry, qx, qy), u, v, e = 1e-6;
+    if (Math.abs(d) < 1e-9) return null;
+    u = cross(t[0] - s[0], t[1] - s[1], qx, qy) / d; v = cross(t[0] - s[0], t[1] - s[1], rx, ry) / d;
+    return u < -e || u > 1 + e || v < -e || v > 1 + e ? null : [s[0] + u * rx, s[1] + u * ry];
+  }
+  function build(segs) {
+    var pts = [], lines = [], runs = [], i, j, n, con = [];
+    function add(p) { for (var k = 0; k < pts.length; k++) if (near(pts[k][0], p[0]) && near(pts[k][1], p[1])) return; pts.push([p[0], p[1]]); }
+    segs.forEach(function (s) { add([s[0], s[1]]); add([s[2], s[3]]); });
+    for (i = 0; i < segs.length; i++) for (j = i + 1; j < segs.length; j++) { var p = inter(segs[i], segs[j]); if (p) add(p); }
+    segs.forEach(function (s) {   /* segments on one straight line are one line; overlapping parts merge into runs */
+      var dx = s[2] - s[0], dy = s[3] - s[1], L = Math.sqrt(dx * dx + dy * dy), ux = dx / L, uy = dy / L, g = null, off, a, b;
+      if (ux < -1e-9 || (Math.abs(ux) < 1e-9 && uy < 0)) { ux = -ux; uy = -uy; }
+      off = cross(ux, uy, s[0], s[1]);
+      lines.forEach(function (l) { if (Math.abs(l.ux - ux) < 1e-6 && Math.abs(l.uy - uy) < 1e-6 && Math.abs(l.off - off) < EPS) g = l; });
+      if (!g) { g = { ux: ux, uy: uy, off: off, iv: [] }; lines.push(g); }
+      a = s[0] * ux + s[1] * uy; b = s[2] * ux + s[3] * uy; g.iv.push([Math.min(a, b), Math.max(a, b)]);
+    });
+    lines.forEach(function (l) {
+      var cur = null;
+      l.iv.sort(function (a, b) { return a[0] - b[0]; });
+      l.iv.forEach(function (v) { if (cur && v[0] <= cur[1] + EPS) cur[1] = Math.max(cur[1], v[1]); else { cur = [v[0], v[1]]; runs.push({ l: l, a: cur }); } });
+    });
+    n = pts.length;
+    for (i = 0; i < n; i++) { con.push([]); for (j = 0; j < n; j++) con[i].push(false); }
+    runs.forEach(function (r) {
+      var on = [];
+      pts.forEach(function (p, k) { var t = p[0] * r.l.ux + p[1] * r.l.uy; if (Math.abs(cross(r.l.ux, r.l.uy, p[0], p[1]) - r.l.off) < EPS && t >= r.a[0] - EPS && t <= r.a[1] + EPS) on.push(k); });
+      on.forEach(function (a) { on.forEach(function (b) { if (a !== b) con[a][b] = true; }); });
+    });
+    return { segs: segs, pts: pts, con: con };
+  }
+  function area2(P, a, b, c) { return cross(P[b][0] - P[a][0], P[b][1] - P[a][1], P[c][0] - P[a][0], P[c][1] - P[a][1]); }
+  function at(F, x, y) { for (var i = 0; i < F.pts.length; i++) if (near(F.pts[i][0], x) && near(F.pts[i][1], y)) return i; return -1; }
+  function tris(F) {
+    var out = [], n = F.pts.length, i, j, k;
+    for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) if (F.con[i][j]) for (k = j + 1; k < n; k++)
+      if (F.con[i][k] && F.con[j][k] && Math.abs(area2(F.pts, i, j, k)) > 4) out.push([i, j, k]);
+    return out;
+  }
+  function rects(F) {   /* upright rectangles, squares among them */
+    var out = [], P = F.pts, n = P.length, a, b, c, d;
+    for (a = 0; a < n; a++) for (b = 0; b < n; b++) {
+      if (!(P[b][0] > P[a][0] + 2 && P[b][1] > P[a][1] + 2)) continue;
+      c = at(F, P[b][0], P[a][1]); d = at(F, P[a][0], P[b][1]);
+      if (c >= 0 && d >= 0 && F.con[a][c] && F.con[c][b] && F.con[b][d] && F.con[d][a]) out.push([a, c, b, d]);
+    }
+    return out;
+  }
+  function squares(F) {   /* every square, tilted ones too */
+    var out = [], seen = {}, P = F.pts, n = P.length, a, b;
+    for (a = 0; a < n; a++) for (b = 0; b < n; b++) {
+      if (a === b || !F.con[a][b]) continue;
+      var dx = P[b][0] - P[a][0], dy = P[b][1] - P[a][1], c, d, k;
+      if (dx * dx + dy * dy < 16) continue;
+      c = at(F, P[b][0] - dy, P[b][1] + dx); d = at(F, P[a][0] - dy, P[a][1] + dx);
+      if (c < 0 || d < 0 || !(F.con[b][c] && F.con[c][d] && F.con[d][a])) continue;
+      k = [a, b, c, d].sort(function (x, y) { return x - y; }).join('-');
+      if (!seen[k]) { seen[k] = 1; out.push([a, b, c, d]); }
+    }
+    return out;
+  }
+  function shapes(F, kind) { return kind === 'tri' ? tris(F) : kind === 'sq' ? squares(F) : rects(F); }
+  function key(s) { return s.slice().sort(function (x, y) { return x - y; }).join('-'); }
+  /* the corners tapped name a shape? three for a triangle, two opposite ones for a square or a rectangle */
+  function named(F, kind, sel) {
+    var hit = null, k2;
+    if (kind === 'tri') { var s = key(sel); tris(F).forEach(function (t) { if (key(t) === s) hit = t; }); return hit; }
+    k2 = key(sel);
+    shapes(F, kind).forEach(function (r) { if (key([r[0], r[2]]) === k2 || key([r[1], r[3]]) === k2) hit = r; });
+    return hit;
+  }
+  return { build: build, shapes: shapes, named: named, key: key };
+})();
+var TRM_FFE = (function () {   /* a figure box: an arrow at the centre (a: degrees, 0 up, clockwise), marks on the edge (p: 0..7 clockwise from the top left) */
+  var POS = [[16, 16], [50, 16], [84, 16], [84, 50], [84, 84], [50, 84], [16, 84], [16, 50]];
+  function mod(a, m) { return ((a % m) + m) % m; }
+  function key(e) { return e.k === 'arrow' ? 'arrow@' + mod(e.a, 360) : e.k + (e.f ? 'B' : 'W') + '@' + e.p; }
+  function mark(e, x, y) {
+    var f = e.f ? 'currentColor' : 'none', s = ' stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"';
+    if (e.k === 'dot') return '<circle cx="' + x + '" cy="' + y + '" r="5.5" fill="currentColor"/>';
+    if (e.k === 'circle') return '<circle cx="' + x + '" cy="' + y + '" r="6" fill="' + f + '"' + s + '/>';
+    if (e.k === 'square') return '<rect x="' + (x - 6) + '" y="' + (y - 6) + '" width="12" height="12" fill="' + f + '"' + s + '/>';
+    return '<path d="M' + x + ' ' + (y - 7) + 'L' + (x + 7) + ' ' + (y + 6) + 'H' + (x - 7) + 'Z" fill="' + f + '"' + s + ' stroke-linejoin="round"/>';
+  }
+  function arrow(a) { return '<g transform="rotate(' + mod(a, 360) + ' 50 50)"><path d="M50 72V34" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M50 26L58 40H42Z" fill="currentColor"/></g>'; }
+  function draw(b) { return b.map(function (e) { return e.k === 'arrow' ? arrow(e.a) : mark(e, POS[e.p][0], POS[e.p][1]); }).join(''); }
+  return { POS: POS, mod: mod, key: key, mark: mark, arrow: arrow, draw: draw };
+})();
+TRAIN.mi = { levels: [{"kind":"mtiles","word":"F"},{"kind":"mtiles","word":"PEN"},{"kind":"mopts","word":"FROG","opts":[{"t":"FROG","f":"hhhh"},{"t":"GORF","f":"hhhh"},{"t":"GORF","f":"nnnn"},{"t":"FROG","f":"vvvv"}],"ans":1},{"kind":"mtiles","word":"GHOST"},{"kind":"mtiles","word":"SOFA","water":true},{"kind":"mopts","word":"CLOUD","water":true,"opts":[{"t":"DUOLC","f":"vvvvv"},{"t":"CLOUD","f":"hhhhh"},{"t":"CLOUD","f":"vvvvv"},{"t":"DUOLC","f":"hhhhh"}],"ans":2},{"kind":"mopts","word":"GARLIC","opts":[{"t":"GARLIC","f":"hhhhhh"},{"t":"CILRAG","f":"nnnnnn"},{"t":"GARLIC","f":"vvvvvv"},{"t":"CILRAG","f":"hhhhhh"}],"ans":3},{"kind":"mopts","word":"FLUTE","water":true,"opts":[{"t":"FLUTE","f":"vvvvv"},{"t":"FLUTE","f":"vhvvv"},{"t":"ETULF","f":"vvvvv"},{"t":"FLUTE","f":"vvvvh"}],"ans":0},{"kind":"mtiles","word":"JK2048"},{"kind":"mopts","word":"GK3195","opts":[{"t":"5913KG","f":"hhhhnh"},{"t":"5913KG","f":"hhvhhh"},{"t":"5913KG","f":"nhhhhh"},{"t":"5913KG","f":"hhhhhh"}],"ans":3}] };
+TRAIN.cf = { levels: [{"kind":"cnum","shape":"tri","W":200,"H":180,"segs":[[10,170,100,10],[10,170,190,170],[100,10,190,170],[100,10,100,170]],"opts":[3,2,4,5],"ans":0},{"kind":"cnum","shape":"tri","W":200,"H":180,"segs":[[10,170,100,10],[10,170,190,170],[100,10,190,170],[100,10,70,170],[100,10,130,170]],"opts":[5,6,4,7],"ans":1},{"kind":"cnum","shape":"tri","W":200,"H":180,"segs":[[10,170,100,10],[10,170,190,170],[100,10,190,170],[100,10,55,170],[100,10,100,170],[100,10,145,170]],"opts":[9,10,8,12],"ans":1,"series":[{"segs":[[10,170,100,10],[10,170,190,170],[100,10,190,170],[100,10,100,170]],"n":3},{"segs":[[10,170,100,10],[10,170,190,170],[100,10,190,170],[100,10,70,170],[100,10,130,170]],"n":6}]},{"kind":"cnum","shape":"tri","W":200,"H":200,"segs":[[20,20,180,20],[180,20,180,180],[20,180,180,180],[20,20,20,180],[20,20,180,180],[180,20,20,180]],"opts":[6,8,4,10],"ans":1},{"kind":"cnum","shape":"sq","W":200,"H":200,"segs":[[25,25,25,175],[75,25,75,175],[125,25,125,175],[175,25,175,175],[25,25,175,25],[25,75,175,75],[25,125,175,125],[25,175,175,175]],"opts":[9,13,14,10],"ans":2},{"kind":"cnum","shape":"rect","W":240,"H":80,"segs":[[10,15,10,70],[65,15,65,70],[120,15,120,70],[175,15,175,70],[230,15,230,70],[10,15,230,15],[10,70,230,70]],"opts":[4,8,10,12],"ans":2},{"kind":"cnum","shape":"rect","W":220,"H":160,"segs":[[20,20,20,140],[80,20,80,140],[140,20,140,140],[200,20,200,140],[20,20,200,20],[20,80,200,80],[20,140,200,140]],"opts":[12,18,16,22],"ans":1},{"kind":"cnum","shape":"tri","W":200,"H":180,"segs":[[10,170,100,10],[10,170,190,170],[100,10,190,170],[100,10,70,170],[100,10,130,170],[55,90,145,90]],"opts":[9,10,12,14],"ans":2},{"kind":"cnum","shape":"tri","W":200,"H":180,"segs":[[10,170,100,10],[10,170,190,170],[100,10,190,170],[100,10,55,170],[100,10,100,170],[100,10,145,170],[40,116.67,160,116.67],[70,63.33,130,63.33]],"opts":[26,30,20,34],"ans":1},{"kind":"cnum","shape":"tri","W":200,"H":200,"segs":[[20,20,180,20],[180,20,180,180],[20,180,180,180],[20,20,20,180],[20,20,180,180],[180,20,20,180],[100,20,100,180],[20,100,180,100],[100,20,180,100],[180,100,100,180],[100,180,20,100],[20,100,100,20]],"opts":[40,36,44,48],"ans":2}] };
+TRAIN.fs = { levels: [{"kind":"fbuild","mode":"series","boxes":[[{"k":"arrow","a":0}],[{"k":"arrow","a":90}],[{"k":"arrow","a":180}]],"answer":[{"k":"arrow","a":270}],"from":[{"k":"arrow","a":180}]},{"kind":"fbuild","mode":"series","boxes":[[{"k":"dot","f":1,"p":0}],[{"k":"dot","f":1,"p":1}],[{"k":"dot","f":1,"p":2}],[{"k":"dot","f":1,"p":3}]],"answer":[{"k":"dot","f":1,"p":4}],"from":[{"k":"dot","f":1,"p":3}]},{"kind":"fopts","mode":"series","boxes":[[{"k":"arrow","a":0}],[{"k":"arrow","a":45}],[{"k":"arrow","a":90}],[{"k":"arrow","a":135}]],"answer":[{"k":"arrow","a":180}],"from":[{"k":"arrow","a":135}],"opts":[[{"k":"arrow","a":135}],[{"k":"arrow","a":180}],[{"k":"arrow","a":225}],[{"k":"arrow","a":0}]],"ans":1},{"kind":"fbuild","mode":"series","boxes":[[{"k":"arrow","a":90},{"k":"dot","f":1,"p":0}],[{"k":"arrow","a":0},{"k":"dot","f":1,"p":2}],[{"k":"arrow","a":270},{"k":"dot","f":1,"p":4}],[{"k":"arrow","a":180},{"k":"dot","f":1,"p":6}]],"answer":[{"k":"arrow","a":90},{"k":"dot","f":1,"p":0}],"from":[{"k":"arrow","a":180},{"k":"dot","f":1,"p":6}]},{"kind":"fopts","mode":"series","boxes":[[{"k":"dot","f":1,"p":1}],[{"k":"dot","f":1,"p":6}],[{"k":"dot","f":1,"p":3}],[{"k":"dot","f":1,"p":0}]],"answer":[{"k":"dot","f":1,"p":5}],"from":[{"k":"dot","f":1,"p":0}],"opts":[[{"k":"dot","f":1,"p":3}],[{"k":"dot","f":1,"p":4}],[{"k":"dot","f":1,"p":5}],[{"k":"dot","f":1,"p":7}]],"ans":2},{"kind":"fbuild","mode":"series","boxes":[[{"k":"arrow","a":135},{"k":"circle","f":0,"p":2}],[{"k":"arrow","a":270},{"k":"circle","f":0,"p":4}],[{"k":"arrow","a":45},{"k":"circle","f":0,"p":6}]],"answer":[{"k":"arrow","a":180},{"k":"circle","f":0,"p":0}],"from":[{"k":"arrow","a":45},{"k":"circle","f":0,"p":6}]},{"kind":"fopts","mode":"series","boxes":[[{"k":"arrow","a":0}],[{"k":"arrow","a":90}],[{"k":"arrow","a":315}],[{"k":"arrow","a":45}]],"answer":[{"k":"arrow","a":270}],"from":[{"k":"arrow","a":45}],"opts":[[{"k":"arrow","a":135}],[{"k":"arrow","a":225}],[{"k":"arrow","a":315}],[{"k":"arrow","a":270}]],"ans":3},{"kind":"fbuild","mode":"series","boxes":[[{"k":"arrow","a":0},{"k":"dot","f":1,"p":0},{"k":"circle","f":0,"p":5}],[{"k":"arrow","a":45},{"k":"dot","f":1,"p":1},{"k":"circle","f":0,"p":3}],[{"k":"arrow","a":90},{"k":"dot","f":1,"p":2},{"k":"circle","f":0,"p":1}],[{"k":"arrow","a":135},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":7}]],"answer":[{"k":"arrow","a":180},{"k":"dot","f":1,"p":4},{"k":"circle","f":0,"p":5}],"from":[{"k":"arrow","a":135},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":7}]},{"kind":"fopts","mode":"series","boxes":[[{"k":"arrow","a":0},{"k":"dot","f":1,"p":0}],[{"k":"arrow","a":90},{"k":"dot","f":1,"p":3}],[{"k":"arrow","a":180},{"k":"dot","f":1,"p":6}],[{"k":"arrow","a":270},{"k":"dot","f":1,"p":1}]],"answer":[{"k":"arrow","a":0},{"k":"dot","f":1,"p":4}],"from":[{"k":"arrow","a":270},{"k":"dot","f":1,"p":1}],"opts":[[{"k":"arrow","a":0},{"k":"dot","f":1,"p":3}],[{"k":"arrow","a":0},{"k":"dot","f":1,"p":4}],[{"k":"arrow","a":90},{"k":"dot","f":1,"p":4}],[{"k":"arrow","a":270},{"k":"dot","f":1,"p":4}]],"ans":1},{"kind":"fopts","mode":"series","boxes":[[{"k":"arrow","a":0},{"k":"dot","f":1,"p":2},{"k":"square","f":0,"p":4}],[{"k":"arrow","a":45},{"k":"dot","f":1,"p":0},{"k":"square","f":0,"p":7}],[{"k":"arrow","a":135},{"k":"dot","f":1,"p":6},{"k":"square","f":0,"p":2}],[{"k":"arrow","a":180},{"k":"dot","f":1,"p":4},{"k":"square","f":0,"p":5}]],"answer":[{"k":"arrow","a":270},{"k":"dot","f":1,"p":2},{"k":"square","f":0,"p":0}],"from":[{"k":"arrow","a":180},{"k":"dot","f":1,"p":4},{"k":"square","f":0,"p":5}],"opts":[[{"k":"arrow","a":225},{"k":"dot","f":1,"p":2},{"k":"square","f":0,"p":0}],[{"k":"arrow","a":270},{"k":"dot","f":1,"p":2},{"k":"square","f":0,"p":7}],[{"k":"arrow","a":270},{"k":"dot","f":1,"p":4},{"k":"square","f":0,"p":0}],[{"k":"arrow","a":270},{"k":"dot","f":1,"p":2},{"k":"square","f":0,"p":0}]],"ans":3}] };
+TRAIN.fa = { levels: [{"kind":"fbuild","mode":"analogy","boxes":[[{"k":"arrow","a":0}],[{"k":"arrow","a":90}],[{"k":"arrow","a":270}]],"answer":[{"k":"arrow","a":0}],"from":[{"k":"arrow","a":270}]},{"kind":"fbuild","mode":"analogy","boxes":[[{"k":"square","f":1,"p":0}],[{"k":"square","f":1,"p":4}],[{"k":"dot","f":1,"p":1}]],"answer":[{"k":"dot","f":1,"p":5}],"from":[{"k":"dot","f":1,"p":1}]},{"kind":"fbuild","mode":"analogy","boxes":[[{"k":"circle","f":1,"p":0},{"k":"square","f":0,"p":4}],[{"k":"circle","f":0,"p":0},{"k":"square","f":1,"p":4}],[{"k":"tri","f":1,"p":2},{"k":"circle","f":0,"p":6}]],"answer":[{"k":"tri","f":0,"p":2},{"k":"circle","f":1,"p":6}],"from":[{"k":"tri","f":1,"p":2},{"k":"circle","f":0,"p":6}]},{"kind":"fopts","mode":"analogy","boxes":[[{"k":"arrow","a":0}],[{"k":"arrow","a":135}],[{"k":"arrow","a":90}]],"answer":[{"k":"arrow","a":225}],"from":[{"k":"arrow","a":90}],"opts":[[{"k":"arrow","a":180}],[{"k":"arrow","a":225}],[{"k":"arrow","a":270}],[{"k":"arrow","a":315}]],"ans":1},{"kind":"fbuild","mode":"analogy","boxes":[[{"k":"arrow","a":90},{"k":"square","f":1,"p":0}],[{"k":"arrow","a":0},{"k":"square","f":1,"p":2}],[{"k":"arrow","a":180},{"k":"square","f":1,"p":5}]],"answer":[{"k":"arrow","a":90},{"k":"square","f":1,"p":7}],"from":[{"k":"arrow","a":180},{"k":"square","f":1,"p":5}]},{"kind":"fopts","mode":"analogy","boxes":[[{"k":"circle","f":1,"p":1},{"k":"square","f":0,"p":3}],[{"k":"circle","f":0,"p":5},{"k":"square","f":1,"p":7}],[{"k":"tri","f":1,"p":0},{"k":"circle","f":0,"p":2}]],"answer":[{"k":"tri","f":0,"p":4},{"k":"circle","f":1,"p":6}],"from":[{"k":"tri","f":1,"p":0},{"k":"circle","f":0,"p":2}],"opts":[[{"k":"tri","f":1,"p":4},{"k":"circle","f":0,"p":6}],[{"k":"tri","f":0,"p":4},{"k":"circle","f":1,"p":6}],[{"k":"tri","f":0,"p":0},{"k":"circle","f":1,"p":2}],[{"k":"tri","f":0,"p":2},{"k":"circle","f":1,"p":4}]],"ans":1},{"kind":"fbuild","mode":"analogy","boxes":[[{"k":"arrow","a":315},{"k":"dot","f":1,"p":7},{"k":"circle","f":0,"p":3}],[{"k":"arrow","a":0},{"k":"dot","f":1,"p":0},{"k":"circle","f":0,"p":1}],[{"k":"arrow","a":90},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":7}]],"answer":[{"k":"arrow","a":135},{"k":"dot","f":1,"p":4},{"k":"circle","f":0,"p":5}],"from":[{"k":"arrow","a":90},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":7}]},{"kind":"fopts","mode":"analogy","boxes":[[{"k":"arrow","a":0},{"k":"square","f":1,"p":0},{"k":"tri","f":0,"p":4}],[{"k":"arrow","a":90},{"k":"square","f":0,"p":0},{"k":"tri","f":1,"p":4}],[{"k":"arrow","a":225},{"k":"circle","f":1,"p":2},{"k":"square","f":0,"p":6}]],"answer":[{"k":"arrow","a":315},{"k":"circle","f":0,"p":2},{"k":"square","f":1,"p":6}],"from":[{"k":"arrow","a":225},{"k":"circle","f":1,"p":2},{"k":"square","f":0,"p":6}],"opts":[[{"k":"arrow","a":315},{"k":"circle","f":0,"p":2},{"k":"square","f":1,"p":6}],[{"k":"arrow","a":135},{"k":"circle","f":0,"p":2},{"k":"square","f":1,"p":6}],[{"k":"arrow","a":315},{"k":"circle","f":1,"p":2},{"k":"square","f":0,"p":6}],[{"k":"arrow","a":315},{"k":"circle","f":1,"p":2},{"k":"square","f":1,"p":6}]],"ans":0},{"kind":"fopts","mode":"analogy","boxes":[[{"k":"arrow","a":0},{"k":"dot","f":1,"p":0},{"k":"tri","f":0,"p":5}],[{"k":"arrow","a":225},{"k":"dot","f":1,"p":3},{"k":"tri","f":0,"p":0}],[{"k":"arrow","a":90},{"k":"dot","f":1,"p":6},{"k":"tri","f":0,"p":2}]],"answer":[{"k":"arrow","a":315},{"k":"dot","f":1,"p":1},{"k":"tri","f":0,"p":5}],"from":[{"k":"arrow","a":90},{"k":"dot","f":1,"p":6},{"k":"tri","f":0,"p":2}],"opts":[[{"k":"arrow","a":225},{"k":"dot","f":1,"p":1},{"k":"tri","f":0,"p":5}],[{"k":"arrow","a":315},{"k":"dot","f":1,"p":6},{"k":"tri","f":0,"p":5}],[{"k":"arrow","a":315},{"k":"dot","f":1,"p":1},{"k":"tri","f":0,"p":5}],[{"k":"arrow","a":315},{"k":"dot","f":1,"p":1},{"k":"tri","f":0,"p":4}]],"ans":2},{"kind":"fopts","mode":"analogy","boxes":[[{"k":"arrow","a":90},{"k":"dot","f":1,"p":2},{"k":"circle","f":0,"p":6},{"k":"square","f":1,"p":4}],[{"k":"arrow","a":135},{"k":"dot","f":1,"p":0},{"k":"circle","f":0,"p":7},{"k":"square","f":1,"p":6}],[{"k":"arrow","a":270},{"k":"dot","f":1,"p":5},{"k":"circle","f":0,"p":1},{"k":"square","f":1,"p":3}]],"answer":[{"k":"arrow","a":315},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":2},{"k":"square","f":1,"p":5}],"from":[{"k":"arrow","a":270},{"k":"dot","f":1,"p":5},{"k":"circle","f":0,"p":1},{"k":"square","f":1,"p":3}],"opts":[[{"k":"arrow","a":0},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":2},{"k":"square","f":1,"p":5}],[{"k":"arrow","a":315},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":1},{"k":"square","f":1,"p":5}],[{"k":"arrow","a":315},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":2},{"k":"square","f":1,"p":7}],[{"k":"arrow","a":315},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":2},{"k":"square","f":1,"p":5}]],"ans":3}] };
+var TRM = { mtiles: 1, mopts: 1, cnum: 1, fbuild: 1, fopts: 1 };
+
+/* one level of the four chapters. c: the Training screen's own parts (trMount gives them) */
+function trmLevel(c, l) {
+  var $stage = c.stage, $dock = c.dock, h = c.h, calm = c.calm, cw = c.contentW(), NS = 'http://www.w3.org/2000/svg';
+  var misses = 0, done = false, trySheet = null, chosen = null;
+  /* the quiz's own bottom: Skip, and Check that wakes once there is an answer to check */
+  var bar = h('div', 'trm-bar'), skip = c.button('btn-line trm-skip', 'Skip', function () { if (!done) { foldTry(); finish(false); } }),
+    chk = c.button('btn-primary btn-check', 'Check', function () { check(); });
+  chk.disabled = true; bar.appendChild(skip); bar.appendChild(chk); $dock.appendChild(bar);
+  function foldTry() { if (trySheet && trySheet.parentNode) trySheet.parentNode.removeChild(trySheet); trySheet = null; }
+  function ready(on) { chk.disabled = done || !on; }
+  var G;   /* the level's own game: placed() (an answer to check?), judge() (true, or the wrong parts), wrong(parts), show() (the answer, then a callback), green() */
+  function check() {
+    if (done || chk.disabled) return;
+    var r = G.judge();
+    if (r === true) { finish(true); return; }
+    misses++; c.sense('wrong'); chk.disabled = true;
+    G.wrong(r, function () {
+      if (misses >= 2) { finish(false); return; }
+      trySheet = h('div', 'tr-sheet try', '<div class="tr-sh-t">Try again</div>'); $dock.appendChild(trySheet);
+    });
+  }
+  function finish(own) {
+    done = true; chk.disabled = true; bar.style.visibility = 'hidden';
+    function end() {
+      G.green();
+      if (own) c.sense('correct');
+      c.pass();
+      var go = c.button(own ? 'tr-go' : 'tr-plain', 'Continue', c.next); $dock.innerHTML = ''; $dock.appendChild(go);
+    }
+    if (own) end(); else G.show(end);
+  }
+  /* ---------- a piece in the hand: touch it (chosen), drag it, or tap it ---------- */
+  function grab(el, o) {
+    el.addEventListener('pointerdown', function (ev) {
+      if (done || (o.locked && o.locked()) || (ev.button && ev.button > 0)) return;
+      if (ev.preventDefault) ev.preventDefault();
+      var rc = el.getBoundingClientRect(), rr = c.root.getBoundingClientRect(), d = { x0: ev.clientX, y0: ev.clientY, ox: ev.clientX - rc.left, oy: ev.clientY - rc.top, w: rc.width, hh: rc.height, moved: false, lift: ev.pointerType === 'touch' ? 28 : 0, fl: null };
+      foldTry(); choose(el); c.buzz(4);
+      function move(m) {
+        var dx = m.clientX - d.x0, dy = m.clientY - d.y0;
+        if (!d.moved) { if (dx * dx + dy * dy < 49) return; d.moved = true; d.fl = o.make(); d.fl.classList.add('trm-float'); d.fl.classList.add('sel'); c.root.appendChild(d.fl); el.style.visibility = 'hidden'; }
+        if (m.preventDefault) m.preventDefault();
+        d.l = m.clientX - d.ox; d.t = m.clientY - d.oy - d.lift;
+        d.fl.style.transform = 'translate(' + (d.l - rr.left) + 'px,' + (d.t - rr.top) + 'px)';
+      }
+      function up() {
+        off();
+        if (!d.moved) { if (o.tap) o.tap(); return; }
+        if (d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = '';
+        o.drop(d.l + d.w / 2, d.t + d.hh / 2);
+      }
+      function cancel() { off(); if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = ''; }
+      function off() { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel); }
+      window.addEventListener('pointermove', move, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cancel);
+    });
+  }
+  function choose(el) { if (chosen && chosen !== el) chosen.classList.remove('sel'); chosen = el; if (el) el.classList.add('sel'); }
+  function inside(r, x, y, pad) { return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad; }
+  /* a piece that moves by itself (the answer shown) */
+  function glide(make, from, to, after) {
+    if (calm || !from) { after(); return; }
+    var rr = c.root.getBoundingClientRect(), f = make(); f.classList.add('trm-float'); f.classList.add('glide');
+    f.style.transform = 'translate(' + (from.left - rr.left) + 'px,' + (from.top - rr.top) + 'px)'; c.root.appendChild(f);
+    void f.offsetWidth; f.style.transform = 'translate(' + (to.left - rr.left) + 'px,' + (to.top - rr.top) + 'px)';
+    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); after(); }, 520);
+  }
+  function later(fn) { setTimeout(fn, calm ? 0 : 420); }
+
+  /* ---------- the pieces to choose from: four, no cards; the one carried onto the figure is the answer ---------- */
+  function pick(fig, make, show, target, os) {
+    var homes = [], grid = h('div', 'trm-pool'), at = -1, tried = {};
+    l.opts.forEach(function (o, k) { var cell = h('div', 'trm-home'); cell.style.minHeight = Math.round(os) + 12 + 'px'; homes.push(cell); grid.appendChild(cell); draw(k); });
+    $stage.appendChild(grid);
+    function draw(k) {
+      var cell = homes[k]; cell.innerHTML = '';
+      if (k === at) return;
+      var e = make(k, 'trm-pc' + (tried[k] ? ' tried' : '')); e.setAttribute('data-k', k); cell.appendChild(e);
+      grab(e, { locked: function () { return tried[k]; }, make: function () { return make(k, 'trm-pc'); },
+        drop: function (x, y) { if (inside(fig.getBoundingClientRect(), x, y, 24)) put(k); else { draw(k); choose(null); } } });
+    }
+    function put(k) { var old = at; at = k; if (old >= 0) draw(old); homes[k].innerHTML = ''; show(k, 'sel'); choose(null); ready(true); c.buzz(8); }
+    G = {
+      judge: function () { return at === l.ans ? true : [at]; },
+      wrong: function (r, after) { var k = at; show(k, 'bad'); later(function () { tried[k] = 1; at = -1; show(-1); draw(k); after(); }); },
+      show: function (after) {
+        var from = homes[l.ans].getBoundingClientRect();
+        if (at >= 0 && at !== l.ans) { var k = at; at = -1; draw(k); }
+        show(-1); homes[l.ans].innerHTML = ''; at = l.ans;
+        glide(function () { return make(l.ans, 'trm-pc'); }, from, target(), function () { show(l.ans, ''); after(); });
+      },
+      green: function () { show(l.ans, 'won'); fig.classList.add('won'); }
+    };
+    c.view({ choose: put, homes: homes, fig: fig, done: function () { return done; }, check: check, skip: function () { skip.onclick(); } });
+  }
+
+  /* =================== दर्पण / जल प्रतिबिंब =================== */
+  var FLIP = { n: '1,1', h: '-1,1', v: '1,-1', r: '-1,-1' };
+  function letter(ch, f, s, cls) {
+    var e = h('div', 'trm-lt' + (cls ? ' ' + cls : '')); e.style.width = s + 'px'; e.style.height = Math.round(s * 1.3) + 'px';
+    var g = h('span', 'trm-ch', esc(ch)); g.style.fontSize = Math.round(s * 0.92) + 'px'; g.style.transform = 'scale(' + FLIP[f] + ')'; e.appendChild(g); return e;
+  }
+  function word(t, f, s, cls) { var w = h('div', 'trm-word' + (cls ? ' ' + cls : '')), i; for (i = 0; i < t.length; i++) w.appendChild(letter(t.charAt(i), f.charAt(i), s)); return w; }
+  function letterSize(n, water) { return Math.max(18, Math.min(44, water ? Math.floor((cw - 16) / n) : Math.floor((cw - 44) / (2 * n)))); }
+  function mirrorFig(s) {   /* the word, the mirror MN on its right or the water below it, and the room for its image */
+    var water = !!l.water, n = l.word.length, fig = h('div', 'trm-mfig' + (water ? ' water' : '')), zone = h('div', 'trm-zone'), line = h('div', 'trm-mline'), i, f = '';
+    for (i = 0; i < n; i++) f += 'n';
+    zone.style.width = n * s + 'px'; zone.style.height = Math.round(s * 1.3) + 'px';
+    fig.appendChild(word(l.word, f, s, 'given'));
+    if (!water) { line.appendChild(h('span', null, 'M')); line.appendChild(h('span', null, 'N')); }
+    fig.appendChild(line); fig.appendChild(zone);
+    var wrap = h('div', 'trm-figwrap'); wrap.appendChild(fig); $stage.appendChild(wrap);
+    return { fig: fig, zone: zone };
+  }
+  function mtiles() {   /* tap a letter to turn it (left-right for a mirror, upside down for water); drag it to its place in the image */
+    var water = !!l.water, img = TRM_MIE.image(l.word, water), n = l.word.length, FL = water ? 'v' : 'h', s = letterSize(n, water), M = mirrorFig(s), tray = h('div', 'trm-tray');
+    var tiles = [], i;
+    $stage.appendChild(tray);
+    for (i = 0; i < n; i++) tiles.push({ id: i, ch: l.word.charAt(i), f: 'n', at: null });
+    tiles.forEach(function (t) { var sl = h('div', 'trm-slot'); sl.setAttribute('data-id', t.id); sl.style.width = s + 'px'; sl.style.height = Math.round(s * 1.3) + 'px'; tray.appendChild(sl); });
+    function home(t) { return tray.querySelector('.trm-slot[data-id="' + t.id + '"]'); }
+    function inSpot(i) { for (var k = 0; k < tiles.length; k++) if (tiles[k].at === i) return tiles[k]; return null; }
+    function render(anim) {
+      M.zone.innerHTML = '';
+      tiles.forEach(function (t) {
+        var e = letter(t.ch, t.f, s, 'trm-pc' + (t.st ? ' ' + t.st : '') + (anim && anim.id === t.id && !calm ? ' ' + anim.c : ''));
+        e.setAttribute('data-id', t.id); home(t).innerHTML = '';
+        if (t.at != null) { e.style.left = t.at * s + 'px'; e.classList.add('in'); M.zone.appendChild(e); } else home(t).appendChild(e);
+        if (!done) grab(e, { locked: function () { return false; }, make: function () { return letter(t.ch, t.f, s, 'trm-pc'); },
+          tap: function () { if (t.at != null) { t.at = null; render({ id: t.id, c: 'back' }); } else { t.f = t.f === 'n' ? FL : 'n'; render({ id: t.id, c: water ? 'flipv' : 'fliph' }); } c.buzz(6); after(); },
+          drop: function (x, y) {
+            var r = M.zone.getBoundingClientRect();
+            if (!inside(r, x, y, s * 0.8)) { t.at = null; render(); after(); return; }
+            var to = Math.max(0, Math.min(n - 1, Math.floor((x - r.left) / s))), other = inSpot(to);
+            if (other && other !== t) other.at = t.at;   /* a swap: the other letter takes this one's place, or goes home */
+            t.at = to; t.st = ''; c.buzz(8); render(); after();
+          } });
+      });
+    }
+    function after() { choose(null); ready(tiles.every(function (t) { return t.at != null; })); }
+    function right(t) { return t.at != null && img.t.charAt(t.at) === t.ch && TRM_MIE.look(t.ch, t.f) === TRM_MIE.look(t.ch, FL); }
+    G = {
+      judge: function () { var bad = tiles.filter(function (t) { return !right(t); }); return bad.length ? bad : true; },
+      wrong: function (bad, cb) {
+        bad.forEach(function (t) { t.st = 'bad'; }); render();
+        later(function () { bad.forEach(function (t) { t.at = null; t.f = 'n'; t.st = 'tried'; }); render(); ready(false); cb(); });
+      },
+      show: function (cb) {   /* every letter turns itself and moves to its own place */
+        var wrongs = tiles.filter(function (t) { return !right(t); }), zr = M.zone.getBoundingClientRect(), left = wrongs.length;
+        wrongs.forEach(function (t) { t.at = null; }); render();
+        if (!left) { cb(); return; }
+        wrongs.forEach(function (t) {
+          var from = home(t).getBoundingClientRect(), to = img.t.indexOf(t.ch); t.f = FL; t.st = ''; home(t).innerHTML = '';
+          glide(function () { return letter(t.ch, FL, s, 'trm-pc'); }, from, { left: zr.left + to * s, top: zr.top }, function () { t.at = to; if (--left === 0) { render(); cb(); } });
+        });
+      },
+      green: function () { render(); M.fig.classList.add('won'); }
+    };
+    render();
+    c.view({ tiles: tiles, img: img, zone: M.zone, s: s, fig: M.fig, done: function () { return done; }, check: check, skip: function () { skip.onclick(); },
+      tap: function (id) { var t = tiles[id]; t.f = t.f === 'n' ? FL : 'n'; render(); after(); }, put: function (id, i) { var t = tiles[id], o = inSpot(i); if (o && o !== t) o.at = t.at; t.at = i; render(); after(); } });
+  }
+  function mopts() {
+    var water = !!l.water, n = l.word.length, s = letterSize(n, water), os = Math.min(s, Math.floor((cw - 24) / (2 * n))), M = mirrorFig(s);
+    pick(M.fig, function (k, cls) { var o = l.opts[k]; return word(o.t, o.f, os, cls); },
+      function (k, cls) { M.zone.innerHTML = ''; if (k >= 0) M.zone.appendChild(word(l.opts[k].t, l.opts[k].f, s, 'trm-pc in' + (cls ? ' ' + cls : ''))); },
+      function () { return M.zone.getBoundingClientRect(); }, os * 1.3);
+  }
+
+  /* =================== आकृतियों की गिनती =================== */
+  function sv(tag, at) { var e = document.createElementNS(NS, tag), k; for (k in at) if (has(at, k)) e.setAttribute(k, at[k]); return e; }
+  function hull(P) {
+    var p = P.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }), lo = [], up = [];
+    function cr(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+    p.forEach(function (q) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); });
+    p.slice().reverse().forEach(function (q) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); });
+    return lo.slice(0, -1).concat(up.slice(0, -1));
+  }
+  function cfFig(F, W, H, sc, fill) {
+    var s = sv('svg', { width: Math.round(W * sc), height: Math.round(H * sc), viewBox: '0 0 ' + W + ' ' + H, 'class': 'trm-cfig', 'aria-hidden': 'true' });
+    s.appendChild(sv('polygon', { points: hull(F.pts).map(function (p) { return p[0] + ',' + p[1]; }).join(' '), 'class': 'trm-cin' }));
+    if (fill) s.appendChild(poly(F, fill.pts, fill.col, 0.75));
+    F.segs.forEach(function (g) { s.appendChild(sv('line', { x1: g[0], y1: g[1], x2: g[2], y2: g[3], 'class': 'trm-ln' })); });
+    return s;
+  }
+  function poly(F, ids, col, op) { return sv('polygon', { points: ids.map(function (i) { return F.pts[i][0] + ',' + F.pts[i][1]; }).join(' '), style: 'fill:' + col + ';fill-opacity:' + op + ';stroke:' + col, 'class': 'trm-hp' }); }
+  var SHAPE = { tri: 'M12 4L21 20H3Z', sq: 'M5 5H19V19H5Z', rect: 'M2 7H22V17H2Z' };
+  function cnum() {   /* tap the corners of a shape: it lights up and is kept below. Then carry a number onto the figure */
+    var F = TRM_CFG.build(l.segs), need = l.shape === 'tri' ? 3 : 2, sc = Math.min((cw - 32) / l.W, (window.innerHeight || 700) * (l.series ? 0.28 : 0.36) / l.H, 1.7);
+    if (l.series) {
+      var ser = h('div', 'trm-series');
+      l.series.forEach(function (sr) { var w = h('div'); w.appendChild(cfFig(TRM_CFG.build(sr.segs), l.W, l.H, 56 / l.W)); w.appendChild(h('div', 'trm-sn num', String(sr.n))); ser.appendChild(w); });
+      $stage.appendChild(ser);
+    }
+    var wrap = h('div', 'trm-figwrap'), box = h('div', 'trm-cbox'), s = cfFig(F, l.W, l.H, sc), gHi = sv('g', {}), gSel = sv('g', {}), gPt = sv('g', {});
+    s.appendChild(gHi); s.appendChild(gSel); s.appendChild(gPt); s.setAttribute('class', 'trm-cfig trm-board');
+    var r0 = 4.2 / sc, r1 = 7 / sc, sel = [], keys = {}, nfound = 0, hiT = null;
+    F.pts.forEach(function (p) { gPt.appendChild(sv('circle', { cx: p[0], cy: p[1], r: r0, 'class': 'trm-pt' })); });
+    box.appendChild(s);
+    var ans = h('div', 'trm-cans', '<svg viewBox="0 0 24 24" class="trm-cic" aria-hidden="true"><path d="' + SHAPE[l.shape] + '"/></svg>'), slot = h('span', 'trm-cslot');
+    ans.appendChild(slot); box.appendChild(ans); wrap.appendChild(box); $stage.appendChild(wrap);
+    var thumbs = h('div', 'trm-thumbs'); $stage.appendChild(thumbs);
+    function drawSel() {
+      [].slice.call(gPt.childNodes).forEach(function (e, i) { var on = sel.indexOf(i) >= 0; e.setAttribute('r', on ? r1 : r0); e.setAttribute('class', 'trm-pt' + (on ? ' on' : '')); });
+      gSel.innerHTML = '';
+      if (sel.length === 2 && need === 3) gSel.appendChild(sv('line', { x1: F.pts[sel[0]][0], y1: F.pts[sel[0]][1], x2: F.pts[sel[1]][0], y2: F.pts[sel[1]][1], 'class': 'trm-csel' }));
+    }
+    function flash(shape, col) { gHi.innerHTML = ''; clearTimeout(hiT); var p = poly(F, shape, col, 0.45); if (!calm) p.setAttribute('class', 'trm-flash'); gHi.appendChild(p); hiT = setTimeout(function () { gHi.innerHTML = ''; }, 1400); }
+    function tapPoint(i) {
+      if (done) return;
+      var at = sel.indexOf(i), hit, tried, k;
+      if (at >= 0) { sel.splice(at, 1); drawSel(); return; }
+      sel.push(i); c.buzz(4); drawSel();
+      if (sel.length < need) return;
+      hit = TRM_CFG.named(F, l.shape, sel); tried = sel.slice(); sel = []; drawSel();
+      if (!hit) {   /* not a shape: the corners just tried are ringed yellow a moment */
+        c.buzz(14); tried.forEach(function (j) { gSel.appendChild(sv('circle', { cx: F.pts[j][0], cy: F.pts[j][1], r: r1, 'class': 'trm-cbad' })); });
+        setTimeout(function () { if (!sel.length) gSel.innerHTML = ''; }, 700); return;
+      }
+      k = TRM_CFG.key(hit);
+      if (keys[k]) { flash(keys[k].shape, keys[k].col); var th = thumbs.childNodes[keys[k].n]; if (th && !calm) { th.classList.remove('again'); void th.offsetWidth; th.classList.add('again'); } c.buzz(14); return; }
+      var col = TR_COL[nfound % TR_COL.length], t = h('button', 'trm-thumb'); keys[k] = { shape: hit, col: col, n: nfound }; nfound++;
+      t.type = 'button'; t.setAttribute('aria-label', 'Shape ' + nfound); t.appendChild(cfFig(F, l.W, l.H, 40 / Math.max(l.W, l.H), { pts: hit, col: col }));
+      t.onclick = function () { flash(hit, col); }; thumbs.appendChild(t); flash(hit, col); c.buzz(8);
+    }
+    s.addEventListener('pointerdown', function (ev) {
+      if (ev.preventDefault) ev.preventDefault();
+      var b = s.getBoundingClientRect(), x = (ev.clientX - b.left) / sc, y = (ev.clientY - b.top) / sc, best = -1, bd = 1e9;
+      F.pts.forEach(function (p, i) { var d = (p[0] - x) * (p[0] - x) + (p[1] - y) * (p[1] - y); if (d < bd) { bd = d; best = i; } });
+      if (best >= 0 && Math.sqrt(bd) * sc <= 24) tapPoint(best);
+    });
+    function numEl(k, cls) { return h('div', 'trm-num num ' + (cls || ''), String(l.opts[k])); }
+    pick(box, numEl, function (k, cls) { slot.innerHTML = ''; if (k >= 0) slot.appendChild(numEl(k, 'trm-pc in' + (cls ? ' ' + cls : ''))); if (cls === 'won') { gHi.innerHTML = ''; sel = []; drawSel(); } },
+      function () { return slot.getBoundingClientRect(); }, 48);
+    c.view({ F: F, all: TRM_CFG.shapes(F, l.shape), tapPoint: tapPoint, sc: sc, board: s, found: function () { return nfound; } }, true);
+  }
+
+  /* =================== आकृति शृंखला / आकृति सादृश्यता =================== */
+  function boxEl(b, size, cls, inner) {
+    return h('span', 'trm-box' + (cls ? ' ' + cls : ''), '<svg viewBox="-2 -2 104 104" width="' + size + '" height="' + size + '" aria-hidden="true"><rect class="trm-bx" x="0" y="0" width="100" height="100" rx="2"/>' + TRM_FFE.draw(b) + (inner || '') + '</svg>');
+  }
+  function elEl(e, size, cls) {   /* one element by itself, as a piece to pick up */
+    var body = e.k === 'arrow' ? TRM_FFE.arrow(e.a) : TRM_FFE.mark(e, 50, 50), vb = e.k === 'arrow' ? '12 12 76 76' : '36 36 28 28';
+    return h('span', 'trm-el' + (cls ? ' ' + cls : ''), '<svg viewBox="' + vb + '" width="' + size + '" height="' + size + '" aria-hidden="true">' + body + '</svg>');
+  }
+  function boxRow() {   /* the row of boxes, the last a "?", and that box again, large */
+    var n = l.boxes.length + 1, gaps = l.mode === 'analogy' ? 3 * 4 + 22 : (n - 1) * 4, bs = Math.min(66, Math.floor((cw - gaps) / n)), row = h('div', 'trm-brow');
+    l.boxes.forEach(function (b, i) { if (l.mode === 'analogy' && i === 2) row.appendChild(h('span', 'trm-pp', '::')); row.appendChild(boxEl(b, bs)); });
+    row.appendChild(boxEl([], bs, 'q', '<text x="50" y="50" dy=".35em" text-anchor="middle" font-size="34" class="trm-qm">?</text>'));
+    $stage.appendChild(row);
+    var T = Math.min(196, Math.round(cw * 0.6)), big = h('div', 'trm-big'), wrap = h('div', 'trm-figwrap');
+    big.style.width = big.style.height = T + 'px'; big.appendChild(boxEl([], T)); wrap.appendChild(big); $stage.appendChild(wrap);
+    return { big: big, T: T, put: function (b, cls, inner) { big.innerHTML = ''; big.appendChild(boxEl(b, T, cls, inner)); } };
+  }
+  function fbuild() {   /* the answer's parts as they stand in the last box (or in C): a tap turns an arrow 45° or a mark black/white */
+    var Q = boxRow(), tray = h('div', 'trm-tray'), ps = Math.min(56, Math.round(Q.T * 0.3));
+    var pieces = l.from.map(function (e, i) { var g = l.answer.filter(function (x) { return x.k === e.k; })[0]; return { id: i, start: JSON.parse(JSON.stringify(e)), cur: JSON.parse(JSON.stringify(e)), goal: g, at: null, st: '' }; });
+    $stage.appendChild(tray);
+    pieces.forEach(function (p) { var sl = h('div', 'trm-slot'); sl.setAttribute('data-id', p.id); sl.style.width = sl.style.height = ps + 8 + 'px'; tray.appendChild(sl); });
+    function home(p) { return tray.querySelector('.trm-slot[data-id="' + p.id + '"]'); }
+    function inBox(cls) {
+      var parts = { ok: [], bad: [] };
+      pieces.forEach(function (p) { if (p.at) (p.st === 'bad' ? parts.bad : parts.ok).push(p.at); });
+      Q.put(parts.ok, cls || '', parts.bad.length ? '<g class="trm-bad">' + TRM_FFE.draw(parts.bad) + '</g>' : '');
+    }
+    function render(anim) {
+      pieces.forEach(function (p) {
+        var sl = home(p); sl.innerHTML = '';
+        if (p.at) return;
+        var e = elEl(p.cur, ps, 'trm-pc' + (p.st ? ' ' + p.st : '') + (anim && anim.id === p.id && !calm ? ' ' + anim.c : '')); e.setAttribute('data-id', p.id); sl.appendChild(e);
+        if (!done) grab(e, { locked: function () { return false; }, make: function () { return elEl(p.cur, ps, 'trm-pc'); },
+          tap: function () { if (p.cur.k === 'arrow') p.cur.a = TRM_FFE.mod(p.cur.a + 45, 360); else p.cur.f = p.cur.f ? 0 : 1; c.buzz(6); render({ id: p.id, c: p.cur.k === 'arrow' ? 'turn' : 'fill' }); choose(null); },
+          drop: function (x, y) {
+            var r = Q.big.getBoundingClientRect(), px, py, best = 0, bd = 1e9;
+            if (!inside(r, x, y, 12)) { render(); choose(null); return; }
+            px = (x - r.left) / Q.T * 104 - 2; py = (y - r.top) / Q.T * 104 - 2;
+            TRM_FFE.POS.forEach(function (q, i) { var d = (q[0] - px) * (q[0] - px) + (q[1] - py) * (q[1] - py); if (d < bd) { bd = d; best = i; } });
+            pieces.forEach(function (o) { if (o !== p && o.at && o.at.k !== 'arrow' && p.cur.k !== 'arrow' && o.at.p === best) o.at = null; });   /* one mark a place */
+            p.at = p.cur.k === 'arrow' ? { k: 'arrow', a: p.cur.a } : { k: p.cur.k, f: p.cur.f, p: best }; p.st = '';
+            c.buzz(8); render(); inBox(); after();
+          } });
+      });
+    }
+    function after() { choose(null); ready(pieces.every(function (p) { return p.at; })); }
+    function right(p) { return p.at && TRM_FFE.key(p.at) === TRM_FFE.key(p.goal); }
+    G = {
+      judge: function () { var bad = pieces.filter(function (p) { return !right(p); }); return bad.length ? bad : true; },
+      wrong: function (bad, cb) {
+        bad.forEach(function (p) { p.st = 'bad'; }); inBox();
+        later(function () { bad.forEach(function (p) { p.at = null; p.cur = JSON.parse(JSON.stringify(p.start)); p.st = 'tried'; }); render(); inBox(); ready(false); cb(); });
+      },
+      show: function (cb) {
+        var wrongs = pieces.filter(function (p) { return !right(p); }), br = Q.big.getBoundingClientRect(), left = wrongs.length;
+        wrongs.forEach(function (p) { p.at = null; p.st = ''; p.cur = JSON.parse(JSON.stringify(p.goal)); }); render(); inBox();
+        if (!left) { cb(); return; }
+        wrongs.forEach(function (p) {
+          var from = home(p).getBoundingClientRect(), q = p.goal.k === 'arrow' ? [50, 50] : TRM_FFE.POS[p.goal.p]; home(p).innerHTML = '';
+          glide(function () { return elEl(p.goal, ps, 'trm-pc'); }, from, { left: br.left + (q[0] + 2) / 104 * Q.T - ps / 2, top: br.top + (q[1] + 2) / 104 * Q.T - ps / 2 },
+            function () { p.at = JSON.parse(JSON.stringify(p.goal)); inBox(); if (--left === 0) cb(); });
+        });
+      },
+      green: function () { inBox('won'); Q.big.classList.add('won'); }
+    };
+    render();
+    c.view({ pieces: pieces, big: Q.big, T: Q.T, fig: Q.big, done: function () { return done; }, check: check, skip: function () { skip.onclick(); },
+      tap: function (id) { var p = pieces[id]; if (p.cur.k === 'arrow') p.cur.a = TRM_FFE.mod(p.cur.a + 45, 360); else p.cur.f = p.cur.f ? 0 : 1; render(); },
+      put: function (id, spot) { var p = pieces[id]; p.at = p.cur.k === 'arrow' ? { k: 'arrow', a: p.cur.a } : { k: p.cur.k, f: p.cur.f, p: spot }; p.st = ''; render(); inBox(); after(); } });
+  }
+  function fopts() {
+    var Q = boxRow(), os = Math.min(92, Math.floor((cw - 36) / 2) - 24);
+    pick(Q.big, function (k, cls) { return boxEl(l.opts[k], os, cls); }, function (k, cls) { Q.put(k >= 0 ? l.opts[k] : [], k >= 0 ? 'trm-pc in ' + (cls || '') : ''); },
+      function () { var r = Q.big.getBoundingClientRect(); return { left: r.left + (Q.T - os) / 2, top: r.top + (Q.T - os) / 2 }; }, os);
+  }
+
+  ({ mtiles: mtiles, mopts: mopts, cnum: cnum, fbuild: fbuild, fopts: fopts })[l.kind]();
 }
 
 /* ── THE CHAPTER PAGE (3.9.0): what the chapter is worth in the exam, its three steps, and one button for the step that is due ── */
