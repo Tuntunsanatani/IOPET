@@ -229,7 +229,7 @@ try {
         if (!js.includes("window.getComputedStyle(b).position === 'sticky') return;")) e.push('choosing must not scroll the page while the row is pinned (showCheck)');
         return e;
       } },
-    { what: 'an option answers in colour only, as Brilliant\'s: chosen in Check\'s charcoal (border and words, 3.168.0), right in one green, wrong faded with its cross merged into its border; nothing swells, springs, sparkles or shakes', since: '3.56.0, 3.57.0; the cross\'s colour 3.59.0', status: 'FINAL, the owner, 26 Nov 2026; the cross\'s colour changed at the owner\'s request 26 Nov 2026; the chosen border thinner (1.5 px) at the owner\'s request 27 Nov 2026; the chosen border 1 px with the words still (3.167.0) FINAL (9 Dec 2026); a drawn option\'s lines in its colour (3.81.0) FINAL 28 Nov 2026; Continue\'s shadow on the chosen, right and other wrong options, not on the faded wrong pick (3.192.0 to 3.194.0, FINAL, the owner, 11 Dec 2026)',
+    { what: 'an option answers in colour only, as Brilliant\'s: chosen in Check\'s charcoal (border and words, 3.168.0), right in one green, wrong faded with its cross merged into its border; nothing swells, springs, sparkles or shakes', since: '3.56.0, 3.57.0; the cross\'s colour 3.59.0', status: 'FINAL, the owner, 26 Nov 2026; the cross\'s colour changed at the owner\'s request 26 Nov 2026; the chosen border thinner (1.5 px) at the owner\'s request 27 Nov 2026; the chosen border 1 px with the words still (3.167.0) FINAL (9 Dec 2026); a drawn option\'s lines in its colour (3.81.0) FINAL 28 Nov 2026; Continue\'s shadow on the chosen, the right and the last (fully) wrong pick, not on a try-again miss (3.192.0 to 3.194.0, FINAL, the owner, 11 Dec 2026; which wrong pick goes without it corrected at the owner\'s request, 3.205.0, 12 Dec 2026)',
       test: () => {
         const e = [], js = scripts.join('\n'), has = (sel, body) => { if (rule(sel) !== body) e.push(sel + ' must be exactly ' + body); };
         has('.qz .opt-btn.sel', 'border-color:var(--neutral);background:var(--off);box-shadow:inset000.34pxvar(--neutral);color:var(--neutral)');   // 3.168.0 (the owner): Check's charcoal, not the flame
@@ -242,7 +242,7 @@ try {
   has('.gm .gm-card.sel,.gm .gm-card.drag,.gm .gm-card.drop', 'background:var(--off);box-shadow:inset000var(--bw-opt)var(--neutral)');
         has('.qz .opts .opt-btn.correct,.gm .gm-field.ok', 'box-shadow:inset000var(--bw-opt)var(--right-opt),var(--opt-shade);text-shadow:var(--word-shadow)');   // 3.193.0 (the owner)
         has('.qz .opts .opt-btn.wrong,.qz .opts .opt-btn.out,.gm .gm-field.bad', 'box-shadow:inset000var(--bw-opt)var(--edge),var(--opt-shade);text-shadow:var(--word-shadow)');   // 3.193.0 (the owner)
-        has('.qz .opts .opt-btn.wrong', 'box-shadow:inset000var(--bw-opt)var(--edge);text-shadow:none');   // 3.194.0 (the owner): the faded wrong pick keeps its plain thin line, no shadow
+        has('.qz .opts .opt-btn.out,.qz.q-try .opts .opt-btn.wrong,.qz.q-try .gm .gm-field.bad', 'box-shadow:inset000var(--bw-opt)var(--edge);text-shadow:none');   // 3.205.0 (the owner, 12 Dec 2026): a try-again miss keeps its plain thin line, no shadow; the right and the fully wrong pick keep it
         has('.qz .opt-btn.sel .fig,.qz .opt-btn.correct .fig', 'color:inherit');
         if (!rule('.qz .opt-btn.sel .fv-l,.qz .opt-btn.sel .fv-k,.qz .opt-btn.sel .fig-line,.qz .opt-btn.correct .fv-l,.qz .opt-btn.correct .fv-k,.qz .opt-btn.correct .fig-line').includes('stroke:currentColor')) e.push('a drawn option\'s lines must take the option\'s colour (stroke:currentColor)');
         has('.qz .opt-btn.ok-in', 'animation:q-okvar(--t-fade)var(--ease-std)var(--q-ans)backwards');
@@ -644,6 +644,45 @@ const server = http.createServer((req, res) => {
       if (reduce && seen.size > 1) throw new Error('with motion reduced the ? must stand still, it moved');
       ok(label);
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
+    await ctx.close();
+  }
+  /* 3.205.0 (the owner, 12 Dec 2026) a wrong option's shadow, every course: Continue's shadow is on the right option and on the
+     last, fully wrong pick; a try-again miss (the first wrong pick, under the Try-again sheet, once Try again is tapped, and on the
+     result) keeps its plain line with no shadow. Measured in a real browser: a first miss, Try again, a second miss. */
+  const outer = bs => bs.split(/,(?![^()]*\))/).filter(x => x.trim() && x.trim() !== 'none' && !/inset/.test(x)).length;
+  for (const [cname, path3] of COURSES) {
+    const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+    const page = await ctx.newPage(), label = 'a try-again miss has no shadow, the right and the fully wrong pick have it: ' + cname;
+    try {
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
+      await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
+      for (const id of path3) { await page.locator('[data-act=course-open][data-id=' + id + ']').first().click({ timeout: 8000 }); await page.waitForTimeout(900); }
+      await page.locator('[data-act=tab][data-tab=topics]').first().click(); await page.waitForTimeout(1300);
+      await page.locator(cname === 'neet' ? '[data-act=start]' : '[data-act=chapter]').first().click(); await page.waitForTimeout(1500);
+      for (let g = 0; g < 3 && !(await page.locator('[data-act=skip]').count()); g++) { await page.locator('[data-act=start-smart], [data-act=start]').first().click(); await page.waitForTimeout(1500); }
+      for (let g = 0; g < 15 && !(await page.locator('.qz .opts .opt-btn').count()); g++) { await page.locator('[data-act=skip]').first().click(); await page.waitForTimeout(900); await page.locator('[data-act=next]').first().click(); await page.waitForTimeout(1200); }
+      if (!(await page.locator('.qz .opts .opt-btn').count())) throw new Error('no question with options in reach');
+      const wrongs = await page.evaluate(() => { const it = S.items[S.i], o = []; it.order.forEach((orig, pos) => { if (orig !== it.q.a) o.push(pos); }); return o; });
+      const look = () => page.evaluate(() => Array.prototype.map.call(document.querySelectorAll('.qz .opts .opt-btn'), b => ({ c: b.className, bs: getComputedStyle(b).boxShadow, ts: getComputedStyle(b).textShadow })));
+      const pick = async pos => { await page.locator('[data-act=pick][data-i="' + pos + '"]').first().click(); await page.waitForTimeout(400); await page.locator('[data-act=check]').first().click(); await page.waitForTimeout(1800); };
+      await pick(wrongs[0]);
+      let v = await look(), m = v[wrongs[0]];
+      if (!/\bwrong\b/.test(m.c)) throw new Error('the first miss is not marked wrong (' + m.c + ')');
+      if (outer(m.bs) || m.ts !== 'none') throw new Error('the first miss, under the Try-again sheet, has a shadow: ' + m.bs + ' / ' + m.ts);
+      await page.locator('[data-act=retry]').first().click(); await page.waitForTimeout(1200);
+      v = await look(); m = v[wrongs[0]];
+      if (!/\bout\b/.test(m.c) || outer(m.bs) || m.ts !== 'none') throw new Error('after Try again the first miss has a shadow: ' + m.c + ' ' + m.bs);
+      await pick(wrongs[1]);
+      v = await look();
+      const first = v[wrongs[0]], last = v[wrongs[1]], right = v.find(x => /\bcorrect\b/.test(x.c));
+      if (!/\bout\b/.test(first.c) || outer(first.bs) || first.ts !== 'none') throw new Error('on the result the try-again miss has a shadow: ' + first.c + ' ' + first.bs);
+      if (!/\bwrong\b/.test(last.c) || !outer(last.bs) || last.ts === 'none') throw new Error('the last, fully wrong pick has no shadow: ' + last.c + ' ' + last.bs);
+      if (!right || !outer(right.bs) || right.ts === 'none') throw new Error('the right option has no shadow: ' + (right ? right.bs : 'not shown'));
+      ok(label);
+    } catch (e) {
+      bad(label + ' — ' + String(e.message).split('\n')[0]);
+      try { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, 'try-again-shadow-' + cname + '.png') }); } catch (e2) { /* no picture */ }
+    }
     await ctx.close();
   }
   /* 3.145.3 a group's rows touch (the owner): a gap between two rows of a .menu-group showed the group's own edge as a step on its left
