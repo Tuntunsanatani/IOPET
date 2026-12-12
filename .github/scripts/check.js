@@ -611,8 +611,8 @@ const server = http.createServer((req, res) => {
           const sol = H.solve(G.level.target, real.map(p => ({ id: p.id, cells: p.base })));
           return real.map(p => { let t = 0, k = p.k; while (H.key(H.rotK(p.base, k)) !== H.key(H.rotK(p.base, sol[p.id].k)) && t < 4) { k = (k + 1) % 4; t++; } return { id: p.id, turns: t, r: sol[p.id].r, c: sol[p.id].c }; }); });
         const where = id => page.evaluate(id => { const H = window.__iopetTrain, v = H.view(), e = document.querySelector('.tr-tray .tr-pc[data-id="' + id + '"]'), r = e.getBoundingClientRect(), b = v.board.getBoundingClientRect();
-          const cells = e.querySelectorAll('.tr-pcell'); let w = 0; cells.forEach(c => { w = Math.max(w, c.offsetLeft + c.offsetWidth); });
-          return { x: r.left, y: r.top, w: r.width, h: r.height, s: cells[0].offsetWidth, bx: b.left, by: b.top, bc: v.bc, vw: innerWidth, bw: b.width }; }, id);
+          const cells = e.querySelectorAll('.tr-pcell'), c0 = cells[0], s = c0.offsetWidth, cx = r.left + c0.offsetLeft + s / 2, cy = r.top + c0.offsetTop + s / 2, hit = document.elementFromPoint(cx, cy);
+          return { x: r.left, y: r.top, w: r.width, h: r.height, s: s, gx: cx, gy: cy, ux: (c0.offsetLeft + s / 2) / s, uy: (c0.offsetTop + s / 2) / s, hit: hit ? String(hit.className) : 'none', bx: b.left, by: b.top, bc: v.bc, vw: innerWidth, bw: b.width }; }, id);
         const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
         for (let i = 0; i < 10; i++) {
           const info = await page.evaluate(() => { const H = window.__iopetTrain, l = H.data(); return { kind: l.kind, ans: l.ans, n: H.level() }; });
@@ -623,7 +623,7 @@ const server = http.createServer((req, res) => {
               for (let t = 0; t < st.turns; t++) { const a = await where(st.id); await page.mouse.click(a.x + a.w / 2, a.y + a.h / 2); await page.waitForTimeout(260); }
               const a = await where(st.id);
               if (a.bx < 0 || a.bx + a.bw > a.vw || a.x < 0 || a.x + a.w > a.vw) throw new Error('level ' + (i + 1) + ': the board or a piece is wider than the screen');
-              const gx = a.x + 6, gy = a.y + 6, tx = a.bx + st.c * a.bc + 6 / a.s * a.bc, ty = a.by + st.r * a.bc + 6 / a.s * a.bc;
+              const gx = a.gx, gy = a.gy, tx = a.bx + st.c * a.bc + a.ux * a.bc, ty = a.by + st.r * a.bc + a.uy * a.bc;   /* held by its first cell, as a finger does */
               if (i === 0 && st === steps[0]) {   /* a finger: the piece is held 28 px over it */
                 await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: gx, y: gy }] });
                 for (let k = 1; k <= 8; k++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: gx + (tx - gx) * k / 8, y: gy + (ty + 28 - gy) * k / 8 }] });
@@ -632,7 +632,7 @@ const server = http.createServer((req, res) => {
               await page.waitForTimeout(250);
               const placed = await page.evaluate(id => !!window.__iopetTrain.view().G.piece(id).at, st.id);
               if (!placed) { const why = await page.evaluate(id => { const G = window.__iopetTrain.view().G, p = G.piece(id); return 'k=' + p.k + ' at=' + JSON.stringify(p.at) + ' log: ' + (window.__trLog || []).slice(-6).join(' | '); }, st.id);
-                throw new Error('level ' + (i + 1) + ': piece ' + st.id + ' did not go in (' + (i === 0 && st === steps[0] ? 'a touch drag' : 'a mouse drag') + ', ' + st.turns + ' turn(s), aimed at ' + st.r + ',' + st.c + ' via ' + Math.round(tx) + ',' + Math.round(ty) + '): "' + await page.locator('.tr-fb').first().textContent() + '" ' + why); }
+                throw new Error('level ' + (i + 1) + ': piece ' + st.id + ' did not go in (' + (i === 0 && st === steps[0] ? 'a touch drag' : 'a mouse drag') + ', ' + st.turns + ' turn(s), aimed at ' + st.r + ',' + st.c + ' via ' + Math.round(tx) + ',' + Math.round(ty) + ', held at ' + Math.round(gx) + ',' + Math.round(gy) + ' on ' + a.hit + '): "' + await page.locator('.tr-fb').first().textContent() + '" ' + why); }
             }
           } else {
             await click('.tr-opt >> nth=' + info.ans, 300); await click('.btn.tr-check', 500);
