@@ -673,7 +673,7 @@ const server = http.createServer((req, res) => {
         if (!(await page.locator('.mp-n.tr-step.done').count())) throw new Error('after the last level the chapter page does not show Training done');
         await click('[data-act=back]', 900);
       })
-      && await step('Training (3.210.0): दर्पण प्रतिबिंब, गिनती, शृंखला, सादृश्यता: every level played in the browser (letters turned and dragged, corners tapped, pieces carried in, one by touch), Check as the quiz\'s, a miss, the answer shown after two', async () => {
+      && await step('Training (3.212.0): दर्पण प्रतिबिंब, गिनती, शृंखला, सादृश्यता in the quiz\'s own set (dots, Skip, Check, result sheet, Try again, Continue) with no words: every level played in the browser (letters turned and dragged, corners tapped, pieces carried in, one by touch), a miss, the answer shown after two', async () => {
         const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
         const drag = async (g, t, touch) => {
           if (touch) {
@@ -683,73 +683,83 @@ const server = http.createServer((req, res) => {
           } else { await page.mouse.move(g.x, g.y); await page.mouse.down(); await page.mouse.move(t.x, t.y, { steps: 10 }); await page.mouse.up(); }
           await page.waitForTimeout(500);
         };
-        const mid = sel => page.evaluate(sel => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, l: r.left, r: r.right, w: innerWidth }; }, sel);
-        const tap = async sel => { const a = await mid(sel); await page.mouse.click(a.x, a.y); await page.waitForTimeout(250); };
-        const checkOff = async n => { if (!(await page.locator('.trm-bar .btn-check[disabled]').count())) throw new Error(n + ': Check is not waiting (disabled) before an answer'); };
-        const press = async () => { await page.locator('.trm-bar .btn-check:not([disabled])').first().waitFor({ state: 'visible', timeout: 3000 }); await click('.trm-bar .btn-check', 700); };
-        const won = async n => { if (!(await page.locator('.trm-mfig.won, .trm-cbox.won, .trm-big.won').count())) throw new Error(n + ': no green figure'); };
-        const v = () => page.evaluate(() => { const w = window.__iopetTrain.view(), l = window.__iopetTrain.data(); return { kind: l.kind, ans: l.ans }; });
-        const pickDrag = async (k, touch) => { const g = await mid('.trm-pool .trm-home:nth-child(' + (k + 1) + ') .trm-pc'); const t = await page.evaluate(() => { const f = window.__iopetTrain.view().fig.getBoundingClientRect(); return { x: f.left + f.width / 2, y: f.top + f.height / 2 }; }); await drag(g, t, touch); };
+        const mid = sel => page.evaluate(sel => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, sel);
+        const tap = async sel => { const a = await mid(sel); if (!a) throw new Error('nothing to tap at ' + sel); await page.mouse.click(a.x, a.y); await page.waitForTimeout(450); };
+        const item = () => page.evaluate(() => window.__iopetTrm.item());
+        const press = async n => { try { await page.locator('.q-dock .btn-check:not([disabled])').first().waitFor({ state: 'visible', timeout: 3000 }); } catch (e) { throw new Error(n + ': Check did not wake for a full answer; ' + (await page.evaluate(() => window.__iopetTrm.state()))); } await click('.q-dock .btn-check', 700); };
+        const won = async n => { if (!(await page.locator('.gm-trm .trm-mfig.won, .gm-trm .trm-cbox.won, .gm-trm .trm-big.won').count())) throw new Error(n + ': no green figure'); };
+        const pickDrag = async (k, touch, n) => { const g = await mid('.gm-trm .trm-pool .trm-home:nth-child(' + (k + 1) + ') .trm-pc'); if (!g) throw new Error(n + ': option ' + (k + 1) + ' is not in its place'); await drag(g, await page.evaluate(() => window.__iopetTrm.fig()), touch); };
+        const build = async (n, touchFirst) => {
+          const plan = await page.evaluate(() => window.__iopetTrm.plan());
+          for (const st of plan) {
+            const sel = '.gm-trm .trm-tray .trm-pc[data-id="' + st.id + '"]';
+            for (let t = 0; t < st.taps; t++) await tap(sel);
+            const g = await mid(sel); if (!g) throw new Error(n + ': piece ' + st.id + ' is not in its place');
+            await page.evaluate(m => window.__trLog.push(m), 'plan ' + st.id + ' from ' + Math.round(g.x) + ',' + Math.round(g.y) + ' to ' + Math.round(st.x) + ',' + Math.round(st.y));
+            await drag(g, st, touchFirst && st === plan[0]);
+            if (await page.locator('.gm-trm .trm-tray .trm-pc[data-id="' + st.id + '"]').count()) throw new Error(n + ': piece ' + st.id + ' did not go into the figure (' + (touchFirst && st === plan[0] ? 'a touch drag' : 'a mouse drag') + ')');
+          }
+        };
+        await page.evaluate(() => { window.__trLog = []; });
         for (const ch of ['mi', 'cf', 'fs', 'fa']) {
           await page.evaluate(ch => window.__iopetOpenTrain(ch), ch); await page.waitForTimeout(900);
-          if (ch === 'mi') await geo('a mirror training');
+          if (!(await page.locator('.page.qz .q-dots').count()) || !(await page.locator('.page.qz .gm-trm').count())) throw new Error(ch + ': Training did not open as a set of the quiz');
+          if (ch === 'mi') await geo('a mirror training in the quiz');
+          const n0 = (await item()).count;
+          if (n0 !== 10) throw new Error(ch + ': the training set has ' + n0 + ' levels, not 10');
           for (let i = 0; i < 10; i++) {
-            const n = ch + ' level ' + (i + 1), lv = await page.evaluate(() => window.__iopetTrain.level());
-            if (lv !== i) throw new Error(n + ' did not open');
-            const words = await page.evaluate(() => (document.querySelector('.tr-stage').innerText || '').replace(/\s+/g, ''));
-            if (/[ऀ-ॿa-z]/.test(words)) throw new Error(n + ' shows words: "' + words.slice(0, 40) + '"');
-            await checkOff(n);
-            const k = await v(), misses = i === 2 ? 1 : i === 9 ? 2 : 0;
-            const wide = await page.evaluate(() => { const st = document.querySelector('.tr-stage'); return [...st.querySelectorAll('.trm-figwrap,.trm-pool,.trm-tray,.trm-brow')].some(e => { const r = e.getBoundingClientRect(); return r.left < -1 || r.right > innerWidth + 1; }); });
+            const n = ch + ' level ' + (i + 1), k = await item();
+            if (!k || k.i !== i || k.n !== i) throw new Error(n + ' did not open');
+            const words = await page.evaluate(() => ((document.querySelector('.page.qz .q-body') || {}).innerText || '') + ((document.querySelector('.page.qz .gm-trm') || {}).innerText || ''));
+            if (/[ऀ-ॿa-z]/.test(words.replace(/\s+/g, ''))) throw new Error(n + ' shows words: "' + words.trim().slice(0, 40) + '"');
+            if (!(await page.locator('.q-dock .btn-check[disabled]').count()) || !(await page.locator('.q-dock .q-skip').count())) throw new Error(n + ': no Skip, or Check is not waiting for an answer');
+            const wide = await page.evaluate(() => [...document.querySelectorAll('.gm-trm .trm-figwrap > *, .gm-trm .trm-pool, .gm-trm .trm-tray, .gm-trm .trm-brow')].some(e => { const r = e.getBoundingClientRect(); return r.left < -1 || r.right > innerWidth + 1; }));
             if (wide) throw new Error(n + ': wider than the screen');
+            const misses = i === 2 ? 1 : i === 9 ? 2 : 0;
             if (k.kind === 'mopts' || k.kind === 'fopts' || k.kind === 'cnum') {
               if (k.kind === 'cnum' && i < 2) {   /* the counting aid: tap the corners of every shape */
-                const pts = await page.evaluate(() => { const w = window.__iopetTrain.view(); return w.all.map(s => s.length === 3 ? s : [s[0], s[2]]); });
-                const y0 = await page.evaluate(() => window.__iopetTrain.view().board.getBoundingClientRect().top);
-                for (const sh of pts) for (const j of sh) {   /* each tap where the corner is now */
-                  const q = await page.evaluate(j => { const w = window.__iopetTrain.view(), b = w.board.getBoundingClientRect(); return { x: b.left + w.F.pts[j][0] * w.sc, y: b.top + w.F.pts[j][1] * w.sc }; }, j);
-                  await page.mouse.click(q.x, q.y); await page.waitForTimeout(60);
-                }
-                const y1 = await page.evaluate(() => window.__iopetTrain.view().board.getBoundingClientRect().top);
-                if (Math.abs(y1 - y0) > 1) throw new Error(n + ': the figure moved by ' + Math.round(y1 - y0) + ' px while shapes were found');
-                const f = await page.evaluate(() => window.__iopetTrain.view().found());
-                if (f !== pts.length) throw new Error(n + ': tapping corners found ' + f + ' of ' + pts.length + ' shapes');
+                const b0 = await page.evaluate(() => window.__iopetTrm.board());
+                for (const sh of b0.all) for (const j of sh) { const q = await page.evaluate(j => window.__iopetTrm.board().pts[j], j); await page.mouse.click(q[0], q[1]); await page.waitForTimeout(80); }
+                const b1 = await page.evaluate(() => window.__iopetTrm.board());
+                if (Math.abs(b1.top - b0.top) > 1) throw new Error(n + ': the figure moved by ' + Math.round(b1.top - b0.top) + ' px while shapes were found');
+                if (b1.found !== b0.all.length) throw new Error(n + ': tapping corners found ' + b1.found + ' of ' + b0.all.length + ' shapes');
               }
               for (let m = 0; m < misses; m++) {
                 const w = (k.ans + 1 + m) % 4;
-                await pickDrag(w, false); await press(); await page.waitForTimeout(700);
-                if (m === 0 && misses === 1) {
-                  if (!(await page.locator('.tr-sheet.try').count())) throw new Error(n + ': no Try again after a wrong answer');
-                  if (!(await page.locator('.trm-pool .trm-home:nth-child(' + (w + 1) + ') .trm-pc.tried').count())) throw new Error(n + ': the wrong piece did not go home dimmed');
+                await pickDrag(w, false, n); await press(n);
+                if (m === 0 && !(await page.locator('.gm-trm .trm-pc.bad').count())) throw new Error(n + ': the wrong option is not marked after Check');
+                if (m === 0) {
+                  if (!(await page.locator('.qr-try').count())) throw new Error(n + ': no Try again after a wrong Check');
+                  await click('.qr-try', 600);
+                  if (!(await page.locator('.gm-trm .trm-pool .trm-home:nth-child(' + (w + 1) + ') .trm-pc.tried').count())) throw new Error(n + ': after Try again the wrong option is not back in its place, dimmed');
                 }
               }
-              if (misses === 2) { await page.waitForTimeout(900); await won(n); await click('.btn.tr-plain', 600); continue; }
-              await pickDrag(k.ans, i === 0); await press(); await won(n);
+              if (misses === 2) { await page.waitForTimeout(1200); await won(n); await click('.q-dock .qr-go', 900); continue; }
+              await pickDrag(k.ans, i === 0, n); await press(n); await won(n);
+              if (!(await page.locator('.q-dock .qr-go.ok').count())) throw new Error(n + ': no Correct after a right answer');
               if (i === 0) await geo('a ' + ch + ' level answered');
-              await click('.btn.tr-go', 600); continue;
+              await click('.q-dock .qr-go', 900); continue;
             }
-            if (misses === 2) { await click('.trm-bar .trm-skip', 900); await won(n); await click('.btn.tr-plain', 600); continue; }   // Skip shows the answer
-            if (k.kind === 'mtiles') {
-              const plan = await page.evaluate(() => { const w = window.__iopetTrain.view(), z = w.zone.getBoundingClientRect(); return w.img.t.split('').map((ch, i) => ({ id: w.tiles.filter(t => t.ch === ch)[0].id, x: z.left + i * w.s + w.s / 2, y: z.top + w.s * 0.6 })); });
-              for (const st of plan) {
-                const sel = '.trm-tray .trm-slot[data-id="' + st.id + '"] .trm-pc';
-                const need = await page.evaluate(id => { const w = window.__iopetTrain.view(), l = window.__iopetTrain.data(), t = w.tiles[id]; return t.f === 'n' ? 1 : 0; }, st.id);
-                if (need) await tap(sel);
-                await drag(await mid(sel), st, i === 1 && st === plan[0]);
-              }
-            } else {   // fbuild
-              const plan = await page.evaluate(() => { const w = window.__iopetTrain.view(), b = w.big.getBoundingClientRect(), POS = [[16, 16], [50, 16], [84, 16], [84, 50], [84, 84], [50, 84], [16, 84], [16, 50]];
-                return w.pieces.map(p => { const q = p.goal.k === 'arrow' ? [50, 50] : POS[p.goal.p]; return { id: p.id, taps: p.goal.k === 'arrow' ? ((p.goal.a - p.cur.a) / 45 + 8) % 8 : (p.goal.f !== p.cur.f ? 1 : 0), x: b.left + (q[0] + 2) / 104 * w.T, y: b.top + (q[1] + 2) / 104 * w.T }; }); });
-              for (const st of plan) {
-                const sel = '.trm-tray .trm-slot[data-id="' + st.id + '"] .trm-pc';
-                for (let t = 0; t < st.taps; t++) await tap(sel);
-                await drag(await mid(sel), st, i === 0 && st === plan[0]);
-              }
+            if (misses === 2) { await click('.q-dock .q-skip', 900); await page.waitForTimeout(400); await won(n); await click('.q-dock .qr-go', 900); continue; }   // Skip shows the answer
+            if (misses === 1) {   /* every piece carried in as it is (no taps): not the answer */
+              const plan = await page.evaluate(() => window.__iopetTrm.plan());
+              for (const st of plan) { const g = await mid('.gm-trm .trm-tray .trm-pc[data-id="' + st.id + '"]'); await drag(g, st, false); }
+              await press(n);
+              if (!(await page.locator('.gm-trm .trm-pc.bad').count())) throw new Error(n + ': no wrong piece marked after Check');
+              if (!(await page.locator('.qr-try').count())) throw new Error(n + ': no Try again after a wrong Check');
+              await click('.qr-try', 600);
+              if (!(await page.locator('.gm-trm .trm-tray .trm-pc').count())) throw new Error(n + ': after Try again no wrong piece went back to its place');
             }
-            await press(); await won(n); await click('.btn.tr-go', 600);
+            await build(n, i === 0 || i === 1);
+            await press(n); await won(n);
+            if (!(await page.locator('.q-dock .qr-go.ok').count())) throw new Error(n + ': no Correct after a right answer');
+            await click('.q-dock .qr-go', 900);
           }
-          await page.locator('.tr-medal').first().waitFor({ state: 'visible', timeout: 3000 });
-          await click('.tr-dock .btn', 900);
+          await page.waitForTimeout(600);
+          if (await page.locator('[data-act=cele-close]').count()) await click('[data-act=cele-close]', 600);
+          if (await page.locator('.page.qz .gm-trm').count()) throw new Error(ch + ': the last Continue did not end the training');
+          const done = await page.evaluate(ch => window.__iopetTrm.count(ch), ch);
+          if (done !== 10) throw new Error(ch + ': ' + done + ' of 10 levels kept as done');
         }
       })
       && await step('a chapter and one question checked', async () => {
