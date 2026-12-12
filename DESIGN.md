@@ -1477,15 +1477,16 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
   target, frame, pieces, decoys allowed), `pick`/`hole` (N, given, hole, four option pieces, ans) or `pick`/`join` (two or three
   pieces, four option figures, ans). The engine `TRE` (turns, placing, an exact-cover solver) and the game do the rest; the row,
   the button and the checks follow.
-- **Four more chapters (3.210.0, the owner, 12 Dec 2026):** दर्पण / जल प्रतिबिंब (`mi`), आकृतियों की गिनती (`cf`), आकृति शृंखला
-  (`fs`) and आकृति सादृश्यता (`fa`) have Training in its own screen (3.210.0) (`trmLevel`, level kinds `mtiles`, `mopts`, `cnum`, `fbuild`,
-  `fopts`), with no words. Their bottom is the quiz's own: Skip, and Check that waits (disabled) until the figure holds an answer;
-  only Check judges. Right: the figure turns green, Continue. Wrong: only the wrong pieces turn yellow, go home as they were and
-  dim, and the Try-again sheet shows. A second wrong Check, or Skip: the right pieces move in by themselves, Continue with no green.
-  A letter tapped turns as a mirror (left-right) or as water (upside down); an arrow tapped turns 45°, a mark tapped turns black or
-  white; a counting figure's corners are tapped to light up each shape (kept below as small pictures), then a number is carried
-  onto the figure. The letters are the exam's (`[[word:]]`), the boxes and marks are drawn as the series questions draw them.
-  Moving them into the quiz set as games of their own is the next step, so every Training reads as one.
+- **Four more chapters (3.210.0; in the quiz 3.212.0, the owner, 12 Dec 2026: "merge the Training with the app"):** दर्पण / जल
+  प्रतिबिंब (`mi`), आकृतियों की गिनती (`cf`), आकृति शृंखला (`fs`) and आकृति सादृश्यता (`fa`) are played in the same set of the quiz as
+  टुकड़ों से आकृति: each level is a question whose game is `trm` (`trmItem`, level kinds `mtiles`, `mopts`, `cnum`, `fbuild`, `fopts`),
+  hooked into `gReady`, `gAnswer`, `gRetry`, `gSolve`, `gameHtml` and the drag of `gDown`/`gMove`/`gUp`; the dots, Skip, Check, the
+  result sheet, Try again and Continue are the quiz's own. No words. Check waits until the figure holds an answer. Right: the figure
+  turns green. Wrong: the wrong pieces turn yellow; Try again keeps what was right (green), the rest go back as they were, a tried
+  option dimmed. A second miss, or Skip: the answer moves into place. A letter tapped turns as a mirror (left-right) or as water
+  (upside down); an arrow tapped turns 45°, a circle, square or triangle tapped turns black or white (a dot is always black); a
+  counting figure's corners are tapped to light up each shape (kept below as small pictures), then a number is carried onto the
+  figure. The levels and their difficulty are those of 3.210.0; the separate screen of 3.210.0 (`trmLevel`) is gone.
 - **Kept:** a level done is a flag (`tr` + chapter + the level as a letter), synced like a passed Mark.
 - **Checked:** `check.js` plays every level through the quiz in the browser, turning and dragging the pieces (one drag by touch),
   three misses with Try again, one answer shown after two misses, and that no level shows words.

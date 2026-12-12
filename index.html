@@ -2049,7 +2049,6 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 @keyframes tr-up{from{transform:translateY(100%)}}
 .tr-sheet.try{background:var(--try-sheet);padding:24px 16px;padding-bottom:calc(24px + env(safe-area-inset-bottom));pointer-events:none}
 .tr-sheet.try .tr-sh-t{font-size:var(--fs-2xl);font-weight:700;line-height:1.3;color:var(--try-ink);animation:q-try var(--t-sheet) var(--ease-std) var(--q-show) backwards}
-.tr-stage>.trm-figwrap,.tr-stage>.trm-brow,.tr-stage>.trm-series{flex:0 0 auto}   /* 3.210.0 the four other MAT chapters: the same screen, the same parts */
 .trm-figwrap{display:flex;justify-content:center}
 .trm-pc{position:relative;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;color:var(--ink);border-radius:var(--r-sm);transition:opacity var(--t-state) var(--ease-std),background var(--t-state) var(--ease-std),box-shadow var(--t-state) var(--ease-std)}
 .trm-pc.sel,.trm-float.sel{background:var(--off);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral);color:var(--neutral);filter:var(--tr-drop)}   /* touched: as a chosen option */
@@ -2130,15 +2129,24 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-el.turn svg{animation:trm-turn var(--t-state) var(--ease-pop)}
 @keyframes trm-turn{from{transform:rotate(-45deg)}}
 .trm-box.trm-pc{padding:8px}
-.trm-bar{display:flex;gap:12px}
-.trm-bar .btn{margin:0}
-.trm-bar .trm-skip{flex:0 0 86px;padding-left:12px;padding-right:12px;border:var(--bw-edge) solid var(--edge);color:var(--ink-skip);font-weight:var(--fw-btn);box-shadow:0 2px 0 var(--edge),var(--edge-in);background:transparent}   /* the quiz's own Skip and Check */
-.trm-bar .trm-skip:active{transform:translateY(2px);box-shadow:var(--edge-in)}
-.trm-bar .btn-check{flex:1;min-width:0;margin:0 !important}
-.trm-bar .btn-check:not([disabled]){background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}
-.trm-bar .btn-check:not([disabled]):active{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
 .calm .trm-pc,.calm .trm-ch,.calm .trm-flash,.calm .trm-el svg,.calm .trm-thumb{animation:none !important;transition:none !important}
 @media (prefers-reduced-motion:reduce){.trm-pc,.trm-ch,.trm-flash,.trm-el svg,.trm-thumb{animation:none !important;transition:none !important}}
+.gm-trm{position:relative;display:flex;flex-direction:column;gap:24px;padding-top:8px}   /* 3.212.0 the other figure chapters' Training, a game of the quiz */
+.gm-trm.cnum{gap:16px}
+button.trm-pc{border:0;margin:0;padding:0;background:none;font:inherit;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.trm-pool .trm-word,.trm-pool .trm-box{padding:8px}
+.trm-tray .trm-el{padding:4px}
+.trm-num.trm-pc{padding:0 16px}
+.trm-pool.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.trm-pool.four .trm-num{min-width:0;width:100%;padding:0}
+.trm-word.bad,.trm-num.bad{box-shadow:inset 0 0 0 var(--bw-opt) var(--hl1-e);background:none}
+.trm-pc.ok,.trm-pc.ok .trm-ch{color:var(--right-opt)}
+.trm-pc[aria-disabled=true]{cursor:default}
+.trm-big>.trm-pc{position:absolute;left:0;top:0;z-index:2}
+.trm-big>.trm-el.in{display:block;padding:0;border-radius:var(--r-sm)}
+.trm-big>.trm-el.in.sel{background:none;box-shadow:none;color:var(--neutral)}
+.trm-big>.trm-el.bad{color:var(--hl1-e)}
+.trm-big.won>.trm-pc{color:var(--right-opt);filter:none}
 .tr-end{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:32px}
 .tr-medal{position:relative;width:96px;height:96px;border-radius:var(--r-pill);background:var(--right);display:flex;align-items:center;justify-content:center;color:var(--on-right);animation:tr-pop var(--t-xp) var(--ease-win) both}
 .tr-medal .li{width:48px;height:48px;stroke-width:3}
@@ -6117,7 +6125,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.211.0',
+  VERSION: '3.212.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9170,7 +9178,7 @@ function trRow(u, mine, c, due) {
     '<span class="ch-n num" aria-hidden="true">' + n + '/' + L + '</span></span>' : '') + '</span></button>';
 }
 /* 3.211.0 a training of figures and pieces (build, pick) is a set of the quiz itself (trStart); the other chapters' levels keep their screen */
-function trFit(ch) { return TRAIN[ch].levels.every(function (l) { return l.kind === 'build' || l.kind === 'pick'; }); }
+function trFit(ch) { return TRAIN[ch].levels.every(function (l) { return l.kind === 'build' || l.kind === 'pick' || has(TRM, l.kind); }); }   // 3.212.0 the other figure chapters too
 function trGo(ch, lv) { if (trFit(ch)) trStart(ch); else go('train', { ch: ch, lv: lv }); }
 ACTIONS.train = function (el) { var ch = el.getAttribute('data-ch') || ''; if (has(TRAIN, ch) && trOpen(user, topicsOf(user), ch)) trGo(ch, trFirst(user, ch)); };
 /* the checks open a training directly (a browser run by a test only: navigator.webdriver) */
@@ -9238,11 +9246,7 @@ function trMount(root, ch, p) {
   function svgBox(w, h2) { var pad = 3; return sv('svg', { width: w + pad * 2, height: h2 + pad * 2, viewBox: (-pad) + ' ' + (-pad) + ' ' + (w + pad * 2) + ' ' + (h2 + pad * 2), 'aria-hidden': 'true' }); }
 
   /* ---------- one level: zones to fill, pieces to place ---------- */
-  /* the four other MAT chapters draw their own levels in this same screen (3.210.0, trmLevel) */
-  var trmCtx = { root: root, stage: $stage, dock: $dock, h: h, button: button, contentW: contentW, calm: calm, pass: function () { pass(); }, next: function () { next(); },
-    sense: sense, buzz: buzz, view: function (o, merge) { var k; if (!merge || !view) view = {}; for (k in o) if (has(o, k)) view[k] = o[k]; view.l = LV[cur]; } };
   function level(l) {
-    if (has(TRM, l.kind)) { trmLevel(trmCtx, l); return; }
     var cw = contentW(), vh = window.innerHeight || 700, zones = [], pieces = [], bc, tc, homeKind;
     if (l.kind === 'build' || l.type === 'hole') {
       var W = l.kind === 'build' ? l.W : l.N, H = l.kind === 'build' ? l.H : l.N;
@@ -9492,7 +9496,7 @@ function trStart(ch) {
   S = {
     train: ch, topic: m1.id, i: 0, correct: 0, wrong: 0, skipped: 0, xp: 0, elapsed: 0, tick0: Date.now(), done: false,
     newAch: [], unlocked: [], lockedBefore: {}, streak0: liveStreak(u), passed0: true, trAll0: from.length === L.length && trCount(u, ch) >= L.length,
-    items: from.map(function (n) { return fitItem(ch, n); })
+    items: from.map(function (n) { return has(TRM, L[n].kind) ? trmItem(ch, n) : fitItem(ch, n); })
   };
   stack.push({ s: 'practice' });
   paint();
@@ -9780,10 +9784,8 @@ if (navigator.webdriver) window.__iopetFit = {
 };
 
 /* ── 3.210.0 TRAINING FOR FOUR MORE MAT CHAPTERS (the owner, 12 Dec 2026): दर्पण / जल प्रतिबिंब (mi), आकृतियों की गिनती (cf),
-     आकृति शृंखला (fs), आकृति सादृश्यता (fa). The same screen, words and rules as टुकड़ों से आकृति, and the quiz's own Check:
-     Skip and Check stand at the bottom; Check wakes once the figure holds an answer, and only Check judges it. Right: the figure
-     turns green, Continue. Wrong: only the wrong pieces turn yellow, go home as they were and dim; the Try-again sheet shows.
-     Second wrong (or Skip): the right pieces move in by themselves, Continue with no green. ── */
+     आकृति शृंखला (fs), आकृति सादृश्यता (fa). Their engines and levels; since 3.212.0 they are played in the quiz's own set (trmItem,
+     the "trm" game below), as टुकड़ों से आकृति is. ── */
 var TRM_MIE = (function () {   /* a letter's looks: n as it is, h left-right (a mirror), v upside down (water), r both */
   var VS = 'AHIMOTUVWXY08', HS = 'BCDEHIKOX038', PS = 'HINOSXZ08', ORD = 'nhvr', MUL = { nn: 'n', nh: 'h', nv: 'v', nr: 'r', hh: 'n', hv: 'r', hr: 'v', vv: 'n', vr: 'h', rr: 'n' };
   function mul(a, b) { return MUL[a + b] || MUL[b + a]; }
@@ -9898,321 +9900,396 @@ TRAIN.fa = { levels: [{"kind":"fbuild","mode":"analogy","boxes":[[{"k":"arrow","
 var TRM = { mtiles: 1, mopts: 1, cnum: 1, fbuild: 1, fopts: 1 };
 
 /* one level of the four chapters. c: the Training screen's own parts (trMount gives them) */
-function trmLevel(c, l) {
-  var $stage = c.stage, $dock = c.dock, h = c.h, calm = c.calm, cw = c.contentW(), NS = 'http://www.w3.org/2000/svg';
-  var misses = 0, done = false, trySheet = null, chosen = null;
-  /* the quiz's own bottom: Skip, and Check that wakes once there is an answer to check */
-  var bar = h('div', 'trm-bar'), skip = c.button('btn-line trm-skip', 'Skip', function () { if (!done) { foldTry(); finish(false); } }),
-    chk = c.button('btn-primary btn-check', 'Check', function () { check(); });
-  chk.disabled = true; bar.appendChild(skip); bar.appendChild(chk); $dock.appendChild(bar);
-  function foldTry() { if (trySheet && trySheet.parentNode) trySheet.parentNode.removeChild(trySheet); trySheet = null; }
-  function ready(on) { chk.disabled = done || !on; }
-  var G;   /* the level's own game: placed() (an answer to check?), judge() (true, or the wrong parts), wrong(parts), show() (the answer, then a callback), green() */
-  function check() {
-    if (done || chk.disabled) return;
-    var r = G.judge();
-    if (r === true) { finish(true); return; }
-    misses++; c.sense('wrong'); chk.disabled = true;
-    G.wrong(r, function () {
-      if (misses >= 2) { finish(false); return; }
-      trySheet = h('div', 'tr-sheet try', '<div class="tr-sh-t">Try again</div>'); $dock.appendChild(trySheet);
-    });
-  }
-  function finish(own) {
-    done = true; chk.disabled = true; bar.style.visibility = 'hidden';
-    function end() {
-      G.green();
-      if (own) c.sense('correct');
-      c.pass();
-      var go = c.button(own ? 'tr-go' : 'tr-plain', 'Continue', c.next); $dock.innerHTML = ''; $dock.appendChild(go);
-    }
-    if (own) end(); else G.show(end);
-  }
-  /* ---------- a piece in the hand: touch it (chosen), drag it, or tap it ---------- */
-  function grab(el, o) {
-    el.addEventListener('pointerdown', function (ev) {
-      if (done || (o.locked && o.locked()) || (ev.button && ev.button > 0)) return;
-      if (ev.preventDefault) ev.preventDefault();
-      var rc = el.getBoundingClientRect(), rr = c.root.getBoundingClientRect(), d = { x0: ev.clientX, y0: ev.clientY, ox: ev.clientX - rc.left, oy: ev.clientY - rc.top, w: rc.width, hh: rc.height, moved: false, lift: ev.pointerType === 'touch' ? 28 : 0, fl: null };
-      foldTry(); choose(el); c.buzz(4);
-      function move(m) {
-        var dx = m.clientX - d.x0, dy = m.clientY - d.y0;
-        if (!d.moved) { if (dx * dx + dy * dy < 49) return; d.moved = true; d.fl = o.make(); d.fl.classList.add('trm-float'); d.fl.classList.add('sel'); c.root.appendChild(d.fl); el.style.visibility = 'hidden'; }
-        if (m.preventDefault) m.preventDefault();
-        d.l = m.clientX - d.ox; d.t = m.clientY - d.oy - d.lift;
-        d.fl.style.transform = 'translate(' + (d.l - rr.left) + 'px,' + (d.t - rr.top) + 'px)';
-      }
-      function up() {
-        off();
-        if (!d.moved) { if (o.tap) o.tap(); return; }
-        if (d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = '';
-        o.drop(d.l + d.w / 2, d.t + d.hh / 2);
-      }
-      function cancel() { off(); if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = ''; }
-      function off() { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel); }
-      window.addEventListener('pointermove', move, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cancel);
-    });
-  }
-  function choose(el) { if (chosen && chosen !== el) chosen.classList.remove('sel'); chosen = el; if (el) el.classList.add('sel'); }
-  function inside(r, x, y, pad) { return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad; }
-  /* a piece that moves by itself (the answer shown) */
-  function glide(make, from, to, after) {
-    if (calm || !from) { after(); return; }
-    var rr = c.root.getBoundingClientRect(), f = make(); f.classList.add('trm-float'); f.classList.add('glide');
-    f.style.transform = 'translate(' + (from.left - rr.left) + 'px,' + (from.top - rr.top) + 'px)'; c.root.appendChild(f);
-    void f.offsetWidth; f.style.transform = 'translate(' + (to.left - rr.left) + 'px,' + (to.top - rr.top) + 'px)';
-    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); after(); }, 520);
-  }
-  function later(fn) { setTimeout(fn, calm ? 0 : 420); }
-
-  /* ---------- the pieces to choose from: four, no cards; the one carried onto the figure is the answer ---------- */
-  function pick(fig, make, show, target, os) {
-    var homes = [], grid = h('div', 'trm-pool'), at = -1, tried = {};
-    l.opts.forEach(function (o, k) { var cell = h('div', 'trm-home'); cell.style.minHeight = Math.round(os) + 12 + 'px'; homes.push(cell); grid.appendChild(cell); draw(k); });
-    $stage.appendChild(grid);
-    function draw(k) {
-      var cell = homes[k]; cell.innerHTML = '';
-      if (k === at) return;
-      var e = make(k, 'trm-pc' + (tried[k] ? ' tried' : '')); e.setAttribute('data-k', k); cell.appendChild(e);
-      grab(e, { locked: function () { return tried[k]; }, make: function () { return make(k, 'trm-pc'); },
-        drop: function (x, y) { if (inside(fig.getBoundingClientRect(), x, y, 24)) put(k); else { draw(k); choose(null); } } });
-    }
-    function put(k) { var old = at; at = k; if (old >= 0) draw(old); homes[k].innerHTML = ''; show(k, 'sel'); choose(null); ready(true); c.buzz(8); }
-    G = {
-      judge: function () { return at === l.ans ? true : [at]; },
-      wrong: function (r, after) { var k = at; show(k, 'bad'); later(function () { tried[k] = 1; at = -1; show(-1); draw(k); after(); }); },
-      show: function (after) {
-        var from = homes[l.ans].getBoundingClientRect();
-        if (at >= 0 && at !== l.ans) { var k = at; at = -1; draw(k); }
-        show(-1); homes[l.ans].innerHTML = ''; at = l.ans;
-        glide(function () { return make(l.ans, 'trm-pc'); }, from, target(), function () { show(l.ans, ''); after(); });
-      },
-      green: function () { show(l.ans, 'won'); fig.classList.add('won'); }
-    };
-    c.view({ choose: put, homes: homes, fig: fig, done: function () { return done; }, check: check, skip: function () { skip.onclick(); } });
-  }
-
-  /* =================== दर्पण / जल प्रतिबिंब =================== */
-  var FLIP = { n: '1,1', h: '-1,1', v: '1,-1', r: '-1,-1' };
-  function letter(ch, f, s, cls) {
-    var e = h('div', 'trm-lt' + (cls ? ' ' + cls : '')); e.style.width = s + 'px'; e.style.height = Math.round(s * 1.3) + 'px';
-    var g = h('span', 'trm-ch', esc(ch)); g.style.fontSize = Math.round(s * 0.92) + 'px'; g.style.transform = 'scale(' + FLIP[f] + ')'; e.appendChild(g); return e;
-  }
-  function word(t, f, s, cls) { var w = h('div', 'trm-word' + (cls ? ' ' + cls : '')), i; for (i = 0; i < t.length; i++) w.appendChild(letter(t.charAt(i), f.charAt(i), s)); return w; }
-  function letterSize(n, water) { return Math.max(18, Math.min(44, water ? Math.floor((cw - 16) / n) : Math.floor((cw - 44) / (2 * n)))); }
-  function mirrorFig(s) {   /* the word, the mirror MN on its right or the water below it, and the room for its image */
-    var water = !!l.water, n = l.word.length, fig = h('div', 'trm-mfig' + (water ? ' water' : '')), zone = h('div', 'trm-zone'), line = h('div', 'trm-mline'), i, f = '';
-    for (i = 0; i < n; i++) f += 'n';
-    zone.style.width = n * s + 'px'; zone.style.height = Math.round(s * 1.3) + 'px';
-    fig.appendChild(word(l.word, f, s, 'given'));
-    if (!water) { line.appendChild(h('span', null, 'M')); line.appendChild(h('span', null, 'N')); }
-    fig.appendChild(line); fig.appendChild(zone);
-    var wrap = h('div', 'trm-figwrap'); wrap.appendChild(fig); $stage.appendChild(wrap);
-    return { fig: fig, zone: zone };
-  }
-  function mtiles() {   /* tap a letter to turn it (left-right for a mirror, upside down for water); drag it to its place in the image */
-    var water = !!l.water, img = TRM_MIE.image(l.word, water), n = l.word.length, FL = water ? 'v' : 'h', s = letterSize(n, water), M = mirrorFig(s), tray = h('div', 'trm-tray');
-    var tiles = [], i;
-    $stage.appendChild(tray);
-    for (i = 0; i < n; i++) tiles.push({ id: i, ch: l.word.charAt(i), f: 'n', at: null });
-    tiles.forEach(function (t) { var sl = h('div', 'trm-slot'); sl.setAttribute('data-id', t.id); sl.style.width = s + 'px'; sl.style.height = Math.round(s * 1.3) + 'px'; tray.appendChild(sl); });
-    function home(t) { return tray.querySelector('.trm-slot[data-id="' + t.id + '"]'); }
-    function inSpot(i) { for (var k = 0; k < tiles.length; k++) if (tiles[k].at === i) return tiles[k]; return null; }
-    function render(anim) {
-      M.zone.innerHTML = '';
-      tiles.forEach(function (t) {
-        var e = letter(t.ch, t.f, s, 'trm-pc' + (t.st ? ' ' + t.st : '') + (anim && anim.id === t.id && !calm ? ' ' + anim.c : ''));
-        e.setAttribute('data-id', t.id); home(t).innerHTML = '';
-        if (t.at != null) { e.style.left = t.at * s + 'px'; e.classList.add('in'); M.zone.appendChild(e); } else home(t).appendChild(e);
-        if (!done) grab(e, { locked: function () { return false; }, make: function () { return letter(t.ch, t.f, s, 'trm-pc'); },
-          tap: function () { if (t.at != null) { t.at = null; render({ id: t.id, c: 'back' }); } else { t.f = t.f === 'n' ? FL : 'n'; render({ id: t.id, c: water ? 'flipv' : 'fliph' }); } c.buzz(6); after(); },
-          drop: function (x, y) {
-            var r = M.zone.getBoundingClientRect();
-            if (!inside(r, x, y, s * 0.8)) { t.at = null; render(); after(); return; }
-            var to = Math.max(0, Math.min(n - 1, Math.floor((x - r.left) / s))), other = inSpot(to);
-            if (other && other !== t) other.at = t.at;   /* a swap: the other letter takes this one's place, or goes home */
-            t.at = to; t.st = ''; c.buzz(8); render(); after();
-          } });
-      });
-    }
-    function after() { choose(null); ready(tiles.every(function (t) { return t.at != null; })); }
-    function right(t) { return t.at != null && img.t.charAt(t.at) === t.ch && TRM_MIE.look(t.ch, t.f) === TRM_MIE.look(t.ch, FL); }
-    G = {
-      judge: function () { var bad = tiles.filter(function (t) { return !right(t); }); return bad.length ? bad : true; },
-      wrong: function (bad, cb) {
-        bad.forEach(function (t) { t.st = 'bad'; }); render();
-        later(function () { bad.forEach(function (t) { t.at = null; t.f = 'n'; t.st = 'tried'; }); render(); ready(false); cb(); });
-      },
-      show: function (cb) {   /* every letter turns itself and moves to its own place */
-        var wrongs = tiles.filter(function (t) { return !right(t); }), zr = M.zone.getBoundingClientRect(), left = wrongs.length;
-        wrongs.forEach(function (t) { t.at = null; }); render();
-        if (!left) { cb(); return; }
-        wrongs.forEach(function (t) {
-          var from = home(t).getBoundingClientRect(), to = img.t.indexOf(t.ch); t.f = FL; t.st = ''; home(t).innerHTML = '';
-          glide(function () { return letter(t.ch, FL, s, 'trm-pc'); }, from, { left: zr.left + to * s, top: zr.top }, function () { t.at = to; if (--left === 0) { render(); cb(); } });
-        });
-      },
-      green: function () { render(); M.fig.classList.add('won'); }
-    };
-    render();
-    c.view({ tiles: tiles, img: img, zone: M.zone, s: s, fig: M.fig, done: function () { return done; }, check: check, skip: function () { skip.onclick(); },
-      tap: function (id) { var t = tiles[id]; t.f = t.f === 'n' ? FL : 'n'; render(); after(); }, put: function (id, i) { var t = tiles[id], o = inSpot(i); if (o && o !== t) o.at = t.at; t.at = i; render(); after(); } });
-  }
-  function mopts() {
-    var water = !!l.water, n = l.word.length, s = letterSize(n, water), os = Math.min(s, Math.floor((cw - 24) / (2 * n))), M = mirrorFig(s);
-    pick(M.fig, function (k, cls) { var o = l.opts[k]; return word(o.t, o.f, os, cls); },
-      function (k, cls) { M.zone.innerHTML = ''; if (k >= 0) M.zone.appendChild(word(l.opts[k].t, l.opts[k].f, s, 'trm-pc in' + (cls ? ' ' + cls : ''))); },
-      function () { return M.zone.getBoundingClientRect(); }, os * 1.3);
-  }
-
-  /* =================== आकृतियों की गिनती =================== */
-  function sv(tag, at) { var e = document.createElementNS(NS, tag), k; for (k in at) if (has(at, k)) e.setAttribute(k, at[k]); return e; }
-  function hull(P) {
-    var p = P.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }), lo = [], up = [];
-    function cr(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
-    p.forEach(function (q) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); });
-    p.slice().reverse().forEach(function (q) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); });
-    return lo.slice(0, -1).concat(up.slice(0, -1));
-  }
-  function cfFig(F, W, H, sc, fill) {
-    var s = sv('svg', { width: Math.round(W * sc), height: Math.round(H * sc), viewBox: '0 0 ' + W + ' ' + H, 'class': 'trm-cfig', 'aria-hidden': 'true' });
-    s.appendChild(sv('polygon', { points: hull(F.pts).map(function (p) { return p[0] + ',' + p[1]; }).join(' '), 'class': 'trm-cin' }));
-    if (fill) s.appendChild(poly(F, fill.pts, fill.col, 0.75));
-    F.segs.forEach(function (g) { s.appendChild(sv('line', { x1: g[0], y1: g[1], x2: g[2], y2: g[3], 'class': 'trm-ln' })); });
-    return s;
-  }
-  function poly(F, ids, col, op) { return sv('polygon', { points: ids.map(function (i) { return F.pts[i][0] + ',' + F.pts[i][1]; }).join(' '), style: 'fill:' + col + ';fill-opacity:' + op + ';stroke:' + col, 'class': 'trm-hp' }); }
-  var SHAPE = { tri: 'M12 4L21 20H3Z', sq: 'M5 5H19V19H5Z', rect: 'M2 7H22V17H2Z' };
-  function cnum() {   /* tap the corners of a shape: it lights up and is kept below. Then carry a number onto the figure */
-    var F = TRM_CFG.build(l.segs), need = l.shape === 'tri' ? 3 : 2, sc = Math.min((cw - 32) / l.W, (window.innerHeight || 700) * (l.series ? 0.28 : 0.36) / l.H, 1.7);
-    if (l.series) {
-      var ser = h('div', 'trm-series');
-      l.series.forEach(function (sr) { var w = h('div'); w.appendChild(cfFig(TRM_CFG.build(sr.segs), l.W, l.H, 56 / l.W)); w.appendChild(h('div', 'trm-sn num', String(sr.n))); ser.appendChild(w); });
-      $stage.appendChild(ser);
-    }
-    var wrap = h('div', 'trm-figwrap'), box = h('div', 'trm-cbox'), s = cfFig(F, l.W, l.H, sc), gHi = sv('g', {}), gSel = sv('g', {}), gPt = sv('g', {});
-    s.appendChild(gHi); s.appendChild(gSel); s.appendChild(gPt); s.setAttribute('class', 'trm-cfig trm-board');
-    var r0 = 4.2 / sc, r1 = 7 / sc, sel = [], keys = {}, nfound = 0, hiT = null;
-    F.pts.forEach(function (p) { gPt.appendChild(sv('circle', { cx: p[0], cy: p[1], r: r0, 'class': 'trm-pt' })); });
-    box.appendChild(s);
-    var ans = h('div', 'trm-cans', '<svg viewBox="0 0 24 24" class="trm-cic" aria-hidden="true"><path d="' + SHAPE[l.shape] + '"/></svg>'), slot = h('span', 'trm-cslot');
-    ans.appendChild(slot); box.appendChild(ans); wrap.appendChild(box); $stage.appendChild(wrap);
-    var thumbs = h('div', 'trm-thumbs'); $stage.appendChild(thumbs);
-    function drawSel() {
-      [].slice.call(gPt.childNodes).forEach(function (e, i) { var on = sel.indexOf(i) >= 0; e.setAttribute('r', on ? r1 : r0); e.setAttribute('class', 'trm-pt' + (on ? ' on' : '')); });
-      gSel.innerHTML = '';
-      if (sel.length === 2 && need === 3) gSel.appendChild(sv('line', { x1: F.pts[sel[0]][0], y1: F.pts[sel[0]][1], x2: F.pts[sel[1]][0], y2: F.pts[sel[1]][1], 'class': 'trm-csel' }));
-    }
-    function flash(shape, col) { gHi.innerHTML = ''; clearTimeout(hiT); var p = poly(F, shape, col, 0.45); if (!calm) p.setAttribute('class', 'trm-flash'); gHi.appendChild(p); hiT = setTimeout(function () { gHi.innerHTML = ''; }, 1400); }
-    function tapPoint(i) {
-      if (done) return;
-      var at = sel.indexOf(i), hit, tried, k;
-      if (at >= 0) { sel.splice(at, 1); drawSel(); return; }
-      sel.push(i); c.buzz(4); drawSel();
-      if (sel.length < need) return;
-      hit = TRM_CFG.named(F, l.shape, sel); tried = sel.slice(); sel = []; drawSel();
-      if (!hit) {   /* not a shape: the corners just tried are ringed yellow a moment */
-        c.buzz(14); tried.forEach(function (j) { gSel.appendChild(sv('circle', { cx: F.pts[j][0], cy: F.pts[j][1], r: r1, 'class': 'trm-cbad' })); });
-        setTimeout(function () { if (!sel.length) gSel.innerHTML = ''; }, 700); return;
-      }
-      k = TRM_CFG.key(hit);
-      if (keys[k]) { flash(keys[k].shape, keys[k].col); var th = thumbs.childNodes[keys[k].n]; if (th && !calm) { th.classList.remove('again'); void th.offsetWidth; th.classList.add('again'); } c.buzz(14); return; }
-      var col = TR_COL[nfound % TR_COL.length], t = h('button', 'trm-thumb'); keys[k] = { shape: hit, col: col, n: nfound }; nfound++;
-      t.type = 'button'; t.setAttribute('aria-label', 'Shape ' + nfound); t.appendChild(cfFig(F, l.W, l.H, 40 / Math.max(l.W, l.H), { pts: hit, col: col }));
-      t.onclick = function () { flash(hit, col); }; thumbs.appendChild(t); flash(hit, col); c.buzz(8);
-    }
-    s.addEventListener('pointerdown', function (ev) {
-      if (ev.preventDefault) ev.preventDefault();
-      var b = s.getBoundingClientRect(), x = (ev.clientX - b.left) / sc, y = (ev.clientY - b.top) / sc, best = -1, bd = 1e9;
-      F.pts.forEach(function (p, i) { var d = (p[0] - x) * (p[0] - x) + (p[1] - y) * (p[1] - y); if (d < bd) { bd = d; best = i; } });
-      if (best >= 0 && Math.sqrt(bd) * sc <= 24) tapPoint(best);
-    });
-    function numEl(k, cls) { return h('div', 'trm-num num ' + (cls || ''), String(l.opts[k])); }
-    pick(box, numEl, function (k, cls) { slot.innerHTML = ''; if (k >= 0) slot.appendChild(numEl(k, 'trm-pc in' + (cls ? ' ' + cls : ''))); if (cls === 'won') { gHi.innerHTML = ''; sel = []; drawSel(); } },
-      function () { return slot.getBoundingClientRect(); }, 48);
-    c.view({ F: F, all: TRM_CFG.shapes(F, l.shape), tapPoint: tapPoint, sc: sc, board: s, found: function () { return nfound; } }, true);
-  }
-
-  /* =================== आकृति शृंखला / आकृति सादृश्यता =================== */
-  function boxEl(b, size, cls, inner) {
-    return h('span', 'trm-box' + (cls ? ' ' + cls : ''), '<svg viewBox="-2 -2 104 104" width="' + size + '" height="' + size + '" aria-hidden="true"><rect class="trm-bx" x="0" y="0" width="100" height="100" rx="2"/>' + TRM_FFE.draw(b) + (inner || '') + '</svg>');
-  }
-  function elEl(e, size, cls) {   /* one element by itself, as a piece to pick up */
-    var body = e.k === 'arrow' ? TRM_FFE.arrow(e.a) : TRM_FFE.mark(e, 50, 50), vb = e.k === 'arrow' ? '12 12 76 76' : '36 36 28 28';
-    return h('span', 'trm-el' + (cls ? ' ' + cls : ''), '<svg viewBox="' + vb + '" width="' + size + '" height="' + size + '" aria-hidden="true">' + body + '</svg>');
-  }
-  function boxRow() {   /* the row of boxes, the last a "?", and that box again, large */
-    var n = l.boxes.length + 1, gaps = l.mode === 'analogy' ? 3 * 4 + 22 : (n - 1) * 4, bs = Math.min(66, Math.floor((cw - gaps) / n)), row = h('div', 'trm-brow');
-    l.boxes.forEach(function (b, i) { if (l.mode === 'analogy' && i === 2) row.appendChild(h('span', 'trm-pp', '::')); row.appendChild(boxEl(b, bs)); });
-    row.appendChild(boxEl([], bs, 'q', '<text x="50" y="50" dy=".35em" text-anchor="middle" font-size="34" class="trm-qm">?</text>'));
-    $stage.appendChild(row);
-    var T = Math.min(196, Math.round(cw * 0.6)), big = h('div', 'trm-big'), wrap = h('div', 'trm-figwrap');
-    big.style.width = big.style.height = T + 'px'; big.appendChild(boxEl([], T)); wrap.appendChild(big); $stage.appendChild(wrap);
-    return { big: big, T: T, put: function (b, cls, inner) { big.innerHTML = ''; big.appendChild(boxEl(b, T, cls, inner)); } };
-  }
-  function fbuild() {   /* the answer's parts as they stand in the last box (or in C): a tap turns an arrow 45° or a mark black/white */
-    var Q = boxRow(), tray = h('div', 'trm-tray'), ps = Math.min(56, Math.round(Q.T * 0.3));
-    var pieces = l.from.map(function (e, i) { var g = l.answer.filter(function (x) { return x.k === e.k; })[0]; return { id: i, start: JSON.parse(JSON.stringify(e)), cur: JSON.parse(JSON.stringify(e)), goal: g, at: null, st: '' }; });
-    $stage.appendChild(tray);
-    pieces.forEach(function (p) { var sl = h('div', 'trm-slot'); sl.setAttribute('data-id', p.id); sl.style.width = sl.style.height = ps + 8 + 'px'; tray.appendChild(sl); });
-    function home(p) { return tray.querySelector('.trm-slot[data-id="' + p.id + '"]'); }
-    function inBox(cls) {
-      var parts = { ok: [], bad: [] };
-      pieces.forEach(function (p) { if (p.at) (p.st === 'bad' ? parts.bad : parts.ok).push(p.at); });
-      Q.put(parts.ok, cls || '', parts.bad.length ? '<g class="trm-bad">' + TRM_FFE.draw(parts.bad) + '</g>' : '');
-    }
-    function render(anim) {
-      pieces.forEach(function (p) {
-        var sl = home(p); sl.innerHTML = '';
-        if (p.at) return;
-        var e = elEl(p.cur, ps, 'trm-pc' + (p.st ? ' ' + p.st : '') + (anim && anim.id === p.id && !calm ? ' ' + anim.c : '')); e.setAttribute('data-id', p.id); sl.appendChild(e);
-        if (!done) grab(e, { locked: function () { return false; }, make: function () { return elEl(p.cur, ps, 'trm-pc'); },
-          tap: function () { if (p.cur.k === 'arrow') p.cur.a = TRM_FFE.mod(p.cur.a + 45, 360); else p.cur.f = p.cur.f ? 0 : 1; c.buzz(6); render({ id: p.id, c: p.cur.k === 'arrow' ? 'turn' : 'fill' }); choose(null); },
-          drop: function (x, y) {
-            var r = Q.big.getBoundingClientRect(), px, py, best = 0, bd = 1e9;
-            if (!inside(r, x, y, 12)) { render(); choose(null); return; }
-            px = (x - r.left) / Q.T * 104 - 2; py = (y - r.top) / Q.T * 104 - 2;
-            TRM_FFE.POS.forEach(function (q, i) { var d = (q[0] - px) * (q[0] - px) + (q[1] - py) * (q[1] - py); if (d < bd) { bd = d; best = i; } });
-            pieces.forEach(function (o) { if (o !== p && o.at && o.at.k !== 'arrow' && p.cur.k !== 'arrow' && o.at.p === best) o.at = null; });   /* one mark a place */
-            p.at = p.cur.k === 'arrow' ? { k: 'arrow', a: p.cur.a } : { k: p.cur.k, f: p.cur.f, p: best }; p.st = '';
-            c.buzz(8); render(); inBox(); after();
-          } });
-      });
-    }
-    function after() { choose(null); ready(pieces.every(function (p) { return p.at; })); }
-    function right(p) { return p.at && TRM_FFE.key(p.at) === TRM_FFE.key(p.goal); }
-    G = {
-      judge: function () { var bad = pieces.filter(function (p) { return !right(p); }); return bad.length ? bad : true; },
-      wrong: function (bad, cb) {
-        bad.forEach(function (p) { p.st = 'bad'; }); inBox();
-        later(function () { bad.forEach(function (p) { p.at = null; p.cur = JSON.parse(JSON.stringify(p.start)); p.st = 'tried'; }); render(); inBox(); ready(false); cb(); });
-      },
-      show: function (cb) {
-        var wrongs = pieces.filter(function (p) { return !right(p); }), br = Q.big.getBoundingClientRect(), left = wrongs.length;
-        wrongs.forEach(function (p) { p.at = null; p.st = ''; p.cur = JSON.parse(JSON.stringify(p.goal)); }); render(); inBox();
-        if (!left) { cb(); return; }
-        wrongs.forEach(function (p) {
-          var from = home(p).getBoundingClientRect(), q = p.goal.k === 'arrow' ? [50, 50] : TRM_FFE.POS[p.goal.p]; home(p).innerHTML = '';
-          glide(function () { return elEl(p.goal, ps, 'trm-pc'); }, from, { left: br.left + (q[0] + 2) / 104 * Q.T - ps / 2, top: br.top + (q[1] + 2) / 104 * Q.T - ps / 2 },
-            function () { p.at = JSON.parse(JSON.stringify(p.goal)); inBox(); if (--left === 0) cb(); });
-        });
-      },
-      green: function () { inBox('won'); Q.big.classList.add('won'); }
-    };
-    render();
-    c.view({ pieces: pieces, big: Q.big, T: Q.T, fig: Q.big, done: function () { return done; }, check: check, skip: function () { skip.onclick(); },
-      tap: function (id) { var p = pieces[id]; if (p.cur.k === 'arrow') p.cur.a = TRM_FFE.mod(p.cur.a + 45, 360); else p.cur.f = p.cur.f ? 0 : 1; render(); },
-      put: function (id, spot) { var p = pieces[id]; p.at = p.cur.k === 'arrow' ? { k: 'arrow', a: p.cur.a } : { k: p.cur.k, f: p.cur.f, p: spot }; p.st = ''; render(); inBox(); after(); } });
-  }
-  function fopts() {
-    var Q = boxRow(), os = Math.min(92, Math.floor((cw - 36) / 2) - 24);
-    pick(Q.big, function (k, cls) { return boxEl(l.opts[k], os, cls); }, function (k, cls) { Q.put(k >= 0 ? l.opts[k] : [], k >= 0 ? 'trm-pc in ' + (cls || '') : ''); },
-      function () { var r = Q.big.getBoundingClientRect(); return { left: r.left + (Q.T - os) / 2, top: r.top + (Q.T - os) / 2 }; }, os);
-  }
-
-  ({ mtiles: mtiles, mopts: mopts, cnum: cnum, fbuild: fbuild, fopts: fopts })[l.kind]();
+/* 3.212.0 THE FOUR OTHER MAT CHAPTERS IN THE QUIZ (the owner, 12 Dec 2026: "merge the Training with the app"). दर्पण / जल
+   प्रतिबिंब, आकृतियों की गिनती, आकृति शृंखला and आकृति सादृश्यता are played in the same set of the quiz as टुकड़ों से आकृति: the X
+   and the dots, Skip and Check, the result sheet, Try again and Continue are the quiz's own. Each level is a question whose game
+   is "trm"; the levels (TRAIN.mi/cf/fs/fa) and their difficulty are those of 3.210.0. No words on the page. Nothing is judged
+   before Check: a piece touched looks chosen; a full answer lifts Check. Check, right: the figure turns green with the option
+   panel's shadow. Wrong: the wrong pieces turn yellow and Try again comes; Try again keeps what was right (green), the rest go
+   back to their places as they were, a tried option dimmed. The second miss, or Skip: the answer moves into place. */
+function trmCopy(o) { return JSON.parse(JSON.stringify(o)); }
+function trmPick(k) { return k === 'mopts' || k === 'fopts' || k === 'cnum'; }
+function trmItem(ch, n) {
+  var l = TRAIN[ch].levels[n], g = { t: 'trm', ch: ch, n: n, kind: l.kind, l: l }, it, i;
+  it = { q: { id: trKey(ch, n), q: '', o: ['', '', '', ''], a: 0 }, order: [0, 1, 2, 3], pick: null, sel: null, xp: 0, g: g, lock: [], touch: '', at: -1, tried: {} };
+  if (l.kind === 'mtiles') {
+    g.img = TRM_MIE.image(l.word, !!l.water); g.FL = l.water ? 'v' : 'h'; it.T = [];
+    for (i = 0; i < l.word.length; i++) it.T.push({ ch: l.word.charAt(i), f: 'n', at: -1, lock: false });
+  } else if (l.kind === 'fbuild') {
+    it.B = l.from.map(function (e) { return { start: trmCopy(e), cur: trmCopy(e), goal: l.answer.filter(function (x) { return x.k === e.k; })[0], at: null, lock: false }; });
+  } else if (l.kind === 'cnum') { g.F = TRM_CFG.build(l.segs); it.csel = []; it.found = []; it.flash = null; it.cbad = null; }
+  return it;
 }
-
+function trmTileOk(it, t) { var g = it.g; return t.at >= 0 && g.img.t.charAt(t.at) === t.ch && TRM_MIE.look(t.ch, t.f) === TRM_MIE.look(t.ch, g.FL); }
+function trmPartOk(p) { return !!p.at && TRM_FFE.key(p.at) === TRM_FFE.key(p.goal); }
+function trmReady(it) {                               // Check can be pressed: an option on the figure, or every piece in place
+  var k = it.g.kind;
+  if (trmPick(k)) return it.at >= 0;
+  if (k === 'mtiles') return it.T.every(function (t) { return t.at >= 0; });
+  return it.B.every(function (p) { return !!p.at; });
+}
+function trmRight(it) {
+  var k = it.g.kind;
+  if (trmPick(k)) return it.at === it.g.l.ans;
+  if (k === 'mtiles') return it.T.every(function (t) { return trmTileOk(it, t); });
+  return it.B.every(trmPartOk);
+}
+function trmAnswer(it) { return trmRight(it) ? [0, 'right'] : [-2, '']; }
+/* one more try: what is right stays (kept, green); the rest go back as they were; a tried option is dimmed */
+function trmRetry(it) {
+  var k = it.g.kind;
+  it.touch = '';
+  if (trmPick(k)) { if (it.at >= 0) it.tried[it.at] = 1; it.at = -1; return; }
+  if (k === 'mtiles') { it.T.forEach(function (t) { if (trmTileOk(it, t)) t.lock = true; else { t.at = -1; t.f = 'n'; } }); return; }
+  it.B.forEach(function (p) { if (trmPartOk(p)) p.lock = true; else { p.at = null; p.cur = trmCopy(p.start); } });
+}
+/* the answer, put in place (what was right does not move) */
+function trmSolve(it) {
+  var g = it.g, k = g.kind, used = {};
+  it.touch = ''; it.csel = []; it.flash = null; it.cbad = null;
+  if (trmPick(k)) { it.at = g.l.ans; return; }
+  if (k === 'mtiles') {
+    it.T.forEach(function (t) { if (trmTileOk(it, t)) used[t.at] = 1; else t.at = -1; });
+    it.T.forEach(function (t) {
+      var i;
+      if (t.at >= 0) return;
+      for (i = 0; i < g.img.t.length; i++) if (!used[i] && g.img.t.charAt(i) === t.ch) { used[i] = 1; t.at = i; t.f = g.FL; return; }
+    });
+    return;
+  }
+  it.B.forEach(function (p) { if (!trmPartOk(p)) { p.at = trmCopy(p.goal); p.cur = trmCopy(p.goal); } });
+}
+/* sizes, fixed for the question once measured */
+function trmSize(it) {
+  var g = it.g, l = g.l, cw, vh, n;
+  if (g.cw) return;
+  cw = Math.min((elScreens && elScreens.clientWidth) || window.innerWidth || 360, 412) - 48; vh = window.innerHeight || 700; g.cw = cw;
+  if (l.kind === 'mtiles' || l.kind === 'mopts') {
+    n = l.word.length; g.s = Math.max(18, Math.min(44, l.water ? Math.floor((cw - 16) / n) : Math.floor((cw - 44) / (2 * n))));
+    g.os = Math.min(g.s, Math.floor((cw - 24) / (2 * n)));
+  } else if (l.kind === 'cnum') g.sc = Math.min((cw - 32) / l.W, vh * (l.series ? 0.24 : 0.32) / l.H, 1.7);
+  else {
+    n = l.boxes.length + 1; g.bs = Math.min(64, Math.floor((cw - (l.mode === 'analogy' ? 3 * 4 + 24 : (n - 1) * 4)) / n));
+    g.T = Math.min(176, Math.round(cw * 0.56)); g.ps = Math.min(56, Math.round(g.T * 0.3)); g.os = Math.min(88, Math.floor((cw - 32) / 2) - 24);
+  }
+}
+/* a piece: a button that is tapped (it turns) or dragged (onto the figure) */
+function trmBtn(id, cls, inner, style, dis, lab) {
+  return '<button type="button" class="trm-pc' + cls + '" data-act="gtm" data-id="' + id + '" data-tk="m' + id + '"' + (style ? ' style="' + style + '"' : '') +
+    (dis ? ' aria-disabled="true"' : '') + ' aria-label="' + lab + '">' + inner + '</button>';
+}
+var TRM_FLIP = { n: '1,1', h: '-1,1', v: '1,-1', r: '-1,-1' };
+function trmLtStyle(s) { return 'width:' + s + 'px;height:' + Math.round(s * 1.3) + 'px'; }
+function trmCh(ch, f, s) { return '<span class="trm-ch" style="font-size:' + Math.round(s * 0.92) + 'px;transform:scale(' + TRM_FLIP[f] + ')">' + esc(ch) + '</span>'; }
+function trmWord(t, f, s) { var h = '', i; for (i = 0; i < t.length; i++) h += '<span class="trm-lt" style="' + trmLtStyle(s) + '">' + trmCh(t.charAt(i), f.charAt(i), s) + '</span>'; return h; }
+function trmBoxSvg(b, size, inner) {
+  return '<svg viewBox="-2 -2 104 104" width="' + size + '" height="' + size + '" aria-hidden="true" focusable="false"><rect class="trm-bx" x="0" y="0" width="100" height="100" rx="2"/>' + TRM_FFE.draw(b) + (inner || '') + '</svg>';
+}
+function trmElSvg(e, size) {
+  var body = e.k === 'arrow' ? TRM_FFE.arrow(e.a) : TRM_FFE.mark(e, 50, 50), vb = e.k === 'arrow' ? '12 12 76 76' : '36 36 28 28';
+  return '<svg viewBox="' + vb + '" width="' + size + '" height="' + size + '" aria-hidden="true" focusable="false">' + body + '</svg>';
+}
+/* how a piece looks: st.won (the figure green), st.wrong (checked and not right: the wrong ones yellow), st.ask (open to a move) */
+function trmState(it, stage) {
+  var ask = stage === 'ask' || stage === 'ask2', latest = it.retry ? it.pick2 : it.pick, ok = !ask && latest === it.q.a, won = ok || (!ask && !!it.fixed);
+  return { ask: ask, won: won, wrong: !ask && !won };
+}
+/* the four options to carry onto the figure (no cards) */
+function trmPool(it, st, make, os, four) {
+  var h = '<div class="trm-pool' + (four ? ' four' : '') + '">', k, m;
+  for (k = 0; k < 4; k++) {
+    h += '<div class="trm-home" style="min-height:' + (Math.round(os) + 12) + 'px">';
+    if (it.at !== k) { m = make(k); h += trmBtn('o' + k, ' ' + m[0] + (it.tried[k] ? ' tried' : st.ask && it.touch === 'o' + k ? ' sel' : ''), m[1], m[2] || '', !st.ask || it.tried[k], 'Option ' + (k + 1) + (it.tried[k] ? ', not this one' : '')); }
+    h += '</div>';
+  }
+  return h + '</div>';
+}
+function trmOn(it, st) { return st.won ? '' : st.wrong ? ' bad' : st.ask ? ' sel' : ''; }   // the option carried onto the figure
+/* दर्पण / जल प्रतिबिंब: the word, the mirror MN on its right (or the water under it), and the room for its image */
+function trmMirror(it, s, zone, won) {
+  var l = it.g.l, n = l.word.length, f = '', i;
+  for (i = 0; i < n; i++) f += 'n';
+  return '<div class="trm-figwrap"><div class="trm-mfig trm-drop' + (l.water ? ' water' : '') + (won ? ' won' : '') + '"><span class="trm-word given">' + trmWord(l.word, f, s) + '</span>' +
+    '<span class="trm-mline">' + (l.water ? '' : '<span>M</span><span>N</span>') + '</span><span class="trm-zone" style="width:' + n * s + 'px;height:' + Math.round(s * 1.3) + 'px">' + zone + '</span></div></div>';
+}
+function trmTilesHtml(it, st) {
+  var g = it.g, s = g.s, zone = '', tray = '<div class="trm-tray">';
+  it.T.forEach(function (t, i) {
+    var id = 't' + i, cls;
+    tray += '<div class="trm-slot" style="' + trmLtStyle(s) + '">';
+    if (t.at < 0) tray += trmBtn(id, ' trm-lt' + (st.ask && it.touch === id ? ' sel' : ''), trmCh(t.ch, t.f, s), trmLtStyle(s), !st.ask, 'Letter ' + (i + 1));
+    tray += '</div>';
+    if (t.at >= 0) {
+      cls = st.won ? '' : t.lock ? ' ok' : st.wrong && !trmTileOk(it, t) ? ' bad' : st.ask && it.touch === id ? ' sel' : '';
+      zone += trmBtn(id, ' trm-lt' + cls, trmCh(t.ch, t.f, s), 'left:' + t.at * s + 'px;' + trmLtStyle(s), !st.ask || t.lock, 'Letter ' + (i + 1) + ' in the image');
+    }
+  });
+  return trmMirror(it, s, zone, st.won) + tray + '</div>';
+}
+function trmMoptsHtml(it, st) {
+  var g = it.g, l = g.l, s = g.s, zone = it.at >= 0 ? trmBtn('o' + it.at, ' trm-word in' + trmOn(it, st), trmWord(l.opts[it.at].t, l.opts[it.at].f, s), '', !st.ask, 'Option ' + (it.at + 1) + ' in the image') : '';
+  return trmMirror(it, s, zone, st.won) + trmPool(it, st, function (k) { return ['trm-word', trmWord(l.opts[k].t, l.opts[k].f, g.os)]; }, g.os * 1.3);
+}
+/* आकृतियों की गिनती: tap the corners of a shape and it lights up and is kept below; then carry a number onto the figure */
+function trmHull(P) {
+  var p = P.slice().sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }), lo = [], up = [];
+  function cr(o, a, b) { return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]); }
+  p.forEach(function (q) { while (lo.length >= 2 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); });
+  p.slice().reverse().forEach(function (q) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); });
+  return lo.slice(0, -1).concat(up.slice(0, -1));
+}
+function trmPoly(F, ids, col, op, cls) {   // (the colours are CSS variables: a style, not an attribute)
+  return '<polygon points="' + ids.map(function (i) { return F.pts[i][0] + ',' + F.pts[i][1]; }).join(' ') + '" style="fill:' + col + ';fill-opacity:' + op + ';stroke:' + col + '" class="' + (cls || 'trm-hp') + '"/>';
+}
+function trmCfig(F, l, sc, cls, inner, fill) {
+  return '<svg width="' + Math.round(l.W * sc) + '" height="' + Math.round(l.H * sc) + '" viewBox="0 0 ' + l.W + ' ' + l.H + '" class="trm-cfig' + (cls || '') + '" aria-hidden="true" focusable="false">' +
+    '<polygon points="' + trmHull(F.pts).map(function (p) { return p[0] + ',' + p[1]; }).join(' ') + '" class="trm-cin"/>' + (fill ? trmPoly(F, fill.pts, fill.col, 0.75) : '') +
+    F.segs.map(function (q) { return '<line x1="' + q[0] + '" y1="' + q[1] + '" x2="' + q[2] + '" y2="' + q[3] + '" class="trm-ln"/>'; }).join('') + (inner || '') + '</svg>';
+}
+var TRM_SHAPE = { tri: 'M12 4L21 20H3Z', sq: 'M5 5H19V19H5Z', rect: 'M2 7H22V17H2Z' };
+function trmCnumHtml(it, st) {
+  var g = it.g, l = g.l, F = g.F, sc = g.sc, r0 = 4.2 / sc, r1 = 7 / sc, h = '', inner = '', f;
+  if (l.series) {
+    h += '<div class="trm-series">';
+    l.series.forEach(function (sr) { h += '<div>' + trmCfig(TRM_CFG.build(sr.segs), l, 56 / l.W) + '<div class="trm-sn num">' + sr.n + '</div></div>'; });
+    h += '</div>';
+  }
+  if (it.flash && !st.won) { f = it.found[it.flash.j]; inner += trmPoly(F, f.pts, f.col, 0.45, calmMotion() ? 'trm-hp' : 'trm-hp trm-flash'); }
+  if (it.csel.length === 2 && l.shape === 'tri') inner += '<line x1="' + F.pts[it.csel[0]][0] + '" y1="' + F.pts[it.csel[0]][1] + '" x2="' + F.pts[it.csel[1]][0] + '" y2="' + F.pts[it.csel[1]][1] + '" class="trm-csel"/>';
+  if (it.cbad) it.cbad.forEach(function (j) { inner += '<circle cx="' + F.pts[j][0] + '" cy="' + F.pts[j][1] + '" r="' + r1 + '" class="trm-cbad"/>'; });
+  F.pts.forEach(function (p, i) { var on = it.csel.indexOf(i) >= 0; inner += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + (on ? r1 : r0) + '" class="trm-pt' + (on ? ' on' : '') + '"/>'; });
+  h += '<div class="trm-figwrap"><div class="trm-cbox trm-drop' + (st.won ? ' won' : '') + '">' + trmCfig(F, l, sc, ' trm-board', inner) +
+    '<div class="trm-cans"><svg viewBox="0 0 24 24" class="trm-cic" aria-hidden="true" focusable="false"><path d="' + TRM_SHAPE[l.shape] + '"/></svg><span class="trm-cslot">' +
+    (it.at >= 0 ? trmBtn('o' + it.at, ' trm-num num in' + trmOn(it, st), String(l.opts[it.at]), '', !st.ask, 'Number ' + l.opts[it.at] + ' on the figure') : '') + '</span></div></div></div>';
+  h += '<div class="trm-thumbs">';
+  it.found.forEach(function (s, j) {
+    h += '<button type="button" class="trm-thumb' + (it.flash && it.flash.again && it.flash.j === j && !calmMotion() ? ' again' : '') + '" data-act="gtmth" data-k="' + j + '" aria-label="Shape ' + (j + 1) + '">' +
+      trmCfig(F, l, 40 / Math.max(l.W, l.H), '', '', s) + '</button>';
+  });
+  return h + '</div>' + trmPool(it, st, function (k) { return ['trm-num num', String(l.opts[k])]; }, 44, true);
+}
+/* आकृति शृंखला / सादृश्यता: the row of boxes with its "?", and that box again, large */
+function trmRow(it) {
+  var g = it.g, l = g.l, h = '<div class="trm-brow">';
+  l.boxes.forEach(function (b, i) { if (l.mode === 'analogy' && i === 2) h += '<span class="trm-pp">::</span>'; h += '<span class="trm-box">' + trmBoxSvg(b, g.bs) + '</span>'; });
+  return h + '<span class="trm-box q">' + trmBoxSvg([], g.bs, '<text x="50" y="50" dy=".35em" text-anchor="middle" font-size="34" class="trm-qm">?</text>') + '</span></div>';
+}
+function trmBig(it, st, inner) {
+  return '<div class="trm-figwrap"><div class="trm-big trm-drop' + (st.won ? ' won' : '') + '" style="width:' + it.g.T + 'px;height:' + it.g.T + 'px"><span class="trm-box">' + trmBoxSvg([], it.g.T) + '</span>' + inner + '</div></div>';
+}
+function trmFoptsHtml(it, st) {
+  var g = it.g, l = g.l;
+  return trmRow(it) + trmBig(it, st, it.at >= 0 ? trmBtn('o' + it.at, ' trm-box in' + trmOn(it, st), trmBoxSvg(l.opts[it.at], g.T), '', !st.ask, 'Option ' + (it.at + 1) + ' in the box') : '') +
+    trmPool(it, st, function (k) { return ['trm-box', trmBoxSvg(l.opts[k], g.os)]; }, g.os);
+}
+/* a part as it stands in the large box: the arrow over the middle, a mark on its place on the edge */
+function trmPartHtml(it, p, i, cls, dis) {
+  var T = it.g.T, e = p.at, u = T / 104, q, size, x0, y0, body, vb;
+  if (e.k === 'arrow') { size = 76 * u; x0 = y0 = 14 * u; vb = '12 12 76 76'; body = TRM_FFE.arrow(e.a); }
+  else { q = TRM_FFE.POS[e.p]; size = 28 * u; x0 = (q[0] - 12) * u; y0 = (q[1] - 12) * u; vb = (q[0] - 14) + ' ' + (q[1] - 14) + ' 28 28'; body = TRM_FFE.mark(e, q[0], q[1]); }
+  return trmBtn('b' + i, ' trm-el in' + cls, '<svg viewBox="' + vb + '" width="' + Math.round(size) + '" height="' + Math.round(size) + '" aria-hidden="true" focusable="false">' + body + '</svg>',
+    'left:' + Math.round(x0) + 'px;top:' + Math.round(y0) + 'px;width:' + Math.round(size) + 'px;height:' + Math.round(size) + 'px', dis, 'Part ' + (i + 1) + ' in the box');
+}
+function trmFbuildHtml(it, st) {
+  var g = it.g, inner = '', marks = '', tray = '<div class="trm-tray">';
+  it.B.forEach(function (p, i) {
+    var id = 'b' + i, cls, html;
+    tray += '<div class="trm-slot" style="width:' + (g.ps + 8) + 'px;height:' + (g.ps + 8) + 'px">';
+    if (!p.at) tray += trmBtn(id, ' trm-el' + (st.ask && it.touch === id ? ' sel' : ''), trmElSvg(p.cur, g.ps), '', !st.ask, 'Part ' + (i + 1));
+    tray += '</div>';
+    if (p.at) {
+      cls = st.won ? '' : p.lock ? ' ok' : st.wrong && !trmPartOk(p) ? ' bad' : st.ask && it.touch === id ? ' sel' : '';
+      html = trmPartHtml(it, p, i, cls, !st.ask || p.lock);
+      if (p.at.k === 'arrow') inner += html; else marks += html;   // the marks over the arrow, to be touched
+    }
+  });
+  return trmRow(it) + trmBig(it, st, inner + marks) + tray + '</div>';
+}
+function trmHtml(it, stage, fresh) {
+  var st = trmState(it, stage), k = it.g.kind, body;
+  trmSize(it);
+  body = k === 'mtiles' ? trmTilesHtml(it, st) : k === 'mopts' ? trmMoptsHtml(it, st) : k === 'cnum' ? trmCnumHtml(it, st) : k === 'fopts' ? trmFoptsHtml(it, st) : trmFbuildHtml(it, st);
+  return '<div class="gm gm-trm ' + k + (st.ask ? '' : ' over') + '">' + body + '</div>';
+}
+/* a tap: on a piece in its place a letter turns (left-right in a mirror, upside down in water), an arrow turns 45°, a mark turns
+   black or white; on a piece in the figure it goes back to its place; on an option it is chosen */
+function trmPaint(it, from, fn) {
+  var before = gRects(), was = gReady(it);
+  if (from) before[from.tk] = from.r;
+  fn(); S.ckRise = !was && gReady(it); repaint(); S.ckRise = false; gFly(before);
+}
+ACTIONS.gtm = function (el) {
+  var it = gIt(), id = el.getAttribute('data-id') || '', n = parseInt(id.slice(1), 10), k, t, p, anim = '';
+  if (!it || it.g.t !== 'trm' || Date.now() - gDragEnd < 400 || el.getAttribute('aria-disabled') === 'true') return;
+  k = it.g.kind; sense('select');
+  if (id.charAt(0) === 'o') { trmPaint(it, null, function () { if (it.at === n) it.at = -1; it.touch = id; }); return; }
+  if (id.charAt(0) === 't') {
+    t = it.T[n];
+    if (!t || t.lock) return;
+    trmPaint(it, null, function () { if (t.at >= 0) t.at = -1; else { t.f = t.f === 'n' ? it.g.FL : 'n'; anim = it.g.FL === 'v' ? 'flipv' : 'fliph'; } it.touch = id; });
+  } else if (id.charAt(0) === 'b' && k === 'fbuild') {
+    p = it.B[n];
+    if (!p || p.lock) return;
+    trmPaint(it, null, function () {
+      if (p.at) p.at = null;
+      else if (p.cur.k === 'arrow') { p.cur.a = TRM_FFE.mod(p.cur.a + 45, 360); anim = 'turn'; }
+      else if (p.cur.k !== 'dot') p.cur.f = p.cur.f ? 0 : 1;           // (a dot is always black)
+      it.touch = id;
+    });
+  }
+  if (anim && !calmMotion() && (el = elScreens.querySelector('.gm-trm .trm-tray .trm-pc[data-id="' + id + '"]'))) el.classList.add(anim);
+};
+ACTIONS.gtmth = function (el) {                       // a kept shape tapped: it lights up again on the figure
+  var it = gIt(), j = parseInt(el.getAttribute('data-k'), 10);
+  if (!it || it.g.t !== 'trm' || !it.found || !it.found[j]) return;
+  trmFlash(it, j, false);
+};
+/* the corners of a counting figure: two (a square, a rectangle: opposite corners) or three (a triangle) make a shape */
+function trmLater(it, fn, ms) {
+  setTimeout(function () {
+    if (!S || S.done || S.items[S.i] !== it || !stack.length || top().s !== 'practice') return;
+    fn();
+    if (!tDrag) repaint();
+  }, ms);
+}
+function trmFlash(it, j, again) {
+  var n = (it.flash ? it.flash.n : 0) + 1;
+  it.flash = { j: j, again: again, n: n }; repaint();
+  trmLater(it, function () { if (it.flash && it.flash.n === n) it.flash = null; }, 1400);
+}
+function trmCorner(it, i) {
+  var g = it.g, l = g.l, need = l.shape === 'tri' ? 3 : 2, at = it.csel.indexOf(i), hit, tried, key, j;
+  if (at >= 0) { it.csel.splice(at, 1); repaint(); return; }
+  it.csel.push(i); it.cbad = null; buzz(4);
+  if (it.csel.length < need) { repaint(); return; }
+  hit = TRM_CFG.named(g.F, l.shape, it.csel); tried = it.csel; it.csel = [];
+  if (!hit) {                                         // not a shape: the corners just tried are ringed yellow a moment
+    buzz(14); it.cbad = tried; repaint();
+    trmLater(it, function () { if (it.cbad === tried) it.cbad = null; }, 700); return;
+  }
+  key = TRM_CFG.key(hit);
+  for (j = 0; j < it.found.length; j++) if (it.found[j].key === key) { buzz(14); trmFlash(it, j, true); return; }
+  it.found.push({ key: key, pts: hit, col: TR_COL[it.found.length % TR_COL.length] }); buzz(8); sense('select');
+  trmFlash(it, it.found.length - 1, false);
+}
+/* a drag: the piece follows the finger (a little above it, under a thumb) and is let go over the figure */
+var tDrag = null;
+function trmDown(ev) {
+  var it, el, b, r, x, y, F, sc, best = -1, bd = 1e9;
+  if (!ev.target || !ev.target.closest) return false;
+  it = gIt();
+  if (!it || it.g.t !== 'trm') return false;
+  if (it.g.kind === 'cnum' && (b = ev.target.closest('.gm-trm .trm-board'))) {   // a tap on the counting figure: the nearest corner
+    r = zR(b); F = it.g.F; sc = it.g.sc; x = (zP(ev.clientX) - r.left) / sc; y = (zP(ev.clientY) - r.top) / sc;
+    F.pts.forEach(function (p, i) { var d = (p[0] - x) * (p[0] - x) + (p[1] - y) * (p[1] - y); if (d < bd) { bd = d; best = i; } });
+    if (ev.cancelable) ev.preventDefault();
+    if (best >= 0 && Math.sqrt(bd) * sc <= 24) trmCorner(it, best);
+    return true;
+  }
+  el = ev.target.closest('.gm-trm .trm-pc');
+  if (!el || el.getAttribute('aria-disabled') === 'true' || (ev.pointerType === 'mouse' && ev.button !== 0)) return false;
+  r = zR(el); x = zP(ev.clientX); y = zP(ev.clientY);
+  tDrag = { el: el, id: el.getAttribute('data-id'), x0: x, y0: y, ox: x - r.left, oy: y - r.top, w: r.width, h: r.height, pid: ev.pointerId, on: false, lift: ev.pointerType === 'touch' ? 28 : 0 };
+  return true;
+}
+function trmMove(ev) {
+  var d = tDrag, it, x, y, gm, gr;
+  if (!d || ev.pointerId !== d.pid) return;
+  x = zP(ev.clientX); y = zP(ev.clientY);
+  if (!d.on) {
+    if ((x - d.x0) * (x - d.x0) + (y - d.y0) * (y - d.y0) < 49) return;
+    it = gIt(); gm = elScreens.querySelector('.gm-trm');
+    if (!it || !gm || !d.el.isConnected) { tDrag = null; return; }
+    d.on = true; d.it = it; d.gm = gm;
+    d.fl = d.el.cloneNode(true); d.fl.removeAttribute('data-tk'); d.fl.removeAttribute('data-act'); d.fl.removeAttribute('style');
+    d.fl.className = d.el.className.replace(/ (sel|bad|ok|in)\b/g, '') + ' sel trm-float';
+    d.fl.style.width = d.w + 'px'; d.fl.style.height = d.h + 'px';
+    gm.appendChild(d.fl); d.el.style.visibility = 'hidden';
+    try { d.el.setPointerCapture(d.pid); } catch (e) { /* */ }
+    buzz(4);
+  }
+  if (ev.cancelable) ev.preventDefault();
+  gr = zR(d.gm); d.L = x - d.ox; d.T = y - d.oy - d.lift;
+  d.fl.style.transform = 'translate(' + (d.L - gr.left) + 'px,' + (d.T - gr.top) + 'px)';
+}
+function trmOver(sel, x, y, pad) {
+  var e = elScreens.querySelector('.gm-trm ' + sel), r;
+  if (!e) return null;
+  r = zR(e);
+  return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad ? r : null;
+}
+function trmUp(ev) {
+  var d = tDrag, it, g, id, n, cx, cy, from, r, t, p, o, i, to, px, py, best, bd;
+  if (!d || ev.pointerId !== d.pid) return;
+  tDrag = null;
+  if (!d.on) return;                                  // a tap: the click does the rest
+  gDragEnd = Date.now();
+  it = gIt();
+  from = d.fl && d.fl.parentNode ? { tk: 'm' + d.id, r: zR(d.fl) } : null;
+  if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl);
+  d.el.style.visibility = '';
+  if (!it || it !== d.it || ev.type === 'pointercancel') { repaint(); return; }
+  g = it.g; id = d.id; n = parseInt(id.slice(1), 10); cx = d.L + d.w / 2; cy = d.T + d.h / 2;
+  if (id.charAt(0) === 'o') {                         // an option: onto the figure, or back to its place
+    r = trmOver('.trm-drop', cx, cy, 24);
+    if (r) { sense('select'); buzz(10); }
+    trmPaint(it, from, function () { if (r) it.at = n; else if (it.at === n) it.at = -1; it.touch = r ? '' : id; });
+    return;
+  }
+  if (id.charAt(0) === 't') {                         // a letter: onto its place in the image (a letter there changes place with it)
+    t = it.T[n]; r = trmOver('.trm-zone', cx, cy, g.s * 0.8);
+    if (r) { to = Math.max(0, Math.min(it.T.length - 1, Math.floor((cx - r.left) / g.s))); o = it.T.filter(function (q) { return q !== t && q.at === to; })[0]; if (o && o.lock) r = null; }
+    if (r) { sense('select'); buzz(10); }
+    trmPaint(it, from, function () { if (r) { if (o) o.at = t.at; t.at = to; it.touch = ''; } else { t.at = -1; it.touch = id; } });
+    return;
+  }
+  p = it.B[n]; r = trmOver('.trm-big', cx, cy, 12);   // a part: into the large box (a mark on the place nearest to where it is let go)
+  if (r && p.cur.k !== 'arrow') {
+    px = (cx - r.left) / (r.right - r.left) * 104 - 2; py = (cy - r.top) / (r.bottom - r.top) * 104 - 2; best = 0; bd = 1e9;
+    TRM_FFE.POS.forEach(function (q, j) { var dd = (q[0] - px) * (q[0] - px) + (q[1] - py) * (q[1] - py); if (dd < bd) { bd = dd; best = j; } });
+    for (i = 0; i < it.B.length; i++) if (it.B[i] !== p && it.B[i].at && it.B[i].at.k !== 'arrow' && it.B[i].at.p === best && it.B[i].lock) r = null;
+  }
+  if (r) { sense('select'); buzz(10); }
+  trmPaint(it, from, function () {
+    if (!r) { p.at = null; it.touch = id; return; }
+    if (p.cur.k === 'arrow') p.at = { k: 'arrow', a: p.cur.a };
+    else {
+      it.B.forEach(function (q) { if (q !== p && q.at && q.at.k !== 'arrow' && q.at.p === best) q.at = null; });   // one mark a place
+      p.at = { k: p.cur.k, f: p.cur.f, p: best };
+    }
+    it.touch = '';
+  });
+}
+/* the checks drive a level from here (a browser run by a test only: navigator.webdriver) */
+if (navigator.webdriver) window.__iopetTrm = {
+  item: function () { var it = S && S.train && S.items[S.i]; return it && it.g.t === 'trm' ? { kind: it.g.kind, n: it.g.n, ans: it.g.l.ans, stage: qStage(it), ready: gReady(it), count: S.items.length, i: S.i } : null; },
+  board: function () {   /* a counting figure: where each corner is now, and the corners of every shape */
+    var it = S.items[S.i], g = it.g, b = elScreens.querySelector('.gm-trm .trm-board').getBoundingClientRect();
+    return { top: b.top, pts: g.F.pts.map(function (p) { return [b.left + p[0] * g.sc, b.top + p[1] * g.sc]; }), all: TRM_CFG.shapes(g.F, g.l.shape).map(function (s) { return s.length === 3 ? s : [s[0], s[2]]; }), found: it.found.length };
+  },
+  plan: function () {   /* the moves that build the answer: which piece, how many taps, where to let it go */
+    var it = S.items[S.i], g = it.g, out = [], z, b, s;
+    if (g.kind === 'mtiles') {
+      z = elScreens.querySelector('.gm-trm .trm-zone').getBoundingClientRect(); s = g.s;
+      g.img.t.split('').forEach(function (ch, i) {
+        var j, t;
+        for (j = 0; j < it.T.length; j++) if (it.T[j].ch === ch && !it.T[j].lock && out.every(function (o) { return o.id !== 't' + j; })) break;
+        t = it.T[j]; if (!t || t.lock) return;
+        out.push({ id: 't' + j, taps: TRM_MIE.look(t.ch, t.f) === TRM_MIE.look(t.ch, g.FL) ? 0 : 1, x: z.left + i * s + s / 2, y: z.top + s * 0.65 });
+      });
+    } else if (g.kind === 'fbuild') {
+      b = elScreens.querySelector('.gm-trm .trm-big').getBoundingClientRect();
+      it.B.forEach(function (p, i) {
+        var q = p.goal.k === 'arrow' ? [50, 50] : TRM_FFE.POS[p.goal.p];
+        if (p.lock) return;
+        out.push({ id: 'b' + i, taps: p.goal.k === 'arrow' ? ((p.goal.a - p.cur.a) / 45 + 8) % 8 : (p.goal.k !== 'dot' && p.goal.f !== p.cur.f ? 1 : 0), x: b.left + (q[0] + 2) / 104 * b.width, y: b.top + (q[1] + 2) / 104 * b.height });
+      });
+    }
+    return out;
+  },
+  fig: function () { var f = elScreens.querySelector('.gm-trm .trm-drop').getBoundingClientRect(); return { x: f.left + f.width / 2, y: f.top + f.height / 2 }; },
+  count: function (ch) { return user ? trCount(user, ch) : -1; }
+};
 /* ── THE CHAPTER PAGE (3.9.0): what the chapter is worth in the exam, its three steps, and one button for the step that is due ── */
 ACTIONS.chapter = function (el) {
   var ch = el.getAttribute('data-ch') || '', plan = planOf(courseOf(user)), c = plan && /^[a-z0-9]{1,8}$/.test(ch) ? byId(plan.chapters, ch) : null;
@@ -10857,6 +10934,7 @@ function gStart(it, t) {
 function gReady(it) {                                 // Check can be pressed
   var g = it.g;
   if (g.t === 'fit') return fitReady(it);
+  if (g.t === 'trm') return trmReady(it);
   if (g.t === 'num') return /\d/.test(it.typed);
   if (g.t === 'order') return !!it.moved;             // (the first order is never the right one: one move at least)
   return it.slots.every(function (x) { return x >= 0; });
@@ -10864,6 +10942,7 @@ function gReady(it) {                                 // Check can be pressed
 function gAnswer(it) {                                // → [the option it is (-2: none of them), the answer as text]
   var g = it.g, q = it.q, txt, k;
   if (g.t === 'fit') return fitAnswer(it);
+  if (g.t === 'trm') return trmAnswer(it);
   if (g.t === 'num') { txt = it.typed.replace(/\.$/, ''); for (k = 0; k < 4; k++) if (Number(q.o[k]) === Number(txt)) return [k, txt]; return [-2, txt]; }
   if (g.t === 'order') { txt = it.at.map(function (x) { return x + 1; }).join(', '); for (k = 0; k < 4; k++) if (g.opts[k].join(', ') === txt) return [k, txt]; return [-2, txt]; }
   txt = it.slots.map(function (x) { return g.tiles[x]; }).join('');
@@ -10880,6 +10959,7 @@ function gNext(it) { for (var k = 0; k < it.slots.length; k++) if (it.slots[k] <
 function gRetry(it) {
   var g = it.g, k;
   if (g.t === 'fit') { fitRetry(it); return; }
+  if (g.t === 'trm') { trmRetry(it); return; }
   if (g.t === 'num') { it.was = it.typed; it.typed = ''; return; }
   for (k = 0; k < g.n; k++) { if (gRight(it, k)) it.lock[k] = true; else if (g.t === 'spell') it.slots[k] = -1; }
   it.moved = false; it.lift = -1;
@@ -10889,6 +10969,7 @@ function gSolve(it) {
   var g = it.g, used = {}, out = [], k, j;
   it.fixed = true;
   if (g.t === 'fit') { fitSolve(it); return; }
+  if (g.t === 'trm') { trmSolve(it); return; }
   if (g.t === 'num') return;
   if (g.t === 'order') { it.at = g.ans.slice(); it.lift = -1; return; }
   for (k = 0; k < g.n; k++) { if (gRight(it, k)) { out[k] = it.slots[k]; used[it.slots[k]] = 1; } else out[k] = -1; }
@@ -10945,6 +11026,7 @@ function gameHtml(it, stage, fresh) {
     return gRight(it, k) ? ' ok' : ' bad' + (fresh ? ' shake' : '');
   }
   if (g.t === 'fit') return fitHtml(it, stage, fresh);
+  if (g.t === 'trm') return trmHtml(it, stage, fresh);
   function mark(c) { return / bad/.test(c) ? '<span class="opt-mk" aria-hidden="true">' + li('wrong', 14) + '</span>' : ''; }
   if (g.t === 'num') return gNumHtml(it, stage, fresh, ask, ok, shown, glow);
   if (g.t === 'order') {
@@ -11048,6 +11130,7 @@ var gDrag = null, gDragEnd = 0;
 function gDown(ev) {
   var el = ev.target && ev.target.closest ? ev.target.closest('.gm-card') : null, it;
   if (fitDown(ev)) return;                            // 3.211.0 a Training piece
+  if (trmDown(ev)) return;                            // 3.212.0 a piece (or a corner) of the other figure chapters' Training
   if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true' || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
   it = gIt();
   if (!it || it.g.t !== 'order') return;
@@ -11056,6 +11139,7 @@ function gDown(ev) {
 function gMove(ev) {
   var d = gDrag, dy, over = -1, cards, i, r, it;
   if (fDrag) { fitMove(ev); return; }
+  if (tDrag) { trmMove(ev); return; }
   if (!d || ev.pointerId !== d.id) return;
   dy = zP(ev.clientY) - d.y;
   if (!d.on) {
@@ -11083,6 +11167,7 @@ function gMove(ev) {
 function gUp(ev) {
   var d = gDrag, it, an;
   if (fDrag) { fitUp(ev); return; }
+  if (tDrag) { trmUp(ev); return; }
   if (!d || ev.pointerId !== d.id) return;
   gDrag = null;
   if (!d.on) return;                                  // a tap: the click does the rest
