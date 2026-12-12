@@ -687,7 +687,7 @@ const server = http.createServer((req, res) => {
         const mid = sel => page.evaluate(sel => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, sel);
         const tap = async sel => { const a = await mid(sel); if (!a) throw new Error('nothing to tap at ' + sel); await page.mouse.click(a.x, a.y); await page.waitForTimeout(450); };
         const item = () => page.evaluate(() => window.__iopetTrm.item());
-        const press = async n => { try { await page.locator('.q-dock .btn-check:not([disabled])').first().waitFor({ state: 'visible', timeout: 3000 }); } catch (e) { throw new Error(n + ': Check did not wake for a full answer'); } await click('.q-dock .btn-check', 700); };
+        const press = async n => { try { await page.locator('.q-dock .btn-check:not([disabled])').first().waitFor({ state: 'visible', timeout: 3000 }); } catch (e) { throw new Error(n + ': Check did not wake for a full answer; ' + (await page.evaluate(() => window.__iopetTrm.state()))); } await click('.q-dock .btn-check', 700); };
         const won = async n => { if (!(await page.locator('.gm-trm .trm-mfig.won, .gm-trm .trm-cbox.won, .gm-trm .trm-big.won').count())) throw new Error(n + ': no green figure'); };
         const pickDrag = async (k, touch, n) => { const g = await mid('.gm-trm .trm-pool .trm-home:nth-child(' + (k + 1) + ') .trm-pc'); if (!g) throw new Error(n + ': option ' + (k + 1) + ' is not in its place'); await drag(g, await page.evaluate(() => window.__iopetTrm.fig()), touch); };
         const build = async (n, touchFirst) => {
@@ -696,10 +696,12 @@ const server = http.createServer((req, res) => {
             const sel = '.gm-trm .trm-tray .trm-pc[data-id="' + st.id + '"]';
             for (let t = 0; t < st.taps; t++) await tap(sel);
             const g = await mid(sel); if (!g) throw new Error(n + ': piece ' + st.id + ' is not in its place');
+            await page.evaluate(m => window.__trLog.push(m), 'plan ' + st.id + ' from ' + Math.round(g.x) + ',' + Math.round(g.y) + ' to ' + Math.round(st.x) + ',' + Math.round(st.y));
             await drag(g, st, touchFirst && st === plan[0]);
             if (await page.locator('.gm-trm .trm-tray .trm-pc[data-id="' + st.id + '"]').count()) throw new Error(n + ': piece ' + st.id + ' did not go into the figure (' + (touchFirst && st === plan[0] ? 'a touch drag' : 'a mouse drag') + ')');
           }
         };
+        await page.evaluate(() => { window.__trLog = []; });
         for (const ch of ['mi', 'cf', 'fs', 'fa']) {
           await page.evaluate(ch => window.__iopetOpenTrain(ch), ch); await page.waitForTimeout(900);
           if (!(await page.locator('.page.qz .q-dots').count()) || !(await page.locator('.page.qz .gm-trm').count())) throw new Error(ch + ': Training did not open as a set of the quiz');
