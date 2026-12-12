@@ -6122,7 +6122,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.217.0',
+  VERSION: '3.218.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9186,7 +9186,38 @@ var LEARN = { cl: { items: [
   { id: 'lncl12', q: 'इनमें से कौन-सा अक्षर-समूह बाकी तीन से अलग है?', o: ['AB', 'CD', 'EF', 'GJ'], a: 3, x: 'AB, CD, EF में अक्षर लगातार हैं। <b>GJ</b> में H, I छूट गए।' },
   { id: 'lncl13', q: 'इनमें से कौन-सा अक्षर-समूह बाकी तीन से अलग है?', o: ['ACE', 'BDF', 'CEG', 'DEF'], a: 3, x: 'ACE, BDF, CEG में एक-एक अक्षर छोड़ा है (+2)। <b>DEF</b> लगातार है (+1)।' },
   { id: 'lncl14', q: 'इनमें से कौन-सा अक्षर-समूह बाकी तीन से अलग है?', o: ['AZ', 'BY', 'CX', 'DV'], a: 3, x: 'AZ, BY, CX विपरीत जोड़े हैं (स्थानों का योग 27)। D का विपरीत W है, इसलिए <b>DV</b> अलग है।' },
-  { id: 'lncl15', q: 'इनमें से कौन-सा अक्षर बाकी तीन से अलग है?', o: ['B', 'D', 'F', 'I'], a: 3, x: 'B(2), D(4), F(6) सम स्थान पर हैं। <b>I</b> का स्थान 9 है, विषम।' }
+  { id: 'lncl15', q: 'इनमें से कौन-सा अक्षर बाकी तीन से अलग है?', o: ['B', 'D', 'F', 'I'], a: 3, x: 'B(2), D(4), F(6) सम स्थान पर हैं। <b>I</b> का स्थान 9 है, विषम।' },
+  { card: { t: 'जोड़ों का गुण', b: 'कभी चार <b>जोड़े</b> दिए होते हैं। हर जोड़े में दो चीज़ों के बीच एक <b>रिश्ता</b> होता है। तीन जोड़ों में रिश्ता एक-सा होता है, एक में अलग।<br><br><b>तरीका:</b> 1. पहले जोड़े को एक वाक्य में बोलो: "गाय का बच्चा बछड़ा है।" 2. यही वाक्य बाकी जोड़ों पर लगाओ। 3. जिस पर वाक्य ठीक न बैठे, वही बेमेल है।<br><br><b>उदाहरण:</b> गाय : बछड़ा, बकरी : मेमना, कुत्ता : पिल्ला, शेर : पिंजरा। पहले तीन में "का बच्चा" है; शेर का बच्चा पिंजरा नहीं, इसलिए <b>शेर : पिंजरा</b> बेमेल है।', fig: '<svg viewBox="0 0 200 64" width="200" height="64" font-size="22" font-weight="700" text-anchor="middle" fill="currentColor"><text x="50" y="42">गाय : बछड़ा</text><text x="150" y="42" fill="var(--primary)">शेर : ?</text></svg>' } },
+  { id: 'lncl16', q: 'इनमें से कौन-सा जोड़ा बाकी तीन से अलग है?', o: ['गाय : बछड़ा', 'बकरी : मेमना', 'कुत्ता : पिल्ला', 'शेर : पिंजरा'], a: 3, x: 'पहले तीन में दूसरा पहले का बच्चा है। <b>शेर : पिंजरा</b> में यह रिश्ता नहीं।' },
+  { id: 'lncl17', q: 'इनमें से कौन-सा जोड़ा बाकी तीन से अलग है?', o: ['पटना : बिहार', 'कानपुर : उत्तर प्रदेश', 'भोपाल : मध्य प्रदेश', 'जयपुर : राजस्थान'], a: 1, x: 'पटना, भोपाल, जयपुर अपने राज्य की राजधानी हैं। <b>कानपुर</b> राजधानी नहीं; उत्तर प्रदेश की राजधानी लखनऊ है।' },
+  { id: 'lncl18', q: 'इनमें से कौन-सा जोड़ा बाकी तीन से अलग है?', o: ['आँख : देखना', 'कान : सुनना', 'हाथ : दौड़ना', 'नाक : सूँघना'], a: 2, x: 'आँख से देखते, कान से सुनते, नाक से सूँघते हैं। <b>हाथ</b> से दौड़ते नहीं, दौड़ते पैर से हैं।' },
+  { id: 'lncl19', q: 'इनमें से कौन-सा जोड़ा बाकी तीन से अलग है?', o: ['कलम : लिखना', 'किताब : खाना', 'चाकू : काटना', 'झाड़ू : सफ़ाई'], a: 1, x: 'कलम, चाकू, झाड़ू से वही काम होता है जो साथ लिखा है। <b>किताब</b> खाने की चीज़ नहीं, पढ़ने की है।' },
+  { id: 'lncl20', q: 'इनमें से कौन-सा जोड़ा बाकी तीन से अलग है?', o: ['3 : 9', '4 : 12', '6 : 36', '7 : 49'], a: 1, x: '3² = 9, 6² = 36, 7² = 49। <b>4 : 12</b> में 4² = 16 होना चाहिए था।' }
+] }, se: { items: [
+  { card: { t: 'शृंखला क्या है?', b: '<b>शृंखला</b> संख्याओं की एक कतार है जो एक <b>नियम</b> से बनती है। नियम मिल जाए तो अगली संख्या अपने-आप मिल जाती है।<br><br>सबसे आसान नियम: <b>हर बार उतना ही जोड़ो या घटाओ</b>।<br><br><b>तरीका:</b> 1. पास-पास की दो संख्याओं का <b>अंतर</b> निकालो (दूसरी − पहली)। 2. सब अंतर एक-से हों, तो आख़िरी संख्या में वही अंतर जोड़ दो।<br><br><b>उदाहरण:</b> 2, 4, 6, 8, ? — अंतर 2, 2, 2। इसलिए 8 + 2 = <b>10</b>।', fig: '<svg viewBox="0 0 200 64" width="200" height="64" font-size="22" font-weight="700" text-anchor="middle" fill="currentColor"><text x="20" y="42">2</text><text x="60" y="42">4</text><text x="100" y="42">6</text><text x="140" y="42">8</text><text x="180" y="42" fill="var(--primary)">?</text></svg>' } },
+  { id: 'lnse01', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>2, 4, 6, 8, ?</b>', o: ['9', '10', '12', '14'], a: 1, x: 'हर बार 2 जुड़ता है: 8 + 2 = <b>10</b>।' },
+  { id: 'lnse02', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>5, 10, 15, 20, ?</b>', o: ['22', '24', '25', '30'], a: 2, x: 'हर बार 5 जुड़ता है: 20 + 5 = <b>25</b>।' },
+  { id: 'lnse03', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>3, 7, 11, 15, ?</b>', o: ['19', '18', '17', '20'], a: 0, x: 'हर बार 4 जुड़ता है: 15 + 4 = <b>19</b>।' },
+  { id: 'lnse04', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>20, 17, 14, 11, ?</b>', o: ['9', '10', '7', '8'], a: 3, x: 'हर बार 3 घटता है: 11 − 3 = <b>8</b>।' },
+  { id: 'lnse05', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>1, 4, 7, 10, ?</b>', o: ['12', '13', '14', '11'], a: 1, x: 'हर बार 3 जुड़ता है: 10 + 3 = <b>13</b>।' },
+  { card: { t: 'गुणा वाली शृंखला', b: 'अगर अंतर एक-से न हों और संख्याएँ बहुत तेज़ी से बढ़ें या घटें, तो नियम शायद <b>गुणा या भाग</b> है।<br><br><b>तरीका:</b> दूसरी संख्या को पहली से भाग दो। जो मिले (जैसे 2 या 3), देखो कि हर बार वही है या नहीं। फिर आख़िरी संख्या को उससे गुणा (या भाग) करो।<br><br><b>उदाहरण:</b> 2, 4, 8, 16, ? — हर बार × 2। इसलिए 16 × 2 = <b>32</b>।<br><br>घटती हुई: 64, 32, 16, 8, ? — हर बार ÷ 2, यानी <b>4</b>।', fig: '<svg viewBox="0 0 200 64" width="200" height="64" font-size="22" font-weight="700" text-anchor="middle" fill="currentColor"><text x="20" y="42">2</text><text x="60" y="42">4</text><text x="100" y="42">8</text><text x="140" y="42">16</text><text x="180" y="42" fill="var(--primary)">?</text></svg>' } },
+  { id: 'lnse06', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>2, 4, 8, 16, ?</b>', o: ['24', '30', '32', '20'], a: 2, x: 'हर बार × 2: 16 × 2 = <b>32</b>।' },
+  { id: 'lnse07', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>3, 9, 27, ?</b>', o: ['81', '54', '36', '45'], a: 0, x: 'हर बार × 3: 27 × 3 = <b>81</b>।' },
+  { id: 'lnse08', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>1, 5, 25, ?</b>', o: ['50', '100', '75', '125'], a: 3, x: 'हर बार × 5: 25 × 5 = <b>125</b>।' },
+  { id: 'lnse09', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>64, 32, 16, 8, ?</b>', o: ['6', '4', '2', '0'], a: 1, x: 'हर बार ÷ 2: 8 ÷ 2 = <b>4</b>।' },
+  { id: 'lnse10', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>5, 10, 20, 40, ?</b>', o: ['60', '45', '80', '50'], a: 2, x: 'हर बार × 2: 40 × 2 = <b>80</b>।' },
+  { card: { t: 'बढ़ता हुआ अंतर', b: 'कभी अंतर एक-से नहीं होते, पर <b>अंतर खुद एक नियम से बढ़ते हैं</b>।<br><br><b>तरीका:</b> 1. अंतर नीचे लिखो। 2. अब अंतरों में नियम ढूँढो: 1, 2, 3, 4 … या 2, 4, 6, 8 …। 3. अगला अंतर निकालकर आख़िरी संख्या में जोड़ो।<br><br><b>उदाहरण:</b> 1, 2, 4, 7, 11, ? — अंतर 1, 2, 3, 4। अगला अंतर 5, इसलिए 11 + 5 = <b>16</b>।', fig: '<svg viewBox="0 0 200 64" width="200" height="64" font-size="22" font-weight="700" text-anchor="middle" fill="currentColor"><text x="17" y="42">1</text><text x="50" y="42">2</text><text x="83" y="42">4</text><text x="117" y="42">7</text><text x="150" y="42">11</text><text x="183" y="42" fill="var(--primary)">?</text></svg>' } },
+  { id: 'lnse11', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>1, 2, 4, 7, 11, ?</b>', o: ['14', '15', '16', '17'], a: 2, x: 'अंतर 1, 2, 3, 4; अगला 5: 11 + 5 = <b>16</b>।' },
+  { id: 'lnse12', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>2, 5, 9, 14, ?</b>', o: ['20', '19', '18', '21'], a: 0, x: 'अंतर 3, 4, 5; अगला 6: 14 + 6 = <b>20</b>।' },
+  { id: 'lnse13', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>1, 3, 6, 10, ?</b>', o: ['14', '16', '13', '15'], a: 3, x: 'अंतर 2, 3, 4; अगला 5: 10 + 5 = <b>15</b>।' },
+  { id: 'lnse14', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>10, 11, 13, 16, ?</b>', o: ['19', '20', '21', '18'], a: 1, x: 'अंतर 1, 2, 3; अगला 4: 16 + 4 = <b>20</b>।' },
+  { id: 'lnse15', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>2, 6, 12, 20, ?</b>', o: ['28', '32', '30', '26'], a: 2, x: 'अंतर 4, 6, 8; अगला 10: 20 + 10 = <b>30</b>।' },
+  { card: { t: 'वर्ग और घन', b: 'कुछ शृंखलाएँ जानी-पहचानी संख्याओं से बनती हैं, इन्हें याद रखो:<br><br><b>वर्ग:</b> 1, 4, 9, 16, 25, 36, 49 (1 × 1, 2 × 2, 3 × 3 …)<br><b>घन:</b> 1, 8, 27, 64, 125 (1 × 1 × 1, 2 × 2 × 2 …)<br><br>कभी वर्ग में 1 जोड़ा या घटाया होता है: 2, 5, 10, 17 = 1 + 1, 4 + 1, 9 + 1, 16 + 1।<br><br><b>तरीका:</b> संख्याएँ देखकर पूछो: क्या ये वर्ग या घन के पास हैं?', fig: '<svg viewBox="0 0 200 64" width="200" height="64" font-size="22" font-weight="700" text-anchor="middle" fill="currentColor"><text x="20" y="42">1</text><text x="60" y="42">4</text><text x="100" y="42">9</text><text x="140" y="42">16</text><text x="180" y="42" fill="var(--primary)">?</text></svg>' } },
+  { id: 'lnse16', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>1, 4, 9, 16, ?</b>', o: ['20', '25', '24', '36'], a: 1, x: '1², 2², 3², 4²; अगला 5² = <b>25</b>।' },
+  { id: 'lnse17', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>4, 9, 16, 25, ?</b>', o: ['36', '30', '35', '49'], a: 0, x: '2², 3², 4², 5²; अगला 6² = <b>36</b>।' },
+  { id: 'lnse18', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>1, 8, 27, ?</b>', o: ['54', '36', '81', '64'], a: 3, x: '1³, 2³, 3³; अगला 4³ = <b>64</b>।' },
+  { id: 'lnse19', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>2, 5, 10, 17, ?</b>', o: ['24', '25', '26', '27'], a: 2, x: '1² + 1, 2² + 1, 3² + 1, 4² + 1; अगला 5² + 1 = <b>26</b>।' },
+  { id: 'lnse20', q: 'शृंखला में ? के स्थान पर कौन-सी संख्या आएगी? <b>0, 3, 8, 15, ?</b>', o: ['24', '22', '23', '20'], a: 0, x: '1² − 1, 2² − 1, 3² − 1, 4² − 1; अगला 5² − 1 = <b>24</b>।' }
 ] } };
 function lnStart(ch) {
   var u = user, m1;
@@ -9222,9 +9253,12 @@ function qBackTo() {
   for (k = 0; k <= S.i; k++) if (!S.items[k].card) n++;
   return 'Back to question ' + n;
 }
-function lnRow(c) {
-  return '<button type="button" role="listitem" class="mp-n now" data-act="learn" data-ch="' + esc(c.id) + '" aria-label="Basics">' +
-    '<span class="mp-dot">' + li('book', 22) + '</span><span class="mp-b"><span class="mp-t">Basics</span></span></button>';
+/* 3.218.0 (the owner, 12 Dec 2026) the step is "Learning"; once done its point is a tick, as a passed Mark's (and it can be read again) */
+function lnDone(u, ch) { return !!(u && u.flags['ln' + ch]); }
+function lnRow(u, c) {
+  var ok = lnDone(u, c.id);
+  return '<button type="button" role="listitem" class="mp-n ' + (ok ? 'done' : 'now') + '" data-act="learn" data-ch="' + esc(c.id) + '" aria-label="Learning' + (ok ? ', done' : '') + '">' +
+    '<span class="mp-dot">' + (ok ? li('check', 22) : li('book', 22)) + '</span><span class="mp-b"><span class="mp-t">Learning</span></span></button>';
 }
 /* the Training row of a chapter page, between Mark 1 and Mark 2 */
 function trRow(u, mine, c, due) {
@@ -10329,7 +10363,7 @@ SCREENS.chapter = function (p) {
     '<div class="chp-name" lang="hi" role="heading" aria-level="1">' + esc(c.hi) + '</div>' +
     (w || c.why ? '<div class="chp-why">' + (w ? w.charAt(0).toUpperCase() + w.slice(1) : esc(c.why)) + '</div>' : '') + '</div>';
   html += '<div class="mp" role="list">';
-  if (has(LEARN, c.id)) html += lnRow(c);   // 3.212.0 Step 1, Basics, before Mark 1
+  if (has(LEARN, c.id)) html += lnRow(u, c);   // 3.212.0 Step 1, Learning (3.218.0), before Mark 1
   marks.forEach(function (m) {
     /* 3.31.0 a Mark is its point and its name, as a lesson in Brilliant: the point says its number, passed (tick) or locked (lock);
        the bar shows the way to its pass. The words that said the same again (questions, minutes, pass mark, "Passed", the badge)
@@ -12663,7 +12697,7 @@ ACTIONS.next = function () {
   if (!it || qStage(it) !== 'done') return;
   if (S.i < S.items.length - 1) { qTurn(function () { S.i++; qTurnIn = true; paint(); }); }
   else if (S.train) trEnd();
-  else if (S.learn) { quitNow(); sense('complete'); }   // 3.212.0 Basics done: back to the chapter
+  else if (S.learn) { if (user && !user.flags['ln' + S.learn]) { user.flags['ln' + S.learn] = 1; save(); } quitNow(); sense('complete'); }   // 3.212.0 Learning done: back to the chapter, its tick kept (3.218.0)
   else {
     finishSession(); stack[stack.length - 1] = { s: 'summary' }; paint();
     S.skPending = liveStreak(user) > S.streak0;      // 3.13.0 the first set of the day: the streak moment
