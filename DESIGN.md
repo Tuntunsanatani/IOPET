@@ -1477,7 +1477,7 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
   target, frame, pieces, decoys allowed), `pick`/`hole` (N, given, hole, four option pieces, ans) or `pick`/`join` (two or three
   pieces, four option figures, ans). The engine `TRE` (turns, placing, an exact-cover solver) and the game do the rest; the row,
   the button and the checks follow.
-- **Four more chapters (3.210.0; in the quiz 3.220.0, the owner, 12 Dec 2026: "merge the Training with the app"):** दर्पण / जल
+- **Four more chapters (3.210.0; in the quiz 3.222.0, the owner, 12 Dec 2026: "merge the Training with the app"):** दर्पण / जल
   प्रतिबिंब (`mi`), आकृतियों की गिनती (`cf`), आकृति शृंखला (`fs`) and आकृति सादृश्यता (`fa`) are played in the same set of the quiz as
   टुकड़ों से आकृति: each level is a question whose game is `trm` (`trmItem`, level kinds `mtiles`, `mopts`, `cnum`, `fbuild`, `fopts`),
   hooked into `gReady`, `gAnswer`, `gRetry`, `gSolve`, `gameHtml` and the drag of `gDown`/`gMove`/`gUp`; the dots, Skip, Check, the

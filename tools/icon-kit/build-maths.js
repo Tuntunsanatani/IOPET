@@ -1,7 +1,8 @@
 const L=require('./lib.js'),{rr,svg,OR,BL,f}=L,fs=require('fs');
 let uid=0;
 // pieces: [{face(dx), C, mid, rim}] -> saare side pehle, phir saare face (gehraai kabhi doosre face par nahi chadhti)
-function scene(pieces,D){let sides='',faces='';
+let SN=0;function scene(pieces,D){return L.sceneC(pieces,D,'m'+(SN++)+'_');}
+function sceneOld(pieces,D){let sides='',faces='';
  for(const p of pieces){const id='p'+(uid++);
   sides+=`<path d="${p.path(-(p.D||D))}" fill="${p.C.side}"/><clipPath id="u${id}"><rect x="-99" y="-99" width="1200" height="${f(p.mid+99)}"/></clipPath><path d="${p.path(-(p.D||D))}" fill="${p.C.sideHi}" clip-path="url(#u${id})"/>`;
   faces+=`<clipPath id="c${id}"><path d="${p.path(0)}"/></clipPath><path d="${p.path(0)}" fill="${p.C.face}"/><g clip-path="url(#c${id})">${p.rim?p.rim:''}<path d="${L.BAND_FOR?L.BAND_FOR:BAND}" fill="${p.C.hi}" opacity=".55"/></g>`;}

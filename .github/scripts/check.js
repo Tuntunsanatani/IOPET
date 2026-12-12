@@ -673,7 +673,7 @@ const server = http.createServer((req, res) => {
         if (!(await page.locator('.mp-n.tr-step.done').count())) throw new Error('after the last level the chapter page does not show Training done');
         await click('[data-act=back]', 900);
       })
-      && await step('Training (3.212.0): दर्पण प्रतिबिंब, गिनती, शृंखला, सादृश्यता in the quiz\'s own set (dots, Skip, Check, result sheet, Try again, Continue) with no words: every level played in the browser (letters turned and dragged, corners tapped, pieces carried in, one by touch), a miss, the answer shown after two', async () => {
+      && await step('Training (3.222.0): दर्पण प्रतिबिंब, गिनती, शृंखला, सादृश्यता in the quiz\'s own set (dots, Skip, Check, result sheet, Try again, Continue) with no words: every level played in the browser (letters turned and dragged, corners tapped, pieces carried in, one by touch), a miss, the answer shown after two', async () => {
         const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
         const drag = async (g, t, touch) => {
           if (touch) {
@@ -681,10 +681,10 @@ const server = http.createServer((req, res) => {
             for (let k = 1; k <= 10; k++) await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: g.x + (t.x - g.x) * k / 10, y: g.y + (t.y + 28 - g.y) * k / 10 }] });
             await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
           } else { await page.mouse.move(g.x, g.y); await page.mouse.down(); await page.mouse.move(t.x, t.y, { steps: 10 }); await page.mouse.up(); }
-          await page.waitForTimeout(500);
+          await page.waitForTimeout(350);
         };
         const mid = sel => page.evaluate(sel => { const e = document.querySelector(sel); if (!e) return null; const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, sel);
-        const tap = async sel => { const a = await mid(sel); if (!a) throw new Error('nothing to tap at ' + sel); await page.mouse.click(a.x, a.y); await page.waitForTimeout(450); };
+        const tap = async sel => { const a = await mid(sel); if (!a) throw new Error('nothing to tap at ' + sel); await page.mouse.click(a.x, a.y); await page.waitForTimeout(300); };
         const item = () => page.evaluate(() => window.__iopetTrm.item());
         const press = async n => { try { await page.locator('.q-dock .btn-check:not([disabled])').first().waitFor({ state: 'visible', timeout: 3000 }); } catch (e) { throw new Error(n + ': Check did not wake for a full answer; ' + (await page.evaluate(() => window.__iopetTrm.state()))); } await click('.q-dock .btn-check', 700); };
         const won = async n => { if (!(await page.locator('.gm-trm .trm-mfig.won, .gm-trm .trm-cbox.won, .gm-trm .trm-big.won').count())) throw new Error(n + ': no green figure'); };
