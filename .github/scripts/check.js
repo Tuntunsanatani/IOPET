@@ -687,7 +687,7 @@ const server = http.createServer((req, res) => {
         const tap = async sel => { const a = await mid(sel); if (!a) throw new Error('nothing to tap at ' + sel); await page.mouse.click(a.x, a.y); await page.waitForTimeout(300); };
         const item = () => page.evaluate(() => window.__iopetTrm.item());
         const press = async n => { try { await page.locator('.q-dock .btn-check:not([disabled])').first().waitFor({ state: 'visible', timeout: 3000 }); } catch (e) { throw new Error(n + ': Check did not wake for a full answer; ' + (await page.evaluate(() => window.__iopetTrm.state()))); } await click('.q-dock .btn-check', 700); };
-        const won = async n => { if (!(await page.locator('.gm-trm .trm-mfig.won, .gm-trm .trm-cbox.won, .gm-trm .trm-big.won').count())) throw new Error(n + ': no green figure'); };
+        const won = async n => { if (!(await page.locator('.gm-trm .trm-mfig.won, .gm-trm .trm-cbox.won, .gm-trm .trm-big.won').count())) throw new Error(n + ': no green figure; ' + (await page.evaluate(() => window.__iopetTrm.state())) + '; sheet: ' + (await page.evaluate(() => ((document.querySelector('#fb') || {}).innerText || '').slice(0, 60)))); };
         const pickDrag = async (k, touch, n) => { const g = await mid('.gm-trm .trm-pool .trm-home:nth-child(' + (k + 1) + ') .trm-pc'); if (!g) throw new Error(n + ': option ' + (k + 1) + ' is not in its place'); await drag(g, await page.evaluate(() => window.__iopetTrm.fig()), touch); };
         const build = async (n, touchFirst) => {
           const plan = await page.evaluate(() => window.__iopetTrm.plan());
