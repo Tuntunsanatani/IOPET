@@ -10120,6 +10120,7 @@ function trmPaint(it, from, fn) {
 }
 ACTIONS.gtm = function (el) {
   var it = gIt(), id = el.getAttribute('data-id') || '', n = parseInt(id.slice(1), 10), k, t, p, anim = '';
+  if (window.__trLog) window.__trLog.push('tap ' + id + ' ' + (Date.now() - gDragEnd));
   if (!it || it.g.t !== 'trm' || Date.now() - gDragEnd < 400 || el.getAttribute('aria-disabled') === 'true') return;
   k = it.g.kind; sense('select');
   if (id.charAt(0) === 'o') { trmPaint(it, null, function () { if (it.at === n) it.at = -1; it.touch = id; }); return; }
@@ -10241,6 +10242,7 @@ function trmUp(ev) {
     t = it.T[n]; r = trmOver('.trm-zone', cx, cy, g.s * 0.8);
     if (r) { to = Math.max(0, Math.min(it.T.length - 1, Math.floor((cx - r.left) / g.s))); o = it.T.filter(function (q) { return q !== t && q.at === to; })[0]; if (o && o.lock) r = null; }
     if (r) { sense('select'); buzz(10); }
+    if (window.__trLog) window.__trLog.push('tile ' + id + ' ' + (r ? 'to ' + to + (o ? ' swap' : '') : 'home'));
     trmPaint(it, from, function () { if (r) { if (o) o.at = t.at; t.at = to; it.touch = ''; } else { t.at = -1; it.touch = id; } });
     return;
   }
