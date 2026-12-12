@@ -6121,7 +6121,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.212.0',
+  VERSION: '3.213.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9168,19 +9168,19 @@ function trOpen(u, mine, ch) { var m1 = markTopic(mine, ch, 1); return !!(m1 && 
    fixed order, in the quiz itself. A card is read and left with Continue; it has no dot. Nothing is counted as a Mark's answer.
    The content is data (LEARN[ch].items: { card: { t, b, fig } } or a question), so every chapter of every course can have one. */
 var LEARN = { cl: { items: [
-  { card: { t: 'वर्गीकरण क्या है?', b: 'चार चीज़ों में से तीन किसी एक गुण में एक जैसी होती हैं। जो चौथी उस गुण में नहीं आती, वही <b>बेमेल</b> है। पहले सोचो: तीनों में साझा क्या है?', fig: '<svg viewBox="0 0 200 64" width="200" height="64"><g fill="currentColor"><circle cx="28" cy="32" r="16"/><circle cx="76" cy="32" r="16"/><circle cx="124" cy="32" r="16"/></g><rect x="156" y="16" width="32" height="32" rx="4" fill="var(--primary)"/></svg>' } },
+  { card: { t: 'वर्गीकरण क्या है?', b: 'वर्गीकरण का अर्थ है <b>समूह बनाना</b>। चार चीज़ें दी होती हैं; उनमें से तीन किसी एक गुण में एक जैसी होती हैं, और एक उस गुण में नहीं आती। वही <b>बेमेल</b> है, वही उत्तर है।<br><br>ऊपर के चित्र में तीन <b>गोले</b> हैं और एक <b>वर्ग</b>। गोले एक समूह हैं, वर्ग अलग है।<br><br><b>तरीका:</b> 1. चारों को देखो। 2. सोचो कि इनमें से तीन में साझा क्या है: वे क्या हैं (फल, पशु, रंग), कहाँ रहते हैं, किस काम आते हैं। 3. जो उस गुण में नहीं आता, उसे चुनो।<br><br><b>उदाहरण:</b> आम, केला, सेब, आलू। आम, केला, सेब <b>फल</b> हैं; आलू सब्ज़ी है। इसलिए आलू बेमेल है।', fig: '<svg viewBox="0 0 200 64" width="200" height="64"><g fill="currentColor"><circle cx="28" cy="32" r="16"/><circle cx="76" cy="32" r="16"/><circle cx="124" cy="32" r="16"/></g><rect x="156" y="16" width="32" height="32" rx="4" fill="var(--primary)"/></svg>' } },
   { id: 'lncl01', q: 'इनमें से कौन बाकी तीन से अलग है?', o: ['गुलाब', 'गेंदा', 'कमल', 'आम'], a: 3, x: 'गुलाब, गेंदा, कमल फूल हैं। <b>आम</b> फल है।' },
   { id: 'lncl02', q: 'इनमें से कौन बाकी तीन से अलग है?', o: ['कार', 'बस', 'नाव', 'ट्रक'], a: 2, x: 'कार, बस, ट्रक सड़क पर चलते हैं। <b>नाव</b> पानी में चलती है।' },
   { id: 'lncl03', q: 'इनमें से कौन बाकी तीन से अलग है?', o: ['कलम', 'पेंसिल', 'चॉक', 'थाली'], a: 3, x: 'कलम, पेंसिल, चॉक से लिखते हैं। <b>थाली</b> बर्तन है।' },
   { id: 'lncl04', q: 'इनमें से कौन बाकी तीन से अलग है?', o: ['बिल्ली', 'कुत्ता', 'मछली', 'गाय'], a: 2, x: 'बिल्ली, कुत्ता, गाय ज़मीन पर रहते हैं। <b>मछली</b> पानी में रहती है।' },
   { id: 'lncl05', q: 'इनमें से कौन बाकी तीन से अलग है?', o: ['लाल', 'नीला', 'हरा', 'मीठा'], a: 3, x: 'लाल, नीला, हरा रंग हैं। <b>मीठा</b> स्वाद है।' },
-  { card: { t: 'संख्याओं का गुण', b: 'संख्याओं में साझा गुण अक्सर इनमें से एक होता है: <b>सम या विषम</b>, <b>अभाज्य</b>, <b>पूर्ण वर्ग</b>, या किसी संख्या के <b>गुणज</b>। हर संख्या पर एक-एक गुण जाँचो।', fig: '<svg viewBox="0 0 200 64" width="200" height="64" font-size="24" font-weight="700" text-anchor="middle" fill="currentColor"><text x="28" y="42">2</text><text x="76" y="42">4</text><text x="124" y="42">8</text><text x="172" y="42" fill="var(--primary)">7</text></svg>' } },
+  { card: { t: 'संख्याओं का गुण', b: 'संख्याओं में भी यही खेल है, बस गुण संख्या का होता है। हर संख्या पर एक-एक करके ये गुण जाँचो:<br><br><b>1. सम या विषम:</b> 2 से पूरी कटे तो सम (2, 4, 8), नहीं तो विषम (7)। ऊपर 2, 4, 8 सम हैं, <b>7</b> विषम है।<br><b>2. अभाज्य:</b> जो सिर्फ़ 1 और खुद से कटे (2, 3, 5, 7, 11, 13)। 9 अभाज्य नहीं, क्योंकि 9 = 3 × 3।<br><b>3. पूर्ण वर्ग:</b> किसी संख्या को उसी से गुणा करके बने (4 = 2 × 2, 9 = 3 × 3, 16 = 4 × 4)।<br><b>4. गुणज:</b> किसी एक संख्या से सब कटें (10, 15, 25 सब 5 से कटते हैं)।<br><br>पहले आसान गुण देखो (सम-विषम), फिर अगला।', fig: '<svg viewBox="0 0 200 64" width="200" height="64" font-size="24" font-weight="700" text-anchor="middle" fill="currentColor"><text x="28" y="42">2</text><text x="76" y="42">4</text><text x="124" y="42">8</text><text x="172" y="42" fill="var(--primary)">7</text></svg>' } },
   { id: 'lncl06', q: 'इनमें से कौन-सी संख्या बाकी तीन से अलग है?', o: ['2', '4', '7', '8'], a: 2, x: '2, 4, 8 सम संख्याएँ हैं। <b>7</b> विषम है।' },
   { id: 'lncl07', q: 'इनमें से कौन-सी संख्या बाकी तीन से अलग है?', o: ['3', '5', '9', '11'], a: 2, x: '3, 5, 11 अभाज्य हैं। <b>9</b> = 3 × 3, अभाज्य नहीं।' },
   { id: 'lncl08', q: 'इनमें से कौन-सी संख्या बाकी तीन से अलग है?', o: ['4', '9', '16', '20'], a: 3, x: '4, 9, 16 पूर्ण वर्ग हैं (2², 3², 4²)। <b>20</b> वर्ग नहीं।' },
   { id: 'lncl09', q: 'इनमें से कौन-सी संख्या बाकी तीन से अलग है?', o: ['10', '15', '25', '32'], a: 3, x: '10, 15, 25 सब 5 के गुणज हैं। <b>32</b> 5 से नहीं कटता।' },
   { id: 'lncl10', q: 'इनमें से कौन-सी संख्या बाकी तीन से अलग है?', o: ['13', '15', '17', '19'], a: 1, x: '13, 17, 19 अभाज्य हैं। <b>15</b> = 3 × 5।' },
-  { card: { t: 'अक्षरों का गुण', b: 'अक्षरों में देखो: <b>स्वर या व्यंजन</b>, अक्षर <b>लगातार</b> हैं या बीच में छूटे हैं, और <b>विपरीत जोड़े</b> (A-Z, B-Y: स्थानों का योग 27)।', fig: '<svg viewBox="0 0 200 64" width="200" height="64" font-size="24" font-weight="700" text-anchor="middle" fill="currentColor"><text x="28" y="42">A</text><text x="76" y="42">E</text><text x="124" y="42">O</text><text x="172" y="42" fill="var(--primary)">M</text></svg>' } },
+  { card: { t: 'अक्षरों का गुण', b: 'अक्षरों में तीन बातें सबसे ज़्यादा पूछी जाती हैं:<br><br><b>1. स्वर या व्यंजन:</b> A, E, I, O, U स्वर हैं; बाकी व्यंजन। ऊपर A, E, O स्वर हैं, <b>M</b> व्यंजन है।<br><b>2. अक्षरों का क्रम:</b> हर अक्षर का स्थान याद रखो (A = 1, B = 2 … Z = 26)। AB, CD में अक्षर लगातार हैं (+1); ACE में एक-एक छूटा है (+2)।<br><b>3. विपरीत जोड़े:</b> A का विपरीत Z, B का Y, C का X। दोनों के स्थान जोड़ो तो हमेशा <b>27</b> आता है (1 + 26)।<br><br>हर समूह के अक्षरों के स्थान लिखो; अंतर या योग से नियम दिख जाता है।', fig: '<svg viewBox="0 0 200 64" width="200" height="64" font-size="24" font-weight="700" text-anchor="middle" fill="currentColor"><text x="28" y="42">A</text><text x="76" y="42">E</text><text x="124" y="42">O</text><text x="172" y="42" fill="var(--primary)">M</text></svg>' } },
   { id: 'lncl11', q: 'इनमें से कौन-सा अक्षर बाकी तीन से अलग है?', o: ['A', 'E', 'M', 'O'], a: 2, x: 'A, E, O स्वर हैं। <b>M</b> व्यंजन है।' },
   { id: 'lncl12', q: 'इनमें से कौन-सा अक्षर-समूह बाकी तीन से अलग है?', o: ['AB', 'CD', 'EF', 'GJ'], a: 3, x: 'AB, CD, EF में अक्षर लगातार हैं। <b>GJ</b> में H, I छूट गए।' },
   { id: 'lncl13', q: 'इनमें से कौन-सा अक्षर-समूह बाकी तीन से अलग है?', o: ['ACE', 'BDF', 'CEG', 'DEF'], a: 3, x: 'ACE, BDF, CEG में एक-एक अक्षर छोड़ा है (+2)। <b>DEF</b> लगातार है (+1)।' },
@@ -9198,7 +9198,7 @@ function lnStart(ch) {
     learn: ch, topic: m1.id, i: 0, correct: 0, wrong: 0, skipped: 0, xp: 0, elapsed: 0, tick0: Date.now(), done: false,
     newAch: [], unlocked: [], lockedBefore: {}, streak0: liveStreak(u), passed0: true,
     items: LEARN[ch].items.map(function (x) {
-      if (x.card) return { card: x.card, q: { id: 'card', q: '', o: [], a: 0 }, order: [], pick: 0, sel: null, xp: 0 };
+      if (x.card) return { card: x.card, q: { id: 'card', q: '', o: [], a: 0 }, order: [], pick: null, sel: null, xp: 0 };
       var order = x.o.map(function (_, i) { return i; });
       return { q: x, order: u.settings.shuffle ? shuffled(order) : order, pick: null, sel: null, xp: 0 };
     })
@@ -9207,6 +9207,20 @@ function lnStart(ch) {
   paint();
 }
 ACTIONS.learn = function (el) { var ch = el.getAttribute('data-ch') || ''; if (has(LEARN, ch)) lnStart(ch); };
+/* a card, open or read again from its dot (3.213.0) */
+function lnCard(k, go, act) {
+  var it = S.items[k];
+  return '<div class="page bg-practice practice qz ln"><div class="q-header"><button class="icon-btn" data-act="quit" aria-label="Quit session">' + li('close') + '</button>' + qDots(false, k) + '<span class="q-hd-sp" aria-hidden="true"></span></div>' +
+    '<div class="q-body"><div class="ln-fig" aria-hidden="true">' + it.card.fig + '</div><div class="q-text ln-t" lang="hi" role="heading" aria-level="2">' + esc(it.card.t) + '</div><div class="q-text ln-b" lang="hi">' + it.card.b + '</div></div>' +
+    '<div class="q-dock"><button type="button" class="btn btn-primary ln-go" data-act="' + act + '">' + go + '</button></div></div>';
+}
+/* the open step's name for "Back to …": a card is not a question, and only the questions are counted (3.213.0) */
+function qBackTo() {
+  var n = 0, k;
+  if (S.items[S.i].card) return 'Back to the card';
+  for (k = 0; k <= S.i; k++) if (!S.items[k].card) n++;
+  return 'Back to question ' + n;
+}
 function lnRow(c) {
   return '<button type="button" role="listitem" class="mp-n now" data-act="learn" data-ch="' + esc(c.id) + '" aria-label="Basics">' +
     '<span class="mp-dot">' + li('book', 22) + '</span><span class="mp-b"><span class="mp-t">Basics</span></span></button>';
@@ -10498,9 +10512,7 @@ SCREENS.practice = function () {
      shake and a cross), then the sheet comes up, then its button and the XP. A first wrong answer gets one more try: the wrong
      option fades and stays out; only the first answer counts (XP, mastery, the pass). */
   var it = S.items[S.i], q = it.q, total = S.items.length, stage = qStage(it);
-  if (it.card) { S.fresh = false; return '<div class="page bg-practice practice qz ln"><div class="q-header"><button class="icon-btn" data-act="quit" aria-label="Quit session">' + li('close') + '</button>' + qDots(false) + '<span class="q-hd-sp" aria-hidden="true"></span></div>' +
-    '<div class="q-body"><div class="ln-fig" aria-hidden="true">' + it.card.fig + '</div><div class="q-text ln-t" lang="hi" role="heading" aria-level="2">' + esc(it.card.t) + '</div><div class="q-text ln-b" lang="hi">' + it.card.b + '</div></div>' +
-    '<div class="q-dock"><button type="button" class="btn btn-primary ln-go" data-act="next">' + (S.i === total - 1 ? 'Done' : 'Continue') + '</button></div></div>'; }   // 3.212.0 a Basics card
+  if (it.card) { S.fresh = false; return lnCard(S.i, S.i === total - 1 ? 'Done' : 'Continue', 'next'); }   // 3.212.0 a Basics card
   var ask = stage === 'ask' || stage === 'ask2', last = S.i === total - 1, fresh = !!S.fresh, html, ok, latest, sel, ready;
   S.fresh = false;
   latest = it.retry ? it.pick2 : it.pick;            // the answer shown now (the second try, once there is one)
@@ -10555,20 +10567,19 @@ SCREENS.practice = function () {
    between them, smaller when a set is long or a screen narrow, so the row always stays centred between the X and an empty
    place of the same width; a set too long for dots of 6 px (a pack's) gets one thin piece a question, the row full. */
 function qDots(fresh, at) {
-  var n = S.items.filter(function (x) { return !x.card; }).length, w = (elScreens && elScreens.clientWidth) || window.innerWidth || 360, room, d, g = 8, h = '', seg, A = typeof at === 'number' ? at : S.i;
+  var n = S.items.length, w = (elScreens && elScreens.clientWidth) || window.innerWidth || 360, room, d, g = 8, h = '', seg, A = typeof at === 'number' ? at : S.i;
   room = w - 2 * (w < 340 ? 16 : 24) - 2 * 44 - 2 * 8;           // the page's sides, the X and its twin place, the two gaps
   d = Math.min(12, Math.floor((room - (n - 1) * g) / n));
   if (d < 8) { g = 4; d = Math.min(12, Math.floor((room - (n - 1) * g) / n)); }
   seg = d < 6;                                                     // 3.51.0 (the owner) a very long set (a pack): the row scrolls, 12 px dots, the open one in the middle
   if (seg) { d = 12; g = 8; }
   S.items.forEach(function (it, k) {
-    if (it.card) return;   // 3.212.0 a Basics card has no dot
     var c = it.pick === null ? (k === S.i ? 'cur' : '') : it.pick === it.q.a ? 'ok' : 'miss';
     if (c === 'ok' && fresh && k === S.i) c += ' ok-in';
     if (k === A) c += ' at' + (A === S.i && S.dotAt !== S.i ? ' at-in' : '');
     /* 3.51.0 (the owner) a dot already answered opens its question to look at again (and the open one brings you back) */
-    if (it.pick !== null || k === S.i) h += '<button type="button" class="qd-b" data-act="q-peek" data-i="' + k + '" aria-label="Question ' + (k + 1) +
-      (k === S.i ? ', the open one' : it.pick === it.q.a ? ', right' : it.pick === -1 ? ', skipped' : ', not right') + '"' + (k === A ? ' aria-current="step"' : '') + '><i class="qd ' + c + '"></i></button>';
+    if (it.pick !== null || k === S.i) h += '<button type="button" class="qd-b" data-act="q-peek" data-i="' + k + '" aria-label="' + (it.card ? 'Card' : 'Question') + ' ' + (k + 1) +
+      (k === S.i ? ', the open one' : it.card ? ', read it again' : it.pick === it.q.a ? ', right' : it.pick === -1 ? ', skipped' : ', not right') + '"' + (k === A ? ' aria-current="step"' : '') + '><i class="qd ' + c + '"></i></button>';
     else h += '<i class="qd ' + c + '"></i>';
   });
   if (A === S.i) S.dotAt = S.i;
@@ -10771,6 +10782,7 @@ function swUp(ev) {
    student's, crossed out if not right), the explanation open, and one way back to the open question */
 function peekHtml(k) {
   var it = S.items[k], q = it.q, latest = it.retry ? it.pick2 : it.pick, ok = latest === q.a, html;
+  if (it.card) return lnCard(k, qBackTo(), 'q-peek-back');   // 3.213.0 a card read again
   var open = !!S.peekWhy, hint = !open && !it.whySeen;
   S.peekHint = false;
   html = '<div class="page bg-practice practice qz peek' + (open ? ' why' : '') + '"><div class="q-header"><button class="icon-btn" data-act="quit" aria-label="Quit session">' + li('close') + '</button>' +
@@ -10795,7 +10807,7 @@ function peekHtml(k) {
     (ok ? 'Correct!' : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
     (S.train ? '' : '<button type="button" class="qr-why' + (hint ? ' hint' : '') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="qr-q">?</span></button>') + '<span class="qr-sp"></span></div>' +
     (S.train ? '' : '<div class="qr-text"><div class="qr-in">' + figHtml(explainOf(q), true) + '</div></div>') +
-    '<button type="button" class="btn qr-go plain" data-act="q-peek-back">Back to question ' + (S.i + 1) + '</button></div></div>';
+    '<button type="button" class="btn qr-go plain" data-act="q-peek-back">' + qBackTo() + '</button></div></div>';
   return html + '</div>';
 }
 /* 3.32.0 where a question stands: 'ask' (no answer yet), 'miss' (a first wrong answer, one more try offered), 'ask2' (the second
@@ -12626,6 +12638,7 @@ ACTIONS.next = function () {
   var it;
   if (!S || S.done) return;
   it = S.items[S.i];
+  if (it && it.card) it.pick = 0;                  // 3.213.0 a card is read when it is left
   if (!it || qStage(it) !== 'done') return;
   if (S.i < S.items.length - 1) { qTurn(function () { S.i++; qTurnIn = true; paint(); }); }
   else if (S.train) trEnd();
