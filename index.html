@@ -132,6 +132,7 @@
   --bar:#141414;                    /* the phone's top bar (BAR in app.js, the same value) = the page colour */
   --ic-p:#FFF8E7;--ic-ps:#CFC8B6;--ic-pes:#A39C8C;--ic-pef:#E6DFCC;--ic-pedge:transparent;   /* the drawings' paper: the cream of the diya's bowl */
   --r-sm:12px;--word-shadow:0 1px 2px rgba(0,0,0,.2);--bar-shade:0 6px 10px -4px var(--shadow);--opt-shade:inset 0 1px 2px var(--bw-opt) rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.2);--btn-light:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,0) 50%);--r-md:18px;--r-lg:24px;--r-xl:32px;--r-pill:999px;--r-btn:16px;
+  --tr-shade:rgba(0,0,0,.28);--t-tr-hint:1800ms;   /* 3.206.0 Training: a piece's cell sits on its own darker edge; a hint shows for 1.8 s */
   /* 3.49.0 the NMMS card (the owner): light mint in both looks; the name in the dark of the boy's bag; WIN in green; the
      prize in steel, raised, a glint crossing it; the orange disc behind the boy reaches under the prize's last figures */
   --nm-bg:linear-gradient(170deg,#EAF8F1 0%,#D5F1E4 100%);--nm-ink:#2A2530;--nm-win:#0E8A4E;--nm-steel-flat:#4E585E;
@@ -205,6 +206,7 @@
   --glow-a:rgba(255,159,10,.14);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.10);
   --bar:#FFFFFF;
   --ic-p:#FFFFFF;--ic-ps:#CFCFCF;--ic-pes:#8E8E8E;--ic-pef:#E4E4E4;--ic-pedge:#B5B5B5;   /* 3.29.0 neutral: the light look has no warm grey */
+  --tr-shade:rgba(0,0,0,.18);
   color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -1984,6 +1986,103 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .doc-mk svg{position:absolute;overflow:visible;pointer-events:none;fill:var(--logo-flame)}
 .doc-mk .hm-loop{left:-.265em;top:-.035em;width:2.676em;height:1.439em}   /* round "safe." in Roboto Slab with the air of the owner's loop round "yours." (the tall f gets its own) */
 .doc-mk .hm-tick{left:2.183em;top:-.366em;width:.845em;height:.588em}   /* where his tick sat on the loop's corner */
+/* 3.205.0 TRAINING (the owner, 12 Dec 2026): a chapter's playful step between Mark 1 and Mark 2 (DESIGN.md §12.26) */
+.page.tr{position:relative;display:flex;flex-direction:column;padding:0}
+.tr-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:56px;padding:0 8px;margin-top:env(safe-area-inset-top)}
+.tr-x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink-x)}
+.tr-x .li{width:23px;height:23px;stroke-width:1.8}
+.tr-dots{display:flex;justify-content:center;align-items:center;gap:8px}
+.tr-dot{position:relative;width:12px;height:12px;border-radius:var(--r-pill);background:var(--fill)}
+.tr-dot::before{content:'';position:absolute;top:-16px;bottom:-16px;left:-4px;right:-4px}
+.tr-dot.done{background:var(--win)}
+.tr-dot.on{background:var(--line-2);box-shadow:0 0 0 3px var(--bg),0 0 0 4.75px var(--dot-ring)}
+.tr-dot.done.on{background:var(--win)}
+.tr-stage{flex:1 1 auto;padding:4px 24px 24px}
+.tr-kick{font-size:var(--fs-cap);letter-spacing:var(--ls-cap);color:var(--ink3);font-weight:600;margin-top:4px}
+.tr-q{font-size:var(--fs-lg);line-height:1.5;font-weight:400;margin-top:8px;color:var(--ink)}
+.tr-rule{display:block;font-size:var(--fs-sm);color:var(--ink2);margin-top:4px}
+.tr-tip{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:var(--fs-sm);line-height:1.45;color:var(--ink2)}
+.tr-tip .li{flex:0 0 18px;margin-top:1px;color:var(--primary)}
+.tr-boardwrap{display:flex;justify-content:center;margin-top:20px}
+.tr-board{position:relative;touch-action:none}
+.tr-cell{position:absolute}
+.tr-cell::after{content:'';position:absolute;top:2px;right:2px;bottom:2px;left:2px;border-radius:calc(var(--r-sm) / 2)}
+.tr-cell.t::after{background:var(--fill);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.tr-cell.f::after{top:1px;right:1px;bottom:1px;left:1px;border-radius:calc(var(--r-sm) / 3);background:var(--surface-3);box-shadow:inset 0 0 0 1px var(--line-2)}
+.tr-cell.g,.tr-cell.h{z-index:3;pointer-events:none}
+.tr-cell.g::after{background:var(--pc);opacity:.35}
+.tr-cell.h::after{border:2px dashed var(--primary);animation:tr-hint var(--t-tr-hint) var(--ease-std) both}
+@keyframes tr-hint{0%{opacity:0}15%{opacity:1}80%{opacity:1}100%{opacity:0}}
+.tr-pc{position:absolute;touch-action:none;cursor:grab;z-index:2;-webkit-user-select:none;user-select:none}
+.tr-pc.float{left:0;top:0;z-index:50;cursor:grabbing;pointer-events:none;filter:drop-shadow(0 8px 10px var(--shadow))}
+.tr-pcell{position:absolute}
+.tr-pcell::after{content:'';position:absolute;top:2px;right:2px;bottom:2px;left:2px;border-radius:calc(var(--r-sm) / 2);background:var(--pc);box-shadow:inset 0 -3px 0 var(--tr-shade)}
+.tr-pc.spin{animation:tr-spin var(--t-state) var(--ease-pop)}
+@keyframes tr-spin{from{transform:rotate(-90deg)}}
+.tr-pc.back{animation:tr-back var(--t-q-in) var(--ease-std)}
+@keyframes tr-back{from{opacity:0;transform:scale(.85)}}
+.tr-pc.pulse{animation:tr-pulse var(--t-nudge) var(--ease-std)}
+@keyframes tr-pulse{25%,75%{transform:scale(1.08)}50%{transform:scale(1)}}
+.tr-board.won .tr-pcell::after{animation:tr-won var(--t-dot) var(--ease-pop) both;animation-delay:calc(var(--i) * var(--q-step))}
+@keyframes tr-won{40%{transform:scale(1.1);filter:brightness(1.25)}}
+.tr-fb{min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-sm);line-height:1.4;color:var(--ink2);padding:8px 4px 0}
+.tr-fb.say{animation:tr-say var(--t-fade) var(--ease-std)}
+@keyframes tr-say{from{opacity:0;transform:translateY(4px)}}
+.tr-label{display:flex;align-items:center;justify-content:center;gap:12px;font-size:var(--fs-xs);color:var(--ink3);margin-top:4px}
+.tr-label .li{width:16px;height:16px;margin-right:4px;vertical-align:-3px}
+.tr-tray{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px;margin-top:12px;min-height:60px}
+.tr-slot{position:relative;display:flex;align-items:center;justify-content:center}
+.tr-slot>.tr-pc{position:relative}
+.tr-given{display:flex;justify-content:center;align-items:flex-end;gap:20px;margin-top:20px;flex-wrap:wrap;color:var(--ink)}
+.tr-gl{font-size:var(--fs-cap);color:var(--ink3);text-align:center;margin-top:4px}
+.tr-opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:20px}
+.tr-opt{position:relative;display:flex;align-items:center;justify-content:center;min-height:132px;padding:24px 8px 12px;border-radius:var(--r-btn);background:var(--surface);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge);color:var(--ink);transition:box-shadow var(--t-state) var(--ease-std),color var(--t-state) var(--ease-std),opacity var(--t-state) var(--ease-std)}
+.tr-opt .tr-lt{position:absolute;left:12px;top:8px;font-size:var(--fs-xs);color:var(--ink3)}
+.tr-opt.sel{box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral),var(--opt-shade);background:var(--off);color:var(--neutral)}
+.tr-opt.right{box-shadow:inset 0 0 0 var(--bw-opt) var(--right-opt),var(--opt-shade);background:var(--right-opt-bg);color:var(--right-opt)}
+.tr-opt.right .tr-lt{color:var(--right-opt-ink)}
+.tr-opt.tried{box-shadow:inset 0 0 0 var(--bw-opt) var(--try-sheet)}
+.tr-opt.wrong{opacity:.4;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
+.tr-fig-c{fill:none;stroke:currentColor;stroke-width:1;stroke-opacity:.55}
+.tr-fig-o{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:square}
+.tr-fig-gh{stroke:var(--line-2);stroke-width:1;stroke-dasharray:3 3}
+.tr-dock{position:sticky;bottom:0;z-index:5;padding:12px 16px;padding-bottom:calc(20px + env(safe-area-inset-bottom));background:var(--bg)}
+.tr-row{display:flex;gap:12px}
+.tr-row .btn{flex:1;margin:0;padding-left:12px;padding-right:12px}
+.tr-dock>.btn{margin:0}
+.btn.tr-quiet{border:var(--bw-edge) solid var(--edge);color:var(--ink-skip);box-shadow:0 2px 0 var(--edge),var(--edge-in);gap:8px}
+.btn.tr-quiet:active{transform:translateY(2px);box-shadow:var(--edge-in)}
+.btn.tr-check{background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}
+.btn.tr-check:active{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
+.btn.tr-check[disabled]{background:var(--off);color:var(--ink-off);box-shadow:none}
+.btn.tr-go{background:var(--right);color:var(--on-right);box-shadow:0 4px 0 var(--right-lip)}
+.btn.tr-go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--right-lip)}
+.btn.tr-plain{background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip);gap:8px}
+.btn.tr-plain:active{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
+.tr-sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;padding:20px 16px;padding-bottom:calc(20px + env(safe-area-inset-bottom));border-radius:var(--r-lg) var(--r-lg) 0 0;animation:tr-up var(--t-sheet) var(--ease-sheet)}
+@keyframes tr-up{from{transform:translateY(100%)}}
+.tr-sheet.ok{background:var(--right-sheet)}
+.tr-sheet.try{background:var(--try-sheet);padding-top:12px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.tr-sheet.miss{background:var(--miss-sheet)}
+.tr-sh-t{font-size:var(--fs-2xl);font-weight:700;line-height:1.3;color:var(--ink)}
+.tr-sheet.ok .tr-sh-t,.tr-sheet.ok .tr-sh-x{color:var(--right-ink)}
+.tr-sheet.try .tr-sh-t{color:var(--try-ink)}
+.tr-sheet.try .tr-sh-x{color:var(--try-ink2)}
+.tr-sh-x{font-size:var(--fs-md);line-height:1.5;margin-top:4px;color:var(--ink2)}
+.tr-sh-fig{display:flex;justify-content:center;margin-top:12px;color:var(--ink)}
+.tr-sheet .tr-row{margin-top:16px}
+.tr-sheet.ok .tr-sh-t{animation:tr-pop var(--t-xp) var(--ease-win) var(--q-sheet) backwards}
+@keyframes tr-pop{from{opacity:0;transform:scale(.6)}}
+.tr-end{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:32px}
+.tr-end-t{font-size:var(--fs-3xl);line-height:1.3;font-weight:700;margin-top:20px}
+.tr-end-d{font-size:var(--fs-in);line-height:1.5;color:var(--ink2);margin-top:8px;max-width:300px}
+.tr-medal{position:relative;width:96px;height:96px;border-radius:var(--r-pill);background:var(--right);display:flex;align-items:center;justify-content:center;color:var(--on-right);animation:tr-pop var(--t-xp) var(--ease-win) both}
+.tr-medal .li{width:48px;height:48px;stroke-width:3}
+.tr-spark{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:var(--r-pill);background:var(--sc);animation:tr-spark var(--t-sheet) var(--ease-std) var(--t-fade) both}
+@keyframes tr-spark{0%{transform:rotate(var(--a)) translateY(0) scale(.4);opacity:1}100%{transform:rotate(var(--a)) translateY(-80px) scale(1);opacity:0}}
+.mp-n.tr-step .mp-dot .li{stroke-width:1.8}
+.calm .page.tr *,.calm .page.tr *::before,.calm .page.tr *::after{animation:none !important;transition:none !important}
+@media (prefers-reduced-motion:reduce){.page.tr *,.page.tr *::before,.page.tr *::after{animation:none !important;transition:none !important}}
 </style>
 </head>
 <body>
@@ -5680,7 +5779,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.205.0',
+  VERSION: '3.206.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -8390,7 +8489,10 @@ var LI_PATHS = {
   minus: '<path d="M5 12h14"/>',
   up: '<path d="M12 19V5M6 11l6-6 6 6"/>',                               /* 3.29.0 week on week (was the letter ▲) */
   down: '<path d="M12 5v14M6 13l6 6 6-6"/>',
-  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/>'   /* 3.29.0 "how the tests work" (was a serif italic i) */
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/>',   /* 3.29.0 "how the tests work" (was a serif italic i) */
+  pieces: '<rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/>',   /* 3.206.0 Training: three cells joined (the grid with one gone) */
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',   /* 3.206.0 a hint, a tip */
+  move: '<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>'   /* 3.206.0 drag a piece */
 };
 /* the menus were written with small pictures; each is drawn as its line icon instead (3.9.0) */
 /* each achievement is drawn with a stat drawing (3.9.0), not its emoji. 3.10.0 an achievement is a reward, so its accent is
@@ -8571,6 +8673,458 @@ ACTIONS['subj-go'] = function (el) {
   if (calmMotion()) sc.scrollTop = y; else sc.scrollTo({ top: y, behavior: 'smooth' });
 };
 
+/* IOPET training: टुकड़ों से आकृति — the pure engine (shapes, rotation, placement, solver). ES5. */
+var TRE = (function () {   /* 3.206.0 the Training step (the owner, 12 Dec 2026): pieces, turns, placing and a solver for टुकड़ों से आकृति */
+  function parse(art) {               /* "##./.##" -> [[0,0],[0,1],[1,1],[1,2]] */
+    var rows = art.split('/'), out = [], r, c;
+    for (r = 0; r < rows.length; r++) for (c = 0; c < rows[r].length; c++) if (rows[r].charAt(c) === '#') out.push([r, c]);
+    return out;
+  }
+  function norm(cells) {
+    var mr = 1e9, mc = 1e9, i, out = [];
+    for (i = 0; i < cells.length; i++) { if (cells[i][0] < mr) mr = cells[i][0]; if (cells[i][1] < mc) mc = cells[i][1]; }
+    for (i = 0; i < cells.length; i++) out.push([cells[i][0] - mr, cells[i][1] - mc]);
+    out.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    return out;
+  }
+  function rot(cells) {               /* 90° clockwise on screen: (r,c) -> (c,-r) */
+    var out = [], i; for (i = 0; i < cells.length; i++) out.push([cells[i][1], -cells[i][0]]); return norm(out);
+  }
+  function rotK(cells, k) { var s = norm(cells), i; for (i = 0; i < ((k % 4) + 4) % 4; i++) s = rot(s); return s; }
+  function flip(cells) { var out = [], i; for (i = 0; i < cells.length; i++) out.push([cells[i][0], -cells[i][1]]); return norm(out); }
+  function key(cells) { var s = norm(cells), o = [], i; for (i = 0; i < s.length; i++) o.push(s[i][0] + ',' + s[i][1]); return o.join(';'); }
+  function rotKeys(cells) { var o = {}, k; for (k = 0; k < 4; k++) o[key(rotK(cells, k))] = k; return o; }
+  function sameByRotation(a, b) { return rotKeys(a).hasOwnProperty(key(b)); }
+  function isMirrorOf(a, b) { return !sameByRotation(a, b) && sameByRotation(flip(a), b); }
+  function chiral(a) { return !sameByRotation(a, flip(a)); }
+  function bbox(cells) { var h = 0, w = 0, i; for (i = 0; i < cells.length; i++) { if (cells[i][0] + 1 > h) h = cells[i][0] + 1; if (cells[i][1] + 1 > w) w = cells[i][1] + 1; } return { h: h, w: w }; }
+  function setOf(cells) { var o = {}, i; for (i = 0; i < cells.length; i++) o[cells[i][0] + ',' + cells[i][1]] = 1; return o; }
+  function connected(cells) {
+    if (!cells.length) return false;
+    var s = setOf(cells), seen = {}, st = [cells[0]], n = 0, d = [[1,0],[-1,0],[0,1],[0,-1]], p, i, k;
+    seen[cells[0][0] + ',' + cells[0][1]] = 1;
+    while (st.length) { p = st.pop(); n++; for (i = 0; i < 4; i++) { k = (p[0] + d[i][0]) + ',' + (p[1] + d[i][1]); if (s[k] && !seen[k]) { seen[k] = 1; st.push([p[0] + d[i][0], p[1] + d[i][1]]); } } }
+    return n === cells.length;
+  }
+  /* exact cover of `target` (cells) by pieces [{id,cells}], rotation only; fixed = {id:{k,r,c}} kept as they are.
+     Returns {id:{k,r,c}} or null. limit>1 counts solutions instead (returns the count). */
+  function solve(target, pieces, fixed, limit) {
+    var free = setOf(target), sol = {}, i, j, id, pc, abs, count = 0, first = null;
+    fixed = fixed || {};
+    for (i = 0; i < pieces.length; i++) {
+      id = pieces[i].id; if (!fixed[id]) continue;
+      abs = placeCells(pieces[i].cells, fixed[id]);
+      for (j = 0; j < abs.length; j++) { var kk = abs[j][0] + ',' + abs[j][1]; if (!free[kk]) return limit ? 0 : null; delete free[kk]; }
+      sol[id] = fixed[id];
+    }
+    var rest = []; for (i = 0; i < pieces.length; i++) if (!fixed[pieces[i].id]) rest.push(pieces[i]);
+    var orients = rest.map(function (p) { var seen = {}, o = [], k, s; for (k = 0; k < 4; k++) { s = rotK(p.cells, k); if (!seen[key(s)]) { seen[key(s)] = 1; o.push({ k: k, cells: s }); } } return o; });
+    var need = 0; for (var f in free) need++;
+    var have = 0; for (i = 0; i < rest.length; i++) have += rest[i].cells.length;
+    var used = [];
+    /* pieces may be decoys: total cells may exceed need; we cover `free` exactly with a subset only if allowSubset */
+    function firstFree() { var best = null, k, rc; for (k in free) { rc = k.split(','); rc = [+rc[0], +rc[1]]; if (!best || rc[0] < best[0] || (rc[0] === best[0] && rc[1] < best[1])) best = rc; } return best; }
+    function rec() {
+      var cell = firstFree();
+      if (!cell) { count++; if (!first) { first = {}; for (var q in sol) first[q] = sol[q]; } return limit ? count >= limit : true; }
+      for (var a = 0; a < rest.length; a++) {
+        if (used[a]) continue;
+        for (var b = 0; b < orients[a].length; b++) {
+          var o = orients[a][b], dr = cell[0] - o.cells[0][0], dc = cell[1] - o.cells[0][1], ok = true, ks = [], m;
+          for (m = 0; m < o.cells.length; m++) { var kk = (o.cells[m][0] + dr) + ',' + (o.cells[m][1] + dc); if (!free[kk]) { ok = false; break; } ks.push(kk); }
+          if (!ok) continue;
+          for (m = 0; m < ks.length; m++) delete free[ks[m]];
+          used[a] = 1; sol[rest[a].id] = { k: o.k, r: dr, c: dc };
+          var stop = rec();
+          used[a] = 0; delete sol[rest[a].id];
+          for (m = 0; m < ks.length; m++) free[ks[m]] = 1;
+          if (stop) return true;
+        }
+      }
+      return false;
+    }
+    rec();
+    return limit ? count : first;
+  }
+  function placeCells(cells, pl) { var s = rotK(cells, pl.k), o = [], i; for (i = 0; i < s.length; i++) o.push([s[i][0] + pl.r, s[i][1] + pl.c]); return o; }
+  /* can piece (cells) be put anywhere in the free cells, by rotation? */
+  function fitsAnywhere(cells, freeCells) {
+    var free = setOf(freeCells), k, s, i, j, ok;
+    for (k = 0; k < 4; k++) { s = rotK(cells, k);
+      for (i = 0; i < freeCells.length; i++) { ok = true;
+        var dr = freeCells[i][0] - s[0][0], dc = freeCells[i][1] - s[0][1];
+        for (j = 0; j < s.length; j++) if (!free[(s[j][0] + dr) + ',' + (s[j][1] + dc)]) { ok = false; break; }
+        if (ok) return true; } }
+    return false;
+  }
+
+  /* A play state for a build level: target cells, frame cells (given, not to fill), pieces with id, base cells, decoy flag. */
+  function Game(level) {
+    this.level = level;
+    this.target = level.target; this.tset = setOf(level.target);
+    this.pieces = level.pieces.map(function (p) { return { id: p.id, base: norm(p.cells), k: 0, at: null, decoy: p.decoy || null, color: p.color }; });
+  }
+  Game.prototype.piece = function (id) { for (var i = 0; i < this.pieces.length; i++) if (this.pieces[i].id === id) return this.pieces[i]; return null; };
+  Game.prototype.cellsOf = function (p, k) { return rotK(p.base, k === undefined ? p.k : k); };
+  Game.prototype.occ = function (exceptId) { var o = {}, i, j, p, cs; for (i = 0; i < this.pieces.length; i++) { p = this.pieces[i]; if (!p.at || p.id === exceptId) continue; cs = placeCells(p.base, { k: p.k, r: p.at.r, c: p.at.c }); for (j = 0; j < cs.length; j++) o[cs[j][0] + ',' + cs[j][1]] = p.id; } return o; };
+  /* why a piece cannot go at (r,c) with rotation k: '' if it can, 'out' if a cell is off the figure, 'over' if on another piece */
+  Game.prototype.check = function (id, k, r, c) {
+    var p = this.piece(id), cs = placeCells(p.base, { k: k, r: r, c: c }), occ = this.occ(id), i, kk, over = false;
+    for (i = 0; i < cs.length; i++) { kk = cs[i][0] + ',' + cs[i][1]; if (!this.tset[kk]) return 'out'; if (occ[kk]) over = true; }
+    return over ? 'over' : '';
+  };
+  Game.prototype.freeCells = function (exceptId) { var occ = this.occ(exceptId), o = [], i, kk; for (i = 0; i < this.target.length; i++) { kk = this.target[i][0] + ',' + this.target[i][1]; if (!occ[kk]) o.push(this.target[i]); } return o; };
+  /* drop piece id with its current rotation so its top-left lands at (r,c). Returns {ok, why}:
+     why: 'out' | 'over' | 'mirror' (a mirror piece: no rotation fits anywhere) | 'shape' (wrong shape: fits nowhere) */
+  Game.prototype.drop = function (id, r, c) {
+    var p = this.piece(id), why = this.check(id, p.k, r, c);
+    if (!why) { p.at = { r: r, c: c }; return { ok: true, done: this.done() }; }
+    var nowhere = !fitsAnywhere(p.base, this.freeCells(id));
+    if (nowhere && p.decoy) why = p.decoy;
+    p.at = null;
+    return { ok: false, why: why, nowhere: nowhere };
+  };
+  Game.prototype.lift = function (id) { this.piece(id).at = null; };
+  /* tap: turn 90° clockwise. On the board it stays if the turned piece still fits at the same corner, or one cell off;
+     otherwise it goes back to the tray, turned. Returns 'tray' | 'stay' | 'back' */
+  Game.prototype.turn = function (id) {
+    var p = this.piece(id), k = (p.k + 1) % 4, d = [[0,0],[0,-1],[-1,0],[-1,-1],[0,1],[1,0]], i;
+    if (!p.at) { p.k = k; return 'tray'; }
+    var at = p.at;
+    for (i = 0; i < d.length; i++) if (!this.check(id, k, at.r + d[i][0], at.c + d[i][1])) { p.k = k; p.at = { r: at.r + d[i][0], c: at.c + d[i][1] }; return 'stay'; }
+    p.k = k; p.at = null; return 'back';
+  };
+  Game.prototype.done = function () { return this.freeCells().length === 0; };
+  Game.prototype.reset = function () { for (var i = 0; i < this.pieces.length; i++) { this.pieces[i].at = null; this.pieces[i].k = 0; } };
+  /* hint: {id,k,r,c} the next piece to place (keeping what is placed), or {wrong:id} a placed piece to take back */
+  Game.prototype.hint = function () {
+    var self = this, real = this.pieces.filter(function (p) { return !p.decoy; }), fixed = {}, i, s, p;
+    for (i = 0; i < this.pieces.length; i++) { p = this.pieces[i]; if (p.at) fixed[p.id] = { k: p.k, r: p.at.r, c: p.at.c }; }
+    var pool = this.pieces.map(function (q) { return { id: q.id, cells: q.base }; });
+    var usable = pool.filter(function (q) { return !self.piece(q.id).decoy || fixed[q.id]; });
+    s = solve(this.target, usable, fixed);
+    if (s) { for (i = 0; i < real.length; i++) if (!real[i].at) return { id: real[i].id, k: s[real[i].id].k, r: s[real[i].id].r, c: s[real[i].id].c }; return null; }
+    for (i = 0; i < this.pieces.length; i++) { p = this.pieces[i]; if (!p.at) continue;
+      var f2 = {}; for (var q in fixed) if (q !== p.id) f2[q] = fixed[q];
+      if (p.decoy || solve(this.target, usable.filter(function (u) { return u.id !== p.id || !self.piece(u.id).decoy; }), f2)) return { wrong: p.id }; }
+    return { wrong: null };
+  };
+  return { parse: parse, norm: norm, rot: rot, rotK: rotK, flip: flip, key: key, sameByRotation: sameByRotation, isMirrorOf: isMirrorOf,
+           chiral: chiral, bbox: bbox, setOf: setOf, connected: connected, solve: solve, placeCells: placeCells, fitsAnywhere: fitsAnywhere, Game: Game };
+})();
+
+/* ── TRAINING (3.206.0, the owner, 12 Dec 2026): "Educational Training" before practice. A chapter may have a Training step between
+   Mark 1 and Mark 2: playful levels where the student joins pieces by hand (drag, tap to turn), learns to spot the mirror piece,
+   then joins in the head, up to a Mark 3 question. It opens once Mark 1 is passed and never blocks Mark 2. A level done is a flag
+   ("tr" + chapter + the level as a letter), so it is kept and synced like a passed Mark. The levels are as the owner tested them. ── */
+var TRAIN = { fp: { levels: [{"kind":"build","stage":1,"guide":"दोनों टुकड़े खींचकर आकृति में रखो","tip":"पहले खाने गिनो: 4 + 2 = 6, पूरी आकृति","skill":"खाने गिनना","W":3,"H":2,"target":[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]],"frame":[],"pieces":[{"id":"p1","cells":[[0,0],[1,0],[1,1],[1,2]]},{"id":"p2","cells":[[0,0],[0,1]]}]},{"kind":"build","stage":1,"guide":"वर्ग पूरा करो। टुकड़े को छूकर घुमाओ","tip":"घुमाने से टुकड़े का आकार नहीं बदलता, सिर्फ़ दिशा बदलती है","skill":"घुमाकर देखना","W":3,"H":3,"target":[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]],"frame":[],"pieces":[{"id":"p1","cells":[[0,0],[0,1],[1,0],[1,1],[2,0]]},{"id":"p2","cells":[[0,0],[0,1],[0,2],[1,2]]}]},{"kind":"build","stage":1,"guide":"तीनों टुकड़ों से आयत बनाओ","tip":"कोने से शुरू करो: कोने में कौन-सा टुकड़ा बैठेगा?","skill":"कोने से शुरू करना","W":4,"H":3,"target":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3]],"frame":[],"pieces":[{"id":"p1","cells":[[0,0],[0,1],[0,2],[1,0]]},{"id":"p2","cells":[[0,1],[0,2],[1,0],[1,1]]},{"id":"p3","cells":[[0,0],[1,0],[1,1],[1,2]]}]},{"kind":"build","stage":2,"guide":"वर्ग का कटा भाग भरो","tip":"दो टुकड़े एक जैसे दिखते हैं। उलटा (दर्पण) टुकड़ा घुमाने से कभी सीधा नहीं होता","skill":"उलटा टुकड़ा पहचानना","W":4,"H":4,"target":[[2,3],[3,1],[3,2],[3,3]],"frame":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[3,0]],"pieces":[{"id":"p1","cells":[[0,0],[0,1],[1,0],[2,0]],"decoy":"mirror"},{"id":"p2","cells":[[0,0],[0,1],[1,1],[2,1]]}]},{"kind":"build","stage":2,"guide":"सही टुकड़ा चुनो और कटा भाग भरो","tip":"खाने गिनो, फिर कटे भाग का सबसे लंबा किनारा और उसके मोड़ मिलाओ","skill":"किनारे और मोड़ मिलाना","W":5,"H":5,"target":[[0,0],[1,0],[2,0],[1,1],[3,0],[1,2]],"frame":[[0,1],[0,2],[0,3],[0,4],[1,3],[1,4],[2,1],[2,2],[2,3],[2,4],[3,1],[3,2],[3,3],[3,4],[4,0],[4,1],[4,2],[4,3],[4,4]],"pieces":[{"id":"p1","cells":[[0,0],[0,1],[1,1],[2,1],[2,2],[2,3]],"decoy":"shape"},{"id":"p2","cells":[[0,2],[1,2],[2,0],[2,1],[2,2],[3,2]]},{"id":"p3","cells":[[0,0],[0,1],[0,2],[0,3],[1,1],[2,1]],"decoy":"mirror"}]},{"kind":"build","stage":2,"guide":"चारों टुकड़ों से वर्ग बनाओ","tip":"सबसे अटपटा टुकड़ा पहले रखो: उसके लिए जगहें सबसे कम होती हैं","skill":"अटपटा टुकड़ा पहले","W":4,"H":4,"target":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[3,0],[3,1],[3,2],[3,3]],"frame":[],"pieces":[{"id":"p1","cells":[[0,1],[1,0],[1,1],[2,1]]},{"id":"p2","cells":[[0,0],[1,0],[1,1]]},{"id":"p3","cells":[[0,1],[1,0],[1,1],[2,0],[2,1]]},{"id":"p4","cells":[[0,0],[1,0],[1,1],[2,1]]}]},{"kind":"pick","type":"join","stage":3,"guide":"इन 2 टुकड़ों को जोड़कर कौन-सी आकृति बनेगी?","rule":"घुमा सकते हो, पलट नहीं","tip":"हर विकल्प में पहले खाने गिनो: 5 + 4 = 9","skill":"मन में जोड़ना","pieces":[{"id":"p1","cells":[[0,0],[0,1],[1,0],[1,1],[2,0]]},{"id":"p2","cells":[[0,0],[1,0],[2,0],[2,1]]}],"opts":[{"cells":[[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,2],[3,0],[3,1]],"why":"shape"},{"cells":[[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1]],"why":"right"},{"cells":[[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1],[4,0]],"why":"count"},{"cells":[[0,1],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1]],"why":"mirror"}],"ans":1},{"kind":"pick","type":"hole","stage":3,"guide":"कौन-सा टुकड़ा वर्ग को पूरा करेगा?","rule":"घुमा सकते हो, पलट नहीं","tip":"टुकड़े को मन में घुमाओ, पलटो नहीं","skill":"मन में घुमाना","N":5,"given":[[0,3],[0,4],[1,0],[1,4],[2,0],[2,1],[2,2],[2,4],[3,0],[3,1],[3,2],[3,3],[3,4],[4,0],[4,1],[4,2],[4,3],[4,4]],"hole":[[0,2],[0,1],[1,1],[1,2],[1,3],[0,0],[2,3]],"opts":[{"cells":[[0,3],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2]],"why":"mirror"},{"cells":[[0,2],[1,1],[1,2],[2,1],[3,0],[3,1],[3,2]],"why":"shape"},{"cells":[[0,0],[0,1],[0,2],[1,1],[2,1],[2,2],[3,2]],"why":"mirror-shape"},{"cells":[[0,2],[1,1],[1,2],[2,1],[2,2],[3,0],[3,1]],"why":"right","k":1}],"ans":3},{"kind":"pick","type":"join","stage":3,"guide":"इन 3 टुकड़ों को जोड़कर कौन-सी आकृति बनेगी?","rule":"घुमा सकते हो, पलट नहीं","tip":"गिनो, फिर हर आकृति में सबसे अटपटा टुकड़ा ढूँढो","skill":"टुकड़ा ढूँढना","pieces":[{"id":"p1","cells":[[0,0],[0,1],[0,2],[1,1]]},{"id":"p2","cells":[[0,1],[0,2],[1,0],[1,1]]},{"id":"p3","cells":[[0,0],[1,0],[2,0],[2,1]]}],"opts":[{"cells":[[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[2,3],[3,1],[3,2]],"why":"right"},{"cells":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[2,3],[3,1],[3,2]],"why":"count"},{"cells":[[0,1],[0,2],[0,3],[1,0],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[3,1],[3,2]],"why":"mirror"},{"cells":[[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,2],[2,3],[3,1],[3,2]],"why":"shape"}],"ans":0},{"kind":"pick","type":"hole","stage":4,"guide":"कौन-सा टुकड़ा वर्ग को पूरा करेगा?","rule":"घुमा सकते हो, पलट नहीं","tip":"Mark 3 जैसा: दो टुकड़े उलटे हैं, एक का आकार अलग, सही सिर्फ़ एक","skill":"Mark 3 का प्रश्न","N":6,"given":[[0,0],[0,1],[0,2],[0,3],[0,4],[1,0],[1,1],[1,2],[1,3],[1,4],[2,0],[2,1],[2,2],[2,3],[3,0],[3,1],[3,2],[3,3],[3,4],[4,0],[4,1],[4,2],[4,3],[4,4],[5,0],[5,1]],"hole":[[5,5],[5,4],[4,5],[3,5],[2,5],[5,3],[1,5],[5,2],[2,4],[0,5]],"opts":[{"cells":[[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[3,2],[3,3],[4,3],[5,3]],"why":"mirror"},{"cells":[[0,0],[0,1],[0,2],[1,2],[1,3],[2,2],[3,1],[3,2],[4,2],[5,2]],"why":"mirror-shape"},{"cells":[[0,0],[0,1],[0,2],[0,3],[1,0],[2,0],[3,0],[3,1],[4,0],[5,0]],"why":"right","k":2},{"cells":[[0,4],[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[2,2],[2,5],[3,5]],"why":"shape"}],"ans":2}] } };
+var TR_COL = ['var(--primary)', 'var(--hl2)', 'var(--hl3)', 'var(--hl4)', 'var(--hl1)'];
+var TR_STAGE = { 1: 'हाथ से जोड़ो', 2: 'सही टुकड़ा पहचानो', 3: 'मन में जोड़ो', 4: 'Mark 3 जैसा' };
+var TR_LETTER = ['(a)', '(b)', '(c)', '(d)'];
+function trKey(ch, i) { return 'tr' + ch + 'abcdefghijklmnop'.charAt(i); }
+function trDone(u, ch, i) { return !!(u && u.flags[trKey(ch, i)]); }
+function trCount(u, ch) { var n = 0, i; if (!has(TRAIN, ch)) return 0; for (i = 0; i < TRAIN[ch].levels.length; i++) if (trDone(u, ch, i)) n++; return n; }
+function trFirst(u, ch) { var i, L = TRAIN[ch].levels; for (i = 0; i < L.length; i++) if (!trDone(u, ch, i)) return i; return 0; }
+function trOpen(u, mine, ch) { var m1 = markTopic(mine, ch, 1); return !!(m1 && markPassed(u, m1)); }
+/* the Training row of a chapter page, between Mark 1 and Mark 2 */
+function trRow(u, mine, c, due) {
+  var L = TRAIN[c.id].levels.length, n = trCount(u, c.id), ok = n >= L, open = trOpen(u, mine, c.id), cls = ok ? 'done' : open ? 'now' : 'locked';
+  return '<button type="button" role="listitem" class="mp-n tr-step ' + cls + (due ? ' due' : '') + '" data-act="' + (open ? 'train' : 'train-locked') + '" data-ch="' + esc(c.id) + '"' +
+    ' aria-label="Training' + (ok ? ', done' : open ? ', ' + n + ' of ' + L + ' levels' : ', opens after Mark 1') + '">' +
+    '<span class="mp-dot">' + (ok ? li('check', 22) : open ? li('pieces', 22) : li('lock', 20)) + '</span>' +
+    '<span class="mp-b"><span class="mp-t">Training</span>' + (open && n && !ok ? '<span class="ch-prog"><span class="ch-bar"><i style="width:' + pct(n, L) + '%"></i></span>' +
+    '<span class="ch-n num" aria-hidden="true">' + n + '/' + L + '</span></span>' : '') + '</span></button>';
+}
+ACTIONS.train = function (el) { var ch = el.getAttribute('data-ch') || ''; if (has(TRAIN, ch) && trOpen(user, topicsOf(user), ch)) go('train', { ch: ch, lv: trFirst(user, ch) }); };
+/* the checks open a training directly (a browser run by a test only: navigator.webdriver) */
+if (navigator.webdriver) window.__iopetOpenTrain = function (ch) { if (has(TRAIN, ch)) go('train', { ch: ch, lv: 0 }); };
+ACTIONS['train-locked'] = function () { sense('refuse'); toast('Training opens when you pass Mark 1.', li('lock', 18)); };
+SCREENS.train = function (p) {
+  var ch = p && has(TRAIN, p.ch) ? p.ch : '';
+  if (!ch) return '<div class="page bg-topics">' + subHead('Training') + '<div class="empty"><div class="empty-t">This training is not in your course</div></div></div>';
+  return '<div class="page tr" data-ch="' + ch + '"><div class="tr-top"><button type="button" class="tr-x" data-act="back" aria-label="Close">' + li('close') + '</button>' +
+    '<div class="tr-dots"></div><span></span></div><div class="tr-stage"></div><div class="tr-dock"></div></div>';
+};
+AFTER.train = function (sc) {
+  var root = sc.querySelector('.page.tr'), ch, p = top() && top().p;
+  if (!root || !p) return;
+  ch = root.getAttribute('data-ch');
+  trMount(root, ch, p);
+};
+function trMount(root, ch, p) {
+  var LV = TRAIN[ch].levels, $stage = root.querySelector('.tr-stage'), $dock = root.querySelector('.tr-dock'), $dots = root.querySelector('.tr-dots');
+  var cur = Math.max(0, Math.min(LV.length - 1, +p.lv || 0)), view = null, calm = calmMotion();
+  function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function button(cls, label, fn) { var b = h('button', 'btn ' + cls, label); b.type = 'button'; b.onclick = fn; return b; }
+  function clear() { $stage.innerHTML = ''; $dock.innerHTML = ''; $stage.scrollTop = 0; }
+  function contentW() { return Math.min(root.clientWidth || window.innerWidth, 412) - 48; }
+  function dots(on) {
+    $dots.innerHTML = '';
+    LV.forEach(function (l, i) {
+      var reach = i === 0 || trDone(user, ch, i - 1) || trDone(user, ch, i), d = h('button', 'tr-dot' + (trDone(user, ch, i) ? ' done' : '') + (i === on ? ' on' : ''));
+      d.type = 'button'; d.setAttribute('aria-label', 'Level ' + (i + 1));
+      if (reach && i !== on) d.onclick = function () { play(i); }; else if (!reach) d.disabled = true;
+      $dots.appendChild(d);
+    });
+  }
+  function header(kick, guide, rule, tip) {
+    $stage.appendChild(h('div', 'tr-kick', kick));
+    var q = h('div', 'tr-q', esc(guide)); q.setAttribute('lang', 'hi'); if (rule) q.appendChild(h('span', 'tr-rule', '(' + esc(rule) + ')')); $stage.appendChild(q);
+    if (tip) { var t = h('div', 'tr-tip', li('bulb', 18) + '<span lang="hi">' + esc(tip) + '</span>'); $stage.appendChild(t); }
+  }
+  function sheet(kind, title, text, buttons, fig) {
+    var old = $dock.querySelector('.tr-sheet'); if (old) old.parentNode.removeChild(old);
+    var s = h('div', 'tr-sheet ' + kind); s.appendChild(h('div', 'tr-sh-t', esc(title))); if (text) { var x = h('div', 'tr-sh-x', esc(text)); x.setAttribute('lang', 'hi'); s.appendChild(x); }
+    if (fig) { var f = h('div', 'tr-sh-fig'); f.appendChild(fig); s.appendChild(f); }
+    if (buttons && buttons.length) { var row = h('div', 'tr-row'); buttons.forEach(function (b) { row.appendChild(b); }); s.appendChild(row); }
+    $dock.appendChild(s); return s;
+  }
+  function pass() {   /* a level done: kept as a flag */
+    if (!user.flags[trKey(ch, cur)]) { user.flags[trKey(ch, cur)] = 1; save(); }
+    dots(cur);
+  }
+  function next() { if (cur + 1 >= LV.length) finish(); else play(cur + 1); }
+  function play(i) {
+    cur = i; p.lv = i; clear(); dots(i); view = null;
+    var l = LV[i];
+    if (l.kind === 'build') build(l, { kick: 'Level ' + (i + 1) + ' · ' + TR_STAGE[l.stage] }); else pick(l);
+  }
+  function finish() {
+    clear(); dots(-1); view = null;
+    var hero = h('div', 'tr-end'), m = h('div', 'tr-medal', li('check', 48)), k;
+    if (!calm) for (k = 0; k < 12; k++) { var sp = h('i', 'tr-spark'); sp.style.cssText = '--a:' + (k * 30) + 'deg;--sc:' + TR_COL[k % 4]; m.appendChild(sp); }
+    hero.appendChild(m);
+    hero.appendChild(h('div', 'tr-end-t', 'Training complete'));
+    var d = h('div', 'tr-end-d', 'आपने खाने गिनना, घुमाकर देखना और उलटा टुकड़ा पहचानना सीख लिया। अब Mark 2 और Mark 3 के कठिन प्रश्नों की बारी।'); d.setAttribute('lang', 'hi'); hero.appendChild(d);
+    $stage.appendChild(hero);
+    $dock.appendChild(button('btn-primary', 'Continue', function () { appBack(); }));
+    sense('milestone');
+  }
+
+  /* ---------- by hand: drag a piece, tap to turn it ---------- */
+  function build(l, o) {
+    var lev = { W: l.W, H: l.H, target: l.target, frame: l.frame, pieces: l.pieces.map(function (pc, k) { return { id: pc.id, cells: pc.cells, decoy: pc.decoy || null, color: pc.color || TR_COL[k % TR_COL.length] }; }) };
+    var G = new TRE.Game(lev), cw = contentW();
+    var bc = Math.max(28, Math.min(52, Math.floor(cw / l.W), Math.floor((window.innerHeight || 700) * 0.34 / l.H)));
+    var dims = lev.pieces.map(function (pc) { var b = TRE.bbox(pc.cells); return Math.max(b.w, b.h); }), sum = dims.reduce(function (a, b) { return a + b; }, 0);
+    var tc = Math.max(20, Math.min(36, Math.round(bc * 0.72), Math.floor((cw - 12 * (lev.pieces.length - 1)) / sum)));
+    header(o.kick, l.guide, null, l.tip);
+    var wrap = h('div', 'tr-boardwrap'), board = h('div', 'tr-board'); board.style.width = l.W * bc + 'px'; board.style.height = l.H * bc + 'px';
+    wrap.appendChild(board); $stage.appendChild(wrap);
+    lev.frame.forEach(function (q) { cell(board, q, bc, 'f'); });
+    lev.target.forEach(function (q) { cell(board, q, bc, 't'); });
+    var fb = h('div', 'tr-fb'); fb.setAttribute('lang', 'hi'); fb.setAttribute('aria-live', 'polite'); $stage.appendChild(fb);
+    $stage.appendChild(h('div', 'tr-label', '<span lang="hi">' + li('move', 16) + 'खींचकर रखो</span><span lang="hi">' + li('sync', 16) + 'छूकर घुमाओ</span>'));
+    var tray = h('div', 'tr-tray'); $stage.appendChild(tray);
+    var slots = {};
+    lev.pieces.forEach(function (pc, k) { var s = h('div', 'tr-slot'); s.style.width = s.style.height = dims[k] * tc + 'px'; slots[pc.id] = s; tray.appendChild(s); });
+    var row = h('div', 'tr-row');
+    row.appendChild(button('tr-quiet', li('bulb', 20) + 'Hint', function () { hint(); }));
+    row.appendChild(button('tr-quiet', li('sync', 20) + 'Reset', function () { if (won) return; G.reset(); say(''); render(); }));
+    $dock.appendChild(row);
+    var won = false, ghosts = [];
+    view = { G: G, board: board, bc: bc };
+    function say(t) { fb.textContent = t; fb.classList.remove('say'); if (t && !calm) { void fb.offsetWidth; fb.classList.add('say'); } }
+    function pieceEl(pc, s) {
+      var cs = G.cellsOf(pc), b = TRE.bbox(cs), e = h('div', 'tr-pc');
+      e.style.width = b.w * s + 'px'; e.style.height = b.h * s + 'px'; e.setAttribute('data-id', pc.id);
+      cs.forEach(function (c, i) { var k = h('div', 'tr-pcell'); k.style.cssText = 'left:' + c[1] * s + 'px;top:' + c[0] * s + 'px;width:' + s + 'px;height:' + s + 'px;--pc:' + pc.color + ';--i:' + i; e.appendChild(k); });
+      return e;
+    }
+    function render(anim) {
+      var old = board.querySelectorAll('.tr-pc'), i;
+      for (i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+      G.pieces.forEach(function (pc) {
+        slots[pc.id].innerHTML = '';
+        var e;
+        if (pc.at) { e = pieceEl(pc, bc); e.style.left = pc.at.c * bc + 'px'; e.style.top = pc.at.r * bc + 'px'; board.appendChild(e); hook(e, bc); }
+        else { e = pieceEl(pc, tc); slots[pc.id].appendChild(e); hook(e, tc); }
+        if (anim && anim[pc.id] && !calm) e.classList.add(anim[pc.id]);
+      });
+    }
+    function clearGhost() { ghosts.forEach(function (g) { if (g.parentNode) g.parentNode.removeChild(g); }); ghosts = []; }
+    function showGhost(pc, k, r, c, cls) {
+      clearGhost();
+      TRE.placeCells(pc.base, { k: k, r: r, c: c }).forEach(function (q) { var g = cell(board, q, bc, cls); g.style.setProperty('--pc', pc.color); ghosts.push(g); });
+    }
+    function pulse(e) { if (e && !calm) { e.classList.remove('pulse'); void e.offsetWidth; e.classList.add('pulse'); } }
+    function hint() {
+      if (won) return;
+      var x = G.hint(); if (!x) return;
+      if (x.wrong) { say('एक टुकड़ा ग़लत जगह है। उसे वापस खींचो'); pulse(board.querySelector('.tr-pc[data-id="' + x.wrong + '"]')); return; }
+      var pc = G.piece(x.id), turns = (x.k - pc.k + 4) % 4;
+      if (TRE.key(TRE.rotK(pc.base, x.k)) === TRE.key(TRE.rotK(pc.base, pc.k))) turns = 0;   // a turn that changes nothing is no turn
+      showGhost(pc, x.k, x.r, x.c, 'h'); setTimeout(clearGhost, 1800);
+      say(turns ? 'यह टुकड़ा ' + turns + ' बार घुमाकर यहाँ रखो' : 'यह टुकड़ा यहाँ रखो');
+      pulse(slots[pc.id].querySelector('.tr-pc'));
+    }
+    var WHY = { out: 'यहाँ नहीं बैठा: टुकड़ा आकृति से बाहर जा रहा है', over: 'यहाँ नहीं बैठा: दूसरे टुकड़े पर चढ़ रहा है',
+      mirror: 'यह उलटा (दर्पण) टुकड़ा है, घुमाकर भी नहीं बैठेगा', shape: 'इसका आकार कटे भाग से नहीं मिलता। खाने गिनो', room: 'इसके लिए जगह नहीं बची: कोई टुकड़ा ग़लत जगह है' };
+    function hook(e, s) {
+      e.addEventListener('pointerdown', function (ev) {
+        if (won || (ev.button && ev.button > 0)) return;
+        if (ev.preventDefault) ev.preventDefault();
+        var id = e.getAttribute('data-id'), pc = G.piece(id), rc = e.getBoundingClientRect();
+        var d = { x0: ev.clientX, y0: ev.clientY, ux: (ev.clientX - rc.left) / s, uy: (ev.clientY - rc.top) / s, moved: false, lift: ev.pointerType === 'touch' ? 28 : 0, fl: null, at: null, from: null };
+        function move(m) {
+          var dx = m.clientX - d.x0, dy = m.clientY - d.y0;
+          if (!d.moved) { if (dx * dx + dy * dy < 49) return; d.moved = true; start(); }
+          if (m.preventDefault) m.preventDefault();
+          place(m.clientX, m.clientY);
+        }
+        function start() {
+          d.from = pc.at; if (pc.at) G.lift(id);
+          d.fl = pieceEl(pc, bc); d.fl.className += ' float'; root.appendChild(d.fl); e.style.visibility = 'hidden';
+        }
+        function place(x, y) {
+          var L = x - d.ux * bc, T = y - d.uy * bc - d.lift, br = board.getBoundingClientRect(), rr = root.getBoundingClientRect();
+          d.fl.style.transform = 'translate(' + (L - rr.left) + 'px,' + (T - rr.top) + 'px)';
+          var r = Math.round((T - br.top) / bc), c = Math.round((L - br.left) / bc);
+          var bb = TRE.bbox(G.cellsOf(pc)), cx = L + bb.w * bc / 2, cy = T + bb.h * bc / 2;
+          d.at = { r: r, c: c, near: cx > br.left - bc && cx < br.right + bc && cy > br.top - bc && cy < br.bottom + bc };
+          if (!G.check(id, pc.k, r, c)) showGhost(pc, pc.k, r, c, 'g'); else clearGhost();
+        }
+        function up() {
+          off();
+          if (!d.moved) { turn(); return; }
+          clearGhost(); if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl);
+          var res = null, a = {};
+          if (d.at && d.at.near) res = G.drop(id, d.at.r, d.at.c);
+          if (res && res.ok) { buzz(8); say(''); render(); if (res.done) win(); return; }
+          G.lift(id);
+          if (res) { var why = res.why; if (res.nowhere && !pc.decoy && why !== 'out') why = 'room'; say(WHY[why] || WHY.out); sense('refuse'); }
+          a[id] = 'back'; render(a);
+        }
+        function cancel() { off(); clearGhost(); if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); if (d.moved && d.from) pc.at = d.from; render(); }
+        function turn() {
+          var r = G.turn(id), a = {}; a[id] = 'spin';
+          if (r === 'back') { say('घुमाने पर जगह नहीं बची, टुकड़ा वापस आ गया'); a[id] = 'back'; }
+          buzz(6); render(a); if (G.done()) win();
+        }
+        function off() { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel); }
+        window.addEventListener('pointermove', move, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cancel);
+      });
+    }
+    function win() {
+      won = true; clearGhost(); say('');
+      if (!calm) board.classList.add('won');
+      sense('correct');
+      if (!o.byHand) pass();
+      setTimeout(function () {
+        sheet('ok', 'Correct!', o.winText || 'आपने सीखा: ' + l.skill, [button('tr-go', 'Continue', function () { if (o.byHand) pass(); next(); })]);
+      }, calm ? 0 : 360);
+    }
+    render();
+    view.drop = function (id, r, c) { var res = G.drop(id, r, c); render(); if (res.ok && res.done) win(); return res; };
+  }
+  function cell(board, q, s, cls) { var e = h('div', 'tr-cell ' + cls); e.style.cssText = 'left:' + q[1] * s + 'px;top:' + q[0] * s + 'px;width:' + s + 'px;height:' + s + 'px'; board.appendChild(e); return e; }
+
+  /* ---------- in the head: choose, then Check ---------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  function svgEl(tag, at) { var e = document.createElementNS(NS, tag), k; for (k in at) if (has(at, k)) e.setAttribute(k, at[k]); return e; }
+  /* an exam-style figure: thin lines between the cells, the outline heavier; fills colour cells (explanations only) */
+  function figure(cells, s, opt) {
+    opt = opt || {};
+    var all = cells.concat(opt.ghost || []), b = TRE.bbox(all), pad = 2, set = TRE.setOf(cells), dd = '';
+    var svg = svgEl('svg', { width: b.w * s + pad * 2, height: b.h * s + pad * 2, viewBox: (-pad) + ' ' + (-pad) + ' ' + (b.w * s + pad * 2) + ' ' + (b.h * s + pad * 2), 'class': 'tr-fig', 'aria-hidden': 'true' });
+    (opt.ghost || []).forEach(function (q) { svg.appendChild(svgEl('rect', { x: q[1] * s, y: q[0] * s, width: s, height: s, fill: 'none', 'class': 'tr-fig-gh' })); });
+    cells.forEach(function (q) {
+      var f = opt.fills && opt.fills[q[0] + ',' + q[1]], r = svgEl('rect', { x: q[1] * s, y: q[0] * s, width: s, height: s, 'class': 'tr-fig-c' });
+      if (f) r.style.fill = f;
+      svg.appendChild(r);
+    });
+    cells.forEach(function (q) { var r = q[0], c = q[1];
+      if (!set[(r - 1) + ',' + c]) dd += 'M' + c * s + ' ' + r * s + 'h' + s;
+      if (!set[(r + 1) + ',' + c]) dd += 'M' + c * s + ' ' + (r + 1) * s + 'h' + s;
+      if (!set[r + ',' + (c - 1)]) dd += 'M' + c * s + ' ' + r * s + 'v' + s;
+      if (!set[r + ',' + (c + 1)]) dd += 'M' + (c + 1) * s + ' ' + r * s + 'v' + s; });
+    svg.appendChild(svgEl('path', { d: dd, 'class': 'tr-fig-o' }));
+    return svg;
+  }
+  function pick(l) {
+    var cw = contentW(), chosen = -1, misses = 0, done = false, tried = -1;
+    header('Level ' + (cur + 1) + ' · ' + TR_STAGE[l.stage], l.guide, l.rule, l.tip);
+    var given = h('div', 'tr-given'), w;
+    if (l.type === 'join') {
+      var gs = Math.min(22, Math.floor((cw - 20 * (l.pieces.length - 1)) / l.pieces.reduce(function (a, pc) { return a + TRE.bbox(pc.cells).w + 1; }, 0)));
+      l.pieces.forEach(function (pc, i) { w = h('div'); w.appendChild(figure(pc.cells, gs)); w.appendChild(h('div', 'tr-gl', 'टुकड़ा ' + (i + 1))); given.appendChild(w); });
+    } else {
+      var hs = Math.min(24, Math.floor(Math.min(cw * 0.62, (window.innerHeight || 700) * 0.26) / l.N));
+      w = h('div'); w.appendChild(figure(l.given, hs, { ghost: l.hole })); w.appendChild(h('div', 'tr-gl', 'प्रश्न आकृति')); given.appendChild(w);
+    }
+    $stage.appendChild(given);
+    var grid = h('div', 'tr-opts'), cards = [], maxd = 1;
+    l.opts.forEach(function (o) { var b = TRE.bbox(o.cells); maxd = Math.max(maxd, b.w, b.h); });
+    var os = Math.min(22, Math.floor(((cw - 12) / 2 - 24) / maxd));
+    l.opts.forEach(function (o, k) {
+      var c = h('button', 'tr-opt'); c.type = 'button'; c.appendChild(h('span', 'tr-lt', TR_LETTER[k])); c.appendChild(figure(o.cells, os));
+      c.setAttribute('aria-label', 'Option ' + TR_LETTER[k]);
+      c.onclick = function () { if (done || k === tried) return; choose(k); };
+      cards.push(c); grid.appendChild(c);
+    });
+    $stage.appendChild(grid);
+    var chk = button('tr-check', 'Check', function () { check(); }); chk.disabled = true; $dock.appendChild(chk);
+    function choose(k) {
+      var s = $dock.querySelector('.tr-sheet.try'); if (s) s.parentNode.removeChild(s);
+      chosen = k; cards.forEach(function (c, i) { c.classList.toggle('sel', i === k); }); chk.disabled = false; sense('select');
+    }
+    var WHY = { mirror: l.type === 'join' ? 'इसमें एक टुकड़ा उलटा (दर्पण) लगा है। घुमाकर ऐसा नहीं बनता' : 'यह उलटा (दर्पण) टुकड़ा है। घुमाने से नहीं बैठता',
+      shape: 'खाने उतने ही हैं, पर आकार अलग है', 'mirror-shape': 'यह अलग आकार का उलटा टुकड़ा है', count: 'इसमें खाने ज़्यादा हैं' };
+    var NUDGE = { mirror: 'देखो, कोई टुकड़ा उलटा तो नहीं लगा?', shape: 'खाने गिनो, फिर किनारे और मोड़ मिलाओ', 'mirror-shape': 'आकार और दिशा, दोनों मिलाओ', count: 'पहले हर विकल्प के खाने गिनो' };
+    function rightWords() {
+      if (l.type === 'join') return 'टुकड़े ठीक ऐसे जुड़ते हैं, रंग देखो';
+      var k = l.opts[l.ans].k;
+      return 'कटा भाग ' + l.hole.length + ' खानों का है। सही टुकड़ा ' + (k === 2 ? '180° (आधा चक्कर)' : k === 1 ? '90° घड़ी की उलटी दिशा में' : '90° घड़ी की दिशा में') + ' घुमाकर बैठता है';
+    }
+    function solutionFig() {
+      var fills = {};
+      if (l.type === 'join') {
+        var sol = TRE.solve(l.opts[l.ans].cells, l.pieces.map(function (pc) { return { id: pc.id, cells: pc.cells }; }));
+        l.pieces.forEach(function (pc, i) { TRE.placeCells(pc.cells, sol[pc.id]).forEach(function (q) { fills[q[0] + ',' + q[1]] = TR_COL[i]; }); });
+        return figure(l.opts[l.ans].cells, 16, { fills: fills });
+      }
+      l.hole.forEach(function (q) { fills[q[0] + ',' + q[1]] = TR_COL[0]; });
+      return figure(l.given.concat(l.hole), Math.min(16, Math.floor(96 / l.N)), { fills: fills });
+    }
+    function check() {
+      if (chosen < 0 || done) return;
+      var o = l.opts[chosen];
+      cards.forEach(function (c) { c.classList.remove('sel'); });
+      if (chosen === l.ans) {
+        done = true; cards[chosen].classList.add('right'); chk.disabled = true; sense('correct'); pass();
+        sheet('ok', 'Correct!', rightWords(), [button('tr-go', 'Continue', next)], solutionFig());
+        return;
+      }
+      misses++; chk.disabled = true; sense('wrong');
+      if (misses < 2) {   /* one more try: the answer tried keeps its plain look, its line in the Try-again colour */
+        tried = chosen; cards[chosen].classList.add('tried'); chosen = -1;
+        sheet('try', 'Try again', NUDGE[o.why]);
+        return;
+      }
+      done = true;
+      cards.forEach(function (c, i) { c.classList.remove('tried'); if (i === l.ans) c.classList.add('right'); else if (i === chosen || i === tried) c.classList.add('wrong'); });
+      var why = WHY[o.why] + (o.why === 'count' ? ': ' + o.cells.length + ', चाहिए ' + l.opts[l.ans].cells.length : '');
+      sheet('miss', 'Not quite', 'सही उत्तर ' + TR_LETTER[l.ans] + '। ' + why + '। ' + rightWords(),
+        [button('tr-plain', li('move', 20) + 'हाथ से जोड़ो', function () { byHand(l); }), button('tr-quiet', 'Continue', function () { pass(); next(); })], solutionFig());
+    }
+  }
+  /* after two misses: rebuild the right answer by hand, then go on */
+  function byHand(l) {
+    clear(); dots(cur);
+    var fl, b;
+    if (l.type === 'join') { b = TRE.bbox(l.opts[l.ans].cells);
+      fl = { W: b.w, H: b.h, target: l.opts[l.ans].cells, frame: [], pieces: l.pieces, guide: 'इन टुकड़ों से आकृति ' + TR_LETTER[l.ans] + ' हाथ से बनाओ', tip: 'टुकड़े घुमा सकते हो, पलट नहीं सकते', skill: l.skill };
+    } else {
+      fl = { W: l.N, H: l.N, target: l.hole, frame: l.given, guide: 'सही टुकड़ा खींचकर कटा भाग भरो', tip: 'उलटे टुकड़े घुमाकर देखो: वे कभी नहीं बैठते', skill: l.skill,
+        pieces: l.opts.map(function (o, k) { return { id: 'o' + k, cells: o.cells, color: TR_COL[k], decoy: k === l.ans ? null : (o.why === 'mirror' ? 'mirror' : 'shape') }; }) };
+    }
+    build(fl, { kick: 'Level ' + (cur + 1) + ' · हाथ से जाँचो', byHand: true, winText: 'सही उत्तर ' + TR_LETTER[l.ans] + ' था। आपने सीखा: ' + l.skill });
+  }
+  /* the checks drive the levels from here (a browser run by a test only: navigator.webdriver) */
+  if (navigator.webdriver) window.__iopetTrain = { level: function () { return cur; }, view: function () { return view; }, data: function () { return LV[cur]; }, solve: TRE.solve, rotK: TRE.rotK, key: TRE.key, play: play };
+  play(cur);
+}
+
 /* ── THE CHAPTER PAGE (3.9.0): what the chapter is worth in the exam, its three steps, and one button for the step that is due ── */
 ACTIONS.chapter = function (el) {
   var ch = el.getAttribute('data-ch') || '', plan = planOf(courseOf(user)), c = plan && /^[a-z0-9]{1,8}$/.test(ch) ? byId(plan.chapters, ch) : null;
@@ -8590,6 +9144,8 @@ SCREENS.chapter = function (p) {
   marks = c ? [1, 2, 3].map(function (m) { return markTopic(mine, c.id, m); }).filter(Boolean) : [];
   if (!marks.length) return '<div class="page bg-topics">' + subHead('Chapter') + '<div class="empty"><div class="empty-t">This chapter is not in your course</div></div></div>';
   due = chapterDue(u, marks); t = due.t;
+  /* 3.206.0 Training: once Mark 1 is passed and while its levels are not all done, it is the step to do (it never blocks Mark 2) */
+  var trDue = has(TRAIN, c.id) && trOpen(u, mine, c.id) && trCount(u, c.id) < TRAIN[c.id].levels.length && (!t || due.rev || (t.mark >= 2 && !topicStats(u, t).attempted));
   w = chWeight(c);
   /* 3.27.0 like a course in Brilliant, with only the chapter on the page: its picture, its English name over its Hindi
      one, one sentence; the three Marks as points on one line (no box, no lines between rows, no chips); and the one
@@ -8604,16 +9160,18 @@ SCREENS.chapter = function (p) {
        the bar shows the way to its pass. The words that said the same again (questions, minutes, pass mark, "Passed", the badge)
        are gone; a tap on a locked Mark still says why. */
     var st = topicStats(u, m), ok = markPassed(u, m), lk = !ok && markLock(u, m), now = !ok && !lk, cls = ok ? 'done' : lk ? 'locked' : 'now';
-    html += '<button type="button" role="listitem" class="mp-n ' + cls + (t && t.id === m.id ? ' due' : '') + '" data-act="' + (lk ? 'locked' : 'start') + '" data-topic="' + m.id + '"' +
+    html += '<button type="button" role="listitem" class="mp-n ' + cls + (!trDue && t && t.id === m.id ? ' due' : '') + '" data-act=""' + (lk ? 'locked' : 'start') + '" data-topic="' + m.id + '"' +
       ' aria-label="Mark ' + m.mark + ', ' + STEP_NAME[m.mark] + (ok ? ', passed' : lk ? ', locked' : '') + '">' +
       '<span class="mp-dot">' + (ok ? li('check', 22) : lk ? li('lock', 20) : m.mark) + '</span>' +
       '<span class="mp-b"><span class="mp-t">' + STEP_NAME[m.mark] + '</span>' + (now && st.attempted ? passBar(u, m) : '') + '</span></button>';
+    if (m.mark === 1 && has(TRAIN, c.id)) html += trRow(u, mine, c, trDue);   // 3.206.0 Training, between Mark 1 and Mark 2
   });
   /* the Marks that have no questions yet still show, so the whole way (Learn, Revise, Master) is clear from the first day */
   for (var m2 = marks.length + 1; m2 <= 3; m2++)
     html += '<div role="listitem" class="mp-n soon" aria-label="Mark ' + m2 + ', ' + STEP_NAME[m2] + ', coming soon"><span class="mp-dot">' + li('clock', 20) + '</span><span class="mp-b"><span class="mp-t">' + STEP_NAME[m2] + '</span></span></div>';
   html += '</div>';
-  if (t) html += '<div class="sm-dock"><button type="button" class="btn btn-primary" data-act="start" data-topic="' + t.id + '">' +
+  if (trDue) html += '<div class="sm-dock"><button type="button" class="btn btn-primary" data-act="train" data-ch="' + esc(c.id) + '">' + (trCount(u, c.id) ? 'Continue' : 'Start') + ' training</button></div>';
+  else if (t) html += '<div class="sm-dock"><button type="button" class="btn btn-primary" data-act="start" data-topic="' + t.id + '">' +
     (due.rev ? 'Practice' : topicStats(u, t).attempted ? 'Continue' : 'Start') + '</button></div>';   /* 3.31.0 the Mark to do is the one ringed above; a passed one
      due again is practised (Brilliant's word): "Revise" alone read as Mark 2, which is called Revise */
   return html + '</div>';

@@ -1449,3 +1449,24 @@ dark as it was, only lighter in weight, so the words and the drawing read as two
 - The table of numbers keeps its size and its light lines; its numbers at 600.
 - Seen on the old and the new app at 412 x 915 and 320 x 568, light and dark: a figure of numbers, a table, a circle, a
   plus, three circles, a counting figure, a row of boxes, a mirror, figure options of 82, 64 and 56 px; no script errors.
+
+### 12.26 Training: a chapter's playful step before practice (3.206.0, the owner, 12 Dec 2026)
+
+The owner: IOPET is an Indian Online Platform of *Educational Training*, so training comes first and practice after. A chapter
+may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`; the first is टुकड़ों से आकृति, `fp`).
+
+- **Where:** on the chapter page, a row "Training" between Learn (Mark 1) and Revise (Mark 2), its point a three-cell mark.
+  It opens once Mark 1 is passed and never locks Mark 2. While it is open and not finished, the page's one button starts it.
+- **What:** levels that rise one step at a time, as the owner tested them on his phone (the prototype he called perfect): join
+  pieces by hand (drag a piece onto the outline, tap it to turn it), find the right piece beside its mirror, then choose in the
+  head (choose, then Check), up to a Mark 3 question. A piece is never flipped, as in the exam: the levels teach to spot the
+  mirror piece instead. Each level has one guide line, one tip that names the thinking skill, a reason for every wrong drop,
+  and a Hint that shows where the next piece goes. Two misses in the head: the student rebuilds the right answer by hand.
+- **Look:** the quiz's own parts: the X and the dots on top, Check in charcoal, Continue in the right answer's green, the
+  result sheets (Correct!, Try again, Not quite). An option answers as a set's does: chosen in charcoal with the shadow,
+  right in green with the shadow, a first miss keeps its plain look (its line in the Try-again colour), after the last miss
+  the wrong ones fade with no shadow. The pieces take the explanation colours (`--primary`, `--hl1..4`); exam figures stay
+  ink lines. Motion only on a turn, a return, a hint and a level done; none with Reduce animations or reduce-motion.
+- **Kept:** a level done is a flag (`tr` + chapter + the level as a letter), synced like a passed Mark.
+- **Checked:** `check.js` plays every level in the browser, dragging and turning the pieces (one drag by touch).
+
