@@ -10,7 +10,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04          # pinned: Playwright 1.56.1 installs no Chromium on ubuntu-latest (26.04)
-    timeout-minutes: 10
+    timeout-minutes: 16          # 3.222.0 every Training level is played in dark and light (50 levels each): past ten minutes
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
