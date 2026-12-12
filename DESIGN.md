@@ -1450,35 +1450,43 @@ dark as it was, only lighter in weight, so the words and the drawing read as two
 - Seen on the old and the new app at 412 x 915 and 320 x 568, light and dark: a figure of numbers, a table, a circle, a
   plus, three circles, a counting figure, a row of boxes, a mirror, figure options of 82, 64 and 56 px; no script errors.
 
-### 12.26 Training: a chapter's playful step before practice (3.206.0; rebuilt with no words in 3.209.0, the owner, 12 Dec 2026)
+### 12.26 Training: a chapter's playful step before practice (3.206.0; no words 3.209.0; a set of the quiz itself 3.211.0, the owner, 12 Dec 2026)
 
 The owner: IOPET is an Indian Online Platform of *Educational Training*, so training comes first and practice after. A chapter
 may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`; the first is टुकड़ों से आकृति, `fp`).
 
 - **Where:** on the chapter page, a row "Training" between Learn (Mark 1) and Revise (Mark 2), its point a three-cell mark.
   It opens once Mark 1 is passed and never locks Mark 2. While it is open and not finished, the page's one button starts it.
-- **No words (3.209.0, the owner):** no question, guide, tip, hint, reason or rule on screen. The child works out how to turn
-  and fit the pieces alone. Only the X and the dots on top, the figure, the pieces, and the buttons Check and Continue, plus
-  the quiz's Try again sheet.
-- **Figure:** big, ink lines with no colour, sized to the screen (a cell up to 48px; a join level's four figures up to 36px).
-- **Pieces:** bare ink pieces, no tile or border, in the options' places (a row, or a 2x2 grid for a hole). A tap turns a
-  piece 90° (four turns go round); a drag with the thumb moves it. A touched piece: charcoal line, light grey inside.
-- **Right piece:** near its place in the right turn it snaps in by itself. When the figure is full, Check shows; on Check the
-  whole figure turns the right option's dark green, its line too, with a shadow inside and outside.
-- **Wrong piece:** let go on the figure where it cannot fit, only its lines turn yellow (no cross), Try again shows, and it goes
-  back to its place and first turn, dimmed like a tried option. On the last miss (the second) it goes back and the right
-  pieces turn and glide into place by themselves; Continue then has no green.
-- **Join level (2 or 3 pieces → which figure):** the given pieces sit below, the four answer figures are outlines with no tile;
-  the child builds the right figure by dragging the pieces into it. A piece only fits a figure it can complete.
+- **The quiz's own structure (3.211.0, the owner: "follow the actual app's structure… its Check button"):** `trStart(ch)` opens a
+  set of the practice quiz (for a chapter whose levels are all `build` or `pick`; `trGo` sends the others to their screen), one question a level not yet done: the X and one dot a level, Skip and Check (Check lies flat until
+  the figure is full, then rises), the result sheet (Correct!, Not quite, Skipped), Try again, Continue and the turn to the next
+  level. Nothing is judged before Check, as with an option. A level is not a Mark's answer: no XP, no mastery; a level done (right,
+  after two tries, or skipped) is a flag. The last Continue goes back to the chapter; the first time all levels are done, the big
+  celebration.
+- **No words (3.209.0):** no question, guide, tip, hint or reason on the page; the result sheet's words are the quiz's own.
+- **The game `fit`:** one figure (a join level: its four figures, the options) big, ink lines with no colour, a cell up to 48 px
+  (36 px for four); the pieces bare in the options' places (a row, or a 2 x 2 grid for a hole). A tap turns a piece 90° (four taps
+  round); a drag with the thumb (lifted 28 px above a finger) moves it; let go over a figure it settles on the nearest free place of
+  the grid, or goes back. A tap on a piece in the figure sends it back. Pieces in the figure, or the one last touched, look chosen
+  (charcoal line, light grey inside). One figure at a time.
+- **Check:** right, the whole figure turns the right option's dark green, line too, with a shadow inside and out. Wrong, the
+  wrong pieces' lines turn yellow and Try again comes. Try again: the right pieces stay (green lines), the rest go back as they
+  were; a piece that is no part of the answer, or a wrong figure, is dimmed as a tried option. A second miss, or Skip: the right
+  pieces turn and glide into place.
+- **One engine for every figure chapter:** a chapter adds `TRAIN[ch] = { levels: [...] }` with levels of kind `build` (W, H,
+  target, frame, pieces, decoys allowed), `pick`/`hole` (N, given, hole, four option pieces, ans) or `pick`/`join` (two or three
+  pieces, four option figures, ans). The engine `TRE` (turns, placing, an exact-cover solver) and the game do the rest; the row,
+  the button and the checks follow.
 - **Four more chapters (3.210.0, the owner, 12 Dec 2026):** दर्पण / जल प्रतिबिंब (`mi`), आकृतियों की गिनती (`cf`), आकृति शृंखला
-  (`fs`) and आकृति सादृश्यता (`fa`) have Training in the same screen (`trmLevel`, level kinds `mtiles`, `mopts`, `cnum`, `fbuild`,
+  (`fs`) and आकृति सादृश्यता (`fa`) have Training in its own screen (3.210.0) (`trmLevel`, level kinds `mtiles`, `mopts`, `cnum`, `fbuild`,
   `fopts`), with no words. Their bottom is the quiz's own: Skip, and Check that waits (disabled) until the figure holds an answer;
   only Check judges. Right: the figure turns green, Continue. Wrong: only the wrong pieces turn yellow, go home as they were and
   dim, and the Try-again sheet shows. A second wrong Check, or Skip: the right pieces move in by themselves, Continue with no green.
   A letter tapped turns as a mirror (left-right) or as water (upside down); an arrow tapped turns 45°, a mark tapped turns black or
   white; a counting figure's corners are tapped to light up each shape (kept below as small pictures), then a number is carried
   onto the figure. The letters are the exam's (`[[word:]]`), the boxes and marks are drawn as the series questions draw them.
+  Moving them into the quiz set as games of their own is the next step, so every Training reads as one.
 - **Kept:** a level done is a flag (`tr` + chapter + the level as a letter), synced like a passed Mark.
-- **Checked:** `check.js` plays every level in the browser, turning and dragging the pieces (one drag by touch), one miss, one
-  answer shown after two misses, and that no level shows words.
+- **Checked:** `check.js` plays every level through the quiz in the browser, turning and dragging the pieces (one drag by touch),
+  three misses with Try again, one answer shown after two misses, and that no level shows words.
 
