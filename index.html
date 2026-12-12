@@ -2133,6 +2133,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 @media (prefers-reduced-motion:reduce){.trm-pc,.trm-ch,.trm-flash,.trm-el svg,.trm-thumb{animation:none !important;transition:none !important}}
 .gm-trm{position:relative;display:flex;flex-direction:column;gap:24px;padding-top:8px}   /* 3.212.0 the other figure chapters' Training, a game of the quiz */
 .gm-trm.cnum{gap:16px}
+.gm-trm .trm-zone,.gm-trm .trm-word.given,.gm-trm .trm-mline{flex:0 0 auto}   /* the room for the image never shrinks under its letters */
 button.trm-pc{border:0;margin:0;padding:0;background:none;font:inherit;color:var(--ink);-webkit-tap-highlight-color:transparent}
 .trm-pool .trm-word,.trm-pool .trm-box{padding:8px}
 .trm-tray .trm-el{padding:4px}
@@ -9965,7 +9966,7 @@ function trmSize(it) {
   if (g.cw) return;
   cw = Math.min((elScreens && elScreens.clientWidth) || window.innerWidth || 360, 412) - 48; vh = window.innerHeight || 700; g.cw = cw;
   if (l.kind === 'mtiles' || l.kind === 'mopts') {
-    n = l.word.length; g.s = Math.max(18, Math.min(44, l.water ? Math.floor((cw - 16) / n) : Math.floor((cw - 44) / (2 * n))));
+    n = l.word.length; g.s = Math.max(18, Math.min(44, l.water ? Math.floor((cw - 24) / n) : Math.floor((cw - 64) / (2 * n))));
     g.os = Math.min(g.s, Math.floor((cw - 24) / (2 * n)));
   } else if (l.kind === 'cnum') g.sc = Math.min((cw - 32) / l.W, vh * (l.series ? 0.24 : 0.32) / l.H, 1.7);
   else {
