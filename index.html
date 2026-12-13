@@ -6167,7 +6167,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.232.0',
+  VERSION: '3.233.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -10213,7 +10213,20 @@ function trmLevel(c, l) {
     function put(k) { var old = at; at = k; if (old >= 0) draw(old); homes[k].innerHTML = ''; show(k, 'sel'); choose(null); ready(true); c.buzz(8); }
     G = {
       judge: function () { return at === l.ans ? true : [at]; },
-      wrong: function (r, after) { var k = at; show(k, 'bad'); later(function () { tried[k] = 1; at = -1; show(-1); draw(k); after(); }); },
+      wrong: function (r, after) {
+        var k = at; show(k, 'bad');
+        later(function () {
+          /* 3.233.0 (the owner) the option glides back to its place from where it stood in the figure, as a figure's parts do */
+          var was = fig.querySelector('.trm-pc.in'), a = was ? was.getBoundingClientRect() : null, el, b;
+          tried[k] = 1; at = -1; show(-1); draw(k);
+          el = homes[k].querySelector('.trm-pc');
+          if (a && el && el.animate && !calm && (b = el.getBoundingClientRect()).width) {
+            el.animate([{ transform: 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) scale(' + a.width / b.width + ')', transformOrigin: '50% 50%' },
+              { transform: 'none', transformOrigin: '50% 50%' }], { duration: FIT_STEP, easing: EASE.sheet });
+          }
+          after();
+        });
+      },
       show: function (after) {
         var from = homes[l.ans].getBoundingClientRect();
         if (at >= 0 && at !== l.ans) { var k = at; at = -1; draw(k); }
