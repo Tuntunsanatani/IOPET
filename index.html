@@ -1651,7 +1651,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz>.gm{margin-top:48px}   /* 3.39.0 the game right under its question, one block (§12.19); 3.39.1 48 px */
 .gm .num{font-variant-numeric:tabular-nums}
 .gm .opt-mk{background:var(--edge);color:var(--bg);animation:q-mk-in var(--t-fade) var(--ease-std) var(--q-mark) backwards}
-.gm .fly{z-index:3}
+.gm .fly{z-index:3;will-change:transform}
 /* order: the cards on a ladder; the place numbers stay, the cards move */
 .gm-row{display:flex;align-items:center}
 .gm-row+.gm-row{margin-top:8px}
@@ -2177,7 +2177,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .gf-pc.gf-ok .gf-o{stroke:var(--right-opt)}
 .gf-pc.gf-out{opacity:.4;cursor:default}
 .gf-pc.gf-float{position:absolute;left:0;top:0;z-index:50;cursor:grabbing;pointer-events:none;will-change:transform}
-.gf-pc.gf-spin>svg{animation:gf-spin var(--t-state) var(--ease-pop)}
+.gf-pc.gf-spin>svg{animation:gf-spin var(--t-state) var(--ease-pop);will-change:transform}
 @keyframes gf-spin{from{transform:rotate(-90deg)}}
 .gf-zone.gf-won-z{filter:var(--tr-drop)}
 .gf-zone.gf-won-z>.gf-fig{visibility:hidden}
@@ -6165,7 +6165,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.229.0',
+  VERSION: '3.230.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
