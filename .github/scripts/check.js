@@ -433,6 +433,12 @@ try {
         if (!html.includes('--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;')) e.push('day panels must use --edge lines and no shadow');
         return e;
       } }
+    ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
+          if (!js.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
   ];
   // 3.152.0 (the owner, 7 Dec 2026), every course: the page never moves when Check is pressed or Try again goes; the question from the top, the answers at the bottom
   { const P = '.phone:not(.wide) .page.practice.qz:not(.paper)';

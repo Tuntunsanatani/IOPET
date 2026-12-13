@@ -6165,7 +6165,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.227.0',
+  VERSION: '3.228.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -10149,10 +10149,14 @@ function trmLevel(c, l) {
      that does not move is a tap (tap(), if given). out() takes the piece out and returns its element below, which the drag then
      carries by its middle */
   function dragOut(area, find, out, tap) {
+    area.style.touchAction = 'none';                   // 3.228.0 a finger on the figure drags, it does not scroll the page (the scroll cut the drag short)
     area.addEventListener('pointerdown', function (ev) {
       var it = done ? null : find(ev), x0 = ev.clientX, y0 = ev.clientY;
       if (!it || (ev.button && ev.button > 0)) return;
       if (ev.preventDefault) ev.preventDefault();
+      /* 3.228.0 a finger's moves stay with the figure: taking the piece out draws the figure again, and a touch held by a part that is
+         gone sends nothing more (the piece went straight home) */
+      try { if (area.setPointerCapture && ev.pointerId !== undefined) area.setPointerCapture(ev.pointerId); } catch (e) {}
       function move(m) {
         var dx = m.clientX - x0, dy = m.clientY - y0, el;
         if (dx * dx + dy * dy < 49) return;
