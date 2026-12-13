@@ -2138,8 +2138,6 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-bar .btn-check{flex:1;min-width:0;margin:0 !important}
 .trm-bar .btn-check:not([disabled]){background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}
 .trm-bar .btn-check:not([disabled]):active{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
-.calm .trm-pc,.calm .trm-ch,.calm .trm-flash,.calm .trm-el svg,.calm .trm-thumb{animation:none !important;transition:none !important}
-@media (prefers-reduced-motion:reduce){.trm-pc,.trm-ch,.trm-flash,.trm-el svg,.trm-thumb{animation:none !important;transition:none !important}}
 .tr-end{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:32px}
 .tr-medal{position:relative;width:96px;height:96px;border-radius:var(--r-pill);background:var(--right);display:flex;align-items:center;justify-content:center;color:var(--on-right);animation:tr-pop var(--t-xp) var(--ease-win) both}
 .tr-medal .li{width:48px;height:48px;stroke-width:3}
@@ -2197,7 +2195,6 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .qz.ln .ln-t{margin-bottom:8px}
 .qz.ln .ln-go{flex:1}
 .calm .gm-fit *{animation:none !important;transition:none !important}
-@media (prefers-reduced-motion:reduce){.gm-fit *{animation:none !important;transition:none !important}}
 </style>
 </head>
 <body>
@@ -6166,7 +6163,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.222.0',
+  VERSION: '3.223.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6913,7 +6910,9 @@ function resetProgress(u) {
   u.lastDay = null; u.lastTopic = null; u.q = {}; u.days = {}; u.sessions = []; u.ach = {}; u.flags = {};
   u.epoch = Math.max(u.epoch + 1, Date.now());               // tells the other phones: forget what you had before this moment
 }
-function applyPrefs() { if (elPhone) elPhone.classList.toggle('calm', !!(user && user.settings.calm)); applyTheme(); }
+function applyPrefs() { calmClass(); applyTheme(); }
+/* 3.223.0 "Reduce animations" holds everywhere but in a question (the owner: there the motion is needed) */
+function calmClass() { if (elPhone) elPhone.classList.toggle('calm', !!(user && user.settings.calm) && !qOpen()); }
 /* LIGHT / DARK: "system" follows the phone (and changes with it while the app is open); light or dark is the student's own choice.
    The colours themselves are in the style sheet, under :root (dark) and [data-theme="light"]. */
 var THEMES = ['system', 'light', 'dark'], themeMq = null;
@@ -7838,6 +7837,7 @@ function paint(quiet) {
   navStop();                                        // 3.35.0 (a morph still going ends with any new drawing)
   var keep = quiet ? curScroll() : 0, was = stack.length ? top() : null, e, html, sc, old = elScreens.firstChild, off, offMs = 0;
   refreshDue = false;                               // this paint shows everything as it is now
+  calmClass();
   stopTimer();
   if (celeEl && !quiet) closeCelebration();         // a new page ends a celebration that is still showing
   hideModal();
@@ -9340,7 +9340,7 @@ function trMount(root, ch, p) {
      A full figure brings Check; Check turns the whole figure green with the option panel's shadow. Two misses: the piece goes back
      and the right ones turn and move in by themselves, showing the answer. */
   var LV = TRAIN[ch].levels, $stage = root.querySelector('.tr-stage'), $dock = root.querySelector('.tr-dock'), $dots = root.querySelector('.tr-dots');
-  var cur = Math.max(0, Math.min(LV.length - 1, +p.lv || 0)), view = null, calm = calmMotion(), uid = 0;
+  var cur = Math.max(0, Math.min(LV.length - 1, +p.lv || 0)), view = null, calm = qMotionOff(), uid = 0;
   var NS = 'http://www.w3.org/2000/svg';
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function sv(tag, at) { var e = document.createElementNS(NS, tag), k; for (k in at) if (has(at, k)) e.setAttribute(k, at[k]); return e; }
@@ -9860,7 +9860,7 @@ ACTIONS.gf = function (el) {
   sense('select');
   if (P.z >= 0) { fitPaint(it, null, function () { P.z = -1; it.touch = id; }); return; }
   fitPaint(it, null, function () { P.k = (P.k + 1) % 4; it.touch = id; });
-  if (!calmMotion() && (el = elScreens.querySelector('.gf-tray .gf-pc[data-id="' + id + '"]'))) el.classList.add('gf-spin');
+  if (!qMotionOff() && (el = elScreens.querySelector('.gf-tray .gf-pc[data-id="' + id + '"]'))) el.classList.add('gf-spin');
 };
 function fitPaint(it, from, fn) {
   var before = gRects(), was = gReady(it);
@@ -11135,7 +11135,7 @@ function gRects() {
   return m;
 }
 function gFly(before) {
-  if (!before || calmMotion()) return;
+  if (!before || qMotionOff()) return;
   [].forEach.call(elScreens.querySelectorAll('.gm [data-tk]'), function (el) {
     var a = before[el.getAttribute('data-tk')], b = zR(el), dx, dy, sx, sy, an;
     if (!a || !el.animate || !b.width || !b.height) return;
@@ -11159,7 +11159,7 @@ function gIt() {
 }
 /* the second try missed: the miss is seen first, then the answer settles into place */
 function gFixSoon(it) {
-  if (calmMotion()) { gSolve(it); repaint(); return; }
+  if (qMotionOff()) { gSolve(it); repaint(); return; }
   setTimeout(function () {
     if (!S || S.done || S.items[S.i] !== it || qStage(it) !== 'done' || it.fixed || top().s !== 'practice') return;
     if (it.g.t === 'fit') { fitSteps(it); return; }   // 3.222.0 one piece at a time
@@ -12289,7 +12289,13 @@ function askQuit() {
 }
 function scrollToEnd() { var sc = elScreens.firstChild; if (sc) sc.scrollTop = sc.scrollHeight; }
 /* no gliding for "Reduce animations", for a phone set to reduce motion, or where the browser cannot glide */
+/* 3.223.0 (the owner, 13 Dec 2026: "reduce animation yahan nahi kaam karega, khas karke kisi bhi question par, kyunki ye
+   zaroori hai"): inside a question the motion teaches (the answer's pieces going in one by one, a piece turning, a wrong piece
+   going back), so it plays even with Reduce animations or the phone's reduce-motion. Only a browser that cannot move skips it */
+function qOpen() { var s = stack.length ? top().s : ''; return s === 'practice' || s === 'train' || s === 'paper'; }
+function qMotionOff() { return !('scrollBehavior' in document.documentElement.style) || !document.body.animate; }
 function calmMotion() {
+  if (qOpen()) return qMotionOff();                 // 3.223.0 a question: its motion plays
   return !!(user && user.settings.calm) || !('scrollBehavior' in document.documentElement.style) || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 /* after an answer: glide down to the explanation and the Next button (a jump loses the eye's place) */
@@ -12756,7 +12762,7 @@ ACTIONS.skip = function () {
   else if (stage === 'ask2') it.pick2 = -1;           // 3.32.0 the second try given up: the answer is shown
   else return;
   S.fresh = true;
-  var steps = it.g && it.g.t === 'fit' && !calmMotion();   // 3.222.0 a figure: its pieces go in one at a time, after the panel
+  var steps = it.g && it.g.t === 'fit' && !qMotionOff();   // 3.222.0 a figure: its pieces go in one at a time, after the panel
   if (it.g && !steps) { before = gRects(); gSolve(it); }        // 3.33.0 a game skipped: its answer glides into place
   if (S.train) trPass(it);
   repaint(); revealEnd(); gFly(before); qSettle();
