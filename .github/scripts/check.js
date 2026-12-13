@@ -436,7 +436,7 @@ try {
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
-          if (!js.includes(line)) e.push('the app must keep: ' + line);
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
   ];
