@@ -184,7 +184,7 @@ try {
         if (!rule('.qz .fb-xp').includes('color:var(--right-ink)')) e.push('.qz .fb-xp must be color:var(--right-ink)');
         return e;
       } },
-    { what: 'the full paper in the quiz\'s look: the question and options as in a set; one dot a question in a row that scrolls and opens any question; the quiet time whose figures turn over; Skip and Next; the Submit sheet', since: '3.50.0', status: 'FINAL, the owner, 25 Nov 2026',
+    { what: 'the full paper in the quiz\'s look: the question and options as in a set; one dot a question in a row that scrolls and opens any question; the quiet time whose figures turn over; Submit (3.224.0, the owner) and Next; the Submit sheet', since: '3.50.0', status: 'FINAL, the owner, 25 Nov 2026',
       test: () => {
         const e = [], js = scripts.join('\n'), has = (sel, decl) => { if (!rule(sel).includes(decl.replace(/\s+/g, ''))) e.push(sel + ' must hold ' + decl); };
         has('.p-dots', 'order:-2;display:flex;margin-top:4px;padding:0 12px;overflow-x:auto;overflow-y:hidden');
@@ -200,7 +200,7 @@ try {
         has('.tm-d i.in', 'animation:tm-in var(--t-pop) var(--ease-pop)');
         has('.qz .q-result.p-end', 'background:var(--miss-sheet)');
         for (const line of ["'<div class=\"page bg-practice practice qz paper\">",
-                            "'<div class=\"q-dock\"><button type=\"button\" class=\"btn q-skip\" data-act=\"p-skip\">Skip</button>'",
+                            "'<div class=\"q-dock\"><button type=\"button\" class=\"btn q-skip p-sub\" data-act=\"p-end\">Submit</button>'",
                             "'<button type=\"button\" class=\"btn btn-primary btn-check' + (S.ckRise && chosen ? ' rise' : '') + '\" data-act=\"p-next\"' + (chosen ? '' : ' disabled') + '>Next</button></div>'",
                             "'<button type=\"button\" class=\"btn qr-go plain\" data-act=\"p-submit-yes\">Submit</button></div></div>'",
                             "(miss ? miss + ' not answered' : 'All ' + n + ' answered')",
