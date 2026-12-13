@@ -971,10 +971,10 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .rv-dot.skip{background:var(--surface-3);color:var(--ink2)}
 .rv-pv{display:block;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:8px;font-size:var(--fs-sm);font-weight:600;line-height:1.5;color:var(--ink);word-break:break-word;letter-spacing:var(--ls-sm)}
 .rv-sh-top{display:flex;align-items:center;justify-content:space-between}
-.rv-fbar{display:flex;border-top:1px solid var(--ink-deco);border-bottom:1px solid var(--ink-deco)}   /* 3.225.0 (the owner) two thin lines, a thin line between: two boxes; 3.226.0 the lines a step clearer */
+.rv-fbar{display:flex;border-top:var(--bw-edge) solid var(--edge);border-bottom:var(--bw-edge) solid var(--edge)}   /* 3.225.0 (the owner) two thin lines, a thin line between: two boxes; 3.227.0 (the owner) the lines as the question cards' edge (--bw-edge, --edge) */
 .rv-f{flex:1;min-width:0;text-align:center;background:none;border:0;padding:4px 0;font:inherit;font-size:var(--fs-md);font-weight:700;line-height:1.4;color:var(--ink);opacity:.4}   /* 3.226.0 (the owner) 25 % smaller (20 to 15), as the Continue panel writes Correct! (no shadow), 4 px over and under (with the line's own room, about 5 to the letters); bright only when chosen */
 .rv-f{position:relative}.rv-f::after{content:"";position:absolute;left:0;right:0;top:-7px;bottom:-7px}   /* the place to tap stays 45 px tall */
-.rv-fl{flex:none;width:1px;background:var(--ink-deco)}   /* 3.226.0 the line between, apart from the faint word so it is as clear as the others */
+.rv-fl{flex:none;width:var(--bw-edge);background:var(--edge)}   /* 3.226.0 the line between, apart from the faint word so it is as clear as the others */
 .rv-f.bad{color:var(--wrong-ink)}
 .rv-f.on{opacity:1}
 .rv-chip{display:inline-flex;align-items:center;padding:4px 12px 4px 8px;border-radius:var(--r-pill);font-size:var(--fs-xs);font-weight:600;letter-spacing:var(--ls-xs)}
@@ -6165,7 +6165,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.226.0',
+  VERSION: '3.227.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
