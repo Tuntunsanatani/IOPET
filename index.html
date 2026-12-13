@@ -2132,6 +2132,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-big.won svg{filter:var(--tr-drop)}
 .trm-el{display:inline-flex;align-items:center;justify-content:center;line-height:0;padding:4px}
 .trm-el.turn svg{animation:trm-turn var(--t-state) var(--ease-pop)}
+.trm-ar.turn{animation:trm-turn var(--t-state) var(--ease-pop);transform-origin:50px 50px}   /* 3.231.0 an arrow turned in the figure */
 @keyframes trm-turn{from{transform:rotate(-45deg)}}
 .trm-box.trm-pc{padding:8px}
 .trm-bar{display:flex;gap:12px}
@@ -6166,7 +6167,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.230.0',
+  VERSION: '3.231.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -10081,7 +10082,7 @@ var TRM_FFE = (function () {   /* a figure box: an arrow at the centre (a: degre
     if (e.k === 'square') return '<rect x="' + (x - 6) + '" y="' + (y - 6) + '" width="12" height="12" fill="' + f + '"' + s + '/>';
     return '<path d="M' + x + ' ' + (y - 7) + 'L' + (x + 7) + ' ' + (y + 6) + 'H' + (x - 7) + 'Z" fill="' + f + '"' + s + ' stroke-linejoin="round"/>';
   }
-  function arrow(a) { return '<g transform="rotate(' + mod(a, 360) + ' 50 50)"><path d="M50 72V34" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" vector-effect="non-scaling-stroke"/><path d="M50 26L58 40H42Z" fill="currentColor"/></g>'; }
+  function arrow(a) { return '<g class="trm-ar"><g transform="rotate(' + mod(a, 360) + ' 50 50)"><path d="M50 72V39" stroke="currentColor" stroke-width="2.6" stroke-linecap="butt" vector-effect="non-scaling-stroke"/><path d="M50 26L58 40H42Z" fill="currentColor"/></g></g>'; }   // 3.231.0 (the owner) sharp ends: a square-cut tail, the line meets the head inside it
   function draw(b) { return b.map(function (e) { return e.k === 'arrow' ? arrow(e.a) : mark(e, POS[e.p][0], POS[e.p][1]); }).join(''); }
   return { POS: POS, mod: mod, key: key, mark: mark, arrow: arrow, draw: draw };
 })();
@@ -10442,6 +10443,8 @@ function trmLevel(c, l) {
     }, function (p) {
       if (p.at.k === 'arrow') p.at.a = TRM_FFE.mod(p.at.a + 45, 360); else p.at.f = p.at.f ? 0 : 1;
       p.st = ''; c.buzz(6); inBox();
+      /* 3.231.0 (the owner) the placed arrow turns smoothly, as it does in the tray */
+      var ar = p.at.k === 'arrow' && !calm ? Q.big.querySelector('.trm-ar') : null; if (ar) ar.setAttribute('class', 'trm-ar turn');
     });
     render();
     c.view({ pieces: pieces, big: Q.big, T: Q.T, fig: Q.big, done: function () { return done; }, check: check, skip: function () { skip.onclick(); },
