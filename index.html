@@ -1999,6 +1999,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .tr-dot.done{background:var(--win)}
 .tr-dot.on{background:var(--line-2);box-shadow:0 0 0 3px var(--bg),0 0 0 4.75px var(--dot-ring)}
 .tr-dot.done.on{background:var(--win)}
+.tr-dot.miss{background:var(--ink3)}   /* 3.230.0 a level missed or skipped in this play: as a set's dot (.q-dots .qd.miss) */
 .tr-stage{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:40px;padding:24px 24px 24px}
 .tr-zones{display:flex;justify-content:center}
 .tr-zones.four{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 16px}
@@ -2021,7 +2022,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .tr-pc.sel .tr-c{fill:var(--off);stroke:var(--neutral)}
 .tr-pc.sel .tr-o{stroke:var(--neutral)}
 .tr-pc.bad .tr-c,.tr-pc.bad .tr-o{stroke:var(--hl1-e);stroke-opacity:1}
-.tr-pc.tried{opacity:.4}
+
 .tr-pc.float{left:0;top:0;z-index:50;cursor:grabbing;pointer-events:none}
 .tr-pc.glide{transform-origin:50% 50%;transition:transform var(--t-dot) var(--ease-std)}
 .tr-pc.spin{animation:tr-spin var(--t-state) var(--ease-pop)}
@@ -2057,7 +2058,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-pc{position:relative;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;color:var(--ink);border-radius:var(--r-sm);transition:opacity var(--t-state) var(--ease-std),background var(--t-state) var(--ease-std),box-shadow var(--t-state) var(--ease-std)}
 .trm-pc.sel,.trm-float.sel{color:var(--neutral);filter:var(--tr-drop)}   /* touched: as a chosen option's words, the piece itself in charcoal with its edge's shadow; no tile round it (3.215.0, the owner) */
 .trm-pc.bad,.trm-pc.bad .trm-ch{color:var(--hl1-e)}
-.trm-pc.tried{opacity:.4}
+
 .trm-float{position:absolute;left:0;top:0;z-index:50;pointer-events:none;margin:0;will-change:transform}
 .trm-float.glide{transition:transform var(--t-dot) var(--ease-std)}
 .trm-pc.back{animation:tr-back var(--t-q-in) var(--ease-std)}
@@ -9349,16 +9350,17 @@ function trMount(root, ch, p) {
   function button(cls, label, fn) { var b = h('button', 'btn ' + cls, label); b.type = 'button'; b.onclick = fn; return b; }
   function clear() { $stage.innerHTML = ''; $dock.innerHTML = ''; $stage.scrollTop = 0; }
   function contentW() { return Math.min(root.clientWidth || window.innerWidth, 412) - 48; }
+  var seen = {};
   function dots(on) {
     $dots.innerHTML = '';
     LV.forEach(function (l, i) {
-      var reach = i === 0 || trDone(user, ch, i - 1) || trDone(user, ch, i), d = h('button', 'tr-dot' + (trDone(user, ch, i) ? ' done' : '') + (i === on ? ' on' : ''));
+      var reach = i === 0 || trDone(user, ch, i - 1) || trDone(user, ch, i), d = h('button', 'tr-dot' + (seen[i] === 1 ? ' done' : seen[i] === 0 ? ' miss' : '') + (i === on ? ' on' : ''));   // 3.230.0 (the owner) this play's levels only: a set played again starts with every dot open
       d.type = 'button'; d.setAttribute('aria-label', 'Level ' + (i + 1));
       if (reach && i !== on) d.onclick = function () { play(i); }; else if (!reach) d.disabled = true;
       $dots.appendChild(d);
     });
   }
-  function pass() { if (!user.flags[trKey(ch, cur)]) { user.flags[trKey(ch, cur)] = 1; save(); } dots(cur); }
+  function pass(own) { seen[cur] = own === false ? 0 : 1; if (!user.flags[trKey(ch, cur)]) { user.flags[trKey(ch, cur)] = 1; save(); } dots(cur); }
   function next() { if (cur + 1 >= LV.length) finish(); else play(cur + 1); }
   function play(i) { cur = i; p.lv = i; clear(); dots(i); view = null; level(LV[i]); }
   function finish() {
@@ -9385,7 +9387,7 @@ function trMount(root, ch, p) {
 
   /* ---------- one level: zones to fill, pieces to place ---------- */
   /* the four other MAT chapters draw their own levels in this same screen (3.210.0, trmLevel) */
-  var trmCtx = { root: root, stage: $stage, dock: $dock, h: h, button: button, contentW: contentW, calm: calm, pass: function () { pass(); }, next: function () { next(); },
+  var trmCtx = { root: root, stage: $stage, dock: $dock, h: h, button: button, contentW: contentW, calm: calm, pass: function (own) { pass(own); }, next: function () { next(); },
     sense: sense, buzz: buzz, view: function (o, merge) { var k; if (!merge || !view) view = {}; for (k in o) if (has(o, k)) view[k] = o[k]; view.l = LV[cur]; } };
   function level(l) {
     if (has(TRM, l.kind)) { trmLevel(trmCtx, l); return; }
@@ -10115,7 +10117,7 @@ function trmLevel(c, l) {
     function end() {
       G.green();
       if (own) c.sense('correct');
-      c.pass();
+      c.pass(!!own);
       var go = c.button(own ? 'tr-go' : 'tr-plain', 'Continue', c.next); $dock.innerHTML = ''; $dock.appendChild(go);
     }
     if (own) end(); else G.show(end);
@@ -10194,7 +10196,7 @@ function trmLevel(c, l) {
       var cell = homes[k]; cell.innerHTML = '';
       if (k === at) return;
       var e = make(k, 'trm-pc' + (tried[k] ? ' tried' : '')); e.setAttribute('data-k', k); cell.appendChild(e);
-      grab(e, { locked: function () { return tried[k]; }, make: function () { return make(k, 'trm-pc'); },
+      grab(e, { locked: function () { return false; }, make: function () { return make(k, 'trm-pc'); },
         drop: function (x, y) { if (inside(fig.getBoundingClientRect(), x, y, 24)) put(k); else { draw(k); choose(null); } } });
     }
     function put(k) { var old = at; at = k; if (old >= 0) draw(old); homes[k].innerHTML = ''; show(k, 'sel'); choose(null); ready(true); c.buzz(8); }
