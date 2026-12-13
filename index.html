@@ -972,9 +972,9 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .rv-pv{display:block;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:8px;font-size:var(--fs-sm);font-weight:600;line-height:1.5;color:var(--ink);word-break:break-word;letter-spacing:var(--ls-sm)}
 .rv-sh-top{display:flex;align-items:center;justify-content:space-between}
 .rv-fbar{display:flex;border-top:1px solid var(--ink-deco);border-bottom:1px solid var(--ink-deco)}   /* 3.225.0 (the owner) two thin lines, a thin line between: two boxes; 3.226.0 the lines a step clearer */
-.rv-f{flex:1;min-width:0;text-align:center;background:none;border:0;padding:5px 0;font:inherit;font-size:var(--fs-md);font-weight:700;line-height:1.4;color:var(--ink);opacity:.4}   /* 3.226.0 (the owner) 25 % smaller (20 to 15), as the Continue panel writes Correct! (no shadow), 5 px over and under; bright only when chosen */
+.rv-f{flex:1;min-width:0;text-align:center;background:none;border:0;padding:4px 0;font:inherit;font-size:var(--fs-md);font-weight:700;line-height:1.4;color:var(--ink);opacity:.4}   /* 3.226.0 (the owner) 25 % smaller (20 to 15), as the Continue panel writes Correct! (no shadow), 4 px over and under (with the line's own room, about 5 to the letters); bright only when chosen */
 .rv-f{position:relative}.rv-f::after{content:"";position:absolute;left:0;right:0;top:-7px;bottom:-7px}   /* the place to tap stays 45 px tall */
-.rv-f+.rv-f{border-left:1px solid var(--ink-deco)}
+.rv-fl{flex:none;width:1px;background:var(--ink-deco)}   /* 3.226.0 the line between, apart from the faint word so it is as clear as the others */
 .rv-f.bad{color:var(--wrong-ink)}
 .rv-f.on{opacity:1}
 .rv-chip{display:inline-flex;align-items:center;padding:4px 12px 4px 8px;border-radius:var(--r-pill);font-size:var(--fs-xs);font-weight:600;letter-spacing:var(--ls-xs)}
@@ -11468,7 +11468,7 @@ SCREENS.review = function () {
   });
   function f(k, w) { return '<button type="button" class="rv-f ' + k + (S.rvF === k ? ' on' : '') + '" data-act="rv-f" data-f="' + k + '" aria-pressed="' + (S.rvF === k) + '">' + w + '</button>'; }
   return '<div class="page bg-dash rv2">' + subHead('') +
-    '<div class="rv-fbar" role="group" aria-label="Show">' + f('ok', 'Correct') + f('bad', 'Wrong') + '</div>' +
+    '<div class="rv-fbar" role="group" aria-label="Show">' + f('ok', 'Correct') + '<i class="rv-fl" aria-hidden="true"></i>' + f('bad', 'Wrong') + '</div>' +
     '<div class="rv-grid">' + cards + '</div>' +
     '<div class="sm-dock"><button type="button" class="btn btn-neutral" data-act="back">Done</button></div></div>';
 };
