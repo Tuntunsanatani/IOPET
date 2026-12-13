@@ -9902,10 +9902,10 @@ function fitMove(ev) {
   gr = zR(d.gm); L = x - d.ux * d.it.g.bc; T = y - d.uy * d.it.g.bc - d.lift;
   d.L = L; d.T = T; d.fx = L - 3 - gr.left; d.fy = T - 3 - gr.top;
   /* 3.229.0 (the owner): the piece follows the thumb once a frame, on its own layer */
-  if (!window.requestAnimationFrame) { fitPaint(d); return; }
-  if (!d.raf) d.raf = window.requestAnimationFrame(function () { fitPaint(d); });
+  if (!window.requestAnimationFrame) { fitFollow(d); return; }
+  if (!d.raf) d.raf = window.requestAnimationFrame(function () { fitFollow(d); });
 }
-function fitPaint(d) { d.raf = 0; if (d.fl && d.fl.parentNode) d.fl.style.transform = 'translate3d(' + d.fx + 'px,' + d.fy + 'px,0)'; }
+function fitFollow(d) { d.raf = 0; if (d.fl && d.fl.parentNode) d.fl.style.transform = 'translate3d(' + d.fx + 'px,' + d.fy + 'px,0)'; }
 function fitUp(ev) {
   var d = fDrag, it, g, P, b, cx, cy, zs, z = -1, i, r, n, from;
   if (!d || ev.pointerId !== d.pid) return;
