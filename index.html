@@ -2025,7 +2025,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 
 .tr-pc.float{left:0;top:0;z-index:50;cursor:grabbing;pointer-events:none}
 .tr-pc.glide{transform-origin:50% 50%;transition:transform var(--t-dot) var(--ease-std)}
-.tr-pc.spin{animation:tr-spin var(--t-state) var(--ease-pop)}
+.tr-pc.spin{animation:tr-spin var(--t-sheet) var(--ease-std)}
 @keyframes tr-spin{from{transform:rotate(-90deg)}}
 .tr-pc.back{animation:tr-back var(--t-q-in) var(--ease-std)}
 @keyframes tr-back{from{opacity:0;transform:scale(.85)}}
@@ -2131,8 +2131,8 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-big.won .trm-bx{fill:var(--right-opt-bg);stroke:var(--right-opt)}
 .trm-big.won svg{filter:var(--tr-drop)}
 .trm-el{display:inline-flex;align-items:center;justify-content:center;line-height:0;padding:4px}
-.trm-el.turn svg{animation:trm-turn var(--t-state) var(--ease-pop)}
-.trm-ar.turn{animation:trm-turn var(--t-state) var(--ease-pop);transform-origin:50px 50px}   /* 3.231.0 an arrow turned in the figure */
+.trm-el.turn svg{animation:trm-turn var(--t-sheet) var(--ease-std)}
+.trm-ar.turn{animation:trm-turn var(--t-sheet) var(--ease-std);transform-origin:50px 50px}   /* 3.231.0 an arrow turned in the figure */
 @keyframes trm-turn{from{transform:rotate(-45deg)}}
 .trm-box.trm-pc{padding:8px}
 .trm-bar{display:flex;gap:12px}
@@ -2179,7 +2179,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .gf-pc.gf-ok .gf-o{stroke:var(--right-opt)}
 .gf-pc.gf-out{opacity:.4;cursor:default}
 .gf-pc.gf-float{position:absolute;left:0;top:0;z-index:50;cursor:grabbing;pointer-events:none;will-change:transform}
-.gf-pc.gf-spin>svg{animation:gf-spin var(--t-state) var(--ease-pop);will-change:transform}
+.gf-pc.gf-spin>svg{animation:gf-spin var(--t-sheet) var(--ease-std);will-change:transform}
 @keyframes gf-spin{from{transform:rotate(-90deg)}}
 .gf-zone.gf-won-z{filter:var(--tr-drop)}
 .gf-zone.gf-won-z>.gf-fig{visibility:hidden}
@@ -6167,7 +6167,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.231.0',
+  VERSION: '3.232.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -10135,12 +10135,19 @@ function trmLevel(c, l) {
         var dx = m.clientX - d.x0, dy = m.clientY - d.y0;
         if (!d.moved) { if (dx * dx + dy * dy < 49) return; d.moved = true; d.fl = o.make(); d.fl.classList.add('trm-float'); d.fl.classList.add('sel'); c.root.appendChild(d.fl); el.style.visibility = 'hidden'; }
         if (m.preventDefault) m.preventDefault();
+        d.mx = m.clientX; d.my = m.clientY; if (!d.t0) d.t0 = Date.now();
         d.l = m.clientX - d.ox; d.t = m.clientY - d.oy - d.lift;
         /* 3.229.0 (the owner): the piece goes where the thumb goes, once a frame, on its own layer, so it never stutters */
         if (!window.requestAnimationFrame) { paint(); return; }
         if (!d.raf) d.raf = window.requestAnimationFrame(paint);
       }
-      function paint() { d.raf = 0; if (d.fl) d.fl.style.transform = 'translate3d(' + (d.l - rr.left) + 'px,' + (d.t - rr.top) + 'px,0)'; }
+      function paint() {
+        /* 3.232.0 (the owner): the piece rises the 28 px above the thumb over 180 ms, not at once */
+        var k = calm ? 1 : Math.min(1, (Date.now() - d.t0) / 180), e = 1 - (1 - k) * (1 - k) * (1 - k), y = d.my - d.oy - d.lift * e;
+        d.raf = 0; if (!d.fl) return;
+        d.fl.style.transform = 'translate3d(' + (d.l - rr.left) + 'px,' + (y - rr.top) + 'px,0)';
+        if (k < 1 && window.requestAnimationFrame) d.raf = window.requestAnimationFrame(paint);
+      }
       function up() {
         off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0;
         if (!d.moved) { if (o.tap && !d.mid) o.tap(); return; }
@@ -10181,9 +10188,12 @@ function trmLevel(c, l) {
   /* a piece that moves by itself (the answer shown) */
   function glide(make, from, to, after) {
     if (calm || !from) { after(); return; }
-    var rr = c.root.getBoundingClientRect(), f = make(); f.classList.add('trm-float'); f.classList.add('glide');
+    var rr = c.root.getBoundingClientRect(), f = make(), fw, fh; f.classList.add('trm-float'); f.classList.add('glide');
     f.style.transform = 'translate(' + (from.left - rr.left) + 'px,' + (from.top - rr.top) + 'px)'; c.root.appendChild(f);
-    void f.offsetWidth; f.style.transform = 'translate(' + (to.left - rr.left) + 'px,' + (to.top - rr.top) + 'px)';
+    fw = f.offsetWidth; fh = f.offsetHeight;
+    /* 3.232.0 (the owner) a target given by its centre and size: the piece lands exactly as it is drawn there, in one move */
+    if (to.cx !== undefined) { f.style.transformOrigin = '50% 50%'; f.style.transform = 'translate(' + (to.cx - rr.left - fw / 2) + 'px,' + (to.cy - rr.top - fh / 2) + 'px) scale(' + to.s + ')'; }
+    else f.style.transform = 'translate(' + (to.left - rr.left) + 'px,' + (to.top - rr.top) + 'px)';
     setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); after(); }, 520);
   }
   function later(fn) { setTimeout(fn, calm ? 0 : 420); }
@@ -10405,20 +10415,37 @@ function trmLevel(c, l) {
       });
     }
     function after() { choose(null); ready(pieces.every(function (p) { return p.at; })); }
+    /* 3.232.0 where a part stands in the figure: its centre, and its size against the piece in the tray */
+    function spot(e) {
+      var sv = Q.big.querySelector('svg'), sr = sv.getBoundingClientRect(), u = sr.width / 104, q = e.k === 'arrow' ? [50, 50] : TRM_FFE.POS[e.p];
+      return { cx: sr.left + (q[0] + 2) * u, cy: sr.top + (q[1] + 2) * u, s: u / (ps / (e.k === 'arrow' ? 76 : 28)) };
+    }
+    /* a part sent back to the tray glides there from where it stood (transform only) */
+    function flyHome(p, a) {
+      var el = home(p).querySelector('.trm-pc'), b;
+      if (calm || !el || !el.animate) return;
+      b = el.getBoundingClientRect();
+      el.animate([{ transform: 'translate(' + (a.cx - b.left - b.width / 2) + 'px,' + (a.cy - b.top - b.height / 2) + 'px) scale(' + a.s + ')', transformOrigin: '50% 50%' },
+        { transform: 'none', transformOrigin: '50% 50%' }], { duration: FIT_STEP, easing: EASE.sheet });
+    }
     function right(p) { return p.at && TRM_FFE.key(p.at) === TRM_FFE.key(p.goal); }
     G = {
       judge: function () { var bad = pieces.filter(function (p) { return !right(p); }); return bad.length ? bad : true; },
       wrong: function (bad, cb) {
         bad.forEach(function (p) { p.st = 'bad'; }); inBox();
-        later(function () { bad.forEach(function (p) { p.at = null; p.cur = JSON.parse(JSON.stringify(p.start)); p.st = 'tried'; }); render(); inBox(); ready(false); cb(); });
+        later(function () {
+          var was = bad.map(function (p) { return spot(p.at); });
+          bad.forEach(function (p) { p.at = null; p.cur = JSON.parse(JSON.stringify(p.start)); p.st = 'tried'; }); render(); inBox(); ready(false);
+          bad.forEach(function (p, i) { flyHome(p, was[i]); }); cb();
+        });
       },
       show: function (cb) {
         var wrongs = pieces.filter(function (p) { return !right(p); }), br = Q.big.getBoundingClientRect(), left = wrongs.length;
         wrongs.forEach(function (p) { p.at = null; p.st = ''; p.cur = JSON.parse(JSON.stringify(p.goal)); }); render(); inBox();
         if (!left) { cb(); return; }
         wrongs.forEach(function (p) {
-          var from = home(p).getBoundingClientRect(), q = p.goal.k === 'arrow' ? [50, 50] : TRM_FFE.POS[p.goal.p]; home(p).innerHTML = '';
-          glide(function () { return elEl(p.goal, ps, 'trm-pc'); }, from, { left: br.left + (q[0] + 2) / 104 * Q.T - ps / 2, top: br.top + (q[1] + 2) / 104 * Q.T - ps / 2 },
+          var from = home(p).getBoundingClientRect(); home(p).innerHTML = '';
+          glide(function () { return elEl(p.goal, ps, 'trm-pc'); }, from, spot(p.goal),
             function () { p.at = JSON.parse(JSON.stringify(p.goal)); inBox(); if (--left === 0) cb(); });
         });
       },
