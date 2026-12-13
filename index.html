@@ -956,12 +956,6 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
    question. A tap opens the explanation in a sheet. */
 .page.rv2{display:flex;flex-direction:column}
 .rv2>*+*{margin-top:16px}
-.rv-sum{display:flex;justify-content:center;align-items:center}
-.rv-c{display:inline-flex;align-items:center;margin:0 12px;font-size:var(--fs-lg);font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:var(--ls-lg)}
-.rv-c .li{margin-right:4px;stroke-width:3}
-.rv-c.ok .li{color:var(--good)}
-.rv-c.bad .li{color:var(--wrong)}
-.rv-c.skip .li{color:var(--ink3)}
 .rv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:12px;gap:12px}
 .rv-card[hidden]{display:none}
 .rv-card{display:flex;flex-direction:column;min-height:116px;padding:12px;text-align:left;background:var(--surface);border:var(--bw-edge) solid var(--edge);border-bottom:4px solid var(--line-2);border-radius:var(--r-md);transition:transform var(--t-press) var(--ease-swift),border-bottom-width var(--t-press) var(--ease-swift);box-shadow:var(--edge-in)}
@@ -977,9 +971,11 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .rv-dot.skip{background:var(--surface-3);color:var(--ink2)}
 .rv-pv{display:block;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-top:8px;font-size:var(--fs-sm);font-weight:600;line-height:1.5;color:var(--ink);word-break:break-word;letter-spacing:var(--ls-sm)}
 .rv-sh-top{display:flex;align-items:center;justify-content:space-between}
-.rv-f{background:none;border:0;padding:8px 0;min-height:44px;font:inherit;font-size:var(--fs-xl);font-weight:700;color:var(--ink);text-shadow:var(--word-shadow)}   /* 3.224.0 Correct, as the right-answer panel writes it */
+.rv-fbar{display:flex;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}   /* 3.225.0 (the owner) two thin lines, a thin line between: two boxes */
+.rv-f{flex:1;min-width:0;text-align:center;background:none;border:0;padding:12px 0;min-height:56px;font:inherit;font-size:var(--fs-xl);font-weight:700;color:var(--ink);text-shadow:var(--word-shadow);opacity:.4}   /* Correct, as the right-answer panel writes it; bright only when chosen */
+.rv-f+.rv-f{border-left:1px solid var(--line-2)}
 .rv-f.bad{color:var(--wrong-ink)}
-.rv-f.off,.rv-f[disabled]{opacity:.4}
+.rv-f.on{opacity:1}
 .rv-chip{display:inline-flex;align-items:center;padding:4px 12px 4px 8px;border-radius:var(--r-pill);font-size:var(--fs-xs);font-weight:600;letter-spacing:var(--ls-xs)}
 .rv-chip .li{margin-right:4px;stroke-width:3}
 .rv-chip.ok{background:var(--good-soft);color:var(--good-ink)}
@@ -6168,7 +6164,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.224.0',
+  VERSION: '3.225.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -11460,7 +11456,7 @@ function rvPreview(q, same) {
 function rvShows(it) { return !S.rvF || rvState(it) === S.rvF; }
 function rvStep(i, d) { for (var k = i + d; k >= 0 && k < S.items.length; k += d) if (rvShows(S.items[k])) return k; return -1; }
 SCREENS.review = function () {
-  var c = { ok: 0, bad: 0, skip: 0 }, cards = '', sum = [], seen = {};
+  var c = { ok: 0, bad: 0, skip: 0 }, cards = '', seen = {};
   S.items.forEach(function (it) { var k = rvText(it.q.q); seen[k] = (seen[k] || 0) + 1; });
   S.items.forEach(function (it, i) {
     var st = rvState(it), pv = rvPreview(it.q, seen[rvText(it.q.q)] > 1);
@@ -11469,19 +11465,15 @@ SCREENS.review = function () {
       (st === 'ok' ? 'right' : st === 'bad' ? 'wrong' : 'skipped') + '. Show the explanation."><span class="rv-top"><span class="rv-n">Q' + (i + 1) + '</span>' +
       '<span class="rv-dot ' + st + '">' + rvIcon(st) + '</span></span><span class="rv-pv"' + (/[\u0900-\u097F]/.test(pv) ? ' lang="hi"' : '') + '>' + esc(pv) + '</span></button>';
   });
-  if (c.ok) sum.push('<span class="rv-c ok">' + rvIcon('ok', 18) + c.ok + '</span>');
-  if (c.bad) sum.push('<span class="rv-c bad">' + rvIcon('bad', 18) + c.bad + '</span>');
-  if (c.skip) sum.push('<span class="rv-c skip">' + rvIcon('skip', 18) + c.skip + '</span>');
-  return '<div class="page bg-dash rv2">' + subHead('Review answers') +
-    '<div class="rv-sum" aria-label="' + c.ok + ' right, ' + c.bad + ' wrong, ' + c.skip + ' skipped">' + sum.join('') + '</div>' +
+  function f(k, w) { return '<button type="button" class="rv-f ' + k + (S.rvF === k ? ' on' : '') + '" data-act="rv-f" data-f="' + k + '" aria-pressed="' + (S.rvF === k) + '">' + w + '</button>'; }
+  return '<div class="page bg-dash rv2">' + subHead('') +
+    '<div class="rv-fbar" role="group" aria-label="Show">' + f('ok', 'Correct') + f('bad', 'Wrong') + '</div>' +
     '<div class="rv-grid">' + cards + '</div>' +
     '<div class="sm-dock"><button type="button" class="btn btn-neutral" data-act="back">Done</button></div></div>';
 };
 function rvSheet(i) {
-  var it = S.items[i], q = it.q, st = rvState(it), has = { ok: 0, bad: 0 };
-  S.items.forEach(function (x) { var s = rvState(x); if (has[s] === 0) has[s] = 1; });
-  function f(k, w) { return '<button type="button" class="rv-f ' + k + (S.rvF === k ? ' on' : S.rvF ? ' off' : '') + '" data-act="rv-f" data-f="' + k + '" aria-pressed="' + (S.rvF === k) + '"' + (has[k] ? '' : ' disabled') + '>' + w + '</button>'; }
-  return '<div class="rv-sh-top">' + f('ok', 'Correct') + f('bad', 'Wrong') + '</div>' +
+  var it = S.items[i], q = it.q, st = rvState(it);
+  return '' +
     '<div class="rv-q">' + figHtml(q.q) + '</div>' +
     (st === 'skip' ? '' : '<div class="rv-line ' + st + '">' + rvIcon(st, 16) + ' Your answer: ' + (it.pick >= 0 ? figHtml(q.o[it.pick]) : esc(it.given || '')) + '</div>') +   /* 3.33.0 a game's answer may be none of the options */
     (st === 'ok' ? '' : '<div class="rv-line ok">' + rvIcon('ok', 16) + ' Correct answer: ' + figHtml(q.o[q.a]) + '</div>') +
@@ -11494,14 +11486,11 @@ ACTIONS['rv-open'] = function (el) {
   if (!S || !S.items[i]) return;
   S.rv = i; showModal(rvSheet(i));
 };
-ACTIONS['rv-f'] = function (el) {
-  var f = el.getAttribute('data-f'), card = elModal.querySelector('.m-card'), i;
-  if (!S || !card) return;
+ACTIONS['rv-f'] = function (el) {               // 3.225.0 a tap shows only those; the same tap again shows every question
+  var f = el.getAttribute('data-f');
+  if (!S) return;
   S.rvF = S.rvF === f ? null : f;
-  i = S.rvF && rvState(S.items[S.rv]) !== S.rvF ? rvStep(-1, 1) : S.rv;
-  if (i < 0) { S.rvF = null; i = S.rv; }
-  S.rv = i; card.innerHTML = M_GRAB + rvSheet(i); card.scrollTop = 0;
-  [].forEach.call(elScreens.querySelectorAll('.rv-card'), function (c) { c.hidden = !rvShows(S.items[+c.getAttribute('data-i')]); });   // the list behind shows the same ones
+  repaint();
 };
 ACTIONS['rv-nav'] = function (el) {
   var i = S && typeof S.rv === 'number' ? rvStep(S.rv, parseInt(el.getAttribute('data-d'), 10) || 1) : -1, card = elModal.querySelector('.m-card');
