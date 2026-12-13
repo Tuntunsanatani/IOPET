@@ -2058,7 +2058,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-pc.sel,.trm-float.sel{color:var(--neutral);filter:var(--tr-drop)}   /* touched: as a chosen option's words, the piece itself in charcoal with its edge's shadow; no tile round it (3.215.0, the owner) */
 .trm-pc.bad,.trm-pc.bad .trm-ch{color:var(--hl1-e)}
 .trm-pc.tried{opacity:.4}
-.trm-float{position:absolute;left:0;top:0;z-index:50;pointer-events:none;margin:0}
+.trm-float{position:absolute;left:0;top:0;z-index:50;pointer-events:none;margin:0;will-change:transform}
 .trm-float.glide{transition:transform var(--t-dot) var(--ease-std)}
 .trm-pc.back{animation:tr-back var(--t-q-in) var(--ease-std)}
 .trm-lt{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -2176,7 +2176,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .gf-pc.gf-ok .gf-c{stroke:var(--right-opt);stroke-opacity:.5}
 .gf-pc.gf-ok .gf-o{stroke:var(--right-opt)}
 .gf-pc.gf-out{opacity:.4;cursor:default}
-.gf-pc.gf-float{position:absolute;left:0;top:0;z-index:50;cursor:grabbing;pointer-events:none}
+.gf-pc.gf-float{position:absolute;left:0;top:0;z-index:50;cursor:grabbing;pointer-events:none;will-change:transform}
 .gf-pc.gf-spin>svg{animation:gf-spin var(--t-state) var(--ease-pop)}
 @keyframes gf-spin{from{transform:rotate(-90deg)}}
 .gf-zone.gf-won-z{filter:var(--tr-drop)}
@@ -6165,7 +6165,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.228.0',
+  VERSION: '3.229.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9518,7 +9518,7 @@ function trMount(root, ch, p) {
           if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl);
           var a = {}; a[id] = 'back'; render(a);
         }
-        function cancel() { off(); if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); if (d.from) { pc.at = d.from.at; pc.z = d.from.z; } render(); }
+        function cancel() { off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0; if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); if (d.from) { pc.at = d.from.at; pc.z = d.from.z; } render(); }
         function turn() {
           var a = {};
           if (pc.at) { pc.at = null; pc.z = -1; a[id] = 'back'; }    // a tap on a placed piece takes it back to its place
@@ -9900,13 +9900,16 @@ function fitMove(ev) {
   }
   if (ev.cancelable) ev.preventDefault();
   gr = zR(d.gm); L = x - d.ux * d.it.g.bc; T = y - d.uy * d.it.g.bc - d.lift;
-  d.L = L; d.T = T;
-  d.fl.style.transform = 'translate(' + (L - 3 - gr.left) + 'px,' + (T - 3 - gr.top) + 'px)';
+  d.L = L; d.T = T; d.fx = L - 3 - gr.left; d.fy = T - 3 - gr.top;
+  /* 3.229.0 (the owner): the piece follows the thumb once a frame, on its own layer */
+  if (!window.requestAnimationFrame) { fitFollow(d); return; }
+  if (!d.raf) d.raf = window.requestAnimationFrame(function () { fitFollow(d); });
 }
+function fitFollow(d) { d.raf = 0; if (d.fl && d.fl.parentNode) d.fl.style.transform = 'translate3d(' + d.fx + 'px,' + d.fy + 'px,0)'; }
 function fitUp(ev) {
   var d = fDrag, it, g, P, b, cx, cy, zs, z = -1, i, r, n, from;
   if (!d || ev.pointerId !== d.pid) return;
-  fDrag = null;
+  fDrag = null; if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0;
   if (!d.on) return;                                  // a tap: the click does the rest
   gDragEnd = Date.now();
   it = gIt();
@@ -10130,15 +10133,18 @@ function trmLevel(c, l) {
         if (!d.moved) { if (dx * dx + dy * dy < 49) return; d.moved = true; d.fl = o.make(); d.fl.classList.add('trm-float'); d.fl.classList.add('sel'); c.root.appendChild(d.fl); el.style.visibility = 'hidden'; }
         if (m.preventDefault) m.preventDefault();
         d.l = m.clientX - d.ox; d.t = m.clientY - d.oy - d.lift;
-        d.fl.style.transform = 'translate(' + (d.l - rr.left) + 'px,' + (d.t - rr.top) + 'px)';
+        /* 3.229.0 (the owner): the piece goes where the thumb goes, once a frame, on its own layer, so it never stutters */
+        if (!window.requestAnimationFrame) { paint(); return; }
+        if (!d.raf) d.raf = window.requestAnimationFrame(paint);
       }
+      function paint() { d.raf = 0; if (d.fl) d.fl.style.transform = 'translate3d(' + (d.l - rr.left) + 'px,' + (d.t - rr.top) + 'px,0)'; }
       function up() {
-        off();
+        off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0;
         if (!d.moved) { if (o.tap && !d.mid) o.tap(); return; }
         if (d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = '';
         o.drop(d.l + d.w / 2, d.t + d.hh / 2);
       }
-      function cancel() { off(); if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = ''; }
+      function cancel() { off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0; if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = ''; }
       function off() { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel); }
       window.addEventListener('pointermove', move, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cancel);
     };
