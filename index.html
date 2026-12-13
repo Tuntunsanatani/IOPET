@@ -6166,7 +6166,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.221.0',
+  VERSION: '3.222.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9744,6 +9744,49 @@ function fitSolve(it) {
     else { P.z = -1; P.k = 0; P.out = true; }
   });
 }
+/* 3.222.0 (the owner, 13 Dec 2026: "ek ek aakriti ko ghumakar ... 300 ms"): the answer is shown one piece at a time. Each piece
+   that has to move turns and glides to its place in 300 ms, then the next; the figure turns green after the last. With
+   Reduce animations or the phone's reduce-motion, the answer is put in place at once */
+var FIT_STEP = 300;
+function fitPlan(it) {
+  var g = it.g, good = fitGood(it), fixed = {}, sol, list = [];
+  g.pcs.forEach(function (p) { var P = it.P[p.id]; if (good[p.id]) fixed[p.id] = { k: P.k, r: P.r, c: P.c }; });
+  sol = TRE.solve(g.zones[g.ans].target, fitPool(g), fixed) || g.sol;
+  g.pcs.forEach(function (p) {
+    var P = it.P[p.id], s = sol[p.id];
+    if (good[p.id]) return;
+    if (s) { if (!(P.z === g.ans && P.k === s.k && P.r === s.r && P.c === s.c)) list.push({ id: p.id, s: s }); }
+    else if (P.z !== -1 || !P.out) list.push({ id: p.id, s: null });
+  });
+  return list;
+}
+/* one piece glides from where it was to where it is drawn now, turning the shorter way (transform only) */
+function fitFly(id, a, turns) {
+  var el = elScreens.querySelector('.gm [data-tk="p' + id + '"]'), b, odd = turns % 2 === 1, sc, deg;
+  if (!el || !a || !el.animate) return;
+  b = zR(el); if (!b.width || !b.height) return;
+  sc = a.width / (odd ? b.height : b.width); deg = turns === 3 ? 90 : -90 * turns;
+  el.classList.add('fly');
+  try {
+    var an = el.animate([{ transform: 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) rotate(' + deg + 'deg) scale(' + sc + ')', transformOrigin: '50% 50%' },
+      { transform: 'none', transformOrigin: '50% 50%' }], { duration: FIT_STEP, easing: EASE.sheet });
+    an.onfinish = an.oncancel = function () { el.classList.remove('fly'); };
+  } catch (e) { el.classList.remove('fly'); }
+}
+/* the steps: the first now, each next one when the last has landed; stops if the question is left */
+function fitSteps(it) {
+  var g = it.g, list = fitPlan(it), i = 0;
+  it.touch = '';
+  function one() {
+    if (!S || S.done || S.items[S.i] !== it || it.fixed || top().s !== 'practice') return;
+    if (i >= list.length) { fitSolve(it); repaint(); return; }
+    var m = list[i++], P = it.P[m.id], el = elScreens.querySelector('.gm [data-tk="p' + m.id + '"]'), a = el ? zR(el) : null, k0 = P.k;
+    if (m.s) { P.k = m.s.k; P.r = m.s.r; P.c = m.s.c; P.z = g.ans; } else { P.z = -1; P.k = 0; P.out = true; }
+    repaint(); fitFly(m.id, a, (P.k - k0 + 4) % 4);
+    setTimeout(one, FIT_STEP + 60);
+  }
+  one();
+}
 /* sizes, fixed for the question once measured: the figure as big as the page allows (a cell up to 48 px; a join level's four figures
    up to 36 px), the pieces in their places a little smaller */
 function fitSize(it) {
@@ -10100,6 +10143,25 @@ function trmLevel(c, l) {
     el.addEventListener('pointerdown', function (ev) { el._grab(ev, false); });
   }
   function choose(el) { if (chosen && chosen !== el) chosen.classList.remove('sel'); chosen = el; if (el) el.classList.add('sel'); }
+  /* 3.222.0 (the owner, 13 Dec 2026): a piece put in the figure comes out only when it is dragged out, as it went in. A touch
+     that does not move is a tap (tap(), if given). out() takes the piece out and returns its element below, which the drag then
+     carries by its middle */
+  function dragOut(area, find, out, tap) {
+    area.addEventListener('pointerdown', function (ev) {
+      var it = done ? null : find(ev), x0 = ev.clientX, y0 = ev.clientY;
+      if (!it || (ev.button && ev.button > 0)) return;
+      if (ev.preventDefault) ev.preventDefault();
+      function move(m) {
+        var dx = m.clientX - x0, dy = m.clientY - y0, el;
+        if (dx * dx + dy * dy < 49) return;
+        off(); el = out(it);
+        if (el && el._grab) el._grab(ev, true);
+      }
+      function up() { off(); if (tap) tap(it); }
+      function off() { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', off); }
+      window.addEventListener('pointermove', move, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', off);
+    });
+  }
   function inside(r, x, y, pad) { return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad; }
   /* a piece that moves by itself (the answer shown) */
   function glide(make, from, to, after) {
@@ -10135,6 +10197,8 @@ function trmLevel(c, l) {
       },
       green: function () { show(l.ans, 'won'); fig.classList.add('won'); }
     };
+    dragOut(fig, function () { return at >= 0 ? { k: at } : null; },
+      function (o) { at = -1; show(-1); draw(o.k); ready(false); return homes[o.k].querySelector('.trm-pc'); });
     c.view({ choose: put, homes: homes, fig: fig, done: function () { return done; }, check: check, skip: function () { skip.onclick(); } });
   }
 
@@ -10345,23 +10409,25 @@ function trmLevel(c, l) {
       },
       green: function () { inBox('won'); Q.big.classList.add('won'); }
     };
-    /* 3.215.0 (the owner) a piece put in the figure can be taken out again: a touch on it lifts it back into the hand (or, let go
-       at once, back to its place below), to be turned and put again */
-    Q.big.addEventListener('pointerdown', function (ev) {
-      var r = Q.big.getBoundingClientRect(), px = (ev.clientX - r.left) / Q.T * 104 - 2, py = (ev.clientY - r.top) / Q.T * 104 - 2, best = null, bd = 26 * 26, el;
-      if (done) return;
+    /* 3.215.0 (the owner) a piece put in the figure can be taken out again; 3.222.0 (the owner) only by dragging it out. A tap on
+       it turns it where it stands, as a tap does below */
+    dragOut(Q.big, function (ev) {
+      var r = Q.big.getBoundingClientRect(), px = (ev.clientX - r.left) / Q.T * 104 - 2, py = (ev.clientY - r.top) / Q.T * 104 - 2, best = null, bd = 26 * 26;
       pieces.forEach(function (p) {
         if (!p.at) return;
         var q = p.at.k === 'arrow' ? [50, 50] : TRM_FFE.POS[p.at.p], d = (q[0] - px) * (q[0] - px) + (q[1] - py) * (q[1] - py);
         if (p.at.k === 'arrow') d = Math.min(d, 20 * 20);       // an arrow fills the box: a touch anywhere near takes it
         if (d < bd) { bd = d; best = p; }
       });
-      if (!best) return;
+      return best;
+    }, function (best) {
       if (best.at.k === 'arrow') best.cur.a = best.at.a; else { best.cur.f = best.at.f; }
       best.at = null; best.st = '';
       render(); inBox(); after();
-      el = home(best).querySelector('.trm-pc');
-      if (el && el._grab) el._grab(ev, true);
+      return home(best).querySelector('.trm-pc');
+    }, function (p) {
+      if (p.at.k === 'arrow') p.at.a = TRM_FFE.mod(p.at.a + 45, 360); else p.at.f = p.at.f ? 0 : 1;
+      p.st = ''; c.buzz(6); inBox();
     });
     render();
     c.view({ pieces: pieces, big: Q.big, T: Q.T, fig: Q.big, done: function () { return done; }, check: check, skip: function () { skip.onclick(); },
@@ -11096,6 +11162,7 @@ function gFixSoon(it) {
   if (calmMotion()) { gSolve(it); repaint(); return; }
   setTimeout(function () {
     if (!S || S.done || S.items[S.i] !== it || qStage(it) !== 'done' || it.fixed || top().s !== 'practice') return;
+    if (it.g.t === 'fit') { fitSteps(it); return; }   // 3.222.0 one piece at a time
     var before = gRects();
     gSolve(it); S.fixIn = true; repaint(); S.fixIn = false; gFly(before);
   }, GAME_FIX_MS);
@@ -12689,9 +12756,11 @@ ACTIONS.skip = function () {
   else if (stage === 'ask2') it.pick2 = -1;           // 3.32.0 the second try given up: the answer is shown
   else return;
   S.fresh = true;
-  if (it.g) { before = gRects(); gSolve(it); }        // 3.33.0 a game skipped: its answer glides into place
+  var steps = it.g && it.g.t === 'fit' && !calmMotion();   // 3.222.0 a figure: its pieces go in one at a time, after the panel
+  if (it.g && !steps) { before = gRects(); gSolve(it); }        // 3.33.0 a game skipped: its answer glides into place
   if (S.train) trPass(it);
   repaint(); revealEnd(); gFly(before); qSettle();
+  if (steps) fitSteps(it);
 };
 /* 3.43.0 the XP counts up on its note (E5, --q-xp), six steps in about a sixth of a second. Seen, not heard: a screen reader
    is given the final number once, when the count is done. Not with Reduce animations. */
