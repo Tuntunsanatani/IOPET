@@ -441,7 +441,7 @@ try {
       } }
     ,{ what: 'Training\'s motion, calm and in hand; Check comes ready softly everywhere (row 29)', since: '3.228.0-3.237.0', status: 'FINAL, the owner, 14 Dec 2026',
       test: () => { const e = [];
-        for (const line of ['var LIFT_PX = 16, LIFT_MS = 560;', "if (mid) { start(); d.t0 = Date.now();", '.btn-check.rise{animation:q-on 1ms linear var(--q-ready) backwards,q-up var(--t-press) var(--ease-swift) var(--q-ready) backwards}', '@keyframes q-up{from{box-shadow:0 0 0 transparent;transform:translateY(4px)}}', '.btn-check[disabled],.btn-check[disabled]:active{transform:translateY(4px)}', '--q-ready:100ms;',
+        for (const line of ['var LIFT_PX = 16, LIFT_MS = 560;', "if (mid) { start(); d.t0 = Date.now();", '.btn-check.rise{animation:q-on var(--t-snap) linear var(--q-ready) backwards,q-up var(--t-press) var(--ease-swift) var(--q-ready) backwards}', '@keyframes q-up{from{box-shadow:0 0 0 transparent;transform:translateY(4px)}}', '.btn-check[disabled],.btn-check[disabled]:active{transform:translateY(4px)}', '--q-ready:100ms;',
                             '.trm-el.turn svg{animation:trm-turn var(--t-fade) var(--ease-std)}', '@keyframes trm-fin{from{fill-opacity:0}}', "chk.classList.add(chk.disabled ? 'fall' : 'rise')", 'function flyHome(p, a) {', 'function settle(p, a) {', "'qr-why hint tr-replay'", 't = setTimeout(take, 160);'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
@@ -570,7 +570,7 @@ const server = http.createServer((req, res) => {
     if (chk && shown(chk)) { var t = document.createElement('i'); t.style.background = 'var(--off)'; document.body.appendChild(t);
       var want = cs(t).backgroundColor; t.remove(); if (cs(chk).backgroundColor !== want) out.push('the not-ready Check is ' + cs(chk).backgroundColor + ', not the one not-ready grey ' + want); }
     Array.prototype.forEach.call(root.querySelectorAll('.q-dock .btn, .sm-dock .btn'), function (b) {
-      if (!shown(b)) return; var off = Math.round(vh - b.getBoundingClientRect().bottom), want = 20; if (off !== want) out.push('docked button ' + name(b) + ' is ' + off + ' px over the bottom, not ' + want); });
+      if (!shown(b)) return; var off = Math.round(vh - b.getBoundingClientRect().bottom + (b.disabled && b.classList.contains('btn-check') ? 4 : 0)), want = 20;   /* 3.246.0 a Check not ready lies 4 px down, where its lip will be (as Brilliant's) */ if (off !== want) out.push('docked button ' + name(b) + ' is ' + off + ' px over the bottom, not ' + want); });
     return out;
   })()`;
   for (const theme of ['dark', 'light']) {
