@@ -449,7 +449,7 @@ try {
     ,{ what: 'Every Training teaches its answer step by step, with the result panel and the replay (row 30)', since: '3.243.0', status: 'FINAL, the owner, 14 Dec 2026',
       test: () => { const e = [];
         for (const line of ["'qr-why hint tr-replay'", 'data-act="tr-replay"', "ACTIONS['tr-replay'] = function () {", 'var FIT_SHOW = 640, FIT_GAP = 360;', "TURN = calm ? 0 : 520;",
-                            '.trm-float.glide{transition:transform 640ms cubic-bezier(.45,0,.2,1)}', '.trm-el.turn.slow svg{animation-duration:var(--t-dot)}', "again ? 'Well done!' : 'Nice!'", "it.retry || S.trAll0 ? 'Well done!' : 'Nice!'", 't = setTimeout(take, 160);', 'function trTry(h) {'])
+                            '.trm-float.glide{transition:transform var(--t-show) var(--ease-show)}', '.trm-el.turn.slow svg{animation-duration:var(--t-dot)}', "again ? 'Well done!' : 'Nice!'", "it.retry || S.trAll0 ? 'Well done!' : 'Nice!'", 't = setTimeout(take, 160);', 'function trTry(h) {'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
@@ -707,7 +707,7 @@ const server = http.createServer((req, res) => {
         const tap = async sel => { const a = await mid(sel); await page.mouse.click(a.x, a.y); await page.waitForTimeout(250); };
         const checkOff = async n => { if (!(await page.locator('.trm-bar .btn-check[disabled]').count())) throw new Error(n + ': Check is not waiting (disabled) before an answer'); };
         const press = async () => { await page.locator('.trm-bar .btn-check:not([disabled])').first().waitFor({ state: 'visible', timeout: 3000 }); await click('.trm-bar .btn-check', 700); };
-        const won = async n => { if (!(await page.locator('.trm-mfig.won, .trm-cbox.won, .trm-big.won').count())) throw new Error(n + ': no green figure'); };
+        const won = async n => { try { await page.locator('.trm-mfig.won, .trm-cbox.won, .trm-big.won').first().waitFor({ state: 'attached', timeout: 9000 }); } catch (e) { throw new Error(n + ': no green figure'); } };   // 3.243.0 the answer is shown step by step: it takes a few seconds
         const v = () => page.evaluate(() => { const w = window.__iopetTrain.view(), l = window.__iopetTrain.data(); return { kind: l.kind, ans: l.ans }; });
         const pickDrag = async (k, touch) => { const g = await mid('.trm-pool .trm-home:nth-child(' + (k + 1) + ') .trm-pc'); const t = await page.evaluate(() => { const f = window.__iopetTrain.view().fig.getBoundingClientRect(); return { x: f.left + f.width / 2, y: f.top + f.height / 2 }; }); await drag(g, t, touch); };
         for (const ch of ['mi', 'cf', 'fs', 'fa']) {
@@ -743,12 +743,12 @@ const server = http.createServer((req, res) => {
                   if (!(await page.locator('.trm-pool .trm-home:nth-child(' + (w + 1) + ') .trm-pc.tried').count())) throw new Error(n + ': the wrong piece did not go home dimmed');
                 }
               }
-              if (misses === 2) { await page.waitForTimeout(900); await won(n); await click('.btn.tr-plain', 600); continue; }
+              if (misses === 2) { await page.waitForTimeout(900); await won(n); await click('.tr-res .qr-go', 600); continue; }
               await pickDrag(k.ans, i === 0); await press(); await won(n);
               if (i === 0) await geo('a ' + ch + ' level answered');
-              await click('.btn.tr-go', 600); continue;
+              await click('.tr-res .qr-go', 600); continue;
             }
-            if (misses === 2) { await click('.trm-bar .trm-skip', 900); await won(n); await click('.btn.tr-plain', 600); continue; }   // Skip shows the answer
+            if (misses === 2) { await click('.trm-bar .trm-skip', 900); await won(n); await click('.tr-res .qr-go', 600); continue; }   // Skip shows the answer
             if (k.kind === 'mtiles') {
               const plan = await page.evaluate(() => { const w = window.__iopetTrain.view(), z = w.zone.getBoundingClientRect(); return w.img.t.split('').map((ch, i) => ({ id: w.tiles.filter(t => t.ch === ch)[0].id, x: z.left + i * w.s + w.s / 2, y: z.top + w.s * 0.6 })); });
               for (const st of plan) {
@@ -766,7 +766,7 @@ const server = http.createServer((req, res) => {
                 await drag(await mid(sel), st, i === 0 && st === plan[0]);
               }
             }
-            await press(); await won(n); await click('.btn.tr-go', 600);
+            await press(); await won(n); await click('.tr-res .qr-go', 600);
           }
           await page.locator('.tr-medal').first().waitFor({ state: 'visible', timeout: 3000 });
           await click('.tr-dock .btn', 900);
