@@ -6167,7 +6167,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.234.0',
+  VERSION: '3.235.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -10142,10 +10142,17 @@ function trmLevel(c, l) {
       var rc = el.getBoundingClientRect(), rr = c.root.getBoundingClientRect(), d = { x0: ev.clientX, y0: ev.clientY, ox: mid ? rc.width / 2 : ev.clientX - rc.left, oy: mid ? rc.height / 2 : ev.clientY - rc.top, mid: !!mid, w: rc.width, hh: rc.height, moved: false, lift: ev.pointerType === 'touch' ? LIFT_PX : 0, fl: null };
       d.sc = mid && el._sc ? el._sc : 1;   // 3.234.0 (the owner) a piece taken out of the figure stays its size there until it is put down
       foldTry(); choose(el);                           // 3.234.0 (the owner) no knock on a touch: it felt harsh
-      function start() { d.moved = true; d.fl = o.make(); d.fl.classList.add('trm-float'); d.fl.classList.add('sel'); if (d.sc !== 1) d.fl.style.transformOrigin = '50% 50%'; c.root.appendChild(d.fl); el.style.visibility = 'hidden'; }
+      function start() {
+        d.moved = true; d.fl = o.make(d.sc); d.fl.classList.add('trm-float'); d.fl.classList.add('sel'); c.root.appendChild(d.fl); el.style.visibility = 'hidden';
+        d.w = d.fl.offsetWidth; d.hh = d.fl.offsetHeight;
+        /* 3.235.0 (the owner) from the figure: drawn as big as it stood there (not stretched), and held where the thumb took it, so it
+           does not jump sideways to the thumb */
+        if (mid && el._from) { d.ox = ev.clientX - el._from.cx + d.w / 2; d.oy = ev.clientY - el._from.cy + d.hh / 2; }
+      }
       function move(m) {
         var dx = m.clientX - d.x0, dy = m.clientY - d.y0;
-        if (!d.moved) { if (dx * dx + dy * dy < 49) return; start(); }
+        if (dx * dx + dy * dy >= 49) d.far = true;
+        if (!d.moved) { if (!d.far) return; start(); }
         if (m.preventDefault) m.preventDefault();
         d.mx = m.clientX; d.my = m.clientY; if (!d.t0) d.t0 = Date.now();
         d.l = m.clientX - d.ox; d.t = m.clientY - d.oy - d.lift;
@@ -10157,12 +10164,16 @@ function trmLevel(c, l) {
         /* 3.232.0 (the owner): the piece rises the 28 px above the thumb over 180 ms, not at once */
         var y = d.my - d.oy - d.lift * liftAt(d.t0), k = liftAt(d.t0);
         d.raf = 0; if (!d.fl) return;
-        d.fl.style.transform = 'translate3d(' + (d.l - rr.left) + 'px,' + (y - rr.top) + 'px,0)' + (d.sc !== 1 ? ' scale(' + d.sc + ')' : '');
+        d.fl.style.transform = 'translate3d(' + (d.l - rr.left) + 'px,' + (y - rr.top) + 'px,0)';
         if (k < 1 && window.requestAnimationFrame) d.raf = window.requestAnimationFrame(paint);
       }
       function up() {
         off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0;
         if (!d.moved) { if (o.tap && !d.mid) o.tap(); return; }
+        if (d.mid && !d.far) {                          // 3.235.0 a touch on the figure that did not move: the piece goes back, and the tap is a tap
+          if (d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = ''; choose(null);
+          if (el._back) el._back(true); return;
+        }
         var fr = d.fl.getBoundingClientRect();
         if (d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = '';
         o.drop(d.l + d.w / 2, d.t + d.hh / 2, fr);
@@ -10170,8 +10181,9 @@ function trmLevel(c, l) {
       function cancel() { off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0; if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = ''; }
       function off() { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel); }
       window.addEventListener('pointermove', move, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cancel);
-      /* 3.234.0 (the owner) a piece taken out of the figure is in the hand at once, under the thumb: its place in the tray never shows it */
-      if (mid) { start(); move(ev); }
+      /* 3.234.0 (the owner) a piece taken out of the figure is in the hand at once: its place in the tray never shows it; 3.235.0 from
+         the press itself, so it is ready (risen) by the time the thumb moves */
+      if (mid) { start(); d.t0 = Date.now(); d.mx = ev.clientX; d.my = ev.clientY; d.l = ev.clientX - d.ox; d.t = ev.clientY - d.oy - d.lift; paint(); }
     };
     el.addEventListener('pointerdown', function (ev) { el._grab(ev, false); });
   }
@@ -10188,15 +10200,10 @@ function trmLevel(c, l) {
       /* 3.228.0 a finger's moves stay with the figure: taking the piece out draws the figure again, and a touch held by a part that is
          gone sends nothing more (the piece went straight home) */
       try { if (area.setPointerCapture && ev.pointerId !== undefined) area.setPointerCapture(ev.pointerId); } catch (e) {}
-      function move(m) {
-        var dx = m.clientX - x0, dy = m.clientY - y0, el;
-        if (dx * dx + dy * dy < 49) return;
-        off(); el = out(it);
-        if (el && el._grab) el._grab(m, true);
-      }
-      function up() { off(); if (tap) tap(it); }
-      function off() { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', off); }
-      window.addEventListener('pointermove', move, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', off);
+      /* 3.235.0 (the owner) the piece is taken in hand at the press, not after the thumb has moved: it starts to rise at once. If the
+         thumb lets go without moving, it goes back and the touch is a tap */
+      var el = out(it);
+      if (el && el._grab) el._grab(ev, true);
     });
   }
   function inside(r, x, y, pad) { return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad; }
@@ -10251,7 +10258,12 @@ function trmLevel(c, l) {
       green: function () { show(l.ans, 'won'); fig.classList.add('won'); }
     };
     dragOut(fig, function () { return at >= 0 ? { k: at } : null; },
-      function (o) { at = -1; show(-1); draw(o.k); ready(false); return homes[o.k].querySelector('.trm-pc'); });
+      function (o) {
+        var was = fig.querySelector('.trm-pc.in'), a = was ? was.getBoundingClientRect() : null, el;
+        at = -1; show(-1); draw(o.k); ready(false); el = homes[o.k].querySelector('.trm-pc');
+        if (el) { if (a) el._from = { cx: a.left + a.width / 2, cy: a.top + a.height / 2 }; el._back = function () { put(o.k); }; }   // 3.235.0 held where it stood; let go unmoved, it goes back
+        return el;
+      });
     c.view({ choose: put, homes: homes, fig: fig, done: function () { return done; }, check: check, skip: function () { skip.onclick(); } });
   }
 
@@ -10429,7 +10441,7 @@ function trmLevel(c, l) {
         var sl = home(p); sl.innerHTML = '';
         if (p.at) return;
         var e = elEl(p.cur, ps, 'trm-pc' + (p.st ? ' ' + p.st : '') + (anim && anim.id === p.id && !calm ? ' ' + anim.c : '')); e.setAttribute('data-id', p.id); sl.appendChild(e);
-        if (!done) grab(e, { locked: function () { return false; }, make: function () { return elEl(p.cur, ps, 'trm-pc'); },
+        if (!done) grab(e, { locked: function () { return false; }, make: function (sc) { return elEl(p.cur, Math.round(ps * (sc || 1)), 'trm-pc'); },
           tap: function () { if (p.cur.k === 'arrow') p.cur.a = TRM_FFE.mod(p.cur.a + 45, 360); else p.cur.f = p.cur.f ? 0 : 1; c.buzz(6); render({ id: p.id, c: p.cur.k === 'arrow' ? 'turn' : 'fill' }); choose(null); },
           drop: function (x, y, fr) {
             var r = Q.big.getBoundingClientRect(), px, py, best = 0, bd = 1e9;
@@ -10498,18 +10510,20 @@ function trmLevel(c, l) {
       });
       return best;
     }, function (best) {
-      var sc = spot(best.at).s, el;
+      var sp = spot(best.at), was = JSON.parse(JSON.stringify(best.at)), el;
       if (best.at.k === 'arrow') best.cur.a = best.at.a; else { best.cur.f = best.at.f; }
       best.at = null; best.st = '';
       render(); inBox(); after();
-      el = home(best).querySelector('.trm-pc'); if (el) el._sc = sc;
+      el = home(best).querySelector('.trm-pc');
+      if (el) { el._sc = sp.s; el._from = sp; el._back = function () { best.at = was; best.st = ''; render(); inBox(); after(); turnIn(best); }; }
       return el;
-    }, function (p) {
+    }, turnIn);
+    function turnIn(p) {
       if (p.at.k === 'arrow') p.at.a = TRM_FFE.mod(p.at.a + 45, 360); else p.at.f = p.at.f ? 0 : 1;
       p.st = ''; c.buzz(6); inBox();
       /* 3.231.0 (the owner) the placed arrow turns smoothly, as it does in the tray */
       var ar = p.at.k === 'arrow' && !calm ? Q.big.querySelector('.trm-ar') : null; if (ar) ar.setAttribute('class', 'trm-ar turn');
-    });
+    }
     render();
     c.view({ pieces: pieces, big: Q.big, T: Q.T, fig: Q.big, done: function () { return done; }, check: check, skip: function () { skip.onclick(); },
       tap: function (id) { var p = pieces[id]; if (p.cur.k === 'arrow') p.cur.a = TRM_FFE.mod(p.cur.a + 45, 360); else p.cur.f = p.cur.f ? 0 : 1; render(); },
