@@ -2136,6 +2136,8 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-el.turn svg{animation:trm-turn var(--t-fade) var(--ease-std)}
 .trm-ar.turn{animation:trm-turn var(--t-fade) var(--ease-std);transform-origin:50px 50px}   /* 3.231.0 an arrow turned in the figure */
 @keyframes trm-turn{from{transform:rotate(-45deg)}}
+.trm-el.turn.back svg{animation-name:trm-turn-b}   /* 3.238.0 the answer shown: an arrow turns the shorter way */
+@keyframes trm-turn-b{from{transform:rotate(45deg)}}
 .trm-el.fill .trm-mk.on,.trm-mk.tog.on{animation:trm-fin var(--t-dot) var(--ease-std)}   /* 3.236.0 (the owner) a mark filled or emptied by a tap shows the change */
 .trm-el.fill .trm-mk.off,.trm-mk.tog.off{animation:trm-fout var(--t-dot) var(--ease-std)}
 @keyframes trm-fin{from{fill-opacity:0}}
@@ -6173,7 +6175,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.237.0',
+  VERSION: '3.238.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -10511,14 +10513,33 @@ function trmLevel(c, l) {
         });
       },
       show: function (cb) {
-        var wrongs = pieces.filter(function (p) { return !right(p); }), br = Q.big.getBoundingClientRect(), left = wrongs.length;
-        wrongs.forEach(function (p) { p.at = null; p.st = ''; p.cur = JSON.parse(JSON.stringify(p.goal)); }); render(); inBox();
-        if (!left) { cb(); return; }
+        /* 3.238.0 (the owner, 14 Dec 2026): the answer is shown step by step, with a pause between steps, so it can be followed.
+           First each wrong part changes where it lies, one at a time: a mark fills or empties, an arrow turns 45° at a time.
+           Then the parts go to their places one at a time, and only then is the figure green */
+        var wrongs = pieces.filter(function (p) { return !right(p); }), steps = [], i = 0, GAP = calm ? 0 : 650, TURN = calm ? 0 : 320;
+        wrongs.forEach(function (p) { p.at = null; p.st = ''; }); render(); inBox();
+        if (!wrongs.length) { cb(); return; }
         wrongs.forEach(function (p) {
-          var from = home(p).getBoundingClientRect(); home(p).innerHTML = '';
-          glide(function () { return elEl(p.goal, ps, 'trm-pc'); }, from, spot(p.goal),
-            function () { p.at = JSON.parse(JSON.stringify(p.goal)); inBox(); if (--left === 0) cb(); });
+          if (p.goal.k === 'arrow') {
+            var n = TRM_FFE.mod(p.goal.a - p.cur.a, 360) / 45, back = n > 4, k;
+            for (k = 0; k < (back ? 8 - n : n); k++) steps.push({ p: p, turn: back ? -45 : 45 });
+          } else if (!!p.cur.f !== !!p.goal.f) steps.push({ p: p, fill: true });
         });
+        if (steps.length) steps[steps.length - 1].last = true;
+        wrongs.forEach(function (p) { steps.push({ p: p, go: true }); });
+        function next() {
+          if (i >= steps.length) { cb(); return; }
+          var st = steps[i++], p = st.p, from;
+          if (st.turn) {
+            p.cur.a = TRM_FFE.mod(p.cur.a + st.turn, 360); render({ id: p.id, c: st.turn > 0 ? 'turn' : 'turn back' });
+            setTimeout(next, steps[i] && steps[i].p === p && steps[i].turn ? TURN : GAP); return;
+          }
+          if (st.fill) { p.cur.f = p.goal.f; render({ id: p.id, c: 'fill' }); setTimeout(next, GAP); return; }
+          from = home(p).getBoundingClientRect(); p.cur = JSON.parse(JSON.stringify(p.goal)); home(p).innerHTML = '';
+          glide(function () { return elEl(p.goal, ps, 'trm-pc'); }, from, spot(p.goal),
+            function () { p.at = JSON.parse(JSON.stringify(p.goal)); inBox(); setTimeout(next, calm ? 0 : 200); });
+        }
+        next();
       },
       green: function () { inBox('won'); Q.big.classList.add('won'); }
     };
