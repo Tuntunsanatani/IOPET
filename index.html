@@ -2160,6 +2160,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 @keyframes trm-fin{from{fill-opacity:0}}
 @keyframes trm-fout{from{fill-opacity:1}}
 .trm-box.trm-pc{padding:8px}
+.trm-big .trm-box.trm-pc{padding:0}   /* 3.245.0 (the owner, 14 Dec 2026) filled, the big box stays exactly where and as big as it was: no 8 px of touch room round it there */
 .trm-bar{display:flex;gap:12px}
 .trm-bar .btn{margin:0}
 .trm-bar .trm-skip{flex:0 0 86px;padding-left:12px;padding-right:12px;border:var(--bw-edge) solid var(--edge);color:var(--ink-skip);font-weight:var(--fw-btn);box-shadow:0 2px 0 var(--edge),var(--edge-in);background:transparent}   /* the quiz's own Skip and Check */
@@ -6192,7 +6193,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.244.0',
+  VERSION: '3.245.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -10349,11 +10350,12 @@ function trmLevel(c, l) {
         var k = at; show(k, 'bad');
         later(function () {
           /* 3.233.0 (the owner) the option glides back to its place from where it stood in the figure, as a figure's parts do */
-          var was = fig.querySelector('.trm-pc.in'), a = was ? was.getBoundingClientRect() : null, el, b;
+          var was = fig.querySelector('.trm-pc.in svg') || fig.querySelector('.trm-pc.in'), a = was ? was.getBoundingClientRect() : null, el, b;   // 3.245.0 drawing to drawing, so the size is the same at the start
           tried[k] = 1; at = -1; show(-1); draw(k);
           el = homes[k].querySelector('.trm-pc');
           if (a && el && el.animate && !calm && (b = el.getBoundingClientRect()).width) {
-            el.animate([{ transform: 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) scale(' + a.width / b.width + ')', transformOrigin: '50% 50%' },
+            var bs = el.querySelector('svg') ? el.querySelector('svg').getBoundingClientRect().width : b.width;
+            el.animate([{ transform: 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) scale(' + a.width / bs + ')', transformOrigin: '50% 50%' },
               { transform: 'none', transformOrigin: '50% 50%' }], { duration: FIT_STEP, easing: EASE.sheet });
           }
           after();
@@ -10536,6 +10538,7 @@ function trmLevel(c, l) {
     var n = l.boxes.length + 1, gaps = l.mode === 'analogy' ? 3 * 4 + 22 : (n - 1) * 4, bs = Math.min(66, Math.floor((cw - gaps) / n)), row = h('div', 'trm-brow');
     l.boxes.forEach(function (b, i) { if (l.mode === 'analogy' && i === 2) row.appendChild(h('span', 'trm-pp', '::')); row.appendChild(boxEl(b, bs)); });
     row.appendChild(boxEl([], bs, 'q', '<text x="50" y="50" dy=".35em" text-anchor="middle" font-size="34" class="trm-qm">?</text>'));
+    [].forEach.call(row.querySelectorAll('.trm-bx'), function (r) { r.setAttribute('rx', '0'); });   // 3.245.0 (the owner) the question's boxes sharp-cornered, as the exam draws them
     $stage.appendChild(row);
     var T = Math.min(196, Math.round(cw * 0.6)), big = h('div', 'trm-big'), wrap = h('div', 'trm-figwrap');
     big.style.width = big.style.height = T + 'px'; big.appendChild(boxEl([], T)); wrap.appendChild(big); $stage.appendChild(wrap);
