@@ -1562,6 +1562,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .phone:not(.wide) .page.practice.qz:not(.paper)>.q-dock.res{margin-top:-100vh;padding:calc(100vh + 88px) 0 calc(20px + env(safe-area-inset-bottom));overflow:hidden;pointer-events:none}.phone:not(.wide) .page.practice.qz:not(.paper)>.q-dock.res>.q-result{pointer-events:auto}.phone:not(.wide) .page.practice.qz:not(.paper)>.q-dock.res::after{content:'';display:block;height:var(--h-btn)}.phone:not(.wide) .page.practice.qz:not(.paper)>.q-dock.res>.q-result{position:absolute;left:0;right:0;bottom:0}   /* 3.152.0 (the owner) the dock keeps Skip and Check's height in every state; a result sheet of any height comes over it, so the page never moves when Check is pressed or Try again goes */
 @media (max-height:720px){.phone:not(.wide) .page.practice.qz:not(.paper)>.q-dock.res{padding-top:calc(100vh + 76px)}}   /* 3.153.0 the dock reaches up a screen without taking room (so a tall sheet is never cut) and clips below its foot, so a sheet sliding in never makes the page scroll: no jump on Check */
 .qz.paper>.q-dock:not(.res){position:static}   /* FINAL 9 as locked: a paper's Skip and Next stand in the page's flow */
+.qz .opts.grid:not(.short) .opt-btn{min-height:128px}   /* 3.247.0 (the owner) drawn options: one tile size in every question, so they stand in one place */
 .qz .opt-btn{border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);font-weight:400;min-height:60px;
   transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift),color var(--t-state) var(--ease-swift),opacity var(--t-fade) var(--ease-std)}
 .qz .opt-btn:active{transform:none}   /* 3.56.0 Brilliant's (the owner): a touch on an option changes its colours only; nothing moves (felt by the knock and the sound) */
@@ -1666,7 +1667,6 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
   transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift)}
 .gm-card[aria-disabled="true"]{cursor:default}
 .gm-card .gm-txt{flex:1;min-width:0}
-.gm-grip{flex:none;margin-left:8px;color:var(--ink3);stroke-width:3.4}
 .gm-card.sel{border-color:var(--neutral);background:var(--off);box-shadow:inset 0 0 0 .34px var(--neutral)}   /* picked up: the flame */
 .gm-card.sel-in{animation:q-sel var(--t-state) var(--ease-swift)}
 .gm-card.drag{z-index:4;border-color:var(--primary);background:var(--done-bg)}
@@ -1699,7 +1699,6 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm-key.del{color:var(--ink3)}
 .gm-key.del .li{width:22px;height:22px;stroke-width:1.6}   /* 3.61.0 (the owner) the delete key quiet: thin, a step darker than its edge only */
 .gm.over .gm-key,.gm.over .gm-bank .gm-tile{opacity:.4;transition:opacity var(--t-fade) var(--ease-std)}   /* answered: the tools step back */
-.gm.over .gm-grip{display:none}
 @media (max-height:720px){.qz>.gm{margin-top:32px}.gm-keys{margin-top:8px}.gm-bank{margin-top:16px}}   /* a short screen: the game a little closer together */
 /* checked: as an option speaks (§12.15) */
 .gm .ok{border-color:var(--right);background:var(--right-opt-bg);box-shadow:inset 0 0 0 .34px var(--right)}   /* 3.41.0 a game's right answer: the same family */
@@ -6194,7 +6193,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.246.0',
+  VERSION: '3.247.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -7890,6 +7889,7 @@ function paint(quiet) {
   if (qTurnIn) { qTurnIn = false; if (e.s === 'practice' && !motionOff() && !(user && user.settings.calm)) sc.classList.add('qn'); }   // 3.161.0 never with Reduce animations or the phone's reduce-motion   // 3.160.0 the next question fades in, nothing moves
   if (elPhone) elPhone.classList.toggle('bar-top', !!sc.querySelector('.subj-row'));   // 3.131.0 the subject bar is pinned at the top: no fade over it
   if (elPhone) elPhone.classList.toggle('wide', !!sc.querySelector('.page.qz') && wideNow());   // 3.58.0 a lying tablet: a set or a paper across the screen
+  qFit(sc);
   if (quiet) sc.scrollTop = keep; else if (e.scroll) sc.scrollTop = e.scroll;
   paintNav(e.s);
   if (!quiet) lock(Math.max(CONFIG.NAV_LOCK_MS, offMs));   // (3.9.5 after the splash: until its light has opened onto the screen)
@@ -7898,6 +7898,21 @@ function paint(quiet) {
   if (upd && upd.ready && TABS[e.s]) setTimeout(function () { updSoon(true); }, 0);   // 3.33.4 a new version waiting: opening a tab is a quiet moment
 }
 function repaint() { paint(true); }
+/* 3.247.0 (the owner, 14 Dec 2026): the answers stand in one place in every question of a kind, set and paper alike. A question whose
+   figure would push them down is drawn smaller (down to half), once, as it first opens, so nothing moves while it is answered */
+function qFit(sc) {
+  var pg = sc.querySelector('.page.practice.qz'), it = S && S.items ? S.items[S.i] : null, f, ex, h, z;
+  if (!pg || !it || (elPhone && elPhone.classList.contains('wide'))) return;
+  var t = pg.querySelector('.q-body .q-text'); if (!t) return;
+  f = t.querySelector('.figs');
+  if (it.fz === undefined) {
+    it.fz = 1; it.tz = 1; ex = pg.offsetHeight - sc.clientHeight;
+    if (ex > 0 && f && (h = f.offsetHeight)) { it.fz = Math.max(0.5, Math.floor((h - ex) / h * 100) / 100); f.style.zoom = it.fz; ex = pg.offsetHeight - sc.clientHeight; }
+    if (ex > 0 && (h = t.offsetHeight)) it.tz = Math.max(0.8, Math.floor((h - ex) / h * 100) / 100);   /* then the words, never below 80% */
+  }
+  if (f && it.fz < 1) f.style.zoom = it.fz;
+  if (it.tz < 1) t.style.zoom = it.tz;
+}
 /* The splash leaves (3.9.2): it is lifted out of the screens — moving it replays nothing: what has caught stays lit — and laid over
    the first screen, which is drawn underneath at once and does not come in by itself. 3.9.5 how it opens onto that screen:
      light look  the flame's warm light spreads over the whole screen (a disc in the bowl's cream, from the middle of the flame,
@@ -9350,6 +9365,7 @@ function trGo(ch, lv) { if (trFit(ch)) trStart(ch); else go('train', { ch: ch, l
 ACTIONS.train = function (el) { var ch = el.getAttribute('data-ch') || ''; if (has(TRAIN, ch) && trOpen(user, topicsOf(user), ch)) trGo(ch, trFirst(user, ch)); };
 /* the checks open a training directly (a browser run by a test only: navigator.webdriver) */
 if (navigator.webdriver) window.__iopetOpenTrain = function (ch) { if (has(TRAIN, ch)) trGo(ch, 0); };
+if (navigator.webdriver) window.__iopetQz = { s: function () { return S; }, repaint: function () { repaint(); }, bank: function () { return BANK; } };   // 3.247.0 the checks open any question in a set
 ACTIONS['train-locked'] = function () { sense('refuse'); toast('Training opens when you pass Mark 1.', li('lock', 18)); };
 SCREENS.train = function (p) {
   var ch = p && has(TRAIN, p.ch) ? p.ch : '';
@@ -11430,7 +11446,7 @@ function gameHtml(it, stage, fresh) {
       lab = (k + 1) + ': ' + gPlain(g.tiles[x]).trim() + (/ ok/.test(cls) && !ask ? ', right' : / bad/.test(cls) ? ', wrong' : it.lock[k] ? ', right' : it.lift === k ? ', picked up' : '');
       h += '<div class="gm-row"><span class="gm-pos num" aria-hidden="true">' + (k + 1) + '</span><button type="button" class="' + cls + '" data-act="gc" data-i="' + k + '" data-tk="t' + x + '"' +
         ' style="--i:' + k + '"' + (!ask || it.lock[k] ? ' aria-disabled="true"' : ' aria-pressed="' + (it.lift === k) + '"') + ' aria-label="' + esc(lab) + '">' + mark(cls) +
-        '<span class="gm-txt">' + g.tiles[x] + '</span>' + (ask && !it.lock[k] ? li('grip', 20, 'gm-grip') : '') + '</button></div>';
+        '<span class="gm-txt">' + g.tiles[x] + '</span></button></div>';   /* 3.247.0 the owner: no grip dots on an ordering tile */
     }
     return h + '</div>';
   }

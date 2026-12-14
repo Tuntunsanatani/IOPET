@@ -1353,6 +1353,10 @@ question open at a tap, and Submit.
 - **The question and the options as in a set:** `.page.practice.qz.paper`: no card round the question, no part name, no
   "Question 5"; the options without their (1)–(4) (four short ones in a 2 x 2 grid, others in a column); the chosen one is
   the flame (`.qz .opt-btn.sel`, its tint comes in as in a set). Review keeps its own look.
+- **The answers in one place (3.247.0, the owner, 14 Dec 2026):** in every question of a kind, in a set and a paper, the options
+  stand in the same place and size. A drawn option is 128 px tall (`.qz .opts.grid:not(.short) .opt-btn`). When a question
+  would push them down (a short screen), `qFit` draws its figure smaller (to half at most), then its words (to 80 % at most),
+  once as it opens, so nothing moves while it is answered. An ordering tile has no grip dots: its number and words only.
 - **One dot a question, in place of the bar, "5/90" and the grid of all questions:** a row under the X that scrolls
   sideways (`.p-dots`): 12 px dots on a 24 px step, each one a 44 px place to tap that opens its question. Answered: the
   flame; not answered: `--fill`; the open one: the set's ring (`--line-2` in a ring of `--fill`, the flame if answered).

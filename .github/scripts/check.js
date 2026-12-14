@@ -122,8 +122,12 @@ try {
                             "var c = it.pick === null ? (k === S.i ? 'cur' : '') : it.pick === it.q.a ? 'ok' : 'miss';",
                             "if (it.pick !== null || k === S.i) h += '<button type=\"button\" class=\"qd-b\" data-act=\"q-peek\" data-i=\"' + k + '\"",
                             "--qs:' + (g > 4 ? 4.75 : 1.75) + 'px",
-                            "d = Math.min(12, Math.floor((room - (n - 1) * g) / n));"])
+                            "d = Math.min(12, Math.floor((room - (n - 1) * g) / n));",
+                            /* 3.247.0 (the owner): the answers in one place in every question; no grip dots on an ordering tile */
+                            "function qFit(sc) {", "  qFit(sc);\n"])
           if (!js.includes(line)) e.push('the app must keep: ' + line);
+        if (!html.includes('.qz .opts.grid:not(.short) .opt-btn{min-height:128px}')) e.push('a drawn option must stay 128 px tall (3.247.0)');
+        if (js.includes("li('grip', 20, 'gm-grip')")) e.push('an ordering tile must not show grip dots again (3.247.0, the owner)');
         if (/class="q-counter/.test(js.slice(js.indexOf('SCREENS.practice = function'), js.indexOf('function qStage(')))) e.push('the practice bar must not show a count again');
         return e;
       } },
