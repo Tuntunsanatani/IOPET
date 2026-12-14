@@ -1618,10 +1618,11 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz .q-dock .q-skip:active{transform:translateY(2px);box-shadow:var(--edge-in)}
 .qz .q-dock .btn-check:not([disabled]){background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}   /* Check: neutral ink, not the flame */
 .qz .q-dock .btn-check:not([disabled]):active{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
-.btn-check.rise{animation:q-rise var(--t-sheet) var(--ease-std) var(--q-ready) backwards}   /* 3.237.0 (the owner, every Check in the app): ready after a short wait, softly, so it does not jump at the student */
-.btn-check.fall{animation:q-fall var(--t-state) var(--ease-std) backwards}
-@keyframes q-fall{from{background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}}   /* 3.239.0 from Check's own charcoal (it began from the flame) */
-@keyframes q-rise{from{background:var(--off);color:var(--ink-off);box-shadow:0 0 0 var(--neutral-lip);transform:translateY(4px)}}
+.btn-check.rise{animation:q-on 1ms linear var(--q-ready) backwards,q-up var(--t-press) var(--ease-swift) var(--q-ready) backwards}   /* 3.246.0 (the owner, 14 Dec 2026, measured on Brilliant's Submit, 30 fps): the colour turns at once, then the button rises from where it lay, 4 px, in 120 ms, fast at first and settling; its lip shows as it rises */   /* 3.237.0 (the owner, every Check in the app): ready after a short wait, softly, so it does not jump at the student */
+.btn-check.fall{animation:q-fall var(--t-press) var(--ease-std) backwards}
+@keyframes q-fall{0%{background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip);transform:none}99%{background:var(--neutral);color:var(--on-neutral);box-shadow:0 0 0 var(--neutral-lip);transform:translateY(4px)}}   /* 3.246.0 the way back: it sinks into its place, then turns grey */   /* 3.239.0 from Check's own charcoal (it began from the flame) */
+@keyframes q-on{from{background:var(--off);color:var(--ink-off)}}
+@keyframes q-up{from{box-shadow:0 0 0 transparent;transform:translateY(4px)}}
 .qz .q-result.ok{background:var(--right-sheet)}   /* 3.42.0 Brilliant's green, one step brighter */
 .qz .q-result.bad{background:var(--miss-sheet)}
 .qz .fb-xp{margin-left:12px;font-size:var(--fs-md);font-weight:700;color:var(--right-ink)}   /* 3.82.0 (the owner, Brilliant's) the options' size step down: a note, not a headline */
@@ -1629,8 +1630,8 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz .qr-go.ok{background:var(--right);color:var(--on-right);box-shadow:0 4px 0 var(--right-lip)}   /* white words on the green (3.40.0, the owner) */
 .qz .qr-go.ok:active{box-shadow:0 1px 0 var(--right-lip)}
 .qz .q-result.fresh{animation:qr-in var(--t-sheet) var(--ease-sheet) var(--q-sheet) backwards}
-.qz .q-result.fresh .qr-go{animation:q-go var(--t-state) var(--ease-std) var(--q-go) backwards}
-@keyframes q-go{from{background:var(--off);color:var(--ink-off);box-shadow:0 0 0 transparent}}
+.qz .q-result.fresh .qr-go{animation:q-on 1ms linear var(--q-go) backwards,q-up var(--t-press) var(--ease-swift) var(--q-go) backwards}   /* 3.246.0 (the owner) Continue becomes a button as Check does */
+.btn-check[disabled],.btn-check[disabled]:active{transform:translateY(4px)}   /* 3.246.0 (the owner, as Brilliant's) a Check not ready lies flat where its lip will be; ready, it rises */
 .qz .q-result.fresh .fb-xp{animation:q-xp var(--t-xp) var(--ease-win) var(--q-xp) backwards}   /* E5: the XP pops in and counts up */
 @keyframes q-xp{from{opacity:0;transform:translateY(14px) scale(.85)}}   /* 3.82.0 (the owner) it rises from below and pops in place, on the coin's note */
 .qz .q-result.fresh.ok .fb-title{animation:q-title var(--t-xp) var(--ease-win) var(--q-title) backwards}   /* 3.43.0 dham 2: "Correct!" */
@@ -6193,7 +6194,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.245.0',
+  VERSION: '3.246.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
