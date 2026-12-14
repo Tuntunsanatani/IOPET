@@ -183,7 +183,7 @@ try {
         const has = (sel, body) => { if (rule(sel) !== body) e.push(sel + ' must be exactly ' + body); };
         has('.qz .q-result.ok', 'background:var(--right-sheet)');
         has('.qz .qr-go.ok', 'background:var(--right);color:var(--on-right);box-shadow:04px0var(--right-lip)');
-        has('.qz .qr-go.ok:active', 'box-shadow:01px0var(--right-lip)');
+        has('.qz .qr-go.ok:active', 'box-shadow:000var(--right-lip)');   /* 3.253.0 (the owner) fully down on its edge */
         has('.qz .opt-btn.correct', 'border-color:var(--right-opt);background:var(--right-opt-bg);box-shadow:inset000.34pxvar(--right-opt);opacity:1;color:var(--right-opt-ink)');
         if (!/(^|;)--right-opt-ink:var\(--right\)(;|$)/.test(root) || !/(^|;)--right-opt-ink:var\(--right-lip\)(;|$)/.test(light)) e.push('the right option\'s words: --right on the dark look, --right-lip on the light (3.155.1)');
         if (!/(^|;)--right-opt:var\(--right\)(;|$)/.test(root) || !/(^|;)--right-opt:var\(--right\)(;|$)/.test(light)) e.push('--right-opt must be var(--right) on the dark look and var(--right-lip) on the light (the right option\'s border, words and mark in one green)');
