@@ -652,7 +652,7 @@ heard):
 |---|---|---|
 | 60 ms (`--q-ans`) | pulse 1 | the card's border and words go from the flame to the green (`--t-fade` 200 ms, colours only; 3.56.0, Brilliant's: the spring from 96 %, the ring of light and the sparks are gone); the ✓ is drawn and its disc fades in round it (`--q-mark`, `--t-fade`; Brilliant's, 3.55.0); the sheet starts to rise (`--q-sheet`) |
 | 200 ms (`--q-title`) | pulse 2 | "Correct!" pops |
-| 270 ms (`--q-xp`) | E5 | the XP pops and counts up (+0 to +10 in six steps) |
+| 1000 ms (`--q-xp`) | its own coin | the XP pops and counts up (+0 to +10 in six steps), on its own: after the right answer's sound and its tick are over (3.261.0, the owner; was 270, then 480) |
 | 340 ms (`--q-go`) | G5, the chord, pulse 3: the peak | Continue lights |
 
 - On the question, only colours move (3.56.0, the owner: "no extra animation, just like Brilliant"): choosing turns an
