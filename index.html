@@ -1617,7 +1617,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz .q-dock .btn-check:not([disabled]):active{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
 .btn-check.rise{animation:q-rise var(--t-sheet) var(--ease-std) var(--q-ready) backwards}   /* 3.237.0 (the owner, every Check in the app): ready after a short wait, softly, so it does not jump at the student */
 .btn-check.fall{animation:q-fall var(--t-state) var(--ease-std) backwards}
-@keyframes q-fall{from{background:var(--cta);color:var(--on-cta)}}
+@keyframes q-fall{from{background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}}   /* 3.239.0 from Check's own charcoal (it began from the flame) */
 @keyframes q-rise{from{background:var(--off);color:var(--ink-off);box-shadow:0 0 0 var(--neutral-lip);transform:translateY(4px)}}
 .qz .q-result.ok{background:var(--right-sheet)}   /* 3.42.0 Brilliant's green, one step brighter */
 .qz .q-result.bad{background:var(--miss-sheet)}
