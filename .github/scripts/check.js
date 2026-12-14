@@ -126,8 +126,9 @@ try {
                             /* 3.247.0 (the owner): the answers in one place in every question; no grip dots on an ordering tile */
                             "function qFit(sc) {", "  qFit(sc);\n"])
           if (!js.includes(line)) e.push('the app must keep: ' + line);
-        if (!html.includes('.btn:not([disabled]):active{transition-duration:var(--t-press-dn)}')) e.push('a button must go fully down on every tap (3.250.0)');
-        if (js.includes('PRESS_MIN') || js.includes('pressGate(')) e.push('a light tap must work as a press (3.250.0, the owner)');
+        if (!html.includes('.btn:not([disabled]):active,.btn.prs{transition-duration:var(--t-press-dn)}')) e.push('a button must go fully down on every tap (3.251.0)');
+        for (const l of ['var PRESS_DN = 90', "if (pressGate(el, function () { run(el.getAttribute('data-act'), el, ev); })) return;", '.qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{', '.btn-primary:active,.btn-primary.prs{']) if (!html.includes(l)) e.push('a light tap must press the button fully first (3.251.0, the owner): ' + l);
+        if (html.includes('PRESS_MIN')) e.push('a light tap must work as a press (3.250.0, the owner)');
         if (!html.includes('.qz .opts.grid:not(.short) .opt-btn{min-height:128px}')) e.push('a drawn option must stay 128 px tall (3.247.0)');
         if (js.includes("li('grip', 20, 'gm-grip')")) e.push('an ordering tile must not show grip dots again (3.247.0, the owner)');
         if (/class="q-counter/.test(js.slice(js.indexOf('SCREENS.practice = function'), js.indexOf('function qStage(')))) e.push('the practice bar must not show a count again');

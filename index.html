@@ -332,10 +332,10 @@ sub,sup{font-size:.72em;line-height:0}
    and a fainter line in others) and gets 2 % smaller under the finger, like every flat control. */
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--h-btn);padding:8px 24px;border-radius:var(--r-pill);font-size:var(--fs-lg);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);line-height:1.3;text-align:center;transition:transform var(--t-press) var(--ease-swift),box-shadow var(--t-press) var(--ease-swift);margin-bottom:4px}
 .btn:not([disabled]):not(.q-skip),.au-go:not(.off),.sign-out{-webkit-text-fill-color:color-mix(in srgb,currentColor var(--btn-ink),transparent)}   /* 3.33.3 the words of every action button at 88 % of their colour (the owner's pick, §0); a browser without color-mix keeps them whole. Skip has its own 75 %; a button that cannot be pressed keeps the not-ready look */
-.btn:active{transform:scale(.98)}
-.btn:not([disabled]):active{transition-duration:var(--t-press-dn)}   /* 3.250.0 (the owner, 14 Dec 2026): every tap, light or firm, presses the button fully (it is down in 90 ms, quick from the start) and works at once; 3.248.0's rule that a light tap does nothing is gone (a tired or gentle finger is a real press) */
+.btn:active,.btn.prs{transform:scale(.98)}
+.btn:not([disabled]):active,.btn.prs{transition-duration:var(--t-press-dn)}   /* 3.250.0 (the owner, 14 Dec 2026): every tap, light or firm, presses the button fully (it is down in 90 ms, quick from the start) and works at once; 3.248.0's rule that a light tap does nothing is gone (a tired or gentle finger is a real press) */
 .btn-primary{background:var(--cta);color:var(--on-cta);box-shadow:var(--shadow-cta)}
-.btn-primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--purple-dark)}   /* 3.10.0 pressed: it sits down on its edge */
+.btn-primary:active,.btn-primary.prs{transform:translateY(3px);box-shadow:0 1px 0 var(--purple-dark)}   /* 3.10.0 pressed: it sits down on its edge */
 .btn-sec,.btn-line,.q-skip{background:transparent;border:var(--bw-ctl) solid var(--outline);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);box-shadow:none}
 .btn-sec,.btn-line{color:var(--ink)}
 .q-skip{color:var(--ink-skip)}   /* 3.33.1 Skip: its word a quarter fainter (the owner, §0): it must never call louder than Check. 3.33.3 the owner's pick: the ink at exactly 75 % */
@@ -794,9 +794,9 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 [data-theme="light"] .qr-text .fv-h,[data-theme="light"] .rv-x .fv-h{fill-opacity:.16}   /* 3.100.0 (the owner: the yellow hid the drawing on the green sheet) the marked part said by its bright edge, 2.5 px; its tint only a breath (16 %), so the drawing inside reads on every sheet */
 .qr-go{margin-top:16px !important}
 .qr-go.ok{background:var(--good);color:var(--on-mark);box-shadow:0 4px 0 var(--good-lip)}
-.qr-go.ok:active{transform:translateY(3px);box-shadow:0 1px 0 var(--good-lip)}
+.qr-go.ok:active,.qr-go.ok.prs{transform:translateY(3px);box-shadow:0 1px 0 var(--good-lip)}
 .qr-go.plain,.btn-neutral{background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}
-.qr-go.plain:active,.btn-neutral:active{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
+.qr-go.plain:active,.qr-go.plain.prs,.btn-neutral:active,.btn-neutral.prs{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
 .calm .q-result.fresh{animation:none}
 @media (prefers-reduced-motion:reduce){.q-result.fresh{animation:qr-fade var(--t-fade) var(--ease-std)}}
 @keyframes qr-fade{from{opacity:0}to{opacity:1}}
@@ -1617,9 +1617,9 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz .opt-btn.wrong.shake,.qz .opt-btn.wrong.fade{animation:q-bad var(--t-fade) var(--ease-std) var(--q-ans) backwards}   /* (the class names are the old ones: the last wrong answer, a first miss) from the flame to faded, its colours only */
 @keyframes q-bad{from{opacity:1;border-color:var(--neutral);background-color:var(--off);box-shadow:inset 0 0 0 .34px var(--neutral);color:var(--neutral)}}
 .qz .q-dock .q-skip{border:var(--bw-edge) solid var(--edge);color:var(--ink-skip);font-weight:var(--fw-btn);box-shadow:0 2px 0 var(--edge),var(--edge-in)}   /* Skip: a quiet panel with a lip; 3.33.1/3.33.3 its word the ink at 75 % (--ink-skip), fainter than Check's (the owner, §0) */
-.qz .q-dock .q-skip:active{transform:translateY(2px);box-shadow:var(--edge-in)}
+.qz .q-dock .q-skip:active,.qz .q-dock .q-skip.prs{transform:translateY(2px);box-shadow:var(--edge-in)}
 .qz .q-dock .btn-check:not([disabled]){background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}   /* Check: neutral ink, not the flame */
-.qz .q-dock .btn-check:not([disabled]):active{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
+.qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
 .btn-check.rise{animation:q-on var(--t-snap) linear var(--q-ready) backwards,q-up var(--t-press) var(--ease-swift) var(--q-ready) backwards}   /* 3.246.0 (the owner, 14 Dec 2026, measured on Brilliant's Submit, 30 fps): the colour turns at once, then the button rises from where it lay, 4 px, in 120 ms, fast at first and settling; its lip shows as it rises */   /* 3.237.0 (the owner, every Check in the app): ready after a short wait, softly, so it does not jump at the student */
 .btn-check.fall{animation:q-fall var(--t-press) var(--ease-std) backwards}
 @keyframes q-fall{0%{background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip);transform:none}99%{background:var(--neutral);color:var(--on-neutral);box-shadow:0 0 0 var(--neutral-lip);transform:translateY(4px)}}   /* 3.246.0 the way back: it sinks into its place, then turns grey */   /* 3.239.0 from Check's own charcoal (it began from the flame) */
@@ -1630,7 +1630,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz .fb-xp{margin-left:12px;font-size:var(--fs-md);font-weight:700;color:var(--right-ink)}   /* 3.82.0 (the owner, Brilliant's) the options' size step down: a note, not a headline */
 .fb-xp .xp-p{display:inline-block;position:relative;top:-.07em;margin-right:.04em}   /* the + on the figures' middle, not their foot */
 .qz .qr-go.ok{background:var(--right);color:var(--on-right);box-shadow:0 4px 0 var(--right-lip)}   /* white words on the green (3.40.0, the owner) */
-.qz .qr-go.ok:active{box-shadow:0 1px 0 var(--right-lip)}
+.qz .qr-go.ok:active,.qz .qr-go.ok.prs{box-shadow:0 1px 0 var(--right-lip)}
 .qz .q-result.fresh{animation:qr-in var(--t-sheet) var(--ease-sheet) var(--q-sheet) backwards}
 .qz .q-result.fresh .qr-go{animation:q-on var(--t-snap) linear var(--q-go) backwards,q-up var(--t-press) var(--ease-swift) var(--q-go) backwards}   /* 3.246.0 (the owner) Continue becomes a button as Check does */
 .btn-check[disabled],.btn-check[disabled]:active{transform:translateY(4px)}   /* 3.246.0 (the owner, as Brilliant's) a Check not ready lies flat where its lip will be; ready, it rises */
@@ -2049,12 +2049,12 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .tr-dock{position:sticky;bottom:0;z-index:5;min-height:88px;padding:12px 16px;padding-bottom:calc(20px + env(safe-area-inset-bottom));background:var(--bg)}
 .tr-dock>.btn{margin:0}
 .btn.tr-check{background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip);animation:tr-rise var(--t-state) var(--ease-swift)}
-.btn.tr-check:active{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
+.btn.tr-check:active,.btn.tr-check.prs{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
 @keyframes tr-rise{from{opacity:0;transform:translateY(4px)}}
 .btn.tr-go{background:var(--right);color:var(--on-right);box-shadow:0 4px 0 var(--right-lip)}
-.btn.tr-go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--right-lip)}
+.btn.tr-go:active,.btn.tr-go.prs{transform:translateY(3px);box-shadow:0 1px 0 var(--right-lip)}
 .btn.tr-plain{background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}
-.btn.tr-plain:active{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
+.btn.tr-plain:active,.btn.tr-plain.prs{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
 .tr-sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;border-radius:var(--r-lg) var(--r-lg) 0 0;animation:tr-up var(--t-sheet) var(--ease-sheet)}
 @keyframes tr-up{from{transform:translateY(100%)}}
 .tr-res{position:absolute;left:0;right:0;bottom:0;z-index:20}   /* 3.242.0 (the owner) solved by hand: a set's result panel, over the dock as Try again is */
@@ -2168,7 +2168,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-bar .trm-skip:active{transform:translateY(2px);box-shadow:var(--edge-in)}
 .trm-bar .btn-check{flex:1;min-width:0;margin:0 !important}
 .trm-bar .btn-check:not([disabled]){background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}
-.trm-bar .btn-check:not([disabled]):active{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
+.trm-bar .btn-check:not([disabled]):active,.trm-bar .btn-check.prs{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
 .tr-end{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:32px}
 .tr-medal{position:relative;width:96px;height:96px;border-radius:var(--r-pill);background:var(--right);display:flex;align-items:center;justify-content:center;color:var(--on-right);animation:tr-pop var(--t-xp) var(--ease-win) both}
 .tr-medal .li{width:48px;height:48px;stroke-width:3}
@@ -6194,7 +6194,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.250.0',
+  VERSION: '3.251.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6637,6 +6637,24 @@ var busyOn = false;       // a blocking network step is running (sign in, delete
 var refreshDue = false;   // new data arrived under a dialog or a "please wait": the page is redrawn as soon as that is gone
 var toldCourse = '';      // the course the student has last seen on a page, or been told about
 var lockUntil = 0;
+/* 3.251.0 (the owner, 14 Dec 2026): every tap presses a button fully, and its work starts the moment it is fully down. A finger
+   that leaves sooner keeps it down (.prs, the same look as :active) until --t-press-dn has passed; a longer press works as let go */
+var PRESS_DN = 90, pressEl = null, pressT0 = 0;
+function pressDown(ev) {
+  var b = ev.target && ev.target.closest ? ev.target.closest('.btn') : null;
+  if (pressEl) pressEl.classList.remove('prs');
+  pressEl = b && !b.disabled && !b.classList.contains('au-go') && !calmMotion() ? b : null; pressT0 = Date.now();
+  if (pressEl) pressEl.classList.add('prs');
+}
+function pressOff() { if (pressEl) { var b = pressEl; setTimeout(function () { if (pressEl !== b) b.classList.remove('prs'); else if (Date.now() - pressT0 > 400) { b.classList.remove('prs'); pressEl = null; } }, 420); } }
+function pressGate(el, go) {                                          // true: the work waits until the button is fully down
+  var b = pressEl, w;
+  if (!b || el !== b) return false;
+  pressEl = null; w = PRESS_DN - (Date.now() - pressT0);
+  if (w <= 0) { b.classList.remove('prs'); return false; }
+  lock(w); setTimeout(function () { go(); b.classList.remove('prs'); }, w);
+  return true;
+}
 var timerId = 0;
 var toastTimer = 0;
 var actx = null;
@@ -13581,6 +13599,8 @@ function onClick(ev) {
     setTimeout(function () { run(el.getAttribute('data-act'), el, ev); }, 170);     // the press is seen first (a sixth of a second)
     return;
   }
+  if (pressGate(el, function () { run(el.getAttribute('data-act'), el, ev); })) return;
+  if (pressEl === el) { pressEl.classList.remove('prs'); pressEl = null; }
   run(el.getAttribute('data-act'), el, ev);
 }
 function onInput(ev) {
@@ -14530,6 +14550,8 @@ function boot() {
   elPhone.addEventListener('pointerdown', gDown);                    // 3.33.0 a card of an order game can be dragged
   elPhone.addEventListener('pointerdown', dDown);                    // 3.52.0 the dots follow a finger slid along them
   elPhone.addEventListener('pointerdown', swDown);
+  elPhone.addEventListener('pointerdown', pressDown, true);         // 3.251.0 a button fully down before its work
+  elPhone.addEventListener('pointercancel', pressOff, true); elPhone.addEventListener('pointerup', pressOff, true);
   elPhone.addEventListener('animationstart', qHintFelt);             // 3.76.0
   elPhone.addEventListener('animationiteration', qHintFelt);                   // 3.72.0 a swipe turns the question
   document.addEventListener('pointermove', swMove, { passive: false });
