@@ -169,7 +169,7 @@
   /* 3.17.0 page switches (the owner's timeline): the page leaves in 120 ms, then the next one comes in 150 ms. What comes in
      settles on the swift deceleration; what leaves goes evenly: on the swift curve it would be 84 % gone in 50 ms, and the
      screen would stand empty for ~80 ms (five frames) before the next page — a blink. Evenly, the gap is one frame. */
-  --ease-swift:cubic-bezier(.25,1,.5,1);--ease-leave:linear;--t-out:120ms;--t-in:150ms;
+  --ease-swift:cubic-bezier(.25,1,.5,1);--t-press-dn:90ms;--ease-press-dn:cubic-bezier(.55,0,.8,.45);--ease-leave:linear;--t-out:120ms;--t-in:150ms;
   --phone-r:0px;                   /* the phone's corners: none (3.58.0: a tablet has no phone frame any more; it was 40px) */
   --font-display:'IOPET Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;
   --font-body:'IOPET Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;--font-doc:'IOPET Slab','Roboto Slab',Georgia,serif;
@@ -333,6 +333,7 @@ sub,sup{font-size:.72em;line-height:0}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--h-btn);padding:8px 24px;border-radius:var(--r-pill);font-size:var(--fs-lg);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);line-height:1.3;text-align:center;transition:transform var(--t-press) var(--ease-swift),box-shadow var(--t-press) var(--ease-swift);margin-bottom:4px}
 .btn:not([disabled]):not(.q-skip),.au-go:not(.off),.sign-out{-webkit-text-fill-color:color-mix(in srgb,currentColor var(--btn-ink),transparent)}   /* 3.33.3 the words of every action button at 88 % of their colour (the owner's pick, §0); a browser without color-mix keeps them whole. Skip has its own 75 %; a button that cannot be pressed keeps the not-ready look */
 .btn:active{transform:scale(.98)}
+.btn:not([disabled]):active{transition-timing-function:var(--ease-press-dn);transition-duration:var(--t-press-dn)}   /* 3.248.0 (the owner, 14 Dec 2026, on Brilliant's): a button goes down slowly at first, so a brush only dips it; held, it sits fully on its edge in 90 ms, and rises in --t-press */
 .btn-primary{background:var(--cta);color:var(--on-cta);box-shadow:var(--shadow-cta)}
 .btn-primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--purple-dark)}   /* 3.10.0 pressed: it sits down on its edge */
 .btn-sec,.btn-line,.q-skip{background:transparent;border:var(--bw-ctl) solid var(--outline);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);box-shadow:none}
@@ -6193,7 +6194,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.247.0',
+  VERSION: '3.248.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6636,6 +6637,22 @@ var busyOn = false;       // a blocking network step is running (sign in, delete
 var refreshDue = false;   // new data arrived under a dialog or a "please wait": the page is redrawn as soon as that is gone
 var toldCourse = '';      // the course the student has last seen on a page, or been told about
 var lockUntil = 0;
+/* 3.248.0 (the owner, 14 Dec 2026, on Brilliant's buttons): a button works as a real one. Brushed (let go before it is down,
+   PRESS_MIN), it dips a little and does nothing; pressed on purpose, it goes fully down, and its work starts as it comes back up
+   (PRESS_UP), with no waiting after. The sign-in buttons are left as they were (a browser's sign-in window needs the tap itself) */
+var PRESS_MIN = 70, PRESS_UP = 120, pressEl = null, pressT0 = 0;
+function pressDown(ev) {
+  var b = ev.target && ev.target.closest ? ev.target.closest('.btn') : null;
+  pressEl = b && ev.pointerType === 'touch' && !b.disabled && !b.classList.contains('au-go') ? b : null; pressT0 = Date.now();   // a finger (a mouse click is a click)
+}
+function pressGate(el, go) {                                          // true: the press is handled here
+  if (el !== pressEl || !el.classList.contains('btn')) return false;
+  pressEl = null;
+  if (calmMotion()) return false;                                   // with motion off: a tap is a tap
+  if (Date.now() - pressT0 < PRESS_MIN) return true;                // a brush, not a press
+  lock(PRESS_UP); setTimeout(go, PRESS_UP);
+  return true;
+}
 var timerId = 0;
 var toastTimer = 0;
 var actx = null;
@@ -13580,6 +13597,7 @@ function onClick(ev) {
     setTimeout(function () { run(el.getAttribute('data-act'), el, ev); }, 170);     // the press is seen first (a sixth of a second)
     return;
   }
+  if (pressGate(el, function () { run(el.getAttribute('data-act'), el, ev); })) return;
   run(el.getAttribute('data-act'), el, ev);
 }
 function onInput(ev) {
@@ -14529,6 +14547,7 @@ function boot() {
   elPhone.addEventListener('pointerdown', gDown);                    // 3.33.0 a card of an order game can be dragged
   elPhone.addEventListener('pointerdown', dDown);                    // 3.52.0 the dots follow a finger slid along them
   elPhone.addEventListener('pointerdown', swDown);
+  elPhone.addEventListener('pointerdown', pressDown, true);         // 3.248.0 a button pressed as a real one
   elPhone.addEventListener('animationstart', qHintFelt);             // 3.76.0
   elPhone.addEventListener('animationiteration', qHintFelt);                   // 3.72.0 a swipe turns the question
   document.addEventListener('pointermove', swMove, { passive: false });
