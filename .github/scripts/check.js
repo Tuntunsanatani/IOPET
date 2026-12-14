@@ -439,6 +439,13 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: 'Training\'s motion, calm and in hand; Check comes ready softly everywhere (row 29)', since: '3.228.0-3.237.0', status: 'FINAL, the owner, 14 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ['var LIFT_PX = 16, LIFT_MS = 560;', "if (mid) { start(); d.t0 = Date.now();", '.btn-check.rise{animation:q-rise var(--t-sheet) var(--ease-std) var(--q-ready) backwards}', '--q-ready:100ms;',
+                            '.trm-el.turn svg{animation:trm-turn var(--t-fade) var(--ease-std)}', '@keyframes trm-fin{from{fill-opacity:0}}', "chk.classList.add(chk.disabled ? 'fall' : 'rise')", 'function flyHome(p, a) {', 'function settle(p, a) {'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
   ];
   // 3.152.0 (the owner, 7 Dec 2026), every course: the page never moves when Check is pressed or Try again goes; the question from the top, the answers at the bottom
   { const P = '.phone:not(.wide) .page.practice.qz:not(.paper)';
