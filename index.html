@@ -1564,6 +1564,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 @media (max-height:720px){.phone:not(.wide) .page.practice.qz:not(.paper)>.q-dock.res{padding-top:calc(100vh + 76px)}}   /* 3.153.0 the dock reaches up a screen without taking room (so a tall sheet is never cut) and clips below its foot, so a sheet sliding in never makes the page scroll: no jump on Check */
 .qz.paper>.q-dock:not(.res){position:static}   /* FINAL 9 as locked: a paper's Skip and Next stand in the page's flow */
 .qz .opts.grid:not(.short) .opt-btn{min-height:128px}   /* 3.247.0 (the owner) drawn options: one tile size in every question, so they stand in one place */
+.qz.fp .opts.grid .opt-btn{min-height:96px;height:96px;padding:0}.qz.fp .figs .fig{zoom:1;--fig-k:1}.qz.fp .figs .fig svg{max-width:none}   /* 3.258.0 (the owner, B) a piece question: one 96 px tile, the piece at the square's own scale */
 .qz .opt-btn{border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);font-weight:400;min-height:60px;
   transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift),color var(--t-state) var(--ease-swift),opacity var(--t-fade) var(--ease-std)}
 .qz .opt-btn:active{transform:none}   /* 3.56.0 Brilliant's (the owner): a touch on an option changes its colours only; nothing moves (felt by the knock and the sound) */
@@ -6203,7 +6204,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.257.0',
+  VERSION: '3.258.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -7930,18 +7931,40 @@ function paint(quiet) {
 function repaint() { paint(true); }
 /* 3.247.0 (the owner, 14 Dec 2026): the answers stand in one place in every question of a kind, set and paper alike. A question whose
    figure would push them down is drawn smaller (down to half), once, as it first opens, so nothing moves while it is answered */
+/* 3.258.0 (the owner's pick B of three prototypes, 14 Dec 2026): a question of a cut piece (the figure-piece packs, nm*fp*) draws
+   its square 112 px (2 px a unit, a cell 28 px) and every piece at the very same scale, so a piece looks as big as the part it is;
+   each option a fixed 96 px tile, the same in every such question, a set's or a paper's */
+var FP_K = 2;   /* px a unit (a cell is 14 units): smaller only when a whole answer shape would not fit its tile; then question and answers alike */
+function fpBox(svg) { var b; try { b = svg.getBBox(); } catch (e) { return null; } return b && b.width ? b : null; }
+function fpScale(svg, b, k) {
+  svg.setAttribute('viewBox', (b.x - 1.5) + ' ' + (b.y - 1.5) + ' ' + (b.width + 3) + ' ' + (b.height + 3));
+  svg.setAttribute('width', Math.round((b.width + 3) * k)); svg.setAttribute('height', Math.round((b.height + 3) * k));
+}
+function fpSize(pg, it) {
+  var on = /^nm[a-z]*fp/.test(it.q && it.q.id || '');
+  pg.classList.toggle('fp', on); if (!on) return;
+  var a = pg.querySelectorAll('.q-text .figs svg, .opts .figs svg'), bx = [], k, b, kk = FP_K, o, w;
+  for (k = 0; k < a.length; k++) {
+    bx[k] = b = a[k].getAttribute('data-fp') ? null : fpBox(a[k]);
+    if (b && a[k].closest('.opts')) { o = a[k].closest('.opt-btn'); w = o ? o.clientWidth - 16 : 140;
+      kk = Math.min(kk, 80 / (b.height + 3), w / (b.width + 3)); }
+  }
+  for (k = 0; k < a.length; k++) if (bx[k]) { fpScale(a[k], bx[k], kk); a[k].setAttribute('data-fp', '1'); }
+}
 function qFit(sc) {
   var pg = sc.querySelector('.page.practice.qz'), it = S && S.items ? S.items[S.i] : null, f, ex, h, z;
+  if (pg && it) fpSize(pg, it);
   if (!pg || !it || (elPhone && elPhone.classList.contains('wide'))) return;
   var t = pg.querySelector('.q-body .q-text'); if (!t) return;
   f = t.querySelector('.figs');
   if (it.fz === undefined) {
     it.fz = 1; it.tz = 1; ex = pg.offsetHeight - sc.clientHeight;
-    if (ex > 0 && f && (h = f.offsetHeight)) { it.fz = Math.max(0.5, Math.floor((h - ex) / h * 100) / 100); f.style.zoom = it.fz; ex = pg.offsetHeight - sc.clientHeight; }
+    if (ex > 0 && f && !pg.classList.contains('fp') && (h = f.offsetHeight)) { it.fz = Math.max(0.5, Math.floor((h - ex) / h * 100) / 100); f.style.zoom = it.fz; ex = pg.offsetHeight - sc.clientHeight; }
     if (ex > 0 && (h = t.offsetHeight)) it.tz = Math.max(0.8, Math.floor((h - ex) / h * 100) / 100);   /* then the words, never below 80% */
   }
   if (f && it.fz < 1) f.style.zoom = it.fz;
   if (it.tz < 1) t.style.zoom = it.tz;
+  if (f && it.tz < 1 && pg.classList.contains('fp')) f.style.zoom = 1 / it.tz;   /* 3.258.0 a piece question's square keeps its scale when its words are made smaller */
 }
 /* The splash leaves (3.9.2): it is lifted out of the screens — moving it replays nothing: what has caught stays lit — and laid over
    the first screen, which is drawn underneath at once and does not come in by itself. 3.9.5 how it opens onto that screen:
