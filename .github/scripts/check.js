@@ -442,7 +442,7 @@ try {
     ,{ what: 'Training\'s motion, calm and in hand; Check comes ready softly everywhere (row 29)', since: '3.228.0-3.237.0', status: 'FINAL, the owner, 14 Dec 2026',
       test: () => { const e = [];
         for (const line of ['var LIFT_PX = 16, LIFT_MS = 560;', "if (mid) { start(); d.t0 = Date.now();", '.btn-check.rise{animation:q-rise var(--t-sheet) var(--ease-std) var(--q-ready) backwards}', '--q-ready:100ms;',
-                            '.trm-el.turn svg{animation:trm-turn var(--t-fade) var(--ease-std)}', '@keyframes trm-fin{from{fill-opacity:0}}', "chk.classList.add(chk.disabled ? 'fall' : 'rise')", 'function flyHome(p, a) {', 'function settle(p, a) {'])
+                            '.trm-el.turn svg{animation:trm-turn var(--t-fade) var(--ease-std)}', '@keyframes trm-fin{from{fill-opacity:0}}', "chk.classList.add(chk.disabled ? 'fall' : 'rise')", 'function flyHome(p, a) {', 'function settle(p, a) {', "'qr-why hint tr-replay'", 't = setTimeout(take, 160);'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }

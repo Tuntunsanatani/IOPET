@@ -2056,6 +2056,8 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .btn.tr-plain:active{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
 .tr-sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;border-radius:var(--r-lg) var(--r-lg) 0 0;animation:tr-up var(--t-sheet) var(--ease-sheet)}
 @keyframes tr-up{from{transform:translateY(100%)}}
+.tr-res{position:absolute;left:0;right:0;bottom:0;z-index:20}   /* 3.242.0 (the owner) solved by hand: a set's result panel, over the dock as Try again is */
+.tr-replay[disabled]{opacity:1}
 .tr-sheet.try{background:var(--try-sheet);padding:24px 16px;padding-bottom:calc(24px + env(safe-area-inset-bottom));pointer-events:none}
 .tr-sheet.try .tr-sh-t{font-size:var(--fs-2xl);font-weight:700;line-height:1.3;color:var(--try-ink);animation:q-try var(--t-sheet) var(--ease-std) var(--q-show) backwards}
 .tr-stage>.trm-figwrap,.tr-stage>.trm-brow,.tr-stage>.trm-series{flex:0 0 auto}   /* 3.210.0 the four other MAT chapters: the same screen, the same parts */
@@ -6182,7 +6184,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.241.0',
+  VERSION: '3.242.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -8887,6 +8889,7 @@ var LI_PATHS = {
   shield: '<path d="M12 3.5l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9v-5z"/>',
   trash: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7"/>',
   chat: '<path d="M5 5.5h14v10H10l-4 3.5v-3.5H5z"/>',
+  replay: '<path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M6.6 3.2v3.9h3.9"/>',   /* 3.242.0 (the owner) Training: see the answer again, step by step */
   sync: '<path d="M19 9a7 7 0 0 0-12.5-2.5M5 15a7 7 0 0 0 12.5 2.5"/><path d="M6 3.5v3.2h3.2M18 20.5v-3.2h-3.2"/>',
   flag: '<path d="M6 21V4.5"/><path d="M6 4.5h11l-2.5 4 2.5 4H6"/>',
   logout: '<path d="M14 4.5H6.5v15H14"/><path d="M10.5 12h9M16.5 8.5L20 12l-3.5 3.5"/>',
@@ -9378,7 +9381,38 @@ function trMount(root, ch, p) {
   }
   function pass(own) { seen[cur] = own === false ? 0 : 1; if (!user.flags[trKey(ch, cur)]) { user.flags[trKey(ch, cur)] = 1; save(); } dots(cur); }
   function next() { if (cur + 1 >= LV.length) finish(); else play(cur + 1); }
-  function play(i) { cur = i; p.lv = i; clear(); dots(i); view = null; level(LV[i]); }
+  function play(i) { cur = i; p.lv = i; gen++; demo = false; demoFn = null; clear(); dots(i); view = null; level(LV[i]); }
+  /* 3.242.0 (the owner, 14 Dec 2026) solved by hand: the result panel as a set's, its word Nice! (at the first go) or Well done! (after
+     Try again, or a level done before), no XP in Training; in the ?'s place a green round button with a circular arrow, moving as the ?
+     does. A tap on it takes the figure back to the start and shows the answer again, step by step. Shown by itself: Continue only */
+  var gen = 0, demo = false, demoFn = null;
+  function endDock(own, tried) {
+    var again = tried || !!user.flags[trKey(ch, cur)];
+    pass(own !== false);
+    $dock.innerHTML = '';
+    if (!own) { $dock.appendChild(button('tr-plain', 'Continue', next)); return; }
+    var w = h('div', 'qz tr-res'), r = h('div', 'q-result ok fresh'), hd = h('div', 'qr-head'), rb = h('button', 'qr-why hint tr-replay', '<span class="qr-q">' + li('replay', 18) + '</span>');
+    rb.type = 'button'; rb.setAttribute('aria-label', 'See the answer again, step by step');
+    rb.onclick = function () { rb.classList.remove('hint'); replay(w, rb); };
+    hd.appendChild(h('span', 'fb-title', again ? 'Well done!' : 'Nice!')); hd.appendChild(rb); hd.appendChild(h('span', 'qr-sp'));
+    r.appendChild(hd); r.appendChild(button('qr-go ok', 'Continue', next)); w.appendChild(r); $dock.appendChild(w);
+  }
+  function replay(w, rb) {
+    if (demo) return;
+    demo = true; rb.disabled = true; w.firstChild.classList.remove('fresh');
+    var g = ++gen;
+    function build() {
+      if (g !== gen) return;
+      $stage.innerHTML = ''; $dock.innerHTML = ''; demoFn = null; level(LV[cur]);
+      $dock.innerHTML = ''; $dock.appendChild(w);
+      $stage.style.opacity = '';
+      setTimeout(function () { if (g === gen && demoFn) demoFn(); }, calm ? 0 : 420);
+    }
+    if (calm) { build(); return; }
+    $stage.style.transition = 'opacity var(--t-state) var(--ease-std)'; $stage.style.opacity = '0';
+    setTimeout(build, 200);
+  }
+  function demoEnd() { demo = false; var rb = $dock.querySelector('.tr-replay'); if (rb) rb.disabled = false; }
   function finish() {
     clear(); dots(-1); view = null;
     var hero = h('div', 'tr-end'), m = h('div', 'tr-medal', li('check', 48)), k;
@@ -9403,10 +9437,11 @@ function trMount(root, ch, p) {
 
   /* ---------- one level: zones to fill, pieces to place ---------- */
   /* the four other MAT chapters draw their own levels in this same screen (3.210.0, trmLevel) */
-  var trmCtx = { root: root, stage: $stage, dock: $dock, h: h, button: button, contentW: contentW, calm: calm, pass: function (own) { pass(own); }, next: function () { next(); },
+  var trmCtx = { root: root, stage: $stage, dock: $dock, h: h, button: button, contentW: contentW, calm: calm, pass: function (own) { pass(own); }, next: function () { next(); }, end: function (own, tried) { endDock(own, tried); }, gen: function () { return gen; }, demo: function () { return demo; }, demoEnd: function () { demoEnd(); }, setDemo: function (f) { demoFn = f; },
     sense: sense, buzz: buzz, view: function (o, merge) { var k; if (!merge || !view) view = {}; for (k in o) if (has(o, k)) view[k] = o[k]; view.l = LV[cur]; } };
   function level(l) {
     if (has(TRM, l.kind)) { trmLevel(trmCtx, l); return; }
+    var myGen = gen;
     var cw = contentW(), vh = window.innerHeight || 700, zones = [], pieces = [], bc, tc, homeKind;
     if (l.kind === 'build' || l.type === 'hole') {
       var W = l.kind === 'build' ? l.W : l.N, H = l.kind === 'build' ? l.H : l.N;
@@ -9445,6 +9480,7 @@ function trMount(root, ch, p) {
     if (l.type === 'join') { $stage.appendChild(homeWrap); $stage.appendChild(zoneWrap); } else { $stage.appendChild(zoneWrap); $stage.appendChild(homeWrap); }
     var chk = button('tr-check', 'Check', function () { check(); }); chk.hidden = true; $dock.appendChild(chk);
     view = { pieces: pieces, zones: zones, bc: bc, tc: tc, l: l };
+    demoFn = function () { if (!done) reveal(); };
 
     function piece(id) { for (var i = 0; i < pieces.length; i++) if (pieces[i].id === id) return pieces[i]; return null; }
     function cellsOf(pc, k) { return TRE.rotK(pc.base, k === undefined ? pc.k : k); }
@@ -9605,8 +9641,10 @@ function trMount(root, ch, p) {
       pieces.forEach(function (q) { if (q.at && zones[q.z] === z) drawCells(svg, TRE.placeCells(q.base, { k: q.k, r: q.at.r, c: q.at.c }), bc, 'tr-wl'); });
       drawCells(svg, all, bc, 'tr-wl tr-wo');
       z.el.appendChild(svg);
-      if (own) { sense('correct'); pass(); } else pass();
-      var go = button(own ? 'tr-go' : 'tr-plain', 'Continue', next); $dock.innerHTML = ''; $dock.appendChild(go);
+      if (myGen !== gen) return;
+      if (demo) { demoEnd(); return; }
+      if (own) sense('correct');
+      endDock(own, misses > 0);
     }
     render();
     view.place = function (id, k, zi, r, c) { var pc = piece(id); pc.k = k; if (!fits(pc, k, zones[zi], r, c)) return false; pc.at = { r: r, c: c }; pc.z = zi; render(); return true; };
@@ -10121,6 +10159,8 @@ var TRM = { mtiles: 1, mopts: 1, cnum: 1, fbuild: 1, fopts: 1 };
 function trmLevel(c, l) {
   var $stage = c.stage, $dock = c.dock, h = c.h, calm = c.calm, cw = c.contentW(), NS = 'http://www.w3.org/2000/svg';
   var misses = 0, done = false, trySheet = null, chosen = null;
+  var myGen = c.gen();
+  c.setDemo(function () { if (!done) { foldTry(); finish(false); } });   // 3.242.0 the answer shown again, from the start
   /* the quiz's own bottom: Skip, and Check that wakes once there is an answer to check */
   var bar = h('div', 'trm-bar'), skip = c.button('btn-line trm-skip', 'Skip', function () { if (!done) { foldTry(); finish(false); } }),
     chk = c.button('btn-primary btn-check', 'Check', function () { check(); });
@@ -10145,10 +10185,11 @@ function trmLevel(c, l) {
   function finish(own) {
     done = true; chk.disabled = true; bar.style.visibility = 'hidden';
     function end() {
+      if (c.gen() !== myGen) return;
       G.green();
+      if (c.demo()) { c.demoEnd(); return; }
       if (own) c.sense('correct');
-      c.pass(!!own);
-      var go = c.button(own ? 'tr-go' : 'tr-plain', 'Continue', c.next); $dock.innerHTML = ''; $dock.appendChild(go);
+      c.end(!!own, misses > 0);
     }
     if (own) end(); else G.show(end);
   }
@@ -10224,8 +10265,19 @@ function trmLevel(c, l) {
       try { if (area.setPointerCapture && ev.pointerId !== undefined) area.setPointerCapture(ev.pointerId); } catch (e) {}
       /* 3.235.0 (the owner) the piece is taken in hand at the press, not after the thumb has moved: it starts to rise at once. If the
          thumb lets go without moving, it goes back and the touch is a tap */
-      var el = out(it);
-      if (el && el._grab) el._grab(ev, true);
+      /* 3.242.0 (the owner, 14 Dec 2026): a tap only turns the piece where it stands, with no lift and no drop. The piece is taken in
+         hand once the thumb moves (6 px) or stays down (160 ms); then it rises and follows as before */
+      var last = ev, t, gone = false;
+      function take() {
+        if (gone) return; gone = true; stop();
+        var el = out(it);
+        if (el && el._grab) el._grab(last, true);
+      }
+      function mv(e) { last = e; if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 6) take(); }
+      function upp() { if (gone) return; gone = true; stop(); if (tap) tap(it); }
+      function stop() { clearTimeout(t); area.removeEventListener('pointermove', mv); area.removeEventListener('pointerup', upp); area.removeEventListener('pointercancel', upp); }
+      area.addEventListener('pointermove', mv); area.addEventListener('pointerup', upp); area.addEventListener('pointercancel', upp);
+      t = setTimeout(take, 160);
     });
   }
   function inside(r, x, y, pad) { return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad; }
@@ -10874,7 +10926,7 @@ SCREENS.practice = function () {
     /* the result sheet (3.12.0; 3.32.0 one height in every state, so nothing on the page moves when it comes; the way to the
        answer is one tap away, "Why?", once the answer is shown) */
     html += '<div class="q-dock res' + (stage === 'done' && it.why ? ' why' : '') + '">' + (fresh ? '<div class="q-ghost" aria-hidden="true"><span class="btn q-skip">Skip</span><span class="btn btn-check">Check</span></div>' : '') + '<div class="q-result ' + (ok ? 'ok' : 'bad') + (stage === 'miss' ? ' try' : '') + (it.why ? ' open' : '') + (fresh ? ' fresh' : '') +
-      '" id="fb" role="status"><div class="qr-head"><span class="fb-title">' + (ok ? 'Correct!' : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
+      '" id="fb" role="status"><div class="qr-head"><span class="fb-title">' + (ok ? (S.train ? (it.retry || S.trAll0 ? 'Well done!' : 'Nice!') : 'Correct!') : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
       (stage === 'done' && !S.train ? '<button type="button" class="qr-why' + (it.why || it.whySeen ? '' : ' hint') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (it.why ? 'true' : 'false') + '"><span class="qr-q">?</span></button>' : '') +   // 3.62.0 (the owner) a ? right by the result's word
       (ok && it.pick === q.a && it.xp ? '<span class="fb-xp num"><span class="xp-p">+</span>' + it.xp + ' XP</span>' : '') + '<span class="qr-sp"></span>' +
       (S.train || S.learn ? '' : '<button type="button" class="qr-flag" data-act="report" aria-label="Report a problem with this question">' + li('flag') + '</button>') + '</div>' +
@@ -11128,7 +11180,7 @@ function peekHtml(k) {
   }
   /* 3.73.0 (the owner) the reason is not opened by itself: the ? waits by the result's word, as on the open question */
   html += '<div class="q-dock res' + (open ? ' why' : '') + '"><div class="q-result ' + (ok ? 'ok' : 'bad') + (open ? ' open' : '') + '" role="status"><div class="qr-head"><span class="fb-title">' +
-    (ok ? 'Correct!' : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
+    (ok ? (S.train ? (it.retry || S.trAll0 ? 'Well done!' : 'Nice!') : 'Correct!') : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
     (S.train ? '' : '<button type="button" class="qr-why' + (hint ? ' hint' : '') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="qr-q">?</span></button>') + '<span class="qr-sp"></span></div>' +
     (S.train ? '' : '<div class="qr-text"><div class="qr-in">' + figHtml(explainOf(q), true) + '</div></div>') +
     '<button type="button" class="btn qr-go plain" data-act="q-peek-back">' + qBackTo() + '</button></div></div>';
