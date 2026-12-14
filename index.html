@@ -6194,7 +6194,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.248.0',
+  VERSION: '3.249.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6638,9 +6638,9 @@ var refreshDue = false;   // new data arrived under a dialog or a "please wait":
 var toldCourse = '';      // the course the student has last seen on a page, or been told about
 var lockUntil = 0;
 /* 3.248.0 (the owner, 14 Dec 2026, on Brilliant's buttons): a button works as a real one. Brushed (let go before it is down,
-   PRESS_MIN), it dips a little and does nothing; pressed on purpose, it goes fully down, and its work starts as it comes back up
-   (PRESS_UP), with no waiting after. The sign-in buttons are left as they were (a browser's sign-in window needs the tap itself) */
-var PRESS_MIN = 70, PRESS_UP = 120, pressEl = null, pressT0 = 0;
+   PRESS_MIN), it dips a little and does nothing; pressed on purpose, it goes fully down and its work starts at once as it is let go
+   (3.249.0, the owner: the 120 ms wait felt slow). The sign-in buttons are left as they were (a browser's sign-in window needs the tap itself) */
+var PRESS_MIN = 70, pressEl = null, pressT0 = 0;
 function pressDown(ev) {
   var b = ev.target && ev.target.closest ? ev.target.closest('.btn') : null;
   pressEl = b && ev.pointerType === 'touch' && !b.disabled && !b.classList.contains('au-go') ? b : null; pressT0 = Date.now();   // a finger (a mouse click is a click)
@@ -6649,9 +6649,7 @@ function pressGate(el, go) {                                          // true: t
   if (el !== pressEl || !el.classList.contains('btn')) return false;
   pressEl = null;
   if (calmMotion()) return false;                                   // with motion off: a tap is a tap
-  if (Date.now() - pressT0 < PRESS_MIN) return true;                // a brush, not a press
-  lock(PRESS_UP); setTimeout(go, PRESS_UP);
-  return true;
+  return Date.now() - pressT0 < PRESS_MIN;                         // a brush does nothing; a press works at once (3.249.0, the owner: no wait after it)
 }
 var timerId = 0;
 var toastTimer = 0;
