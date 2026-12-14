@@ -2066,7 +2066,8 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .qz .qr-why.tr-replay.hint .qr-q{animation:tr-rp-q var(--t-rp) var(--ease-std) var(--t-sheet) infinite both}
 @keyframes tr-rp{0%{transform:none}18%,62%{transform:scale(1.15)}80%,100%{transform:none}}
 @keyframes tr-rp-q{0%,18%{transform:none}62%,100%{transform:rotate(-360deg)}}
-.qz .qr-why.tr-replay.spin{animation:tr-rp var(--t-rp-tap) var(--ease-std) both}.qz .qr-why.tr-replay.spin .qr-q{animation:tr-rp-q var(--t-rp-tap) var(--ease-std) both}   /* 3.254.0 (the owner, 14 Dec 2026) tapped, the button plays its roll once, then the panel goes */
+.qz .qr-why.tr-replay.spin{animation:tr-rp var(--t-rp) var(--ease-std) both}.qz .qr-why.tr-replay.spin .qr-q{animation:tr-rp-q var(--t-rp) var(--ease-std) both}   /* 3.257.0 (the owner) the very motion it repeats by itself, once */
+.qz .qr-why.tr-replay,.qz .qr-why.tr-replay:focus,.qz .qr-why.tr-replay:focus-visible{outline:none}   /* 3.257.0 (the owner) no ring round it after a tap */   /* 3.254.0 (the owner, 14 Dec 2026) tapped, the button plays its roll once, then the panel goes */
 .qz .q-result.tr-away{transform:translateY(var(--away,100vh));transition:transform var(--t-away) var(--ease-std)}
 .tr-ghost{position:absolute;margin:0 !important;pointer-events:none;z-index:4;transition:opacity var(--t-xfade) var(--ease-std)}   /* 3.256.0 the solved figure, fading out over the fresh one */
 .tr-xin{transition:opacity var(--t-xfade) var(--ease-std)}   /* 3.254.0 while the answer is shown again, the panel is away, out of the figure's way */
@@ -2161,7 +2162,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .tr-stage>*{transition:opacity var(--t-state) var(--ease-std)}   /* 3.239.0 (the owner, 14 Dec 2026) a piece in hand: the other pieces 35 % fainter, the rest (the figure, the row) 15 % */
 .tr-stage.trm-hold>*:not(.trm-tray):not(.trm-pool):not(.trm-thumbs){opacity:.85}
 .tr-stage.trm-hold .trm-pc:not(.sel):not(.in){opacity:.65}
-.trm-el.turn.back svg{animation-name:trm-turn-b}
+.trm-el.turn.ccw svg{animation-name:trm-turn-b}   /* 3.257.0 (was .back, which is also a piece coming home and faded every turn the other way in: the owner saw it blink) */
 .trm-el.turn.slow svg{animation-duration:var(--t-dot)}   /* 3.241.0 (the owner) the answer shown: each 45° turn as slow as a mark filling, one even pace */   /* 3.238.0 the answer shown: an arrow turns the shorter way */
 @keyframes trm-turn-b{from{transform:rotate(45deg)}}
 .trm-el.fill .trm-mk.on,.trm-mk.tog.on{animation:trm-fin var(--t-dot) var(--ease-std)}   /* 3.236.0 (the owner) a mark filled or emptied by a tap shows the change */
@@ -6202,7 +6203,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.256.0',
+  VERSION: '3.257.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9461,7 +9462,7 @@ function trMount(root, ch, p) {
   }
   function replay(w, rb) {
     if (demo) return;
-    demo = true; rb.disabled = true; w.firstChild.classList.remove('fresh'); w.firstChild.classList.remove('tr-back');   // 3.255.0 its coming-back animation would play again when the panel is put back during the replay
+    demo = true; rb.blur(); w.firstChild.classList.remove('fresh'); w.firstChild.classList.remove('tr-back');   // 3.255.0 its coming-back animation would play again when the panel is put back during the replay
     rb.classList.add('spin');                                          // 3.254.0 (the owner) the roll once, then the panel goes down while the answer plays
     var g = ++gen;
     function build() {
@@ -9477,7 +9478,7 @@ function trMount(root, ch, p) {
   }
   function demoEnd() {
     demo = false; var rb = $dock.querySelector('.tr-replay'), r = $dock.querySelector('.tr-res > .q-result');
-    if (rb) { rb.disabled = false; rb.classList.remove('spin'); }
+    if (rb) rb.classList.remove('spin');
     if (r) { r.classList.remove('tr-away'); r.classList.add('tr-back'); }   // 3.254.0 the panel comes back once the answer is in
   }
   function finish() {
@@ -9884,7 +9885,7 @@ ACTIONS['tr-replay'] = function () {
   g = it.g; it.demo = true; it.replaySeen = true; it.fixed = false; it.touch = '';
   /* 3.254.0 (the owner, 14 Dec 2026): the button rolls once, the panel goes down out of the way, the answer is shown, the panel comes back */
   var off = qMotionOff(), rb = document.querySelector('.qz .tr-replay'), rs;
-  if (rb) { rb.classList.remove('hint'); rb.classList.add('spin'); rb.disabled = true; }
+  if (rb) { rb.classList.remove('hint'); rb.classList.add('spin'); rb.blur(); }
   setTimeout(function () {
     if (!S || S.done || S.items[S.i] !== it || !it.demo) return;
     trAway(document.getElementById('fb'));
@@ -10704,7 +10705,7 @@ function trmLevel(c, l) {
           if (i >= steps.length) { cb(); return; }
           var st = steps[i++], p = st.p, from;
           if (st.turn) {
-            p.cur.a = TRM_FFE.mod(p.cur.a + st.turn, 360); render({ id: p.id, c: st.turn > 0 ? 'turn slow' : 'turn back slow' });
+            p.cur.a = TRM_FFE.mod(p.cur.a + st.turn, 360); render({ id: p.id, c: st.turn > 0 ? 'turn slow' : 'turn ccw slow' });
             setTimeout(next, steps[i] && steps[i].p === p && steps[i].turn ? TURN : GAP); return;
           }
           if (st.fill) { p.cur.f = p.goal.f; render({ id: p.id, c: 'fill' }); setTimeout(next, GAP); return; }
@@ -11035,7 +11036,7 @@ SCREENS.practice = function () {
        answer is one tap away, "Why?", once the answer is shown) */
     html += '<div class="q-dock res' + (stage === 'done' && it.why ? ' why' : '') + '">' + (fresh ? '<div class="q-ghost" aria-hidden="true"><span class="btn q-skip">Skip</span><span class="btn btn-check">Check</span></div>' : '') + '<div class="q-result ' + (ok ? 'ok' : 'bad') + (stage === 'miss' ? ' try' : '') + (it.why ? ' open' : '') + (fresh ? ' fresh' : '') + (it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '') +
       '" id="fb" role="status"><div class="qr-head"><span class="fb-title">' + (ok ? (S.train ? (it.retry || S.trAll0 ? 'Well done!' : 'Nice!') : 'Correct!') : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
-      (stage === 'done' && S.train && it.g && it.g.t === 'fit' ? '<button type="button" class="qr-why tr-replay' + (it.replaySeen ? '' : ' hint') + '" data-act="tr-replay" aria-label="See the answer again, step by step"' + (it.demo ? ' disabled' : '') + '><span class="qr-q">' + trRpIcon() + '</span></button>' : '') +   // 3.243.0 (the owner) every Training
+      (stage === 'done' && S.train && it.g && it.g.t === 'fit' ? '<button type="button" class="qr-why tr-replay' + (it.replaySeen ? '' : ' hint') + '" data-act="tr-replay" aria-label="See the answer again, step by step"' + (it.demo ? ' aria-disabled="true"' : '') + '><span class="qr-q">' + trRpIcon() + '</span></button>' : '') +   // 3.243.0 (the owner) every Training
       (stage === 'done' && !S.train ? '<button type="button" class="qr-why' + (it.why || it.whySeen ? '' : ' hint') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (it.why ? 'true' : 'false') + '"><span class="qr-q">?</span></button>' : '') +   // 3.62.0 (the owner) a ? right by the result's word
       (ok && it.pick === q.a && it.xp ? '<span class="fb-xp num"><span class="xp-p">+</span>' + it.xp + ' XP</span>' : '') + '<span class="qr-sp"></span>' +
       (S.train || S.learn ? '' : '<button type="button" class="qr-flag" data-act="report" aria-label="Report a problem with this question">' + li('flag') + '</button>') + '</div>' +
