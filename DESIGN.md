@@ -553,7 +553,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
 | Token | Duration | Curve | Use |
 |---|---|---|---|
 | press (`--t-press`) | 120 ms | swift | a finger down: a button sinks, a flat control gets 2 % smaller, words dim |
-| press down (`--t-press-dn`) | 90 ms | `--ease-press-dn` (slow at first) | 3.248.0 (the owner, 14 Dec 2026, on Brilliant's): a button under a finger goes down slowly at first, so a brush only dips it; let go before `PRESS_MIN` (70 ms) it does nothing; pressed on purpose it sits fully on its edge, and its work starts as it rises (`PRESS_UP`, 120 ms), with no waiting after. A mouse, a key and motion off: a tap is a tap. The sign-in buttons are left as they were |
+| press down (`--t-press-dn`) | 90 ms | `--ease-press-dn` (slow at first) | 3.248.0 (the owner, 14 Dec 2026, on Brilliant's): a button under a finger goes down slowly at first, so a brush only dips it; let go before `PRESS_MIN` (70 ms) it does nothing; pressed on purpose it sits fully on its edge, and its work starts at once as it is let go (3.249.0, the owner: the 120 ms wait of 3.248.0 felt slow). A mouse, a key and motion off: a tap is a tap. The sign-in buttons are left as they were |
 | state (`--t-state`) | 180 ms | swift | one thing changes colour: focus, right, wrong, not ready → ready, a handle held |
 | fade (`--t-fade`) | 200 ms | standard (`--ease-std`, `cubic-bezier(.4,0,.2,1)`) | a thing appears or goes in place: the dim behind a sheet, a message |
 | pop (`--t-pop`, `--ease-pop`) | 250 ms | spring k 400, c 28, m 0.8: 1.9 % overshoot | a tapped chip or field (out 3 % and back); a quiz option and the right answer no longer (3.56.0, colours only) |
