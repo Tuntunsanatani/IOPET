@@ -2166,7 +2166,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-bar{display:flex;gap:12px}
 .trm-bar .btn{margin:0}
 .trm-bar .trm-skip{flex:0 0 86px;padding-left:12px;padding-right:12px;border:var(--bw-edge) solid var(--edge);color:var(--ink-skip);font-weight:var(--fw-btn);box-shadow:0 2px 0 var(--edge),var(--edge-in);background:transparent}   /* the quiz's own Skip and Check */
-.trm-bar .trm-skip:active{transform:translateY(2px);box-shadow:var(--edge-in)}
+.trm-bar .trm-skip:active,.trm-bar .trm-skip.prs{transform:translateY(2px);box-shadow:var(--edge-in)}
 .trm-bar .btn-check{flex:1;min-width:0;margin:0 !important}
 .trm-bar .btn-check:not([disabled]){background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}
 .trm-bar .btn-check:not([disabled]):active,.trm-bar .btn-check.prs{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
@@ -6195,7 +6195,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.251.0',
+  VERSION: '3.252.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6639,22 +6639,24 @@ var refreshDue = false;   // new data arrived under a dialog or a "please wait":
 var toldCourse = '';      // the course the student has last seen on a page, or been told about
 var lockUntil = 0;
 /* 3.251.0 (the owner, 14 Dec 2026): every tap presses a button fully, and its work starts the moment it is fully down. A finger
-   that leaves sooner keeps it down (.prs, the same look as :active) until --t-press-dn has passed; a longer press works as let go */
-var PRESS_DN = 90, pressEl = null, pressT0 = 0;
+   that leaves sooner keeps it down (.prs, the same look as :active) until --t-press-dn has passed; then, held down, it waits
+   PRESS_WAIT (70 ms, 3.252.0, the owner chose it from 40/50/70/100 ms prototypes) and its work starts as it rises */
+var PRESS_DN = 90, PRESS_WAIT = 70, pressEl = null, pressT0 = 0;
 function pressDown(ev) {
-  var b = ev.target && ev.target.closest ? ev.target.closest('.btn') : null;
+  var b = ev.target && ev.target.closest ? ev.target.closest('.btn') : null;   // every pressed button of the app (its own onclick too, as Training's)
   if (pressEl) pressEl.classList.remove('prs');
   pressEl = b && !b.disabled && !b.classList.contains('au-go') && !calmMotion() ? b : null; pressT0 = Date.now();
   if (pressEl) pressEl.classList.add('prs');
 }
 function pressOff() { if (pressEl) { var b = pressEl; setTimeout(function () { if (pressEl !== b) b.classList.remove('prs'); else if (Date.now() - pressT0 > 400) { b.classList.remove('prs'); pressEl = null; } }, 420); } }
-function pressGate(el, go) {                                          // true: the work waits until the button is fully down
+var pressPass = null;
+function pressClick(ev) {                                             // (capture: before onClick and a Training button's own onclick)
   var b = pressEl, w;
-  if (!b || el !== b) return false;
-  pressEl = null; w = PRESS_DN - (Date.now() - pressT0);
-  if (w <= 0) { b.classList.remove('prs'); return false; }
-  lock(w); setTimeout(function () { go(); b.classList.remove('prs'); }, w);
-  return true;
+  if (!b || pressPass === b || !b.contains(ev.target)) return;
+  pressEl = null; w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;   // 3.252.0 (the owner's pick of four prototypes): fully down, then 70 ms, then its work
+  ev.stopPropagation(); ev.preventDefault();
+  b.classList.add('prs');
+  setTimeout(function () { b.classList.remove('prs'); if (b.disabled || !b.isConnected) return; pressPass = b; b.click(); pressPass = null; }, w);
 }
 var timerId = 0;
 var toastTimer = 0;
@@ -13600,8 +13602,6 @@ function onClick(ev) {
     setTimeout(function () { run(el.getAttribute('data-act'), el, ev); }, 170);     // the press is seen first (a sixth of a second)
     return;
   }
-  if (pressGate(el, function () { run(el.getAttribute('data-act'), el, ev); })) return;
-  if (pressEl === el) { pressEl.classList.remove('prs'); pressEl = null; }
   run(el.getAttribute('data-act'), el, ev);
 }
 function onInput(ev) {
@@ -14551,7 +14551,8 @@ function boot() {
   elPhone.addEventListener('pointerdown', gDown);                    // 3.33.0 a card of an order game can be dragged
   elPhone.addEventListener('pointerdown', dDown);                    // 3.52.0 the dots follow a finger slid along them
   elPhone.addEventListener('pointerdown', swDown);
-  elPhone.addEventListener('pointerdown', pressDown, true);         // 3.251.0 a button fully down before its work
+  elPhone.addEventListener('pointerdown', pressDown, true);
+  elPhone.addEventListener('click', pressClick, true);         // 3.251.0 a button fully down before its work
   elPhone.addEventListener('pointercancel', pressOff, true); elPhone.addEventListener('pointerup', pressOff, true);
   elPhone.addEventListener('animationstart', qHintFelt);             // 3.76.0
   elPhone.addEventListener('animationiteration', qHintFelt);                   // 3.72.0 a swipe turns the question
