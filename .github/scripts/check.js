@@ -131,6 +131,7 @@ try {
         if (html.includes('PRESS_MIN')) e.push('a light tap must work as a press (3.250.0, the owner)');
         if (!html.includes('.qz .opts.grid:not(.short) .opt-btn{min-height:128px}')) e.push('a drawn option must stay 128 px tall (3.247.0)');
         if (js.includes("li('grip', 20, 'gm-grip')")) e.push('an ordering tile must not show grip dots again (3.247.0, the owner)');
+        if (!html.includes('.qz.fp .opts.grid .opt-btn{min-height:96px;height:96px;padding:0}') || !js.includes('var FP_K = 2;')) e.push('a piece question keeps its 96 px tile and 2 px a unit (3.258.0, the owner, B)');
         if (/class="q-counter/.test(js.slice(js.indexOf('SCREENS.practice = function'), js.indexOf('function qStage(')))) e.push('the practice bar must not show a count again');
         return e;
       } },

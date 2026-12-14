@@ -1359,6 +1359,10 @@ question open at a tap, and Submit.
   stand in the same place and size. A drawn option is 128 px tall (`.qz .opts.grid:not(.short) .opt-btn`). When a question
   would push them down (a short screen), `qFit` draws its figure smaller (to half at most), then its words (to 80 % at most),
   once as it opens, so nothing moves while it is answered. An ordering tile has no grip dots: its number and words only.
+- **A cut-piece question (3.258.0, the owner's pick B, 14 Dec 2026):** in every `nm*fp*` question, set and paper, the square and
+  every piece are drawn at one scale, 2 px a unit (the square 112 px, a cell 28 px), so a piece looks as big as the part it fills;
+  each option is a fixed 96 px tile; a shape too big for its tile makes the whole question (square and pieces) smaller alike.
+  The figure is never zoomed apart from its pieces; on a phone too short for it the page scrolls.
 - **One dot a question, in place of the bar, "5/90" and the grid of all questions:** a row under the X that scrolls
   sideways (`.p-dots`): 12 px dots on a 24 px step, each one a 44 px place to tap that opens its question. Answered: the
   flame; not answered: `--fill`; the open one: the set's ring (`--line-2` in a ring of `--fill`, the flame if answered).
