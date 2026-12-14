@@ -2136,6 +2136,9 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-el.turn svg{animation:trm-turn var(--t-fade) var(--ease-std)}
 .trm-ar.turn{animation:trm-turn var(--t-fade) var(--ease-std);transform-origin:50px 50px}   /* 3.231.0 an arrow turned in the figure */
 @keyframes trm-turn{from{transform:rotate(-45deg)}}
+.tr-stage>*{transition:opacity var(--t-state) var(--ease-std)}   /* 3.239.0 (the owner, 14 Dec 2026) a piece in hand: the other pieces 35 % fainter, the rest (the figure, the row) 15 % */
+.tr-stage.trm-hold>*:not(.trm-tray):not(.trm-pool):not(.trm-thumbs){opacity:.85}
+.tr-stage.trm-hold .trm-pc:not(.sel):not(.in){opacity:.65}
 .trm-el.turn.back svg{animation-name:trm-turn-b}   /* 3.238.0 the answer shown: an arrow turns the shorter way */
 @keyframes trm-turn-b{from{transform:rotate(45deg)}}
 .trm-el.fill .trm-mk.on,.trm-mk.tog.on{animation:trm-fin var(--t-dot) var(--ease-std)}   /* 3.236.0 (the owner) a mark filled or emptied by a tap shows the change */
@@ -6175,7 +6178,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.238.0',
+  VERSION: '3.239.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -10155,6 +10158,7 @@ function trmLevel(c, l) {
       var rc = el.getBoundingClientRect(), rr = c.root.getBoundingClientRect(), d = { x0: ev.clientX, y0: ev.clientY, ox: mid ? rc.width / 2 : ev.clientX - rc.left, oy: mid ? rc.height / 2 : ev.clientY - rc.top, mid: !!mid, w: rc.width, hh: rc.height, moved: false, lift: ev.pointerType === 'touch' ? LIFT_PX : 0, fl: null };
       d.sc = mid && el._sc ? el._sc : 1;   // 3.234.0 (the owner) a piece taken out of the figure stays its size there until it is put down
       foldTry(); choose(el);                           // 3.234.0 (the owner) no knock on a touch: it felt harsh
+      c.stage.classList.add('trm-hold');               // 3.239.0 (the owner) the piece in hand stands out: the rest steps back
       function start() {
         d.moved = true; d.fl = o.make(d.sc); d.fl.classList.add('trm-float'); d.fl.classList.add('sel'); c.root.appendChild(d.fl); el.style.visibility = 'hidden';
         d.w = d.fl.offsetWidth; d.hh = d.fl.offsetHeight;
@@ -10181,6 +10185,7 @@ function trmLevel(c, l) {
         if (k < 1 && window.requestAnimationFrame) d.raf = window.requestAnimationFrame(paint);
       }
       function up() {
+        c.stage.classList.remove('trm-hold');
         off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0;
         if (!d.moved) { if (o.tap && !d.mid) o.tap(); return; }
         if (d.mid && !d.far) {                          // 3.235.0 a touch on the figure that did not move: the piece goes back, and the tap is a tap
@@ -10191,7 +10196,7 @@ function trmLevel(c, l) {
         if (d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = '';
         o.drop(d.l + d.w / 2, d.t + d.hh / 2, fr);
       }
-      function cancel() { off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0; if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = ''; }
+      function cancel() { c.stage.classList.remove('trm-hold'); off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0; if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = ''; }
       function off() { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel); }
       window.addEventListener('pointermove', move, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cancel);
       /* 3.234.0 (the owner) a piece taken out of the figure is in the hand at once: its place in the tray never shows it; 3.235.0 from
