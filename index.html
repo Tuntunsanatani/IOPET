@@ -2058,6 +2058,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 @keyframes tr-up{from{transform:translateY(100%)}}
 .tr-res{position:absolute;left:0;right:0;bottom:0;z-index:20}   /* 3.242.0 (the owner) solved by hand: a set's result panel, over the dock as Try again is */
 .tr-replay[disabled]{opacity:1}
+.tr-res.tr-try{pointer-events:none}   /* a touch on the figure goes through, as before */
 .tr-sheet.try{background:var(--try-sheet);padding:24px 16px;padding-bottom:calc(24px + env(safe-area-inset-bottom));pointer-events:none}
 .tr-sheet.try .tr-sh-t{font-size:var(--fs-2xl);font-weight:700;line-height:1.3;color:var(--try-ink);animation:q-try var(--t-sheet) var(--ease-std) var(--q-show) backwards}
 .tr-stage>.trm-figwrap,.tr-stage>.trm-brow,.tr-stage>.trm-series{flex:0 0 auto}   /* 3.210.0 the four other MAT chapters: the same screen, the same parts */
@@ -6184,7 +6185,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.242.0',
+  VERSION: '3.243.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9354,6 +9355,10 @@ AFTER.train = function (sc) {
   ch = root.getAttribute('data-ch');
   trMount(root, ch, p);
 };
+/* 3.243.0 (the owner, 14 Dec 2026): Try again in Training is the set's own panel (Not quite, and Try again under it), not a band of its own */
+function trTry(h) {
+  return h('div', 'qz tr-res tr-try', '<div><div class="q-dock"><div class="q-result bad try fresh"><div class="qr-head"><span class="fb-title">Not quite</span><span class="qr-sp"></span></div><div class="qr-go qr-try"><span>Try again</span></div></div></div></div>');
+}
 function trMount(root, ch, p) {
   /* 3.209.0 (the owner, 12 Dec 2026): no words at all. Only the figure, the pieces, Try again, Check and Continue: the child finds out
      by hand that a tap turns a piece (90° a tap, four turns round) and that a piece is dragged into the figure. A piece touched looks
@@ -9386,16 +9391,16 @@ function trMount(root, ch, p) {
      Try again, or a level done before), no XP in Training; in the ?'s place a green round button with a circular arrow, moving as the ?
      does. A tap on it takes the figure back to the start and shows the answer again, step by step. Shown by itself: Continue only */
   var gen = 0, demo = false, demoFn = null;
-  function endDock(own, tried) {
+  function endDock(own, tried, sk) {
     var again = tried || !!user.flags[trKey(ch, cur)];
     pass(own !== false);
     $dock.innerHTML = '';
-    if (!own) { $dock.appendChild(button('tr-plain', 'Continue', next)); return; }
-    var w = h('div', 'qz tr-res'), r = h('div', 'q-result ok fresh'), hd = h('div', 'qr-head'), rb = h('button', 'qr-why hint tr-replay', '<span class="qr-q">' + li('replay', 18) + '</span>');
+    /* 3.243.0 (the owner) every Training alike: shown by itself, the panel says Not quite, as in a figure's Training */
+    var w = h('div', 'qz tr-res'), r = h('div', 'q-result ' + (own ? 'ok' : 'bad') + ' fresh'), hd = h('div', 'qr-head'), rb = h('button', 'qr-why hint tr-replay', '<span class="qr-q">' + li('replay', 18) + '</span>');
     rb.type = 'button'; rb.setAttribute('aria-label', 'See the answer again, step by step');
     rb.onclick = function () { rb.classList.remove('hint'); replay(w, rb); };
-    hd.appendChild(h('span', 'fb-title', again ? 'Well done!' : 'Nice!')); hd.appendChild(rb); hd.appendChild(h('span', 'qr-sp'));
-    r.appendChild(hd); r.appendChild(button('qr-go ok', 'Continue', next)); w.appendChild(r); $dock.appendChild(w);
+    hd.appendChild(h('span', 'fb-title', !own ? (sk ? 'Skipped' : 'Not quite') : again ? 'Well done!' : 'Nice!')); hd.appendChild(rb); hd.appendChild(h('span', 'qr-sp'));
+    r.appendChild(hd); r.appendChild(button('qr-go ' + (own ? 'ok' : 'plain'), 'Continue', next)); w.appendChild(r); $dock.appendChild(w);
   }
   function replay(w, rb) {
     if (demo) return;
@@ -9437,7 +9442,7 @@ function trMount(root, ch, p) {
 
   /* ---------- one level: zones to fill, pieces to place ---------- */
   /* the four other MAT chapters draw their own levels in this same screen (3.210.0, trmLevel) */
-  var trmCtx = { root: root, stage: $stage, dock: $dock, h: h, button: button, contentW: contentW, calm: calm, pass: function (own) { pass(own); }, next: function () { next(); }, end: function (own, tried) { endDock(own, tried); }, gen: function () { return gen; }, demo: function () { return demo; }, demoEnd: function () { demoEnd(); }, setDemo: function (f) { demoFn = f; },
+  var trmCtx = { root: root, stage: $stage, dock: $dock, h: h, button: button, contentW: contentW, calm: calm, pass: function (own) { pass(own); }, next: function () { next(); }, end: function (own, tried, sk) { endDock(own, tried, sk); }, gen: function () { return gen; }, demo: function () { return demo; }, demoEnd: function () { demoEnd(); }, setDemo: function (f) { demoFn = f; },
     sense: sense, buzz: buzz, view: function (o, merge) { var k; if (!merge || !view) view = {}; for (k in o) if (has(o, k)) view[k] = o[k]; view.l = LV[cur]; } };
   function level(l) {
     if (has(TRM, l.kind)) { trmLevel(trmCtx, l); return; }
@@ -9591,7 +9596,7 @@ function trMount(root, ch, p) {
       if (fl) { fl.className = 'tr-pc float bad'; setTimeout(function () { if (fl.parentNode) fl.parentNode.removeChild(fl); }, calm ? 0 : 420); }
       setTimeout(function () {
         var a = {}; a[pc.id] = 'back'; render(a);
-        if (last) reveal(); else { trySheet = h('div', 'tr-sheet try', '<div class="tr-sh-t">Try again</div>'); $dock.appendChild(trySheet); }
+        if (last) reveal(); else { trySheet = trTry(h); /* 3.243.0 (the owner) the set's own Try again panel, in every Training */ $dock.appendChild(trySheet); }
       }, calm ? 0 : 420);
     }
     /* the tries are over: the right pieces turn and move in by themselves, and the answer shows */
@@ -9791,6 +9796,15 @@ function fitRetry(it) {
   it.touch = '';
 }
 /* the answer, put in place: the right pieces turn and glide in (the kept ones do not move) */
+/* 3.243.0 (the owner, 14 Dec 2026) a Training level done: the figure goes back to the start and the answer is shown again, step by step */
+ACTIONS['tr-replay'] = function () {
+  var it = S && !S.done ? S.items[S.i] : null, g;
+  if (!it || !it.g || it.g.t !== 'fit' || it.demo || qStage(it) !== 'done') return;
+  g = it.g; it.demo = true; it.replaySeen = true; it.fixed = false; it.touch = '';
+  g.pcs.forEach(function (p) { it.P[p.id] = { k: 0, z: -1, r: 0, c: 0, out: false, lock: false }; });
+  repaint();
+  setTimeout(function () { if (S && !S.done && S.items[S.i] === it && it.demo) fitSteps(it); }, qMotionOff() ? 0 : 420);
+};
 function fitSolve(it) {
   var g = it.g, good = fitGood(it), fixed = {}, sol;
   it.fixed = true; it.touch = '';
@@ -9824,7 +9838,7 @@ function fitPlan(it) {
   return list;
 }
 /* one piece glides from where it was to where it is drawn now, turning the shorter way (transform only) */
-function fitFly(id, a, turns) {
+function fitFly(id, a, turns, ms) {
   var el = elScreens.querySelector('.gm [data-tk="p' + id + '"]'), b, odd = turns % 2 === 1, sc, deg;
   if (!el || !a || !el.animate) return;
   b = zR(el); if (!b.width || !b.height) return;
@@ -9832,21 +9846,22 @@ function fitFly(id, a, turns) {
   el.classList.add('fly');
   try {
     var an = el.animate([{ transform: 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) rotate(' + deg + 'deg) scale(' + sc + ')', transformOrigin: '50% 50%' },
-      { transform: 'none', transformOrigin: '50% 50%' }], { duration: FIT_STEP, easing: EASE.sheet });
+      { transform: 'none', transformOrigin: '50% 50%' }], { duration: ms || FIT_STEP, easing: ms ? 'cubic-bezier(.45,0,.2,1)' : EASE.sheet });
     an.onfinish = an.oncancel = function () { el.classList.remove('fly'); };
   } catch (e) { el.classList.remove('fly'); }
 }
 /* the steps: the first now, each next one when the last has landed; stops if the question is left */
+var FIT_SHOW = 640, FIT_GAP = 360;   /* 3.243.0 (the owner, 14 Dec 2026) the answer shown, as in every Training: each piece glides 640 ms, 360 ms apart */
 function fitSteps(it) {
   var g = it.g, list = fitPlan(it), i = 0;
   it.touch = '';
   function one() {
-    if (!S || S.done || S.items[S.i] !== it || it.fixed || top().s !== 'practice') return;
-    if (i >= list.length) { fitSolve(it); repaint(); return; }
+    if (!S || S.done || S.items[S.i] !== it || it.fixed || top().s !== 'practice') { it.demo = false; return; }
+    if (i >= list.length) { fitSolve(it); it.demo = false; repaint(); return; }
     var m = list[i++], P = it.P[m.id], el = elScreens.querySelector('.gm [data-tk="p' + m.id + '"]'), a = el ? zR(el) : null, k0 = P.k;
     if (m.s) { P.k = m.s.k; P.r = m.s.r; P.c = m.s.c; P.z = g.ans; } else { P.z = -1; P.k = 0; P.out = true; }
-    repaint(); fitFly(m.id, a, (P.k - k0 + 4) % 4);
-    setTimeout(one, FIT_STEP + 60);
+    repaint(); fitFly(m.id, a, (P.k - k0 + 4) % 4, FIT_SHOW);
+    setTimeout(one, qMotionOff() ? 0 : FIT_SHOW + FIT_GAP);
   }
   one();
 }
@@ -9885,7 +9900,7 @@ function fitPieceHtml(it, id, s, cls, at, dis, lab) {
 }
 function fitHtml(it, stage, fresh) {
   var g = it.g, ask = stage === 'ask' || stage === 'ask2', latest = it.retry ? it.pick2 : it.pick, ok = !ask && latest === it.q.a,
-    won = ok || (!ask && it.fixed), good = stage === 'miss' || (!ask && !won) ? fitGood(it) : null, h, bc, tc;
+    won = !it.demo && (ok || (!ask && it.fixed)), good = !it.demo && (stage === 'miss' || (!ask && !won)) ? fitGood(it) : null, h, bc, tc;
   fitSize(it); bc = g.bc; tc = g.tc;
   h = '<div class="gm gm-fit' + (g.join ? ' join' : '') + (ask ? '' : ' over') + '"><div class="gf-zones' + (g.join ? ' four' : '') + '">';
   g.zones.forEach(function (Z, z) {
@@ -10159,10 +10174,10 @@ var TRM = { mtiles: 1, mopts: 1, cnum: 1, fbuild: 1, fopts: 1 };
 function trmLevel(c, l) {
   var $stage = c.stage, $dock = c.dock, h = c.h, calm = c.calm, cw = c.contentW(), NS = 'http://www.w3.org/2000/svg';
   var misses = 0, done = false, trySheet = null, chosen = null;
-  var myGen = c.gen();
+  var myGen = c.gen(), skipped = false;
   c.setDemo(function () { if (!done) { foldTry(); finish(false); } });   // 3.242.0 the answer shown again, from the start
   /* the quiz's own bottom: Skip, and Check that wakes once there is an answer to check */
-  var bar = h('div', 'trm-bar'), skip = c.button('btn-line trm-skip', 'Skip', function () { if (!done) { foldTry(); finish(false); } }),
+  var bar = h('div', 'trm-bar'), skip = c.button('btn-line trm-skip', 'Skip', function () { if (!done) { foldTry(); skipped = true; finish(false); } }),
     chk = c.button('btn-primary btn-check', 'Check', function () { check(); });
   chk.disabled = true; bar.appendChild(skip); bar.appendChild(chk); $dock.appendChild(bar);
   function foldTry() { if (trySheet && trySheet.parentNode) trySheet.parentNode.removeChild(trySheet); trySheet = null; }
@@ -10179,7 +10194,7 @@ function trmLevel(c, l) {
     misses++; c.sense('wrong'); chk.disabled = true;
     G.wrong(r, function () {
       if (misses >= 2) { finish(false); return; }
-      trySheet = h('div', 'tr-sheet try', '<div class="tr-sh-t">Try again</div>'); $dock.appendChild(trySheet);
+      trySheet = trTry(h); /* 3.243.0 (the owner) the set's own Try again panel, in every Training */ $dock.appendChild(trySheet);
     });
   }
   function finish(own) {
@@ -10189,7 +10204,7 @@ function trmLevel(c, l) {
       G.green();
       if (c.demo()) { c.demoEnd(); return; }
       if (own) c.sense('correct');
-      c.end(!!own, misses > 0);
+      c.end(!!own, misses > 0, skipped);
     }
     if (own) end(); else G.show(end);
   }
@@ -10927,6 +10942,7 @@ SCREENS.practice = function () {
        answer is one tap away, "Why?", once the answer is shown) */
     html += '<div class="q-dock res' + (stage === 'done' && it.why ? ' why' : '') + '">' + (fresh ? '<div class="q-ghost" aria-hidden="true"><span class="btn q-skip">Skip</span><span class="btn btn-check">Check</span></div>' : '') + '<div class="q-result ' + (ok ? 'ok' : 'bad') + (stage === 'miss' ? ' try' : '') + (it.why ? ' open' : '') + (fresh ? ' fresh' : '') +
       '" id="fb" role="status"><div class="qr-head"><span class="fb-title">' + (ok ? (S.train ? (it.retry || S.trAll0 ? 'Well done!' : 'Nice!') : 'Correct!') : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
+      (stage === 'done' && S.train && it.g && it.g.t === 'fit' ? '<button type="button" class="qr-why tr-replay' + (it.replaySeen ? '' : ' hint') + '" data-act="tr-replay" aria-label="See the answer again, step by step"' + (it.demo ? ' disabled' : '') + '><span class="qr-q">' + li('replay', 18) + '</span></button>' : '') +   // 3.243.0 (the owner) every Training
       (stage === 'done' && !S.train ? '<button type="button" class="qr-why' + (it.why || it.whySeen ? '' : ' hint') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (it.why ? 'true' : 'false') + '"><span class="qr-q">?</span></button>' : '') +   // 3.62.0 (the owner) a ? right by the result's word
       (ok && it.pick === q.a && it.xp ? '<span class="fb-xp num"><span class="xp-p">+</span>' + it.xp + ' XP</span>' : '') + '<span class="qr-sp"></span>' +
       (S.train || S.learn ? '' : '<button type="button" class="qr-flag" data-act="report" aria-label="Report a problem with this question">' + li('flag') + '</button>') + '</div>' +

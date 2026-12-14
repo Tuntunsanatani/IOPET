@@ -446,6 +446,13 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: 'Every Training teaches its answer step by step, with the result panel and the replay (row 30)', since: '3.243.0', status: 'FINAL, the owner, 14 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["'qr-why hint tr-replay'", 'data-act="tr-replay"', "ACTIONS['tr-replay'] = function () {", 'var FIT_SHOW = 640, FIT_GAP = 360;', "TURN = calm ? 0 : 520;",
+                            '.trm-float.glide{transition:transform 640ms cubic-bezier(.45,0,.2,1)}', '.trm-el.turn.slow svg{animation-duration:var(--t-dot)}', "again ? 'Well done!' : 'Nice!'", "it.retry || S.trAll0 ? 'Well done!' : 'Nice!'", 't = setTimeout(take, 160);', 'function trTry(h) {'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
   ];
   // 3.152.0 (the owner, 7 Dec 2026), every course: the page never moves when Check is pressed or Try again goes; the question from the top, the answers at the bottom
   { const P = '.phone:not(.wide) .page.practice.qz:not(.paper)';
@@ -732,7 +739,7 @@ const server = http.createServer((req, res) => {
                 const w = (k.ans + 1 + m) % 4;
                 await pickDrag(w, false); await press(); await page.waitForTimeout(700);
                 if (m === 0 && misses === 1) {
-                  if (!(await page.locator('.tr-sheet.try').count())) throw new Error(n + ': no Try again after a wrong answer');
+                  if (!(await page.locator('.tr-try .qr-try').count())) throw new Error(n + ': no Try again after a wrong answer');
                   if (!(await page.locator('.trm-pool .trm-home:nth-child(' + (w + 1) + ') .trm-pc.tried').count())) throw new Error(n + ': the wrong piece did not go home dimmed');
                 }
               }
