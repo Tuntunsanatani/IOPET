@@ -6200,7 +6200,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.254.0',
+  VERSION: '3.255.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9459,7 +9459,7 @@ function trMount(root, ch, p) {
   }
   function replay(w, rb) {
     if (demo) return;
-    demo = true; rb.disabled = true; w.firstChild.classList.remove('fresh');
+    demo = true; rb.disabled = true; w.firstChild.classList.remove('fresh'); w.firstChild.classList.remove('tr-back');   // 3.255.0 its coming-back animation would play again when the panel is put back during the replay
     rb.classList.add('spin');                                          // 3.254.0 (the owner) the roll once, then the panel goes down while the answer plays
     var g = ++gen;
     function build() {
@@ -9870,7 +9870,7 @@ ACTIONS['tr-replay'] = function () {
   if (rb) { rb.classList.remove('hint'); rb.classList.add('spin'); rb.disabled = true; }
   setTimeout(function () {
     if (!S || S.done || S.items[S.i] !== it || !it.demo) return;
-    rs = document.getElementById('fb'); if (rs) rs.classList.add('tr-away');
+    rs = document.getElementById('fb'); if (rs) { rs.classList.remove('tr-back'); rs.classList.add('tr-away'); }
     setTimeout(function () {
       if (!S || S.done || S.items[S.i] !== it || !it.demo) return;
       g.pcs.forEach(function (p) { it.P[p.id] = { k: 0, z: -1, r: 0, c: 0, out: false, lock: false }; });
