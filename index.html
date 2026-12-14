@@ -159,7 +159,7 @@
   --bw:1px;--bw-ctl:1.5px;--ring:1px;--bw-opt:1.6px;   /* 3.169.0 (the owner): an option's and a typed answer's line, 20 % under the 2 px edge, the same in every state */
   --h-ctl:56px;--h-btn:48px;--h-row:48px;--tap:44px;--ic:24px;--ic-sm:20px;--ic-xs:16px;
   --sp-icon:8px;--sp-rel:8px;--sp-in:16px;--sp-grp:16px;--sp-sec:24px;
-  --t-press:120ms;--t-state:180ms;--t-fade:200ms;--t-q-out:200ms;--t-q-in:220ms;--t-q-in-o:130ms;--ease-q-out:cubic-bezier(.4,0,1,1);--q-out-x:-8%;--q-in-x:50%;--ease-std:cubic-bezier(.4,0,.2,1);
+  --t-press:120ms;--t-state:180ms;--t-fade:200ms;--t-q-out:200ms;--t-q-in:220ms;--t-q-in-o:130ms;--ease-q-out:cubic-bezier(.4,0,1,1);--q-out-x:-8%;--q-in-x:50%;--ease-std:cubic-bezier(.4,0,.2,1);--t-show:640ms;--ease-show:cubic-bezier(.45,0,.2,1);
   /* 3.16.0 MOTION TOKENS (DESIGN.md §7): two springs, written over at start by applyEase() as the real spring curves
      (CSS linear()); these cubic curves are what an old browser keeps. pop: small things, a little overshoot; sheet: no bounce. */
   --try-sheet:#3A3218;--try-ink:#FFDB70;--try-ink2:#D8C79A;--try-x:rgba(255,255,255,.4);--t-pop:250ms;--t-sheet:280ms;--t-nudge:1200ms;--t-hint:1510ms;--ease-pop:cubic-bezier(.34,1.3,.64,1);--ease-sheet:cubic-bezier(.05,.7,.1,1);--skel-hi:rgba(255,255,255,.07);
@@ -1571,6 +1571,9 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz .opt-mk .li{width:14px;height:14px;stroke-width:3.2}
 .qz .opt-btn.sel{border-color:var(--neutral);background:var(--off);box-shadow:inset 0 0 0 .34px var(--neutral);color:var(--neutral)}   /* 3.168.0 (the owner, 9 Dec 2026: a student took the flame for "wrong"): the choice in Check's charcoal, its border and words alike, on a light grey */   /* the student's choice: the flame, its border and its words alike (3.56.0, Brilliant's, the owner) */
 .qz .opt-btn.sel-in{animation:q-sel var(--t-state) var(--ease-swift)}
+.qz .opts.held-o .opt-btn:not(.sel){opacity:.65}   /* 3.240.0 (the owner, 14 Dec 2026) the chosen option stands out: the others at 65 %, as in Training */
+.qz .opts.held-in .opt-btn:not(.sel){animation:q-dimo var(--t-state) var(--ease-std)}
+@keyframes q-dimo{from{opacity:1}to{opacity:.65}}
 .qz .opt-btn .fv-l,.qz .opt-btn .fv-k,.qz .opt-btn .fv-f,.qz .opt-btn .fig-line,.qz .opt-btn .fig-hub{transition:stroke var(--t-state) var(--ease-swift),fill var(--t-state) var(--ease-swift)}
 .qz .opt-btn.sel .fv-l,.qz .opt-btn.sel .fv-k,.qz .opt-btn.sel .fig-line,.qz .opt-btn.correct .fv-l,.qz .opt-btn.correct .fv-k,.qz .opt-btn.correct .fig-line{stroke:currentColor}   /* 3.81.0 (the owner) a drawn option answers like a worded one: its lines take the option's colour, the flame chosen, the green right */
 .qz .opt-btn.sel .fv-f,.qz .opt-btn.sel .fig-hub,.qz .opt-btn.correct .fv-f,.qz .opt-btn.correct .fig-hub{stroke:currentColor}
@@ -2053,6 +2056,9 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .btn.tr-plain:active{transform:translateY(3px);box-shadow:0 1px 0 var(--neutral-lip)}
 .tr-sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;border-radius:var(--r-lg) var(--r-lg) 0 0;animation:tr-up var(--t-sheet) var(--ease-sheet)}
 @keyframes tr-up{from{transform:translateY(100%)}}
+.tr-res{position:absolute;left:0;right:0;bottom:0;z-index:20}   /* 3.242.0 (the owner) solved by hand: a set's result panel, over the dock as Try again is */
+.tr-replay[disabled]{opacity:1}
+.tr-res.tr-try{pointer-events:none}   /* a touch on the figure goes through, as before */
 .tr-sheet.try{background:var(--try-sheet);padding:24px 16px;padding-bottom:calc(24px + env(safe-area-inset-bottom));pointer-events:none}
 .tr-sheet.try .tr-sh-t{font-size:var(--fs-2xl);font-weight:700;line-height:1.3;color:var(--try-ink);animation:q-try var(--t-sheet) var(--ease-std) var(--q-show) backwards}
 .tr-stage>.trm-figwrap,.tr-stage>.trm-brow,.tr-stage>.trm-series{flex:0 0 auto}   /* 3.210.0 the four other MAT chapters: the same screen, the same parts */
@@ -2062,7 +2068,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-pc.bad,.trm-pc.bad .trm-ch{color:var(--hl1-e)}
 
 .trm-float{position:absolute;left:0;top:0;z-index:50;pointer-events:none;margin:0;will-change:transform}
-.trm-float.glide{transition:transform var(--t-dot) var(--ease-std)}
+.trm-float.glide{transition:transform var(--t-show) var(--ease-show)}   /* 3.241.0 (the owner, 14 Dec 2026) the answer shown: a slower, even glide that starts and lands softly, never a sudden rush */
 .trm-pc.back{animation:tr-back var(--t-q-in) var(--ease-std)}
 .trm-lt{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .trm-ch{display:block;line-height:1;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;pointer-events:none}   /* the exam's letters, as [[word:]] draws them */
@@ -2139,7 +2145,8 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .tr-stage>*{transition:opacity var(--t-state) var(--ease-std)}   /* 3.239.0 (the owner, 14 Dec 2026) a piece in hand: the other pieces 35 % fainter, the rest (the figure, the row) 15 % */
 .tr-stage.trm-hold>*:not(.trm-tray):not(.trm-pool):not(.trm-thumbs){opacity:.85}
 .tr-stage.trm-hold .trm-pc:not(.sel):not(.in){opacity:.65}
-.trm-el.turn.back svg{animation-name:trm-turn-b}   /* 3.238.0 the answer shown: an arrow turns the shorter way */
+.trm-el.turn.back svg{animation-name:trm-turn-b}
+.trm-el.turn.slow svg{animation-duration:var(--t-dot)}   /* 3.241.0 (the owner) the answer shown: each 45° turn as slow as a mark filling, one even pace */   /* 3.238.0 the answer shown: an arrow turns the shorter way */
 @keyframes trm-turn-b{from{transform:rotate(45deg)}}
 .trm-el.fill .trm-mk.on,.trm-mk.tog.on{animation:trm-fin var(--t-dot) var(--ease-std)}   /* 3.236.0 (the owner) a mark filled or emptied by a tap shows the change */
 .trm-el.fill .trm-mk.off,.trm-mk.tog.off{animation:trm-fout var(--t-dot) var(--ease-std)}
@@ -6178,7 +6185,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.239.0',
+  VERSION: '3.243.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -8883,6 +8890,7 @@ var LI_PATHS = {
   shield: '<path d="M12 3.5l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9v-5z"/>',
   trash: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7"/>',
   chat: '<path d="M5 5.5h14v10H10l-4 3.5v-3.5H5z"/>',
+  replay: '<path d="M4.6 12a7.4 7.4 0 1 0 2.2-5.3"/><path d="M6.6 3.2v3.9h3.9"/>',   /* 3.242.0 (the owner) Training: see the answer again, step by step */
   sync: '<path d="M19 9a7 7 0 0 0-12.5-2.5M5 15a7 7 0 0 0 12.5 2.5"/><path d="M6 3.5v3.2h3.2M18 20.5v-3.2h-3.2"/>',
   flag: '<path d="M6 21V4.5"/><path d="M6 4.5h11l-2.5 4 2.5 4H6"/>',
   logout: '<path d="M14 4.5H6.5v15H14"/><path d="M10.5 12h9M16.5 8.5L20 12l-3.5 3.5"/>',
@@ -9347,6 +9355,10 @@ AFTER.train = function (sc) {
   ch = root.getAttribute('data-ch');
   trMount(root, ch, p);
 };
+/* 3.243.0 (the owner, 14 Dec 2026): Try again in Training is the set's own panel (Not quite, and Try again under it), not a band of its own */
+function trTry(h) {
+  return h('div', 'qz tr-res tr-try', '<div><div class="q-dock"><div class="q-result bad try fresh"><div class="qr-head"><span class="fb-title">Not quite</span><span class="qr-sp"></span></div><div class="qr-go qr-try"><span>Try again</span></div></div></div></div>');
+}
 function trMount(root, ch, p) {
   /* 3.209.0 (the owner, 12 Dec 2026): no words at all. Only the figure, the pieces, Try again, Check and Continue: the child finds out
      by hand that a tap turns a piece (90° a tap, four turns round) and that a piece is dragged into the figure. A piece touched looks
@@ -9374,7 +9386,38 @@ function trMount(root, ch, p) {
   }
   function pass(own) { seen[cur] = own === false ? 0 : 1; if (!user.flags[trKey(ch, cur)]) { user.flags[trKey(ch, cur)] = 1; save(); } dots(cur); }
   function next() { if (cur + 1 >= LV.length) finish(); else play(cur + 1); }
-  function play(i) { cur = i; p.lv = i; clear(); dots(i); view = null; level(LV[i]); }
+  function play(i) { cur = i; p.lv = i; gen++; demo = false; demoFn = null; clear(); dots(i); view = null; level(LV[i]); }
+  /* 3.242.0 (the owner, 14 Dec 2026) solved by hand: the result panel as a set's, its word Nice! (at the first go) or Well done! (after
+     Try again, or a level done before), no XP in Training; in the ?'s place a green round button with a circular arrow, moving as the ?
+     does. A tap on it takes the figure back to the start and shows the answer again, step by step. Shown by itself: Continue only */
+  var gen = 0, demo = false, demoFn = null;
+  function endDock(own, tried, sk) {
+    var again = tried || !!user.flags[trKey(ch, cur)];
+    pass(own !== false);
+    $dock.innerHTML = '';
+    /* 3.243.0 (the owner) every Training alike: shown by itself, the panel says Not quite, as in a figure's Training */
+    var w = h('div', 'qz tr-res'), r = h('div', 'q-result ' + (own ? 'ok' : 'bad') + ' fresh'), hd = h('div', 'qr-head'), rb = h('button', 'qr-why hint tr-replay', '<span class="qr-q">' + li('replay', 18) + '</span>');
+    rb.type = 'button'; rb.setAttribute('aria-label', 'See the answer again, step by step');
+    rb.onclick = function () { rb.classList.remove('hint'); replay(w, rb); };
+    hd.appendChild(h('span', 'fb-title', !own ? (sk ? 'Skipped' : 'Not quite') : again ? 'Well done!' : 'Nice!')); hd.appendChild(rb); hd.appendChild(h('span', 'qr-sp'));
+    r.appendChild(hd); r.appendChild(button('qr-go ' + (own ? 'ok' : 'plain'), 'Continue', next)); w.appendChild(r); $dock.appendChild(w);
+  }
+  function replay(w, rb) {
+    if (demo) return;
+    demo = true; rb.disabled = true; w.firstChild.classList.remove('fresh');
+    var g = ++gen;
+    function build() {
+      if (g !== gen) return;
+      $stage.innerHTML = ''; $dock.innerHTML = ''; demoFn = null; level(LV[cur]);
+      $dock.innerHTML = ''; $dock.appendChild(w);
+      $stage.style.opacity = '';
+      setTimeout(function () { if (g === gen && demoFn) demoFn(); }, calm ? 0 : 420);
+    }
+    if (calm) { build(); return; }
+    $stage.style.transition = 'opacity var(--t-state) var(--ease-std)'; $stage.style.opacity = '0';
+    setTimeout(build, 200);
+  }
+  function demoEnd() { demo = false; var rb = $dock.querySelector('.tr-replay'); if (rb) rb.disabled = false; }
   function finish() {
     clear(); dots(-1); view = null;
     var hero = h('div', 'tr-end'), m = h('div', 'tr-medal', li('check', 48)), k;
@@ -9399,10 +9442,11 @@ function trMount(root, ch, p) {
 
   /* ---------- one level: zones to fill, pieces to place ---------- */
   /* the four other MAT chapters draw their own levels in this same screen (3.210.0, trmLevel) */
-  var trmCtx = { root: root, stage: $stage, dock: $dock, h: h, button: button, contentW: contentW, calm: calm, pass: function (own) { pass(own); }, next: function () { next(); },
+  var trmCtx = { root: root, stage: $stage, dock: $dock, h: h, button: button, contentW: contentW, calm: calm, pass: function (own) { pass(own); }, next: function () { next(); }, end: function (own, tried, sk) { endDock(own, tried, sk); }, gen: function () { return gen; }, demo: function () { return demo; }, demoEnd: function () { demoEnd(); }, setDemo: function (f) { demoFn = f; },
     sense: sense, buzz: buzz, view: function (o, merge) { var k; if (!merge || !view) view = {}; for (k in o) if (has(o, k)) view[k] = o[k]; view.l = LV[cur]; } };
   function level(l) {
     if (has(TRM, l.kind)) { trmLevel(trmCtx, l); return; }
+    var myGen = gen;
     var cw = contentW(), vh = window.innerHeight || 700, zones = [], pieces = [], bc, tc, homeKind;
     if (l.kind === 'build' || l.type === 'hole') {
       var W = l.kind === 'build' ? l.W : l.N, H = l.kind === 'build' ? l.H : l.N;
@@ -9441,6 +9485,7 @@ function trMount(root, ch, p) {
     if (l.type === 'join') { $stage.appendChild(homeWrap); $stage.appendChild(zoneWrap); } else { $stage.appendChild(zoneWrap); $stage.appendChild(homeWrap); }
     var chk = button('tr-check', 'Check', function () { check(); }); chk.hidden = true; $dock.appendChild(chk);
     view = { pieces: pieces, zones: zones, bc: bc, tc: tc, l: l };
+    demoFn = function () { if (!done) reveal(); };
 
     function piece(id) { for (var i = 0; i < pieces.length; i++) if (pieces[i].id === id) return pieces[i]; return null; }
     function cellsOf(pc, k) { return TRE.rotK(pc.base, k === undefined ? pc.k : k); }
@@ -9551,7 +9596,7 @@ function trMount(root, ch, p) {
       if (fl) { fl.className = 'tr-pc float bad'; setTimeout(function () { if (fl.parentNode) fl.parentNode.removeChild(fl); }, calm ? 0 : 420); }
       setTimeout(function () {
         var a = {}; a[pc.id] = 'back'; render(a);
-        if (last) reveal(); else { trySheet = h('div', 'tr-sheet try', '<div class="tr-sh-t">Try again</div>'); $dock.appendChild(trySheet); }
+        if (last) reveal(); else { trySheet = trTry(h); /* 3.243.0 (the owner) the set's own Try again panel, in every Training */ $dock.appendChild(trySheet); }
       }, calm ? 0 : 420);
     }
     /* the tries are over: the right pieces turn and move in by themselves, and the answer shows */
@@ -9601,8 +9646,10 @@ function trMount(root, ch, p) {
       pieces.forEach(function (q) { if (q.at && zones[q.z] === z) drawCells(svg, TRE.placeCells(q.base, { k: q.k, r: q.at.r, c: q.at.c }), bc, 'tr-wl'); });
       drawCells(svg, all, bc, 'tr-wl tr-wo');
       z.el.appendChild(svg);
-      if (own) { sense('correct'); pass(); } else pass();
-      var go = button(own ? 'tr-go' : 'tr-plain', 'Continue', next); $dock.innerHTML = ''; $dock.appendChild(go);
+      if (myGen !== gen) return;
+      if (demo) { demoEnd(); return; }
+      if (own) sense('correct');
+      endDock(own, misses > 0);
     }
     render();
     view.place = function (id, k, zi, r, c) { var pc = piece(id); pc.k = k; if (!fits(pc, k, zones[zi], r, c)) return false; pc.at = { r: r, c: c }; pc.z = zi; render(); return true; };
@@ -9749,6 +9796,15 @@ function fitRetry(it) {
   it.touch = '';
 }
 /* the answer, put in place: the right pieces turn and glide in (the kept ones do not move) */
+/* 3.243.0 (the owner, 14 Dec 2026) a Training level done: the figure goes back to the start and the answer is shown again, step by step */
+ACTIONS['tr-replay'] = function () {
+  var it = S && !S.done ? S.items[S.i] : null, g;
+  if (!it || !it.g || it.g.t !== 'fit' || it.demo || qStage(it) !== 'done') return;
+  g = it.g; it.demo = true; it.replaySeen = true; it.fixed = false; it.touch = '';
+  g.pcs.forEach(function (p) { it.P[p.id] = { k: 0, z: -1, r: 0, c: 0, out: false, lock: false }; });
+  repaint();
+  setTimeout(function () { if (S && !S.done && S.items[S.i] === it && it.demo) fitSteps(it); }, qMotionOff() ? 0 : 420);
+};
 function fitSolve(it) {
   var g = it.g, good = fitGood(it), fixed = {}, sol;
   it.fixed = true; it.touch = '';
@@ -9782,7 +9838,7 @@ function fitPlan(it) {
   return list;
 }
 /* one piece glides from where it was to where it is drawn now, turning the shorter way (transform only) */
-function fitFly(id, a, turns) {
+function fitFly(id, a, turns, ms) {
   var el = elScreens.querySelector('.gm [data-tk="p' + id + '"]'), b, odd = turns % 2 === 1, sc, deg;
   if (!el || !a || !el.animate) return;
   b = zR(el); if (!b.width || !b.height) return;
@@ -9790,21 +9846,22 @@ function fitFly(id, a, turns) {
   el.classList.add('fly');
   try {
     var an = el.animate([{ transform: 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) rotate(' + deg + 'deg) scale(' + sc + ')', transformOrigin: '50% 50%' },
-      { transform: 'none', transformOrigin: '50% 50%' }], { duration: FIT_STEP, easing: EASE.sheet });
+      { transform: 'none', transformOrigin: '50% 50%' }], { duration: ms || FIT_STEP, easing: ms ? 'cubic-bezier(.45,0,.2,1)' : EASE.sheet });
     an.onfinish = an.oncancel = function () { el.classList.remove('fly'); };
   } catch (e) { el.classList.remove('fly'); }
 }
 /* the steps: the first now, each next one when the last has landed; stops if the question is left */
+var FIT_SHOW = 640, FIT_GAP = 360;   /* 3.243.0 (the owner, 14 Dec 2026) the answer shown, as in every Training: each piece glides 640 ms, 360 ms apart */
 function fitSteps(it) {
   var g = it.g, list = fitPlan(it), i = 0;
   it.touch = '';
   function one() {
-    if (!S || S.done || S.items[S.i] !== it || it.fixed || top().s !== 'practice') return;
-    if (i >= list.length) { fitSolve(it); repaint(); return; }
+    if (!S || S.done || S.items[S.i] !== it || it.fixed || top().s !== 'practice') { it.demo = false; return; }
+    if (i >= list.length) { fitSolve(it); it.demo = false; repaint(); return; }
     var m = list[i++], P = it.P[m.id], el = elScreens.querySelector('.gm [data-tk="p' + m.id + '"]'), a = el ? zR(el) : null, k0 = P.k;
     if (m.s) { P.k = m.s.k; P.r = m.s.r; P.c = m.s.c; P.z = g.ans; } else { P.z = -1; P.k = 0; P.out = true; }
-    repaint(); fitFly(m.id, a, (P.k - k0 + 4) % 4);
-    setTimeout(one, FIT_STEP + 60);
+    repaint(); fitFly(m.id, a, (P.k - k0 + 4) % 4, FIT_SHOW);
+    setTimeout(one, qMotionOff() ? 0 : FIT_SHOW + FIT_GAP);
   }
   one();
 }
@@ -9843,7 +9900,7 @@ function fitPieceHtml(it, id, s, cls, at, dis, lab) {
 }
 function fitHtml(it, stage, fresh) {
   var g = it.g, ask = stage === 'ask' || stage === 'ask2', latest = it.retry ? it.pick2 : it.pick, ok = !ask && latest === it.q.a,
-    won = ok || (!ask && it.fixed), good = stage === 'miss' || (!ask && !won) ? fitGood(it) : null, h, bc, tc;
+    won = !it.demo && (ok || (!ask && it.fixed)), good = !it.demo && (stage === 'miss' || (!ask && !won)) ? fitGood(it) : null, h, bc, tc;
   fitSize(it); bc = g.bc; tc = g.tc;
   h = '<div class="gm gm-fit' + (g.join ? ' join' : '') + (ask ? '' : ' over') + '"><div class="gf-zones' + (g.join ? ' four' : '') + '">';
   g.zones.forEach(function (Z, z) {
@@ -10117,8 +10174,10 @@ var TRM = { mtiles: 1, mopts: 1, cnum: 1, fbuild: 1, fopts: 1 };
 function trmLevel(c, l) {
   var $stage = c.stage, $dock = c.dock, h = c.h, calm = c.calm, cw = c.contentW(), NS = 'http://www.w3.org/2000/svg';
   var misses = 0, done = false, trySheet = null, chosen = null;
+  var myGen = c.gen(), skipped = false;
+  c.setDemo(function () { if (!done) { foldTry(); finish(false); } });   // 3.242.0 the answer shown again, from the start
   /* the quiz's own bottom: Skip, and Check that wakes once there is an answer to check */
-  var bar = h('div', 'trm-bar'), skip = c.button('btn-line trm-skip', 'Skip', function () { if (!done) { foldTry(); finish(false); } }),
+  var bar = h('div', 'trm-bar'), skip = c.button('btn-line trm-skip', 'Skip', function () { if (!done) { foldTry(); skipped = true; finish(false); } }),
     chk = c.button('btn-primary btn-check', 'Check', function () { check(); });
   chk.disabled = true; bar.appendChild(skip); bar.appendChild(chk); $dock.appendChild(bar);
   function foldTry() { if (trySheet && trySheet.parentNode) trySheet.parentNode.removeChild(trySheet); trySheet = null; }
@@ -10135,16 +10194,17 @@ function trmLevel(c, l) {
     misses++; c.sense('wrong'); chk.disabled = true;
     G.wrong(r, function () {
       if (misses >= 2) { finish(false); return; }
-      trySheet = h('div', 'tr-sheet try', '<div class="tr-sh-t">Try again</div>'); $dock.appendChild(trySheet);
+      trySheet = trTry(h); /* 3.243.0 (the owner) the set's own Try again panel, in every Training */ $dock.appendChild(trySheet);
     });
   }
   function finish(own) {
     done = true; chk.disabled = true; bar.style.visibility = 'hidden';
     function end() {
+      if (c.gen() !== myGen) return;
       G.green();
+      if (c.demo()) { c.demoEnd(); return; }
       if (own) c.sense('correct');
-      c.pass(!!own);
-      var go = c.button(own ? 'tr-go' : 'tr-plain', 'Continue', c.next); $dock.innerHTML = ''; $dock.appendChild(go);
+      c.end(!!own, misses > 0, skipped);
     }
     if (own) end(); else G.show(end);
   }
@@ -10220,21 +10280,36 @@ function trmLevel(c, l) {
       try { if (area.setPointerCapture && ev.pointerId !== undefined) area.setPointerCapture(ev.pointerId); } catch (e) {}
       /* 3.235.0 (the owner) the piece is taken in hand at the press, not after the thumb has moved: it starts to rise at once. If the
          thumb lets go without moving, it goes back and the touch is a tap */
-      var el = out(it);
-      if (el && el._grab) el._grab(ev, true);
+      /* 3.242.0 (the owner, 14 Dec 2026): a tap only turns the piece where it stands, with no lift and no drop. The piece is taken in
+         hand once the thumb moves (6 px) or stays down (160 ms); then it rises and follows as before */
+      var last = ev, t, gone = false;
+      function take() {
+        if (gone) return; gone = true; stop();
+        var el = out(it);
+        if (el && el._grab) el._grab(last, true);
+      }
+      function mv(e) { last = e; if (Math.abs(e.clientX - x0) + Math.abs(e.clientY - y0) > 6) take(); }
+      function upp() { if (gone) return; gone = true; stop(); if (tap) tap(it); }
+      function stop() { clearTimeout(t); area.removeEventListener('pointermove', mv); area.removeEventListener('pointerup', upp); area.removeEventListener('pointercancel', upp); }
+      area.addEventListener('pointermove', mv); area.addEventListener('pointerup', upp); area.addEventListener('pointercancel', upp);
+      t = setTimeout(take, 160);
     });
   }
   function inside(r, x, y, pad) { return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad; }
   /* a piece that moves by itself (the answer shown) */
   function glide(make, from, to, after) {
     if (calm || !from) { after(); return; }
-    var rr = c.root.getBoundingClientRect(), f = make(), fw, fh; f.classList.add('trm-float'); f.classList.add('glide');
+    var rr = c.root.getBoundingClientRect(), f = make(), fw, fh; f.classList.add('trm-float');
     f.style.transform = 'translate(' + (from.left - rr.left) + 'px,' + (from.top - rr.top) + 'px)'; c.root.appendChild(f);
     fw = f.offsetWidth; fh = f.offsetHeight;
+    /* 3.241.0 (the owner, 14 Dec 2026) to.grow: the piece is drawn at the size it lands at and starts scaled down to the size it left,
+       so it grows evenly on the way and is sharp when it lands, with no jump in size at the end */
+    if (to.grow && from.width) { f.style.transformOrigin = '50% 50%'; f.style.transform = 'translate(' + (from.left + from.width / 2 - rr.left - fw / 2) + 'px,' + (from.top + from.height / 2 - rr.top - fh / 2) + 'px) scale(' + from.width / fw + ')'; f.offsetWidth; }
+    f.offsetWidth; f.classList.add('glide');
     /* 3.232.0 (the owner) a target given by its centre and size: the piece lands exactly as it is drawn there, in one move */
-    if (to.cx !== undefined) { f.style.transformOrigin = '50% 50%'; f.style.transform = 'translate(' + (to.cx - rr.left - fw / 2) + 'px,' + (to.cy - rr.top - fh / 2) + 'px) scale(' + to.s + ')'; }
+    if (to.cx !== undefined) { f.style.transformOrigin = '50% 50%'; f.style.transform = 'translate(' + (to.cx - rr.left - fw / 2) + 'px,' + (to.cy - rr.top - fh / 2) + 'px) scale(' + (to.w ? to.w / fw : to.s || 1) + ')'; }   // 3.241.0 to.w: it grows to the width it is drawn at there, on the way
     else f.style.transform = 'translate(' + (to.left - rr.left) + 'px,' + (to.top - rr.top) + 'px)';
-    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); after(); }, 520);
+    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); after(); }, 700);
   }
   function later(fn) { setTimeout(fn, calm ? 0 : 420); }
 
@@ -10275,10 +10350,10 @@ function trmLevel(c, l) {
         });
       },
       show: function (after) {
-        var from = homes[l.ans].getBoundingClientRect();
+        var pc = homes[l.ans].querySelector('.trm-pc'), from = (pc || homes[l.ans]).getBoundingClientRect(), to = target();   // 3.241.0 from the piece itself
         if (at >= 0 && at !== l.ans) { var k = at; at = -1; draw(k); }
         show(-1); homes[l.ans].innerHTML = ''; at = l.ans;
-        glide(function () { return make(l.ans, 'trm-pc'); }, from, target(), function () { show(l.ans, ''); after(); });
+        glide(function () { return make(l.ans, 'trm-pc', to.sc); }, from, to, function () { show(l.ans, ''); after(); });
       },
       green: function () { show(l.ans, 'won'); fig.classList.add('won'); }
     };
@@ -10368,7 +10443,7 @@ function trmLevel(c, l) {
     var water = !!l.water, n = l.word.length, s = letterSize(n, water), os = Math.min(s, Math.floor((cw - 24) / (2 * n))), M = mirrorFig(s);
     pick(M.fig, function (k, cls) { var o = l.opts[k]; return word(o.t, o.f, os, cls); },
       function (k, cls) { M.zone.innerHTML = ''; if (k >= 0) M.zone.appendChild(word(l.opts[k].t, l.opts[k].f, s, 'trm-pc in' + (cls ? ' ' + cls : ''))); },
-      function () { return M.zone.getBoundingClientRect(); }, os * 1.3);
+      function () { var r = M.zone.getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width, grow: true }; }, os * 1.3);
   }
 
   /* =================== आकृतियों की गिनती =================== */
@@ -10521,7 +10596,7 @@ function trmLevel(c, l) {
         /* 3.238.0 (the owner, 14 Dec 2026): the answer is shown step by step, with a pause between steps, so it can be followed.
            First each wrong part changes where it lies, one at a time: a mark fills or empties, an arrow turns 45° at a time.
            Then the parts go to their places one at a time, and only then is the figure green */
-        var wrongs = pieces.filter(function (p) { return !right(p); }), steps = [], i = 0, GAP = calm ? 0 : 650, TURN = calm ? 0 : 320;
+        var wrongs = pieces.filter(function (p) { return !right(p); }), steps = [], i = 0, GAP = calm ? 0 : 650, TURN = calm ? 0 : 520;
         wrongs.forEach(function (p) { p.at = null; p.st = ''; }); render(); inBox();
         if (!wrongs.length) { cb(); return; }
         wrongs.forEach(function (p) {
@@ -10536,13 +10611,13 @@ function trmLevel(c, l) {
           if (i >= steps.length) { cb(); return; }
           var st = steps[i++], p = st.p, from;
           if (st.turn) {
-            p.cur.a = TRM_FFE.mod(p.cur.a + st.turn, 360); render({ id: p.id, c: st.turn > 0 ? 'turn' : 'turn back' });
+            p.cur.a = TRM_FFE.mod(p.cur.a + st.turn, 360); render({ id: p.id, c: st.turn > 0 ? 'turn slow' : 'turn back slow' });
             setTimeout(next, steps[i] && steps[i].p === p && steps[i].turn ? TURN : GAP); return;
           }
           if (st.fill) { p.cur.f = p.goal.f; render({ id: p.id, c: 'fill' }); setTimeout(next, GAP); return; }
           from = home(p).getBoundingClientRect(); p.cur = JSON.parse(JSON.stringify(p.goal)); home(p).innerHTML = '';
           glide(function () { return elEl(p.goal, ps, 'trm-pc'); }, from, spot(p.goal),
-            function () { p.at = JSON.parse(JSON.stringify(p.goal)); inBox(); setTimeout(next, calm ? 0 : 200); });
+            function () { p.at = JSON.parse(JSON.stringify(p.goal)); inBox(); setTimeout(next, calm ? 0 : 360); });
         }
         next();
       },
@@ -10587,7 +10662,7 @@ function trmLevel(c, l) {
       /* 3.237.0 (the owner) an option put in the figure fills it softly, not at once */
       var b = Q.big.firstChild; if (k >= 0 && cls === 'sel' && !calm && b && b.animate) b.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.4,0,.2,1)' });
     },
-      function () { var r = Q.big.getBoundingClientRect(); return { left: r.left + (Q.T - os) / 2, top: r.top + (Q.T - os) / 2 }; }, os);
+      function () { var r = Q.big.getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, sc: Q.T / os, grow: true }; }, os);   // 3.241.0 (the owner) it grows to the figure's size as it goes, not at once on landing
   }
 
   ({ mtiles: mtiles, mopts: mopts, cnum: cnum, fbuild: fbuild, fopts: fopts })[l.kind]();
@@ -10856,6 +10931,7 @@ SCREENS.practice = function () {
       '<span class="opt-txt">' + figHtml(q.o[orig]) + '</span></button>';
   });
   html += '</div>';
+  if (sel >= 0) html = optsHeld(html, S.selIn === sel);   // 3.240.0 the chosen one stands out (the owner, 14 Dec 2026)
   }
   if (ask) {                                          /* choose first, then check: a slip of the finger is not an answer yet */
     html += '<div class="q-dock"><button type="button" class="btn q-skip" data-act="skip">Skip</button>' +
@@ -10865,7 +10941,8 @@ SCREENS.practice = function () {
     /* the result sheet (3.12.0; 3.32.0 one height in every state, so nothing on the page moves when it comes; the way to the
        answer is one tap away, "Why?", once the answer is shown) */
     html += '<div class="q-dock res' + (stage === 'done' && it.why ? ' why' : '') + '">' + (fresh ? '<div class="q-ghost" aria-hidden="true"><span class="btn q-skip">Skip</span><span class="btn btn-check">Check</span></div>' : '') + '<div class="q-result ' + (ok ? 'ok' : 'bad') + (stage === 'miss' ? ' try' : '') + (it.why ? ' open' : '') + (fresh ? ' fresh' : '') +
-      '" id="fb" role="status"><div class="qr-head"><span class="fb-title">' + (ok ? 'Correct!' : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
+      '" id="fb" role="status"><div class="qr-head"><span class="fb-title">' + (ok ? (S.train ? (it.retry || S.trAll0 ? 'Well done!' : 'Nice!') : 'Correct!') : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
+      (stage === 'done' && S.train && it.g && it.g.t === 'fit' ? '<button type="button" class="qr-why tr-replay' + (it.replaySeen ? '' : ' hint') + '" data-act="tr-replay" aria-label="See the answer again, step by step"' + (it.demo ? ' disabled' : '') + '><span class="qr-q">' + li('replay', 18) + '</span></button>' : '') +   // 3.243.0 (the owner) every Training
       (stage === 'done' && !S.train ? '<button type="button" class="qr-why' + (it.why || it.whySeen ? '' : ' hint') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (it.why ? 'true' : 'false') + '"><span class="qr-q">?</span></button>' : '') +   // 3.62.0 (the owner) a ? right by the result's word
       (ok && it.pick === q.a && it.xp ? '<span class="fb-xp num"><span class="xp-p">+</span>' + it.xp + ' XP</span>' : '') + '<span class="qr-sp"></span>' +
       (S.train || S.learn ? '' : '<button type="button" class="qr-flag" data-act="report" aria-label="Report a problem with this question">' + li('flag') + '</button>') + '</div>' +
@@ -11119,7 +11196,7 @@ function peekHtml(k) {
   }
   /* 3.73.0 (the owner) the reason is not opened by itself: the ? waits by the result's word, as on the open question */
   html += '<div class="q-dock res' + (open ? ' why' : '') + '"><div class="q-result ' + (ok ? 'ok' : 'bad') + (open ? ' open' : '') + '" role="status"><div class="qr-head"><span class="fb-title">' +
-    (ok ? 'Correct!' : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
+    (ok ? (S.train ? (it.retry || S.trAll0 ? 'Well done!' : 'Nice!') : 'Correct!') : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
     (S.train ? '' : '<button type="button" class="qr-why' + (hint ? ' hint' : '') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (open ? 'true' : 'false') + '"><span class="qr-q">?</span></button>') + '<span class="qr-sp"></span></div>' +
     (S.train ? '' : '<div class="qr-text"><div class="qr-in">' + figHtml(explainOf(q), true) + '</div></div>') +
     '<button type="button" class="btn qr-go plain" data-act="q-peek-back">' + qBackTo() + '</button></div></div>';
@@ -11735,6 +11812,10 @@ function startPaper(id, resume) {
   if (paperLeft() <= 0) submitPaper(true);       // its time ran out while it was away
 }
 /* the options as drawn: four drawings or four short answers sit 2 x 2, anything longer one under the other */
+function optsHeld(html, fresh) {                  /* 3.240.0 (the owner, 14 Dec 2026): once an option is chosen, the others step back, as a piece in hand does in Training */
+  var k = html.lastIndexOf('<div class="opts');
+  return html.slice(0, k) + '<div class="opts held-o' + (fresh ? ' held-in' : '') + html.slice(k + 16);
+}
 function optsClass(q) {
   if (q.o.every(function (o) { return /^\[\[[a-z0-9]+:[^\[\]]*\]\]$/.test(o); })) return 'opts grid';
   if (q.o.length === 4 && q.o.every(function (o) { return o.indexOf('[[') < 0 && o.indexOf('<') < 0 && o.length <= 8; })) return 'opts grid short';
@@ -11758,6 +11839,7 @@ function paperHtml() {
       '<span class="opt-txt">' + figHtml(q.o[orig]) + '</span></button>';
   });
   html += '</div>';
+  if (chosen) html = optsHeld(html, S.selIn === it.sel);
   if (S.pEnd) {
     miss = n - paperDone();
     html += '<div class="q-dock res"><div class="q-result p-end' + (S.pEndIn ? ' fresh' : '') + '" role="status"><div class="qr-head"><span class="fb-title">' +
