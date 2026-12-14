@@ -1610,6 +1610,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 @keyframes q-show{from{border-color:var(--edge);background-color:var(--surface);color:var(--ink)}}
 .qz .opt-btn.ok-in .opt-mk,.qz .opt-btn.ok-show .opt-mk,.qz .opt-btn.shake .opt-mk,.qz .opt-btn.fade .opt-mk{animation:q-mk-in var(--t-fade) var(--ease-std) var(--q-mark) backwards}   /* 3.55.0 Brilliant's (the owner, his recording): the ✓ or ✗ is there at once, its disc fades in round it; nothing grows */
 @keyframes q-mk-in{from{background-color:transparent}}
+.qz .opt-btn.ok-in .opt-mk path{stroke-dasharray:23;animation:q-tick 140ms linear calc(var(--q-mark) + var(--t-fade)) both}@keyframes q-tick{from{stroke-dashoffset:23}to{stroke-dashoffset:0}}.calm .qz .opt-btn.ok-in .opt-mk path{animation:none}@media (prefers-reduced-motion:reduce){.qz .opt-btn.ok-in .opt-mk path{animation:none}}   /* 3.260.0 (the owner, 14 Dec 2026) the disc, the border and its shadow fade in together; then the ✓ writes itself, the short stroke down, then the long one up, in 140 ms */
 .qz .opt-btn.dim{opacity:.4}
 .qz .opt-btn.dim-in{animation:q-dim var(--t-fade) var(--ease-std) var(--q-dim) backwards}
 @keyframes q-dim{from{opacity:1}}
@@ -6204,7 +6205,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.259.0',
+  VERSION: '3.260.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9468,6 +9469,57 @@ function trMount(root, ch, p) {
   function pass(own) { seen[cur] = own === false ? 0 : 1; if (!user.flags[trKey(ch, cur)]) { user.flags[trKey(ch, cur)] = 1; save(); } dots(cur); }
   function next() { if (cur + 1 >= LV.length) finish(); else play(cur + 1); }
   function play(i) { cur = i; p.lv = i; gen++; demo = false; demoFn = null; clear(); dots(i); view = null; level(LV[i]); }
+  /* 3.260.0 (the owner, 14 Dec 2026): as in a set, a sideways swipe takes you to the level before or after (those its dots reach);
+     a press on a piece is the piece's (it drags), so the swipe starts only off the pieces. The same give and the same entry as a set's */
+  function reach(i) { return i >= 0 && i < LV.length && (i === 0 || trDone(user, ch, i - 1) || trDone(user, ch, i)); }
+  var tsw = null;
+  $stage.style.touchAction = 'pan-y';
+  root.addEventListener('pointerdown', function (ev) {
+    var t = ev.target;
+    if (ev.defaultPrevented || demo || (ev.pointerType === 'mouse' && ev.button !== 0) || !t || !t.closest || !$stage.contains(t)) return;
+    tswOff(); tsw = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: Date.now(), dx: 0, on: false, g: gen };
+    window.addEventListener('pointermove', tswMove, { capture: true, passive: false }); window.addEventListener('pointerup', tswUp, true); window.addEventListener('pointercancel', tswUp, true);
+  });
+  function tswMove(ev) {
+    var d = tsw, dx, dy, k, g;
+    if (!d || ev.pointerId !== d.id) return;
+    if (!document.body.contains(root)) { tswOff(); return; }
+    if (d.g !== gen) { tswOff(); return; }
+    dx = ev.clientX - d.x0; dy = ev.clientY - d.y0;
+    if (!d.on) {
+      if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      if (Math.abs(dy) >= Math.abs(dx)) { tswOff(); return; }
+      d.on = true;
+    }
+    if (ev.cancelable) ev.preventDefault();
+    d.dx = zP(dx); k = cur + (dx < 0 ? 1 : -1);
+    g = reach(k) ? d.dx : d.dx * 0.25;
+    if (calmMotion()) return;
+    $stage.style.transition = 'none'; $stage.style.transform = 'translateX(' + g + 'px)';
+  }
+  function tswOff() { tsw = null; window.removeEventListener('pointermove', tswMove, true); window.removeEventListener('pointerup', tswUp, true); window.removeEventListener('pointercancel', tswUp, true); }
+  function tswUp(ev) {
+    var d = tsw, w, dir, k, fast, calm2 = calmMotion();
+    if (!d || ev.pointerId !== d.id) return;
+    tswOff();
+    if (!d.on) return;
+    swEnd = Date.now();
+    w = root.clientWidth || 360; dir = d.dx < 0 ? 1 : -1; k = cur + dir;
+    fast = Math.abs(d.dx) > 32 && Math.abs(d.dx) / Math.max(1, Date.now() - d.t0) > 0.5;
+    if (d.g !== gen || !reach(k) || (Math.abs(d.dx) < w * 0.22 && !fast)) {
+      $stage.style.transition = calm2 ? 'none' : 'transform var(--t-sheet) var(--ease-sheet)'; $stage.style.transform = '';
+      return;
+    }
+    feel('tap');
+    $stage.style.transition = 'none'; $stage.style.transform = '';
+    play(k);
+    if (calm2) return;
+    $stage.style.opacity = '0'; $stage.style.transform = 'translateX(' + (dir * w * 0.3) + 'px)';
+    void $stage.offsetWidth;
+    $stage.style.transition = 'transform var(--t-sheet) var(--ease-sheet),opacity var(--t-sheet) var(--ease-sheet)';
+    $stage.style.opacity = ''; $stage.style.transform = '';
+  }
+
   /* 3.242.0 (the owner, 14 Dec 2026) solved by hand: the result panel as a set's, its word Nice! (at the first go) or Well done! (after
      Try again, or a level done before), no XP in Training; in the ?'s place a green round button with a circular arrow, moving as the ?
      does. A tap on it takes the figure back to the start and shows the answer again, step by step. Shown by itself: Continue only */
@@ -9676,13 +9728,13 @@ function trMount(root, ch, p) {
     }
     /* it does not fit: yellow where it was let go, then back to its place as it was at the start, dimmed */
     function miss(pc, fl) {
-      misses++; sense('wrong');
+      misses++; sense('wrong'); var c0 = gen;
       var last = misses >= 2;
       pc.k = 0; pc.at = null; pc.z = -1; pc.st = 'tried';
       if (fl) { fl.className = 'tr-pc float bad'; setTimeout(function () { if (fl.parentNode) fl.parentNode.removeChild(fl); }, calm ? 0 : 420); }
       setTimeout(function () {
         var a = {}; a[pc.id] = 'back'; render(a);
-        if (last) reveal(); else { trySheet = trTry(h); /* 3.243.0 (the owner) the set's own Try again panel, in every Training */ $dock.appendChild(trySheet); }
+        if (last) setTimeout(function () { if (c0 === gen) reveal(); }, calm ? 0 : TR_SHOW_WAIT); else { trySheet = trTry(h); /* 3.243.0 (the owner) the set's own Try again panel, in every Training */ $dock.appendChild(trySheet); }
       }, calm ? 0 : 420);
     }
     /* the tries are over: the right pieces turn and move in by themselves, and the answer shows */
@@ -9712,7 +9764,8 @@ function trMount(root, ch, p) {
     function check() {
       var z = null; zones.forEach(function (o) { if (full(o)) z = o; });
       if (!z || done) return;
-      done = true; chk.hidden = true; render(); win(true);
+      done = true; var g0 = gen;
+      setTimeout(function () { if (g0 === gen) { chk.hidden = true; render(); win(true); } }, calm ? 0 : CHECK_OK_WAIT);   /* 3.260.0 (the owner) a moment's suspense after Check */
     }
     /* the whole figure green, with the option panel's shadow; Continue */
     function win(own) {
@@ -10283,6 +10336,7 @@ TRAIN.mi = { levels: [{"kind":"mtiles","word":"F"},{"kind":"mtiles","word":"PEN"
 TRAIN.cf = { levels: [{"kind":"cnum","shape":"tri","W":200,"H":180,"segs":[[10,170,100,10],[10,170,190,170],[100,10,190,170],[100,10,100,170]],"opts":[3,2,4,5],"ans":0},{"kind":"cnum","shape":"tri","W":200,"H":180,"segs":[[10,170,100,10],[10,170,190,170],[100,10,190,170],[100,10,70,170],[100,10,130,170]],"opts":[5,6,4,7],"ans":1},{"kind":"cnum","shape":"tri","W":200,"H":180,"segs":[[10,170,100,10],[10,170,190,170],[100,10,190,170],[100,10,55,170],[100,10,100,170],[100,10,145,170]],"opts":[9,10,8,12],"ans":1,"series":[{"segs":[[10,170,100,10],[10,170,190,170],[100,10,190,170],[100,10,100,170]],"n":3},{"segs":[[10,170,100,10],[10,170,190,170],[100,10,190,170],[100,10,70,170],[100,10,130,170]],"n":6}]},{"kind":"cnum","shape":"tri","W":200,"H":200,"segs":[[20,20,180,20],[180,20,180,180],[20,180,180,180],[20,20,20,180],[20,20,180,180],[180,20,20,180]],"opts":[6,8,4,10],"ans":1},{"kind":"cnum","shape":"sq","W":200,"H":200,"segs":[[25,25,25,175],[75,25,75,175],[125,25,125,175],[175,25,175,175],[25,25,175,25],[25,75,175,75],[25,125,175,125],[25,175,175,175]],"opts":[9,13,14,10],"ans":2},{"kind":"cnum","shape":"rect","W":240,"H":80,"segs":[[10,15,10,70],[65,15,65,70],[120,15,120,70],[175,15,175,70],[230,15,230,70],[10,15,230,15],[10,70,230,70]],"opts":[4,8,10,12],"ans":2},{"kind":"cnum","shape":"rect","W":220,"H":160,"segs":[[20,20,20,140],[80,20,80,140],[140,20,140,140],[200,20,200,140],[20,20,200,20],[20,80,200,80],[20,140,200,140]],"opts":[12,18,16,22],"ans":1},{"kind":"cnum","shape":"tri","W":200,"H":180,"segs":[[10,170,100,10],[10,170,190,170],[100,10,190,170],[100,10,70,170],[100,10,130,170],[55,90,145,90]],"opts":[9,10,12,14],"ans":2},{"kind":"cnum","shape":"tri","W":200,"H":180,"segs":[[10,170,100,10],[10,170,190,170],[100,10,190,170],[100,10,55,170],[100,10,100,170],[100,10,145,170],[40,116.67,160,116.67],[70,63.33,130,63.33]],"opts":[26,30,20,34],"ans":1},{"kind":"cnum","shape":"tri","W":200,"H":200,"segs":[[20,20,180,20],[180,20,180,180],[20,180,180,180],[20,20,20,180],[20,20,180,180],[180,20,20,180],[100,20,100,180],[20,100,180,100],[100,20,180,100],[180,100,100,180],[100,180,20,100],[20,100,100,20]],"opts":[40,36,44,48],"ans":2}] };
 TRAIN.fs = { levels: [{"kind":"fbuild","mode":"series","boxes":[[{"k":"arrow","a":0}],[{"k":"arrow","a":90}],[{"k":"arrow","a":180}]],"answer":[{"k":"arrow","a":270}],"from":[{"k":"arrow","a":180}]},{"kind":"fbuild","mode":"series","boxes":[[{"k":"dot","f":1,"p":0}],[{"k":"dot","f":1,"p":1}],[{"k":"dot","f":1,"p":2}],[{"k":"dot","f":1,"p":3}]],"answer":[{"k":"dot","f":1,"p":4}],"from":[{"k":"dot","f":1,"p":3}]},{"kind":"fopts","mode":"series","boxes":[[{"k":"arrow","a":0}],[{"k":"arrow","a":45}],[{"k":"arrow","a":90}],[{"k":"arrow","a":135}]],"answer":[{"k":"arrow","a":180}],"from":[{"k":"arrow","a":135}],"opts":[[{"k":"arrow","a":135}],[{"k":"arrow","a":180}],[{"k":"arrow","a":225}],[{"k":"arrow","a":0}]],"ans":1},{"kind":"fbuild","mode":"series","boxes":[[{"k":"arrow","a":90},{"k":"dot","f":1,"p":0}],[{"k":"arrow","a":0},{"k":"dot","f":1,"p":2}],[{"k":"arrow","a":270},{"k":"dot","f":1,"p":4}],[{"k":"arrow","a":180},{"k":"dot","f":1,"p":6}]],"answer":[{"k":"arrow","a":90},{"k":"dot","f":1,"p":0}],"from":[{"k":"arrow","a":180},{"k":"dot","f":1,"p":6}]},{"kind":"fopts","mode":"series","boxes":[[{"k":"dot","f":1,"p":1}],[{"k":"dot","f":1,"p":6}],[{"k":"dot","f":1,"p":3}],[{"k":"dot","f":1,"p":0}]],"answer":[{"k":"dot","f":1,"p":5}],"from":[{"k":"dot","f":1,"p":0}],"opts":[[{"k":"dot","f":1,"p":3}],[{"k":"dot","f":1,"p":4}],[{"k":"dot","f":1,"p":5}],[{"k":"dot","f":1,"p":7}]],"ans":2},{"kind":"fbuild","mode":"series","boxes":[[{"k":"arrow","a":135},{"k":"circle","f":0,"p":2}],[{"k":"arrow","a":270},{"k":"circle","f":0,"p":4}],[{"k":"arrow","a":45},{"k":"circle","f":0,"p":6}]],"answer":[{"k":"arrow","a":180},{"k":"circle","f":0,"p":0}],"from":[{"k":"arrow","a":45},{"k":"circle","f":0,"p":6}]},{"kind":"fopts","mode":"series","boxes":[[{"k":"arrow","a":0}],[{"k":"arrow","a":90}],[{"k":"arrow","a":315}],[{"k":"arrow","a":45}]],"answer":[{"k":"arrow","a":270}],"from":[{"k":"arrow","a":45}],"opts":[[{"k":"arrow","a":135}],[{"k":"arrow","a":225}],[{"k":"arrow","a":315}],[{"k":"arrow","a":270}]],"ans":3},{"kind":"fbuild","mode":"series","boxes":[[{"k":"arrow","a":0},{"k":"dot","f":1,"p":0},{"k":"circle","f":0,"p":5}],[{"k":"arrow","a":45},{"k":"dot","f":1,"p":1},{"k":"circle","f":0,"p":3}],[{"k":"arrow","a":90},{"k":"dot","f":1,"p":2},{"k":"circle","f":0,"p":1}],[{"k":"arrow","a":135},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":7}]],"answer":[{"k":"arrow","a":180},{"k":"dot","f":1,"p":4},{"k":"circle","f":0,"p":5}],"from":[{"k":"arrow","a":135},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":7}]},{"kind":"fopts","mode":"series","boxes":[[{"k":"arrow","a":0},{"k":"dot","f":1,"p":0}],[{"k":"arrow","a":90},{"k":"dot","f":1,"p":3}],[{"k":"arrow","a":180},{"k":"dot","f":1,"p":6}],[{"k":"arrow","a":270},{"k":"dot","f":1,"p":1}]],"answer":[{"k":"arrow","a":0},{"k":"dot","f":1,"p":4}],"from":[{"k":"arrow","a":270},{"k":"dot","f":1,"p":1}],"opts":[[{"k":"arrow","a":0},{"k":"dot","f":1,"p":3}],[{"k":"arrow","a":0},{"k":"dot","f":1,"p":4}],[{"k":"arrow","a":90},{"k":"dot","f":1,"p":4}],[{"k":"arrow","a":270},{"k":"dot","f":1,"p":4}]],"ans":1},{"kind":"fopts","mode":"series","boxes":[[{"k":"arrow","a":0},{"k":"dot","f":1,"p":2},{"k":"square","f":0,"p":4}],[{"k":"arrow","a":45},{"k":"dot","f":1,"p":0},{"k":"square","f":0,"p":7}],[{"k":"arrow","a":135},{"k":"dot","f":1,"p":6},{"k":"square","f":0,"p":2}],[{"k":"arrow","a":180},{"k":"dot","f":1,"p":4},{"k":"square","f":0,"p":5}]],"answer":[{"k":"arrow","a":270},{"k":"dot","f":1,"p":2},{"k":"square","f":0,"p":0}],"from":[{"k":"arrow","a":180},{"k":"dot","f":1,"p":4},{"k":"square","f":0,"p":5}],"opts":[[{"k":"arrow","a":225},{"k":"dot","f":1,"p":2},{"k":"square","f":0,"p":0}],[{"k":"arrow","a":270},{"k":"dot","f":1,"p":2},{"k":"square","f":0,"p":7}],[{"k":"arrow","a":270},{"k":"dot","f":1,"p":4},{"k":"square","f":0,"p":0}],[{"k":"arrow","a":270},{"k":"dot","f":1,"p":2},{"k":"square","f":0,"p":0}]],"ans":3}] };
 TRAIN.fa = { levels: [{"kind":"fbuild","mode":"analogy","boxes":[[{"k":"arrow","a":0}],[{"k":"arrow","a":90}],[{"k":"arrow","a":270}]],"answer":[{"k":"arrow","a":0}],"from":[{"k":"arrow","a":270}]},{"kind":"fbuild","mode":"analogy","boxes":[[{"k":"square","f":1,"p":0}],[{"k":"square","f":1,"p":4}],[{"k":"dot","f":1,"p":1}]],"answer":[{"k":"dot","f":1,"p":5}],"from":[{"k":"dot","f":1,"p":1}]},{"kind":"fbuild","mode":"analogy","boxes":[[{"k":"circle","f":1,"p":0},{"k":"square","f":0,"p":4}],[{"k":"circle","f":0,"p":0},{"k":"square","f":1,"p":4}],[{"k":"tri","f":1,"p":2},{"k":"circle","f":0,"p":6}]],"answer":[{"k":"tri","f":0,"p":2},{"k":"circle","f":1,"p":6}],"from":[{"k":"tri","f":1,"p":2},{"k":"circle","f":0,"p":6}]},{"kind":"fopts","mode":"analogy","boxes":[[{"k":"arrow","a":0}],[{"k":"arrow","a":135}],[{"k":"arrow","a":90}]],"answer":[{"k":"arrow","a":225}],"from":[{"k":"arrow","a":90}],"opts":[[{"k":"arrow","a":180}],[{"k":"arrow","a":225}],[{"k":"arrow","a":270}],[{"k":"arrow","a":315}]],"ans":1},{"kind":"fbuild","mode":"analogy","boxes":[[{"k":"arrow","a":90},{"k":"square","f":1,"p":0}],[{"k":"arrow","a":0},{"k":"square","f":1,"p":2}],[{"k":"arrow","a":180},{"k":"square","f":1,"p":5}]],"answer":[{"k":"arrow","a":90},{"k":"square","f":1,"p":7}],"from":[{"k":"arrow","a":180},{"k":"square","f":1,"p":5}]},{"kind":"fopts","mode":"analogy","boxes":[[{"k":"circle","f":1,"p":1},{"k":"square","f":0,"p":3}],[{"k":"circle","f":0,"p":5},{"k":"square","f":1,"p":7}],[{"k":"tri","f":1,"p":0},{"k":"circle","f":0,"p":2}]],"answer":[{"k":"tri","f":0,"p":4},{"k":"circle","f":1,"p":6}],"from":[{"k":"tri","f":1,"p":0},{"k":"circle","f":0,"p":2}],"opts":[[{"k":"tri","f":1,"p":4},{"k":"circle","f":0,"p":6}],[{"k":"tri","f":0,"p":4},{"k":"circle","f":1,"p":6}],[{"k":"tri","f":0,"p":0},{"k":"circle","f":1,"p":2}],[{"k":"tri","f":0,"p":2},{"k":"circle","f":1,"p":4}]],"ans":1},{"kind":"fbuild","mode":"analogy","boxes":[[{"k":"arrow","a":315},{"k":"dot","f":1,"p":7},{"k":"circle","f":0,"p":3}],[{"k":"arrow","a":0},{"k":"dot","f":1,"p":0},{"k":"circle","f":0,"p":1}],[{"k":"arrow","a":90},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":7}]],"answer":[{"k":"arrow","a":135},{"k":"dot","f":1,"p":4},{"k":"circle","f":0,"p":5}],"from":[{"k":"arrow","a":90},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":7}]},{"kind":"fopts","mode":"analogy","boxes":[[{"k":"arrow","a":0},{"k":"square","f":1,"p":0},{"k":"tri","f":0,"p":4}],[{"k":"arrow","a":90},{"k":"square","f":0,"p":0},{"k":"tri","f":1,"p":4}],[{"k":"arrow","a":225},{"k":"circle","f":1,"p":2},{"k":"square","f":0,"p":6}]],"answer":[{"k":"arrow","a":315},{"k":"circle","f":0,"p":2},{"k":"square","f":1,"p":6}],"from":[{"k":"arrow","a":225},{"k":"circle","f":1,"p":2},{"k":"square","f":0,"p":6}],"opts":[[{"k":"arrow","a":315},{"k":"circle","f":0,"p":2},{"k":"square","f":1,"p":6}],[{"k":"arrow","a":135},{"k":"circle","f":0,"p":2},{"k":"square","f":1,"p":6}],[{"k":"arrow","a":315},{"k":"circle","f":1,"p":2},{"k":"square","f":0,"p":6}],[{"k":"arrow","a":315},{"k":"circle","f":1,"p":2},{"k":"square","f":1,"p":6}]],"ans":0},{"kind":"fopts","mode":"analogy","boxes":[[{"k":"arrow","a":0},{"k":"dot","f":1,"p":0},{"k":"tri","f":0,"p":5}],[{"k":"arrow","a":225},{"k":"dot","f":1,"p":3},{"k":"tri","f":0,"p":0}],[{"k":"arrow","a":90},{"k":"dot","f":1,"p":6},{"k":"tri","f":0,"p":2}]],"answer":[{"k":"arrow","a":315},{"k":"dot","f":1,"p":1},{"k":"tri","f":0,"p":5}],"from":[{"k":"arrow","a":90},{"k":"dot","f":1,"p":6},{"k":"tri","f":0,"p":2}],"opts":[[{"k":"arrow","a":225},{"k":"dot","f":1,"p":1},{"k":"tri","f":0,"p":5}],[{"k":"arrow","a":315},{"k":"dot","f":1,"p":6},{"k":"tri","f":0,"p":5}],[{"k":"arrow","a":315},{"k":"dot","f":1,"p":1},{"k":"tri","f":0,"p":5}],[{"k":"arrow","a":315},{"k":"dot","f":1,"p":1},{"k":"tri","f":0,"p":4}]],"ans":2},{"kind":"fopts","mode":"analogy","boxes":[[{"k":"arrow","a":90},{"k":"dot","f":1,"p":2},{"k":"circle","f":0,"p":6},{"k":"square","f":1,"p":4}],[{"k":"arrow","a":135},{"k":"dot","f":1,"p":0},{"k":"circle","f":0,"p":7},{"k":"square","f":1,"p":6}],[{"k":"arrow","a":270},{"k":"dot","f":1,"p":5},{"k":"circle","f":0,"p":1},{"k":"square","f":1,"p":3}]],"answer":[{"k":"arrow","a":315},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":2},{"k":"square","f":1,"p":5}],"from":[{"k":"arrow","a":270},{"k":"dot","f":1,"p":5},{"k":"circle","f":0,"p":1},{"k":"square","f":1,"p":3}],"opts":[[{"k":"arrow","a":0},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":2},{"k":"square","f":1,"p":5}],[{"k":"arrow","a":315},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":1},{"k":"square","f":1,"p":5}],[{"k":"arrow","a":315},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":2},{"k":"square","f":1,"p":7}],[{"k":"arrow","a":315},{"k":"dot","f":1,"p":3},{"k":"circle","f":0,"p":2},{"k":"square","f":1,"p":5}]],"ans":3}] };
+var TR_SHOW_WAIT = 700;   /* 3.260.0 (the owner, 14 Dec 2026) after a second miss: 700 ms of rest before the answer starts to show itself, so the eye is ready for it */
 var TRM = { mtiles: 1, mopts: 1, cnum: 1, fbuild: 1, fopts: 1 };
 
 /* one level of the four chapters. c: the Training screen's own parts (trMount gives them) */
@@ -10305,10 +10359,10 @@ function trmLevel(c, l) {
   function check() {
     if (done || chk.disabled) return;
     var r = G.judge();
-    if (r === true) { finish(true); return; }
+    if (r === true) { done = true; chk.disabled = true; setTimeout(function () { if (c.gen() === myGen) finish(true); }, calm ? 0 : CHECK_OK_WAIT); return; }   /* 3.260.0 (the owner) a moment's suspense after Check */
     misses++; c.sense('wrong'); chk.disabled = true;
     G.wrong(r, function () {
-      if (misses >= 2) { finish(false); return; }
+      if (misses >= 2) { setTimeout(function () { if (c.gen() === myGen) finish(false); }, calm ? 0 : TR_SHOW_WAIT); return; }   /* 3.260.0 (the owner) the miss is seen, a moment's rest, then the answer */
       trySheet = trTry(h); /* 3.243.0 (the owner) the set's own Try again panel, in every Training */ $dock.appendChild(trySheet);
     });
   }
@@ -11242,7 +11296,7 @@ function swDown(ev) {
   var t = ev.target, pg = elScreens && elScreens.querySelector('.page.qz');
   if (!pg || !S || S.done || dScrub || (ev.pointerType === 'mouse' && ev.button !== 0) || !t || !t.closest || !pg.contains(t)) return;
   if (t.closest('.q-header, .p-dots, .q-dots, .q-dock, input, textarea') || pg.classList.contains('why')) return;   // 3.105.0 (the owner) a game too: sideways is the question's, up and down a card's
-  if (t.closest('.gm-fit')) return;                  // 3.211.0 a Training figure: its pieces are dragged every way, so no swipe there
+  if (t.closest('.gm-fit .gf-pc')) return;           // 3.260.0 (the owner) only a piece is dragged; off the pieces a swipe turns the level, as everywhere. 3.211.0 a Training figure: its pieces are dragged every way, so no swipe there
   sw = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: Date.now(), dx: 0, on: false, parts: null };
 }
 function swMove(ev) {
@@ -11345,7 +11399,7 @@ var GAME_NUM_CH = { ab: 1, rk: 1, mo: 1, ar: 1, cf: 1, vn: 1, di: 1, br: 1, ca: 
 var GAME_SPELL_CH = { ab: 1, cd: 1, wf: 1 };                                            // a code, a word made of letters
 var GAME_OPTS_RE = /इनमें|इनमे |इन में|विकल्प|निम्न|following|of these|which one/i;      // the question points at its options
 var GAME_PATTERN_RE = /=\s*\?|:\s*\?|::/;                                               // a pattern to be guessed from examples
-var GAME_FIX_MS = 700;            // a second miss is seen (its shake, the sheet), then the answer settles into place
+var GAME_FIX_MS = 980; /* 3.260.0 (the owner): the sheet comes in (280 ms), then 700 ms of rest */            // a second miss is seen (its shake, the sheet), then the answer settles into place
 function gPlain(s) { return String(s).replace(/\[\[[^\]]*\]\]/g, ' ').replace(/<[^>]*>/g, ' ').replace(/&[a-zA-Z#0-9]+;/g, ' '); }
 function gSeed(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 2147483647; return h || 1; }
 /* 0 … n-1 in an order of its own for each question (the same at every drawing); never the order `avoid` */
@@ -13078,7 +13132,28 @@ function showCheck() {
   if (!b || !b.scrollIntoView || window.getComputedStyle(b).position === 'sticky') return;   // 3.54.0 pinned (a set): always in sight, the page stays put
   try { b.scrollIntoView({ block: 'nearest', behavior: calmMotion() ? 'auto' : 'smooth' }); } catch (e) { b.scrollIntoView(false); }
 }
+/* 3.260.0 (the owner, 14 Dec 2026): a right answer is not told at once: Check goes fully down (--t-press-dn), then about 200 ms of
+   rest (its own 70 ms wait and this one), then the green and the tick; a little suspense. A wrong one as before */
+var CHECK_OK_WAIT = 130;
+function qWouldBeRight(it) {
+  var r, orig;
+  if (it.g) { if (!gReady(it)) return false; r = gAnswer(it); orig = r[0]; }
+  else { if (typeof it.sel !== 'number') return false; orig = it.order[it.sel]; }
+  return orig === it.q.a;
+}
 ACTIONS.check = function () {
+  var it, stage;
+  if (!S || S.done || S.chkWait) return;
+  it = S.items[S.i]; if (!it) return;
+  stage = qStage(it);
+  if ((stage === 'ask' || stage === 'ask2') && !qMotionOff() && qWouldBeRight(it)) {
+    S.chkWait = true; var s0 = S;
+    setTimeout(function () { s0.chkWait = false; if (S === s0 && S.items[S.i] === it) checkNow(); }, CHECK_OK_WAIT);
+    return;
+  }
+  checkNow();
+};
+function checkNow() {
   var it, orig, ok, stage, r;
   if (!S || S.done) return;
   it = S.items[S.i];
@@ -13113,7 +13188,7 @@ ACTIONS.check = function () {
   sense(ok ? 'correct' : 'wrong');
   if (ok) xpCount();
   if (it.g && !ok && stage === 'ask2') gFixSoon(it);   // 3.33.0 a second miss: then the answer settles into place
-};
+}
 ACTIONS.skip = function () {
   var it, stage, before;
   if (!S || S.done) return;
