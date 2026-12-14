@@ -183,7 +183,7 @@ try {
         const has = (sel, body) => { if (rule(sel) !== body) e.push(sel + ' must be exactly ' + body); };
         has('.qz .q-result.ok', 'background:var(--right-sheet)');
         has('.qz .qr-go.ok', 'background:var(--right);color:var(--on-right);box-shadow:04px0var(--right-lip)');
-        has('.qz .qr-go.ok:active', 'box-shadow:01px0var(--right-lip)');
+        has('.qz .qr-go.ok:active', 'box-shadow:000var(--right-lip)');   /* 3.253.0 (the owner) fully down on its edge */
         has('.qz .opt-btn.correct', 'border-color:var(--right-opt);background:var(--right-opt-bg);box-shadow:inset000.34pxvar(--right-opt);opacity:1;color:var(--right-opt-ink)');
         if (!/(^|;)--right-opt-ink:var\(--right\)(;|$)/.test(root) || !/(^|;)--right-opt-ink:var\(--right-lip\)(;|$)/.test(light)) e.push('the right option\'s words: --right on the dark look, --right-lip on the light (3.155.1)');
         if (!/(^|;)--right-opt:var\(--right\)(;|$)/.test(root) || !/(^|;)--right-opt:var\(--right\)(;|$)/.test(light)) e.push('--right-opt must be var(--right) on the dark look and var(--right-lip) on the light (the right option\'s border, words and mark in one green)');
@@ -458,6 +458,19 @@ try {
         for (const line of ["'qr-why hint tr-replay'", 'data-act="tr-replay"', "ACTIONS['tr-replay'] = function () {", 'var FIT_SHOW = 640, FIT_GAP = 360;', "TURN = calm ? 0 : 520;",
                             '.trm-float.glide{transition:transform var(--t-show) var(--ease-show)}', '.trm-el.turn.slow svg{animation-duration:var(--t-dot)}', "again ? 'Well done!' : 'Nice!'", "it.retry || S.trAll0 ? 'Well done!' : 'Nice!'", 't = setTimeout(take, 160);', 'function trTry(h) {', 'function trRpIcon() {', 'M6.79 16.37A6.8 6.8 0 1 0 8.81 6.00', 'M4.75 8.16L7.21 2.99L10.40 9.00Z', '--t-rp:1600ms;', '@keyframes tr-rp{0%{transform:none}18%,62%{transform:scale(1.15)}80%,100%{transform:none}}', '@keyframes tr-rp-q{0%,18%{transform:none}62%,100%{transform:rotate(-360deg)}}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: 'A button presses as a real one, everywhere (row 31)', since: '3.248.0-3.253.0', status: 'FINAL, the owner, 14 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ['--t-press-dn:90ms;', '.btn:not([disabled]):active,.btn.prs{transition-duration:var(--t-press-dn)}', 'var PRESS_DN = 90, PRESS_WAIT = 70, pressEl = null, pressT0 = 0;',
+                            "ev.target.closest('.btn') : null;", "elPhone.addEventListener('pointerdown', pressDown, true);", "elPhone.addEventListener('click', pressClick, true);",
+                            'w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;',
+                            '.btn-primary:active,.btn-primary.prs{transform:translateY(4px);box-shadow:0 0 0 var(--purple-dark)}',
+                            '.qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{transform:translateY(4px);box-shadow:0 0 0 var(--neutral-lip)}',
+                            '.qr-go.ok:active,.qr-go.ok.prs{transform:translateY(4px);box-shadow:0 0 0 var(--good-lip)}',
+                            '.qz .q-dock .q-skip:active,.qz .q-dock .q-skip.prs{transform:translateY(2px);box-shadow:var(--edge-in)}'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        if (html.includes('PRESS_MIN') || /translateY\(3px\);box-shadow:0 1px 0/.test(html)) e.push('a light tap must press, and a press must go its whole edge');
         return e;
       } }
   ];
