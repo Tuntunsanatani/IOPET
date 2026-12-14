@@ -122,8 +122,12 @@ try {
                             "var c = it.pick === null ? (k === S.i ? 'cur' : '') : it.pick === it.q.a ? 'ok' : 'miss';",
                             "if (it.pick !== null || k === S.i) h += '<button type=\"button\" class=\"qd-b\" data-act=\"q-peek\" data-i=\"' + k + '\"",
                             "--qs:' + (g > 4 ? 4.75 : 1.75) + 'px",
-                            "d = Math.min(12, Math.floor((room - (n - 1) * g) / n));"])
+                            "d = Math.min(12, Math.floor((room - (n - 1) * g) / n));",
+                            /* 3.247.0 (the owner): the answers in one place in every question; no grip dots on an ordering tile */
+                            "function qFit(sc) {", "  qFit(sc);\n"])
           if (!js.includes(line)) e.push('the app must keep: ' + line);
+        if (!html.includes('.qz .opts.grid:not(.short) .opt-btn{min-height:128px}')) e.push('a drawn option must stay 128 px tall (3.247.0)');
+        if (js.includes("li('grip', 20, 'gm-grip')")) e.push('an ordering tile must not show grip dots again (3.247.0, the owner)');
         if (/class="q-counter/.test(js.slice(js.indexOf('SCREENS.practice = function'), js.indexOf('function qStage(')))) e.push('the practice bar must not show a count again');
         return e;
       } },
@@ -441,15 +445,15 @@ try {
       } }
     ,{ what: 'Training\'s motion, calm and in hand; Check comes ready softly everywhere (row 29)', since: '3.228.0-3.237.0', status: 'FINAL, the owner, 14 Dec 2026',
       test: () => { const e = [];
-        for (const line of ['var LIFT_PX = 16, LIFT_MS = 560;', "if (mid) { start(); d.t0 = Date.now();", '.btn-check.rise{animation:q-rise var(--t-sheet) var(--ease-std) var(--q-ready) backwards}', '--q-ready:100ms;',
+        for (const line of ['var LIFT_PX = 16, LIFT_MS = 560;', "if (mid) { start(); d.t0 = Date.now();", '.btn-check.rise{animation:q-on var(--t-snap) linear var(--q-ready) backwards,q-up var(--t-press) var(--ease-swift) var(--q-ready) backwards}', '@keyframes q-up{from{box-shadow:0 0 0 transparent;transform:translateY(4px)}}', '.btn-check[disabled],.btn-check[disabled]:active{transform:translateY(4px)}', '--q-ready:100ms;',
                             '.trm-el.turn svg{animation:trm-turn var(--t-fade) var(--ease-std)}', '@keyframes trm-fin{from{fill-opacity:0}}', "chk.classList.add(chk.disabled ? 'fall' : 'rise')", 'function flyHome(p, a) {', 'function settle(p, a) {', "'qr-why hint tr-replay'", 't = setTimeout(take, 160);'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: 'Every Training teaches its answer step by step, with the result panel and the replay (row 30)', since: '3.243.0', status: 'FINAL, the owner, 14 Dec 2026',
+    ,{ what: 'Every Training teaches its answer step by step, with the result panel and the replay (row 30)', since: '3.243.0-3.244.0', status: 'FINAL, the owner, 14 Dec 2026',
       test: () => { const e = [];
         for (const line of ["'qr-why hint tr-replay'", 'data-act="tr-replay"', "ACTIONS['tr-replay'] = function () {", 'var FIT_SHOW = 640, FIT_GAP = 360;', "TURN = calm ? 0 : 520;",
-                            '.trm-float.glide{transition:transform var(--t-show) var(--ease-show)}', '.trm-el.turn.slow svg{animation-duration:var(--t-dot)}', "again ? 'Well done!' : 'Nice!'", "it.retry || S.trAll0 ? 'Well done!' : 'Nice!'", 't = setTimeout(take, 160);', 'function trTry(h) {'])
+                            '.trm-float.glide{transition:transform var(--t-show) var(--ease-show)}', '.trm-el.turn.slow svg{animation-duration:var(--t-dot)}', "again ? 'Well done!' : 'Nice!'", "it.retry || S.trAll0 ? 'Well done!' : 'Nice!'", 't = setTimeout(take, 160);', 'function trTry(h) {', 'function trRpIcon() {', 'M6.79 16.37A6.8 6.8 0 1 0 8.81 6.00', 'M4.75 8.16L7.21 2.99L10.40 9.00Z', '--t-rp:1600ms;', '@keyframes tr-rp{0%{transform:none}18%,62%{transform:scale(1.15)}80%,100%{transform:none}}', '@keyframes tr-rp-q{0%,18%{transform:none}62%,100%{transform:rotate(-360deg)}}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
@@ -570,7 +574,7 @@ const server = http.createServer((req, res) => {
     if (chk && shown(chk)) { var t = document.createElement('i'); t.style.background = 'var(--off)'; document.body.appendChild(t);
       var want = cs(t).backgroundColor; t.remove(); if (cs(chk).backgroundColor !== want) out.push('the not-ready Check is ' + cs(chk).backgroundColor + ', not the one not-ready grey ' + want); }
     Array.prototype.forEach.call(root.querySelectorAll('.q-dock .btn, .sm-dock .btn'), function (b) {
-      if (!shown(b)) return; var off = Math.round(vh - b.getBoundingClientRect().bottom), want = 20; if (off !== want) out.push('docked button ' + name(b) + ' is ' + off + ' px over the bottom, not ' + want); });
+      if (!shown(b)) return; var off = Math.round(vh - b.getBoundingClientRect().bottom + (b.disabled && b.classList.contains('btn-check') ? 4 : 0)), want = 20;   /* 3.246.0 a Check not ready lies 4 px down, where its lip will be (as Brilliant's) */ if (off !== want) out.push('docked button ' + name(b) + ' is ' + off + ' px over the bottom, not ' + want); });
     return out;
   })()`;
   for (const theme of ['dark', 'light']) {
