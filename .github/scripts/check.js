@@ -124,8 +124,11 @@ try {
                             "--qs:' + (g > 4 ? 4.75 : 1.75) + 'px",
                             "d = Math.min(12, Math.floor((room - (n - 1) * g) / n));",
                             /* 3.247.0 (the owner): the answers in one place in every question; no grip dots on an ordering tile */
-                            "function qFit(sc) {", "  qFit(sc);\n"])
+                            "function qFit(sc) {", "  qFit(sc);\n",
+                            /* 3.248.0 (the owner): a button pressed as a real one */
+                            "var PRESS_MIN = 70, PRESS_UP = 120", "if (pressGate(el, function () { run(el.getAttribute('data-act'), el, ev); })) return;", "ev.pointerType === 'touch'"])
           if (!js.includes(line)) e.push('the app must keep: ' + line);
+        if (!html.includes('.btn:not([disabled]):active{transition-timing-function:var(--ease-press-dn);transition-duration:var(--t-press-dn)}')) e.push('a button must go down slowly at first (3.248.0)');
         if (!html.includes('.qz .opts.grid:not(.short) .opt-btn{min-height:128px}')) e.push('a drawn option must stay 128 px tall (3.247.0)');
         if (js.includes("li('grip', 20, 'gm-grip')")) e.push('an ordering tile must not show grip dots again (3.247.0, the owner)');
         if (/class="q-counter/.test(js.slice(js.indexOf('SCREENS.practice = function'), js.indexOf('function qStage(')))) e.push('the practice bar must not show a count again');
