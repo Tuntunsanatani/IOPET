@@ -1571,6 +1571,9 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz .opt-mk .li{width:14px;height:14px;stroke-width:3.2}
 .qz .opt-btn.sel{border-color:var(--neutral);background:var(--off);box-shadow:inset 0 0 0 .34px var(--neutral);color:var(--neutral)}   /* 3.168.0 (the owner, 9 Dec 2026: a student took the flame for "wrong"): the choice in Check's charcoal, its border and words alike, on a light grey */   /* the student's choice: the flame, its border and its words alike (3.56.0, Brilliant's, the owner) */
 .qz .opt-btn.sel-in{animation:q-sel var(--t-state) var(--ease-swift)}
+.qz .opts.held-o .opt-btn:not(.sel){opacity:.65}   /* 3.240.0 (the owner, 14 Dec 2026) the chosen option stands out: the others at 65 %, as in Training */
+.qz .opts.held-in .opt-btn:not(.sel){animation:q-dimo var(--t-state) var(--ease-std)}
+@keyframes q-dimo{from{opacity:1}to{opacity:.65}}
 .qz .opt-btn .fv-l,.qz .opt-btn .fv-k,.qz .opt-btn .fv-f,.qz .opt-btn .fig-line,.qz .opt-btn .fig-hub{transition:stroke var(--t-state) var(--ease-swift),fill var(--t-state) var(--ease-swift)}
 .qz .opt-btn.sel .fv-l,.qz .opt-btn.sel .fv-k,.qz .opt-btn.sel .fig-line,.qz .opt-btn.correct .fv-l,.qz .opt-btn.correct .fv-k,.qz .opt-btn.correct .fig-line{stroke:currentColor}   /* 3.81.0 (the owner) a drawn option answers like a worded one: its lines take the option's colour, the flame chosen, the green right */
 .qz .opt-btn.sel .fv-f,.qz .opt-btn.sel .fig-hub,.qz .opt-btn.correct .fv-f,.qz .opt-btn.correct .fig-hub{stroke:currentColor}
@@ -6178,7 +6181,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.239.0',
+  VERSION: '3.240.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -10856,6 +10859,7 @@ SCREENS.practice = function () {
       '<span class="opt-txt">' + figHtml(q.o[orig]) + '</span></button>';
   });
   html += '</div>';
+  if (sel >= 0) html = optsHeld(html, S.selIn === sel);   // 3.240.0 the chosen one stands out (the owner, 14 Dec 2026)
   }
   if (ask) {                                          /* choose first, then check: a slip of the finger is not an answer yet */
     html += '<div class="q-dock"><button type="button" class="btn q-skip" data-act="skip">Skip</button>' +
@@ -11735,6 +11739,10 @@ function startPaper(id, resume) {
   if (paperLeft() <= 0) submitPaper(true);       // its time ran out while it was away
 }
 /* the options as drawn: four drawings or four short answers sit 2 x 2, anything longer one under the other */
+function optsHeld(html, fresh) {                  /* 3.240.0 (the owner, 14 Dec 2026): once an option is chosen, the others step back, as a piece in hand does in Training */
+  var k = html.lastIndexOf('<div class="opts');
+  return html.slice(0, k) + '<div class="opts held-o' + (fresh ? ' held-in' : '') + html.slice(k + 16);
+}
 function optsClass(q) {
   if (q.o.every(function (o) { return /^\[\[[a-z0-9]+:[^\[\]]*\]\]$/.test(o); })) return 'opts grid';
   if (q.o.length === 4 && q.o.every(function (o) { return o.indexOf('[[') < 0 && o.indexOf('<') < 0 && o.length <= 8; })) return 'opts grid short';
@@ -11758,6 +11766,7 @@ function paperHtml() {
       '<span class="opt-txt">' + figHtml(q.o[orig]) + '</span></button>';
   });
   html += '</div>';
+  if (chosen) html = optsHeld(html, S.selIn === it.sel);
   if (S.pEnd) {
     miss = n - paperDone();
     html += '<div class="q-dock res"><div class="q-result p-end' + (S.pEndIn ? ' fresh' : '') + '" role="status"><div class="qr-head"><span class="fb-title">' +
