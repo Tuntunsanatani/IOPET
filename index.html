@@ -10240,8 +10240,15 @@ function trmLevel(c, l) {
       var cell = homes[k]; cell.innerHTML = '';
       if (k === at) return;
       var e = make(k, 'trm-pc' + (tried[k] ? ' tried' : '')); e.setAttribute('data-k', k); cell.appendChild(e);
-      grab(e, { locked: function () { return false; }, make: function () { return make(k, 'trm-pc'); },
-        drop: function (x, y) { if (inside(fig.getBoundingClientRect(), x, y, 24)) put(k); else { draw(k); choose(null); ready(at >= 0); } } });
+      grab(e, { locked: function () { return false; }, make: function (sc) { return make(k, 'trm-pc', sc); },
+        drop: function (x, y, fr) {
+          if (inside(fig.getBoundingClientRect(), x, y, 24)) { put(k); return; }
+          draw(k); choose(null); ready(at >= 0);
+          /* 3.237.0 (the owner) put down in its place, it settles to its own size from the size it was carried at (120 ms) */
+          var el = homes[k].querySelector('.trm-pc'), b;
+          if (fr && el && el.animate && !calm && (b = el.getBoundingClientRect()).width) el.animate([{ transform: 'translate(' + (fr.left + fr.width / 2 - b.left - b.width / 2) + 'px,' + (fr.top + fr.height / 2 - b.top - b.height / 2) + 'px) scale(' + fr.width / b.width + ')', transformOrigin: '50% 50%' },
+            { transform: 'none', transformOrigin: '50% 50%' }], { duration: 120, easing: 'cubic-bezier(.4,0,.2,1)' });
+        } });
     }
     function put(k) { var old = at; at = k; if (old >= 0) draw(old); homes[k].innerHTML = ''; show(k, 'sel'); choose(null); ready(true); c.buzz(8); }
     G = {
@@ -10270,9 +10277,15 @@ function trmLevel(c, l) {
     };
     dragOut(fig, function () { return at >= 0 ? { k: at } : null; },
       function (o) {
-        var was = fig.querySelector('.trm-pc.in'), a = was ? was.getBoundingClientRect() : null, el;
+        var was = fig.querySelector('.trm-pc.in'), a = was ? was.getBoundingClientRect() : null, sw = was && was.querySelector('svg') ? was.querySelector('svg').getBoundingClientRect().width : 0, el;
         at = -1; show(-1); draw(o.k); el = homes[o.k].querySelector('.trm-pc');
-        if (el) { if (a) el._from = { cx: a.left + a.width / 2, cy: a.top + a.height / 2 }; el._back = function () { put(o.k); }; }   // 3.235.0 held where it stood; let go unmoved, it goes back
+        if (el) {
+          if (a) el._from = { cx: a.left + a.width / 2, cy: a.top + a.height / 2 };
+          /* 3.237.0 (the owner) carried out at the size it stood in the figure, as a figure's parts are */
+          var sb = el.querySelector('svg');
+          if (sw && sb && sb.getBoundingClientRect().width) el._sc = sw / sb.getBoundingClientRect().width;
+          el._back = function () { put(o.k); };
+        }   // 3.235.0 held where it stood; let go unmoved, it goes back
         return el;
       });
     c.view({ choose: put, homes: homes, fig: fig, done: function () { return done; }, check: check, skip: function () { skip.onclick(); } });
@@ -10543,10 +10556,10 @@ function trmLevel(c, l) {
   }
   function fopts() {
     var Q = boxRow(), os = Math.min(92, Math.floor((cw - 36) / 2) - 24);
-    pick(Q.big, function (k, cls) { return boxEl(l.opts[k], os, cls); }, function (k, cls) {
+    pick(Q.big, function (k, cls, sc) { return boxEl(l.opts[k], Math.round(os * (sc || 1)), cls); }, function (k, cls) {
       Q.put(k >= 0 ? l.opts[k] : [], k >= 0 ? 'trm-pc in ' + (cls || '') : '');
       /* 3.237.0 (the owner) an option put in the figure fills it softly, not at once */
-      var b = Q.big.firstChild; if (k >= 0 && cls === 'sel' && !calm && b && b.animate) b.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 280, easing: 'cubic-bezier(.4,0,.2,1)' });
+      var b = Q.big.firstChild; if (k >= 0 && cls === 'sel' && !calm && b && b.animate) b.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.4,0,.2,1)' });
     },
       function () { var r = Q.big.getBoundingClientRect(); return { left: r.left + (Q.T - os) / 2, top: r.top + (Q.T - os) / 2 }; }, os);
   }
