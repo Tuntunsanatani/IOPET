@@ -6195,7 +6195,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.251.0',
+  VERSION: '3.252.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6639,8 +6639,9 @@ var refreshDue = false;   // new data arrived under a dialog or a "please wait":
 var toldCourse = '';      // the course the student has last seen on a page, or been told about
 var lockUntil = 0;
 /* 3.251.0 (the owner, 14 Dec 2026): every tap presses a button fully, and its work starts the moment it is fully down. A finger
-   that leaves sooner keeps it down (.prs, the same look as :active) until --t-press-dn has passed; a longer press works as let go */
-var PRESS_DN = 90, pressEl = null, pressT0 = 0;
+   that leaves sooner keeps it down (.prs, the same look as :active) until --t-press-dn has passed; then, held down, it waits
+   PRESS_WAIT (70 ms, 3.252.0, the owner chose it from 40/50/70/100 ms prototypes) and its work starts as it rises */
+var PRESS_DN = 90, PRESS_WAIT = 70, pressEl = null, pressT0 = 0;
 function pressDown(ev) {
   var b = ev.target && ev.target.closest ? ev.target.closest('.btn') : null;
   if (pressEl) pressEl.classList.remove('prs');
@@ -6651,9 +6652,8 @@ function pressOff() { if (pressEl) { var b = pressEl; setTimeout(function () { i
 function pressGate(el, go) {                                          // true: the work waits until the button is fully down
   var b = pressEl, w;
   if (!b || el !== b) return false;
-  pressEl = null; w = PRESS_DN - (Date.now() - pressT0);
-  if (w <= 0) { b.classList.remove('prs'); return false; }
-  lock(w); setTimeout(function () { go(); b.classList.remove('prs'); }, w);
+  pressEl = null; w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;   // 3.252.0 (the owner's pick of four prototypes): fully down, then 70 ms, then its work
+  b.classList.add('prs'); lock(w); setTimeout(function () { go(); b.classList.remove('prs'); }, w);
   return true;
 }
 var timerId = 0;
