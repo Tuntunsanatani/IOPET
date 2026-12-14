@@ -2025,7 +2025,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 
 .tr-pc.float{left:0;top:0;z-index:50;cursor:grabbing;pointer-events:none}
 .tr-pc.glide{transform-origin:50% 50%;transition:transform var(--t-dot) var(--ease-std)}
-.tr-pc.spin{animation:tr-spin var(--t-sheet) var(--ease-std)}
+.tr-pc.spin{animation:tr-spin var(--t-fade) var(--ease-std)}
 @keyframes tr-spin{from{transform:rotate(-90deg)}}
 .tr-pc.back{animation:tr-back var(--t-q-in) var(--ease-std)}
 @keyframes tr-back{from{opacity:0;transform:scale(.85)}}
@@ -2055,7 +2055,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .tr-sheet.try .tr-sh-t{font-size:var(--fs-2xl);font-weight:700;line-height:1.3;color:var(--try-ink);animation:q-try var(--t-sheet) var(--ease-std) var(--q-show) backwards}
 .tr-stage>.trm-figwrap,.tr-stage>.trm-brow,.tr-stage>.trm-series{flex:0 0 auto}   /* 3.210.0 the four other MAT chapters: the same screen, the same parts */
 .trm-figwrap{display:flex;justify-content:center}
-.trm-pc{position:relative;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;color:var(--ink);border-radius:var(--r-sm);transition:opacity var(--t-state) var(--ease-std),background var(--t-state) var(--ease-std),box-shadow var(--t-state) var(--ease-std)}
+.trm-pc{position:relative;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;color:var(--ink);border-radius:var(--r-sm);transition:opacity var(--t-state) var(--ease-std),background var(--t-state) var(--ease-std),box-shadow var(--t-state) var(--ease-std),color var(--t-state) var(--ease-std),filter var(--t-state) var(--ease-std)}   /* 3.234.0 a touched piece darkens softly, not at once */
 .trm-pc.sel,.trm-float.sel{color:var(--neutral);filter:var(--tr-drop)}   /* touched: as a chosen option's words, the piece itself in charcoal with its edge's shadow; no tile round it (3.215.0, the owner) */
 .trm-pc.bad,.trm-pc.bad .trm-ch{color:var(--hl1-e)}
 
@@ -2131,8 +2131,8 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-big.won .trm-bx{fill:var(--right-opt-bg);stroke:var(--right-opt)}
 .trm-big.won svg{filter:var(--tr-drop)}
 .trm-el{display:inline-flex;align-items:center;justify-content:center;line-height:0;padding:4px}
-.trm-el.turn svg{animation:trm-turn var(--t-sheet) var(--ease-std)}
-.trm-ar.turn{animation:trm-turn var(--t-sheet) var(--ease-std);transform-origin:50px 50px}   /* 3.231.0 an arrow turned in the figure */
+.trm-el.turn svg{animation:trm-turn var(--t-fade) var(--ease-std)}
+.trm-ar.turn{animation:trm-turn var(--t-fade) var(--ease-std);transform-origin:50px 50px}   /* 3.231.0 an arrow turned in the figure */
 @keyframes trm-turn{from{transform:rotate(-45deg)}}
 .trm-box.trm-pc{padding:8px}
 .trm-bar{display:flex;gap:12px}
@@ -2179,7 +2179,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .gf-pc.gf-ok .gf-o{stroke:var(--right-opt)}
 .gf-pc.gf-out{opacity:.4;cursor:default}
 .gf-pc.gf-float{position:absolute;left:0;top:0;z-index:50;cursor:grabbing;pointer-events:none;will-change:transform}
-.gf-pc.gf-spin>svg{animation:gf-spin var(--t-sheet) var(--ease-std);will-change:transform}
+.gf-pc.gf-spin>svg{animation:gf-spin var(--t-fade) var(--ease-std);will-change:transform}
 @keyframes gf-spin{from{transform:rotate(-90deg)}}
 .gf-zone.gf-won-z{filter:var(--tr-drop)}
 .gf-zone.gf-won-z>.gf-fig{visibility:hidden}
@@ -6167,7 +6167,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.233.0',
+  VERSION: '3.234.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9480,7 +9480,7 @@ function trMount(root, ch, p) {
         if (ev.preventDefault) ev.preventDefault();
         var id = e.getAttribute('data-id'), pc = piece(id), rc = e.getBoundingClientRect(), s = pc.at ? bc : tc;
         if (window.__trLog) window.__trLog.push('down ' + id + ' ' + ev.pointerType + ' ' + Math.round(ev.clientX) + ',' + Math.round(ev.clientY));
-        var d = { x0: ev.clientX, y0: ev.clientY, ux: (ev.clientX - rc.left - 3) / s, uy: (ev.clientY - rc.top - 3) / s, moved: false, lift: ev.pointerType === 'touch' ? 28 : 0, fl: null, snapped: false, from: null };
+        var d = { x0: ev.clientX, y0: ev.clientY, ux: (ev.clientX - rc.left - 3) / s, uy: (ev.clientY - rc.top - 3) / s, moved: false, lift: ev.pointerType === 'touch' ? LIFT_PX : 0, fl: null, snapped: false, from: null };
         foldTry(); select(pc); e.className = 'tr-pc sel' + (pc.at ? ' in' : ''); buzz(4);
         function move(m) {
           var dx = m.clientX - d.x0, dy = m.clientY - d.y0;
@@ -9753,6 +9753,11 @@ function fitSolve(it) {
    that has to move turns and glides to its place in 300 ms, then the next; the figure turns green after the last. With
    Reduce animations or the phone's reduce-motion, the answer is put in place at once */
 var FIT_STEP = 300;
+/* 3.234.0 (the owner, 14 Dec 2026): a piece in the hand rises 16 px above the thumb (it was 28, at once), quickly at first and then
+   ever more slowly, as a thing settles (an exponential ease-out, the curve of a damped motion): about 7 px in the first 40 ms,
+   the rest over the next half second, with no step to see */
+var LIFT_PX = 16, LIFT_MS = 560;
+function liftEase(t) { var k = Math.min(1, Math.max(0, t / LIFT_MS)); return k >= 1 ? 1 : (1 - Math.pow(2, -10 * k)) / (1 - Math.pow(2, -10)); }
 function fitPlan(it) {
   var g = it.g, good = fitGood(it), fixed = {}, sol, list = [];
   g.pcs.forEach(function (p) { var P = it.P[p.id]; if (good[p.id]) fixed[p.id] = { k: P.k, r: P.r, c: P.c }; });
@@ -9882,7 +9887,7 @@ function fitDown(ev) {
   id = el.getAttribute('data-id'); P = it.P[id];
   if (!P || P.lock || P.out) return false;
   r = zR(el); s = P.z >= 0 ? it.g.bc : it.g.tc; x = zP(ev.clientX); y = zP(ev.clientY);
-  fDrag = { el: el, id: id, x0: x, y0: y, ux: (x - r.left - 3) / s, uy: (y - r.top - 3) / s, pid: ev.pointerId, on: false, lift: ev.pointerType === 'touch' ? 28 : 0 };
+  fDrag = { el: el, id: id, x0: x, y0: y, ux: (x - r.left - 3) / s, uy: (y - r.top - 3) / s, pid: ev.pointerId, on: false, lift: ev.pointerType === 'touch' ? LIFT_PX : 0 };
   if (window.__trLog) window.__trLog.push('down ' + id + ' ' + ev.pointerType);
   return true;
 }
@@ -9897,18 +9902,22 @@ function fitMove(ev) {
     d.on = true; d.it = it; d.gm = gm;
     tmp = document.createElement('div'); tmp.innerHTML = fitPieceHtml(it, d.id, it.g.bc, ' gf-sel gf-float', null, true, '');
     d.fl = tmp.firstChild; d.fl.removeAttribute('data-tk'); d.fl.removeAttribute('data-act'); gm.appendChild(d.fl);
-    d.el.style.visibility = 'hidden';
+    d.el.style.visibility = 'hidden'; d.t0 = Date.now();
     try { d.el.setPointerCapture(d.pid); } catch (e) { /* */ }
-    buzz(4);
   }
   if (ev.cancelable) ev.preventDefault();
-  gr = zR(d.gm); L = x - d.ux * d.it.g.bc; T = y - d.uy * d.it.g.bc - d.lift;
+  gr = zR(d.gm); d.gr = gr; d.x = x; d.y = y; L = x - d.ux * d.it.g.bc; T = y - d.uy * d.it.g.bc - d.lift;
   d.L = L; d.T = T; d.fx = L - 3 - gr.left; d.fy = T - 3 - gr.top;
   /* 3.229.0 (the owner): the piece follows the thumb once a frame, on its own layer */
   if (!window.requestAnimationFrame) { fitFollow(d); return; }
   if (!d.raf) d.raf = window.requestAnimationFrame(function () { fitFollow(d); });
 }
-function fitFollow(d) { d.raf = 0; if (d.fl && d.fl.parentNode) d.fl.style.transform = 'translate3d(' + d.fx + 'px,' + d.fy + 'px,0)'; }
+function fitFollow(d) {
+  var e = qMotionOff() ? 1 : liftEase(Date.now() - d.t0), up = d.lift * (1 - e);   // 3.234.0 the lift eases in
+  d.raf = 0; if (!d.fl || !d.fl.parentNode) return;
+  d.fl.style.transform = 'translate3d(' + d.fx + 'px,' + (d.fy + up) + 'px,0)';
+  if (e < 1 && window.requestAnimationFrame && fDrag === d) d.raf = window.requestAnimationFrame(function () { fitFollow(d); });
+}
 function fitUp(ev) {
   var d = fDrag, it, g, P, b, cx, cy, zs, z = -1, i, r, n, from;
   if (!d || ev.pointerId !== d.pid) return;
@@ -10124,16 +10133,18 @@ function trmLevel(c, l) {
     if (own) end(); else G.show(end);
   }
   /* ---------- a piece in the hand: touch it (chosen), drag it, or tap it ---------- */
+  function liftAt(t0) { return calm || !t0 ? 1 : liftEase(Date.now() - t0); }
   function grab(el, o) {
     /* 3.215.0 (the owner) el._grab(ev, true): a drag begun elsewhere (a piece taken back out of the figure), held by its middle */
     el._grab = function (ev, mid) {
       if (done || (o.locked && o.locked()) || (ev.button && ev.button > 0)) return;
       if (ev.preventDefault) ev.preventDefault();
-      var rc = el.getBoundingClientRect(), rr = c.root.getBoundingClientRect(), d = { x0: ev.clientX, y0: ev.clientY, ox: mid ? rc.width / 2 : ev.clientX - rc.left, oy: mid ? rc.height / 2 : ev.clientY - rc.top, mid: !!mid, w: rc.width, hh: rc.height, moved: false, lift: ev.pointerType === 'touch' ? 28 : 0, fl: null };
-      foldTry(); choose(el); c.buzz(4);
+      var rc = el.getBoundingClientRect(), rr = c.root.getBoundingClientRect(), d = { x0: ev.clientX, y0: ev.clientY, ox: mid ? rc.width / 2 : ev.clientX - rc.left, oy: mid ? rc.height / 2 : ev.clientY - rc.top, mid: !!mid, w: rc.width, hh: rc.height, moved: false, lift: ev.pointerType === 'touch' ? LIFT_PX : 0, fl: null };
+      foldTry(); choose(el);                           // 3.234.0 (the owner) no knock on a touch: it felt harsh
+      function start() { d.moved = true; d.fl = o.make(); d.fl.classList.add('trm-float'); d.fl.classList.add('sel'); c.root.appendChild(d.fl); el.style.visibility = 'hidden'; }
       function move(m) {
         var dx = m.clientX - d.x0, dy = m.clientY - d.y0;
-        if (!d.moved) { if (dx * dx + dy * dy < 49) return; d.moved = true; d.fl = o.make(); d.fl.classList.add('trm-float'); d.fl.classList.add('sel'); c.root.appendChild(d.fl); el.style.visibility = 'hidden'; }
+        if (!d.moved) { if (dx * dx + dy * dy < 49) return; start(); }
         if (m.preventDefault) m.preventDefault();
         d.mx = m.clientX; d.my = m.clientY; if (!d.t0) d.t0 = Date.now();
         d.l = m.clientX - d.ox; d.t = m.clientY - d.oy - d.lift;
@@ -10143,7 +10154,7 @@ function trmLevel(c, l) {
       }
       function paint() {
         /* 3.232.0 (the owner): the piece rises the 28 px above the thumb over 180 ms, not at once */
-        var k = calm ? 1 : Math.min(1, (Date.now() - d.t0) / 180), e = 1 - (1 - k) * (1 - k) * (1 - k), y = d.my - d.oy - d.lift * e;
+        var y = d.my - d.oy - d.lift * liftAt(d.t0), k = liftAt(d.t0);
         d.raf = 0; if (!d.fl) return;
         d.fl.style.transform = 'translate3d(' + (d.l - rr.left) + 'px,' + (y - rr.top) + 'px,0)';
         if (k < 1 && window.requestAnimationFrame) d.raf = window.requestAnimationFrame(paint);
@@ -10157,6 +10168,8 @@ function trmLevel(c, l) {
       function cancel() { off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0; if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = ''; }
       function off() { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel); }
       window.addEventListener('pointermove', move, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cancel);
+      /* 3.234.0 (the owner) a piece taken out of the figure is in the hand at once, under the thumb: its place in the tray never shows it */
+      if (mid) { start(); move(ev); }
     };
     el.addEventListener('pointerdown', function (ev) { el._grab(ev, false); });
   }
@@ -10177,7 +10190,7 @@ function trmLevel(c, l) {
         var dx = m.clientX - x0, dy = m.clientY - y0, el;
         if (dx * dx + dy * dy < 49) return;
         off(); el = out(it);
-        if (el && el._grab) el._grab(ev, true);
+        if (el && el._grab) el._grab(m, true);
       }
       function up() { off(); if (tap) tap(it); }
       function off() { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', off); }
