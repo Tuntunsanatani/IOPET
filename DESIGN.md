@@ -628,6 +628,16 @@ Every moment goes through one table, `SENSE`, and one call, `sense('…')`, so a
   last.
 
 **IOPET's (the owner chose it by ear, 20 Nov 2026, after three rounds):**
+- **Now (3.262.0, the owner chose by ear from a prototype, 14 Dec 2026): the 3.43.1 sound below felt aggressive, a horror "dham-dham"
+  with its vibration, and is gone (its recording too).**
+  - Right, every right answer the student gives, everywhere (a set, every Training): B2, three soft rising notes G5 C6 E6 (80 ms
+    apart, a faint octave on the last) over one round low note that swells in once (C3 + C4 sine, 60 ms attack, ~650 ms); no
+    pulses. Felt as one light touch (10 ms), no longer three.
+  - Shown, every answer the app shows by itself as it turns green (a Skip, a second miss, the replay; a set and every
+    Training): A, two soft bells C6 then E6 (90 ms apart, ~450 ms), no vibration. After a second miss on options it waits
+    500 ms, for the miss's own sound to end.
+  - The XP's coin comes after either (row of the beats: `--q-xp` 1000 ms).
+- Before (3.43.1 to 3.261.0):
 - Right (3.43.1): a sweet rising run, E4 G4 C5 E5 G5, 70 ms apart, that ends on a soft C major chord (the win), over
   three soft low pulses that grow: C2, E2, G2 at 0, 140 and 280 ms.
   - The run is the sound. Its notes are round: a soft octave for warmth, very little of a mallet's woody "clack".
