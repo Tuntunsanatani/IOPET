@@ -159,7 +159,7 @@
   --bw:1px;--bw-ctl:1.5px;--ring:1px;--bw-opt:1.6px;   /* 3.169.0 (the owner): an option's and a typed answer's line, 20 % under the 2 px edge, the same in every state */
   --h-ctl:56px;--h-btn:48px;--h-row:48px;--tap:44px;--ic:24px;--ic-sm:20px;--ic-xs:16px;
   --sp-icon:8px;--sp-rel:8px;--sp-in:16px;--sp-grp:16px;--sp-sec:24px;
-  --t-press:120ms;--t-state:180ms;--t-fade:200ms;--t-q-out:200ms;--t-q-in:220ms;--t-q-in-o:130ms;--ease-q-out:cubic-bezier(.4,0,1,1);--q-out-x:-8%;--q-in-x:50%;--ease-std:cubic-bezier(.4,0,.2,1);--t-show:640ms;--t-rp:1600ms;--t-rp-tap:800ms;--t-away:360ms;--t-xfade:640ms;--t-snap:1ms;--ease-show:cubic-bezier(.45,0,.2,1);
+  --t-press:120ms;--t-state:180ms;--t-fade:200ms;--t-q-out:200ms;--t-q-in:220ms;--t-q-in-o:130ms;--ease-q-out:cubic-bezier(.4,0,1,1);--q-out-x:-8%;--q-in-x:50%;--ease-std:cubic-bezier(.4,0,.2,1);--t-show:640ms;--t-rp:1600ms;--t-rp-tap:800ms;--t-tick:140ms;--t-away:360ms;--t-xfade:640ms;--t-snap:1ms;--ease-show:cubic-bezier(.45,0,.2,1);
   /* 3.16.0 MOTION TOKENS (DESIGN.md §7): two springs, written over at start by applyEase() as the real spring curves
      (CSS linear()); these cubic curves are what an old browser keeps. pop: small things, a little overshoot; sheet: no bounce. */
   --try-sheet:#3A3218;--try-ink:#FFDB70;--try-ink2:#D8C79A;--try-x:rgba(255,255,255,.4);--t-pop:250ms;--t-sheet:280ms;--t-nudge:1200ms;--t-hint:1510ms;--ease-pop:cubic-bezier(.34,1.3,.64,1);--ease-sheet:cubic-bezier(.05,.7,.1,1);--skel-hi:rgba(255,255,255,.07);
@@ -1610,7 +1610,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 @keyframes q-show{from{border-color:var(--edge);background-color:var(--surface);color:var(--ink)}}
 .qz .opt-btn.ok-in .opt-mk,.qz .opt-btn.ok-show .opt-mk,.qz .opt-btn.shake .opt-mk,.qz .opt-btn.fade .opt-mk{animation:q-mk-in var(--t-fade) var(--ease-std) var(--q-mark) backwards}   /* 3.55.0 Brilliant's (the owner, his recording): the ✓ or ✗ is there at once, its disc fades in round it; nothing grows */
 @keyframes q-mk-in{from{background-color:transparent}}
-.qz .opt-btn.ok-in .opt-mk path{stroke-dasharray:23;animation:q-tick 140ms linear calc(var(--q-mark) + var(--t-fade)) both}@keyframes q-tick{from{stroke-dashoffset:23}to{stroke-dashoffset:0}}.calm .qz .opt-btn.ok-in .opt-mk path{animation:none}@media (prefers-reduced-motion:reduce){.qz .opt-btn.ok-in .opt-mk path{animation:none}}   /* 3.260.0 (the owner, 14 Dec 2026) the disc, the border and its shadow fade in together; then the ✓ writes itself, the short stroke down, then the long one up, in 140 ms */
+.qz .opt-btn.ok-in .opt-mk path{stroke-dasharray:23;animation:q-tick var(--t-tick) linear calc(var(--q-mark) + var(--t-fade)) both}@keyframes q-tick{from{stroke-dashoffset:23}to{stroke-dashoffset:0}}.calm .qz .opt-btn.ok-in .opt-mk path{animation:none}@media (prefers-reduced-motion:reduce){.qz .opt-btn.ok-in .opt-mk path{animation:none}}   /* 3.260.0 (the owner, 14 Dec 2026) the disc, the border and its shadow fade in together; then the ✓ writes itself, the short stroke down, then the long one up, in 140 ms */
 .qz .opt-btn.dim{opacity:.4}
 .qz .opt-btn.dim-in{animation:q-dim var(--t-fade) var(--ease-std) var(--q-dim) backwards}
 @keyframes q-dim{from{opacity:1}}
@@ -6205,7 +6205,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.260.0',
+  VERSION: '3.260.1',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
