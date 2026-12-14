@@ -1630,7 +1630,8 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz .fb-xp{margin-left:12px;font-size:var(--fs-md);font-weight:700;color:var(--right-ink)}   /* 3.82.0 (the owner, Brilliant's) the options' size step down: a note, not a headline */
 .fb-xp .xp-p{display:inline-block;position:relative;top:-.07em;margin-right:.04em}   /* the + on the figures' middle, not their foot */
 .qz .qr-go.ok{background:var(--right);color:var(--on-right);box-shadow:0 4px 0 var(--right-lip)}   /* white words on the green (3.40.0, the owner) */
-.qz .qr-go.ok:active,.qz .qr-go.ok.prs{box-shadow:0 1px 0 var(--right-lip)}
+.qz .qr-go.ok:active{box-shadow:0 1px 0 var(--right-lip)}
+.qz .qr-go.ok.prs{box-shadow:0 1px 0 var(--right-lip)}   /* 3.251.0 the same, held down by a light tap (row 8's rule above stays as locked) */
 .qz .q-result.fresh{animation:qr-in var(--t-sheet) var(--ease-sheet) var(--q-sheet) backwards}
 .qz .q-result.fresh .qr-go{animation:q-on var(--t-snap) linear var(--q-go) backwards,q-up var(--t-press) var(--ease-swift) var(--q-go) backwards}   /* 3.246.0 (the owner) Continue becomes a button as Check does */
 .btn-check[disabled],.btn-check[disabled]:active{transform:translateY(4px)}   /* 3.246.0 (the owner, as Brilliant's) a Check not ready lies flat where its lip will be; ready, it rises */
