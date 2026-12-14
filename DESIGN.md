@@ -553,7 +553,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
 | Token | Duration | Curve | Use |
 |---|---|---|---|
 | press (`--t-press`) | 120 ms | swift | a finger down: a button sinks, a flat control gets 2 % smaller, words dim |
-| press down (`--t-press-dn`) | 90 ms | swift | 3.250.0 (the owner, 14 Dec 2026): every tap on a button, light or firm, presses it fully and its work starts at once as it is let go. (3.248.0 made a light tap do nothing; the owner took that rule back: a tired or gentle finger is a real press.) |
+| press down (`--t-press-dn`) | 90 ms | swift | 3.251.0 (the owner, 14 Dec 2026): every tap on a button, light or firm, presses it fully, and its work starts the moment it is fully down: a finger that leaves sooner keeps it down (`.prs`, the same look as its `:active`) until 90 ms have passed; a longer press works as it is let go. (3.248.0 made a light tap do nothing; the owner took that back in 3.250.0.) Motion off and the sign-in buttons: a tap works at once |
 | state (`--t-state`) | 180 ms | swift | one thing changes colour: focus, right, wrong, not ready → ready, a handle held |
 | fade (`--t-fade`) | 200 ms | standard (`--ease-std`, `cubic-bezier(.4,0,.2,1)`) | a thing appears or goes in place: the dim behind a sheet, a message |
 | pop (`--t-pop`, `--ease-pop`) | 250 ms | spring k 400, c 28, m 0.8: 1.9 % overshoot | a tapped chip or field (out 3 % and back); a quiz option and the right answer no longer (3.56.0, colours only) |
