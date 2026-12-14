@@ -2134,6 +2134,10 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-el.turn svg{animation:trm-turn var(--t-fade) var(--ease-std)}
 .trm-ar.turn{animation:trm-turn var(--t-fade) var(--ease-std);transform-origin:50px 50px}   /* 3.231.0 an arrow turned in the figure */
 @keyframes trm-turn{from{transform:rotate(-45deg)}}
+.trm-el.fill .trm-mk.on,.trm-mk.tog.on{animation:trm-fin var(--t-dot) var(--ease-std)}   /* 3.236.0 (the owner) a mark filled or emptied by a tap shows the change */
+.trm-el.fill .trm-mk.off,.trm-mk.tog.off{animation:trm-fout var(--t-dot) var(--ease-std)}
+@keyframes trm-fin{from{fill-opacity:0}}
+@keyframes trm-fout{from{fill-opacity:1}}
 .trm-box.trm-pc{padding:8px}
 .trm-bar{display:flex;gap:12px}
 .trm-bar .btn{margin:0}
@@ -6167,7 +6171,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.235.0',
+  VERSION: '3.236.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -10085,7 +10089,8 @@ var TRM_FFE = (function () {   /* a figure box: an arrow at the centre (a: degre
   function mod(a, m) { return ((a % m) + m) % m; }
   function key(e) { return e.k === 'arrow' ? 'arrow@' + mod(e.a, 360) : e.k + (e.f ? 'B' : 'W') + '@' + e.p; }
   function mark(e, x, y) {
-    var f = e.f ? 'currentColor' : 'none', s = ' stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"';
+    /* 3.236.0 (the owner) a hollow mark is filled at 0 opacity, so a tap's change can be seen fading in or out (.trm-mk) */
+    var f = 'currentColor" fill-opacity="' + (e.f ? 1 : 0) + '" class="trm-mk ' + (e.f ? 'on' : 'off') + '" data-p="' + e.p, s = ' stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"';
     if (e.k === 'dot') return '<circle cx="' + x + '" cy="' + y + '" r="5.5" fill="currentColor"/>';
     if (e.k === 'circle') return '<circle cx="' + x + '" cy="' + y + '" r="6" fill="' + f + '"' + s + '/>';
     if (e.k === 'square') return '<rect x="' + (x - 6) + '" y="' + (y - 6) + '" width="12" height="12" fill="' + f + '"' + s + '/>';
@@ -10230,7 +10235,7 @@ function trmLevel(c, l) {
       if (k === at) return;
       var e = make(k, 'trm-pc' + (tried[k] ? ' tried' : '')); e.setAttribute('data-k', k); cell.appendChild(e);
       grab(e, { locked: function () { return false; }, make: function () { return make(k, 'trm-pc'); },
-        drop: function (x, y) { if (inside(fig.getBoundingClientRect(), x, y, 24)) put(k); else { draw(k); choose(null); } } });
+        drop: function (x, y) { if (inside(fig.getBoundingClientRect(), x, y, 24)) put(k); else { draw(k); choose(null); ready(at >= 0); } } });
     }
     function put(k) { var old = at; at = k; if (old >= 0) draw(old); homes[k].innerHTML = ''; show(k, 'sel'); choose(null); ready(true); c.buzz(8); }
     G = {
@@ -10260,7 +10265,7 @@ function trmLevel(c, l) {
     dragOut(fig, function () { return at >= 0 ? { k: at } : null; },
       function (o) {
         var was = fig.querySelector('.trm-pc.in'), a = was ? was.getBoundingClientRect() : null, el;
-        at = -1; show(-1); draw(o.k); ready(false); el = homes[o.k].querySelector('.trm-pc');
+        at = -1; show(-1); draw(o.k); el = homes[o.k].querySelector('.trm-pc');
         if (el) { if (a) el._from = { cx: a.left + a.width / 2, cy: a.top + a.height / 2 }; el._back = function () { put(o.k); }; }   // 3.235.0 held where it stood; let go unmoved, it goes back
         return el;
       });
@@ -10445,7 +10450,7 @@ function trmLevel(c, l) {
           tap: function () { if (p.cur.k === 'arrow') p.cur.a = TRM_FFE.mod(p.cur.a + 45, 360); else p.cur.f = p.cur.f ? 0 : 1; c.buzz(6); render({ id: p.id, c: p.cur.k === 'arrow' ? 'turn' : 'fill' }); choose(null); },
           drop: function (x, y, fr) {
             var r = Q.big.getBoundingClientRect(), px, py, best = 0, bd = 1e9;
-            if (!inside(r, x, y, 12)) { render(); choose(null); settle(p, fr); return; }
+            if (!inside(r, x, y, 12)) { render(); after(); settle(p, fr); return; }
             px = (x - r.left) / Q.T * 104 - 2; py = (y - r.top) / Q.T * 104 - 2;
             TRM_FFE.POS.forEach(function (q, i) { var d = (q[0] - px) * (q[0] - px) + (q[1] - py) * (q[1] - py); if (d < bd) { bd = d; best = i; } });
             pieces.forEach(function (o) { if (o !== p && o.at && o.at.k !== 'arrow' && p.cur.k !== 'arrow' && o.at.p === best) o.at = null; });   /* one mark a place */
@@ -10513,9 +10518,9 @@ function trmLevel(c, l) {
       var sp = spot(best.at), was = JSON.parse(JSON.stringify(best.at)), el;
       if (best.at.k === 'arrow') best.cur.a = best.at.a; else { best.cur.f = best.at.f; }
       best.at = null; best.st = '';
-      render(); inBox(); after();
+      render(); inBox();                               // 3.236.0 (the owner) Check is left alone until the piece is put down elsewhere
       el = home(best).querySelector('.trm-pc');
-      if (el) { el._sc = sp.s; el._from = sp; el._back = function () { best.at = was; best.st = ''; render(); inBox(); after(); turnIn(best); }; }
+      if (el) { el._sc = sp.s; el._from = sp; el._back = function () { best.at = was; best.st = ''; render(); inBox(); turnIn(best); }; }
       return el;
     }, turnIn);
     function turnIn(p) {
@@ -10523,6 +10528,7 @@ function trmLevel(c, l) {
       p.st = ''; c.buzz(6); inBox();
       /* 3.231.0 (the owner) the placed arrow turns smoothly, as it does in the tray */
       var ar = p.at.k === 'arrow' && !calm ? Q.big.querySelector('.trm-ar') : null; if (ar) ar.setAttribute('class', 'trm-ar turn');
+      var mk = p.at.k !== 'arrow' && !calm ? Q.big.querySelector('.trm-mk[data-p="' + p.at.p + '"]') : null; if (mk) mk.setAttribute('class', mk.getAttribute('class') + ' tog');   // 3.236.0
     }
     render();
     c.view({ pieces: pieces, big: Q.big, T: Q.T, fig: Q.big, done: function () { return done; }, check: check, skip: function () { skip.onclick(); },
