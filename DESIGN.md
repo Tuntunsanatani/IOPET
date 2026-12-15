@@ -1531,3 +1531,4 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
 - 3.264.14 (the owner: no colour, IOPET is not Brilliant's brand): the keypad in black and white in every course and screen: grey panel, white keys (dark: dark grey keys), the box ringed in ink while typing (right stays green, a second try gold).
 - 3.264.15 (the owner): a number inside Hindi text is set .88em and parted from a Hindi letter it touches by .14em (`.hn`, `hiNums`); the words are not changed.
 - 3.264.16 (the owner): the XP coin rings full, not thin: B5 then E6 round bells, a warm body under the second (E5, E4).
+- 3.264.17 (the owner): a little metal on the XP coin: a narrow bright ring over its second note.
