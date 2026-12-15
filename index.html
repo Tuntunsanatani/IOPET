@@ -1796,6 +1796,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .spark-page{display:flex;flex-direction:column;min-height:100%;text-align:center}
 .spark-page .end-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-top:0}
 .spark-page .sm-dock{margin-top:auto}
+.spark-page .end-two{display:flex;flex-direction:column;gap:12px}   /* 3.264.2 (the owner): the second choice a full button over the first; the first always where Continue stands */
 .spark-page .end-t{font-size:var(--fs-3xl);font-weight:700;line-height:1.2;letter-spacing:var(--ls-3xl);color:var(--ink)}
 .spark-page .end-cap{margin-top:28px;font-size:var(--fs-cap);font-weight:700;letter-spacing:.06em;color:var(--ink)}
 .spark-page .end-xp{position:relative;display:flex;align-items:center;justify-content:center;margin-top:2px}
@@ -6313,7 +6314,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.264.1',
+  VERSION: '3.264.2',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -7404,6 +7405,9 @@ function sfx(kind) {
     else if (kind === 'ok') {                      // 3.262.0 (the owner's pick B2, 14 Dec 2026) calm and clear: three soft rising notes (G5 C6 E6) over one round low note that swells once (C3 + C4); no pulses
       tone(784, 0, 0.26, 0.055); tone(1047, 0.08, 0.3, 0.06); tone(1319, 0.16, 0.44, 0.065); tone(2638, 0.16, 0.22, 0.01);
       tone(262, 0.16, 0.65, 0.08, 'sine', 0.06); tone(131, 0.16, 0.6, 0.09, 'sine', 0.06);
+    }
+    else if (kind === 'tick') {                    // 3.264.2 (the owner, 15 Dec 2026) the XP rolling up: a thin, dry click, as a big volume knob turned (made here)
+      tone(3200, 0, 0.012, 0.018, 'square', 0.001); tone(1600, 0, 0.018, 0.02, 'triangle', 0.001);
     }
     else if (kind === 'key') {                     // 3.263.3 (the owner, 15 Dec 2026) a keypad key: our own short, soft wooden tock (made here, no recording)
       tone(1180, 0, 0.035, 0.03, 'sine', 0.002); tone(590, 0, 0.05, 0.035, 'triangle', 0.002);
@@ -11938,13 +11942,12 @@ SCREENS.summary = function () {
     if (same) nx = t;
     html += '<div class="end-mid"><div class="next-card">' + (nx.ch && chHasArt(nx.ch) ? chTile(nx.ch, 40) : '') +
       '<div class="grow"><div class="next-t"' + (nx.ch ? ' lang="hi"' : '') + '>' + esc(nx.ch ? (chapterOf(nx).hi || chapterOf(nx).name) : nx.name) + (nx.mark ? '<span class="mk">M' + nx.mark + '</span>' : '') + '</div></div></div></div>' +
-      '<div class="sm-dock">' + (same ? '<button type="button" class="btn btn-primary" data-act="again">Next set</button>'
-          : '<button type="button" class="btn btn-primary" data-act="start" data-topic="' + nx.id + '">Start</button>') +
-      '<div class="sm-links"><button type="button" class="link" data-act="review">Review answers</button>' +
-      (same ? '' : '<i aria-hidden="true"></i><button type="button" class="link" data-act="again">Practice this again</button>') + '</div></div></div>';
+      '<div class="sm-dock end-two">' + (same ? '' : '<button type="button" class="btn btn-line" data-act="again">Practice this again</button>') +
+      (same ? '<button type="button" class="btn btn-primary" data-act="again">Next set</button>'
+          : '<button type="button" class="btn btn-primary" data-act="start" data-topic="' + nx.id + '">Start</button>') + '</div></div>';
     return html;
   }
-  return html + '<div class="sm-dock"><button type="button" class="btn btn-neutral end-go" data-act="end-go"' + (calm || S.endReady ? '' : ' disabled') + '>Continue</button></div></div>';
+  return html + '<div class="sm-dock' + (k === 'xp' ? ' end-two' : '') + '">' + (k === 'xp' ? '<button type="button" class="btn btn-line" data-act="review">Review answers</button>' : '') + '<button type="button" class="btn btn-neutral end-go" data-act="end-go"' + (calm || S.endReady ? '' : ' disabled') + '>Continue</button></div></div>';
 };
 ACTIONS['end-go'] = function () {
   if (!S || !S.done) return;
@@ -11966,14 +11969,16 @@ function endRun() {
 }
 var END_COUNT_AT = 700, END_COUNT_MS = 700, SK_LIGHT_AT = 1100, SK_SAID_AT = 1500;   // Brilliant measured (15 Dec 2026, 30 fps)
 function endCount() {
-  var el = elScreens.querySelector('.end-xp .end-n'), to, t0 = 0;
+  var el = elScreens.querySelector('.end-xp .end-n'), to, t0 = 0, n, last = 0, lastT = -99;
   if (!el) return;
   to = parseInt(el.getAttribute('data-to'), 10) || 0;
   function step(ts) {
     var p;
     if (!t0) t0 = ts;
     p = Math.min(1, (ts - t0) / END_COUNT_MS);
-    el.textContent = Math.round(to * (1 - Math.pow(1 - p, 2)));
+    n = Math.round(to * (1 - Math.pow(1 - p, 2)));
+    if (n !== last && ts - lastT >= 40) { sfx('tick'); lastT = ts; }   // 3.264.2 (the owner) a thin click as each number rolls up, as a knob turned
+    if (n !== last) { el.textContent = n; last = n; }
     if (p < 1) window.requestAnimationFrame(step);
   }
   window.requestAnimationFrame(step);
