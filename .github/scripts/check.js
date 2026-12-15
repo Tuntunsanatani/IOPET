@@ -276,7 +276,7 @@ try {
         inc('.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile', 'height:34px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:03px0var(--kp-lip);font-size:var(--fs-in);font-weight:600');   // 3.263.0 (the owner, 15 Dec 2026): Brilliant's keypad
         inc('.gm-pad', 'padding:12px;border-radius:var(--r-btn);background:var(--kp-pad)');
         inc('.gm .gm-field', 'min-height:68px'); inc('.gm-box', 'height:38px'); inc('.gm-box', 'box-shadow:inset0002pxvar(--kp-blue)'); inc('.gm-box.ok', 'box-shadow:inset0002pxvar(--right)'); inc('.gm-box.try', 'box-shadow:inset0002pxvar(--gold-fill)');
-        inc('.gm-field .gm-caret', 'width:2px;height:20px');
+        if (html.includes('<i class="gm-caret"')) e.push('the typed answer has no caret, only its box (3.264.5, the owner)'); inc('.gm-box', 'border-radius:var(--r-box)'); inc('.gm .gm-field', 'border-radius:var(--r-ans)');
         inc('.gm-ans .gm-slot', 'height:38px');
         inc('.opts.grid.short .opt-btn', 'font-size:var(--fs-lg)');
         if (!/--kp-pad:#20233A/.test(root) || !/--kp-pad:#DFE3FB/.test(light)) e.push('the keypad panel keeps its two colours (3.263.0)');
