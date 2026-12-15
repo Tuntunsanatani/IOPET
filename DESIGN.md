@@ -1528,3 +1528,4 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
 - 3.264.4 (the owner): the keypad's keys and letter tiles do not vibrate; their tock alone.
 - 3.264.12 (the owner): a key's sound is a mechanical keyboard's: the switch's click, the cap's clack, the low thock, at full loudness.
 - 3.264.13 (the owner): the key's low thock a little softer (about 4 dB).
+- 3.264.14 (the owner: no colour, IOPET is not Brilliant's brand): the keypad in black and white in every course and screen: grey panel, white keys (dark: dark grey keys), the box ringed in ink while typing (right stays green, a second try gold).
