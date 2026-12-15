@@ -1523,3 +1523,5 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
   4. Next: the next card; Start (or Next set) where Continue stood, Practice this again a line button over it.
 - 3.264.2 (the owner): Review answers is a line button over Continue on the XP page; the XP rolls up with a thin click (`sfx('tick')`).
 - No other words, no instructions. The flame keeps IOPET's orange (`--primary`), XP is `--win`. Styles under `.spark-page` (by hand).
+
+- 3.264.3 (the owner): every sound as loud as the phone allows: made tones lifted 22 dB into a limiter just under full scale (`outBus`), recorded ones through the limiter. A page cannot go over the phone's own volume.
