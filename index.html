@@ -6316,13 +6316,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.264.17',
+  VERSION: '3.264.18',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
   SPLASH_DAY_MS: 1500,                         // 3.10.0 the first open of the day: the name comes letter by letter, then the app opens
   SPLASH_DAY_RM_MS: 1000,                      // 3.10.0 ... the same when the phone asks for no animations (the name only fades in)
   NAV_LOCK_MS: 300,                            // CHANGE #5: taps are ignored this long after a screen change
+  Q_LOCK_MS: 100,                              // 3.264.18 (the owner): ... but after one question to the next only this long (the fade plays on; the next question answers at once)
   STREAK_MILESTONES: [30, 60, 100, 200, 365],  // CHANGE #3: first milestone is 30 days
   XP: { easy: 10, medium: 15, hard: 20 },      // XP for a correct answer
   XP_REVISION: 2,                              // XP for re-answering an already mastered question
@@ -8124,7 +8125,7 @@ function paint(quiet) {
   qFit(sc);
   if (quiet) sc.scrollTop = keep; else if (e.scroll) sc.scrollTop = e.scroll;
   paintNav(e.s);
-  if (!quiet) lock(Math.max(CONFIG.NAV_LOCK_MS, offMs));   // (3.9.5 after the splash: until its light has opened onto the screen)
+  if (!quiet) lock(Math.max(e.s === 'practice' ? CONFIG.Q_LOCK_MS : CONFIG.NAV_LOCK_MS, offMs));   // (3.9.5 after the splash: until its light has opened onto the screen)
   if (AFTER[e.s]) { try { AFTER[e.s](sc); } catch (err2) { if (window.console) console.error(err2); } }
   if (nav) navMorph(nav);
   if (upd && upd.ready && TABS[e.s]) setTimeout(function () { updSoon(true); }, 0);   // 3.33.4 a new version waiting: opening a tab is a quiet moment
@@ -13542,7 +13543,7 @@ function xpCount() {
    taps wait after a new screen; the options and the page answer at once. */
 var qDockAt = -1e9;
 function qSettle() { qDockAt = window.performance.now(); }
-function qSettling(el) { return window.performance.now() - qDockAt < CONFIG.NAV_LOCK_MS && !!el.closest && !!el.closest('.qz>.q-dock'); }
+function qSettling(el) { return window.performance.now() - qDockAt < CONFIG.Q_LOCK_MS && !!el.closest && !!el.closest('.qz>.q-dock'); }
 /* 3.32.0 one more try after a first wrong answer: the sheet goes down, the wrong option stays out (faded, with its cross) */
 ACTIONS.retry = function (pos) {
   var it, sh, on;

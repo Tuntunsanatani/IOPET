@@ -1532,3 +1532,4 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
 - 3.264.15 (the owner): a number inside Hindi text is set .88em and parted from a Hindi letter it touches by .14em (`.hn`, `hiNums`); the words are not changed.
 - 3.264.16 (the owner): the XP coin rings full, not thin: B5 then E6 round bells, a warm body under the second (E5, E4).
 - 3.264.17 (the owner): a little metal on the XP coin: a narrow bright ring over its second note.
+- 3.264.18 (the owner, option A): taps wait 100 ms (not 300) after one question gives way to the next, and the dock's second tap the same (`CONFIG.Q_LOCK_MS`); other screens keep 300 ms.
