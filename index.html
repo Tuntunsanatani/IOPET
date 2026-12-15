@@ -90,7 +90,7 @@
      2 px and --edge-in, the same colour inside it, adds the last .34 px (7 px exactly at 3x) */
   --line:#2C2C2C;--outline:#6B6B6B;--ok-tint:rgba(47,211,154,.10);--field-bad:#C8574F;--bad-tint:rgba(255,69,58,.06);--line-2:#3D3D3D;--lip:transparent;--fill:rgba(255,255,255,.06);--dot-ring:rgba(255,255,255,.05);--fill-2:rgba(255,255,255,.11);--ink-skip:rgba(242,242,242,.75);   /* 3.33.3 Skip's word: the ink at 75 % (§0) */
   --ink:#F2F2F2;--ink2:#B4B4B4;--ink3:#8F8F8F;--ink-deco:#5C5C5C;--ink-off:#3C3C3C;--ink-x:#5C5C5C;   /* 14.9, 8.0 and 5.2:1 on a card; ink3 never on surface-3 (4.0:1): words on that grey block are --ink-off (4.9:1) */
-  --kp-pad:#20233A;--kp-key:#2D3150;--kp-lip:#171A2E;--kp-key2:#383D62;--kp-key2-lip:#1E2140;--kp-blue:#8EA2FF;--kp-bkey:#6E84E8;--kp-bkey-lip:#4B5FC0;--kp-line:rgba(255,255,255,.08);--kp-on:#FFFFFF;--r-key:6px;--fs-box:18px;   /* 3.263.0 (the owner, 15 Dec 2026) the keypad, as Brilliant's: a blue-grey panel, keys with a lip */
+  --kp-pad:#20233A;--kp-key:#2D3150;--kp-lip:#171A2E;--kp-key2:#383D62;--kp-key2-lip:#1E2140;--kp-blue:#8EA2FF;--kp-bkey:#6E84E8;--kp-bkey-lip:#4B5FC0;--kp-line:rgba(255,255,255,.08);--kp-on:#FFFFFF;--r-key:6px;--t-key:60ms;--r-box:4px;--r-ans:10px;--fs-box:18px;   /* 3.263.0 (the owner, 15 Dec 2026) the keypad, as Brilliant's: a blue-grey panel, keys with a lip */
   --mark-off:#707070;               /* a mark that is not text and is off: chart bars of other days, the off switch, an empty ring (3.4:1) */
   --cream:var(--ink);--cream60:var(--ink2);--cream40:var(--ink3);--border:var(--line);
   --primary:#FF8D23;--primary-2:#FFAA5C;--primary-soft:#282828;--primary-ink:#FFAA5C;   /* 8.1:1; its text tone 9.4:1. A chosen thing: orange ring + ink on a neutral fill */
@@ -1756,8 +1756,8 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .calm .gm-caret{opacity:1}
 /* 3.263.0 (the owner, 15 Dec 2026, Brilliant's keypad): the answer a card with a small blue box; the keys on a blue-grey panel,
    each with a lip; Delete alone on the top row (no arrows: one box, the next place is chosen by itself) */
-.gm .gm-field{min-height:68px;padding:12px;border-radius:var(--r-btn);gap:8px}
-.gm-box{display:flex;align-items:center;justify-content:center;min-width:24px;height:38px;padding:0 8px;border-radius:var(--r-key);box-shadow:inset 0 0 0 2px var(--kp-blue);font-size:var(--fs-box);transition:box-shadow var(--t-state) var(--ease-std)}
+.gm .gm-field{min-height:68px;padding:12px;border-radius:var(--r-ans);gap:8px}
+.gm-box{display:flex;align-items:center;justify-content:center;min-width:24px;height:38px;padding:0 8px;border-radius:var(--r-box);box-shadow:inset 0 0 0 2px var(--kp-blue);font-size:var(--fs-box);transition:box-shadow var(--t-state) var(--ease-std)}
 .gm-box .gm-val,.gm-field .gm-was{font-weight:600}   /* 3.263.2 (the owner): the typed number less bold */
 .gm-box.try{box-shadow:inset 0 0 0 2px var(--gold-fill)}
 .gm-box.ok{box-shadow:inset 0 0 0 2px var(--right)}
@@ -1765,25 +1765,25 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm-field .gm-caret{width:2px;height:20px;margin-left:1px;background:var(--kp-blue)}
 .gm-box.try .gm-caret{background:var(--gold-fill)}
 .gm-field .gm-was{margin-right:4px;font-size:var(--fs-box);text-decoration-thickness:2px}
-.gm-pad{margin-top:12px;padding:12px;border-radius:var(--r-btn);background:var(--kp-pad)}
+.gm-pad{margin-top:12px;padding:12px;border-radius:var(--r-btn);background:var(--kp-pad);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}   /* 3.264.9 (the owner: on the iPad two keys at once did not both type): the phone takes no gesture here (no pinch, no scroll, no text pick), so each finger is a key */
 .gm-pad-top{display:flex;justify-content:flex-end;gap:8px;padding-bottom:8px;margin-bottom:8px;border-bottom:2px solid var(--kp-line)}
 .gm-pad .gm-keys{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0}
 .gm-pad .gm-keys.six{grid-template-columns:repeat(6,minmax(0,1fr))}
-.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile{width:auto;height:34px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:0 3px 0 var(--kp-lip);font-size:var(--fs-in);font-weight:600;color:var(--ink);transition:transform var(--t-press-dn) var(--ease-std)}
-.gm-pad .gm-key:active:not([aria-disabled="true"]),.gm-pad .gm-bank .gm-tile:active:not([aria-disabled="true"]),.gm-pad .prs{transform:translateY(3px);box-shadow:0 0 0 var(--kp-lip)}
-.gm-pad .gm-key.del{width:42px;height:32px;background:var(--kp-key2);box-shadow:0 3px 0 var(--kp-key2-lip);color:var(--ink)}
+.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile{width:auto;height:34px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:0 2px 0 var(--kp-lip);font-size:var(--fs-in);font-weight:600;color:var(--ink);transition:transform var(--t-key) var(--ease-std),box-shadow var(--t-key) var(--ease-std)}   /* 3.264.8 (the owner, Brilliant: quickly down, quickly back, frictionless): 60 ms each way */
+.gm-pad .gm-key:active:not([aria-disabled="true"]),.gm-pad .gm-bank .gm-tile:active:not([aria-disabled="true"]),.gm-pad .prs{transform:translateY(2px);box-shadow:0 0 0 var(--kp-lip)}   /* 3.264.6 (the owner, Brilliant measured: a 2 px lip): down while the finger is on it, up when it lifts, no glide */
+.gm-pad .gm-key.del{width:42px;height:32px;background:var(--kp-key2);box-shadow:0 2px 0 var(--kp-key2-lip);color:var(--ink)}
 .gm-pad .gm-key.del .li{width:19px;height:19px;stroke-width:1.6}   /* 3.263.2 (the owner): a thinner line */
 .gm-pad .gm-key.del:active:not([aria-disabled="true"]),.gm-pad .gm-key.del.prs{box-shadow:0 0 0 var(--kp-key2-lip)}
 .gm-pad .gm-key.tall{grid-row:1/span 2;grid-column:6;height:auto}
-.gm-pad .gm-key.neg{background:var(--kp-bkey);box-shadow:0 3px 0 var(--kp-bkey-lip);color:var(--kp-on);font-size:var(--fs-md)}
+.gm-pad .gm-key.neg{background:var(--kp-bkey);box-shadow:0 2px 0 var(--kp-bkey-lip);color:var(--kp-on);font-size:var(--fs-md)}
 .gm-pad .gm-key.neg:active:not([aria-disabled="true"]),.gm-pad .gm-key.neg.prs{box-shadow:0 0 0 var(--kp-bkey-lip)}
 .gm-pad .gm-bank{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:0}
 .gm-pad .gm-bank .gm-tile.ghost{visibility:hidden}
-.gm-ans{display:flex;align-items:center;justify-content:center;min-height:68px;padding:12px;border-radius:var(--r-btn);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
+.gm-ans{display:flex;align-items:center;justify-content:center;min-height:68px;padding:12px;border-radius:var(--r-ans);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
 .gm-ans .gm-slots{grid-template-columns:repeat(var(--n),minmax(0,34px))}
-.gm-ans .gm-slot{height:38px;border-radius:var(--r-key);background:transparent;box-shadow:inset 0 0 0 2px var(--edge)}
+.gm-ans .gm-slot{height:38px;border-radius:var(--r-box);background:transparent;box-shadow:inset 0 0 0 2px var(--edge)}
 .gm-ans .gm-slot.next{box-shadow:inset 0 0 0 2px var(--kp-blue)}
-.gm-ans .gm-slot>.gm-tile{height:auto;border-radius:var(--r-key);font-size:var(--fs-box);font-weight:600;box-shadow:inset 0 0 0 2px var(--edge)}
+.gm-ans .gm-slot>.gm-tile{height:auto;border-radius:var(--r-box);font-size:var(--fs-box);font-weight:600;box-shadow:inset 0 0 0 2px var(--edge)}
 .gm-ans .gm-slot>.gm-tile.ok{background:transparent;box-shadow:inset 0 0 0 2px var(--right)}
 .gm-ans .gm-slot.next.try{box-shadow:inset 0 0 0 2px var(--gold-fill)}
 .gm-ans .gm-slot>.gm-tile.try,.gm-ans .gm-slot>.gm-tile.bad{opacity:1;background:transparent;text-decoration:line-through;text-decoration-thickness:2px;color:var(--ink3)}
@@ -6314,7 +6314,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.264.3',
+  VERSION: '3.264.9',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6765,12 +6765,34 @@ function pressDown(ev) {
   var b = ev.target && ev.target.closest ? ev.target.closest('.btn') : null;   // every pressed button of the app (its own onclick too, as Training's)
   if (!b && ev.target && ev.target.closest) b = ev.target.closest('.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile');   // 3.263.1 (the owner): a keypad key goes down for real too
   if (b && b.getAttribute('aria-disabled') === 'true') b = null;
+  if (b && !b.disabled && b.closest('.gm-pad') && (ev.isPrimary !== false || ev.pointerType !== 'mouse')) { padDown(b); return; }   // 3.264.5 (the owner)
   if (pressEl) pressEl.classList.remove('prs');
   pressEl = b && !b.disabled && !b.classList.contains('au-go') && !calmMotion() ? b : null; pressT0 = Date.now();
   if (pressEl) pressEl.classList.add('prs');
 }
 function pressOff() { if (pressEl) { var b = pressEl; setTimeout(function () { if (pressEl !== b) b.classList.remove('prs'); else if (Date.now() - pressT0 > 400) { b.classList.remove('prs'); pressEl = null; } }, 420); } }
-var pressPass = null;
+var pressPass = null, padT = 0;
+/* 3.264.5 (the owner, Brilliant's keypad beside ours: "I can't control it"): a key types the moment the finger touches it, not
+   when it lifts, so fast thumbs, two at once or one landing before the other lifts, never lose a key (a click needs the same
+   key under the finger from down to up, and the page is drawn anew between). The click that follows is let go. */
+function padDown(b) {
+  var sel = b.getAttribute('data-k') ? '[data-k="' + b.getAttribute('data-k') + '"]' : b.getAttribute('data-act') === 'gsd' ? '[data-act=gsd]' : '', k;
+  padT = Date.now();
+  if (b.classList.contains('gm-tile')) sel = '';
+  pressPass = b; b.click(); pressPass = null;
+  k = sel ? elScreens.querySelector('.gm-pad ' + sel) : null;
+  if (!k && document.body.contains(b)) k = b;
+  if (!k) return;
+  k.classList.add('prs');
+  padHeld.push(sel || k);
+}
+/* the key stays down while the finger is on it and comes up the moment it lifts (the page drawn anew finds it by its key) */
+var padHeld = [];
+function padUp() {
+  if (!padHeld.length) return;
+  padHeld.forEach(function (h) { var k = typeof h === 'string' ? elScreens.querySelector('.gm-pad ' + h) : h; if (k) k.classList.remove('prs'); });
+  padHeld = [];
+}
 /* a keypad key works at once; the page drawn anew shows the same key still down until it has been down --t-press-dn */
 function keyNow(b) {
   var sel = b.getAttribute('data-k') ? '[data-k="' + b.getAttribute('data-k') + '"]' : b.getAttribute('data-act') === 'gsd' ? '[data-act=gsd]' : '', t0 = pressT0, k;
@@ -6781,7 +6803,8 @@ function keyNow(b) {
   setTimeout(function () { k.classList.remove('prs'); }, Math.max(PRESS_DN - (Date.now() - t0), 0) + PRESS_WAIT);
 }
 function pressClick(ev) {                                             // (capture: before onClick and a Training button's own onclick)
-  var b = pressEl, w;
+  var b = pressEl, w, t = ev.target && ev.target.closest ? ev.target.closest('.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile') : null;
+  if (ev.detail > 0 && Date.now() - padT < 1500 && (t || !document.body.contains(ev.target))) { ev.stopPropagation(); ev.preventDefault(); return; }   // the key already typed on touch
   if (!b || pressPass === b || !b.contains(ev.target)) return;
   pressEl = null; w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;   // 3.252.0 (the owner's pick of four prototypes): fully down, then 70 ms, then its work
   ev.stopPropagation(); ev.preventDefault();
@@ -11447,6 +11470,7 @@ function swDown(ev) {
   var t = ev.target, pg = elScreens && elScreens.querySelector('.page.qz');
   if (!pg || !S || S.done || dScrub || (ev.pointerType === 'mouse' && ev.button !== 0) || !t || !t.closest || !pg.contains(t)) return;
   if (t.closest('.q-header, .p-dots, .q-dots, .q-dock, input, textarea') || pg.classList.contains('why')) return;   // 3.105.0 (the owner) a game too: sideways is the question's, up and down a card's
+  if (t.closest('.gm-pad')) return;                  // 3.264.9 the keypad is only typed on: two thumbs at once are two keys, never a swipe
   if (t.closest('.gm-fit .gf-pc')) return;           // 3.260.0 (the owner) only a piece is dragged; off the pieces a swipe turns the level, as everywhere. 3.211.0 a Training figure: its pieces are dragged every way, so no swipe there
   sw = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: Date.now(), dx: 0, on: false, parts: null };
 }
@@ -11775,7 +11799,7 @@ function gNumHtml(it, stage, fresh, ask, ok, shown, glow) {
   });
   return '<div class="gm gm-num' + (ask ? '' : ' over') + '"><div class="gm-field" role="status" aria-label="' + (val ? 'Your answer: ' + esc(val) : was ? 'Struck out: ' + esc(was) : 'Type the answer') + say + '">' +
     (was ? '<s class="gm-was num">' + esc(String(was).replace('-', '−')) + '</s>' : '') + '<span class="' + box + '"><span class="gm-val num">' + esc(String(val || '').replace('-', '−')) + '</span>' +
-    (ask ? '<i class="gm-caret" aria-hidden="true"></i>' : '') + '</span></div><div class="gm-pad"><div class="gm-pad-top"><button type="button" class="gm-key del" data-act="gk" data-k="del"' +
+    '</span></div><div class="gm-pad"><div class="gm-pad-top"><button type="button" class="gm-key del" data-act="gk" data-k="del"' +
     (ask ? '' : ' aria-disabled="true"') + ' aria-label="Delete">' + li('del', 26) + '</button></div><div class="gm-keys' + (g.key ? ' six' : '') + '">' + keys + '</div></div></div>';
 }
 /* order: a tap picks a card up; a tap on another swaps the two; a tap on the same one puts it down */
@@ -11823,7 +11847,19 @@ function gKey(c) {
   else if (c === '.' && it.g.key === '.') { if (v.indexOf('.') < 0) v = (v === '' || v === '-' ? v + '0' : v) + '.'; }
   else if (/^\d$/.test(c) && v.replace(/[^0-9]/g, '').length < 9) v = v.replace(/^(-?)0$/, '$1') + c;
   if (v === it.typed) return;
+  if (gTypeInPlace(it, v)) return;
   gPaint(it, function () { it.typed = v; });
+}
+/* 3.264.7 (the owner: the keys bounced like a ball as the box grew): a key changes only the number in its box. Nothing else
+   is drawn anew, nothing flies: the box just takes the digit, as Brilliant's. The whole question is drawn again only when
+   Check turns ready or not (the first digit in, the last one out). */
+function gTypeInPlace(it, v) {
+  var el = elScreens.querySelector('.gm-num .gm-field .gm-box .gm-val'), f = el && el.closest('.gm-field');
+  if (!el || qStage(it) !== 'ask' || !it.typed || !v || it.was) return false;
+  it.typed = v;
+  el.textContent = String(v).replace('-', '\u2212');
+  f.setAttribute('aria-label', 'Your answer: ' + v);
+  return true;
 }
 /* the keys of a computer type the number too (Enter checks it) */
 function gKeyEv(ev) {
@@ -13957,7 +13993,7 @@ function onClick(ev) {
   if (!el || el.disabled || qSettling(el)) return;                 // 3.40.2 (the second tap of a double tap, on the dock)
   if (el.classList && el.classList.contains('nav-item')) { splash(el, ev); flashNav(el); sense('select'); }   // 3.16.0 a tab: felt, never heard
   if (locked() || busyOn) return;                                   // CHANGE #5: navigation lock; nothing is tappable during a network step
-  if (/(^| )(btn-primary|ch-card|topic-card-btn|seg-btn|opt-btn|gm-card|gm-tile|gm-slot|gm-key)( |$)/.test(el.className) && !/(^| )btn-check( |$)/.test(el.className)) sense('select');   // (CHECK has its own rhythm: right or wrong)   // the big buttons answer the finger (an answer has its own rhythm)
+  if (/(^| )(btn-primary|ch-card|topic-card-btn|seg-btn|opt-btn|gm-card|gm-tile|gm-slot|gm-key)( |$)/.test(el.className) && !/(^| )btn-check( |$)/.test(el.className) && !(el.closest && el.closest('.gm-pad'))) sense('select');   // 3.264.4 (the owner) the keypad's keys and letters: heard, not felt   // (CHECK has its own rhythm: right or wrong)   // the big buttons answer the finger (an answer has its own rhythm)
   if (el.classList && el.classList.contains('ch-panel') && !/(^| )k-(locked|soon)( |$)/.test(el.className) && !calmMotion()) {
     el.classList.add('press'); splash(el, ev, 'go'); lock(260);
     setTimeout(function () { run(el.getAttribute('data-act'), el, ev); }, 170);     // the press is seen first (a sixth of a second)
@@ -14913,7 +14949,8 @@ function boot() {
   elPhone.addEventListener('pointerdown', dDown);                    // 3.52.0 the dots follow a finger slid along them
   elPhone.addEventListener('pointerdown', swDown);
   elPhone.addEventListener('pointerdown', pressDown, true);
-  elPhone.addEventListener('click', pressClick, true);         // 3.251.0 a button fully down before its work
+  elPhone.addEventListener('click', pressClick, true);
+  window.addEventListener('pointerup', padUp, true); window.addEventListener('pointercancel', padUp, true);         // 3.251.0 a button fully down before its work
   elPhone.addEventListener('pointercancel', pressOff, true); elPhone.addEventListener('pointerup', pressOff, true);
   elPhone.addEventListener('animationstart', qHintFelt);             // 3.76.0
   elPhone.addEventListener('animationiteration', qHintFelt);                   // 3.72.0 a swipe turns the question
