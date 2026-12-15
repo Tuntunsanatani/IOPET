@@ -1769,7 +1769,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm-pad-top{display:flex;justify-content:flex-end;gap:8px;padding-bottom:8px;margin-bottom:8px;border-bottom:2px solid var(--kp-line)}
 .gm-pad .gm-keys{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0}
 .gm-pad .gm-keys.six{grid-template-columns:repeat(6,minmax(0,1fr))}
-.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile{width:auto;height:34px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:0 2px 0 var(--kp-lip);font-size:var(--fs-in);font-weight:600;color:var(--ink);transition:transform var(--t-key) ease-out,box-shadow var(--t-key) ease-out}   /* 3.264.8 (the owner, Brilliant: quickly down, quickly back, frictionless): 60 ms each way */
+.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile{width:auto;height:34px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:0 2px 0 var(--kp-lip);font-size:var(--fs-in);font-weight:600;color:var(--ink);transition:transform var(--t-key) var(--ease-std),box-shadow var(--t-key) var(--ease-std)}   /* 3.264.8 (the owner, Brilliant: quickly down, quickly back, frictionless): 60 ms each way */
 .gm-pad .gm-key:active:not([aria-disabled="true"]),.gm-pad .gm-bank .gm-tile:active:not([aria-disabled="true"]),.gm-pad .prs{transform:translateY(2px);box-shadow:0 0 0 var(--kp-lip)}   /* 3.264.6 (the owner, Brilliant measured: a 2 px lip): down while the finger is on it, up when it lifts, no glide */
 .gm-pad .gm-key.del{width:42px;height:32px;background:var(--kp-key2);box-shadow:0 2px 0 var(--kp-key2-lip);color:var(--ink)}
 .gm-pad .gm-key.del .li{width:19px;height:19px;stroke-width:1.6}   /* 3.263.2 (the owner): a thinner line */
