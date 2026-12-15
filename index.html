@@ -1784,7 +1784,12 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm-ans .gm-slot{height:38px;border-radius:var(--r-key);background:transparent;box-shadow:inset 0 0 0 2px var(--edge)}
 .gm-ans .gm-slot.next{box-shadow:inset 0 0 0 2px var(--kp-blue)}
 .gm-ans .gm-slot>.gm-tile{height:auto;border-radius:var(--r-key);font-size:var(--fs-box);font-weight:600;box-shadow:inset 0 0 0 2px var(--edge)}
-.gm-ans .gm-slot>.gm-tile.ok{box-shadow:inset 0 0 0 2px var(--right)}
+.gm-ans .gm-slot>.gm-tile.ok{background:transparent;box-shadow:inset 0 0 0 2px var(--right)}
+.gm-ans .gm-slot.next.try{box-shadow:inset 0 0 0 2px var(--gold-fill)}
+.gm-ans .gm-slot>.gm-tile.try,.gm-ans .gm-slot>.gm-tile.bad{opacity:1;background:transparent;text-decoration:line-through;text-decoration-thickness:2px;color:var(--ink3)}
+.gm-ans .gm-slot>.gm-tile.try{box-shadow:inset 0 0 0 2px var(--gold-fill)}
+.gm-ans .gm-slot>.gm-tile.bad{box-shadow:inset 0 0 0 2px var(--edge)}
+.gm-ans .gm-slot>.gm-tile{font-weight:600}
 .gm.over .gm-pad .gm-key,.gm.over .gm-pad .gm-bank .gm-tile{opacity:.4}
 @media (prefers-reduced-motion:reduce){.gm *,.gm{animation:none !important;transition:none !important}}
 /* small examples side by side in an explanation (counting: one coloured example of each kind) */
@@ -6239,7 +6244,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.263.2',
+  VERSION: '3.263.3',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -7330,6 +7335,9 @@ function sfx(kind) {
     else if (kind === 'ok') {                      // 3.262.0 (the owner's pick B2, 14 Dec 2026) calm and clear: three soft rising notes (G5 C6 E6) over one round low note that swells once (C3 + C4); no pulses
       tone(784, 0, 0.26, 0.055); tone(1047, 0.08, 0.3, 0.06); tone(1319, 0.16, 0.44, 0.065); tone(2638, 0.16, 0.22, 0.01);
       tone(262, 0.16, 0.65, 0.08, 'sine', 0.06); tone(131, 0.16, 0.6, 0.09, 'sine', 0.06);
+    }
+    else if (kind === 'key') {                     // 3.263.3 (the owner, 15 Dec 2026) a keypad key: our own short, soft wooden tock (made here, no recording)
+      tone(1180, 0, 0.035, 0.03, 'sine', 0.002); tone(590, 0, 0.05, 0.035, 'triangle', 0.002);
     }
     else if (kind === 'shown') {                   // 3.262.0 (the owner's pick A) an answer the app shows by itself turns green: two soft bells (C6 E6)
       tone(1047, 0, 0.32, 0.07); tone(2094, 0, 0.18, 0.012); tone(1319, 0.09, 0.38, 0.07); tone(2638, 0.09, 0.2, 0.012);
@@ -11649,10 +11657,10 @@ function gameHtml(it, stage, fresh) {
   for (k = 0; k < g.n; k++) {
     x = it.slots[k];
     if (x >= 0) used[x] = 1;
-    cls = look(k);
-    h += '<button type="button" class="gm-slot' + (x < 0 ? (k === nx ? ' next' : '') : ' full') + '" data-act="gs" data-i="' + k + '"' + (!ask || x < 0 || it.lock[k] ? ' aria-disabled="true"' : '') +
-      ' aria-label="Letter ' + (k + 1) + (x < 0 ? ', empty' : ': ' + g.tiles[x] + (/ bad/.test(cls) ? ', wrong' : / ok/.test(cls) ? ', right' : '')) + '">' +
-      (x >= 0 ? '<span class="gm-tile' + cls + '" data-tk="t' + x + '" style="--i:' + k + '">' + mark(cls) + g.tiles[x] + '</span>' : '') + '</button>';
+    cls = look(k).replace(/ (shake|ok-in|ok-show)/g, '').replace(' bad', stage === 'miss' ? ' try' : ' bad');   // 3.263.2 (the owner): only the box speaks, as a typed number's
+    h += '<button type="button" class="gm-slot' + (x < 0 ? (k === nx ? ' next' + (stage === 'ask2' ? ' try' : '') : '') : ' full') + '" data-act="gs" data-i="' + k + '"' + (!ask || x < 0 || it.lock[k] ? ' aria-disabled="true"' : '') +
+      ' aria-label="Letter ' + (k + 1) + (x < 0 ? ', empty' : ': ' + g.tiles[x] + (/ (bad|try)/.test(cls) ? ', wrong' : / ok/.test(cls) ? ', right' : '')) + '">' +
+      (x >= 0 ? '<span class="gm-tile' + cls + '" data-tk="t' + x + '" style="--i:' + k + '">' + g.tiles[x] + '</span>' : '') + '</button>';
   }
   h += '</div></div><div class="gm-pad"><div class="gm-pad-top"><button type="button" class="gm-key del" data-act="gsd"' + (ask ? '' : ' aria-disabled="true"') + ' aria-label="Delete">' + li('del', 26) + '</button></div><div class="gm-bank">';
   it.bank.forEach(function (x) {
@@ -11693,6 +11701,7 @@ function gSwap(it, a, b) {
 }
 /* spell: a letter from the tray goes to the first free place; a letter in its place goes back to the tray */
 ACTIONS.gt = function (el) {
+  sfx('key');
   var it = gIt(), x = parseInt(el.getAttribute('data-i'), 10), k;
   if (!it || it.g.t !== 'spell' || !(x >= 0 && x < it.g.tiles.length) || it.slots.indexOf(x) >= 0) return;
   k = gNext(it);
@@ -11706,6 +11715,7 @@ ACTIONS.gs = function (el) {
 };
 /* 3.263.0 the keypad's Delete: the last letter placed goes back to the tray */
 ACTIONS.gsd = function () {
+  sfx('key');
   var it = gIt(), k;
   if (!it || it.g.t !== 'spell') return;
   for (k = it.g.n - 1; k >= 0; k--) if (it.slots[k] >= 0 && !it.lock[k]) break;
@@ -11713,7 +11723,7 @@ ACTIONS.gsd = function () {
   gPaint(it, function () { it.slots[k] = -1; });
 };
 /* num: the app's own keys (a phone's keyboard would cover half the question and move the page) */
-ACTIONS.gk = function (el) { gKey(el.getAttribute('data-k')); };
+ACTIONS.gk = function (el) { sfx('key'); gKey(el.getAttribute('data-k')); };   // 3.263.3 each key its tock
 function gKey(c) {
   var it = gIt(), v;
   if (!it || it.g.t !== 'num') return;
