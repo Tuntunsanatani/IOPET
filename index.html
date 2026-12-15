@@ -1769,13 +1769,13 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm-pad-top{display:flex;justify-content:flex-end;gap:8px;padding-bottom:8px;margin-bottom:8px;border-bottom:2px solid var(--kp-line)}
 .gm-pad .gm-keys{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0}
 .gm-pad .gm-keys.six{grid-template-columns:repeat(6,minmax(0,1fr))}
-.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile{width:auto;height:34px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:0 3px 0 var(--kp-lip);font-size:var(--fs-in);font-weight:600;color:var(--ink);transition:transform var(--t-press-dn) var(--ease-std)}
-.gm-pad .gm-key:active:not([aria-disabled="true"]),.gm-pad .gm-bank .gm-tile:active:not([aria-disabled="true"]),.gm-pad .prs{transform:translateY(3px);box-shadow:0 0 0 var(--kp-lip)}
-.gm-pad .gm-key.del{width:42px;height:32px;background:var(--kp-key2);box-shadow:0 3px 0 var(--kp-key2-lip);color:var(--ink)}
+.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile{width:auto;height:34px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:0 2px 0 var(--kp-lip);font-size:var(--fs-in);font-weight:600;color:var(--ink);transition:none}
+.gm-pad .gm-key:active:not([aria-disabled="true"]),.gm-pad .gm-bank .gm-tile:active:not([aria-disabled="true"]),.gm-pad .prs{transform:translateY(2px);box-shadow:0 0 0 var(--kp-lip)}   /* 3.264.6 (the owner, Brilliant measured: a 2 px lip): down while the finger is on it, up when it lifts, no glide */
+.gm-pad .gm-key.del{width:42px;height:32px;background:var(--kp-key2);box-shadow:0 2px 0 var(--kp-key2-lip);color:var(--ink)}
 .gm-pad .gm-key.del .li{width:19px;height:19px;stroke-width:1.6}   /* 3.263.2 (the owner): a thinner line */
 .gm-pad .gm-key.del:active:not([aria-disabled="true"]),.gm-pad .gm-key.del.prs{box-shadow:0 0 0 var(--kp-key2-lip)}
 .gm-pad .gm-key.tall{grid-row:1/span 2;grid-column:6;height:auto}
-.gm-pad .gm-key.neg{background:var(--kp-bkey);box-shadow:0 3px 0 var(--kp-bkey-lip);color:var(--kp-on);font-size:var(--fs-md)}
+.gm-pad .gm-key.neg{background:var(--kp-bkey);box-shadow:0 2px 0 var(--kp-bkey-lip);color:var(--kp-on);font-size:var(--fs-md)}
 .gm-pad .gm-key.neg:active:not([aria-disabled="true"]),.gm-pad .gm-key.neg.prs{box-shadow:0 0 0 var(--kp-bkey-lip)}
 .gm-pad .gm-bank{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:0}
 .gm-pad .gm-bank .gm-tile.ghost{visibility:hidden}
@@ -6314,7 +6314,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.264.5',
+  VERSION: '3.264.6',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6780,12 +6780,18 @@ function padDown(b) {
   padT = Date.now();
   if (b.classList.contains('gm-tile')) sel = '';
   pressPass = b; b.click(); pressPass = null;
-  if (calmMotion()) return;
   k = sel ? elScreens.querySelector('.gm-pad ' + sel) : null;
   if (!k && document.body.contains(b)) k = b;
   if (!k) return;
   k.classList.add('prs');
-  setTimeout(function () { k.classList.remove('prs'); }, PRESS_DN + PRESS_WAIT);
+  padHeld.push(sel || k);
+}
+/* the key stays down while the finger is on it and comes up the moment it lifts (the page drawn anew finds it by its key) */
+var padHeld = [];
+function padUp() {
+  if (!padHeld.length) return;
+  padHeld.forEach(function (h) { var k = typeof h === 'string' ? elScreens.querySelector('.gm-pad ' + h) : h; if (k) k.classList.remove('prs'); });
+  padHeld = [];
 }
 /* a keypad key works at once; the page drawn anew shows the same key still down until it has been down --t-press-dn */
 function keyNow(b) {
@@ -14930,7 +14936,8 @@ function boot() {
   elPhone.addEventListener('pointerdown', dDown);                    // 3.52.0 the dots follow a finger slid along them
   elPhone.addEventListener('pointerdown', swDown);
   elPhone.addEventListener('pointerdown', pressDown, true);
-  elPhone.addEventListener('click', pressClick, true);         // 3.251.0 a button fully down before its work
+  elPhone.addEventListener('click', pressClick, true);
+  window.addEventListener('pointerup', padUp, true); window.addEventListener('pointercancel', padUp, true);         // 3.251.0 a button fully down before its work
   elPhone.addEventListener('pointercancel', pressOff, true); elPhone.addEventListener('pointerup', pressOff, true);
   elPhone.addEventListener('animationstart', qHintFelt);             // 3.76.0
   elPhone.addEventListener('animationiteration', qHintFelt);                   // 3.72.0 a swipe turns the question
