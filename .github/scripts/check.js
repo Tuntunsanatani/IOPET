@@ -279,7 +279,7 @@ try {
         if (html.includes('<i class="gm-caret"')) e.push('the typed answer has no caret, only its box (3.264.5, the owner)'); inc('.gm-box', 'border-radius:var(--r-box)'); inc('.gm .gm-field', 'border-radius:var(--r-ans)');
         inc('.gm-ans .gm-slot', 'height:38px');
         inc('.opts.grid.short .opt-btn', 'font-size:var(--fs-lg)');
-        if (!/--kp-pad:#20233A/.test(root) || !/--kp-pad:#DFE3FB/.test(light)) e.push('the keypad panel keeps its two colours (3.263.0)');
+        if (!/--kp-pad:#1E1E1E/.test(root) || !/--kp-pad:#EDEDED/.test(light)) e.push('the keypad panel keeps its two greys (3.264.14, the owner: black and white)');
         if (/'<button type="button" class="gm-key[^']*' \+ \(c === 'del'/.test(html) || /data-k="L"|data-k="R"/.test(html)) e.push('Delete stays alone on the keypad\'s top row, with no arrows (3.263.0)');
         inc('.qz .opts.grid.short .opt-btn', 'min-height:60px;font-size:var(--fs-in)');   // 3.158.0 (the owner, Brilliant measured again): an option 60 px, its words 16 px
         return e;
