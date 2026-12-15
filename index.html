@@ -1765,7 +1765,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm-field .gm-caret{width:2px;height:20px;margin-left:1px;background:var(--kp-blue)}
 .gm-box.try .gm-caret{background:var(--gold-fill)}
 .gm-field .gm-was{margin-right:4px;font-size:var(--fs-box);text-decoration-thickness:2px}
-.gm-pad{margin-top:12px;padding:12px;border-radius:var(--r-btn);background:var(--kp-pad)}
+.gm-pad{margin-top:12px;padding:12px;border-radius:var(--r-btn);background:var(--kp-pad);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}   /* 3.264.9 (the owner: on the iPad two keys at once did not both type): the phone takes no gesture here (no pinch, no scroll, no text pick), so each finger is a key */
 .gm-pad-top{display:flex;justify-content:flex-end;gap:8px;padding-bottom:8px;margin-bottom:8px;border-bottom:2px solid var(--kp-line)}
 .gm-pad .gm-keys{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0}
 .gm-pad .gm-keys.six{grid-template-columns:repeat(6,minmax(0,1fr))}
@@ -6314,7 +6314,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.264.8',
+  VERSION: '3.264.9',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -11470,6 +11470,7 @@ function swDown(ev) {
   var t = ev.target, pg = elScreens && elScreens.querySelector('.page.qz');
   if (!pg || !S || S.done || dScrub || (ev.pointerType === 'mouse' && ev.button !== 0) || !t || !t.closest || !pg.contains(t)) return;
   if (t.closest('.q-header, .p-dots, .q-dots, .q-dock, input, textarea') || pg.classList.contains('why')) return;   // 3.105.0 (the owner) a game too: sideways is the question's, up and down a card's
+  if (t.closest('.gm-pad')) return;                  // 3.264.9 the keypad is only typed on: two thumbs at once are two keys, never a swipe
   if (t.closest('.gm-fit .gf-pc')) return;           // 3.260.0 (the owner) only a piece is dragged; off the pieces a swipe turns the level, as everywhere. 3.211.0 a Training figure: its pieces are dragged every way, so no swipe there
   sw = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: Date.now(), dx: 0, on: false, parts: null };
 }
