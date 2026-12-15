@@ -1862,6 +1862,8 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .end-wi{width:36px;height:36px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;background:var(--surface-3)}
 .end-win.g .end-wi{color:var(--right)}.end-win.y .end-wi{color:var(--gold)}
 .spark-page.run .end-wins{animation:spark-in 200ms ease-out both}
+/* 3.264.15 (the owner) figures inside Hindi a step smaller, parted from a Hindi letter they touch */
+.hn{font-size:.88em}.hn-r{margin-right:.14em}.hn-l{margin-left:.14em}
 /* small examples side by side in an explanation (counting: one coloured example of each kind) */
 .rv-x .fig-fig svg{width:auto;max-width:92px;max-height:82px}
 .rv-x .figs .fig-fig{margin:4px}
@@ -6314,7 +6316,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.264.14',
+  VERSION: '3.264.16',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -7477,8 +7479,12 @@ function sfx(kind) {
     }
     else if (kind === 'bad') { tone(220, 0, 0.16, 0.07); tone(185, 0.09, 0.26, 0.06); }                          // (the same) 3.16.0 A then F#
     else if (kind === 'coin') {                    // 3.82.0 the XP's coin, made here (no recording): a light tick, then a short two-note bell that rings out
-      tone(1568, 0, 0.05, 0.035, 'square');
-      tone(2093, 0.06, 0.32, 0.055); tone(2637, 0.06, 0.38, 0.045); tone(3136, 0.085, 0.42, 0.03); tone(4186, 0.06, 0.14, 0.014, 'triangle');
+      // 3.264.16 (the owner: "too thin; a real coin, as Apple makes its sounds"): two bright, round notes (B5 then E6), each a
+      // clean bell with a soft octave over it, and under the second a warm body an octave and two down, so it rings full, not thin
+      hiss(5200, 2, 0, 0.006, 0.25);
+      tone(988, 0, 0.11, 0.06, 'sine', 0.002); tone(1976, 0, 0.06, 0.012, 'sine', 0.002); tone(494, 0, 0.1, 0.03, 'sine', 0.003);
+      tone(1319, 0.075, 0.5, 0.065, 'sine', 0.002); tone(2638, 0.075, 0.22, 0.012, 'sine', 0.002); tone(3957, 0.075, 0.1, 0.004, 'sine', 0.002);
+      tone(659, 0.075, 0.42, 0.04, 'sine', 0.004); tone(330, 0.075, 0.34, 0.035, 'sine', 0.006);
     }
     else if (kind === 'done') { tone(523, 0, 0.12, 0.1); tone(659, 0.1, 0.12, 0.1); tone(784, 0.2, 0.22, 0.1); }
     else if (kind === 'win') {                                  /* timed with the celebration: the icon lands at 0.7 s, the tick pops at 1 s */
@@ -8113,6 +8119,7 @@ function paint(quiet) {
   if (qTurnIn) { qTurnIn = false; if (e.s === 'practice' && !motionOff() && !(user && user.settings.calm)) sc.classList.add('qn'); }   // 3.161.0 never with Reduce animations or the phone's reduce-motion   // 3.160.0 the next question fades in, nothing moves
   if (elPhone) elPhone.classList.toggle('bar-top', !!sc.querySelector('.subj-row'));   // 3.131.0 the subject bar is pinned at the top: no fade over it
   if (elPhone) elPhone.classList.toggle('wide', !!sc.querySelector('.page.qz') && wideNow());   // 3.58.0 a lying tablet: a set or a paper across the screen
+  hiNums(sc);
   qFit(sc);
   if (quiet) sc.scrollTop = keep; else if (e.scroll) sc.scrollTop = e.scroll;
   paintNav(e.s);
@@ -8120,6 +8127,34 @@ function paint(quiet) {
   if (AFTER[e.s]) { try { AFTER[e.s](sc); } catch (err2) { if (window.console) console.error(err2); } }
   if (nav) navMorph(nav);
   if (upd && upd.ready && TABS[e.s]) setTimeout(function () { updSoon(true); }, 0);   // 3.33.4 a new version waiting: opening a tab is a quiet moment
+}
+/* 3.264.15 (the owner: "17वाँ" — the number looked bigger than the Hindi and stuck to it) a number written inside Hindi words
+   is drawn by the Latin font, whose figures stand taller than Tiro's letters, and nothing parts it from the Hindi joined to it.
+   Each run of figures in a text that also holds Devanagari is set a step smaller (.hn), with a thin space on the side that
+   touches a Hindi letter. The words themselves are not changed. */
+var HI_RE = /[\u0900-\u097F]/, NUM_RE = /[0-9]+(?:[.,][0-9]+)*/g;
+function hiNums(root) {
+  var w, n, list = [], i;
+  if (!root || !document.createTreeWalker) return;
+  w = document.createTreeWalker(root, 4, null, false);
+  while ((n = w.nextNode())) {
+    if (/[0-9]/.test(n.nodeValue) && n.parentNode && !n.parentNode.closest('.num,.gm-pad,.gm-field,svg,script,style,.hn') &&
+        (HI_RE.test(n.nodeValue) || HI_RE.test((n.parentNode.textContent || '')))) list.push(n);
+  }
+  for (i = 0; i < list.length; i++) hiSplit(list[i]);
+}
+function hiSplit(n) {
+  var t = n.nodeValue, f = document.createDocumentFragment(), at = 0, m, sp, b, a;
+  NUM_RE.lastIndex = 0;
+  while ((m = NUM_RE.exec(t))) {
+    if (m.index > at) f.appendChild(document.createTextNode(t.slice(at, m.index)));
+    b = t.charAt(m.index - 1); a = t.charAt(m.index + m[0].length);
+    sp = document.createElement('span');
+    sp.className = 'hn' + (HI_RE.test(b) ? ' hn-l' : '') + (HI_RE.test(a) ? ' hn-r' : '');
+    sp.textContent = m[0]; f.appendChild(sp); at = m.index + m[0].length;
+  }
+  if (at < t.length) f.appendChild(document.createTextNode(t.slice(at)));
+  n.parentNode.replaceChild(f, n);
 }
 function repaint() { paint(true); }
 /* 3.247.0 (the owner, 14 Dec 2026): the answers stand in one place in every question of a kind, set and paper alike. A question whose
