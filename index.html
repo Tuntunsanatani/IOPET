@@ -1792,6 +1792,75 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm-ans .gm-slot>.gm-tile{font-weight:600}
 .gm.over .gm-pad .gm-key,.gm.over .gm-pad .gm-bank .gm-tile{opacity:.4}
 @media (prefers-reduced-motion:reduce){.gm *,.gm{animation:none !important;transition:none !important}}
+/* 3.264.0 (the owner, 15 Dec 2026, Brilliant measured frame by frame): the end of a set, one page at a time (by hand: .spark-page) */
+.spark-page{display:flex;flex-direction:column;min-height:100%;text-align:center}
+.spark-page .end-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-top:0}
+.spark-page .sm-dock{margin-top:auto}
+.spark-page .end-t{font-size:var(--fs-3xl);font-weight:700;line-height:1.2;letter-spacing:var(--ls-3xl);color:var(--ink)}
+.spark-page .end-cap{margin-top:28px;font-size:var(--fs-cap);font-weight:700;letter-spacing:.06em;color:var(--ink)}
+.spark-page .end-xp{position:relative;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.spark-page .end-n{font-size:56px;font-weight:700;line-height:1.1;color:var(--ink)}
+.spark-page .end-x{position:absolute;left:100%;top:50%;width:14px;height:14px;margin:-2px 0 0 4px;color:var(--win)}
+.spark-page .end-x svg,.spark-burst svg{width:100%;height:100%;fill:currentColor}
+.spark-burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none}
+.spark-burst i{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;color:var(--win);opacity:0;
+  transform:rotate(calc(var(--j) * 36deg + 8deg)) translateY(-62px) rotate(calc(var(--j) * -36deg - 8deg)) scale(.4)}
+.spark-burst i:nth-child(3n){width:10px;height:10px;margin:-5px 0 0 -5px}
+.spark-burst i:nth-child(odd){--r:76px}
+.spark-page.run .end-t{animation:spark-in 220ms ease-out 100ms both}
+.spark-page.run .end-cap{animation:spark-in 200ms ease-out 450ms both}
+.spark-page.run .end-n{animation:spark-in 200ms ease-out 450ms both,spark-green 860ms linear 700ms both}
+.spark-page.run .end-x{animation:spark-in 200ms ease-out 450ms both}
+.spark-page.run .spark-burst i{animation:spark-tw 1000ms ease-out calc(700ms + var(--j) * 25ms) both}
+@keyframes spark-in{from{opacity:0;color:var(--ink-off)}}
+@keyframes spark-green{0%,82%{color:var(--win)}100%{color:var(--ink)}}
+@keyframes spark-tw{0%{opacity:0;transform:rotate(calc(var(--j) * 36deg + 8deg)) translateY(-40px) rotate(calc(var(--j) * -36deg - 8deg)) scale(.2)}
+  25%{opacity:1;transform:rotate(calc(var(--j) * 36deg + 8deg)) translateY(-66px) rotate(calc(var(--j) * -36deg - 8deg)) scale(1)}
+  60%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--j) * 36deg + 8deg)) translateY(-74px) rotate(calc(var(--j) * -36deg - 8deg)) scale(.5)}}
+.spark-page:not(.run):not(.still) .end-mid{opacity:0}
+/* the streak: a glowing orb, its rays, a ring as it bursts, the flame; the count steps up; the last five days, today lit last */
+.sk-stage{position:relative;width:160px;height:160px}
+.sk-stage>*{position:absolute;left:50%;top:50%}
+.sk-orb{width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFFFFF,#F4F4F4 60%,#E6E6E6);box-shadow:0 0 24px 10px rgba(255,170,92,.35);opacity:0}
+.sk-rays{width:0;height:0}
+.sk-rays i{position:absolute;left:-1.5px;top:0;width:3px;height:34px;border-radius:2px;opacity:0;transform-origin:50% 0;transform:rotate(calc(var(--j) * 30deg + 15deg)) translateY(28px)}
+.sk-rays i:nth-child(4n+1){background:var(--hl1)}.sk-rays i:nth-child(4n+2){background:var(--hl2)}.sk-rays i:nth-child(4n+3){background:var(--hl3)}.sk-rays i:nth-child(4n){background:var(--hl4)}
+.sk-ring{width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;box-shadow:inset 0 0 0 3px var(--primary);opacity:0}
+.sk-icon{width:120px;height:120px;margin:-60px 0 0 -60px;opacity:0}
+.sk-num{position:relative;height:68px;margin-top:12px;font-size:56px;font-weight:700;line-height:68px;min-width:120px}
+.sk-num span{position:absolute;left:0;right:0;top:0}
+.sk-said{margin-top:4px}
+.sk-days{display:flex;gap:12px;justify-content:center;margin-top:24px}
+.sk-day{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:var(--fs-xs);font-weight:600;color:var(--ink3)}
+.sk-day i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px var(--line-2);color:var(--on-mark)}
+.sk-day i .li{width:16px;height:16px;fill:currentColor;stroke:none;opacity:0}
+.sk-day.on i{background:var(--primary);box-shadow:none}.sk-day.on i .li{opacity:1}
+.sk-day.now{color:var(--ink);font-weight:700}
+.still .sk-orb,.still .sk-rays,.still .sk-ring,.still .sk-was{display:none}
+.still .sk-icon{opacity:1}
+.spark-page.run .sk-orb{animation:sk-orb 1150ms ease-out both}
+.spark-page.run .sk-rays i{animation:sk-ray 700ms ease-out calc(250ms + var(--j) * 12ms) both}
+.spark-page.run .sk-ring{animation:sk-ring 450ms ease-out 1050ms both}
+.spark-page.run .sk-icon{animation:sk-icon 500ms cubic-bezier(.34,1.56,.64,1) 1100ms both}
+.spark-page.run .sk-was{animation:spark-in 200ms ease-out 450ms both,sk-was 1100ms linear 450ms both}
+.spark-page.run .sk-is{animation:spark-in 200ms ease-out 1500ms both}
+.spark-page.run .sk-said{animation:spark-in 200ms ease-out 1500ms both}
+.spark-page.run .sk-days{animation:spark-in 300ms ease-out 2100ms both}
+.spark-page.run .sk-day.now i{animation:sk-now 400ms cubic-bezier(.34,1.56,.64,1) 2600ms both}
+.spark-page.run .sk-day.now i .li{animation:sk-now-i 400ms ease-out 2600ms both}
+.spark-page:not(.still) .sk-icon{opacity:1}
+@keyframes sk-orb{0%{opacity:0;transform:scale(.3)}25%{opacity:1;transform:scale(1)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.15)}}
+@keyframes sk-ray{0%{opacity:0;transform:rotate(calc(var(--j) * 30deg + 15deg)) translateY(20px) scaleY(.3)}30%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--j) * 30deg + 15deg)) translateY(60px) scaleY(1)}}
+@keyframes sk-ring{from{opacity:.9;transform:scale(.2)}to{opacity:0;transform:scale(1.5)}}
+@keyframes sk-icon{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes sk-was{0%,59%{color:var(--ink)}60%,96%{color:var(--primary);opacity:1}100%{opacity:0}}
+@keyframes sk-now{from{background:transparent;box-shadow:inset 0 0 0 2px var(--line-2);transform:scale(1)}50%{transform:scale(1.25)}to{background:var(--primary);box-shadow:none;transform:none}}
+@keyframes sk-now-i{from{opacity:0}}
+.end-wins{gap:12px;align-items:stretch}
+.end-win{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r-btn);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge);font-size:var(--fs-lg);font-weight:600;text-align:left}
+.end-wi{width:36px;height:36px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;background:var(--surface-3)}
+.end-win.g .end-wi{color:var(--right)}.end-win.y .end-wi{color:var(--gold)}
+.spark-page.run .end-wins{animation:spark-in 200ms ease-out both}
 /* small examples side by side in an explanation (counting: one coloured example of each kind) */
 .rv-x .fig-fig svg{width:auto;max-width:92px;max-height:82px}
 .rv-x .figs .fig-fig{margin:4px}
@@ -6244,7 +6313,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.263.4',
+  VERSION: '3.264.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -11180,7 +11249,7 @@ SCREENS.practice = function () {
       (S.train || S.learn ? '' : '<button type="button" class="qr-flag" data-act="report" aria-label="Report a problem with this question">' + li('flag') + '</button>') + '</div>' +
       (stage === 'done' && !S.train ? '<div class="qr-text"><div class="qr-in">' + figHtml(explainOf(q), true) + '</div></div>' : '') +
       (stage === 'miss' ? '<div class="qr-go qr-try" data-act="retry"><span>Try again</span></div>'   /* 3.78.0 (the owner) not a button: the student taps an option again */
-        : '<button type="button" class="btn qr-go ' + (ok ? 'ok' : 'plain') + '" data-act="next">' + (last ? 'See results' : 'Continue') + '</button>') + '</div></div>';
+        : '<button type="button" class="btn qr-go ' + (ok ? 'ok' : 'plain') + '" data-act="next">' + (last ? 'Finish' : 'Continue') + '</button>') + '</div></div>';
   }
   return html + '</div>';
 };
@@ -11827,39 +11896,88 @@ SCREENS.restoring = function () {
     '<div class="skel skel-row"></div><div class="skel skel-row"></div></div>';
 };
 /* ── SET COMPLETE (3.9.0): one row of numbers, what the set earned, and the next step with its size and time ── */
-SCREENS.summary = function () {
-  var u = user, n = S.items.length, st = liveStreak(u), t = topicById(S.topic), html, chips = [], nx, nn2, same, ts, good = S.correct * 10 >= n * 6, achs,
-    acc = n ? Math.round(S.correct * 100 / n) : 0,
-    stat = function (ico, val, key) { return '<div class="sm-stat">' + statIcon(ico, 36) + '<div class="sm-v num">' + val + '</div>' + (key ? '<div class="sm-k">' + key + '</div>' : '') + '</div>'; };
-  html = '<div class="page bg-dash summary sm2"><div class="sm-top"><button type="button" class="icon-btn" data-act="home" aria-label="Close">' + li('close') + '</button></div>' +
-    '<div class="sm-hero">' + (t.ch && chHasArt(t.ch) ? '<div class="sm-art">' + chIcon(t.ch, 88) + '</div>' : has(ICONS, t.id) ? '<div class="sm-art">' + chIcon(t.id, 88) + '</div>' : '') +
-    '<div class="sm-title" role="heading" aria-level="1">' + (S.correct === n ? 'Perfect!' : good ? 'Well done!' : 'Set complete') + '</div><div class="sm-sub">' + esc(String(t.name).split(' · ')[0]) + (t.mark ? '<span class="mk">Mark ' + t.mark + '</span>' : '') + '</div></div>' +
-    /* 3.13.0 three blocks: how right (the share, and the count under it), how long, how much XP (it counts up) */
-    '<div class="sm-stats">' + stat('tick', acc + '%', S.correct + '/' + n) + stat('clock', fmtTime(S.elapsed), '') +
-      stat('star', '<span data-count="' + S.xp + '" data-pre="+">+' + S.xp + '</span>', 'XP') + '</div>';
-  if (t.mark) {
-    ts = topicStats(u, t);
-    if (!S.passed0 && markPassed(u, t)) chips.push([li('check'), 'Mark ' + t.mark + ' passed', 'g']);
-    else if (markPassed(u, t)) chips.push([li('check'), ts.mastered + '/' + ts.total, 'g']);
-    else chips.push([FLAG_SVG, ts.mastered + '/' + passNeed(t), '']);   /* 3.31.0 the flag is the pass, as at the end of every bar */
-  }
-  S.unlocked.forEach(function (name) { chips.push([li('unlock'), /^You can/.test(name) ? 'New chapters open' : 'New: ' + name, '']); });
-  if (st > 0) chips.push([li('flame'), String(st), 'y']);
+/* 3.264.0 (the owner, 15 Dec 2026, Brilliant): the end of a set, one page at a time: the XP, the streak (when it grew today),
+   what was won (when anything was), what comes next. No words beyond what each page is; each has one Continue */
+function endSteps() {
+  var u = user, t = topicById(S.topic), k = ['xp'];
+  if (S.skGrew) k.push('streak');
+  if (endWins().length) k.push('new');
+  k.push('next');
+  return k;
+}
+function endWins() {
+  var u = user, t = topicById(S.topic), w = [], achs;
+  if (t && t.mark && !S.passed0 && markPassed(u, t)) w.push([li('check'), 'Mark ' + t.mark, 'g']);
+  S.unlocked.forEach(function (name) { w.push([li('unlock'), /^You can/.test(name) ? 'New chapters' : name, '']); });
   achs = S.newAch.map(function (id) { return ACH.filter(function (x) { return x.id === id; })[0]; }).filter(Boolean);
-  achs.forEach(function (a) { chips.push([li('star'), a.n, 'y']); });
-  if (chips.length) html += '<div class="sm-chips">' + chips.map(function (c) { return '<span class="sm-chip' + (c[2] ? ' ' + c[2] : '') + '">' + c[0] + c[1] + '</span>'; }).join('') + '</div>';
-  nx = recommendTopic(u); same = !nx || nx.id === t.id;
-  if (same) nx = t;
-  nn2 = setSize(u, nx);
-  html += '<div class="sm-cap">UP NEXT</div><div class="next-card">' + (nx.ch && chHasArt(nx.ch) ? chTile(nx.ch, 40) : '') +
-    '<div class="grow"><div class="next-t"' + (nx.ch ? ' lang="hi"' : '') + '>' + esc(nx.ch ? (chapterOf(nx).hi || chapterOf(nx).name) : nx.name) + (nx.mark ? '<span class="mk">M' + nx.mark + '</span>' : '') + '</div>' +
-    '</div></div>' +
-    '<div class="sm-dock">' + (same ? '<button type="button" class="btn btn-primary" data-act="again">Next set</button>'
+  achs.forEach(function (a) { w.push([li('star'), a.n, 'y']); });
+  return w;
+}
+var SPARK4 = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 5.4 5.1 9.6 10.5 10.5-5.4.9-9.6 5.1-10.5 10.5C11.1 17.1 6.9 12.9 1.5 12 6.9 11.1 11.1 6.9 12 1.5z"/></svg>';
+SCREENS.summary = function () {
+  var u = user, n = S.items.length, t = topicById(S.topic), steps = endSteps(), k = steps[Math.min(S.endAt || 0, steps.length - 1)],
+    calm = calmMotion(), html = '<div class="page bg-dash summary end spark-page end-' + k + (calm ? ' still' : '') + '">', st, d, i, wk = '', dk, lit, tk, nx, same;
+  if (k === 'xp') {
+    html += '<div class="end-mid"><div class="end-t" role="heading" aria-level="1">' + (S.correct === n ? 'Perfect!' : S.correct * 10 >= n * 6 ? 'Well done!' : 'Set complete') + '</div>' +
+      '<div class="end-cap">TOTAL XP</div><div class="end-xp"><span class="end-n num" data-to="' + S.xp + '">' + (calm ? S.xp : 0) + '</span><span class="end-x">' + SPARK4 + '</span>' +
+      '<span class="spark-burst" aria-hidden="true">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (j) { return '<i style="--j:' + j + '">' + SPARK4 + '</i>'; }).join('') + '</span></div></div>';
+  } else if (k === 'streak') {
+    st = liveStreak(u); tk = todayKey();
+    for (i = 4; i >= 0; i--) {
+      d = addDays(now(), -i); dk = dayKey(d); lit = has(u.days, dk) && dayRec(u, dk).n > 0;
+      wk += '<span class="sk-day' + (lit ? ' on' : '') + (dk === tk ? ' now' : '') + '"><i>' + li('flame') + '</i>' + ['Su', 'M', 'T', 'W', 'Th', 'F', 'S'][d.getDay()] + '</span>';
+    }
+    html += '<div class="end-mid"><div class="sk-stage" aria-hidden="true"><span class="sk-orb"></span><span class="sk-rays">' + [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (j) { return '<i style="--j:' + j + '"></i>'; }).join('') + '</span>' +
+      '<span class="sk-ring"></span><span class="sk-icon">' + statIcon('flame', 120) + '</span></div>' +
+      '<div class="sk-num num"><span class="sk-was">' + Math.max(0, st - 1) + '</span><span class="sk-is">' + st + '</span></div>' +
+      '<div class="end-t sk-said" role="heading" aria-level="1">' + (st === 1 ? 'Streak started!' : 'Streak extended!') + '</div><div class="sk-days" aria-hidden="true">' + wk + '</div></div>';
+  } else if (k === 'new') {
+    html += '<div class="end-mid end-wins">' + endWins().map(function (c) { return '<div class="end-win' + (c[2] ? ' ' + c[2] : '') + '"><span class="end-wi">' + c[0] + '</span>' + esc(c[1]) + '</div>'; }).join('') + '</div>';
+  } else {
+    nx = recommendTopic(u); same = !nx || nx.id === t.id;
+    if (same) nx = t;
+    html += '<div class="end-mid"><div class="next-card">' + (nx.ch && chHasArt(nx.ch) ? chTile(nx.ch, 40) : '') +
+      '<div class="grow"><div class="next-t"' + (nx.ch ? ' lang="hi"' : '') + '>' + esc(nx.ch ? (chapterOf(nx).hi || chapterOf(nx).name) : nx.name) + (nx.mark ? '<span class="mk">M' + nx.mark + '</span>' : '') + '</div></div></div></div>' +
+      '<div class="sm-dock">' + (same ? '<button type="button" class="btn btn-primary" data-act="again">Next set</button>'
           : '<button type="button" class="btn btn-primary" data-act="start" data-topic="' + nx.id + '">Start</button>') +
-    '<div class="sm-links"><button type="button" class="link" data-act="review">Review answers</button>' +
-    (same ? '' : '<i aria-hidden="true"></i><button type="button" class="link" data-act="again">Practice this again</button>') + '</div></div></div>';
-  return html;
+      '<div class="sm-links"><button type="button" class="link" data-act="review">Review answers</button>' +
+      (same ? '' : '<i aria-hidden="true"></i><button type="button" class="link" data-act="again">Practice this again</button>') + '</div></div></div>';
+    return html;
+  }
+  return html + '<div class="sm-dock"><button type="button" class="btn btn-neutral end-go" data-act="end-go"' + (calm || S.endReady ? '' : ' disabled') + '>Continue</button></div></div>';
 };
+ACTIONS['end-go'] = function () {
+  if (!S || !S.done) return;
+  S.endAt = (S.endAt || 0) + 1; S.endReady = false; S.counted = false;
+  paint(); endRun();
+};
+/* each page's moment, once: the XP counts up; the streak lights; Continue wakes when it is over */
+function endRun() {
+  var k, root = elScreens.querySelector('.end'), go, ms;
+  if (!S || !S.done || !root) return;
+  k = endSteps()[S.endAt || 0];
+  go = function () { S.endReady = true; var b = elScreens.querySelector('.end-go'); if (b) b.disabled = false; };
+  if (calmMotion()) { go(); if (k === 'streak' || k === 'xp') sense('complete'); return; }
+  root.classList.add('run');
+  if (k === 'xp') { setTimeout(endCount, END_COUNT_AT); ms = END_COUNT_AT + END_COUNT_MS; sense('complete'); }
+  else if (k === 'streak') { ms = SK_SAID_AT; setTimeout(function () { sfx('coin'); }, SK_LIGHT_AT); }
+  else ms = 0;
+  setTimeout(go, ms);
+}
+var END_COUNT_AT = 700, END_COUNT_MS = 700, SK_LIGHT_AT = 1100, SK_SAID_AT = 1500;   // Brilliant measured (15 Dec 2026, 30 fps)
+function endCount() {
+  var el = elScreens.querySelector('.end-xp .end-n'), to, t0 = 0;
+  if (!el) return;
+  to = parseInt(el.getAttribute('data-to'), 10) || 0;
+  function step(ts) {
+    var p;
+    if (!t0) t0 = ts;
+    p = Math.min(1, (ts - t0) / END_COUNT_MS);
+    el.textContent = Math.round(to * (1 - Math.pow(1 - p, 2)));
+    if (p < 1) window.requestAnimationFrame(step);
+  }
+  window.requestAnimationFrame(step);
+}
 /* The XP of the set counts up once, from 0, when the summary is first seen (after any celebration over it). */
 function sumCount() {
   var els;
@@ -11906,8 +12024,7 @@ function streakMoment() {
 /* After a celebration over the summary: the streak moment (if it is waiting), then the XP counts up. */
 function afterCele() {
   if (!S || !S.done) return;
-  if (S.skPending) { S.skPending = false; if (streakMoment()) return; }
-  sumCount();
+  if (S.endAt === 0 && !S.endReady) endRun();
 }
 /* REVIEW ANSWERS (3.13.0): one card per question — its number, a mark (green tick / red cross / grey skip) and the start of
    the question; a tap opens the whole question, the answers and the way to it in a sheet (‹ › go through the set). */
@@ -13339,11 +13456,9 @@ ACTIONS.next = function () {
   else if (S.train) trEnd();
   else if (S.learn) { if (user && !user.flags['ln' + S.learn]) { user.flags['ln' + S.learn] = 1; save(); } quitNow(); sense('complete'); }   // 3.212.0 Learning done: back to the chapter, its tick kept (3.218.0)
   else {
-    finishSession(); stack[stack.length - 1] = { s: 'summary' }; paint();
-    S.skPending = liveStreak(user) > S.streak0;      // 3.13.0 the first set of the day: the streak moment
-    if (S.cele) { celebrateMark(); }
-    else if (S.skPending) { S.skPending = false; if (!streakMoment()) { sense('complete'); sumCount(); } }
-    else { sense('complete'); sumCount(); }
+    S.skGrew = liveStreak(user) > S.streak0;         // 3.264.0 the streak grew in this set: its own page
+    finishSession(); S.endAt = 0; stack[stack.length - 1] = { s: 'summary' }; paint();
+    if (S.cele) celebrateMark(); else endRun();
   }
 };
 /* 3.39.0 the room above the question block is held at its size, so a longer result sheet (Why?) takes the room below the
