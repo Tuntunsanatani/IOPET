@@ -1653,9 +1653,8 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 @media (max-height:720px){.qz .q-result{padding-top:16px}.qz .q-dock .q-result .qr-go{margin-top:16px !important}.qz>.q-dock:not(.res){padding-top:76px}}   /* 3.40.0 a short phone keeps the sheet's 3.39 room (8 px less), so a question with a figure still fits without a scroll */   /* 3.40.0 on a small phone the dock has 16 px sides, and so must the ghost (it stood at 24, then 20, and the buttons seemed to step as the sheet came) */
 .qz .q-dock .q-ghost .btn-check{flex:1;min-width:0;background:var(--off);color:var(--ink-off);box-shadow:none;animation:q-ghost var(--t-state) var(--ease-std) backwards}   /* Check, pressed, steps back as the sheet comes */
 @keyframes q-ghost{from{background:var(--neutral);color:var(--on-neutral)}}
-.qz .q-dock .q-ghost .q-skip{background:var(--off);color:var(--ink-off);border-color:transparent;box-shadow:none}   /* 3.263.0 (the owner, 15 Dec 2026, Brilliant): Check pressed, Skip steps back with it, grey and out of reach */
-.qz .q-dock .q-ghost .q-skip{animation:q-ghost-s var(--t-state) var(--ease-std) backwards}
-@keyframes q-ghost-s{from{background:var(--surface);color:var(--ink-skip);border-color:var(--edge)}}
+.qz .q-dock .q-ghost .q-skip,.qz .q-dock.off .q-skip,.qz .q-dock.off .btn-check{background:var(--off);color:var(--ink-off);border-color:transparent;box-shadow:none;transform:none;animation:none}
+.qz .q-dock .q-ghost .btn-check{animation:none}   /* 3.263.0 (the owner, 15 Dec 2026, Brilliant): Check pressed, Skip steps back with it, grey and out of reach */
 .calm .qz .opt-btn,.calm .qz .opt-btn::before,.calm .qz .opt-btn::after,.calm .qz .opt-mk,.calm .qz .q-result,.calm .qz .qr-go,.calm .qz .fb-xp,.calm .qz .fb-title,.calm .qz .btn-check{animation:none !important;transition:none !important}
 @media (prefers-reduced-motion:reduce){.qz .opt-btn,.qz .opt-btn::before,.qz .opt-btn::after,.qz .opt-mk,.qz .q-result,.qz .qr-go,.qz .fb-xp,.qz .fb-title,.qz .btn-check{animation:none !important;transition:none !important}}
 /* 3.33.0 PRACTICE AS A GAME (DESIGN.md §12.16). The pieces are the quiz's own: a card is an option's panel, a tile and a key are
@@ -6236,7 +6235,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.263.0',
+  VERSION: '3.263.1',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6685,6 +6684,8 @@ var lockUntil = 0;
 var PRESS_DN = 90, PRESS_WAIT = 70, pressEl = null, pressT0 = 0;
 function pressDown(ev) {
   var b = ev.target && ev.target.closest ? ev.target.closest('.btn') : null;   // every pressed button of the app (its own onclick too, as Training's)
+  if (!b && ev.target && ev.target.closest) b = ev.target.closest('.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile');   // 3.263.1 (the owner): a keypad key goes down for real too
+  if (b && b.getAttribute('aria-disabled') === 'true') b = null;
   if (pressEl) pressEl.classList.remove('prs');
   pressEl = b && !b.disabled && !b.classList.contains('au-go') && !calmMotion() ? b : null; pressT0 = Date.now();
   if (pressEl) pressEl.classList.add('prs');
@@ -8978,7 +8979,7 @@ var LI_PATHS = {
   arrow: '<path d="M12 6l-6 6 6 6M6 12h12"/>',                          /* 3.37.0 Back (the owner): an arrow in the X's own 12 x 12 box, its arms the X's half-strokes */
   check: '<path d="M4.15 11.65L9.5 17L19.85 6.65" stroke-linecap="butt" stroke-linejoin="miter"/>',   /* 3.142.0 (the owner) every tick as Brilliant's: flat-cut ends, a sharp elbow (the ends reach as far as the round ones did) */
   wrong: '<path d="M5.15 5.15L18.85 18.85M18.85 5.15L5.15 18.85" stroke-linecap="butt" stroke-linejoin="miter"/>',   /* 3.142.0 (the owner) a wrong answer's cross, cut as sharp as the tick */
-  del: '<path d="M9.5 5.5H20v13H9.5L3.5 12z"/><path d="M11.75 9.75l4.5 4.5M16.25 9.75l-4.5 4.5"/>',   /* 3.33.0 delete a digit (the number game); 3.61.0 the cross in the key's optical middle (the owner: it sat to the right) */
+  del: '<path d="M10.6 5.5H18a2.25 2.25 0 0 1 2.25 2.25v8.5a2.25 2.25 0 0 1-2.25 2.25H10.6a1.6 1.6 0 0 1-1.2-.55L4.6 13a1.5 1.5 0 0 1 0-2l4.8-4.95a1.6 1.6 0 0 1 1.2-.55z"/><path d="M12.75 9.75l4.5 4.5M17.25 9.75l-4.5 4.5"/>',   /* 3.263.1 (the owner, as Brilliant's): its corners rounded, the whole in the key's middle, the cross in the middle of its body */   /* 3.33.0 delete a digit (the number game); 3.61.0 the cross in the key's optical middle (the owner: it sat to the right) */
   grip: '<path d="M9 6.5v.01M15 6.5v.01M9 12v.01M15 12v.01M9 17.5v.01M15 17.5v.01"/>',   /* 3.33.0 a card that can be moved */
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
@@ -13188,11 +13189,20 @@ function qWouldBeRight(it) {
   else { if (typeof it.sel !== 'number') return false; orig = it.order[it.sel]; }
   return orig === it.q.a;
 }
+/* 3.263.1 (the owner, 15 Dec 2026, Brilliant): the moment Check is pressed, Skip and Check both turn grey at once, and stay so
+   until the sheet covers them */
+function qDockOff() {
+  var d = elScreens.querySelector('.qz .q-dock:not(.res)'), b;
+  if (!d) return;
+  d.className += ' off';
+  b = d.querySelectorAll('button'); for (var i = 0; i < b.length; i++) b[i].disabled = true;
+}
 ACTIONS.check = function () {
   var it, stage;
   if (!S || S.done || S.chkWait) return;
   it = S.items[S.i]; if (!it) return;
   stage = qStage(it);
+  if ((stage === 'ask' || stage === 'ask2') && (it.g ? gReady(it) : typeof it.sel === 'number')) qDockOff();
   if ((stage === 'ask' || stage === 'ask2') && !qMotionOff() && qWouldBeRight(it)) {
     S.chkWait = true; var s0 = S;
     setTimeout(function () { s0.chkWait = false; if (S === s0 && S.items[S.i] === it) checkNow(); }, CHECK_OK_WAIT);
