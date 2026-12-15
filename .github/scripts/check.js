@@ -172,6 +172,7 @@ try {
         if (!html.includes('.qz .opt-btn.ok-in .opt-mk path{stroke-dasharray:23;animation:q-tick var(--t-tick) linear calc(var(--q-mark) + var(--t-fade)) both}@keyframes q-tick{from{stroke-dashoffset:23}to{stroke-dashoffset:0}}')) e.push('the chosen right option\'s tick writes itself once its disc is in (3.260.0, the owner)');
         if (/SND_DATA = \{ ok:/.test(html) || !html.includes("else if (kind === 'shown') {") || !html.includes("tone(262, 0.16, 0.65, 0.08, 'sine', 0.06); tone(131, 0.16, 0.6, 0.09, 'sine', 0.06);") || !html.includes('  ok: 10,')) e.push('the right sound is B2 with one light touch, an answer shown by itself rings A; the old dham-dham stays gone (3.262.0, the owner)');
         if (!html.includes('var CHECK_OK_WAIT = 130;') || !html.includes('var TR_SHOW_WAIT = 700;') || !html.includes('var GAME_FIX_MS = 980;')) e.push('a right Check rests ~200 ms after the full press, and the answer shows 700 ms after a second miss (3.260.0, the owner)');
+        if (!html.includes('.qz .q-dock .q-ghost .q-skip{background:var(--off);color:var(--ink-off)') || !html.includes('if (!S || S.done || S.chkWait) return;   // 3.263.0')) e.push('Check pressed: Skip steps back with it, grey and out of reach (3.263.0, the owner)');
         if (!html.includes("if (t.closest('.gm-fit .gf-pc')) return;") || !html.includes('function tswMove(ev) {')) e.push('a swipe turns a Training level, as a set\'s question (3.260.0, the owner)');
         if (!/@keyframes q-mk-in\{from\{background-color:transparent\}\}/.test(html)) e.push('@keyframes q-mk-in must be from{background-color:transparent}: the tick at once, the disc fading in, nothing growing');
         for (const r of rules) if (r.sel !== '.qz .opt-btn.correct .opt-mk' && /\.correct[^,]*\.opt-mk/.test(r.sel) && /(^|;)(color|background)[:-]/.test(r.body)) e.push(r.sel + ' must not repaint the right option\'s mark');
@@ -271,8 +272,8 @@ try {
     { what: 'a question\'s keys, typed answer, short options and letter tiles as big as Brilliant\'s', since: '3.53.0', status: 'FINAL, the owner, 26 Nov 2026; options 60 px, 16 px (3.158.0), the owner, 7 Dec 2026; the keypad (3.263.0), the owner, 15 Dec 2026',
       test: () => {
         const e = [], inc = (sel, decl) => { if (!rule(sel).includes(decl)) e.push(sel + ' must hold ' + decl); };
-        inc('.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile', 'height:36px;border-radius:9px;background:var(--kp-key);box-shadow:03px0var(--kp-lip);font-size:var(--fs-in);font-weight:600');   // 3.263.0 (the owner, 15 Dec 2026): Brilliant's keypad
-        inc('.gm-pad', 'padding:12px12px14px;border-radius:16px;background:var(--kp-pad)');
+        inc('.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile', 'height:36px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:03px0var(--kp-lip);font-size:var(--fs-in);font-weight:600');   // 3.263.0 (the owner, 15 Dec 2026): Brilliant's keypad
+        inc('.gm-pad', 'padding:12px;border-radius:var(--r-btn);background:var(--kp-pad)');
         inc('.gm .gm-field', 'min-height:68px'); inc('.gm-box', 'height:38px'); inc('.gm-field.ask .gm-box', 'box-shadow:inset0002pxvar(--kp-blue)');
         inc('.gm-field .gm-caret', 'width:2px;height:20px');
         inc('.gm-ans .gm-slot', 'height:38px');
