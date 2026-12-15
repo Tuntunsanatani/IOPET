@@ -1758,6 +1758,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
    each with a lip; Delete alone on the top row (no arrows: one box, the next place is chosen by itself) */
 .gm .gm-field{min-height:68px;padding:12px;border-radius:var(--r-btn);gap:8px}
 .gm-box{display:flex;align-items:center;justify-content:center;min-width:24px;height:38px;padding:0 8px;border-radius:var(--r-key);box-shadow:inset 0 0 0 2px var(--kp-blue);font-size:var(--fs-box);transition:box-shadow var(--t-state) var(--ease-std)}
+.gm-box .gm-val,.gm-field .gm-was{font-weight:600}   /* 3.263.2 (the owner): the typed number less bold */
 .gm-box.try{box-shadow:inset 0 0 0 2px var(--gold-fill)}
 .gm-box.ok{box-shadow:inset 0 0 0 2px var(--right)}
 .gm-box.bad{box-shadow:inset 0 0 0 2px var(--edge)}
@@ -1771,7 +1772,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm-pad .gm-key,.gm-pad .gm-bank .gm-tile{width:auto;height:34px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:0 3px 0 var(--kp-lip);font-size:var(--fs-in);font-weight:600;color:var(--ink);transition:transform var(--t-press-dn) var(--ease-std)}
 .gm-pad .gm-key:active:not([aria-disabled="true"]),.gm-pad .gm-bank .gm-tile:active:not([aria-disabled="true"]),.gm-pad .prs{transform:translateY(3px);box-shadow:0 0 0 var(--kp-lip)}
 .gm-pad .gm-key.del{width:42px;height:32px;background:var(--kp-key2);box-shadow:0 3px 0 var(--kp-key2-lip);color:var(--ink)}
-.gm-pad .gm-key.del .li{width:19px;height:19px;stroke-width:2}
+.gm-pad .gm-key.del .li{width:19px;height:19px;stroke-width:1.6}   /* 3.263.2 (the owner): a thinner line */
 .gm-pad .gm-key.del:active:not([aria-disabled="true"]),.gm-pad .gm-key.del.prs{box-shadow:0 0 0 var(--kp-key2-lip)}
 .gm-pad .gm-key.tall{grid-row:1/span 2;grid-column:6;height:auto}
 .gm-pad .gm-key.neg{background:var(--kp-bkey);box-shadow:0 3px 0 var(--kp-bkey-lip);color:var(--kp-on);font-size:var(--fs-md)}
