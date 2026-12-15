@@ -1516,7 +1516,7 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
 
 ## The end of a set (3.264.0, the owner, 15 Dec 2026: Brilliant's end of a lesson, measured frame by frame; no character)
 - The last question's button says Finish. Then one page at a time, each with one Continue (grey until its moment is over; at once with motion off):
-  1. Result and XP: the title, TOTAL XP, the number counts up in green (700 ms from 700 ms) with ten small four-point sparks, then turns ink.
+  1. Result and XP: the title, TOTAL XP, the number grows to 1.22 and counts up in green (700 ms from 700 ms; 3.264.1, the owner), then comes back to its size with ten small four-point sparks, then turns ink.
   2. Streak, only when it grew today: a glowing orb and pastel rays (`--hl1..4`), a ring as it bursts, the flame springs in; the old count turns
      the flame's colour and gives way to the new one with "Streak started!" / "Streak extended!"; the last five days fade in, today lights last.
   3. What was won, only if anything (a Mark passed, new chapters, an achievement).
