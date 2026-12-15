@@ -268,16 +268,17 @@ try {
         if (/pop\(elScreens\.querySelector\('\[data-act=pick\]/.test(js)) e.push('a pick must not swell (pop) the option');
         return e;
       } },
-    { what: 'a question\'s keys, typed answer, short options and letter tiles as big as Brilliant\'s', since: '3.53.0', status: 'FINAL, the owner, 26 Nov 2026; options 60 px, 16 px (3.158.0), the owner, 7 Dec 2026',
+    { what: 'a question\'s keys, typed answer, short options and letter tiles as big as Brilliant\'s', since: '3.53.0', status: 'FINAL, the owner, 26 Nov 2026; options 60 px, 16 px (3.158.0), the owner, 7 Dec 2026; the keypad (3.263.0), the owner, 15 Dec 2026',
       test: () => {
         const e = [], inc = (sel, decl) => { if (!rule(sel).includes(decl)) e.push(sel + ' must hold ' + decl); };
-        inc('.gm-key', 'height:48px'); inc('.gm-key', 'font-size:var(--fs-lg);font-weight:600');
-        inc('.gm-field', 'min-height:56px'); inc('.gm-field', 'font-size:var(--fs-xl);font-weight:600;line-height:1.2');
-        inc('.gm-caret', 'width:2px;height:24px');
+        inc('.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile', 'height:36px;border-radius:9px;background:var(--kp-key);box-shadow:03px0var(--kp-lip);font-size:var(--fs-in);font-weight:600');   // 3.263.0 (the owner, 15 Dec 2026): Brilliant's keypad
+        inc('.gm-pad', 'padding:12px12px14px;border-radius:16px;background:var(--kp-pad)');
+        inc('.gm .gm-field', 'min-height:68px'); inc('.gm-box', 'height:38px'); inc('.gm-field.ask .gm-box', 'box-shadow:inset0002pxvar(--kp-blue)');
+        inc('.gm-field .gm-caret', 'width:2px;height:20px');
+        inc('.gm-ans .gm-slot', 'height:38px');
         inc('.opts.grid.short .opt-btn', 'font-size:var(--fs-lg)');
-        inc('.gm-tile', 'font-size:var(--fs-xl);font-weight:700');
-        for (const r of rules) for (const part of r.sel.split(',')) { const s = part.trim();
-          if (/(^|[ >])\.(gm-key|gm-field|gm-tile)$|\.opts\.grid\.short \.opt-btn$/.test(s) && /(^|;)font-size:/.test(r.body) && !/(^|;)font-size:var\(--fs-(lg|xl)\)/.test(r.body) && !(/\.opt-btn$/.test(s) && /(^|;)font-size:var\(--fs-in\)/.test(r.body))) e.push(s + ' sets another size'); }
+        if (!/--kp-pad:#20233A/.test(root) || !/--kp-pad:#DFE3FB/.test(light)) e.push('the keypad panel keeps its two colours (3.263.0)');
+        if (/'<button type="button" class="gm-key[^']*' \+ \(c === 'del'/.test(html) || /data-k="L"|data-k="R"/.test(html)) e.push('Delete stays alone on the keypad\'s top row, with no arrows (3.263.0)');
         inc('.qz .opts.grid.short .opt-btn', 'min-height:60px;font-size:var(--fs-in)');   // 3.158.0 (the owner, Brilliant measured again): an option 60 px, its words 16 px
         return e;
       } },
