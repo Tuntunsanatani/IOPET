@@ -1527,3 +1527,4 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
 - 3.264.3 (the owner): every sound as loud as the phone allows: made tones lifted 22 dB into a limiter just under full scale (`outBus`), recorded ones through the limiter. A page cannot go over the phone's own volume.
 - 3.264.4 (the owner): the keypad's keys and letter tiles do not vibrate; their tock alone.
 - 3.264.12 (the owner): a key's sound is a mechanical keyboard's: the switch's click, the cap's clack, the low thock, at full loudness.
+- 3.264.13 (the owner): the key's low thock a little softer (about 4 dB).
