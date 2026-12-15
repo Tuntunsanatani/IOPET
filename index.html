@@ -1637,12 +1637,10 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz .qr-go.ok:active{box-shadow:0 0 0 var(--right-lip)}
 .qz .qr-go.ok.prs{box-shadow:0 0 0 var(--right-lip)}   /* 3.251.0 the same, held down by a light tap (row 8's rule above stays as locked) */
 .qz .q-result.fresh{animation:qr-in var(--t-sheet) var(--ease-sheet) var(--q-sheet) backwards}
-.qz .q-result.fresh .qr-go{animation:q-on var(--t-snap) linear var(--q-go) backwards,q-up var(--t-press) var(--ease-swift) var(--q-go) backwards}   /* 3.246.0 (the owner) Continue becomes a button as Check does */
+/* 3.263.0 (the owner, 15 Dec 2026, Brilliant): the sheet comes whole: its word, ? and a lit Continue arrive with it; only the XP comes later */
 .btn-check[disabled],.btn-check[disabled]:active{transform:translateY(4px)}   /* 3.246.0 (the owner, as Brilliant's) a Check not ready lies flat where its lip will be; ready, it rises */
 .qz .q-result.fresh .fb-xp{animation:q-xp var(--t-xp) var(--ease-win) var(--q-xp) backwards}   /* E5: the XP pops in and counts up */
 @keyframes q-xp{from{opacity:0;transform:translateY(14px) scale(.85)}}   /* 3.82.0 (the owner) it rises from below and pops in place, on the coin's note */
-.qz .q-result.fresh.ok .fb-title{animation:q-title var(--t-xp) var(--ease-win) var(--q-title) backwards}   /* 3.43.0 dham 2: "Correct!" */
-@keyframes q-title{from{opacity:0;transform:scale(.6)}}
 .qz .q-result.leave{transform:translateY(100%);transition:transform var(--t-fade) var(--ease-std)}
 .qz>.q-dock.res{overflow:hidden}   /* the sheet slides up inside the dock's own place: the page never grows or scrolls under it */
 .qz .q-result{position:relative;z-index:1}

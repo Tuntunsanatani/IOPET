@@ -80,14 +80,14 @@ try {
         }
         return e;
       } },
-    { what: 'Skip: its word the ink at 75 % (--ink-skip), so it never calls louder than Check', since: '3.33.1, 75 % in 3.33.3', status: 'FINAL, the owner, 18 Nov 2026',
+    { what: 'Skip: its word the ink at 75 % (--ink-skip), so it never calls louder than Check', since: '3.33.1, 75 % in 3.33.3', status: 'FINAL, the owner, 18 Nov 2026; greys with a pressed Check (3.263.0), the owner, 15 Dec 2026',
       test: () => {
         const e = [];
         if (!/(^|;)--ink-skip:rgba\(242,242,242,\.75\)(;|$)/.test(root)) e.push(':root must hold --ink-skip:rgba(242,242,242,.75)');
         if (!/(^|;)--ink-skip:rgba\(20,20,20,\.75\)(;|$)/.test(light)) e.push('the light look must hold --ink-skip:rgba(20,20,20,.75)');
         if (!/(^|;)color:var\(--ink-skip\)(;|$)/.test(rule('.q-skip'))) e.push('.q-skip must be color:var(--ink-skip)');
         if (!/(^|;)color:var\(--ink-skip\)(;|$)/.test(rule('.qz .q-dock .q-skip'))) e.push('.qz .q-dock .q-skip must be color:var(--ink-skip)');
-        for (const r of rules) if (/\.q-skip(?![\w-])/.test(r.sel) && !/:not\(\.q-skip\)/.test(r.sel)) {
+        for (const r of rules) if (/\.q-skip(?![\w-])/.test(r.sel) && !/:not\(\.q-skip\)/.test(r.sel) && r.sel !== '.qz .q-dock .q-ghost .q-skip') {   // 3.263.0 (the owner): Check pressed, Skip steps back grey with it
           for (const m of r.body.matchAll(/(?:^|;)color:([^;]+)/g)) if (m[1] !== 'var(--ink-skip)') e.push(r.sel + ' sets color:' + m[1]);
           if (/-webkit-text-fill-color:/.test(r.body)) e.push(r.sel + ' sets -webkit-text-fill-color');
         }
