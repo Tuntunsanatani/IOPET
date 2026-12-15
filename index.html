@@ -90,7 +90,7 @@
      2 px and --edge-in, the same colour inside it, adds the last .34 px (7 px exactly at 3x) */
   --line:#2C2C2C;--outline:#6B6B6B;--ok-tint:rgba(47,211,154,.10);--field-bad:#C8574F;--bad-tint:rgba(255,69,58,.06);--line-2:#3D3D3D;--lip:transparent;--fill:rgba(255,255,255,.06);--dot-ring:rgba(255,255,255,.05);--fill-2:rgba(255,255,255,.11);--ink-skip:rgba(242,242,242,.75);   /* 3.33.3 Skip's word: the ink at 75 % (§0) */
   --ink:#F2F2F2;--ink2:#B4B4B4;--ink3:#8F8F8F;--ink-deco:#5C5C5C;--ink-off:#3C3C3C;--ink-x:#5C5C5C;   /* 14.9, 8.0 and 5.2:1 on a card; ink3 never on surface-3 (4.0:1): words on that grey block are --ink-off (4.9:1) */
-  --kp-pad:#20233A;--kp-key:#2D3150;--kp-lip:#171A2E;--kp-key2:#383D62;--kp-key2-lip:#1E2140;--kp-blue:#8EA2FF;--kp-bkey:#6E84E8;--kp-bkey-lip:#4B5FC0;--kp-line:rgba(255,255,255,.08);--kp-on:#FFFFFF;--r-key:9px;--fs-box:18px;   /* 3.263.0 (the owner, 15 Dec 2026) the keypad, as Brilliant's: a blue-grey panel, keys with a lip */
+  --kp-pad:#20233A;--kp-key:#2D3150;--kp-lip:#171A2E;--kp-key2:#383D62;--kp-key2-lip:#1E2140;--kp-blue:#8EA2FF;--kp-bkey:#6E84E8;--kp-bkey-lip:#4B5FC0;--kp-line:rgba(255,255,255,.08);--kp-on:#FFFFFF;--r-key:6px;--fs-box:18px;   /* 3.263.0 (the owner, 15 Dec 2026) the keypad, as Brilliant's: a blue-grey panel, keys with a lip */
   --mark-off:#707070;               /* a mark that is not text and is off: chart bars of other days, the off switch, an empty ring (3.4:1) */
   --cream:var(--ink);--cream60:var(--ink2);--cream40:var(--ink3);--border:var(--line);
   --primary:#FF8D23;--primary-2:#FFAA5C;--primary-soft:#282828;--primary-ink:#FFAA5C;   /* 8.1:1; its text tone 9.4:1. A chosen thing: orange ring + ink on a neutral fill */
@@ -1757,15 +1757,18 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 /* 3.263.0 (the owner, 15 Dec 2026, Brilliant's keypad): the answer a card with a small blue box; the keys on a blue-grey panel,
    each with a lip; Delete alone on the top row (no arrows: one box, the next place is chosen by itself) */
 .gm .gm-field{min-height:68px;padding:12px;border-radius:var(--r-btn);gap:8px}
-.gm-box{display:flex;align-items:center;justify-content:center;min-width:46px;height:38px;padding:0 8px;border-radius:var(--r-key);box-shadow:inset 0 0 0 2px transparent;font-size:var(--fs-box)}
-.gm-field.ask .gm-box{box-shadow:inset 0 0 0 2px var(--kp-blue)}
+.gm-box{display:flex;align-items:center;justify-content:center;min-width:24px;height:38px;padding:0 8px;border-radius:var(--r-key);box-shadow:inset 0 0 0 2px var(--kp-blue);font-size:var(--fs-box);transition:box-shadow var(--t-state) var(--ease-std)}
+.gm-box.try{box-shadow:inset 0 0 0 2px var(--gold-fill)}
+.gm-box.ok{box-shadow:inset 0 0 0 2px var(--right)}
+.gm-box.bad{box-shadow:inset 0 0 0 2px var(--edge)}
 .gm-field .gm-caret{width:2px;height:20px;margin-left:1px;background:var(--kp-blue)}
-.gm-field .gm-was{margin-right:4px}
+.gm-box.try .gm-caret{background:var(--gold-fill)}
+.gm-field .gm-was{margin-right:4px;font-size:var(--fs-box);text-decoration-thickness:2px}
 .gm-pad{margin-top:12px;padding:12px;border-radius:var(--r-btn);background:var(--kp-pad)}
 .gm-pad-top{display:flex;justify-content:flex-end;gap:8px;padding-bottom:8px;margin-bottom:8px;border-bottom:2px solid var(--kp-line)}
 .gm-pad .gm-keys{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0}
 .gm-pad .gm-keys.six{grid-template-columns:repeat(6,minmax(0,1fr))}
-.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile{width:auto;height:36px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:0 3px 0 var(--kp-lip);font-size:var(--fs-in);font-weight:600;color:var(--ink);transition:transform var(--t-press-dn) var(--ease-std)}
+.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile{width:auto;height:34px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:0 3px 0 var(--kp-lip);font-size:var(--fs-in);font-weight:600;color:var(--ink);transition:transform var(--t-press-dn) var(--ease-std)}
 .gm-pad .gm-key:active:not([aria-disabled="true"]),.gm-pad .gm-bank .gm-tile:active:not([aria-disabled="true"]),.gm-pad .prs{transform:translateY(3px);box-shadow:0 0 0 var(--kp-lip)}
 .gm-pad .gm-key.del{width:42px;height:32px;background:var(--kp-key2);box-shadow:0 3px 0 var(--kp-key2-lip);color:var(--ink)}
 .gm-pad .gm-key.del .li{width:19px;height:19px;stroke-width:2}
@@ -6235,7 +6238,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.263.1',
+  VERSION: '3.263.2',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6692,11 +6695,21 @@ function pressDown(ev) {
 }
 function pressOff() { if (pressEl) { var b = pressEl; setTimeout(function () { if (pressEl !== b) b.classList.remove('prs'); else if (Date.now() - pressT0 > 400) { b.classList.remove('prs'); pressEl = null; } }, 420); } }
 var pressPass = null;
+/* a keypad key works at once; the page drawn anew shows the same key still down until it has been down --t-press-dn */
+function keyNow(b) {
+  var sel = b.getAttribute('data-k') ? '[data-k="' + b.getAttribute('data-k') + '"]' : b.getAttribute('data-act') === 'gsd' ? '[data-act=gsd]' : '', t0 = pressT0, k;
+  pressPass = b; b.click(); pressPass = null;
+  k = sel ? elScreens.querySelector('.gm-pad ' + sel) : null;
+  if (!k) return;
+  k.classList.add('prs');
+  setTimeout(function () { k.classList.remove('prs'); }, Math.max(PRESS_DN - (Date.now() - t0), 0) + PRESS_WAIT);
+}
 function pressClick(ev) {                                             // (capture: before onClick and a Training button's own onclick)
   var b = pressEl, w;
   if (!b || pressPass === b || !b.contains(ev.target)) return;
   pressEl = null; w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;   // 3.252.0 (the owner's pick of four prototypes): fully down, then 70 ms, then its work
   ev.stopPropagation(); ev.preventDefault();
+  if (b.closest('.gm-pad')) { keyNow(b); return; }   // 3.263.2 (the owner, Brilliant): a key types the moment it is touched
   b.classList.add('prs');
   setTimeout(function () { b.classList.remove('prs'); if (b.disabled || !b.isConnected) return; pressPass = b; b.click(); pressPass = null; }, w);
 }
@@ -11648,20 +11661,21 @@ function gameHtml(it, stage, fresh) {
   return h + '</div></div></div>';
 }
 function gNumHtml(it, stage, fresh, ask, ok, shown, glow) {
-  var g = it.g, val, was = '', cls = 'gm-field', keys = '', bad;
-  if (ask) { val = it.typed; cls += ' ask'; if (it.was) was = it.was; }   /* 3.263.0 while typing: the small blue box in a quiet card */
-  else if (shown) { val = g.ans; cls += ' ok' + (glow ? ' ok-show' : ''); was = it.retry && it.pick2 !== -1 ? it.given2 : it.pick !== -1 ? it.given : ''; }
-  else if (ok) { val = it.retry ? it.given2 : it.given; cls += ' ok' + (fresh ? ' ok-in' : ''); }
-  else { val = stage === 'miss' ? it.given : it.given2; cls += ' bad' + (fresh ? ' shake' : ''); }
-  bad = / bad/.test(cls);
+  /* 3.263.2 (the owner, 15 Dec 2026, Brilliant): only the small box speaks. Typing: blue. A miss: the number struck out and set
+     to the box's left, the box empty and yellow for one more try. Right: the box turns green, nothing else. The card stays quiet */
+  var g = it.g, val, was = '', box = 'gm-box', keys = '', say = '';
+  if (ask) { val = it.typed; box += stage === 'ask2' ? ' try' : ''; if (it.was) was = it.was; }
+  else if (shown) { val = g.ans; box += ' ok'; was = it.retry && it.pick2 !== -1 ? it.given2 : it.pick !== -1 ? it.given : ''; say = ', the answer'; }
+  else if (ok) { val = it.retry ? it.given2 : it.given; box += ' ok'; was = it.retry ? it.given : ''; say = ', right'; }
+  else if (stage === 'miss') { val = ''; was = it.given; box += ' try'; say = ', wrong'; }
+  else { val = ''; was = it.given2; box += ' bad'; say = ', wrong'; }
   ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', g.key].forEach(function (c) {   // two rows by the thumb: the page keeps the question in sight
     if (!c) return;
     keys += '<button type="button" class="gm-key' + (c === '-' ? ' tall neg' : c === '.' ? ' tall' : '') + '" data-act="gk" data-k="' + c + '"' + (ask ? '' : ' aria-disabled="true"') +
       (c === '6' && g.key ? ' style="grid-row:2;grid-column:1"' : '') + (c === '-' ? ' aria-label="Minus"' : '') + '>' + (c === '-' ? '(−)' : c) + '</button>';
   });
-  return '<div class="gm gm-num' + (ask ? '' : ' over') + '"><div class="' + cls + '" role="status" aria-label="' + (val ? 'Your answer: ' + esc(val) : 'Type the answer') +
-    (bad ? ', wrong' : / ok/.test(cls) ? ', right' : '') + '">' + (bad ? '<span class="opt-mk" aria-hidden="true">' + li('wrong', 14) + '</span>' : '') +
-    (was ? '<s class="gm-was num">' + esc(was) + '</s>' : '') + '<span class="gm-box"><span class="gm-val num">' + esc(String(val || '').replace('-', '−')) + '</span>' +
+  return '<div class="gm gm-num' + (ask ? '' : ' over') + '"><div class="gm-field" role="status" aria-label="' + (val ? 'Your answer: ' + esc(val) : was ? 'Struck out: ' + esc(was) : 'Type the answer') + say + '">' +
+    (was ? '<s class="gm-was num">' + esc(String(was).replace('-', '−')) + '</s>' : '') + '<span class="' + box + '"><span class="gm-val num">' + esc(String(val || '').replace('-', '−')) + '</span>' +
     (ask ? '<i class="gm-caret" aria-hidden="true"></i>' : '') + '</span></div><div class="gm-pad"><div class="gm-pad-top"><button type="button" class="gm-key del" data-act="gk" data-k="del"' +
     (ask ? '' : ' aria-disabled="true"') + ' aria-label="Delete">' + li('del', 26) + '</button></div><div class="gm-keys' + (g.key ? ' six' : '') + '">' + keys + '</div></div></div>';
 }
