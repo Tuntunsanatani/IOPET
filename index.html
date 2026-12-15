@@ -1809,11 +1809,11 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .spark-burst i:nth-child(odd){--r:76px}
 .spark-page.run .end-t{animation:spark-in 220ms ease-out 100ms both}
 .spark-page.run .end-cap{animation:spark-in 200ms ease-out 450ms both}
-.spark-page.run .end-n{animation:spark-in 200ms ease-out 450ms both,spark-green 860ms linear 700ms both}
+.spark-page.run .end-n{animation:spark-in 200ms ease-out 450ms both,spark-green 860ms cubic-bezier(.4,0,.2,1) 700ms both}
 .spark-page.run .end-x{animation:spark-in 200ms ease-out 450ms both}
 .spark-page.run .spark-burst i{animation:spark-tw 1000ms ease-out calc(700ms + var(--j) * 25ms) both}
 @keyframes spark-in{from{opacity:0;color:var(--ink-off)}}
-@keyframes spark-green{0%,82%{color:var(--win)}100%{color:var(--ink)}}
+@keyframes spark-green{0%{color:var(--win);transform:none}12%,82%{color:var(--win);transform:scale(1.22)}100%{color:var(--ink);transform:none}}
 @keyframes spark-tw{0%{opacity:0;transform:rotate(calc(var(--j) * 36deg + 8deg)) translateY(-40px) rotate(calc(var(--j) * -36deg - 8deg)) scale(.2)}
   25%{opacity:1;transform:rotate(calc(var(--j) * 36deg + 8deg)) translateY(-66px) rotate(calc(var(--j) * -36deg - 8deg)) scale(1)}
   60%{opacity:1}100%{opacity:0;transform:rotate(calc(var(--j) * 36deg + 8deg)) translateY(-74px) rotate(calc(var(--j) * -36deg - 8deg)) scale(.5)}}
@@ -6313,7 +6313,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.264.0',
+  VERSION: '3.264.1',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
