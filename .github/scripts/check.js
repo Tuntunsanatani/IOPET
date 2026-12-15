@@ -80,14 +80,14 @@ try {
         }
         return e;
       } },
-    { what: 'Skip: its word the ink at 75 % (--ink-skip), so it never calls louder than Check', since: '3.33.1, 75 % in 3.33.3', status: 'FINAL, the owner, 18 Nov 2026',
+    { what: 'Skip: its word the ink at 75 % (--ink-skip), so it never calls louder than Check', since: '3.33.1, 75 % in 3.33.3', status: 'FINAL, the owner, 18 Nov 2026; greys with a pressed Check (3.263.0), the owner, 15 Dec 2026',
       test: () => {
         const e = [];
         if (!/(^|;)--ink-skip:rgba\(242,242,242,\.75\)(;|$)/.test(root)) e.push(':root must hold --ink-skip:rgba(242,242,242,.75)');
         if (!/(^|;)--ink-skip:rgba\(20,20,20,\.75\)(;|$)/.test(light)) e.push('the light look must hold --ink-skip:rgba(20,20,20,.75)');
         if (!/(^|;)color:var\(--ink-skip\)(;|$)/.test(rule('.q-skip'))) e.push('.q-skip must be color:var(--ink-skip)');
         if (!/(^|;)color:var\(--ink-skip\)(;|$)/.test(rule('.qz .q-dock .q-skip'))) e.push('.qz .q-dock .q-skip must be color:var(--ink-skip)');
-        for (const r of rules) if (/\.q-skip(?![\w-])/.test(r.sel) && !/:not\(\.q-skip\)/.test(r.sel)) {
+        for (const r of rules) if (/\.q-skip(?![\w-])/.test(r.sel) && !/:not\(\.q-skip\)/.test(r.sel) && r.sel !== '.qz .q-dock .q-ghost .q-skip') {   // 3.263.0 (the owner): Check pressed, Skip steps back grey with it
           for (const m of r.body.matchAll(/(?:^|;)color:([^;]+)/g)) if (m[1] !== 'var(--ink-skip)') e.push(r.sel + ' sets color:' + m[1]);
           if (/-webkit-text-fill-color:/.test(r.body)) e.push(r.sel + ' sets -webkit-text-fill-color');
         }
@@ -172,6 +172,7 @@ try {
         if (!html.includes('.qz .opt-btn.ok-in .opt-mk path{stroke-dasharray:23;animation:q-tick var(--t-tick) linear calc(var(--q-mark) + var(--t-fade)) both}@keyframes q-tick{from{stroke-dashoffset:23}to{stroke-dashoffset:0}}')) e.push('the chosen right option\'s tick writes itself once its disc is in (3.260.0, the owner)');
         if (/SND_DATA = \{ ok:/.test(html) || !html.includes("else if (kind === 'shown') {") || !html.includes("tone(262, 0.16, 0.65, 0.08, 'sine', 0.06); tone(131, 0.16, 0.6, 0.09, 'sine', 0.06);") || !html.includes('  ok: 10,')) e.push('the right sound is B2 with one light touch, an answer shown by itself rings A; the old dham-dham stays gone (3.262.0, the owner)');
         if (!html.includes('var CHECK_OK_WAIT = 130;') || !html.includes('var TR_SHOW_WAIT = 700;') || !html.includes('var GAME_FIX_MS = 980;')) e.push('a right Check rests ~200 ms after the full press, and the answer shows 700 ms after a second miss (3.260.0, the owner)');
+        if (!html.includes('.qz .q-dock .q-ghost .q-skip{background:var(--off);color:var(--ink-off)') || !html.includes('if (!S || S.done || S.chkWait) return;   // 3.263.0')) e.push('Check pressed: Skip steps back with it, grey and out of reach (3.263.0, the owner)');
         if (!html.includes("if (t.closest('.gm-fit .gf-pc')) return;") || !html.includes('function tswMove(ev) {')) e.push('a swipe turns a Training level, as a set\'s question (3.260.0, the owner)');
         if (!/@keyframes q-mk-in\{from\{background-color:transparent\}\}/.test(html)) e.push('@keyframes q-mk-in must be from{background-color:transparent}: the tick at once, the disc fading in, nothing growing');
         for (const r of rules) if (r.sel !== '.qz .opt-btn.correct .opt-mk' && /\.correct[^,]*\.opt-mk/.test(r.sel) && /(^|;)(color|background)[:-]/.test(r.body)) e.push(r.sel + ' must not repaint the right option\'s mark');
@@ -268,16 +269,17 @@ try {
         if (/pop\(elScreens\.querySelector\('\[data-act=pick\]/.test(js)) e.push('a pick must not swell (pop) the option');
         return e;
       } },
-    { what: 'a question\'s keys, typed answer, short options and letter tiles as big as Brilliant\'s', since: '3.53.0', status: 'FINAL, the owner, 26 Nov 2026; options 60 px, 16 px (3.158.0), the owner, 7 Dec 2026',
+    { what: 'a question\'s keys, typed answer, short options and letter tiles as big as Brilliant\'s', since: '3.53.0', status: 'FINAL, the owner, 26 Nov 2026; options 60 px, 16 px (3.158.0), the owner, 7 Dec 2026; the keypad (3.263.0), the owner, 15 Dec 2026',
       test: () => {
         const e = [], inc = (sel, decl) => { if (!rule(sel).includes(decl)) e.push(sel + ' must hold ' + decl); };
-        inc('.gm-key', 'height:48px'); inc('.gm-key', 'font-size:var(--fs-lg);font-weight:600');
-        inc('.gm-field', 'min-height:56px'); inc('.gm-field', 'font-size:var(--fs-xl);font-weight:600;line-height:1.2');
-        inc('.gm-caret', 'width:2px;height:24px');
+        inc('.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile', 'height:36px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:03px0var(--kp-lip);font-size:var(--fs-in);font-weight:600');   // 3.263.0 (the owner, 15 Dec 2026): Brilliant's keypad
+        inc('.gm-pad', 'padding:12px;border-radius:var(--r-btn);background:var(--kp-pad)');
+        inc('.gm .gm-field', 'min-height:68px'); inc('.gm-box', 'height:38px'); inc('.gm-field.ask .gm-box', 'box-shadow:inset0002pxvar(--kp-blue)');
+        inc('.gm-field .gm-caret', 'width:2px;height:20px');
+        inc('.gm-ans .gm-slot', 'height:38px');
         inc('.opts.grid.short .opt-btn', 'font-size:var(--fs-lg)');
-        inc('.gm-tile', 'font-size:var(--fs-xl);font-weight:700');
-        for (const r of rules) for (const part of r.sel.split(',')) { const s = part.trim();
-          if (/(^|[ >])\.(gm-key|gm-field|gm-tile)$|\.opts\.grid\.short \.opt-btn$/.test(s) && /(^|;)font-size:/.test(r.body) && !/(^|;)font-size:var\(--fs-(lg|xl)\)/.test(r.body) && !(/\.opt-btn$/.test(s) && /(^|;)font-size:var\(--fs-in\)/.test(r.body))) e.push(s + ' sets another size'); }
+        if (!/--kp-pad:#20233A/.test(root) || !/--kp-pad:#DFE3FB/.test(light)) e.push('the keypad panel keeps its two colours (3.263.0)');
+        if (/'<button type="button" class="gm-key[^']*' \+ \(c === 'del'/.test(html) || /data-k="L"|data-k="R"/.test(html)) e.push('Delete stays alone on the keypad\'s top row, with no arrows (3.263.0)');
         inc('.qz .opts.grid.short .opt-btn', 'min-height:60px;font-size:var(--fs-in)');   // 3.158.0 (the owner, Brilliant measured again): an option 60 px, its words 16 px
         return e;
       } },
