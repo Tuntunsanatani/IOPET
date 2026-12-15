@@ -90,7 +90,7 @@
      2 px and --edge-in, the same colour inside it, adds the last .34 px (7 px exactly at 3x) */
   --line:#2C2C2C;--outline:#6B6B6B;--ok-tint:rgba(47,211,154,.10);--field-bad:#C8574F;--bad-tint:rgba(255,69,58,.06);--line-2:#3D3D3D;--lip:transparent;--fill:rgba(255,255,255,.06);--dot-ring:rgba(255,255,255,.05);--fill-2:rgba(255,255,255,.11);--ink-skip:rgba(242,242,242,.75);   /* 3.33.3 Skip's word: the ink at 75 % (§0) */
   --ink:#F2F2F2;--ink2:#B4B4B4;--ink3:#8F8F8F;--ink-deco:#5C5C5C;--ink-off:#3C3C3C;--ink-x:#5C5C5C;   /* 14.9, 8.0 and 5.2:1 on a card; ink3 never on surface-3 (4.0:1): words on that grey block are --ink-off (4.9:1) */
-  --kp-pad:#20233A;--kp-key:#2D3150;--kp-lip:#171A2E;--kp-key2:#383D62;--kp-key2-lip:#1E2140;--kp-blue:#8EA2FF;--kp-bkey:#6E84E8;--kp-bkey-lip:#4B5FC0;--kp-line:rgba(255,255,255,.08);--kp-on:#FFFFFF;--r-key:6px;--r-box:4px;--r-ans:10px;--fs-box:18px;   /* 3.263.0 (the owner, 15 Dec 2026) the keypad, as Brilliant's: a blue-grey panel, keys with a lip */
+  --kp-pad:#20233A;--kp-key:#2D3150;--kp-lip:#171A2E;--kp-key2:#383D62;--kp-key2-lip:#1E2140;--kp-blue:#8EA2FF;--kp-bkey:#6E84E8;--kp-bkey-lip:#4B5FC0;--kp-line:rgba(255,255,255,.08);--kp-on:#FFFFFF;--r-key:6px;--t-key:60ms;--r-box:4px;--r-ans:10px;--fs-box:18px;   /* 3.263.0 (the owner, 15 Dec 2026) the keypad, as Brilliant's: a blue-grey panel, keys with a lip */
   --mark-off:#707070;               /* a mark that is not text and is off: chart bars of other days, the off switch, an empty ring (3.4:1) */
   --cream:var(--ink);--cream60:var(--ink2);--cream40:var(--ink3);--border:var(--line);
   --primary:#FF8D23;--primary-2:#FFAA5C;--primary-soft:#282828;--primary-ink:#FFAA5C;   /* 8.1:1; its text tone 9.4:1. A chosen thing: orange ring + ink on a neutral fill */
@@ -1769,7 +1769,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm-pad-top{display:flex;justify-content:flex-end;gap:8px;padding-bottom:8px;margin-bottom:8px;border-bottom:2px solid var(--kp-line)}
 .gm-pad .gm-keys{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0}
 .gm-pad .gm-keys.six{grid-template-columns:repeat(6,minmax(0,1fr))}
-.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile{width:auto;height:34px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:0 2px 0 var(--kp-lip);font-size:var(--fs-in);font-weight:600;color:var(--ink);transition:none}
+.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile{width:auto;height:34px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:0 2px 0 var(--kp-lip);font-size:var(--fs-in);font-weight:600;color:var(--ink);transition:transform var(--t-key) ease-out,box-shadow var(--t-key) ease-out}   /* 3.264.8 (the owner, Brilliant: quickly down, quickly back, frictionless): 60 ms each way */
 .gm-pad .gm-key:active:not([aria-disabled="true"]),.gm-pad .gm-bank .gm-tile:active:not([aria-disabled="true"]),.gm-pad .prs{transform:translateY(2px);box-shadow:0 0 0 var(--kp-lip)}   /* 3.264.6 (the owner, Brilliant measured: a 2 px lip): down while the finger is on it, up when it lifts, no glide */
 .gm-pad .gm-key.del{width:42px;height:32px;background:var(--kp-key2);box-shadow:0 2px 0 var(--kp-key2-lip);color:var(--ink)}
 .gm-pad .gm-key.del .li{width:19px;height:19px;stroke-width:1.6}   /* 3.263.2 (the owner): a thinner line */
@@ -6314,7 +6314,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.264.7',
+  VERSION: '3.264.8',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
