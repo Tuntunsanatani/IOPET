@@ -6314,7 +6314,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.264.6',
+  VERSION: '3.264.7',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -11846,7 +11846,19 @@ function gKey(c) {
   else if (c === '.' && it.g.key === '.') { if (v.indexOf('.') < 0) v = (v === '' || v === '-' ? v + '0' : v) + '.'; }
   else if (/^\d$/.test(c) && v.replace(/[^0-9]/g, '').length < 9) v = v.replace(/^(-?)0$/, '$1') + c;
   if (v === it.typed) return;
+  if (gTypeInPlace(it, v)) return;
   gPaint(it, function () { it.typed = v; });
+}
+/* 3.264.7 (the owner: the keys bounced like a ball as the box grew): a key changes only the number in its box. Nothing else
+   is drawn anew, nothing flies: the box just takes the digit, as Brilliant's. The whole question is drawn again only when
+   Check turns ready or not (the first digit in, the last one out). */
+function gTypeInPlace(it, v) {
+  var el = elScreens.querySelector('.gm-num .gm-field .gm-box .gm-val'), f = el && el.closest('.gm-field');
+  if (!el || qStage(it) !== 'ask' || !it.typed || !v || it.was) return false;
+  it.typed = v;
+  el.textContent = String(v).replace('-', '\u2212');
+  f.setAttribute('aria-label', 'Your answer: ' + v);
+  return true;
 }
 /* the keys of a computer type the number too (Enter checks it) */
 function gKeyEv(ev) {
