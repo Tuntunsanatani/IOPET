@@ -90,7 +90,7 @@
      2 px and --edge-in, the same colour inside it, adds the last .34 px (7 px exactly at 3x) */
   --line:#2C2C2C;--outline:#6B6B6B;--ok-tint:rgba(47,211,154,.10);--field-bad:#C8574F;--bad-tint:rgba(255,69,58,.06);--line-2:#3D3D3D;--lip:transparent;--fill:rgba(255,255,255,.06);--dot-ring:rgba(255,255,255,.05);--fill-2:rgba(255,255,255,.11);--ink-skip:rgba(242,242,242,.75);   /* 3.33.3 Skip's word: the ink at 75 % (§0) */
   --ink:#F2F2F2;--ink2:#B4B4B4;--ink3:#8F8F8F;--ink-deco:#5C5C5C;--ink-off:#3C3C3C;--ink-x:#5C5C5C;   /* 14.9, 8.0 and 5.2:1 on a card; ink3 never on surface-3 (4.0:1): words on that grey block are --ink-off (4.9:1) */
-  --kp-pad:#20233A;--kp-key:#2D3150;--kp-lip:#171A2E;--kp-key2:#383D62;--kp-key2-lip:#1E2140;--kp-blue:#8EA2FF;--kp-bkey:#6E84E8;--kp-bkey-lip:#4B5FC0;--kp-line:rgba(255,255,255,.08);--kp-on:#FFFFFF;--r-key:6px;--t-key:60ms;--r-box:4px;--r-ans:10px;--fs-box:18px;   /* 3.263.0 (the owner, 15 Dec 2026) the keypad, as Brilliant's: a blue-grey panel, keys with a lip */
+  --kp-pad:#20233A;--kp-key:#2D3150;--kp-lip:#171A2E;--kp-key2:#383D62;--kp-key2-lip:#1E2140;--kp-blue:#8EA2FF;--kp-bkey:#6E84E8;--kp-bkey-lip:#4B5FC0;--kp-line:rgba(255,255,255,.08);--kp-on:#FFFFFF;--r-key:4px;--t-key:60ms;--r-box:4px;--r-ans:10px;--fs-box:18px;   /* 3.263.0 (the owner, 15 Dec 2026) the keypad, as Brilliant's: a blue-grey panel, keys with a lip */
   --mark-off:#707070;               /* a mark that is not text and is off: chart bars of other days, the off switch, an empty ring (3.4:1) */
   --cream:var(--ink);--cream60:var(--ink2);--cream40:var(--ink3);--border:var(--line);
   --primary:#FF8D23;--primary-2:#FFAA5C;--primary-soft:#282828;--primary-ink:#FFAA5C;   /* 8.1:1; its text tone 9.4:1. A chosen thing: orange ring + ink on a neutral fill */
@@ -1765,14 +1765,14 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm-field .gm-caret{width:2px;height:20px;margin-left:1px;background:var(--kp-blue)}
 .gm-box.try .gm-caret{background:var(--gold-fill)}
 .gm-field .gm-was{margin-right:4px;font-size:var(--fs-box);text-decoration-thickness:2px}
-.gm-pad{margin-top:12px;padding:12px;border-radius:var(--r-btn);background:var(--kp-pad);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}   /* 3.264.9 (the owner: on the iPad two keys at once did not both type): the phone takes no gesture here (no pinch, no scroll, no text pick), so each finger is a key */
+.gm-pad{margin-top:12px;padding:12px;border-radius:var(--r-sm);background:var(--kp-pad);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}   /* 3.264.9 (the owner: on the iPad two keys at once did not both type): the phone takes no gesture here (no pinch, no scroll, no text pick), so each finger is a key */
 .gm-pad-top{display:flex;justify-content:flex-end;gap:8px;padding-bottom:8px;margin-bottom:8px;border-bottom:2px solid var(--kp-line)}
 .gm-pad .gm-keys{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0}
 .gm-pad .gm-keys.six{grid-template-columns:repeat(6,minmax(0,1fr))}
 .gm-pad .gm-key,.gm-pad .gm-bank .gm-tile{width:auto;height:34px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:0 2px 0 var(--kp-lip);font-size:var(--fs-in);font-weight:600;color:var(--ink);transition:transform var(--t-key) var(--ease-std),box-shadow var(--t-key) var(--ease-std)}   /* 3.264.8 (the owner, Brilliant: quickly down, quickly back, frictionless): 60 ms each way */
 .gm-pad .gm-key:active:not([aria-disabled="true"]),.gm-pad .gm-bank .gm-tile:active:not([aria-disabled="true"]),.gm-pad .prs{transform:translateY(2px);box-shadow:0 0 0 var(--kp-lip)}   /* 3.264.6 (the owner, Brilliant measured: a 2 px lip): down while the finger is on it, up when it lifts, no glide */
 .gm-pad .gm-key.del{width:42px;height:32px;background:var(--kp-key2);box-shadow:0 2px 0 var(--kp-key2-lip);color:var(--ink)}
-.gm-pad .gm-key.del .li{width:19px;height:19px;stroke-width:1.6}   /* 3.263.2 (the owner): a thinner line */
+.gm-pad .gm-key.del .li{width:19px;height:19px;stroke-width:1.6;stroke-linecap:butt}   /* 3.264.11 (the owner): sharp corners, square line ends */   /* 3.263.2 (the owner): a thinner line */
 .gm-pad .gm-key.del:active:not([aria-disabled="true"]),.gm-pad .gm-key.del.prs{box-shadow:0 0 0 var(--kp-key2-lip)}
 .gm-pad .gm-key.tall{grid-row:1/span 2;grid-column:6;height:auto}
 .gm-pad .gm-key.neg{background:var(--kp-bkey);box-shadow:0 2px 0 var(--kp-bkey-lip);color:var(--kp-on);font-size:var(--fs-md)}
@@ -6314,7 +6314,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.264.9',
+  VERSION: '3.264.12',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -7352,6 +7352,24 @@ function outBus(made) {
   }
   return made ? BUS.up : BUS.lim;
 }
+/* 3.264.12 a short burst of noise through a band: the click and clack of a mechanical key */
+var NOISE = null;
+function hiss(freq, q, start, dur, vol) {
+  var n, f, g, t0 = actx.currentTime + start, i, d;
+  if (!NOISE) { NOISE = actx.createBuffer(1, Math.ceil(actx.sampleRate * 0.1), actx.sampleRate); d = NOISE.getChannelData(0); for (i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+  n = actx.createBufferSource(); n.buffer = NOISE;
+  f = actx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+  g = actx.createGain(); g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  n.connect(f); f.connect(g); g.connect(outBus(true));
+  n.start(t0); n.stop(t0 + dur + 0.02);
+}
+/* a low note that drops as it fades: the key landing on the board */
+function thock(from, to, start, dur, vol) {
+  var o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + start;
+  o.type = 'sine'; o.frequency.setValueAtTime(from, t0); o.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+  o.connect(g); g.connect(outBus(true)); o.start(t0); o.stop(t0 + dur + 0.02);
+}
 function tone(freq, start, dur, vol, type, att) {
   var o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + start;
   o.type = type || 'sine'; o.frequency.value = freq;
@@ -7449,8 +7467,10 @@ function sfx(kind) {
     else if (kind === 'tick') {                    // 3.264.2 (the owner, 15 Dec 2026) the XP rolling up: a thin, dry click, as a big volume knob turned (made here)
       tone(3200, 0, 0.012, 0.03, 'square', 0.001); tone(1600, 0, 0.018, 0.04, 'triangle', 0.001);
     }
-    else if (kind === 'key') {                     // 3.263.3 (the owner, 15 Dec 2026) a keypad key: our own short, soft wooden tock (made here, no recording)
-      tone(1180, 0, 0.035, 0.03, 'sine', 0.002); tone(590, 0, 0.05, 0.035, 'triangle', 0.002);
+    else if (kind === 'key') {                     // 3.264.12 (the owner: "a high-quality mechanical keyboard, louder"): the switch's sharp click,
+      hiss(4200, 3, 0, 0.009, 1.4);                //   the keycap's clack and the low thock of the key landing (made here, no recording)
+      hiss(1500, 1.6, 0.002, 0.03, 0.9);
+      thock(210, 120, 0.004, 0.045, 0.26);   // (peaks just under full scale, measured)
     }
     else if (kind === 'shown') {                   // 3.262.0 (the owner's pick A) an answer the app shows by itself turns green: two soft bells (C6 E6)
       tone(1047, 0, 0.32, 0.07); tone(2094, 0, 0.18, 0.012); tone(1319, 0.09, 0.38, 0.07); tone(2638, 0.09, 0.2, 0.012);
@@ -9114,7 +9134,7 @@ var LI_PATHS = {
   arrow: '<path d="M12 6l-6 6 6 6M6 12h12"/>',                          /* 3.37.0 Back (the owner): an arrow in the X's own 12 x 12 box, its arms the X's half-strokes */
   check: '<path d="M4.15 11.65L9.5 17L19.85 6.65" stroke-linecap="butt" stroke-linejoin="miter"/>',   /* 3.142.0 (the owner) every tick as Brilliant's: flat-cut ends, a sharp elbow (the ends reach as far as the round ones did) */
   wrong: '<path d="M5.15 5.15L18.85 18.85M18.85 5.15L5.15 18.85" stroke-linecap="butt" stroke-linejoin="miter"/>',   /* 3.142.0 (the owner) a wrong answer's cross, cut as sharp as the tick */
-  del: '<path d="M8.6 5.5H16a2.25 2.25 0 0 1 2.25 2.25v8.5a2.25 2.25 0 0 1-2.25 2.25H8.6a1.6 1.6 0 0 1-1.2-.55L2.6 13a1.5 1.5 0 0 1 0-2l4.8-4.95a1.6 1.6 0 0 1 1.2-.55z"/><path d="M9.75 9.75l4.5 4.5M14.25 9.75l-4.5 4.5"/>',   /* 3.263.4 (the owner) the cross itself in the key's middle */   /* 3.263.1 (the owner, as Brilliant's): its corners rounded, the whole in the key's middle, the cross in the middle of its body */   /* 3.33.0 delete a digit (the number game); 3.61.0 the cross in the key's optical middle (the owner: it sat to the right) */
+  del: '<path d="M8 5.5h9.25a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8L2 12z" stroke-linejoin="miter"/><path d="M9.75 9.75l4.5 4.5M14.25 9.75l-4.5 4.5"/>',   /* 3.263.4 (the owner) the cross itself in the key's middle */   /* 3.263.1 (the owner, as Brilliant's): its corners rounded, the whole in the key's middle, the cross in the middle of its body */   /* 3.33.0 delete a digit (the number game); 3.61.0 the cross in the key's optical middle (the owner: it sat to the right) */
   grip: '<path d="M9 6.5v.01M15 6.5v.01M9 12v.01M15 12v.01M9 17.5v.01M15 17.5v.01"/>',   /* 3.33.0 a card that can be moved */
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
