@@ -1520,5 +1520,6 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
   2. Streak, only when it grew today: a glowing orb and pastel rays (`--hl1..4`), a ring as it bursts, the flame springs in; the old count turns
      the flame's colour and gives way to the new one with "Streak started!" / "Streak extended!"; the last five days fade in, today lights last.
   3. What was won, only if anything (a Mark passed, new chapters, an achievement).
-  4. Next: the next card, Next set / Start, Review answers.
+  4. Next: the next card; Start (or Next set) where Continue stood, Practice this again a line button over it.
+- 3.264.2 (the owner): Review answers is a line button over Continue on the XP page; the XP rolls up with a thin click (`sfx('tick')`).
 - No other words, no instructions. The flame keeps IOPET's orange (`--primary`), XP is `--win`. Styles under `.spark-page` (by hand).
