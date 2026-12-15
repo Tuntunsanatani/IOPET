@@ -87,7 +87,7 @@ try {
         if (!/(^|;)--ink-skip:rgba\(20,20,20,\.75\)(;|$)/.test(light)) e.push('the light look must hold --ink-skip:rgba(20,20,20,.75)');
         if (!/(^|;)color:var\(--ink-skip\)(;|$)/.test(rule('.q-skip'))) e.push('.q-skip must be color:var(--ink-skip)');
         if (!/(^|;)color:var\(--ink-skip\)(;|$)/.test(rule('.qz .q-dock .q-skip'))) e.push('.qz .q-dock .q-skip must be color:var(--ink-skip)');
-        for (const r of rules) if (/\.q-skip(?![\w-])/.test(r.sel) && !/:not\(\.q-skip\)/.test(r.sel) && r.sel !== '.qz .q-dock .q-ghost .q-skip') {   // 3.263.0 (the owner): Check pressed, Skip steps back grey with it
+        for (const r of rules) if (/\.q-skip(?![\w-])/.test(r.sel) && !/:not\(\.q-skip\)/.test(r.sel) && !/^\.qz \.q-dock \.q-ghost \.q-skip,\.qz \.q-dock\.off /.test(r.sel)) {   // 3.263.0 (the owner): Check pressed, Skip steps back grey with it
           for (const m of r.body.matchAll(/(?:^|;)color:([^;]+)/g)) if (m[1] !== 'var(--ink-skip)') e.push(r.sel + ' sets color:' + m[1]);
           if (/-webkit-text-fill-color:/.test(r.body)) e.push(r.sel + ' sets -webkit-text-fill-color');
         }
@@ -172,7 +172,7 @@ try {
         if (!html.includes('.qz .opt-btn.ok-in .opt-mk path{stroke-dasharray:23;animation:q-tick var(--t-tick) linear calc(var(--q-mark) + var(--t-fade)) both}@keyframes q-tick{from{stroke-dashoffset:23}to{stroke-dashoffset:0}}')) e.push('the chosen right option\'s tick writes itself once its disc is in (3.260.0, the owner)');
         if (/SND_DATA = \{ ok:/.test(html) || !html.includes("else if (kind === 'shown') {") || !html.includes("tone(262, 0.16, 0.65, 0.08, 'sine', 0.06); tone(131, 0.16, 0.6, 0.09, 'sine', 0.06);") || !html.includes('  ok: 10,')) e.push('the right sound is B2 with one light touch, an answer shown by itself rings A; the old dham-dham stays gone (3.262.0, the owner)');
         if (!html.includes('var CHECK_OK_WAIT = 130;') || !html.includes('var TR_SHOW_WAIT = 700;') || !html.includes('var GAME_FIX_MS = 980;')) e.push('a right Check rests ~200 ms after the full press, and the answer shows 700 ms after a second miss (3.260.0, the owner)');
-        if (!html.includes('.qz .q-dock .q-ghost .q-skip{background:var(--off);color:var(--ink-off)') || !html.includes('if (!S || S.done || S.chkWait) return;   // 3.263.0')) e.push('Check pressed: Skip steps back with it, grey and out of reach (3.263.0, the owner)');
+        if (!html.includes('.qz .q-dock .q-ghost .q-skip,.qz .q-dock.off .q-skip,.qz .q-dock.off .btn-check{background:var(--off);color:var(--ink-off)') || !html.includes('function qDockOff()') || !html.includes('if (!S || S.done || S.chkWait) return;   // 3.263.0')) e.push('Check pressed: Skip steps back with it, grey and out of reach (3.263.0, the owner)');
         if (!html.includes("if (t.closest('.gm-fit .gf-pc')) return;") || !html.includes('function tswMove(ev) {')) e.push('a swipe turns a Training level, as a set\'s question (3.260.0, the owner)');
         if (!/@keyframes q-mk-in\{from\{background-color:transparent\}\}/.test(html)) e.push('@keyframes q-mk-in must be from{background-color:transparent}: the tick at once, the disc fading in, nothing growing');
         for (const r of rules) if (r.sel !== '.qz .opt-btn.correct .opt-mk' && /\.correct[^,]*\.opt-mk/.test(r.sel) && /(^|;)(color|background)[:-]/.test(r.body)) e.push(r.sel + ' must not repaint the right option\'s mark');
