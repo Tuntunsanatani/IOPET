@@ -1772,7 +1772,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm-pad .gm-key,.gm-pad .gm-bank .gm-tile{width:auto;height:34px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:0 2px 0 var(--kp-lip);font-size:var(--fs-in);font-weight:600;color:var(--ink);transition:transform var(--t-key) var(--ease-std),box-shadow var(--t-key) var(--ease-std)}   /* 3.264.8 (the owner, Brilliant: quickly down, quickly back, frictionless): 60 ms each way */
 .gm-pad .gm-key:active:not([aria-disabled="true"]),.gm-pad .gm-bank .gm-tile:active:not([aria-disabled="true"]),.gm-pad .prs{transform:translateY(2px);box-shadow:0 0 0 var(--kp-lip)}   /* 3.264.6 (the owner, Brilliant measured: a 2 px lip): down while the finger is on it, up when it lifts, no glide */
 .gm-pad .gm-key.del{width:42px;height:32px;background:var(--kp-key2);box-shadow:0 2px 0 var(--kp-key2-lip);color:var(--ink)}
-.gm-pad .gm-key.del .li{width:19px;height:19px;stroke-width:1.6}   /* 3.263.2 (the owner): a thinner line */
+.gm-pad .gm-key.del .li{width:19px;height:19px;stroke-width:1.6;stroke-linecap:butt}   /* 3.264.11 (the owner): sharp corners, square line ends */   /* 3.263.2 (the owner): a thinner line */
 .gm-pad .gm-key.del:active:not([aria-disabled="true"]),.gm-pad .gm-key.del.prs{box-shadow:0 0 0 var(--kp-key2-lip)}
 .gm-pad .gm-key.tall{grid-row:1/span 2;grid-column:6;height:auto}
 .gm-pad .gm-key.neg{background:var(--kp-bkey);box-shadow:0 2px 0 var(--kp-bkey-lip);color:var(--kp-on);font-size:var(--fs-md)}
@@ -6314,7 +6314,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.264.10',
+  VERSION: '3.264.11',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9114,7 +9114,7 @@ var LI_PATHS = {
   arrow: '<path d="M12 6l-6 6 6 6M6 12h12"/>',                          /* 3.37.0 Back (the owner): an arrow in the X's own 12 x 12 box, its arms the X's half-strokes */
   check: '<path d="M4.15 11.65L9.5 17L19.85 6.65" stroke-linecap="butt" stroke-linejoin="miter"/>',   /* 3.142.0 (the owner) every tick as Brilliant's: flat-cut ends, a sharp elbow (the ends reach as far as the round ones did) */
   wrong: '<path d="M5.15 5.15L18.85 18.85M18.85 5.15L5.15 18.85" stroke-linecap="butt" stroke-linejoin="miter"/>',   /* 3.142.0 (the owner) a wrong answer's cross, cut as sharp as the tick */
-  del: '<path d="M8.6 5.5H16a2.25 2.25 0 0 1 2.25 2.25v8.5a2.25 2.25 0 0 1-2.25 2.25H8.6a1.6 1.6 0 0 1-1.2-.55L2.6 13a1.5 1.5 0 0 1 0-2l4.8-4.95a1.6 1.6 0 0 1 1.2-.55z"/><path d="M9.75 9.75l4.5 4.5M14.25 9.75l-4.5 4.5"/>',   /* 3.263.4 (the owner) the cross itself in the key's middle */   /* 3.263.1 (the owner, as Brilliant's): its corners rounded, the whole in the key's middle, the cross in the middle of its body */   /* 3.33.0 delete a digit (the number game); 3.61.0 the cross in the key's optical middle (the owner: it sat to the right) */
+  del: '<path d="M8 5.5h9.25a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8L2 12z" stroke-linejoin="miter"/><path d="M9.75 9.75l4.5 4.5M14.25 9.75l-4.5 4.5"/>',   /* 3.263.4 (the owner) the cross itself in the key's middle */   /* 3.263.1 (the owner, as Brilliant's): its corners rounded, the whole in the key's middle, the cross in the middle of its body */   /* 3.33.0 delete a digit (the number game); 3.61.0 the cross in the key's optical middle (the owner: it sat to the right) */
   grip: '<path d="M9 6.5v.01M15 6.5v.01M9 12v.01M15 12v.01M9 17.5v.01M15 17.5v.01"/>',   /* 3.33.0 a card that can be moved */
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
