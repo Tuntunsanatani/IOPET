@@ -1525,3 +1525,4 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
 - No other words, no instructions. The flame keeps IOPET's orange (`--primary`), XP is `--win`. Styles under `.spark-page` (by hand).
 
 - 3.264.3 (the owner): every sound as loud as the phone allows: made tones lifted 22 dB into a limiter just under full scale (`outBus`), recorded ones through the limiter. A page cannot go over the phone's own volume.
+- 3.264.4 (the owner): the keypad's keys and letter tiles do not vibrate; their tock alone.
