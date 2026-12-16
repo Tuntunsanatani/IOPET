@@ -6316,7 +6316,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.264.18',
+  VERSION: '3.264.19',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -7482,8 +7482,7 @@ function sfx(kind) {
     else if (kind === 'coin') {                    // 3.82.0 the XP's coin, made here (no recording): a light tick, then a short two-note bell that rings out
       // 3.264.16 (the owner: "too thin; a real coin, as Apple makes its sounds"): two bright, round notes (B5 then E6), each a
       // clean bell with a soft octave over it, and under the second a warm body an octave and two down, so it rings full, not thin
-      hiss(5200, 2, 0, 0.006, 0.25);
-      hiss(7600, 14, 0.074, 0.16, 0.5); tone(5340, 0.075, 0.12, 0.006, 'sine', 0.001);   // 3.264.17 (the owner) a little metal: a bright ring on the second note
+      // 3.264.19 (the owner: a faint "sss" behind it, like a cracked drum) no noise and no metal ring: only the clean bells
       tone(988, 0, 0.11, 0.06, 'sine', 0.002); tone(1976, 0, 0.06, 0.012, 'sine', 0.002); tone(494, 0, 0.1, 0.03, 'sine', 0.003);
       tone(1319, 0.075, 0.5, 0.065, 'sine', 0.002); tone(2638, 0.075, 0.22, 0.012, 'sine', 0.002); tone(3957, 0.075, 0.1, 0.004, 'sine', 0.002);
       tone(659, 0.075, 0.42, 0.04, 'sine', 0.004); tone(330, 0.075, 0.34, 0.035, 'sine', 0.006);
