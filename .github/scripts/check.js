@@ -482,6 +482,18 @@ try {
         if (html.includes('PRESS_MIN') || /translateY\(3px\);box-shadow:0 1px 0/.test(html)) e.push('a light tap must press, and a press must go its whole edge');
         return e;
       } }
+    ,{ what: 'The XP coin\'s and the keypad\'s sounds, and Continue that moves one step (row 32)', since: '3.264.12-3.264.19', status: 'FINAL, the owner, 16 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["tone(988, 0, 0.11, 0.06, 'sine', 0.002); tone(1976, 0, 0.06, 0.012, 'sine', 0.002); tone(494, 0, 0.1, 0.03, 'sine', 0.003);",
+                            "tone(1319, 0.075, 0.5, 0.065, 'sine', 0.002); tone(2638, 0.075, 0.22, 0.012, 'sine', 0.002); tone(3957, 0.075, 0.1, 0.004, 'sine', 0.002);",
+                            "tone(659, 0.075, 0.42, 0.04, 'sine', 0.004); tone(330, 0.075, 0.34, 0.035, 'sine', 0.006);",
+                            'hiss(4200, 3, 0, 0.009, 1.4);', 'hiss(1500, 1.6, 0.002, 0.03, 0.9);', 'thock(210, 120, 0.004, 0.045, 0.17);',
+                            'Q_LOCK_MS: 100,', "lock(Math.max(e.s === 'practice' ? CONFIG.Q_LOCK_MS : CONFIG.NAV_LOCK_MS, offMs));"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        const coin = (html.match(/kind === 'coin'\) \{[\s\S]*?\n    \}/) || [''])[0];
+        if (!coin || /hiss\(|5340/.test(coin)) e.push('the XP coin has no noise and no metal ring (3.264.19, the owner)');
+        return e;
+      } }
   ];
   // 3.152.0 (the owner, 7 Dec 2026), every course: the page never moves when Check is pressed or Try again goes; the question from the top, the answers at the bottom
   { const P = '.phone:not(.wide) .page.practice.qz:not(.paper)';
