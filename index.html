@@ -8190,7 +8190,12 @@ function qFit(sc) {
   f = t.querySelector('.figs');
   if (it.fz === undefined) {
     it.fz = 1; it.tz = 1;
-    if (f && t.parentNode.classList.contains('kp') && !f.querySelector('.fig-wide')) { it.fz = KP_FZ; f.style.zoom = KP_FZ; }   /* 3.265.0 (the owner) over a keypad the figure takes the room the keypad gave: up to 125 % */
+    if (f && t.parentNode.classList.contains('kp') && !f.querySelector('.fig-wide')) {   /* 3.265.0 (the owner, 17 Dec 2026) over a keypad the figure fills the room the keypad gave: the biggest zoom, 50 to 125 %, at which the page still fits */
+      var lo = 0.5, hi = KP_FZ, n;
+      for (n = 0; n < 7; n++) { z = (lo + hi) / 2; f.style.zoom = z; if (pg.offsetHeight > sc.clientHeight) hi = z; else lo = z; }
+      f.style.zoom = KP_FZ; if (pg.offsetHeight <= sc.clientHeight) lo = KP_FZ;
+      it.fz = Math.floor(lo * 100) / 100; f.style.zoom = it.fz;
+    }
     ex = pg.offsetHeight - sc.clientHeight;
     if (ex > 0 && f && !pg.classList.contains('fp') && (h = f.offsetHeight)) { it.fz = Math.max(0.5, Math.floor((h - ex) / h * it.fz * 100) / 100); f.style.zoom = it.fz; ex = pg.offsetHeight - sc.clientHeight; }
     if (ex > 0 && (h = t.offsetHeight)) it.tz = Math.max(0.8, Math.floor((h - ex) / h * 100) / 100);   /* then the words, never below 80% */
