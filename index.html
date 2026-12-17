@@ -1784,7 +1784,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gm-pad .gm-keys{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0}
 .gm-pad .gm-keys.six{grid-template-columns:repeat(6,minmax(0,1fr))}
 .gm-pad .gm-key,.gm-pad .gm-bank .gm-tile{width:auto;height:34px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:0 2px 0 var(--kp-lip);font-size:var(--fs-in);font-weight:600;color:var(--ink);transition:transform var(--t-key) var(--ease-std),box-shadow var(--t-key) var(--ease-std)}   /* 3.264.8 (the owner, Brilliant: quickly down, quickly back, frictionless): 60 ms each way */
-.gm-pad .gm-key:active:not([aria-disabled="true"]),.gm-pad .gm-bank .gm-tile:active:not([aria-disabled="true"]),.gm-pad .prs{transform:translateY(2px);box-shadow:0 0 0 var(--kp-lip)}   /* 3.264.6 (the owner, Brilliant measured: a 2 px lip): down while the finger is on it, up when it lifts, no glide */
+.gm-pad .gm-key:active:not([aria-disabled="true"]),.gm-pad .gm-bank .gm-tile:active:not([aria-disabled="true"]),.gm-pad .prs{transform:translateY(2px);box-shadow:0 0 0 var(--kp-lip);transition:none}   /* 3.276.0 (the owner: the tap's look slow) down at once, with the finger; up in 60 ms */   /* 3.264.6 (the owner, Brilliant measured: a 2 px lip): down while the finger is on it, up when it lifts, no glide */
 .gm-pad .gm-key.del{width:42px;height:32px;background:var(--kp-key2);box-shadow:0 2px 0 var(--kp-key2-lip);color:var(--ink)}
 .gm-pad .gm-key.del .li{width:19px;height:19px;stroke-width:1.6;stroke-linecap:butt}   /* 3.264.11 (the owner): sharp corners, square line ends */   /* 3.263.2 (the owner): a thinner line */
 .gm-pad .gm-key.del:active:not([aria-disabled="true"]),.gm-pad .gm-key.del.prs{box-shadow:0 0 0 var(--kp-key2-lip)}
@@ -6330,7 +6330,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.275.0',
+  VERSION: '3.276.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6783,6 +6783,7 @@ function pressDown(ev) {
   if (!b && ev.target && ev.target.closest) b = ev.target.closest('.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile');   // 3.263.1 (the owner): a keypad key goes down for real too
   if (b && b.getAttribute('aria-disabled') === 'true') b = null;
   if (b && !b.disabled && b.closest('.gm-pad') && (ev.isPrimary !== false || ev.pointerType !== 'mouse')) { padDown(b); return; }   // 3.264.5 (the owner)
+  padT = 0;   // 3.276.0 a touch off the keys: its own click is its own, never taken for a key's
   if (pressEl) pressEl.classList.remove('prs');
   pressEl = b && !b.disabled && !b.classList.contains('au-go') && !calmMotion() ? b : null; pressT0 = Date.now();
   if (pressEl) pressEl.classList.add('prs');
@@ -6821,7 +6822,7 @@ function keyNow(b) {
 }
 function pressClick(ev) {                                             // (capture: before onClick and a Training button's own onclick)
   var b = pressEl, w, t = ev.target && ev.target.closest ? ev.target.closest('.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile') : null;
-  if (ev.detail > 0 && Date.now() - padT < 1500 && (t || !document.body.contains(ev.target))) { ev.stopPropagation(); ev.preventDefault(); return; }   // the key already typed on touch
+  if (ev.detail > 0 && Date.now() - padT < 1500) {   /* 3.276.0 (the owner: "something else gets tapped") the click after a key's touch is let go wherever it lands, as the page drawn anew can put another button under the finger */ ev.stopPropagation(); ev.preventDefault(); return; }   // the key already typed on touch
   if (!b || pressPass === b || !b.contains(ev.target)) return;
   pressEl = null; w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;   // 3.252.0 (the owner's pick of four prototypes): fully down, then 70 ms, then its work
   ev.stopPropagation(); ev.preventDefault();
@@ -7475,8 +7476,8 @@ function sfx(kind) {
   try {
     warmAudio();
     if (!actx) return;
-    if (actx.state === 'suspended' && actx.resume) { p = actx.resume(); if (p && p.then) p.then(null, function () {}); }
-    else if (kind === 'bad' && SND.bad) playSnd(SND.bad);                                                    // 3.43.0 a soft low thud
+    if (actx.state === 'suspended' && actx.resume) { p = actx.resume(); if (p && p.then) p.then(null, function () {}); }   // 3.276.0 (the owner: a key's sound late or missing) woken and played in the same tap, not only woken
+    if (kind === 'bad' && SND.bad) playSnd(SND.bad);                                                    // 3.43.0 a soft low thud
     else if (kind === 'ok') {                      // 3.262.0 (the owner's pick B2, 14 Dec 2026) calm and clear: three soft rising notes (G5 C6 E6) over one round low note that swells once (C3 + C4); no pulses
       tone(784, 0, 0.26, 0.055); tone(1047, 0.08, 0.3, 0.06); tone(1319, 0.16, 0.44, 0.065); tone(2638, 0.16, 0.22, 0.01);
       tone(262, 0.16, 0.65, 0.08, 'sine', 0.06); tone(131, 0.16, 0.6, 0.09, 'sine', 0.06);
