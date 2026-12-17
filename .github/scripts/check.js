@@ -487,7 +487,7 @@ try {
         for (const line of ["tone(988, 0, 0.11, 0.06, 'sine', 0.002); tone(1976, 0, 0.06, 0.012, 'sine', 0.002); tone(494, 0, 0.1, 0.03, 'sine', 0.003);",
                             "tone(1319, 0.075, 0.5, 0.065, 'sine', 0.002); tone(2638, 0.075, 0.22, 0.012, 'sine', 0.002); tone(3957, 0.075, 0.1, 0.004, 'sine', 0.002);",
                             "tone(659, 0.075, 0.42, 0.04, 'sine', 0.004); tone(330, 0.075, 0.34, 0.035, 'sine', 0.006);",
-                            "tone(1400, 0, 0.035, 0.2, 'sine', 0.002);", 'thock(210, 120, 0.004, 0.045, 0.32);',
+                            "tone(1400, 0, 0.035, 0.3, 'sine', 0.002);", 'thock(210, 120, 0.004, 0.045, 0.45);',
                             'Q_LOCK_MS: 100,', "lock(Math.max(e.s === 'practice' ? CONFIG.Q_LOCK_MS : CONFIG.NAV_LOCK_MS, offMs));"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         const coin = (html.match(/kind === 'coin'\) \{[\s\S]*?\n    \}/) || [''])[0];
@@ -496,18 +496,21 @@ try {
         if (!key || /hiss\(/.test(key)) e.push('a keypad key has no noise (3.271.0, the owner)');
         return e;
       } }
-    ,{ what: 'A Venn of three in red, green and blue light on a black card, premium (row 33)', since: '3.266.0, premium 3.268.0', status: 'FINAL, the owner, 17 Dec 2026, as of 3.270.0',
+    ,{ what: 'A Venn of three in red, green and blue on a space-grey card, matte, each lit part with a short shadow of its own colour (row 33)', since: '3.266.0, premium 3.268.0, refined 3.273.0', status: 'FINAL, the owner, 17 Dec 2026; refined at the owner\'s request, 17 Dec 2026 (3.273.0)',
       test: () => { const e = [];
-        for (const line of ['--gv-l0:#FF5E6C;--gv-l1:#3DDC97;--gv-l2:#4C8DFF;--gv-l3:#FFE9C3;--gv-l4:#77EFFF;--gv-l5:#FFB7FF;--gv-l6:#FFF5FF;--gv-h0:#FF929B;--gv-h1:#7BE7B8;--gv-h2:#85B1FF;--gv-h3:#FFF0D6;--gv-h4:#A3F4FF;--gv-h5:#FFCEFF;--gv-h6:#FFF8FF;',
-                            '--gv-c1:#1B1B1F;--gv-c2:#0B0B0D;--gv-hair:#FFFFFF;',
+        for (const line of ['--gv-l0:#EE3B45;--gv-l1:#4CB85A;--gv-l2:#3F63D8;--gv-l3:#F5D547;--gv-l4:#3FC4E0;--gv-l5:#C452C0;--gv-l6:#FFFFFF;--gv-h0:#F0535B;--gv-h1:#61C16E;--gv-h2:#5676DD;--gv-h3:#F6DA5D;--gv-h4:#56CBE4;--gv-h5:#CB67C8;--gv-h6:#FFFFFF;',
+                            '--gv-c1:#33353A;--gv-c2:#2A2C30;',
                             '--fv3-n0:#7A1219;--fv3-n1:#0B5A34;--fv3-n2:#12307A;--fv3-n3:#6B5208;--fv3-n4:#0A5A66;--fv3-n5:#6E1563;--fv3-n6:#4A4A5A;',
                             '.gv-l{font-family:var(--font-body);font-weight:500;letter-spacing:.02em;pointer-events:none;opacity:.85}',
-                            '.gv-e{fill:none;stroke:var(--gv-hair);stroke-opacity:.1;stroke-width:1;pointer-events:none;vector-effect:non-scaling-stroke}',
-                            '.gv-won .gv-hl{stroke:var(--right);stroke-opacity:.9;stroke-width:1.5;', '.gv-won .gv-wg{opacity:.28}',
-                            '<feGaussianBlur stdDeviation="3.5"/>', '.gv-r,.gv-b{opacity:0;transition:opacity var(--t-dot) var(--ease-std)}',
-                            'return figSvg(300, 186, vnBody(l, function () { return true; }, function () { return false; }, v, false, 300));',
+                            '.gv-in{fill:var(--gv-tl);font-weight:600;transition:fill var(--t-dot) var(--ease-std)}.gv-in.on{fill:var(--gv-tx)}', '--gv-tx:#000000;--gv-tl:#E4E5E8;',
+                            '<filter id="gvps" x="-15%" y="-15%" width="130%" height="135%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.1"/><feOffset dy="1.4"/>', '[[74, 60], [166, 60], [120, 136]]',
+                            '<feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".22"/>',
+                            '.gv-r,.gv-b{opacity:0;transition:opacity var(--t-dot) var(--ease-std)}',
+                            "vnBody(l, function () { return true; }, function () { return false; }, v, [-30, 0, 300, 186], 14)",
+                            'null, [0, 4, 240, 168], 13, true)',
                             '.fig .fv3-n{font-weight:700}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
+        if (/class="gv-e"/.test(html)) e.push('no lines on the circles (3.273.0, the owner)');
         return e;
       } }
   ];
