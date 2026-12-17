@@ -90,7 +90,8 @@
      2 px and --edge-in, the same colour inside it, adds the last .34 px (7 px exactly at 3x) */
   --line:#2C2C2C;--outline:#6B6B6B;--ok-tint:rgba(47,211,154,.10);--field-bad:#C8574F;--bad-tint:rgba(255,69,58,.06);--line-2:#3D3D3D;--lip:transparent;--fill:rgba(255,255,255,.06);--dot-ring:rgba(255,255,255,.05);--fill-2:rgba(255,255,255,.11);--ink-skip:rgba(242,242,242,.75);   /* 3.33.3 Skip's word: the ink at 75 % (§0) */
   --ink:#F2F2F2;--ink2:#B4B4B4;--ink3:#8F8F8F;--ink-deco:#5C5C5C;--ink-off:#3C3C3C;--ink-x:#5C5C5C;   /* 14.9, 8.0 and 5.2:1 on a card; ink3 never on surface-3 (4.0:1): words on that grey block are --ink-off (4.9:1) */
-  --fv3-card:#0B0B0C;--fv3-r:#F0525C;--fv3-g:#3FD08A;--fv3-b:#4A7BFF;--fv3-r2:#FF9AA0;--fv3-g2:#93EDC0;--fv3-b2:#9DB6FF;--fv3-n0:#7A1219;--fv3-n1:#0B5A34;--fv3-n2:#12307A;--fv3-n3:#6B5208;--fv3-n4:#0A5A66;--fv3-n5:#6E1563;--fv3-n6:#4A4A5A;   /* 3.266.0 (the owner) the RGB Venn, the same in light and dark (§0 row 33) */
+  --fv3-n0:#7A1219;--fv3-n1:#0B5A34;--fv3-n2:#12307A;--fv3-n3:#6B5208;--fv3-n4:#0A5A66;--fv3-n5:#6E1563;--fv3-n6:#4A4A5A;   /* 3.266.0 (the owner) a Venn's numbers, each a dark shade of its part (§0 row 33) */
+  --gv-l0:#FF5E6C;--gv-l1:#3DDC97;--gv-l2:#4C8DFF;--gv-l3:#FFE9C3;--gv-l4:#77EFFF;--gv-l5:#FFB7FF;--gv-l6:#FFF5FF;--gv-h0:#FF929B;--gv-h1:#7BE7B8;--gv-h2:#85B1FF;--gv-h3:#FFF0D6;--gv-h4:#A3F4FF;--gv-h5:#FFCEFF;--gv-h6:#FFF8FF;--gv-d0:#371C20;--gv-d1:#163127;--gv-d2:#192439;--gv-d3:#37332E;--gv-d4:#203439;--gv-d5:#372B39;--gv-d6:#373539;--gv-c1:#1B1B1F;--gv-c2:#0B0B0D;--gv-hair:#FFFFFF;   /* 3.267.0 (the owner: "premium, not a cheap AI look") the Venn training: each part's light (red + green yellow, green + blue cyan, blue + red magenta, all three white), its brighter heart, the same dim before a tap, and the card's soft black */
   --kp-pad:#1E1E1E;--kp-key:#2E2E2E;--kp-lip:#121212;--kp-key2:#3A3A3A;--kp-key2-lip:#1A1A1A;--kp-blue:#F2F2F2;--kp-bkey:#E8E8E8;--kp-bkey-lip:#B0B0B0;--kp-line:rgba(255,255,255,.08);--kp-on:#141414;--r-key:4px;--t-key:60ms;--r-box:4px;--r-ans:10px;--fs-box:18px;   /* 3.263.0 (the owner, 15 Dec 2026) the keypad, as Brilliant's: a blue-grey panel, keys with a lip */
   --mark-off:#707070;               /* a mark that is not text and is off: chart bars of other days, the off switch, an empty ring (3.4:1) */
   --cream:var(--ink);--cream60:var(--ink2);--cream40:var(--ink3);--border:var(--line);
@@ -1259,10 +1260,16 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .fig .fig-lbl{font-family:var(--font-body);font-weight:600;opacity:.8}
 .fig .fig-q,.fig-grid td.fig-q{fill:var(--primary-ink);color:var(--primary-ink);font-weight:800}
 .fig-line{fill:none;stroke:var(--ink2);stroke-width:1.25;vector-effect:non-scaling-stroke}   /* 3.60.0 (the owner) slim and softer: the numbers carry it */
-.fv3-card{fill:var(--fv3-card)}.fv3-light{isolation:isolate}.fv3-c{mix-blend-mode:screen;stroke-width:1;stroke-opacity:.55;vector-effect:non-scaling-stroke}   /* 3.266.0 (the owner) a Venn of three: red, green and blue light adding up on a black card, in light and dark alike */
-.fv3-c0{fill:var(--fv3-r);stroke:var(--fv3-r2)}.fv3-c1{fill:var(--fv3-g);stroke:var(--fv3-g2)}.fv3-c2{fill:var(--fv3-b);stroke:var(--fv3-b2)}
-.fig .fv3-l0,.fig .fv3-l1,.fig .fv3-l2{opacity:1}.fig .fv3-l0{fill:var(--fv3-r2)}.fig .fv3-l1{fill:var(--fv3-g2)}.fig .fv3-l2{fill:var(--fv3-b2)}
 .fig .fv3-n{font-weight:700}.fig .fv3-n0{fill:var(--fv3-n0)}.fig .fv3-n1{fill:var(--fv3-n1)}.fig .fv3-n2{fill:var(--fv3-n2)}.fig .fv3-n3{fill:var(--fv3-n3)}.fig .fv3-n4{fill:var(--fv3-n4)}.fig .fv3-n5{fill:var(--fv3-n5)}.fig .fv3-n6{fill:var(--fv3-n6)}   /* each number a dark shade of its part: R, G, B, R+G, G+B, B+R, all three */
+.gm-vn{display:flex;justify-content:center}.gv-svg{display:block;width:100%;max-width:300px;height:auto;overflow:visible;-webkit-tap-highlight-color:transparent}   /* 3.267.0 (the owner, 17 Dec 2026) the Venn training: tap the parts that are the answer; each lights up in its own light, with a soft glow */
+.gv-c1{stop-color:var(--gv-c1)}.gv-c2{stop-color:var(--gv-c2)}.gv-hl{fill:none;stroke:var(--gv-hair);stroke-opacity:.07;stroke-width:1;vector-effect:non-scaling-stroke}
+.gv-won .gv-hl{stroke:var(--right);stroke-opacity:.9;stroke-width:1.5;transition:stroke var(--t-dot) var(--ease-std)}.gv-wg{fill:none;stroke:var(--right);stroke-width:6;opacity:0}.gv-won .gv-wg{opacity:.28}
+.gv-d{pointer-events:none}.gv-d0{fill:var(--gv-d0)}.gv-d1{fill:var(--gv-d1)}.gv-d2{fill:var(--gv-d2)}.gv-d3{fill:var(--gv-d3)}.gv-d4{fill:var(--gv-d4)}.gv-d5{fill:var(--gv-d5)}.gv-d6{fill:var(--gv-d6)}
+.gv-r,.gv-b{opacity:0;transition:opacity var(--t-dot) var(--ease-std)}.gv-r{cursor:pointer}.gv-r.on,.gv-b.on{opacity:1}.gm-vn.over .gv-r,.fig .gv-r{cursor:default}.gv-bl{pointer-events:none;opacity:.75}
+.gv-s0a{stop-color:var(--gv-h0)}.gv-s1a{stop-color:var(--gv-h1)}.gv-s2a{stop-color:var(--gv-h2)}.gv-s3a{stop-color:var(--gv-h3)}.gv-s4a{stop-color:var(--gv-h4)}.gv-s5a{stop-color:var(--gv-h5)}.gv-s6a{stop-color:var(--gv-h6)}
+.gv-s0b{stop-color:var(--gv-l0)}.gv-s1b{stop-color:var(--gv-l1)}.gv-s2b{stop-color:var(--gv-l2)}.gv-s3b{stop-color:var(--gv-l3)}.gv-s4b{stop-color:var(--gv-l4)}.gv-s5b{stop-color:var(--gv-l5)}.gv-s6b{stop-color:var(--gv-l6)}
+.gv-e{fill:none;stroke:var(--gv-hair);stroke-opacity:.1;stroke-width:1;pointer-events:none;vector-effect:non-scaling-stroke}
+.gv-l{font-family:var(--font-body);font-weight:500;letter-spacing:.02em;pointer-events:none;opacity:.85}.gv-l0,.fig .gv-l0{fill:var(--gv-h0)}.gv-l1,.fig .gv-l1{fill:var(--gv-h1)}.gv-l2,.fig .gv-l2{fill:var(--gv-h2)}.fig .gv-l{font-family:var(--font-body);font-weight:500}
 .fig-hub{fill:var(--fill-2);stroke:var(--ink2);stroke-width:1.25;vector-effect:non-scaling-stroke}
 .fig-grid{border-collapse:collapse;margin:0 auto}
 .fig-grid td{min-width:40px;height:36px;padding:2px 8px;border:1.5px solid var(--line-2);text-align:center;font-family:var(--font-display);font-size:var(--fs-md);font-weight:600}   /* 3.60.0 its numbers lighter (the table keeps its size: nothing moves) */
@@ -6323,7 +6330,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.266.1',
+  VERSION: '3.268.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9545,8 +9552,8 @@ var TRE = (function () {   /* 3.206.0 the Training step (the owner, 12 Dec 2026)
    Mark 1 and Mark 2: playful levels where the student joins pieces by hand (drag, tap to turn), learns to spot the mirror piece,
    then joins in the head, up to a Mark 3 question. It opens once Mark 1 is passed and never blocks Mark 2. A level done is a flag
    ("tr" + chapter + the level as a letter), so it is kept and synced like a passed Mark. The levels are as the owner tested them. ── */
-var TRAIN = { fp: { levels: [{"kind":"build","stage":1,"guide":"दोनों टुकड़े खींचकर आकृति में रखो","tip":"पहले खाने गिनो: 4 + 2 = 6, पूरी आकृति","skill":"खाने गिनना","W":3,"H":2,"target":[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]],"frame":[],"pieces":[{"id":"p1","cells":[[0,0],[1,0],[1,1],[1,2]]},{"id":"p2","cells":[[0,0],[0,1]]}]},{"kind":"build","stage":1,"guide":"वर्ग पूरा करो। टुकड़े को छूकर घुमाओ","tip":"घुमाने से टुकड़े का आकार नहीं बदलता, सिर्फ़ दिशा बदलती है","skill":"घुमाकर देखना","W":3,"H":3,"target":[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]],"frame":[],"pieces":[{"id":"p1","cells":[[0,0],[0,1],[1,0],[1,1],[2,0]]},{"id":"p2","cells":[[0,0],[0,1],[0,2],[1,2]]}]},{"kind":"build","stage":1,"guide":"तीनों टुकड़ों से आयत बनाओ","tip":"कोने से शुरू करो: कोने में कौन-सा टुकड़ा बैठेगा?","skill":"कोने से शुरू करना","W":4,"H":3,"target":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3]],"frame":[],"pieces":[{"id":"p1","cells":[[0,0],[0,1],[0,2],[1,0]]},{"id":"p2","cells":[[0,1],[0,2],[1,0],[1,1]]},{"id":"p3","cells":[[0,0],[1,0],[1,1],[1,2]]}]},{"kind":"build","stage":2,"guide":"वर्ग का कटा भाग भरो","tip":"दो टुकड़े एक जैसे दिखते हैं। उलटा (दर्पण) टुकड़ा घुमाने से कभी सीधा नहीं होता","skill":"उलटा टुकड़ा पहचानना","W":4,"H":4,"target":[[2,3],[3,1],[3,2],[3,3]],"frame":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[3,0]],"pieces":[{"id":"p1","cells":[[0,0],[0,1],[1,0],[2,0]],"decoy":"mirror"},{"id":"p2","cells":[[0,0],[0,1],[1,1],[2,1]]}]},{"kind":"build","stage":2,"guide":"सही टुकड़ा चुनो और कटा भाग भरो","tip":"खाने गिनो, फिर कटे भाग का सबसे लंबा किनारा और उसके मोड़ मिलाओ","skill":"किनारे और मोड़ मिलाना","W":5,"H":5,"target":[[0,0],[1,0],[2,0],[1,1],[3,0],[1,2]],"frame":[[0,1],[0,2],[0,3],[0,4],[1,3],[1,4],[2,1],[2,2],[2,3],[2,4],[3,1],[3,2],[3,3],[3,4],[4,0],[4,1],[4,2],[4,3],[4,4]],"pieces":[{"id":"p1","cells":[[0,0],[0,1],[1,1],[2,1],[2,2],[2,3]],"decoy":"shape"},{"id":"p2","cells":[[0,2],[1,2],[2,0],[2,1],[2,2],[3,2]]},{"id":"p3","cells":[[0,0],[0,1],[0,2],[0,3],[1,1],[2,1]],"decoy":"mirror"}]},{"kind":"build","stage":2,"guide":"चारों टुकड़ों से वर्ग बनाओ","tip":"सबसे अटपटा टुकड़ा पहले रखो: उसके लिए जगहें सबसे कम होती हैं","skill":"अटपटा टुकड़ा पहले","W":4,"H":4,"target":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[3,0],[3,1],[3,2],[3,3]],"frame":[],"pieces":[{"id":"p1","cells":[[0,1],[1,0],[1,1],[2,1]]},{"id":"p2","cells":[[0,0],[1,0],[1,1]]},{"id":"p3","cells":[[0,1],[1,0],[1,1],[2,0],[2,1]]},{"id":"p4","cells":[[0,0],[1,0],[1,1],[2,1]]}]},{"kind":"pick","type":"join","stage":3,"guide":"इन 2 टुकड़ों को जोड़कर कौन-सी आकृति बनेगी?","rule":"घुमा सकते हो, पलट नहीं","tip":"हर विकल्प में पहले खाने गिनो: 5 + 4 = 9","skill":"मन में जोड़ना","pieces":[{"id":"p1","cells":[[0,0],[0,1],[1,0],[1,1],[2,0]]},{"id":"p2","cells":[[0,0],[1,0],[2,0],[2,1]]}],"opts":[{"cells":[[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,2],[3,0],[3,1]],"why":"shape"},{"cells":[[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1]],"why":"right"},{"cells":[[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1],[4,0]],"why":"count"},{"cells":[[0,1],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1]],"why":"mirror"}],"ans":1},{"kind":"pick","type":"hole","stage":3,"guide":"कौन-सा टुकड़ा वर्ग को पूरा करेगा?","rule":"घुमा सकते हो, पलट नहीं","tip":"टुकड़े को मन में घुमाओ, पलटो नहीं","skill":"मन में घुमाना","N":5,"given":[[0,3],[0,4],[1,0],[1,4],[2,0],[2,1],[2,2],[2,4],[3,0],[3,1],[3,2],[3,3],[3,4],[4,0],[4,1],[4,2],[4,3],[4,4]],"hole":[[0,2],[0,1],[1,1],[1,2],[1,3],[0,0],[2,3]],"opts":[{"cells":[[0,3],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2]],"why":"mirror"},{"cells":[[0,2],[1,1],[1,2],[2,1],[3,0],[3,1],[3,2]],"why":"shape"},{"cells":[[0,0],[0,1],[0,2],[1,1],[2,1],[2,2],[3,2]],"why":"mirror-shape"},{"cells":[[0,2],[1,1],[1,2],[2,1],[2,2],[3,0],[3,1]],"why":"right","k":1}],"ans":3},{"kind":"pick","type":"join","stage":3,"guide":"इन 3 टुकड़ों को जोड़कर कौन-सी आकृति बनेगी?","rule":"घुमा सकते हो, पलट नहीं","tip":"गिनो, फिर हर आकृति में सबसे अटपटा टुकड़ा ढूँढो","skill":"टुकड़ा ढूँढना","pieces":[{"id":"p1","cells":[[0,0],[0,1],[0,2],[1,1]]},{"id":"p2","cells":[[0,1],[0,2],[1,0],[1,1]]},{"id":"p3","cells":[[0,0],[1,0],[2,0],[2,1]]}],"opts":[{"cells":[[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[2,3],[3,1],[3,2]],"why":"right"},{"cells":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[2,3],[3,1],[3,2]],"why":"count"},{"cells":[[0,1],[0,2],[0,3],[1,0],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[3,1],[3,2]],"why":"mirror"},{"cells":[[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,2],[2,3],[3,1],[3,2]],"why":"shape"}],"ans":0},{"kind":"pick","type":"hole","stage":4,"guide":"कौन-सा टुकड़ा वर्ग को पूरा करेगा?","rule":"घुमा सकते हो, पलट नहीं","tip":"Mark 3 जैसा: दो टुकड़े उलटे हैं, एक का आकार अलग, सही सिर्फ़ एक","skill":"Mark 3 का प्रश्न","N":6,"given":[[0,0],[0,1],[0,2],[0,3],[0,4],[1,0],[1,1],[1,2],[1,3],[1,4],[2,0],[2,1],[2,2],[2,3],[3,0],[3,1],[3,2],[3,3],[3,4],[4,0],[4,1],[4,2],[4,3],[4,4],[5,0],[5,1]],"hole":[[5,5],[5,4],[4,5],[3,5],[2,5],[5,3],[1,5],[5,2],[2,4],[0,5]],"opts":[{"cells":[[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[3,2],[3,3],[4,3],[5,3]],"why":"mirror"},{"cells":[[0,0],[0,1],[0,2],[1,2],[1,3],[2,2],[3,1],[3,2],[4,2],[5,2]],"why":"mirror-shape"},{"cells":[[0,0],[0,1],[0,2],[0,3],[1,0],[2,0],[3,0],[3,1],[4,0],[5,0]],"why":"right","k":2},{"cells":[[0,4],[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[2,2],[2,5],[3,5]],"why":"shape"}],"ans":2}] } };
-function trKey(ch, i) { return 'tr' + ch + 'abcdefghijklmnop'.charAt(i); }
+var TRAIN = { fp: { levels: [{"kind":"build","stage":1,"guide":"दोनों टुकड़े खींचकर आकृति में रखो","tip":"पहले खाने गिनो: 4 + 2 = 6, पूरी आकृति","skill":"खाने गिनना","W":3,"H":2,"target":[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2]],"frame":[],"pieces":[{"id":"p1","cells":[[0,0],[1,0],[1,1],[1,2]]},{"id":"p2","cells":[[0,0],[0,1]]}]},{"kind":"build","stage":1,"guide":"वर्ग पूरा करो। टुकड़े को छूकर घुमाओ","tip":"घुमाने से टुकड़े का आकार नहीं बदलता, सिर्फ़ दिशा बदलती है","skill":"घुमाकर देखना","W":3,"H":3,"target":[[0,0],[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2]],"frame":[],"pieces":[{"id":"p1","cells":[[0,0],[0,1],[1,0],[1,1],[2,0]]},{"id":"p2","cells":[[0,0],[0,1],[0,2],[1,2]]}]},{"kind":"build","stage":1,"guide":"तीनों टुकड़ों से आयत बनाओ","tip":"कोने से शुरू करो: कोने में कौन-सा टुकड़ा बैठेगा?","skill":"कोने से शुरू करना","W":4,"H":3,"target":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3]],"frame":[],"pieces":[{"id":"p1","cells":[[0,0],[0,1],[0,2],[1,0]]},{"id":"p2","cells":[[0,1],[0,2],[1,0],[1,1]]},{"id":"p3","cells":[[0,0],[1,0],[1,1],[1,2]]}]},{"kind":"build","stage":2,"guide":"वर्ग का कटा भाग भरो","tip":"दो टुकड़े एक जैसे दिखते हैं। उलटा (दर्पण) टुकड़ा घुमाने से कभी सीधा नहीं होता","skill":"उलटा टुकड़ा पहचानना","W":4,"H":4,"target":[[2,3],[3,1],[3,2],[3,3]],"frame":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[3,0]],"pieces":[{"id":"p1","cells":[[0,0],[0,1],[1,0],[2,0]],"decoy":"mirror"},{"id":"p2","cells":[[0,0],[0,1],[1,1],[2,1]]}]},{"kind":"build","stage":2,"guide":"सही टुकड़ा चुनो और कटा भाग भरो","tip":"खाने गिनो, फिर कटे भाग का सबसे लंबा किनारा और उसके मोड़ मिलाओ","skill":"किनारे और मोड़ मिलाना","W":5,"H":5,"target":[[0,0],[1,0],[2,0],[1,1],[3,0],[1,2]],"frame":[[0,1],[0,2],[0,3],[0,4],[1,3],[1,4],[2,1],[2,2],[2,3],[2,4],[3,1],[3,2],[3,3],[3,4],[4,0],[4,1],[4,2],[4,3],[4,4]],"pieces":[{"id":"p1","cells":[[0,0],[0,1],[1,1],[2,1],[2,2],[2,3]],"decoy":"shape"},{"id":"p2","cells":[[0,2],[1,2],[2,0],[2,1],[2,2],[3,2]]},{"id":"p3","cells":[[0,0],[0,1],[0,2],[0,3],[1,1],[2,1]],"decoy":"mirror"}]},{"kind":"build","stage":2,"guide":"चारों टुकड़ों से वर्ग बनाओ","tip":"सबसे अटपटा टुकड़ा पहले रखो: उसके लिए जगहें सबसे कम होती हैं","skill":"अटपटा टुकड़ा पहले","W":4,"H":4,"target":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[3,0],[3,1],[3,2],[3,3]],"frame":[],"pieces":[{"id":"p1","cells":[[0,1],[1,0],[1,1],[2,1]]},{"id":"p2","cells":[[0,0],[1,0],[1,1]]},{"id":"p3","cells":[[0,1],[1,0],[1,1],[2,0],[2,1]]},{"id":"p4","cells":[[0,0],[1,0],[1,1],[2,1]]}]},{"kind":"pick","type":"join","stage":3,"guide":"इन 2 टुकड़ों को जोड़कर कौन-सी आकृति बनेगी?","rule":"घुमा सकते हो, पलट नहीं","tip":"हर विकल्प में पहले खाने गिनो: 5 + 4 = 9","skill":"मन में जोड़ना","pieces":[{"id":"p1","cells":[[0,0],[0,1],[1,0],[1,1],[2,0]]},{"id":"p2","cells":[[0,0],[1,0],[2,0],[2,1]]}],"opts":[{"cells":[[0,1],[0,2],[1,0],[1,1],[1,2],[2,0],[2,2],[3,0],[3,1]],"why":"shape"},{"cells":[[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1]],"why":"right"},{"cells":[[0,2],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1],[4,0]],"why":"count"},{"cells":[[0,1],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1]],"why":"mirror"}],"ans":1},{"kind":"pick","type":"hole","stage":3,"guide":"कौन-सा टुकड़ा वर्ग को पूरा करेगा?","rule":"घुमा सकते हो, पलट नहीं","tip":"टुकड़े को मन में घुमाओ, पलटो नहीं","skill":"मन में घुमाना","N":5,"given":[[0,3],[0,4],[1,0],[1,4],[2,0],[2,1],[2,2],[2,4],[3,0],[3,1],[3,2],[3,3],[3,4],[4,0],[4,1],[4,2],[4,3],[4,4]],"hole":[[0,2],[0,1],[1,1],[1,2],[1,3],[0,0],[2,3]],"opts":[{"cells":[[0,3],[1,1],[1,2],[1,3],[2,0],[2,1],[2,2]],"why":"mirror"},{"cells":[[0,2],[1,1],[1,2],[2,1],[3,0],[3,1],[3,2]],"why":"shape"},{"cells":[[0,0],[0,1],[0,2],[1,1],[2,1],[2,2],[3,2]],"why":"mirror-shape"},{"cells":[[0,2],[1,1],[1,2],[2,1],[2,2],[3,0],[3,1]],"why":"right","k":1}],"ans":3},{"kind":"pick","type":"join","stage":3,"guide":"इन 3 टुकड़ों को जोड़कर कौन-सी आकृति बनेगी?","rule":"घुमा सकते हो, पलट नहीं","tip":"गिनो, फिर हर आकृति में सबसे अटपटा टुकड़ा ढूँढो","skill":"टुकड़ा ढूँढना","pieces":[{"id":"p1","cells":[[0,0],[0,1],[0,2],[1,1]]},{"id":"p2","cells":[[0,1],[0,2],[1,0],[1,1]]},{"id":"p3","cells":[[0,0],[1,0],[2,0],[2,1]]}],"opts":[{"cells":[[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[2,3],[3,1],[3,2]],"why":"right"},{"cells":[[0,0],[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[2,3],[3,1],[3,2]],"why":"count"},{"cells":[[0,1],[0,2],[0,3],[1,0],[1,2],[1,3],[2,0],[2,1],[2,2],[2,3],[3,1],[3,2]],"why":"mirror"},{"cells":[[0,1],[0,2],[0,3],[1,0],[1,1],[1,2],[1,3],[2,0],[2,2],[2,3],[3,1],[3,2]],"why":"shape"}],"ans":0},{"kind":"pick","type":"hole","stage":4,"guide":"कौन-सा टुकड़ा वर्ग को पूरा करेगा?","rule":"घुमा सकते हो, पलट नहीं","tip":"Mark 3 जैसा: दो टुकड़े उलटे हैं, एक का आकार अलग, सही सिर्फ़ एक","skill":"Mark 3 का प्रश्न","N":6,"given":[[0,0],[0,1],[0,2],[0,3],[0,4],[1,0],[1,1],[1,2],[1,3],[1,4],[2,0],[2,1],[2,2],[2,3],[3,0],[3,1],[3,2],[3,3],[3,4],[4,0],[4,1],[4,2],[4,3],[4,4],[5,0],[5,1]],"hole":[[5,5],[5,4],[4,5],[3,5],[2,5],[5,3],[1,5],[5,2],[2,4],[0,5]],"opts":[{"cells":[[0,0],[0,1],[0,2],[0,3],[1,3],[2,3],[3,2],[3,3],[4,3],[5,3]],"why":"mirror"},{"cells":[[0,0],[0,1],[0,2],[1,2],[1,3],[2,2],[3,1],[3,2],[4,2],[5,2]],"why":"mirror-shape"},{"cells":[[0,0],[0,1],[0,2],[0,3],[1,0],[2,0],[3,0],[3,1],[4,0],[5,0]],"why":"right","k":2},{"cells":[[0,4],[1,0],[1,1],[1,2],[1,3],[1,4],[1,5],[2,2],[2,5],[3,5]],"why":"shape"}],"ans":2}] } , vn: { levels: [{"kind":"venn","stage":1,"q":"उन विद्यार्थियों का भाग चुनो जो <b>केवल हिंदी</b> पढ़ते हैं।","lab":["हिंदी","अंग्रेज़ी","संस्कृत"],"ans":[0]},{"kind":"venn","stage":1,"q":"उन लोगों का भाग चुनो जो <b>केवल कॉफ़ी</b> पीते हैं।","lab":["चाय","कॉफ़ी","दूध"],"ans":[1]},{"kind":"venn","stage":1,"q":"उन बच्चों का भाग चुनो जो <b>केवल हॉकी</b> खेलते हैं।","lab":["क्रिकेट","फ़ुटबॉल","हॉकी"],"ans":[2]},{"kind":"venn","stage":1,"q":"उन बच्चों का भाग चुनो जो <b>तीनों</b> फल पसंद करते हैं।","lab":["आम","केला","सेब"],"ans":[6]},{"kind":"venn","stage":1,"q":"उन विद्यार्थियों का भाग चुनो जो <b>हिंदी और अंग्रेज़ी</b> पढ़ते हैं, पर <b>संस्कृत नहीं</b>।","lab":["हिंदी","अंग्रेज़ी","संस्कृत"],"ans":[3]},{"kind":"venn","stage":1,"q":"उन लोगों का भाग चुनो जो <b>कॉफ़ी और दूध</b> पीते हैं, पर <b>चाय नहीं</b>।","lab":["चाय","कॉफ़ी","दूध"],"ans":[4]},{"kind":"venn","stage":1,"q":"उन बच्चों का भाग चुनो जो <b>क्रिकेट और हॉकी</b> खेलते हैं, पर <b>फ़ुटबॉल नहीं</b>।","lab":["क्रिकेट","फ़ुटबॉल","हॉकी"],"ans":[5]},{"kind":"venn","stage":1,"q":"उन बच्चों का भाग चुनो जो <b>केवल सेब</b> पसंद करते हैं।","lab":["आम","केला","सेब"],"ans":[2]},{"kind":"venn","stage":2,"q":"उन सभी विद्यार्थियों के भाग चुनो जो <b>हिंदी</b> पढ़ते हैं (कुल मिलाकर)।","lab":["हिंदी","अंग्रेज़ी","संस्कृत"],"ans":[0,3,5,6]},{"kind":"venn","stage":2,"q":"उन सभी लोगों के भाग चुनो जो <b>कॉफ़ी</b> पीते हैं (कुल मिलाकर)।","lab":["चाय","कॉफ़ी","दूध"],"ans":[1,3,4,6]},{"kind":"venn","stage":2,"q":"उन सभी बच्चों के भाग चुनो जो <b>क्रिकेट और फ़ुटबॉल दोनों</b> खेलते हैं।","lab":["क्रिकेट","फ़ुटबॉल","हॉकी"],"ans":[3,6]},{"kind":"venn","stage":2,"q":"उन सभी बच्चों के भाग चुनो जो <b>केला और सेब दोनों</b> पसंद करते हैं।","lab":["आम","केला","सेब"],"ans":[4,6]},{"kind":"venn","stage":2,"q":"उन सभी विद्यार्थियों के भाग चुनो जो <b>हिंदी या अंग्रेज़ी</b> में से कम-से-कम एक पढ़ते हैं।","lab":["हिंदी","अंग्रेज़ी","संस्कृत"],"ans":[0,1,3,4,5,6]},{"kind":"venn","stage":2,"q":"उन सभी लोगों के भाग चुनो जो <b>केवल एक</b> पेय पीते हैं।","lab":["चाय","कॉफ़ी","दूध"],"ans":[0,1,2]},{"kind":"venn","stage":2,"q":"उन सभी बच्चों के भाग चुनो जो <b>क्रिकेट</b> खेलते हैं, पर <b>फ़ुटबॉल नहीं</b>।","lab":["क्रिकेट","फ़ुटबॉल","हॉकी"],"ans":[0,5]},{"kind":"venn","stage":2,"q":"उन सभी बच्चों के भाग चुनो जो <b>सेब</b> पसंद करते हैं, पर <b>आम नहीं</b>।","lab":["आम","केला","सेब"],"ans":[2,4]},{"kind":"venn","stage":3,"q":"उन सभी विद्यार्थियों के भाग चुनो जो <b>ठीक दो</b> भाषाएँ पढ़ते हैं।","lab":["हिंदी","अंग्रेज़ी","संस्कृत"],"ans":[3,4,5]},{"kind":"venn","stage":3,"q":"उन सभी लोगों के भाग चुनो जो <b>कम-से-कम दो</b> पेय पीते हैं।","lab":["चाय","कॉफ़ी","दूध"],"ans":[3,4,5,6]},{"kind":"venn","stage":3,"q":"उन सभी बच्चों के भाग चुनो जो <b>कम-से-कम एक</b> खेल खेलते हैं।","lab":["क्रिकेट","फ़ुटबॉल","हॉकी"],"ans":[0,1,2,3,4,5,6]},{"kind":"venn","stage":3,"q":"उन सभी बच्चों के भाग चुनो जो <b>केवल आम</b> या <b>केवल केला</b> पसंद करते हैं।","lab":["आम","केला","सेब"],"ans":[0,1]},{"kind":"venn","stage":3,"q":"उन सभी विद्यार्थियों के भाग चुनो जो <b>हिंदी</b> के साथ <b>कम-से-कम एक और</b> भाषा भी पढ़ते हैं।","lab":["हिंदी","अंग्रेज़ी","संस्कृत"],"ans":[3,5,6]},{"kind":"venn","stage":3,"q":"उन सभी लोगों के भाग चुनो जो <b>कॉफ़ी</b> पीते हैं, पर <b>तीनों नहीं</b>।","lab":["चाय","कॉफ़ी","दूध"],"ans":[1,3,4]},{"kind":"venn","stage":3,"q":"उन सभी बच्चों के भाग चुनो जो <b>हॉकी</b> और <b>ठीक एक और</b> खेल खेलते हैं।","lab":["क्रिकेट","फ़ुटबॉल","हॉकी"],"ans":[4,5]},{"kind":"venn","stage":3,"q":"चित्र के वे सभी भाग चुनो जो <b>आम के घेरे से बाहर</b> हैं।","lab":["आम","केला","सेब"],"ans":[1,2,4]},{"kind":"venn","stage":3,"q":"उन सभी विद्यार्थियों के भाग चुनो जो <b>केवल एक</b> भाषा या <b>तीनों</b> भाषाएँ पढ़ते हैं।","lab":["हिंदी","अंग्रेज़ी","संस्कृत"],"ans":[0,1,2,6]}] } };
+function trKey(ch, i) { return 'tr' + ch + 'abcdefghijklmnopqrstuvwxyz'.charAt(i); }   // 3.267.0 up to 26 levels (the Venn training has 25)
 var TR_COL = ['var(--primary)', 'var(--hl2)', 'var(--hl3)', 'var(--hl4)', 'var(--hl1)'];
 function trDone(u, ch, i) { return !!(u && u.flags[trKey(ch, i)]); }
 function trCount(u, ch) { var n = 0, i; if (!has(TRAIN, ch)) return 0; for (i = 0; i < TRAIN[ch].levels.length; i++) if (trDone(u, ch, i)) n++; return n; }
@@ -9657,7 +9664,7 @@ function trRow(u, mine, c, due) {
     '<span class="ch-n num" aria-hidden="true">' + n + '/' + L + '</span></span>' : '') + '</span></button>';
 }
 /* 3.211.0 a training of figures and pieces (build, pick) is a set of the quiz itself (trStart); the other chapters' levels keep their screen */
-function trFit(ch) { return TRAIN[ch].levels.every(function (l) { return l.kind === 'build' || l.kind === 'pick'; }); }
+function trFit(ch) { return TRAIN[ch].levels.every(function (l) { return l.kind === 'build' || l.kind === 'pick' || l.kind === 'venn'; }); }
 function trGo(ch, lv) { if (trFit(ch)) trStart(ch); else go('train', { ch: ch, lv: lv }); }
 ACTIONS.train = function (el) { var ch = el.getAttribute('data-ch') || ''; if (has(TRAIN, ch) && trOpen(user, topicsOf(user), ch)) trGo(ch, trFirst(user, ch)); };
 /* the checks open a training directly (a browser run by a test only: navigator.webdriver) */
@@ -10082,7 +10089,7 @@ function trStart(ch) {
   S = {
     train: ch, topic: m1.id, i: 0, correct: 0, wrong: 0, skipped: 0, xp: 0, elapsed: 0, tick0: Date.now(), done: false,
     newAch: [], unlocked: [], lockedBefore: {}, streak0: liveStreak(u), passed0: true, trAll0: from.length === L.length && trCount(u, ch) >= L.length,
-    items: from.map(function (n) { return fitItem(ch, n); })
+    items: from.map(function (n) { return L[n].kind === 'venn' ? vnItem(ch, n) : fitItem(ch, n); })
   };
   stack.push({ s: 'practice' });
   paint();
@@ -10201,8 +10208,9 @@ function trXfade(el, rebuild, find, done, calm) {
 }
 ACTIONS['tr-replay'] = function () {
   var it = S && !S.done ? S.items[S.i] : null, g;
-  if (!it || !it.g || it.g.t !== 'fit' || it.demo || qStage(it) !== 'done') return;
+  if (!it || !it.g || (it.g.t !== 'fit' && it.g.t !== 'vn') || it.demo || qStage(it) !== 'done') return;
   g = it.g; it.demo = true; it.replaySeen = true; it.fixed = false; it.touch = '';
+  if (g.t === 'vn') { vnReplay(it); return; }
   /* 3.254.0 (the owner, 14 Dec 2026): the button rolls once, the panel goes down out of the way, the answer is shown, the panel comes back */
   var off = qMotionOff(), rb = document.querySelector('.qz .tr-replay'), rs;
   if (rb) { rb.classList.remove('hint'); rb.classList.add('rp-go'); rb.blur(); }
@@ -10217,6 +10225,93 @@ ACTIONS['tr-replay'] = function () {
     }, off);
   }, off ? 0 : 800);
 };
+/* 3.267.0 THE VENN TRAINING (the owner, 17 Dec 2026): three circles of red, green and blue light on a black card, each of its
+   seven parts dim until tapped, then lit in its own colour (the parts where circles meet mix as light: yellow, cyan, magenta,
+   white). The student taps every part the question asks for, then Check. The parts are numbered as [[venn3]]'s numbers: 0 A only,
+   1 B only, 2 C only, 3 A and B, 4 B and C, 5 C and A, 6 all three. Each part is drawn as one shape over the one before (the
+   three circles, then each pair cut by a clip, then the three cut by two), so a tap lands on the part that is seen. */
+var VN_C = [[95, 70], [145, 70], [120, 114]], VN_PAIR = [[0, 1], [1, 2], [2, 0]], VN_GAP = 520,
+  VN_IN = [[73, 58], [167, 58], [120, 138], [120, 52], [149, 106], [91, 106], [120, 88]];   // a point inside each part: the heart of its light
+function vnItem(ch, n) {
+  var l = TRAIN[ch].levels[n];
+  return { q: { id: trKey(ch, n), q: l.q, o: ['', '', '', ''], a: 0 }, order: [0, 1, 2, 3], pick: null, sel: null, xp: 0,
+    g: { t: 'vn', ch: ch, n: n, stem: l.q, lab: l.lab, ans: l.ans.slice().sort() }, on: {}, lockR: {}, lock: [] };
+}
+function vnSel(it) { var a = [], k; for (k = 0; k < 7; k++) if (it.on[k]) a.push(k); return a; }
+function vnName(lab, k) {
+  return k < 3 ? 'केवल ' + lab[k] : k < 6 ? lab[VN_PAIR[k - 3][0]] + ' और ' + lab[VN_PAIR[k - 3][1]] : 'तीनों';
+}
+/* the figure itself, one builder for the training and for a question's [[venn3]] (3.267.0): the card, the seven parts each in its
+   own light (dim under them until lit), a soft glow of the lit ones, hairline circles, the names; on(k) lights part k, live(k)
+   makes it a button, nums (a question's) writes a number in each part */
+function vnBody(lab, on, live, nums) {
+  var h, k, c;
+  function circ(c, extra) { return '<circle cx="' + VN_C[c][0] + '" cy="' + VN_C[c][1] + '" r="46"' + extra + '/>'; }
+  function layer(one) {   /* each part drawn over the one before: the circles, each pair cut by a clip, the three cut by two */
+    var h = '', k;
+    for (k = 0; k < 3; k++) h += circ(k, one(k));
+    for (k = 0; k < 3; k++) h += '<g clip-path="url(#gvc' + VN_PAIR[k][0] + ')">' + circ(VN_PAIR[k][1], one(k + 3)) + '</g>';
+    return h + '<g clip-path="url(#gvc0)"><g clip-path="url(#gvc1)">' + circ(2, one(6)) + '</g></g>';
+  }
+  h = '<defs>' + [0, 1, 2].map(function (c) { return '<clipPath id="gvc' + c + '">' + circ(c, '') + '</clipPath>'; }).join('') +
+    '<clipPath id="gvcc"><rect width="240" height="186" rx="18"/></clipPath>' +
+    '<radialGradient id="gvcg" cx="50%" cy="45%" r="70%"><stop offset="0" class="gv-c1"/><stop offset="1" class="gv-c2"/></radialGradient>' +
+    '<filter id="gvbf" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>';
+  for (k = 0; k < 7; k++) h += '<radialGradient id="gvg' + k + '" gradientUnits="userSpaceOnUse" cx="' + VN_IN[k][0] + '" cy="' + VN_IN[k][1] + '" r="' + (k < 3 ? 62 : 40) + '"><stop offset="0" class="gv-s' + k + 'a"/><stop offset="1" class="gv-s' + k + 'b"/></radialGradient>';
+  h += '</defs><rect width="240" height="186" rx="18" class="gv-wg"/><rect width="240" height="186" rx="18" fill="url(#gvcg)"/><g clip-path="url(#gvcc)">' +
+    layer(function (k) { return ' class="gv-d gv-d' + k + '"'; }) +
+    '<g class="gv-bl" filter="url(#gvbf)">' + layer(function (k) { return ' class="gv-b' + (on(k) ? ' on' : '') + '" fill="url(#gvg' + k + ')"'; }) + '</g>' +
+    layer(function (k) {
+      return ' class="gv-r' + (on(k) ? ' on' : '') + '" fill="url(#gvg' + k + ')"' + (live(k) ? ' data-act="vr" data-r="' + k + '" role="button" aria-pressed="' + (on(k) ? 'true' : 'false') + '"' : '') + ' aria-label="' + esc(vnName(lab, k)) + '"';
+    });
+  for (c = 0; c < 3; c++) h += circ(c, ' class="gv-e"');
+  h += '</g><rect x=".5" y=".5" width="239" height="185" rx="17.5" class="gv-hl"/>' +
+    '<text x="36" y="24" dy=".35em" text-anchor="middle" font-size="11.5" class="gv-l gv-l0">' + esc(lab[0]) + '</text>' +
+    '<text x="204" y="24" dy=".35em" text-anchor="middle" font-size="11.5" class="gv-l gv-l1">' + esc(lab[1]) + '</text>' +
+    '<text x="200" y="164" dy=".35em" text-anchor="middle" font-size="11.5" class="gv-l gv-l2">' + esc(lab[2]) + '</text>';
+  if (nums) for (k = 0; k < 7; k++) h += figNum(nums[k], VN_IN[k][0], VN_IN[k][1], 13).replace('<text ', nums[k] === '?' ? '<text ' : '<text class="fv3-n fv3-n' + k + '" ');
+  return h;
+}
+function vnHtml(it, stage, fresh) {
+  var g = it.g, ask = stage === 'ask' || stage === 'ask2', latest = it.retry ? it.pick2 : it.pick, ok = !ask && latest === it.q.a,
+    won = !it.demo && (ok || (!ask && it.fixed));
+  return '<div class="gm gm-vn' + (ask ? '' : ' over') + '"><svg class="gv-svg' + (won ? ' gv-won' : '') + '" viewBox="0 0 240 186" width="240" height="186">' +
+    vnBody(g.lab, function (k) { return !!it.on[k]; }, function (k) { return ask && !it.lockR[k]; }) + '</svg></div>';
+}
+ACTIONS.vr = function (el) {
+  var it = gIt(), k = +el.getAttribute('data-r');
+  if (!it || it.g.t !== 'vn' || it.lockR[k] || !(k >= 0 && k < 7)) return;
+  sense('select');
+  gPaint(it, function () { if (it.on[k]) delete it.on[k]; else it.on[k] = 1; });
+};
+/* the answer shown, one part at a time (DESIGN §0 row 30): each part wrongly lit goes dim, then each part of the answer lights up,
+   VN_GAP (520 ms, as --t-dot) apart; the card's edge turns green only after the last */
+function vnSteps(it) {
+  var g = it.g, list = [], k;
+  for (k = 0; k < 7; k++) if (it.on[k] && g.ans.indexOf(k) < 0) list.push([k, 0]);
+  g.ans.forEach(function (k) { if (!it.on[k]) list.push([k, 1]); });
+  function one() {
+    if (!S || S.done || S.items[S.i] !== it || it.fixed || top().s !== 'practice') { it.demo = false; return; }
+    if (!list.length || qMotionOff()) { gSolve(it); it.trBack = it.demo; it.demo = false; repaint(); it.trBack = false; sfx('shown'); return; }
+    var m = list.shift();
+    if (m[1]) it.on[m[0]] = 1; else delete it.on[m[0]];
+    repaint();
+    setTimeout(one, VN_GAP);
+  }
+  setTimeout(one, list.length && !qMotionOff() ? VN_GAP : 0);
+}
+/* the replay: the panel steps aside, every part goes dim, then the answer lights up again one part at a time */
+function vnReplay(it) {
+  var off = qMotionOff(), rb = document.querySelector('.qz .tr-replay');
+  if (rb) { rb.classList.remove('hint'); rb.classList.add('rp-go'); rb.blur(); }
+  setTimeout(function () {
+    if (!S || S.done || S.items[S.i] !== it || !it.demo) return;
+    trAway(document.getElementById('fb'));
+    trXfade(document.querySelector('.qz .gm-vn'), function () { it.on = {}; repaint(); }, function () { return document.querySelector('.qz .gm-vn'); }, function () {
+      setTimeout(function () { if (S && !S.done && S.items[S.i] === it && it.demo) vnSteps(it); }, off ? 0 : 200);
+    }, off);
+  }, off ? 0 : 800);
+}
 function fitSolve(it) {
   var g = it.g, good = fitGood(it), fixed = {}, sol;
   it.fixed = true; it.touch = '';
@@ -11220,16 +11315,10 @@ var FIGS = {
   venn3: function (arg) {
     var p = arg.split(';'), l = p.length === 2 ? figVals(p[0], 3, 3) : null, v = p.length === 2 ? figVals(p[1], 7, 7) : null, at = [[63, 50], [157, 50], [110, 130], [110, 44], [139, 98], [81, 98], [110, 80]];
     if (!l || !v) return null;
-    /* 3.266.0 (the owner, 17 Dec 2026, picked of three prototypes: "the black one"): the circles are red, green and blue light on a
-       black card, so they add up as light does: red + green yellow, green + blue cyan, blue + red magenta, all three white; each
-       number in a dark shade of its own part, each name in a light one of its circle; a thin edge of the circle's own light */
-    var c = [[85, 62], [135, 62], [110, 106]], k, g = '';
-    for (k = 0; k < 3; k++) g += '<circle cx="' + c[k][0] + '" cy="' + c[k][1] + '" r="46" fill="#000"/>';
-    for (k = 0; k < 3; k++) g += '<circle cx="' + c[k][0] + '" cy="' + c[k][1] + '" r="46" class="fv3-c fv3-c' + k + '"/>';
-    return figSvg(240, 186, '<rect width="240" height="186" rx="16" class="fv3-card"/><g transform="translate(10 8)"><g class="fv3-light">' + g + '</g>' +
-      '<text x="26" y="16" dy=".35em" text-anchor="middle" font-size="12" class="fig-lbl fv3-l0">' + esc(l[0]) + '</text><text x="194" y="16" dy=".35em" text-anchor="middle" font-size="12" class="fig-lbl fv3-l1">' + esc(l[1]) +
-      '</text><text x="190" y="152" dy=".35em" text-anchor="middle" font-size="12" class="fig-lbl fv3-l2">' + esc(l[2]) + '</text>' +
-      at.map(function (q, i) { return figNum(v[i], q[0], q[1], 13).replace('<text ', v[i] === '?' ? '<text ' : '<text class="fv3-n fv3-n' + i + '" '); }).join('') + '</g>');
+    /* 3.266.0 (the owner, picked of three prototypes: "the black one"), 3.267.0 premium (the owner): red, green and blue light on a
+       black card, adding up as light (yellow, cyan, magenta, white), drawn by the training's own builder with every part lit;
+       each number at 700 in a dark shade of its own part */
+    return figSvg(240, 186, vnBody(l, function () { return true; }, function () { return false; }, v));
   }
 };
 /* ── NON-VERBAL FIGURES (3.6.0) ── drawn like the exam paper: ink lines on paper, nothing coloured in a question.
@@ -11333,7 +11422,7 @@ SCREENS.practice = function () {
   html = '<div class="page bg-practice practice qz' + (it.g && (it.g.t === 'num' || it.g.t === 'spell') ? ' q-thumb' : '') + (stage === 'miss' || (ask && it.retry) ? ' q-try' : '') + (stage === 'done' && it.why ? ' why' : '') +
     (stage === 'done' && typeof it.held === 'number' ? ' held" style="--q-held:' + it.held + 'px' : '') + '"><div class="q-header"><button class="icon-btn" data-act="quit" aria-label="Quit session">' + li('close') + '</button>' +
     qDots(fresh) + '<span class="q-hd-sp" aria-hidden="true"></span></div>' +   /* 3.34.0 one dot a question (the owner, on Brilliant's) */
-    (S.train ? '<div class="q-body"></div>' : '<div class="q-body' + (it.g && it.g.t !== 'fit' && it.g.t !== 'order' ? ' kp' : '') + '"><div class="q-text">' + figHtml(it.g && it.g.stem ? it.g.stem : q.q) + '</div></div>') + (it.g ? gameHtml(it, stage, fresh) : '<div class="opts">');   // 3.211.0 Training: no words   // 3.33.0 a game in place of the options
+    (S.train && !(it.g && it.g.t === 'vn') ? '<div class="q-body"></div>' : '<div class="q-body' + (it.g && it.g.t !== 'fit' && it.g.t !== 'order' && it.g.t !== 'vn' ? ' kp' : '') + '"><div class="q-text">' + figHtml(it.g && it.g.stem ? it.g.stem : q.q) + '</div></div>') + (it.g ? gameHtml(it, stage, fresh) : '<div class="opts">');   // 3.211.0 Training: no words   // 3.33.0 a game in place of the options
   if (!it.g) {
   if (q.o.every(function (o) { return /^\[\[[a-z0-9]+:[^\[\]]*\]\]$/.test(o); })) html = html.slice(0, -'<div class="opts">'.length) + '<div class="opts grid">';   /* four drawings: a 2 x 2 grid */
   else if (q.o.length === 4 && q.o.every(function (o) { return o.indexOf('[[') < 0 && o.indexOf('<') < 0 && o.length <= 8; })) html = html.slice(0, -'<div class="opts">'.length) + '<div class="opts grid short">';   /* 3.9.0 four short answers: a 2 x 2 grid */
@@ -11364,7 +11453,7 @@ SCREENS.practice = function () {
        answer is one tap away, "Why?", once the answer is shown) */
     html += '<div class="q-dock res' + (stage === 'done' && it.why ? ' why' : '') + '">' + (fresh ? '<div class="q-ghost" aria-hidden="true"><span class="btn q-skip">Skip</span><span class="btn btn-check">Check</span></div>' : '') + '<div class="q-result ' + (ok ? 'ok' : 'bad') + (stage === 'miss' ? ' try' : '') + (it.why ? ' open' : '') + (fresh ? ' fresh' : '') + (it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '') +
       '" id="fb" role="status"><div class="qr-head"><span class="fb-title">' + (ok ? (S.train ? (it.retry || S.trAll0 ? 'Well done!' : 'Nice!') : 'Correct!') : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
-      (stage === 'done' && S.train && it.g && it.g.t === 'fit' ? '<button type="button" class="qr-why tr-replay' + (it.replaySeen ? '' : ' hint') + '" data-act="tr-replay" aria-label="See the answer again, step by step"' + (it.demo ? ' aria-disabled="true"' : '') + '><span class="qr-q">' + trRpIcon() + '</span></button>' : '') +   // 3.243.0 (the owner) every Training
+      (stage === 'done' && S.train && it.g && (it.g.t === 'fit' || it.g.t === 'vn') ? '<button type="button" class="qr-why tr-replay' + (it.replaySeen ? '' : ' hint') + '" data-act="tr-replay" aria-label="See the answer again, step by step"' + (it.demo ? ' aria-disabled="true"' : '') + '><span class="qr-q">' + trRpIcon() + '</span></button>' : '') +   // 3.243.0 (the owner) every Training
       (stage === 'done' && !S.train ? '<button type="button" class="qr-why' + (it.why || it.whySeen ? '' : ' hint') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (it.why ? 'true' : 'false') + '"><span class="qr-q">?</span></button>' : '') +   // 3.62.0 (the owner) a ? right by the result's word
       (ok && it.pick === q.a && it.xp ? '<span class="fb-xp num"><span class="xp-p">+</span>' + it.xp + ' XP</span>' : '') + '<span class="qr-sp"></span>' +
       (S.train || S.learn ? '' : '<button type="button" class="qr-flag" data-act="report" aria-label="Report a problem with this question">' + li('flag') + '</button>') + '</div>' +
@@ -11602,7 +11691,7 @@ function peekHtml(k) {
   S.peekHint = false;
   html = '<div class="page bg-practice practice qz peek' + (open ? ' why' : '') + '"><div class="q-header"><button class="icon-btn" data-act="quit" aria-label="Quit session">' + li('close') + '</button>' +
     qDots(false, k) + '<span class="q-hd-sp" aria-hidden="true"></span></div>' +
-    (S.train ? '<div class="q-body"></div>' : '<div class="q-body' + (it.g && it.g.t !== 'fit' && it.g.t !== 'order' ? ' kp' : '') + '"><div class="q-text">' + figHtml(it.g && it.g.stem ? it.g.stem : q.q) + '</div></div>');
+    (S.train && !(it.g && it.g.t === 'vn') ? '<div class="q-body"></div>' : '<div class="q-body' + (it.g && it.g.t !== 'fit' && it.g.t !== 'order' && it.g.t !== 'vn' ? ' kp' : '') + '"><div class="q-text">' + figHtml(it.g && it.g.stem ? it.g.stem : q.q) + '</div></div>');
   if (it.g) html += gameHtml(it, 'done', false);
   else {
     html += '<div class="' + optsClass(q) + '">';
@@ -11740,6 +11829,7 @@ function gStart(it, t) {
 function gReady(it) {                                 // Check can be pressed
   var g = it.g;
   if (g.t === 'fit') return fitReady(it);
+  if (g.t === 'vn') return vnSel(it).length > 0;
   if (g.t === 'num') return /\d/.test(it.typed);
   if (g.t === 'order') return !!it.moved;             // (the first order is never the right one: one move at least)
   return it.slots.every(function (x) { return x >= 0; });
@@ -11747,6 +11837,7 @@ function gReady(it) {                                 // Check can be pressed
 function gAnswer(it) {                                // → [the option it is (-2: none of them), the answer as text]
   var g = it.g, q = it.q, txt, k;
   if (g.t === 'fit') return fitAnswer(it);
+  if (g.t === 'vn') return vnSel(it).join() === g.ans.join() ? [0, 'right'] : [-2, ''];
   if (g.t === 'num') { txt = it.typed.replace(/\.$/, ''); for (k = 0; k < 4; k++) if (Number(q.o[k]) === Number(txt)) return [k, txt]; return [-2, txt]; }
   if (g.t === 'order') { txt = it.at.map(function (x) { return x + 1; }).join(', '); for (k = 0; k < 4; k++) if (g.opts[k].join(', ') === txt) return [k, txt]; return [-2, txt]; }
   txt = it.slots.map(function (x) { return g.tiles[x]; }).join('');
@@ -11763,6 +11854,7 @@ function gNext(it) { for (var k = 0; k < it.slots.length; k++) if (it.slots[k] <
 function gRetry(it) {
   var g = it.g, k;
   if (g.t === 'fit') { fitRetry(it); return; }
+  if (g.t === 'vn') { vnSel(it).forEach(function (k) { if (g.ans.indexOf(k) >= 0) it.lockR[k] = 1; else delete it.on[k]; }); return; }   // the right parts stay lit
   if (g.t === 'num') { it.was = it.typed; it.typed = ''; return; }
   for (k = 0; k < g.n; k++) { if (gRight(it, k)) it.lock[k] = true; else if (g.t === 'spell') it.slots[k] = -1; }
   it.moved = false; it.lift = -1;
@@ -11772,6 +11864,7 @@ function gSolve(it) {
   var g = it.g, used = {}, out = [], k, j;
   it.fixed = true;
   if (g.t === 'fit') { fitSolve(it); return; }
+  if (g.t === 'vn') { it.on = {}; g.ans.forEach(function (k) { it.on[k] = 1; }); return; }
   if (g.t === 'num') return;
   if (g.t === 'order') { it.at = g.ans.slice(); it.lift = -1; return; }
   for (k = 0; k < g.n; k++) { if (gRight(it, k)) { out[k] = it.slots[k]; used[it.slots[k]] = 1; } else out[k] = -1; }
@@ -11813,6 +11906,7 @@ function gFixSoon(it) {
   setTimeout(function () {
     if (!S || S.done || S.items[S.i] !== it || qStage(it) !== 'done' || it.fixed || top().s !== 'practice') return;
     if (it.g.t === 'fit') { fitSteps(it); return; }   // 3.222.0 one piece at a time
+    if (it.g.t === 'vn') { vnSteps(it); return; }     // 3.267.0 one part at a time
     var before = gRects();
     gSolve(it); S.fixIn = true; repaint(); S.fixIn = false; gFly(before); sfx('shown');
   }, GAME_FIX_MS);
@@ -11829,6 +11923,7 @@ function gameHtml(it, stage, fresh) {
     return gRight(it, k) ? ' ok' : ' bad' + (fresh ? ' shake' : '');
   }
   if (g.t === 'fit') return fitHtml(it, stage, fresh);
+  if (g.t === 'vn') return vnHtml(it, stage, fresh);
   function mark(c) { return / bad/.test(c) ? '<span class="opt-mk" aria-hidden="true">' + li('wrong', 14) + '</span>' : ''; }
   if (g.t === 'num') return gNumHtml(it, stage, fresh, ask, ok, shown, glow);
   if (g.t === 'order') {
@@ -13535,11 +13630,11 @@ ACTIONS.skip = function () {
   else if (stage === 'ask2') it.pick2 = -1;           // 3.32.0 the second try given up: the answer is shown
   else return;
   S.fresh = true;
-  var steps = it.g && it.g.t === 'fit' && !qMotionOff();   // 3.222.0 a figure: its pieces go in one at a time, after the panel
+  var steps = it.g && (it.g.t === 'fit' || it.g.t === 'vn') && !qMotionOff();   // 3.222.0 a figure: its pieces go in one at a time, after the panel
   if (it.g && !steps) { before = gRects(); gSolve(it); }        // 3.33.0 a game skipped: its answer glides into place
   if (S.train) trPass(it);
   repaint(); revealEnd(); gFly(before); qSettle();
-  if (steps) fitSteps(it); else if (!S.exam) sfx('shown');   // 3.262.0 (the owner) the answer shown by itself: its bells
+  if (steps) { if (it.g.t === 'vn') vnSteps(it); else fitSteps(it); } else if (!S.exam) sfx('shown');   // 3.262.0 (the owner) the answer shown by itself: its bells
 };
 /* 3.43.0 the XP counts up on its note (E5, --q-xp), six steps in about a sixth of a second. Seen, not heard: a screen reader
    is given the final number once, when the count is done. Not with Reduce animations. */
