@@ -496,10 +496,11 @@ try {
       } }
     ,{ what: 'A Venn of three in red, green and blue light on a black card (row 33)', since: '3.266.0', status: 'FINAL, the owner, 17 Dec 2026',
       test: () => { const e = [];
-        for (const line of ['.fv3-card{fill:#0B0B0C}.fv3-light{isolation:isolate}.fv3-c{mix-blend-mode:screen;stroke-width:1;stroke-opacity:.55;vector-effect:non-scaling-stroke}',
-                            '.fv3-c0{fill:#F0525C;stroke:#FF9AA0}.fv3-c1{fill:#3FD08A;stroke:#93EDC0}.fv3-c2{fill:#4A7BFF;stroke:#9DB6FF}',
-                            '.fig .fv3-l0{fill:#FF9AA0}.fig .fv3-l1{fill:#93EDC0}.fig .fv3-l2{fill:#9DB6FF}',
-                            '.fig .fv3-n{font-weight:700}.fig .fv3-n0{fill:#7A1219}.fig .fv3-n1{fill:#0B5A34}.fig .fv3-n2{fill:#12307A}.fig .fv3-n3{fill:#6B5208}.fig .fv3-n4{fill:#0A5A66}.fig .fv3-n5{fill:#6E1563}.fig .fv3-n6{fill:#4A4A5A}',
+        for (const line of ['.fv3-card{fill:var(--fv3-card)}.fv3-light{isolation:isolate}.fv3-c{mix-blend-mode:screen;stroke-width:1;stroke-opacity:.55;vector-effect:non-scaling-stroke}',
+                            '.fv3-c0{fill:var(--fv3-r);stroke:var(--fv3-r2)}.fv3-c1{fill:var(--fv3-g);stroke:var(--fv3-g2)}.fv3-c2{fill:var(--fv3-b);stroke:var(--fv3-b2)}',
+                            '.fig .fv3-l0{fill:var(--fv3-r2)}.fig .fv3-l1{fill:var(--fv3-g2)}.fig .fv3-l2{fill:var(--fv3-b2)}',
+                            '.fig .fv3-n{font-weight:700}.fig .fv3-n0{fill:var(--fv3-n0)}.fig .fv3-n1{fill:var(--fv3-n1)}.fig .fv3-n2{fill:var(--fv3-n2)}.fig .fv3-n3{fill:var(--fv3-n3)}.fig .fv3-n4{fill:var(--fv3-n4)}.fig .fv3-n5{fill:var(--fv3-n5)}.fig .fv3-n6{fill:var(--fv3-n6)}',
+                            '--fv3-card:#0B0B0C;--fv3-r:#F0525C;--fv3-g:#3FD08A;--fv3-b:#4A7BFF;--fv3-r2:#FF9AA0;--fv3-g2:#93EDC0;--fv3-b2:#9DB6FF;--fv3-n0:#7A1219;--fv3-n1:#0B5A34;--fv3-n2:#12307A;--fv3-n3:#6B5208;--fv3-n4:#0A5A66;--fv3-n5:#6E1563;--fv3-n6:#4A4A5A;',
                             'return figSvg(240, 186, \'<rect width="240" height="186" rx="16" class="fv3-card"/>'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
