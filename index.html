@@ -1265,7 +1265,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gv-c1{stop-color:var(--gv-c1)}.gv-c2{stop-color:var(--gv-c2)}.gv-hl{fill:none;stroke:var(--right);stroke-opacity:0;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .gv-hl{transition:stroke-opacity var(--t-dot) var(--ease-std)}.gv-won .gv-hl{stroke-opacity:.9}
 .gv-d{pointer-events:none}.gv-d0{fill:var(--gv-d0)}.gv-d1{fill:var(--gv-d1)}.gv-d2{fill:var(--gv-d2)}.gv-d3{fill:var(--gv-d3)}.gv-d4{fill:var(--gv-d4)}.gv-d5{fill:var(--gv-d5)}.gv-d6{fill:var(--gv-d6)}
-.gv-r,.gv-b{opacity:0;transition:opacity var(--t-dot) var(--ease-std)}.gv-r{cursor:pointer}.gv-r.on,.gv-b.on{opacity:1}.gm-vn.over .gv-r,.fig .gv-r{cursor:default}.gv-t{pointer-events:none;opacity:0;transition:opacity var(--t-dot) var(--ease-std)}.gv-t.on{opacity:.45}.gv-t0{fill:var(--gv-l0)}.gv-t1{fill:var(--gv-l1)}.gv-t2{fill:var(--gv-l2)}.gv-in{fill:var(--gv-tl);font-weight:600;transition:fill var(--t-dot) var(--ease-std)}.gv-in.on{fill:var(--gv-tx)}   /* 3.273.0 (the owner's pick) a name light on its dim circle, black once its part is lit */
+.gv-r,.gv-b{opacity:0;transition:opacity var(--t-dot) var(--ease-std)}.gv-r{cursor:pointer}.gv-r.on,.gv-b.on{opacity:1}.gm-vn.over .gv-r,.fig .gv-r{cursor:default}.gv-t{pointer-events:none;opacity:0;transition:opacity var(--t-dot) var(--ease-std)}.gv-t.on{opacity:.5}.gv-t0{fill:var(--gv-l0)}.gv-t1{fill:var(--gv-l1)}.gv-t2{fill:var(--gv-l2)}.gv-in{fill:var(--gv-tl);font-weight:600;transition:fill var(--t-dot) var(--ease-std)}.gv-in.on{fill:var(--gv-tx)}   /* 3.273.0 (the owner's pick) a name light on its dim circle, black once its part is lit */
 .gv-s0a{stop-color:var(--gv-h0)}.gv-s1a{stop-color:var(--gv-h1)}.gv-s2a{stop-color:var(--gv-h2)}.gv-s3a{stop-color:var(--gv-h3)}.gv-s4a{stop-color:var(--gv-h4)}.gv-s5a{stop-color:var(--gv-h5)}.gv-s6a{stop-color:var(--gv-h6)}
 .gv-s0b{stop-color:var(--gv-l0)}.gv-s1b{stop-color:var(--gv-l1)}.gv-s2b{stop-color:var(--gv-l2)}.gv-s3b{stop-color:var(--gv-l3)}.gv-s4b{stop-color:var(--gv-l4)}.gv-s5b{stop-color:var(--gv-l5)}.gv-s6b{stop-color:var(--gv-l6)}
 .gv-l{font-family:var(--font-body);font-weight:500;letter-spacing:.02em;pointer-events:none;opacity:.85}.gv-l0,.fig .gv-l0{fill:var(--gv-h0)}.gv-l1,.fig .gv-l1{fill:var(--gv-h1)}.gv-l2,.fig .gv-l2{fill:var(--gv-h2)}.fig .gv-l{font-family:var(--font-body);font-weight:500}
@@ -6330,7 +6330,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.274.0',
+  VERSION: '3.275.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
