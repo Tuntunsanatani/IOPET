@@ -1535,4 +1535,5 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
 - 3.264.17 (the owner): a little metal on the XP coin: a narrow bright ring over its second note.
 - 3.264.19 (the owner): the XP coin has no noise and no metal ring (a faint hiss behind it): only its clean bells.
 - 3.265.0 (the owner, 17 Dec 2026): a keypad (numbers or letters) stands 56 px over Skip (about a centimetre on a phone), not 112; the figure over it fills the room that gives: the biggest zoom, 50 to 125 %, at which the page still fits (was: only made smaller, down to 50 %).
+- 3.265.1 (the owner: "the diagram a little bigger, fill the space"): over a keypad the figure stands 24 px over the answer (not 48) and may grow to 150 %; at 412 × 740 the Venn figure 198 px wide (174 in 3.265.0, 109 before).
 - 3.264.18 (the owner, option A): taps wait 100 ms (not 300) after one question gives way to the next, and the dock's second tap the same (`CONFIG.Q_LOCK_MS`); other screens keep 300 ms.

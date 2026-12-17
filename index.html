@@ -1663,6 +1663,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
    Moves glide (FLIP, transform only, on the pop spring); nothing on the page jumps. */
 .qz>.gm{margin-top:48px}   /* 3.39.0 the game right under its question, one block (§12.19); 3.39.1 48 px */
 .phone:not(.wide) .page.practice.qz:not(.paper)>.gm-num,.phone:not(.wide) .page.practice.qz:not(.paper)>.gm-spell{margin-bottom:-32px}   /* 3.265.0 (the owner, 17 Dec 2026: "the figure is so small it must be zoomed; take the keypad lower, a centimetre or so over Skip"): the keypad and its answer stand 56 px lower, its foot 56 px (about a centimetre on a phone) over Skip, and the room it gives goes to the figure */
+.qz>.gm.gm-num,.qz>.gm.gm-spell{margin-top:24px}   /* 3.265.1 (the owner: "the diagram a little bigger, fill the space") over a keypad the figure stands 24 px over the answer, not 48: the room goes to the figure */
 .gm .num{font-variant-numeric:tabular-nums}
 .gm .opt-mk{background:var(--edge);color:var(--bg);animation:q-mk-in var(--t-fade) var(--ease-std) var(--q-mark) backwards}
 .gm .fly{z-index:3;will-change:transform}
@@ -6317,7 +6318,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.265.0',
+  VERSION: '3.265.1',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -8181,7 +8182,7 @@ function fpSize(pg, it) {
   }
   for (k = 0; k < a.length; k++) if (bx[k]) { fpScale(a[k], bx[k], kk); a[k].setAttribute('data-fp', '1'); }
 }
-var KP_FZ = 1.25;
+var KP_FZ = 1.5;
 function qFit(sc) {
   var pg = sc.querySelector('.page.practice.qz'), it = S && S.items ? S.items[S.i] : null, f, ex, h, z;
   if (pg && it) fpSize(pg, it);
@@ -8190,7 +8191,7 @@ function qFit(sc) {
   f = t.querySelector('.figs');
   if (it.fz === undefined) {
     it.fz = 1; it.tz = 1;
-    if (f && t.parentNode.classList.contains('kp') && !f.querySelector('.fig-wide')) {   /* 3.265.0 (the owner, 17 Dec 2026) over a keypad the figure fills the room the keypad gave: the biggest zoom, 50 to 125 %, at which the page still fits */
+    if (f && t.parentNode.classList.contains('kp') && !f.querySelector('.fig-wide')) {   /* 3.265.0 (the owner, 17 Dec 2026) over a keypad the figure fills the room the keypad gave: the biggest zoom, 50 to 150 % (3.265.1), at which the page still fits */
       var lo = 0.5, hi = KP_FZ, n;
       for (n = 0; n < 7; n++) { z = (lo + hi) / 2; f.style.zoom = z; if (pg.offsetHeight > sc.clientHeight) hi = z; else lo = z; }
       f.style.zoom = KP_FZ; if (pg.offsetHeight <= sc.clientHeight) lo = KP_FZ;
