@@ -502,7 +502,7 @@ try {
                             '.gv-l{font-family:var(--font-body);font-weight:500;letter-spacing:.02em;pointer-events:none;opacity:.85}',
                             '.gv-e{fill:none;stroke:var(--gv-hair);stroke-opacity:.1;stroke-width:1;pointer-events:none;vector-effect:non-scaling-stroke}',
                             '.gv-won .gv-hl{stroke:var(--right);stroke-opacity:.9;stroke-width:1.5;', '.gv-won .gv-wg{opacity:.28}',
-                            '<feGaussianBlur stdDeviation="9"/>', '.gv-r,.gv-b{opacity:0;transition:opacity var(--t-dot) var(--ease-std)}',
+                            '<feGaussianBlur stdDeviation="3.5"/>', '.gv-r,.gv-b{opacity:0;transition:opacity var(--t-dot) var(--ease-std)}',
                             'return figSvg(240, 186, vnBody(l, function () { return true; }, function () { return false; }, v));',
                             '.fig .fv3-n{font-weight:700}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
