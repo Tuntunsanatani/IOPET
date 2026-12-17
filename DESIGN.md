@@ -1539,6 +1539,7 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
 - 3.265.1 (the owner: "the diagram a little bigger, fill the space"): over a keypad the figure stands 24 px over the answer (not 48) and may grow to 150 %; at 412 × 740 the Venn figure 198 px wide (174 in 3.265.0, 109 before).
 - 3.266.0 (the owner, 17 Dec 2026): a Venn of three in red, green and blue light on a black card (§0 row 33).
 - 3.274.0 also: a part lights only itself (each part has its own dim shape, so tapping a circle's own part no longer colours its overlaps); an unlit overlap takes 45 % of each lit circle around it (`.gv-t`), as light would; names smaller, near the keypad's 16 px.
+- 3.275.0: an unlit overlap takes 50 % of each lit circle around it (the owner).
 - 3.274.0 (the owner, 17 Dec 2026: "zero glow, a pure shadow; the purple must not bleed into the white"): the Venn's parts flat (no brighter heart) and each part's shadow neutral and thin (offset 1, blur 0.4, 30 %), no longer a blur of its own colour.
 - 3.273.0 (the owner, 17 Dec 2026): the Venn refined (row 33): space-grey card with a soft grey shadow, new matte RGB colours, a thin own-colour shadow on each lit part, no circle lines, the Training's names inside their circles, light until lit, then black. The keypad key louder again (tick 0.3, thock 0.45; rendered peak 0.53, no noise).
 - 3.272.0 (the owner, 17 Dec 2026: "the keypad a little louder"): the key's tick 0.07 → 0.2 and its thock 0.17 → 0.32, still pure (no noise).
