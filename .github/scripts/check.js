@@ -482,18 +482,18 @@ try {
         if (html.includes('PRESS_MIN') || /translateY\(3px\);box-shadow:0 1px 0/.test(html)) e.push('a light tap must press, and a press must go its whole edge');
         return e;
       } }
-    ,{ what: 'The XP coin\'s and the keypad\'s sounds, and Continue that moves one step (row 32)', since: '3.264.12-3.264.19, key 3.271.0', status: 'FINAL, the owner, 16 Dec 2026; the key pure at the owner\'s request, 17 Dec 2026',
+    ,{ what: 'The XP coin\'s and the keypad\'s sounds, and Continue that moves one step (row 32)', since: '3.264.12-3.264.19, key 3.278.0', status: 'FINAL, the owner, 16 Dec 2026; the key the owner\'s pick A (Tactile), 17 Dec 2026',
       test: () => { const e = [];
         for (const line of ["tone(988, 0, 0.11, 0.06, 'sine', 0.002); tone(1976, 0, 0.06, 0.012, 'sine', 0.002); tone(494, 0, 0.1, 0.03, 'sine', 0.003);",
                             "tone(1319, 0.075, 0.5, 0.065, 'sine', 0.002); tone(2638, 0.075, 0.22, 0.012, 'sine', 0.002); tone(3957, 0.075, 0.1, 0.004, 'sine', 0.002);",
                             "tone(659, 0.075, 0.42, 0.04, 'sine', 0.004); tone(330, 0.075, 0.34, 0.035, 'sine', 0.006);",
-                            "tone(1400, 0, 0.035, 0.3, 'sine', 0.002);", 'thock(210, 120, 0.004, 0.045, 0.45);',
+                            "keyBurst('highpass', 2200 * kp, 0, 0.006, 0.35 * kv);", "keyBurst('lowpass', 900 * kp, 0.002, 0.03, 0.55 * kv);", 'thock(240 * kp, 130 * kp, 0.002, 0.05, 0.45 * kv);', 'q.Q.value = 0.5;',
                             'Q_LOCK_MS: 100,', "lock(Math.max(e.s === 'practice' ? CONFIG.Q_LOCK_MS : CONFIG.NAV_LOCK_MS, offMs));"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         const coin = (html.match(/kind === 'coin'\) \{[\s\S]*?\n    \}/) || [''])[0];
         if (!coin || /hiss\(|5340/.test(coin)) e.push('the XP coin has no noise and no metal ring (3.264.19, the owner)');
         const key = (html.match(/kind === 'key'\) \{[\s\S]*?\n    \}/) || [''])[0];
-        if (!key || /hiss\(/.test(key)) e.push('a keypad key has no noise (3.271.0, the owner)');
+        if (!key || /hiss\(|tone\(/.test(key)) e.push('a keypad key is the owner\'s Tactile: a gentle click and clack, no ringing hiss and no beep (3.278.0, the owner)');
         return e;
       } }
     ,{ what: 'A Venn of three in red, green and blue on a space-grey card, matte, each lit part with a short shadow of its own colour (row 33)', since: '3.266.0, premium 3.268.0, refined 3.273.0, zero glow 3.274.0', status: 'FINAL, the owner, 17 Dec 2026; refined at the owner\'s request, 17 Dec 2026 (3.273.0)',
