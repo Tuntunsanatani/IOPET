@@ -6332,7 +6332,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.270.0',
+  VERSION: '3.271.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -7487,8 +7487,7 @@ function sfx(kind) {
       tone(3200, 0, 0.012, 0.03, 'square', 0.001); tone(1600, 0, 0.018, 0.04, 'triangle', 0.001);
     }
     else if (kind === 'key') {                     // 3.264.12 (the owner: "a high-quality mechanical keyboard, louder"): the switch's sharp click,
-      hiss(4200, 3, 0, 0.009, 1.4);                //   the keycap's clack and the low thock of the key landing (made here, no recording)
-      hiss(1500, 1.6, 0.002, 0.03, 0.9);
+      tone(1400, 0, 0.035, 0.07, 'sine', 0.002);   // 3.271.0 (the owner: "a zing like a cracked drum; make it pure") no noise: a clean tick
       thock(210, 120, 0.004, 0.045, 0.17);   /* 3.264.13 (the owner) a little less bass */    // (peaks just under full scale, measured)
     }
     else if (kind === 'shown') {                   // 3.262.0 (the owner's pick A) an answer the app shows by itself turns green: two soft bells (C6 E6)
