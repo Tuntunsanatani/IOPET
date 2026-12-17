@@ -1662,6 +1662,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
    flame, and after Check everything speaks as an option does (green, red with its cross and one shake, the answer shown).
    Moves glide (FLIP, transform only, on the pop spring); nothing on the page jumps. */
 .qz>.gm{margin-top:48px}   /* 3.39.0 the game right under its question, one block (§12.19); 3.39.1 48 px */
+.phone:not(.wide) .page.practice.qz:not(.paper)>.gm-num,.phone:not(.wide) .page.practice.qz:not(.paper)>.gm-spell{margin-bottom:-32px}   /* 3.265.0 (the owner, 17 Dec 2026: "the figure is so small it must be zoomed; take the keypad lower, a centimetre or so over Skip"): the keypad and its answer stand 56 px lower, its foot 56 px (about a centimetre on a phone) over Skip, and the room it gives goes to the figure */
 .gm .num{font-variant-numeric:tabular-nums}
 .gm .opt-mk{background:var(--edge);color:var(--bg);animation:q-mk-in var(--t-fade) var(--ease-std) var(--q-mark) backwards}
 .gm .fly{z-index:3;will-change:transform}
@@ -6316,7 +6317,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.264.20',
+  VERSION: '3.265.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -8180,6 +8181,7 @@ function fpSize(pg, it) {
   }
   for (k = 0; k < a.length; k++) if (bx[k]) { fpScale(a[k], bx[k], kk); a[k].setAttribute('data-fp', '1'); }
 }
+var KP_FZ = 1.25;
 function qFit(sc) {
   var pg = sc.querySelector('.page.practice.qz'), it = S && S.items ? S.items[S.i] : null, f, ex, h, z;
   if (pg && it) fpSize(pg, it);
@@ -8187,11 +8189,18 @@ function qFit(sc) {
   var t = pg.querySelector('.q-body .q-text'); if (!t) return;
   f = t.querySelector('.figs');
   if (it.fz === undefined) {
-    it.fz = 1; it.tz = 1; ex = pg.offsetHeight - sc.clientHeight;
-    if (ex > 0 && f && !pg.classList.contains('fp') && (h = f.offsetHeight)) { it.fz = Math.max(0.5, Math.floor((h - ex) / h * 100) / 100); f.style.zoom = it.fz; ex = pg.offsetHeight - sc.clientHeight; }
+    it.fz = 1; it.tz = 1;
+    if (f && t.parentNode.classList.contains('kp') && !f.querySelector('.fig-wide')) {   /* 3.265.0 (the owner, 17 Dec 2026) over a keypad the figure fills the room the keypad gave: the biggest zoom, 50 to 125 %, at which the page still fits */
+      var lo = 0.5, hi = KP_FZ, n;
+      for (n = 0; n < 7; n++) { z = (lo + hi) / 2; f.style.zoom = z; if (pg.offsetHeight > sc.clientHeight) hi = z; else lo = z; }
+      f.style.zoom = KP_FZ; if (pg.offsetHeight <= sc.clientHeight) lo = KP_FZ;
+      it.fz = Math.floor(lo * 100) / 100; f.style.zoom = it.fz;
+    }
+    ex = pg.offsetHeight - sc.clientHeight;
+    if (ex > 0 && f && !pg.classList.contains('fp') && (h = f.offsetHeight)) { it.fz = Math.max(0.5, Math.floor((h - ex) / h * it.fz * 100) / 100); f.style.zoom = it.fz; ex = pg.offsetHeight - sc.clientHeight; }
     if (ex > 0 && (h = t.offsetHeight)) it.tz = Math.max(0.8, Math.floor((h - ex) / h * 100) / 100);   /* then the words, never below 80% */
   }
-  if (f && it.fz < 1) f.style.zoom = it.fz;
+  if (f && it.fz !== 1) f.style.zoom = it.fz;
   if (it.tz < 1) t.style.zoom = it.tz;
   if (f && it.tz < 1 && pg.classList.contains('fp')) f.style.zoom = 1 / it.tz;   /* 3.258.0 a piece question's square keeps its scale when its words are made smaller */
 }
@@ -11312,7 +11321,7 @@ SCREENS.practice = function () {
   html = '<div class="page bg-practice practice qz' + (it.g && (it.g.t === 'num' || it.g.t === 'spell') ? ' q-thumb' : '') + (stage === 'miss' || (ask && it.retry) ? ' q-try' : '') + (stage === 'done' && it.why ? ' why' : '') +
     (stage === 'done' && typeof it.held === 'number' ? ' held" style="--q-held:' + it.held + 'px' : '') + '"><div class="q-header"><button class="icon-btn" data-act="quit" aria-label="Quit session">' + li('close') + '</button>' +
     qDots(fresh) + '<span class="q-hd-sp" aria-hidden="true"></span></div>' +   /* 3.34.0 one dot a question (the owner, on Brilliant's) */
-    (S.train ? '<div class="q-body"></div>' : '<div class="q-body"><div class="q-text">' + figHtml(it.g && it.g.stem ? it.g.stem : q.q) + '</div></div>') + (it.g ? gameHtml(it, stage, fresh) : '<div class="opts">');   // 3.211.0 Training: no words   // 3.33.0 a game in place of the options
+    (S.train ? '<div class="q-body"></div>' : '<div class="q-body' + (it.g && it.g.t !== 'fit' && it.g.t !== 'order' ? ' kp' : '') + '"><div class="q-text">' + figHtml(it.g && it.g.stem ? it.g.stem : q.q) + '</div></div>') + (it.g ? gameHtml(it, stage, fresh) : '<div class="opts">');   // 3.211.0 Training: no words   // 3.33.0 a game in place of the options
   if (!it.g) {
   if (q.o.every(function (o) { return /^\[\[[a-z0-9]+:[^\[\]]*\]\]$/.test(o); })) html = html.slice(0, -'<div class="opts">'.length) + '<div class="opts grid">';   /* four drawings: a 2 x 2 grid */
   else if (q.o.length === 4 && q.o.every(function (o) { return o.indexOf('[[') < 0 && o.indexOf('<') < 0 && o.length <= 8; })) html = html.slice(0, -'<div class="opts">'.length) + '<div class="opts grid short">';   /* 3.9.0 four short answers: a 2 x 2 grid */
@@ -11581,7 +11590,7 @@ function peekHtml(k) {
   S.peekHint = false;
   html = '<div class="page bg-practice practice qz peek' + (open ? ' why' : '') + '"><div class="q-header"><button class="icon-btn" data-act="quit" aria-label="Quit session">' + li('close') + '</button>' +
     qDots(false, k) + '<span class="q-hd-sp" aria-hidden="true"></span></div>' +
-    (S.train ? '<div class="q-body"></div>' : '<div class="q-body"><div class="q-text">' + figHtml(it.g && it.g.stem ? it.g.stem : q.q) + '</div></div>');
+    (S.train ? '<div class="q-body"></div>' : '<div class="q-body' + (it.g && it.g.t !== 'fit' && it.g.t !== 'order' ? ' kp' : '') + '"><div class="q-text">' + figHtml(it.g && it.g.stem ? it.g.stem : q.q) + '</div></div>');
   if (it.g) html += gameHtml(it, 'done', false);
   else {
     html += '<div class="' + optsClass(q) + '">';
