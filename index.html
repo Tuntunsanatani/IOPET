@@ -1553,6 +1553,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz>.opts{margin-top:48px}   /* 3.39.0 the answers right under their question (§12.19); 3.39.1 the owner's pick, 48 px */
 .qz .q-text .figs{margin-top:24px;--fig-k:.8}   /* 3.60.0 (the owner) a question's figure at 80 % of its drawing: with the question, not over it */
 .qz .q-text .fig-tri,.qz .q-text .fig-circ,.qz .q-text .fig-cross,.qz .q-text .fig-venn3{--fig-k:.9}   /* a figure of numbers at 90 %: its numbers stay readable (13.5 px; 11.7 in a ring) */   /* 3.39.1 a figure 24 px under its question: with it, yet its own part (§12.19) */
+.qz .q-body.kp .q-text .fig-venn3{--fig-k:1;margin:0}   /* 3.270.0 (the owner, 17 Dec 2026: "as big as the keypad panel") over a keypad the Venn card is as wide as the keypad */
 .qz>.q-dock{margin-top:0}
 /* 3.39.0 THE QUESTION AND ITS ANSWERS ARE ONE GROUP (the owner; DESIGN.md §12.19). A short question left its options at the
    bottom, a long way down: the eye had to travel to find them. Now the question (and its figure) and its answers (options,
@@ -6331,7 +6332,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.269.0',
+  VERSION: '3.270.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -8206,8 +8207,9 @@ function qFit(sc) {
     it.fz = 1; it.tz = 1;
     if (f && t.parentNode.classList.contains('kp') && !f.querySelector('.fig-wide')) {   /* 3.265.0 (the owner, 17 Dec 2026) over a keypad the figure fills the room the keypad gave: the biggest zoom, 50 to 150 % (3.265.1), at which the page still fits */
       var lo = 0.5, hi = KP_FZ, n;
+      f.style.zoom = 1; ex = f.querySelector('.fig'); h = ex ? ex.offsetWidth + (parseFloat(getComputedStyle(ex).marginLeft) || 0) + (parseFloat(getComputedStyle(ex).marginRight) || 0) : 0; if (h > 0 && t.clientWidth / h < hi) hi = Math.max(lo, t.clientWidth / h);   /* 3.270.0 never wider than the page */
       for (n = 0; n < 7; n++) { z = (lo + hi) / 2; f.style.zoom = z; if (pg.offsetHeight > sc.clientHeight) hi = z; else lo = z; }
-      f.style.zoom = KP_FZ; if (pg.offsetHeight <= sc.clientHeight) lo = KP_FZ;
+      f.style.zoom = hi; if (pg.offsetHeight <= sc.clientHeight) lo = hi;
       it.fz = Math.floor(lo * 100) / 100; f.style.zoom = it.fz;
     }
     ex = pg.offsetHeight - sc.clientHeight;
@@ -10245,8 +10247,8 @@ function vnName(lab, k) {
 /* the figure itself, one builder for the training and for a question's [[venn3]] (3.267.0): the card, the seven parts each in its
    own light (dim under them until lit), a soft glow of the lit ones, hairline circles, the names; on(k) lights part k, live(k)
    makes it a button, nums (a question's) writes a number in each part */
-function vnBody(lab, on, live, nums, bare) {   /* bare: the Training, no card (the owner, 17 Dec 2026) */
-  var h, k, c;
+function vnBody(lab, on, live, nums, bare, cw) {   /* bare: the Training, no card (the owner, 17 Dec 2026) */
+  var h, k, c, W = cw || 240, dx = (W - 240) / 2;   /* 3.270.0 (the owner) a question's card as wide as the keypad: W wide, the circles in its middle */
   function circ(c, extra) { return '<circle cx="' + VN_C[c][0] + '" cy="' + VN_C[c][1] + '" r="46"' + extra + '/>'; }
   function layer(one) {   /* each part drawn over the one before: the circles, each pair cut by a clip, the three cut by two */
     var h = '', k;
@@ -10255,23 +10257,24 @@ function vnBody(lab, on, live, nums, bare) {   /* bare: the Training, no card (t
     return h + '<g clip-path="url(#gvc0)"><g clip-path="url(#gvc1)">' + circ(2, one(6)) + '</g></g>';
   }
   h = '<defs>' + [0, 1, 2].map(function (c) { return '<clipPath id="gvc' + c + '">' + circ(c, '') + '</clipPath>'; }).join('') +
-    '<clipPath id="gvcc"><rect width="240" height="186" rx="10"/></clipPath>' +
+    '<clipPath id="gvcc"><rect x="' + (-dx) + '" width="' + W + '" height="186" rx="10"/></clipPath>' +
     '<radialGradient id="gvcg" cx="50%" cy="45%" r="70%"><stop offset="0" class="gv-c1"/><stop offset="1" class="gv-c2"/></radialGradient>' +
     '<filter id="gvbf" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.5"/></filter>';
   for (k = 0; k < 7; k++) h += '<radialGradient id="gvg' + k + '" gradientUnits="userSpaceOnUse" cx="' + VN_IN[k][0] + '" cy="' + VN_IN[k][1] + '" r="' + (k < 3 ? 62 : 40) + '"><stop offset="0" class="gv-s' + k + 'a"/><stop offset="1" class="gv-s' + k + 'b"/></radialGradient>';
-  h += '</defs>' + (bare ? '<g>' : '<rect width="240" height="186" rx="10" class="gv-wg"/><rect width="240" height="186" rx="10" fill="url(#gvcg)"/><g clip-path="url(#gvcc)">') +
+  h += '</defs>' + (bare ? '<g>' : '<rect width="' + W + '" height="186" rx="10" class="gv-wg"/><rect width="' + W + '" height="186" rx="10" fill="url(#gvcg)"/><g transform="translate(' + dx + ' 0)"><g clip-path="url(#gvcc)">') +
     layer(function (k) { return ' class="gv-d gv-d' + k + '"'; }) +
     '<g class="gv-bl" filter="url(#gvbf)">' + layer(function (k) { return ' class="gv-b' + (on(k) ? ' on' : '') + '" fill="url(#gvg' + k + ')"'; }) + '</g>' +
     layer(function (k) {
       return ' class="gv-r' + (on(k) ? ' on' : '') + '" fill="url(#gvg' + k + ')"' + (live(k) ? ' data-act="vr" data-r="' + k + '" role="button" aria-pressed="' + (on(k) ? 'true' : 'false') + '"' : '') + ' aria-label="' + esc(vnName(lab, k)) + '"';
     });
   for (c = 0; c < 3; c++) h += circ(c, ' class="gv-e"');
-  h += '</g>' + (bare ? '' : '<rect x=".5" y=".5" width="239" height="185" rx="9.5" class="gv-hl"/>') +
-    '<text x="36" y="24" dy=".35em" text-anchor="middle" font-size="11.5" class="gv-l gv-l0">' + esc(lab[0]) + '</text>' +
-    '<text x="204" y="24" dy=".35em" text-anchor="middle" font-size="11.5" class="gv-l gv-l1">' + esc(lab[1]) + '</text>' +
-    '<text x="200" y="164" dy=".35em" text-anchor="middle" font-size="11.5" class="gv-l gv-l2">' + esc(lab[2]) + '</text>';
+  h += '</g>';
   if (nums) for (k = 0; k < 7; k++) h += figNum(nums[k], VN_IN[k][0], VN_IN[k][1], 13).replace('<text ', nums[k] === '?' ? '<text ' : '<text class="fv3-n fv3-n' + k + '" ');
-  return h;
+  if (!bare) h += '</g><rect x=".5" y=".5" width="' + (W - 1) + '" height="185" rx="9.5" class="gv-hl"/>';
+  /* the names: in the card's corners (14, larger to read), or by the circles in the Training */
+  return h + '<text x="' + (bare ? 36 : 40) + '" y="' + (bare ? 24 : 26) + '" dy=".35em" text-anchor="middle" font-size="' + (bare ? 11.5 : 14) + '" class="gv-l gv-l0">' + esc(lab[0]) + '</text>' +
+    '<text x="' + (bare ? 204 : W - 40) + '" y="' + (bare ? 24 : 26) + '" dy=".35em" text-anchor="middle" font-size="' + (bare ? 11.5 : 14) + '" class="gv-l gv-l1">' + esc(lab[1]) + '</text>' +
+    '<text x="' + (bare ? 200 : W - 40) + '" y="' + (bare ? 164 : 162) + '" dy=".35em" text-anchor="middle" font-size="' + (bare ? 11.5 : 14) + '" class="gv-l gv-l2">' + esc(lab[2]) + '</text>';
 }
 function vnHtml(it, stage, fresh) {
   var g = it.g, ask = stage === 'ask' || stage === 'ask2', latest = it.retry ? it.pick2 : it.pick, ok = !ask && latest === it.q.a,
@@ -11319,7 +11322,7 @@ var FIGS = {
     /* 3.266.0 (the owner, picked of three prototypes: "the black one"), 3.267.0 premium (the owner): red, green and blue light on a
        black card, adding up as light (yellow, cyan, magenta, white), drawn by the training's own builder with every part lit;
        each number at 700 in a dark shade of its own part */
-    return figSvg(240, 186, vnBody(l, function () { return true; }, function () { return false; }, v));
+    return figSvg(300, 186, vnBody(l, function () { return true; }, function () { return false; }, v, false, 300));
   }
 };
 /* ── NON-VERBAL FIGURES (3.6.0) ── drawn like the exam paper: ink lines on paper, nothing coloured in a question.
