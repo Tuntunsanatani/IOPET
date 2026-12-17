@@ -496,21 +496,22 @@ try {
         if (!key || /hiss\(/.test(key)) e.push('a keypad key has no noise (3.271.0, the owner)');
         return e;
       } }
-    ,{ what: 'A Venn of three in red, green and blue on a space-grey card, matte, each lit part with a short shadow of its own colour (row 33)', since: '3.266.0, premium 3.268.0, refined 3.273.0', status: 'FINAL, the owner, 17 Dec 2026; refined at the owner\'s request, 17 Dec 2026 (3.273.0)',
+    ,{ what: 'A Venn of three in red, green and blue on a space-grey card, matte, each lit part with a short shadow of its own colour (row 33)', since: '3.266.0, premium 3.268.0, refined 3.273.0, zero glow 3.274.0', status: 'FINAL, the owner, 17 Dec 2026; refined at the owner\'s request, 17 Dec 2026 (3.273.0)',
       test: () => { const e = [];
-        for (const line of ['--gv-l0:#EE3B45;--gv-l1:#4CB85A;--gv-l2:#3F63D8;--gv-l3:#F5D547;--gv-l4:#3FC4E0;--gv-l5:#C452C0;--gv-l6:#FFFFFF;--gv-h0:#F0535B;--gv-h1:#61C16E;--gv-h2:#5676DD;--gv-h3:#F6DA5D;--gv-h4:#56CBE4;--gv-h5:#CB67C8;--gv-h6:#FFFFFF;',
+        for (const line of ['--gv-l0:#EE3B45;--gv-l1:#4CB85A;--gv-l2:#3F63D8;--gv-l3:#F5D547;--gv-l4:#3FC4E0;--gv-l5:#C452C0;--gv-l6:#FFFFFF;--gv-h0:#EE3B45;--gv-h1:#4CB85A;--gv-h2:#3F63D8;--gv-h3:#F5D547;--gv-h4:#3FC4E0;--gv-h5:#C452C0;--gv-h6:#FFFFFF;',
                             '--gv-c1:#33353A;--gv-c2:#2A2C30;',
                             '--fv3-n0:#7A1219;--fv3-n1:#0B5A34;--fv3-n2:#12307A;--fv3-n3:#6B5208;--fv3-n4:#0A5A66;--fv3-n5:#6E1563;--fv3-n6:#4A4A5A;',
                             '.gv-l{font-family:var(--font-body);font-weight:500;letter-spacing:.02em;pointer-events:none;opacity:.85}',
                             '.gv-in{fill:var(--gv-tl);font-weight:600;transition:fill var(--t-dot) var(--ease-std)}.gv-in.on{fill:var(--gv-tx)}', '--gv-tx:#000000;--gv-tl:#E4E5E8;',
-                            '<filter id="gvps" x="-15%" y="-15%" width="130%" height="135%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.1"/><feOffset dy="1.4"/>', '[[74, 60], [166, 60], [120, 136]]',
+                            '<filter id="gvps" x="-10%" y="-10%" width="120%" height="125%"><feGaussianBlur in="SourceAlpha" stdDeviation=".4"/><feOffset dy="1"/>', '[[74, 60], [166, 60], [120, 136]]',
                             '<feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".22"/>',
                             '.gv-r,.gv-b{opacity:0;transition:opacity var(--t-dot) var(--ease-std)}',
-                            "vnBody(l, function () { return true; }, function () { return false; }, v, [-30, 0, 300, 186], 14)",
-                            'null, [0, 4, 240, 168], 13, true)',
-                            '.fig .fv3-n{font-weight:700}'])
+                            "vnBody(l, function () { return true; }, function () { return false; }, v, [-30, 0, 300, 186], 12)",
+                            'null, [0, 4, 240, 168], vnKeyFs(), true)',
+                            '.fig .fv3-n{font-weight:600}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         if (/class="gv-e"/.test(html)) e.push('no lines on the circles (3.273.0, the owner)');
+        if (/gvps[^']*in="SourceGraphic" stdDeviation/.test(html)) e.push('zero glow: a part\'s shadow is never made of its own colour (3.274.0, the owner)');
         return e;
       } }
   ];
