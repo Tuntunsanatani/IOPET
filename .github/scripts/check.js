@@ -487,7 +487,7 @@ try {
         for (const line of ["tone(988, 0, 0.11, 0.06, 'sine', 0.002); tone(1976, 0, 0.06, 0.012, 'sine', 0.002); tone(494, 0, 0.1, 0.03, 'sine', 0.003);",
                             "tone(1319, 0.075, 0.5, 0.065, 'sine', 0.002); tone(2638, 0.075, 0.22, 0.012, 'sine', 0.002); tone(3957, 0.075, 0.1, 0.004, 'sine', 0.002);",
                             "tone(659, 0.075, 0.42, 0.04, 'sine', 0.004); tone(330, 0.075, 0.34, 0.035, 'sine', 0.006);",
-                            "tone(1400, 0, 0.035, 0.07, 'sine', 0.002);", 'thock(210, 120, 0.004, 0.045, 0.17);',
+                            "tone(1400, 0, 0.035, 0.2, 'sine', 0.002);", 'thock(210, 120, 0.004, 0.045, 0.32);',
                             'Q_LOCK_MS: 100,', "lock(Math.max(e.s === 'practice' ? CONFIG.Q_LOCK_MS : CONFIG.NAV_LOCK_MS, offMs));"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         const coin = (html.match(/kind === 'coin'\) \{[\s\S]*?\n    \}/) || [''])[0];
