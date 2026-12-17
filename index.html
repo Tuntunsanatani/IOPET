@@ -6330,7 +6330,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.276.0',
+  VERSION: '3.277.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6801,15 +6801,21 @@ function padDown(b) {
   k = sel ? elScreens.querySelector('.gm-pad ' + sel) : null;
   if (!k && document.body.contains(b)) k = b;
   if (!k) return;
-  k.classList.add('prs');
+  k.classList.add('prs'); padDn[sel || 'k'] = padT;
   padHeld.push(sel || k);
 }
 /* the key stays down while the finger is on it and comes up the moment it lifts (the page drawn anew finds it by its key) */
-var padHeld = [];
+var padHeld = [], padDn = {}, PAD_MIN = 50;
 function padUp() {
-  if (!padHeld.length) return;
-  padHeld.forEach(function (h) { var k = typeof h === 'string' ? elScreens.querySelector('.gm-pad ' + h) : h; if (k) k.classList.remove('prs'); });
+  var was = padHeld;
+  if (!was.length) return;
   padHeld = [];
+  was.forEach(function (h) {
+    /* 3.277.0 (the owner) a quick tap still shows its key down, for PAD_MIN ms at least; a slower press comes up the moment it lifts */
+    var w = typeof h === 'string' ? Math.max(0, PAD_MIN - (Date.now() - (padDn[h] || 0))) : 0, t0 = padDn[typeof h === 'string' ? h : 'k'];
+    function up() { var k = typeof h === 'string' ? elScreens.querySelector('.gm-pad ' + h) : h; if (k && padHeld.indexOf(h) < 0 && padDn[typeof h === 'string' ? h : 'k'] === t0) k.classList.remove('prs'); }
+    if (w) setTimeout(up, w); else up();
+  });
 }
 /* a keypad key works at once; the page drawn anew shows the same key still down until it has been down --t-press-dn */
 function keyNow(b) {
@@ -7470,12 +7476,26 @@ var SENSE = {
   confirm:   { h: 'yes' }                   // a pack unlocked, a pack given (admin)
 };
 function sense(ev) { var e = has(SENSE, ev) ? SENSE[ev] : null; if (!e) return; if (e.s) sfx(e.s); if (e.h) feel(e.h); }
+/* 3.277.0 (the owner: a key's sound late on the iPad) while the keypad is in sight, a sound far under hearing (-100 dB, at the top
+   of the range) keeps the phone's sound running, so a key's tick never waits for it to wake. It stops when the keypad goes. */
+var AWAKE = null;
+function padAwake(on) {
+  var b, d, i;
+  if (!on) { if (AWAKE) { try { AWAKE.stop(); AWAKE.disconnect(); } catch (e) { /* gone */ } AWAKE = null; } return; }
+  if (AWAKE || !actx || !actx.createBufferSource) return;
+  try {
+    b = actx.createBuffer(1, 4096, actx.sampleRate); d = b.getChannelData(0);
+    for (i = 0; i < d.length; i++) d[i] = i % 2 ? 0.00001 : -0.00001;
+    AWAKE = actx.createBufferSource(); AWAKE.buffer = b; AWAKE.loop = true; AWAKE.connect(actx.destination); AWAKE.start(0);
+  } catch (e2) { AWAKE = null; }
+}
 function sfx(kind) {
   if (!user || !user.settings.sound) return;
   var p;
   try {
     warmAudio();
     if (!actx) return;
+    if (kind === 'key') padAwake(true);   // 3.277.0 the keys' sound kept awake while the keypad is in sight
     if (actx.state === 'suspended' && actx.resume) { p = actx.resume(); if (p && p.then) p.then(null, function () {}); }   // 3.276.0 (the owner: a key's sound late or missing) woken and played in the same tap, not only woken
     if (kind === 'bad' && SND.bad) playSnd(SND.bad);                                                    // 3.43.0 a soft low thud
     else if (kind === 'ok') {                      // 3.262.0 (the owner's pick B2, 14 Dec 2026) calm and clear: three soft rising notes (G5 C6 E6) over one round low note that swells once (C3 + C4); no pulses
@@ -8135,6 +8155,7 @@ function paint(quiet) {
   if (elPhone) elPhone.classList.toggle('bar-top', !!sc.querySelector('.subj-row'));   // 3.131.0 the subject bar is pinned at the top: no fade over it
   if (elPhone) elPhone.classList.toggle('wide', !!sc.querySelector('.page.qz') && wideNow());   // 3.58.0 a lying tablet: a set or a paper across the screen
   hiNums(sc);
+  if (AWAKE && (!sc.querySelector('.gm-pad') || !user || !user.settings.sound)) padAwake(false);   // 3.277.0 the keypad gone: its sound sleeps
   qFit(sc);
   if (quiet) sc.scrollTop = keep; else if (e.scroll) sc.scrollTop = e.scroll;
   paintNav(e.s);
@@ -12032,11 +12053,15 @@ function gKey(c) {
    is drawn anew, nothing flies: the box just takes the digit, as Brilliant's. The whole question is drawn again only when
    Check turns ready or not (the first digit in, the last one out). */
 function gTypeInPlace(it, v) {
-  var el = elScreens.querySelector('.gm-num .gm-field .gm-box .gm-val'), f = el && el.closest('.gm-field');
-  if (!el || qStage(it) !== 'ask' || !it.typed || !v || it.was) return false;
-  it.typed = v;
+  var el = elScreens.querySelector('.gm-num .gm-field .gm-box .gm-val'), f = el && el.closest('.gm-field'),
+    ck = elScreens.querySelector('.q-dock .btn-check[data-act=check]'), was, now;
+  if (!el || !ck || qStage(it) !== 'ask' || it.was) return false;
+  /* 3.277.0 (the owner: a fast press, a fast answer) the first digit and the last Delete too: the page is no longer drawn anew,
+     Check alone turns ready (and rises) or not, in place */
+  was = gReady(it); it.typed = v; now = gReady(it);
   el.textContent = String(v).replace('-', '\u2212');
-  f.setAttribute('aria-label', 'Your answer: ' + v);
+  f.setAttribute('aria-label', v ? 'Your answer: ' + v : 'Type the answer');
+  if (now !== was) { ck.disabled = !now; ck.classList.remove('rise'); if (now) { void ck.offsetWidth; ck.classList.add('rise'); } }
   return true;
 }
 /* the keys of a computer type the number too (Enter checks it) */
