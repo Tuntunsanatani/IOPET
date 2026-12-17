@@ -494,6 +494,16 @@ try {
         if (!coin || /hiss\(|5340/.test(coin)) e.push('the XP coin has no noise and no metal ring (3.264.19, the owner)');
         return e;
       } }
+    ,{ what: 'A Venn of three in red, green and blue light on a black card (row 33)', since: '3.266.0', status: 'FINAL, the owner, 17 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ['.fv3-card{fill:#0B0B0C}.fv3-light{isolation:isolate}.fv3-c{mix-blend-mode:screen;stroke-width:1;stroke-opacity:.55;vector-effect:non-scaling-stroke}',
+                            '.fv3-c0{fill:#F0525C;stroke:#FF9AA0}.fv3-c1{fill:#3FD08A;stroke:#93EDC0}.fv3-c2{fill:#4A7BFF;stroke:#9DB6FF}',
+                            '.fig .fv3-l0{fill:#FF9AA0}.fig .fv3-l1{fill:#93EDC0}.fig .fv3-l2{fill:#9DB6FF}',
+                            '.fig .fv3-n{font-weight:700}.fig .fv3-n0{fill:#7A1219}.fig .fv3-n1{fill:#0B5A34}.fig .fv3-n2{fill:#12307A}.fig .fv3-n3{fill:#6B5208}.fig .fv3-n4{fill:#0A5A66}.fig .fv3-n5{fill:#6E1563}.fig .fv3-n6{fill:#4A4A5A}',
+                            'return figSvg(240, 186, \'<rect width="240" height="186" rx="16" class="fv3-card"/>'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
   ];
   // 3.152.0 (the owner, 7 Dec 2026), every course: the page never moves when Check is pressed or Try again goes; the question from the top, the answers at the bottom
   { const P = '.phone:not(.wide) .page.practice.qz:not(.paper)';
