@@ -91,7 +91,7 @@
   --line:#2C2C2C;--outline:#6B6B6B;--ok-tint:rgba(47,211,154,.10);--field-bad:#C8574F;--bad-tint:rgba(255,69,58,.06);--line-2:#3D3D3D;--lip:transparent;--fill:rgba(255,255,255,.06);--dot-ring:rgba(255,255,255,.05);--fill-2:rgba(255,255,255,.11);--ink-skip:rgba(242,242,242,.75);   /* 3.33.3 Skip's word: the ink at 75 % (§0) */
   --ink:#F2F2F2;--ink2:#B4B4B4;--ink3:#8F8F8F;--ink-deco:#5C5C5C;--ink-off:#3C3C3C;--ink-x:#5C5C5C;   /* 14.9, 8.0 and 5.2:1 on a card; ink3 never on surface-3 (4.0:1): words on that grey block are --ink-off (4.9:1) */
   --fv3-n0:#7A1219;--fv3-n1:#0B5A34;--fv3-n2:#12307A;--fv3-n3:#6B5208;--fv3-n4:#0A5A66;--fv3-n5:#6E1563;--fv3-n6:#4A4A5A;   /* 3.266.0 (the owner) a Venn's numbers, each a dark shade of its part (§0 row 33) */
-  --gv-l0:#EE3B45;--gv-l1:#4CB85A;--gv-l2:#3F63D8;--gv-l3:#F5D547;--gv-l4:#3FC4E0;--gv-l5:#C452C0;--gv-l6:#FFFFFF;--gv-h0:#F0535B;--gv-h1:#61C16E;--gv-h2:#5676DD;--gv-h3:#F6DA5D;--gv-h4:#56CBE4;--gv-h5:#CB67C8;--gv-h6:#FFFFFF;--gv-d0:#5C3339;--gv-d1:#35513E;--gv-d2:#323C5C;--gv-d3:#5E5839;--gv-d4:#32545E;--gv-d5:#523856;--gv-d6:#606265;--gv-c1:#33353A;--gv-c2:#2A2C30;   /* 3.267.0 (the owner: "premium, not a cheap AI look") the Venn training: each part's light (red + green yellow, green + blue cyan, blue + red magenta, all three white), its brighter heart, the same dim before a tap, and the card's soft black */
+  --gv-l0:#EE3B45;--gv-l1:#4CB85A;--gv-l2:#3F63D8;--gv-l3:#F5D547;--gv-l4:#3FC4E0;--gv-l5:#C452C0;--gv-l6:#FFFFFF;--gv-h0:#F0535B;--gv-h1:#61C16E;--gv-h2:#5676DD;--gv-h3:#F6DA5D;--gv-h4:#56CBE4;--gv-h5:#CB67C8;--gv-h6:#FFFFFF;--gv-d0:#5C3339;--gv-d1:#35513E;--gv-d2:#323C5C;--gv-d3:#5E5839;--gv-d4:#32545E;--gv-d5:#523856;--gv-d6:#606265;--gv-c1:#33353A;--gv-c2:#2A2C30;--gv-tx:#000000;   /* 3.267.0 (the owner: "premium, not a cheap AI look") the Venn training: each part's light (red + green yellow, green + blue cyan, blue + red magenta, all three white), its brighter heart, the same dim before a tap, and the card's soft black */
   --kp-pad:#1E1E1E;--kp-key:#2E2E2E;--kp-lip:#121212;--kp-key2:#3A3A3A;--kp-key2-lip:#1A1A1A;--kp-blue:#F2F2F2;--kp-bkey:#E8E8E8;--kp-bkey-lip:#B0B0B0;--kp-line:rgba(255,255,255,.08);--kp-on:#141414;--r-key:4px;--t-key:60ms;--r-box:4px;--r-ans:10px;--fs-box:18px;   /* 3.263.0 (the owner, 15 Dec 2026) the keypad, as Brilliant's: a blue-grey panel, keys with a lip */
   --mark-off:#707070;               /* a mark that is not text and is off: chart bars of other days, the off switch, an empty ring (3.4:1) */
   --cream:var(--ink);--cream60:var(--ink2);--cream40:var(--ink3);--border:var(--line);
@@ -1263,9 +1263,9 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .fig .fv3-n{font-weight:700}.fig .fv3-n0{fill:var(--fv3-n0)}.fig .fv3-n1{fill:var(--fv3-n1)}.fig .fv3-n2{fill:var(--fv3-n2)}.fig .fv3-n3{fill:var(--fv3-n3)}.fig .fv3-n4{fill:var(--fv3-n4)}.fig .fv3-n5{fill:var(--fv3-n5)}.fig .fv3-n6{fill:var(--fv3-n6)}   /* each number a dark shade of its part: R, G, B, R+G, G+B, B+R, all three */
 .gm-vn{display:flex;justify-content:center}.gv-svg{display:block;width:100%;max-width:420px;height:auto;overflow:visible;-webkit-tap-highlight-color:transparent}   /* 3.267.0 (the owner, 17 Dec 2026) the Venn training: tap the parts that are the answer; each lights up in its own light, with a soft glow */
 .gv-c1{stop-color:var(--gv-c1)}.gv-c2{stop-color:var(--gv-c2)}.gv-hl{fill:none;stroke:var(--right);stroke-opacity:0;stroke-width:1.5;vector-effect:non-scaling-stroke}
-.gv-won .gv-hl{stroke-opacity:.9;transition:stroke var(--t-dot) var(--ease-std)}.gv-wg{fill:none;stroke:var(--right);stroke-width:6;opacity:0}.gv-won .gv-wg{opacity:.28}
+.gv-hl{transition:stroke-opacity var(--t-dot) var(--ease-std)}.gv-won .gv-hl{stroke-opacity:.9}
 .gv-d{pointer-events:none}.gv-d0{fill:var(--gv-d0)}.gv-d1{fill:var(--gv-d1)}.gv-d2{fill:var(--gv-d2)}.gv-d3{fill:var(--gv-d3)}.gv-d4{fill:var(--gv-d4)}.gv-d5{fill:var(--gv-d5)}.gv-d6{fill:var(--gv-d6)}
-.gv-r,.gv-b{opacity:0;transition:opacity var(--t-dot) var(--ease-std)}.gv-r{cursor:pointer}.gv-r.on,.gv-b.on{opacity:1}.gm-vn.over .gv-r,.fig .gv-r{cursor:default}.gv-bl{pointer-events:none;opacity:.3}
+.gv-r,.gv-b{opacity:0;transition:opacity var(--t-dot) var(--ease-std)}.gv-r{cursor:pointer}.gv-r.on,.gv-b.on{opacity:1}.gm-vn.over .gv-r,.fig .gv-r{cursor:default}.gv-in{fill:var(--gv-tx);font-weight:600}
 .gv-s0a{stop-color:var(--gv-h0)}.gv-s1a{stop-color:var(--gv-h1)}.gv-s2a{stop-color:var(--gv-h2)}.gv-s3a{stop-color:var(--gv-h3)}.gv-s4a{stop-color:var(--gv-h4)}.gv-s5a{stop-color:var(--gv-h5)}.gv-s6a{stop-color:var(--gv-h6)}
 .gv-s0b{stop-color:var(--gv-l0)}.gv-s1b{stop-color:var(--gv-l1)}.gv-s2b{stop-color:var(--gv-l2)}.gv-s3b{stop-color:var(--gv-l3)}.gv-s4b{stop-color:var(--gv-l4)}.gv-s5b{stop-color:var(--gv-l5)}.gv-s6b{stop-color:var(--gv-l6)}
 .gv-l{font-family:var(--font-body);font-weight:500;letter-spacing:.02em;pointer-events:none;opacity:.85}.gv-l0,.fig .gv-l0{fill:var(--gv-h0)}.gv-l1,.fig .gv-l1{fill:var(--gv-h1)}.gv-l2,.fig .gv-l2{fill:var(--gv-h2)}.fig .gv-l{font-family:var(--font-body);font-weight:500}
@@ -6330,7 +6330,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.272.0',
+  VERSION: '3.273.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -7485,8 +7485,8 @@ function sfx(kind) {
       tone(3200, 0, 0.012, 0.03, 'square', 0.001); tone(1600, 0, 0.018, 0.04, 'triangle', 0.001);
     }
     else if (kind === 'key') {                     // 3.264.12 (the owner: "a high-quality mechanical keyboard, louder"): the switch's sharp click,
-      tone(1400, 0, 0.035, 0.2, 'sine', 0.002);   // 3.272.0 louder (the owner); 3.271.0 (the owner: "a zing like a cracked drum; make it pure") no noise: a clean tick
-      thock(210, 120, 0.004, 0.045, 0.32);   /* 3.264.13 (the owner) a little less bass */    // (peaks just under full scale, measured)
+      tone(1400, 0, 0.035, 0.3, 'sine', 0.002);   // 3.272.0 louder (the owner); 3.271.0 (the owner: "a zing like a cracked drum; make it pure") no noise: a clean tick
+      thock(210, 120, 0.004, 0.045, 0.45);   /* 3.264.13 (the owner) a little less bass */    // (peaks just under full scale, measured)
     }
     else if (kind === 'shown') {                   // 3.262.0 (the owner's pick A) an answer the app shows by itself turns green: two soft bells (C6 E6)
       tone(1047, 0, 0.32, 0.07); tone(2094, 0, 0.18, 0.012); tone(1319, 0.09, 0.38, 0.07); tone(2638, 0.09, 0.2, 0.012);
@@ -10244,7 +10244,7 @@ function vnName(lab, k) {
 /* the figure itself, one builder for the training and for a question's [[venn3]] (3.267.0): the card, the seven parts each in its
    own light (dim under them until lit), a soft glow of the lit ones, hairline circles, the names; on(k) lights part k, live(k)
    makes it a button, nums (a question's) writes a number in each part */
-function vnBody(lab, on, live, nums, box, fs) {   /* box: the card [x, y, w, h] around the circles; fs: the names' size */
+function vnBody(lab, on, live, nums, box, fs, inside) {   /* box: the card [x, y, w, h] around the circles; fs: the names' size */
   /* 3.273.0 (the owner, 17 Dec 2026): a space-grey card with a soft grey shadow, its edge its own colour; the circles without lines,
      each lit part casting a soft shadow of its own colour; a white middle that reads against the grey */
   var h, k, X = box[0], Y = box[1], W = box[2], H = box[3];
@@ -10258,17 +10258,17 @@ function vnBody(lab, on, live, nums, box, fs) {   /* box: the card [x, y, w, h] 
   h = '<defs>' + [0, 1, 2].map(function (c) { return '<clipPath id="gvc' + c + '">' + circ(c, '') + '</clipPath>'; }).join('') +
     '<radialGradient id="gvcg" cx="50%" cy="40%" r="75%"><stop offset="0" class="gv-c1"/><stop offset="1" class="gv-c2"/></radialGradient>' +
     '<filter id="gvsf" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
-    '<filter id="gvbf" x="-20%" y="-20%" width="140%" height="150%"><feOffset dy="2.5"/><feGaussianBlur stdDeviation="2.5"/></filter>';
+    '<filter id="gvps" x="-15%" y="-15%" width="130%" height="135%"><feGaussianBlur in="SourceGraphic" stdDeviation="1.1"/><feOffset dy="1.4"/><feColorMatrix type="matrix" values=".5 0 0 0 0 0 .5 0 0 0 0 0 .5 0 0 0 0 0 .8 0"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
   for (k = 0; k < 7; k++) h += '<radialGradient id="gvg' + k + '" gradientUnits="userSpaceOnUse" cx="' + VN_IN[k][0] + '" cy="' + (VN_IN[k][1] - 14) + '" r="' + (k < 3 ? 90 : 56) + '"><stop offset="0" class="gv-s' + k + 'a"/><stop offset="1" class="gv-s' + k + 'b"/></radialGradient>';
   h += '</defs><rect x="' + X + '" y="' + Y + '" width="' + W + '" height="' + H + '" rx="10" fill="url(#gvcg)" class="gv-card" filter="url(#gvsf)"/>' +
     '<rect x="' + (X + 0.75) + '" y="' + (Y + 0.75) + '" width="' + (W - 1.5) + '" height="' + (H - 1.5) + '" rx="9.25" class="gv-hl"/>' +
     layer(function (k) { return ' class="gv-d gv-d' + k + '"'; }) +
-    '<g class="gv-bl" filter="url(#gvbf)">' + layer(function (k) { return ' class="gv-b' + (on(k) ? ' on' : '') + '" fill="url(#gvg' + k + ')"'; }) + '</g>' +
     layer(function (k) {
-      return ' class="gv-r' + (on(k) ? ' on' : '') + '" fill="url(#gvg' + k + ')"' + (live(k) ? ' data-act="vr" data-r="' + k + '" role="button" aria-pressed="' + (on(k) ? 'true' : 'false') + '"' : '') + ' aria-label="' + esc(vnName(lab, k)) + '"';
+      return ' class="gv-r' + (on(k) ? ' on' : '') + '" fill="url(#gvg' + k + ')" filter="url(#gvps)"' + (live(k) ? ' data-act="vr" data-r="' + k + '" role="button" aria-pressed="' + (on(k) ? 'true' : 'false') + '"' : '') + ' aria-label="' + esc(vnName(lab, k)) + '"';
     });
   if (nums) for (k = 0; k < 7; k++) h += figNum(nums[k], VN_IN[k][0], VN_IN[k][1], 13).replace('<text ', nums[k] === '?' ? '<text ' : '<text class="fv3-n fv3-n' + k + '" ');
-  /* the names in the card's corners, larger to read */
+  /* the names in the card's corners, larger to read; in the Training each in its own circle (the owner, 17 Dec 2026) */
+  if (inside) return h + [[74, 60], [166, 60], [120, 136]].map(function (q, k) { return '<text x="' + q[0] + '" y="' + q[1] + '" dy=".35em" text-anchor="middle" font-size="' + fs + '" class="gv-l gv-in">' + esc(lab[k]) + '</text>'; }).join('');
   return h + '<text x="' + (X + 30) + '" y="' + (Y + 20) + '" dy=".35em" text-anchor="middle" font-size="' + fs + '" class="gv-l gv-l0">' + esc(lab[0]) + '</text>' +
     '<text x="' + (X + W - 30) + '" y="' + (Y + 20) + '" dy=".35em" text-anchor="middle" font-size="' + fs + '" class="gv-l gv-l1">' + esc(lab[1]) + '</text>' +
     '<text x="' + (X + W - 30) + '" y="' + (Y + H - 18) + '" dy=".35em" text-anchor="middle" font-size="' + fs + '" class="gv-l gv-l2">' + esc(lab[2]) + '</text>';
@@ -10277,7 +10277,7 @@ function vnHtml(it, stage, fresh) {
   var g = it.g, ask = stage === 'ask' || stage === 'ask2', latest = it.retry ? it.pick2 : it.pick, ok = !ask && latest === it.q.a,
     won = !it.demo && (ok || (!ask && it.fixed));
   return '<div class="gm gm-vn' + (ask ? '' : ' over') + '"><svg class="gv-svg' + (won ? ' gv-won' : '') + '" viewBox="0 4 240 176" width="240" height="176">' +
-    vnBody(g.lab, function (k) { return !!it.on[k]; }, function (k) { return ask && !it.lockR[k]; }, null, [0, 4, 240, 168], 14) + '</svg></div>';
+    vnBody(g.lab, function (k) { return !!it.on[k]; }, function (k) { return ask && !it.lockR[k]; }, null, [0, 4, 240, 168], 13, true) + '</svg></div>';
 }
 ACTIONS.vr = function (el) {
   var it = gIt(), k = +el.getAttribute('data-r');
