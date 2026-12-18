@@ -1635,8 +1635,8 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz .q-dock .q-skip{border:var(--bw-edge) solid var(--edge);color:var(--ink-skip);font-weight:var(--fw-btn);box-shadow:0 2px 0 var(--edge),var(--edge-in)}   /* Skip: a quiet panel with a lip; 3.33.1/3.33.3 its word the ink at 75 % (--ink-skip), fainter than Check's (the owner, §0) */
 .qz .q-dock .q-skip:active,.qz .q-dock .q-skip.prs{transform:translateY(2px);box-shadow:var(--edge-in)}
 .qz .q-dock .btn-check:not([disabled]){background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}   /* Check: neutral ink, not the flame */
-.qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{transform:translateY(4px);box-shadow:0 0 0 var(--neutral-lip)}
-.btn.btn-check.sink.sink,.qz .q-dock .btn.btn-check.sink:not([disabled]){transform:translateY(4px);background:var(--off);background-image:none;color:var(--ink3);box-shadow:inset 0 0 0 2px var(--neutral);text-shadow:none;transition:none}.btn.btn-check.sink.sink,.qz .q-dock .btn.btn-check.sink:not([disabled]){color:transparent;position:relative}.btn-check.sink:after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink3);border-top-color:var(--neutral);animation:spin var(--t-spin) linear infinite}   /* 3.282.0 (the owner's pick A, 18 Dec 2026) while Check waits its 100 ms, a small ring turns in it (the words step aside); Continue does not wait */
+.qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{transform:none;box-shadow:0 4px 0 var(--neutral-lip)}   /* 3.283.0 (the owner, Brilliant's Submit frame by frame) a finger on Check does not move it: it stays up until the finger lifts */
+.btn.btn-check.sink.sink,.qz .q-dock .btn.btn-check.sink:not([disabled]){transform:translateY(4px);background:var(--off);background-image:none;color:var(--ink3);box-shadow:0 0 0 var(--neutral-lip);text-shadow:none;transition:none;animation:ck-sink var(--t-press-dn) var(--ease-std)}@keyframes ck-sink{from{transform:none;box-shadow:0 4px 0 var(--neutral-lip)}}   /* 3.283.0 (the owner, Brilliant's Submit, 30 fps): the finger lifts, and in that frame the face turns grey with the ring in place of its word; its lip, still light, is greyed only as the face slides down onto it (90 ms); then flat, no line */.btn.btn-check.sink.sink,.qz .q-dock .btn.btn-check.sink:not([disabled]){color:transparent;position:relative}.btn-check.sink:after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink3);border-top-color:var(--neutral);animation:spin var(--t-spin) linear infinite}   /* 3.282.0 (the owner's pick A, 18 Dec 2026) while Check waits its 100 ms, a small ring turns in it (the words step aside); Continue does not wait */
 .sinking>.btn:not(.sink){opacity:.35;pointer-events:none;transition:opacity var(--t-press) var(--ease-std)}   /* 3.280.0 (the owner's pick S3, on Brilliant's Submit): a pressed Check stays down, only its edge left, and the button beside it steps back, until its answer comes */
 .btn-check.rise{animation:q-on var(--t-snap) linear var(--q-ready) backwards,q-up var(--t-rise) var(--ease-swift) calc(var(--q-ready) + var(--q-flat)) backwards}   /* 3.280.0 (the owner's pick R3 of three prototypes, 18 Dec 2026, on Brilliant's Submit): its colour comes at once, it lies flat 220 ms, then rises in 260 ms */   /* 3.246.0 (the owner, 14 Dec 2026, measured on Brilliant's Submit, 30 fps): the colour turns at once, then the button rises from where it lay, 4 px, in 120 ms, fast at first and settling; its lip shows as it rises */   /* 3.237.0 (the owner, every Check in the app): ready after a short wait, softly, so it does not jump at the student */
 .btn-check.fall{animation:q-fall var(--t-press) var(--ease-std) backwards}
@@ -2306,7 +2306,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-bar .trm-skip:active,.trm-bar .trm-skip.prs{transform:translateY(2px);box-shadow:var(--edge-in)}
 .trm-bar .btn-check{flex:1;min-width:0;margin:0 !important}
 .trm-bar .btn-check:not([disabled]){background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}
-.trm-bar .btn-check:not([disabled]):active,.trm-bar .btn-check.prs{transform:translateY(4px);box-shadow:0 0 0 var(--neutral-lip)}
+.trm-bar .btn-check:not([disabled]):active,.trm-bar .btn-check.prs{transform:none;box-shadow:0 4px 0 var(--neutral-lip)}   /* 3.283.0 as every Check: still under the finger */
 .tr-end{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:32px}
 .tr-medal{position:relative;width:96px;height:96px;border-radius:var(--r-pill);background:var(--right);display:flex;align-items:center;justify-content:center;color:var(--on-right);animation:tr-pop var(--t-xp) var(--ease-win) both}
 .tr-medal .li{width:48px;height:48px;stroke-width:3}
@@ -6332,7 +6332,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.282.1',
+  VERSION: '3.283.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6789,7 +6789,7 @@ function pressDown(ev) {
   padT = 0;   // 3.276.0 a touch off the keys: its own click is its own, never taken for a key's
   if (pressEl) pressEl.classList.remove('prs');
   pressEl = b && !b.disabled && !b.classList.contains('au-go') && !calmMotion() ? b : null; pressT0 = Date.now();
-  if (pressEl) pressEl.classList.add('prs');
+  if (pressEl && !pressEl.classList.contains('btn-check')) pressEl.classList.add('prs');   // 3.283.0 Check does not move under the finger (Brilliant's Submit)
 }
 function pressOff() { if (pressEl) { var b = pressEl; setTimeout(function () { if (pressEl !== b) b.classList.remove('prs'); else if (Date.now() - pressT0 > 400) { b.classList.remove('prs'); pressEl = null; } }, 420); } }
 var pressPass = null, padT = 0, sinkOn = false, CHECK_SINK = 100;   // 3.280.0 a pressed Check stays down (the owner's pick S3); 3.282.0 (pick A) for 100 ms, a spinner in it, then its answer
@@ -6833,7 +6833,7 @@ function keyNow(b) {
    down it turns to its edge alone and the button beside it steps back; CHECK_SINK later its work starts (the answer's sheet takes its
    place). Motion off: it works at once, as every button (pressClick is not reached) */
 function checkSink(b, w) {
-  sinkOn = true; b.classList.add('prs');
+  sinkOn = true;
   setTimeout(function () {
     if (b.disabled || !b.isConnected) { sinkOn = false; b.classList.remove('prs'); return; }
     b.classList.add('sink'); if (b.parentNode) b.parentNode.classList.add('sinking');
@@ -6853,7 +6853,7 @@ function pressClick(ev) {                                             // (captur
   pressEl = null; w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;   // 3.252.0 (the owner's pick of four prototypes): fully down, then 70 ms, then its work
   ev.stopPropagation(); ev.preventDefault();
   if (b.closest('.gm-pad')) { keyNow(b); return; }   // 3.263.2 (the owner, Brilliant): a key types the moment it is touched
-  if (b.classList.contains('btn-check')) { checkSink(b, w); return; }   // 3.282.0 (the owner's pick A) Continue goes on at once again: only Check waits, 100 ms
+  if (b.classList.contains('btn-check')) { checkSink(b, 0); return; }   // 3.283.0 it turns the moment the finger lifts   // 3.282.0 (the owner's pick A) Continue goes on at once again: only Check waits, 100 ms
   b.classList.add('prs');
   setTimeout(function () { b.classList.remove('prs'); if (b.disabled || !b.isConnected) return; pressPass = b; b.click(); pressPass = null; }, w);
 }
