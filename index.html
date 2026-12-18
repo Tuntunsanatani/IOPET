@@ -1742,6 +1742,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .btn,.au-go{font-size:var(--fs-in)}
 .btn.btn.btn-neutral,.btn.btn.qr-go.ok,.btn.btn.qr-go.plain{text-shadow:var(--word-shadow)}
 .btn.btn.btn-primary,.btn.btn.btn-neutral,.btn.btn.qr-go.ok,.btn.btn.qr-go.plain,.au-go.au-go.on,.pack-hero-price.pack-hero-price,.qz .q-dock .btn.btn-check:not([disabled]){background-image:var(--btn-light)}
+.qz .q-dock .q-ghost .btn.btn.btn,.btn.btn.btn.btn[disabled]{background-image:none}   /* 3.283.1 (the owner, 18 Dec 2026) the light from above only on a button that can be pressed: a grey (silent) Check, waiting or stepped back, is flat
 .qz .btn-check[disabled],.btn.btn.btn[disabled],.btn.btn.btn[aria-disabled="true"],.au-go.au-go:not(.on){text-shadow:none;background-image:none}
 /* 3.174.0 (the owner, 9 Dec 2026, Brilliant's panels beside ours, measured): depth by shades of one colour. In the dark the page stays #141414 while the panels, the subjects' bar and the bottom bar stand a step lighter (#1C1C1C) with #333 edges; a done or chosen panel, the chosen subject and the head's glow share the colour's deepest shade (#2A1A02); in the light a clear tint (#FEF6EB); Skip keeps its plain white (no light from above) */
 .subj-row.subj-row{background:var(--nav)}.subj:not(.on) .subj-ico{background:var(--pn);border-color:var(--pn-line)}
@@ -6332,7 +6333,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.283.0',
+  VERSION: '3.283.1',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
