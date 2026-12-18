@@ -454,9 +454,9 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: 'Training\'s motion, calm and in hand; Check comes ready softly everywhere (row 29)', since: '3.228.0-3.237.0', status: 'FINAL, the owner, 14 Dec 2026',
+    ,{ what: 'Training\'s motion, calm and in hand; Check comes ready softly everywhere (row 29)', since: '3.228.0-3.237.0, rise 3.280.0', status: 'FINAL, the owner, 14 Dec 2026; the rise the owner\'s pick R3, 18 Dec 2026',
       test: () => { const e = [];
-        for (const line of ['var LIFT_PX = 16, LIFT_MS = 560;', "if (mid) { start(); d.t0 = Date.now();", '.btn-check.rise{animation:q-on var(--t-snap) linear var(--q-ready) backwards,q-up var(--t-press) var(--ease-swift) var(--q-ready) backwards}', '@keyframes q-up{from{box-shadow:0 0 0 transparent;transform:translateY(4px)}}', '.btn-check[disabled],.btn-check[disabled]:active{transform:translateY(4px)}', '--q-ready:100ms;',
+        for (const line of ['var LIFT_PX = 16, LIFT_MS = 560;', "if (mid) { start(); d.t0 = Date.now();", '.btn-check.rise{animation:q-on var(--t-snap) linear var(--q-ready) backwards,q-up var(--t-rise) var(--ease-swift) calc(var(--q-ready) + var(--q-flat)) backwards}', '--q-flat:220ms;--t-rise:260ms;', '@keyframes q-up{from{box-shadow:0 0 0 transparent;transform:translateY(4px)}}', '.btn-check[disabled],.btn-check[disabled]:active{transform:translateY(4px)}', '--q-ready:100ms;',
                             '.trm-el.turn svg{animation:trm-turn var(--t-fade) var(--ease-std)}', '@keyframes trm-fin{from{fill-opacity:0}}', "chk.classList.add(chk.disabled ? 'fall' : 'rise')", 'function flyHome(p, a) {', 'function settle(p, a) {', "'qr-why hint tr-replay'", 't = setTimeout(take, 160);'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
@@ -469,11 +469,11 @@ try {
         if (/[}\n]\.spin\{/.test(html) || /classList\.add\('spin'\)/.test(html)) e.push('the replay tap must not wear the busy spinner (3.259.0, FINAL)');
         return e;
       } }
-    ,{ what: 'A button presses as a real one, everywhere (row 31)', since: '3.248.0-3.253.0', status: 'FINAL, the owner, 14 Dec 2026',
+    ,{ what: 'A button presses as a real one, everywhere (row 31)', since: '3.248.0-3.253.0, Check 3.280.0', status: 'FINAL, the owner, 14 Dec 2026; Check\'s sink the owner\'s pick S3, 18 Dec 2026',
       test: () => { const e = [];
         for (const line of ['--t-press-dn:90ms;', '.btn:not([disabled]):active,.btn.prs{transition-duration:var(--t-press-dn)}', 'var PRESS_DN = 90, PRESS_WAIT = 70, pressEl = null, pressT0 = 0;',
                             "ev.target.closest('.btn') : null;", "elPhone.addEventListener('pointerdown', pressDown, true);", "elPhone.addEventListener('click', pressClick, true);",
-                            'w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;',
+                            'w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;', 'var pressPass = null, padT = 0, sinkOn = false, CHECK_SINK = 300;', "if (b.classList.contains('btn-check')) { checkSink(b, w); return; }", 'function checkSink(b, w) {', '.sinking>.btn:not(.sink){opacity:.35;pointer-events:none;',
                             '.btn-primary:active,.btn-primary.prs{transform:translateY(4px);box-shadow:0 0 0 var(--purple-dark)}',
                             '.qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{transform:translateY(4px);box-shadow:0 0 0 var(--neutral-lip)}',
                             '.qr-go.ok:active,.qr-go.ok.prs{transform:translateY(4px);box-shadow:0 0 0 var(--good-lip)}',
