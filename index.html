@@ -1265,7 +1265,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .gv-c1{stop-color:var(--gv-c1)}.gv-c2{stop-color:var(--gv-c2)}.gv-hl{fill:none;stroke:var(--right);stroke-opacity:0;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .gv-hl{transition:stroke-opacity var(--t-dot) var(--ease-std)}.gv-won .gv-hl{stroke-opacity:.9}
 .gv-d{pointer-events:none}.gv-d0{fill:var(--gv-d0)}.gv-d1{fill:var(--gv-d1)}.gv-d2{fill:var(--gv-d2)}.gv-d3{fill:var(--gv-d3)}.gv-d4{fill:var(--gv-d4)}.gv-d5{fill:var(--gv-d5)}.gv-d6{fill:var(--gv-d6)}
-.gv-r,.gv-b{opacity:0;transition:opacity var(--t-dot) var(--ease-std)}.gv-r{cursor:pointer}.gv-r.on,.gv-b.on{opacity:1}.gm-vn.over .gv-r,.fig .gv-r{cursor:default}.gv-t{pointer-events:none;opacity:0;transition:opacity var(--t-dot) var(--ease-std)}.gv-t.on{opacity:.5}.gv-t0{fill:var(--gv-l0)}.gv-t1{fill:var(--gv-l1)}.gv-t2{fill:var(--gv-l2)}.gv-in{fill:var(--gv-tl);font-weight:600;transition:fill var(--t-dot) var(--ease-std)}.gv-in.on{fill:var(--gv-tx)}   /* 3.273.0 (the owner's pick) a name light on its dim circle, black once its part is lit */
+.gv-r,.gv-b,.gv-sh{opacity:0;transition:opacity var(--t-dot) var(--ease-std)}.gv-sh{fill:var(--gv-tx);pointer-events:none}.gv-sh.on{opacity:1}.gv-d.lit,.gv-t.lit.lit{opacity:0;transition:opacity 0s var(--t-dot)}   /* 3.281.0 a lit part has nothing dark under it (its dim shape and tints leave once its light is up), so its edges stay clean */.gv-r{cursor:pointer}.gv-r.on,.gv-b.on{opacity:1}.gm-vn.over .gv-r,.fig .gv-r{cursor:default}.gv-t{pointer-events:none;opacity:0;transition:opacity var(--t-dot) var(--ease-std)}.gv-t.on{opacity:.5}.gv-t0{fill:var(--gv-l0)}.gv-t1{fill:var(--gv-l1)}.gv-t2{fill:var(--gv-l2)}.gv-in{fill:var(--gv-tl);font-weight:600;transition:fill var(--t-dot) var(--ease-std)}.gv-in.on{fill:var(--gv-tx)}   /* 3.273.0 (the owner's pick) a name light on its dim circle, black once its part is lit */
 .gv-s0a{stop-color:var(--gv-h0)}.gv-s1a{stop-color:var(--gv-h1)}.gv-s2a{stop-color:var(--gv-h2)}.gv-s3a{stop-color:var(--gv-h3)}.gv-s4a{stop-color:var(--gv-h4)}.gv-s5a{stop-color:var(--gv-h5)}.gv-s6a{stop-color:var(--gv-h6)}
 .gv-s0b{stop-color:var(--gv-l0)}.gv-s1b{stop-color:var(--gv-l1)}.gv-s2b{stop-color:var(--gv-l2)}.gv-s3b{stop-color:var(--gv-l3)}.gv-s4b{stop-color:var(--gv-l4)}.gv-s5b{stop-color:var(--gv-l5)}.gv-s6b{stop-color:var(--gv-l6)}
 .gv-l{font-family:var(--font-body);font-weight:500;letter-spacing:.02em;pointer-events:none;opacity:.85}.gv-l0,.fig .gv-l0{fill:var(--gv-h0)}.gv-l1,.fig .gv-l1{fill:var(--gv-h1)}.gv-l2,.fig .gv-l2{fill:var(--gv-h2)}.fig .gv-l{font-family:var(--font-body);font-weight:500}
@@ -1636,7 +1636,8 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz .q-dock .q-skip:active,.qz .q-dock .q-skip.prs{transform:translateY(2px);box-shadow:var(--edge-in)}
 .qz .q-dock .btn-check:not([disabled]){background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}   /* Check: neutral ink, not the flame */
 .qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{transform:translateY(4px);box-shadow:0 0 0 var(--neutral-lip)}
-.btn.btn-check.sink.sink,.qz .q-dock .btn.btn-check.sink:not([disabled]){transform:translateY(4px);background:var(--off);background-image:none;color:var(--ink3);box-shadow:inset 0 0 0 2px var(--neutral);text-shadow:none;transition:none}.sinking>.btn:not(.sink){opacity:.35;pointer-events:none;transition:opacity var(--t-press) var(--ease-std)}   /* 3.280.0 (the owner's pick S3, on Brilliant's Submit): a pressed Check stays down, only its edge left, and the button beside it steps back, until its answer comes */
+.btn.btn-check.sink.sink,.qz .q-dock .btn.btn-check.sink:not([disabled]){transform:translateY(4px);background:var(--off);background-image:none;color:var(--ink3);box-shadow:inset 0 0 0 2px var(--neutral);text-shadow:none;transition:none}.btn.qr-go.sink.sink,.qz .btn.qr-go.ok.sink{transform:translateY(4px);background:var(--off);background-image:none;color:var(--ink3);box-shadow:inset 0 0 0 2px var(--neutral);text-shadow:none;transition:none}.qz .btn.qr-go.ok.sink,.btn.qr-go.ok.sink.sink{color:var(--right);box-shadow:inset 0 0 0 2px var(--right)}   /* 3.281.0 (the owner) Continue sinks as Check: its edge alone, in its own colour */
+.sinking>.btn:not(.sink){opacity:.35;pointer-events:none;transition:opacity var(--t-press) var(--ease-std)}   /* 3.280.0 (the owner's pick S3, on Brilliant's Submit): a pressed Check stays down, only its edge left, and the button beside it steps back, until its answer comes */
 .btn-check.rise{animation:q-on var(--t-snap) linear var(--q-ready) backwards,q-up var(--t-rise) var(--ease-swift) calc(var(--q-ready) + var(--q-flat)) backwards}   /* 3.280.0 (the owner's pick R3 of three prototypes, 18 Dec 2026, on Brilliant's Submit): its colour comes at once, it lies flat 220 ms, then rises in 260 ms */   /* 3.246.0 (the owner, 14 Dec 2026, measured on Brilliant's Submit, 30 fps): the colour turns at once, then the button rises from where it lay, 4 px, in 120 ms, fast at first and settling; its lip shows as it rises */   /* 3.237.0 (the owner, every Check in the app): ready after a short wait, softly, so it does not jump at the student */
 .btn-check.fall{animation:q-fall var(--t-press) var(--ease-std) backwards}
 @keyframes q-fall{0%{background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip);transform:none}99%{background:var(--neutral);color:var(--on-neutral);box-shadow:0 0 0 var(--neutral-lip);transform:translateY(4px)}}   /* 3.246.0 the way back: it sinks into its place, then turns grey */   /* 3.239.0 from Check's own charcoal (it began from the flame) */
@@ -6331,7 +6332,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.280.0',
+  VERSION: '3.281.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6840,7 +6841,8 @@ function checkSink(b, w) {
       sinkOn = false;
       if (!b.isConnected) return;
       pressPass = b; b.click(); pressPass = null;
-      if (b.isConnected) { b.classList.remove('prs', 'sink'); if (b.parentNode) b.parentNode.classList.remove('sinking'); }
+      function up() { if (b.isConnected) { b.classList.remove('prs', 'sink'); if (b.parentNode) b.parentNode.classList.remove('sinking'); } }
+      if (b.classList.contains('qr-go')) setTimeout(up, 1200); else up();   // 3.281.0 Continue stays down while its sheet leaves with the question
     }, CHECK_SINK);
   }, w);
 }
@@ -6852,7 +6854,7 @@ function pressClick(ev) {                                             // (captur
   pressEl = null; w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;   // 3.252.0 (the owner's pick of four prototypes): fully down, then 70 ms, then its work
   ev.stopPropagation(); ev.preventDefault();
   if (b.closest('.gm-pad')) { keyNow(b); return; }   // 3.263.2 (the owner, Brilliant): a key types the moment it is touched
-  if (b.classList.contains('btn-check')) { checkSink(b, w); return; }
+  if (b.classList.contains('btn-check') || (b.classList.contains('qr-go') && !b.classList.contains('qr-try') && (!b.getAttribute('data-act') || b.getAttribute('data-act') === 'next'))) { checkSink(b, w); return; }   // 3.281.0 (the owner) Continue sinks as Check
   b.classList.add('prs');
   setTimeout(function () { b.classList.remove('prs'); if (b.disabled || !b.isConnected) return; pressPass = b; b.click(); pressPass = null; }, w);
 }
@@ -10346,14 +10348,17 @@ function vnBody(lab, on, live, nums, box, fs, inside) {   /* box: the card [x, y
   h = '<defs>' + [0, 1, 2].map(function (c) { return '<clipPath id="gvc' + c + '">' + circ(c, '') + '</clipPath>'; }).join('') +
     '<radialGradient id="gvcg" cx="50%" cy="40%" r="75%"><stop offset="0" class="gv-c1"/><stop offset="1" class="gv-c2"/></radialGradient>' +
     '<filter id="gvsf" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>' +
-    '<filter id="gvps" x="-10%" y="-10%" width="120%" height="125%"><feGaussianBlur in="SourceAlpha" stdDeviation=".4"/><feOffset dy="1"/><feComponentTransfer><feFuncA type="linear" slope=".3"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>';
+    '<filter id="gvps" x="-10%" y="-10%" width="120%" height="125%"><feGaussianBlur in="SourceAlpha" stdDeviation=".4"/><feOffset dy="1"/><feComponentTransfer><feFuncA type="linear" slope=".3"/></feComponentTransfer></filter>';
   for (k = 0; k < 7; k++) h += '<radialGradient id="gvg' + k + '" gradientUnits="userSpaceOnUse" cx="' + VN_IN[k][0] + '" cy="' + (VN_IN[k][1] - 14) + '" r="' + (k < 3 ? 90 : 56) + '"><stop offset="0" class="gv-s' + k + 'a"/><stop offset="1" class="gv-s' + k + 'b"/></radialGradient>';
   h += '</defs><rect x="' + X + '" y="' + Y + '" width="' + W + '" height="' + H + '" rx="10" fill="url(#gvcg)" class="gv-card" filter="url(#gvsf)"/>' +
     '<rect x="' + (X + 0.75) + '" y="' + (Y + 0.75) + '" width="' + (W - 1.5) + '" height="' + (H - 1.5) + '" rx="9.25" class="gv-hl"/>' +
+    /* 3.281.0 (the owner, 18 Dec 2026: "the shadows meddle with each other; white over purple, purple over blue") the lit parts cast ONE
+       shadow together, under the whole figure, so it falls on the card only, never on a neighbouring part: inside, the parts meet clean */
+    '<g filter="url(#gvps)">' + layer(function (k) { return ' class="gv-sh' + (on(k) ? ' on' : '') + '"'; }) + '</g>' +
     layer(function (k) {   /* 3.274.0 each part its own dim shape under its light, so a part not lit always covers the circle beneath it */
       var VP = [[0], [1], [2], [0, 1], [1, 2], [2, 0], [0, 1, 2]], tint = '', t;   /* 3.274.0 (the owner) an unlit overlap takes about half the light of each lit circle around it */
-      for (t = 0; t < VP[k].length; t++) tint += '/><circle cx="' + VN_C[k < 3 ? k : k < 6 ? VN_PAIR[k - 3][1] : 2][0] + '" cy="' + VN_C[k < 3 ? k : k < 6 ? VN_PAIR[k - 3][1] : 2][1] + '" r="46" class="gv-t gv-t' + VP[k][t] + (k > 2 && on(VP[k][t]) ? ' on' : '') + '"';
-      return ' class="gv-d gv-d' + k + '"' + tint + '/>' + '<circle cx="' + VN_C[k < 3 ? k : k < 6 ? VN_PAIR[k - 3][1] : 2][0] + '" cy="' + VN_C[k < 3 ? k : k < 6 ? VN_PAIR[k - 3][1] : 2][1] + '" r="46" class="gv-r' + (on(k) ? ' on' : '') + '" fill="url(#gvg' + k + ')" filter="url(#gvps)"' + (live(k) ? ' data-act="vr" data-r="' + k + '" role="button" aria-pressed="' + (on(k) ? 'true' : 'false') + '"' : '') + ' aria-label="' + esc(vnName(lab, k)) + '"';
+      for (t = 0; t < VP[k].length; t++) tint += '/><circle cx="' + VN_C[k < 3 ? k : k < 6 ? VN_PAIR[k - 3][1] : 2][0] + '" cy="' + VN_C[k < 3 ? k : k < 6 ? VN_PAIR[k - 3][1] : 2][1] + '" r="46" class="gv-t gv-t' + VP[k][t] + (k > 2 && on(VP[k][t]) ? ' on' : '') + (on(k) ? ' lit' : '') + '"';
+      return ' class="gv-d gv-d' + k + (on(k) ? ' lit' : '') + '"' + tint + '/>' + '<circle cx="' + VN_C[k < 3 ? k : k < 6 ? VN_PAIR[k - 3][1] : 2][0] + '" cy="' + VN_C[k < 3 ? k : k < 6 ? VN_PAIR[k - 3][1] : 2][1] + '" r="46" class="gv-r' + (on(k) ? ' on' : '') + '" fill="url(#gvg' + k + ')"' + (live(k) ? ' data-act="vr" data-r="' + k + '" role="button" aria-pressed="' + (on(k) ? 'true' : 'false') + '"' : '') + ' aria-label="' + esc(vnName(lab, k)) + '"';
     });
   if (nums) for (k = 0; k < 7; k++) h += figNum(nums[k], VN_IN[k][0], VN_IN[k][1], 13).replace('<text ', nums[k] === '?' ? '<text ' : '<text class="fv3-n fv3-n' + k + '" ');
   /* the names in the card's corners, larger to read; in the Training each in its own circle (the owner, 17 Dec 2026), light until its part is lit, then black */

@@ -469,11 +469,12 @@ try {
         if (/[}\n]\.spin\{/.test(html) || /classList\.add\('spin'\)/.test(html)) e.push('the replay tap must not wear the busy spinner (3.259.0, FINAL)');
         return e;
       } }
-    ,{ what: 'A button presses as a real one, everywhere (row 31)', since: '3.248.0-3.253.0, Check 3.280.0', status: 'FINAL, the owner, 14 Dec 2026; Check\'s sink the owner\'s pick S3, 18 Dec 2026',
+    ,{ what: 'A button presses as a real one, everywhere (row 31)', since: '3.248.0-3.253.0, Check 3.280.0, Continue 3.281.0', status: 'FINAL, the owner, 14 Dec 2026; Check\'s sink the owner\'s pick S3, 18 Dec 2026; Continue\'s sink at the owner\'s request, 18 Dec 2026',
       test: () => { const e = [];
         for (const line of ['--t-press-dn:90ms;', '.btn:not([disabled]):active,.btn.prs{transition-duration:var(--t-press-dn)}', 'var PRESS_DN = 90, PRESS_WAIT = 70, pressEl = null, pressT0 = 0;',
                             "ev.target.closest('.btn') : null;", "elPhone.addEventListener('pointerdown', pressDown, true);", "elPhone.addEventListener('click', pressClick, true);",
-                            'w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;', 'var pressPass = null, padT = 0, sinkOn = false, CHECK_SINK = 300;', "if (b.classList.contains('btn-check')) { checkSink(b, w); return; }", 'function checkSink(b, w) {', '.sinking>.btn:not(.sink){opacity:.35;pointer-events:none;',
+                            'w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;', 'var pressPass = null, padT = 0, sinkOn = false, CHECK_SINK = 300;', "if (b.classList.contains('btn-check') || (b.classList.contains('qr-go') && !b.classList.contains('qr-try') && (!b.getAttribute('data-act') || b.getAttribute('data-act') === 'next'))) { checkSink(b, w); return; }",
+                            '.btn.qr-go.sink.sink,.qz .btn.qr-go.ok.sink{transform:translateY(4px);', '.qz .btn.qr-go.ok.sink,.btn.qr-go.ok.sink.sink{color:var(--right);box-shadow:inset 0 0 0 2px var(--right)}', "if (b.classList.contains('qr-go')) setTimeout(up, 1200); else up();", 'function checkSink(b, w) {', '.sinking>.btn:not(.sink){opacity:.35;pointer-events:none;',
                             '.btn-primary:active,.btn-primary.prs{transform:translateY(4px);box-shadow:0 0 0 var(--purple-dark)}',
                             '.qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{transform:translateY(4px);box-shadow:0 0 0 var(--neutral-lip)}',
                             '.qr-go.ok:active,.qr-go.ok.prs{transform:translateY(4px);box-shadow:0 0 0 var(--good-lip)}',
@@ -496,22 +497,24 @@ try {
         if (!key || /hiss\(|tone\(/.test(key)) e.push('a keypad key is the owner\'s Tactile: a gentle click and clack, no ringing hiss and no beep (3.278.0, the owner)');
         return e;
       } }
-    ,{ what: 'A Venn of three in red, green and blue on a space-grey card, matte, each lit part with a short shadow of its own colour (row 33)', since: '3.266.0, premium 3.268.0, refined 3.273.0, zero glow 3.274.0', status: 'FINAL, the owner, 17 Dec 2026; refined at the owner\'s request, 17 Dec 2026 (3.273.0)',
+    ,{ what: 'A Venn of three in red, green and blue on a space-grey card, matte, the lit parts with one short shadow together (row 33)', since: '3.266.0, premium 3.268.0, refined 3.273.0, zero glow 3.274.0, one shadow 3.281.0', status: 'FINAL, the owner, 17 Dec 2026; refined at the owner\'s request, 17 Dec 2026 (3.273.0); one shadow at the owner\'s request, 18 Dec 2026 (3.281.0)',
       test: () => { const e = [];
         for (const line of ['--gv-l0:#EE3B45;--gv-l1:#4CB85A;--gv-l2:#3F63D8;--gv-l3:#F5D547;--gv-l4:#3FC4E0;--gv-l5:#C452C0;--gv-l6:#FFFFFF;--gv-h0:#EE3B45;--gv-h1:#4CB85A;--gv-h2:#3F63D8;--gv-h3:#F5D547;--gv-h4:#3FC4E0;--gv-h5:#C452C0;--gv-h6:#FFFFFF;',
                             '--gv-c1:#33353A;--gv-c2:#2A2C30;',
                             '--fv3-n0:#7A1219;--fv3-n1:#0B5A34;--fv3-n2:#12307A;--fv3-n3:#6B5208;--fv3-n4:#0A5A66;--fv3-n5:#6E1563;--fv3-n6:#4A4A5A;',
                             '.gv-l{font-family:var(--font-body);font-weight:500;letter-spacing:.02em;pointer-events:none;opacity:.85}',
                             '.gv-in{fill:var(--gv-tl);font-weight:600;transition:fill var(--t-dot) var(--ease-std)}.gv-in.on{fill:var(--gv-tx)}', '--gv-tx:#000000;--gv-tl:#E4E5E8;',
-                            '<filter id="gvps" x="-10%" y="-10%" width="120%" height="125%"><feGaussianBlur in="SourceAlpha" stdDeviation=".4"/><feOffset dy="1"/>', '[[74, 60], [166, 60], [120, 136]]',
+                            '<filter id="gvps" x="-10%" y="-10%" width="120%" height="125%"><feGaussianBlur in="SourceAlpha" stdDeviation=".4"/><feOffset dy="1"/><feComponentTransfer><feFuncA type="linear" slope=".3"/></feComponentTransfer></filter>',
+                            '\'<g filter="url(#gvps)">\' + layer(function (k) { return \' class="gv-sh\' + (on(k) ? \' on\' : \'\') + \'"\'; }) + \'</g>\' +', '.gv-sh{fill:var(--gv-tx);pointer-events:none}.gv-sh.on{opacity:1}.gv-d.lit,.gv-t.lit.lit{opacity:0;transition:opacity 0s var(--t-dot)}', '[[74, 60], [166, 60], [120, 136]]',
                             '<feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".22"/>',
-                            '.gv-r,.gv-b{opacity:0;transition:opacity var(--t-dot) var(--ease-std)}',
+                            '.gv-r,.gv-b,.gv-sh{opacity:0;transition:opacity var(--t-dot) var(--ease-std)}',
                             "vnBody(l, function () { return true; }, function () { return false; }, v, [-30, 0, 300, 186], 12)",
                             'null, [0, 4, 240, 168], vnKeyFs(), true)',
                             '.fig .fv3-n{font-weight:600}', '.q-text .fig .gv-l{font-weight:600}', 'function vnFigFs(f) {', '.qz.fit1>.q-body.kp,.qz.fit2>.q-body.kp{margin-top:16px}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         if (/class="gv-e"/.test(html)) e.push('no lines on the circles (3.273.0, the owner)');
         if (/gvps[^']*in="SourceGraphic" stdDeviation/.test(html)) e.push('zero glow: a part\'s shadow is never made of its own colour (3.274.0, the owner)');
+        if (/gvps[^']*feMergeNode in="SourceGraphic"/.test(html) || /class="gv-r[^;]*filter="url\(#gvps\)"/.test(html)) e.push('one shadow under the whole figure, none on a part of its own (3.281.0, the owner)');
         return e;
       } }
   ];
@@ -741,13 +744,13 @@ const server = http.createServer((req, res) => {
           if (misses === 2) {
             await page.locator('.gf-zone.gf-won-z').first().waitFor({ state: 'attached', timeout: 5000 });
             await geo('the answer shown');
-            await click('.q-dock .qr-go', 900); continue;
+            await click('.q-dock .qr-go', 1200); continue;   // 3.281.0 Continue sinks first (CHECK_SINK 300 ms), as Check
           }
           await play(await page.evaluate(() => window.__iopetFit.plan()), lv, i === 0);
           if (i === 0) await geo('a full figure, Check ready');
           await click('.q-dock .btn-check', 600);
           if (!(await page.locator('.gf-zone.gf-won-z').count()) || !(await page.locator('.q-dock .qr-go.ok').count())) throw new Error('level ' + lv + ': Check did not turn the figure green with Correct');
-          await click('.q-dock .qr-go', 900);
+          await click('.q-dock .qr-go', 1200);   // 3.281.0 Continue sinks first (CHECK_SINK 300 ms), as Check
         }
         await page.waitForTimeout(600);
         if (await page.locator('[data-act=cele-close]').count()) await click('[data-act=cele-close]', 600);
