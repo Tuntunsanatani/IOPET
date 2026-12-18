@@ -1551,7 +1551,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz>.opts{margin-top:48px}   /* 3.39.0 the answers right under their question (§12.19); 3.39.1 the owner's pick, 48 px */
 .qz .q-text .figs{margin-top:24px;--fig-k:.8}   /* 3.60.0 (the owner) a question's figure at 80 % of its drawing: with the question, not over it */
 .qz .q-text .fig-tri,.qz .q-text .fig-circ,.qz .q-text .fig-cross,.qz .q-text .fig-venn3{--fig-k:.9}   /* a figure of numbers at 90 %: its numbers stay readable (13.5 px; 11.7 in a ring) */   /* 3.39.1 a figure 24 px under its question: with it, yet its own part (§12.19) */
-.qz .q-body.kp .q-text .fig-venn3{--fig-k:1;margin:0}   /* 3.270.0 (the owner, 17 Dec 2026: "as big as the keypad panel") over a keypad the Venn card is as wide as the keypad */
+.qz .q-body.kp .q-text .fig-venn3{--fig-k:1;margin:0}.qz.fit1>.q-body.kp,.qz.fit2>.q-body.kp{margin-top:16px}.qz.fit2>.q-body.kp .q-text .figs{margin-top:12px}.qz.fit2>.gm.gm-num,.qz.fit2>.gm.gm-spell{margin-top:12px}.q-text .fig .gv-l{font-weight:600}   /* 3.279.0 (the owner) a short screen gives its empty room to the Venn card, so it stays as wide as the keypad; its names at the keys' 600 */   /* 3.270.0 (the owner, 17 Dec 2026: "as big as the keypad panel") over a keypad the Venn card is as wide as the keypad */
 .qz>.q-dock{margin-top:0}
 /* 3.39.0 THE QUESTION AND ITS ANSWERS ARE ONE GROUP (the owner; DESIGN.md §12.19). A short question left its options at the
    bottom, a long way down: the eye had to travel to find them. Now the question (and its figure) and its answers (options,
@@ -6330,7 +6330,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.278.0',
+  VERSION: '3.279.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -8228,27 +8228,61 @@ function fpSize(pg, it) {
   for (k = 0; k < a.length; k++) if (bx[k]) { fpScale(a[k], bx[k], kk); a[k].setAttribute('data-fp', '1'); }
 }
 var KP_FZ = 1.5;
+function qGap(pg, k) { pg.classList.remove('fit1', 'fit2'); if (k) pg.classList.add('fit' + k); }
+/* 3.279.0 (the owner: "their text as the keypad's keys, size and boldness") a question's Venn draws its names and numbers at the
+   keypad keys' own size (--fs-in) on the screen, whatever the card's scale; their weight is the keys' 600 (CSS) */
+function vnFigFs(f) {
+  var a = f.querySelectorAll('.fig-venn3 svg'), k, j, w, vb, px, tx;
+  for (k = 0; k < a.length; k++) {
+    w = a[k].closest('.q-body'); w = w ? w.getBoundingClientRect().width : 0;   // the keypad's width: a full card draws them at the keys' size, a card made smaller (a tiny screen) smaller with it
+    vb = a[k].viewBox && a[k].viewBox.baseVal ? a[k].viewBox.baseVal.width : 0;
+    px = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs-in')) || 16;
+    if (!w || !vb) continue;
+    tx = a[k].querySelectorAll('text.gv-l,text.fv3-n');
+    for (j = 0; j < tx.length; j++) tx[j].setAttribute('font-size', Math.round(px * vb / w * 10) / 10);
+  }
+}
 function qFit(sc) {
-  var pg = sc.querySelector('.page.practice.qz'), it = S && S.items ? S.items[S.i] : null, f, ex, h, z;
+  var pg = sc.querySelector('.page.practice.qz'), it = S && S.items ? S.items[S.i] : null, f, ex, h, z, vnTz = 0;
   if (pg && it) fpSize(pg, it);
+  if (pg && it && elPhone && elPhone.classList.contains('wide')) { f = pg.querySelector('.q-text .figs'); if (f) vnFigFs(f); }   // 3.279.0 a lying tablet too
   if (!pg || !it || (elPhone && elPhone.classList.contains('wide'))) return;
   var t = pg.querySelector('.q-body .q-text'); if (!t) return;
   f = t.querySelector('.figs');
   if (it.fz === undefined) {
-    it.fz = 1; it.tz = 1;
+    it.fz = 1; it.tz = 1; it.fgap = 0;
     if (f && t.parentNode.classList.contains('kp') && !f.querySelector('.fig-wide')) {   /* 3.265.0 (the owner, 17 Dec 2026) over a keypad the figure fills the room the keypad gave: the biggest zoom, 50 to 150 % (3.265.1), at which the page still fits */
       var lo = 0.5, hi = KP_FZ, n;
       f.style.zoom = 1; ex = f.querySelector('.fig'); h = ex ? ex.offsetWidth + (parseFloat(getComputedStyle(ex).marginLeft) || 0) + (parseFloat(getComputedStyle(ex).marginRight) || 0) : 0; if (h > 0 && t.clientWidth / h < hi) hi = Math.max(lo, t.clientWidth / h);   /* 3.270.0 never wider than the page */
-      for (n = 0; n < 7; n++) { z = (lo + hi) / 2; f.style.zoom = z; if (pg.offsetHeight > sc.clientHeight) hi = z; else lo = z; }
-      f.style.zoom = hi; if (pg.offsetHeight <= sc.clientHeight) lo = hi;
-      it.fz = Math.floor(lo * 100) / 100; f.style.zoom = it.fz;
+      if (f.querySelector('.fig-venn3')) {   /* 3.279.0 (the owner, 18 Dec 2026: "the card as wide as the keypad, by taking the empty space") a Venn
+        card over a keypad keeps the keypad's width: on a short screen the empty room is taken first (the gap under the dots 40 → 16 px,
+        then the figure's and the answer's 24 → 12 px); only if that is still not enough is the card made smaller */
+        f.style.zoom = hi;
+        for (it.fgap = 0; it.fgap < 2 && pg.offsetHeight > sc.clientHeight; it.fgap++) qGap(pg, it.fgap + 1);
+        ex = pg.offsetHeight - sc.clientHeight; vnTz = 1;
+        if (ex > 0) {   /* then the question's words, never below 80 %, the card kept as it is */
+          h = t.getBoundingClientRect().height - f.getBoundingClientRect().height - 14;
+          if (h > 0) { vnTz = Math.max(0.8, Math.floor((h - ex) / h * 100) / 100); t.style.zoom = vnTz; f.style.zoom = hi / vnTz; }
+        }
+        lo = 0.5;
+        if (pg.offsetHeight <= sc.clientHeight) lo = hi;
+        for (n = 0; n < 7 && lo < hi; n++) { z = (lo + hi) / 2; f.style.zoom = z / vnTz; if (pg.offsetHeight > sc.clientHeight) hi = z; else lo = z; }   /* last, the card */
+        it.tz = vnTz; it.fz = Math.floor(lo / vnTz * 1000) / 1000; f.style.zoom = it.fz; lo = hi = -1;
+      }
+      if (lo >= 0) {
+        for (n = 0; n < 7; n++) { z = (lo + hi) / 2; f.style.zoom = z; if (pg.offsetHeight > sc.clientHeight) hi = z; else lo = z; }
+        f.style.zoom = hi; if (pg.offsetHeight <= sc.clientHeight) lo = hi;
+        it.fz = Math.floor(lo * 100) / 100; f.style.zoom = it.fz;
+      }
     }
-    ex = pg.offsetHeight - sc.clientHeight;
+    ex = vnTz ? 0 : pg.offsetHeight - sc.clientHeight;
     if (ex > 0 && f && !pg.classList.contains('fp') && (h = f.offsetHeight)) { it.fz = Math.max(0.5, Math.floor((h - ex) / h * it.fz * 100) / 100); f.style.zoom = it.fz; ex = pg.offsetHeight - sc.clientHeight; }
     if (ex > 0 && (h = t.offsetHeight)) it.tz = Math.max(0.8, Math.floor((h - ex) / h * 100) / 100);   /* then the words, never below 80% */
   }
+  if (it.fgap) qGap(pg, it.fgap);
   if (f && it.fz !== 1) f.style.zoom = it.fz;
   if (it.tz < 1) t.style.zoom = it.tz;
+  if (f) vnFigFs(f);
   if (f && it.tz < 1 && pg.classList.contains('fp')) f.style.zoom = 1 / it.tz;   /* 3.258.0 a piece question's square keeps its scale when its words are made smaller */
 }
 /* The splash leaves (3.9.2): it is lifted out of the screens — moving it replays nothing: what has caught stays lit — and laid over
