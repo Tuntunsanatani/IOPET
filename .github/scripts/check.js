@@ -127,7 +127,7 @@ try {
                             "function qFit(sc) {", "  qFit(sc);\n"])
           if (!js.includes(line)) e.push('the app must keep: ' + line);
         if (!html.includes('.btn:not([disabled]):active,.btn.prs{transition-duration:var(--t-press-dn)}')) e.push('a button must go fully down on every tap (3.251.0)');
-        for (const l of ['var PRESS_DN = 90, PRESS_WAIT = 70', "elPhone.addEventListener('click', pressClick, true);", "ev.target.closest('.btn') : null;   // every pressed button", '.qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{', '.btn-primary:active,.btn-primary.prs{']) if (!html.includes(l)) e.push('a light tap must press the button fully first (3.251.0, the owner): ' + l);
+        for (const l of ['var PRESS_DN = 90, PRESS_WAIT = 0', "elPhone.addEventListener('click', pressClick, true);", "ev.target.closest('.btn') : null;   // every pressed button", '.qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{', '.btn-primary:active,.btn-primary.prs{']) if (!html.includes(l)) e.push('a light tap must press the button fully first (3.251.0, the owner): ' + l);
         if (html.includes('PRESS_MIN')) e.push('a light tap must work as a press (3.250.0, the owner)');
         if (!html.includes('.qz .opts.grid:not(.short) .opt-btn{min-height:128px}')) e.push('a drawn option must stay 128 px tall (3.247.0)');
         if (js.includes("li('grip', 20, 'gm-grip')")) e.push('an ordering tile must not show grip dots again (3.247.0, the owner)');
@@ -469,12 +469,12 @@ try {
         if (/[}\n]\.spin\{/.test(html) || /classList\.add\('spin'\)/.test(html)) e.push('the replay tap must not wear the busy spinner (3.259.0, FINAL)');
         return e;
       } }
-    ,{ what: 'A button presses as a real one, everywhere (row 31)', since: '3.248.0-3.253.0, Check 3.280.0, Continue 3.281.0', status: 'FINAL, the owner, 14 Dec 2026; Check\'s sink the owner\'s pick S3, 18 Dec 2026; Continue\'s sink at the owner\'s request, 18 Dec 2026',
+    ,{ what: 'A button presses as a real one, everywhere (row 31)', since: '3.248.0-3.253.0, Check 3.280.0, speed 3.282.0', status: 'FINAL, the owner, 14 Dec 2026; Check\'s sink the owner\'s pick S3, 18 Dec 2026; speed (pick A: no rest, Check 100 ms with a ring, Continue at once, a key on Try again kept) at the owner\'s request, 18 Dec 2026',
       test: () => { const e = [];
-        for (const line of ['--t-press-dn:90ms;', '.btn:not([disabled]):active,.btn.prs{transition-duration:var(--t-press-dn)}', 'var PRESS_DN = 90, PRESS_WAIT = 70, pressEl = null, pressT0 = 0;',
+        for (const line of ['--t-press-dn:90ms;', '.btn:not([disabled]):active,.btn.prs{transition-duration:var(--t-press-dn)}', 'var PRESS_DN = 90, PRESS_WAIT = 0, pressEl = null, pressT0 = 0;',
                             "ev.target.closest('.btn') : null;", "elPhone.addEventListener('pointerdown', pressDown, true);", "elPhone.addEventListener('click', pressClick, true);",
-                            'w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;', 'var pressPass = null, padT = 0, sinkOn = false, CHECK_SINK = 300;', "if (b.classList.contains('btn-check') || (b.classList.contains('qr-go') && !b.classList.contains('qr-try') && (!b.getAttribute('data-act') || b.getAttribute('data-act') === 'next'))) { checkSink(b, w); return; }",
-                            '.btn.qr-go.sink.sink,.qz .btn.qr-go.ok.sink{transform:translateY(4px);', '.qz .btn.qr-go.ok.sink,.btn.qr-go.ok.sink.sink{color:var(--right);box-shadow:inset 0 0 0 2px var(--right)}', "if (b.classList.contains('qr-go')) setTimeout(up, 1200); else up();", 'function checkSink(b, w) {', '.sinking>.btn:not(.sink){opacity:.35;pointer-events:none;',
+                            'w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;', 'var pressPass = null, padT = 0, sinkOn = false, CHECK_SINK = 100;', "if (b.classList.contains('btn-check')) { checkSink(b, w); return; }",
+                            '.btn-check.sink:after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;', "key = act && act.getAttribute('data-act') === 'gk' && it.g && it.g.t === 'num' ? act.getAttribute('data-k') : null;", 'ACTIONS.retry = function (pos, key) {', 'function checkSink(b, w) {', '.sinking>.btn:not(.sink){opacity:.35;pointer-events:none;',
                             '.btn-primary:active,.btn-primary.prs{transform:translateY(4px);box-shadow:0 0 0 var(--purple-dark)}',
                             '.qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{transform:translateY(4px);box-shadow:0 0 0 var(--neutral-lip)}',
                             '.qr-go.ok:active,.qr-go.ok.prs{transform:translateY(4px);box-shadow:0 0 0 var(--good-lip)}',
@@ -744,13 +744,13 @@ const server = http.createServer((req, res) => {
           if (misses === 2) {
             await page.locator('.gf-zone.gf-won-z').first().waitFor({ state: 'attached', timeout: 5000 });
             await geo('the answer shown');
-            await click('.q-dock .qr-go', 1200); continue;   // 3.281.0 Continue sinks first (CHECK_SINK 300 ms), as Check
+            await click('.q-dock .qr-go', 900); continue;
           }
           await play(await page.evaluate(() => window.__iopetFit.plan()), lv, i === 0);
           if (i === 0) await geo('a full figure, Check ready');
           await click('.q-dock .btn-check', 600);
           if (!(await page.locator('.gf-zone.gf-won-z').count()) || !(await page.locator('.q-dock .qr-go.ok').count())) throw new Error('level ' + lv + ': Check did not turn the figure green with Correct');
-          await click('.q-dock .qr-go', 1200);   // 3.281.0 Continue sinks first (CHECK_SINK 300 ms), as Check
+          await click('.q-dock .qr-go', 900);
         }
         await page.waitForTimeout(600);
         if (await page.locator('[data-act=cele-close]').count()) await click('[data-act=cele-close]', 600);
