@@ -508,7 +508,7 @@ try {
                             '.gv-r,.gv-b{opacity:0;transition:opacity var(--t-dot) var(--ease-std)}',
                             "vnBody(l, function () { return true; }, function () { return false; }, v, [-30, 0, 300, 186], 12)",
                             'null, [0, 4, 240, 168], vnKeyFs(), true)',
-                            '.fig .fv3-n{font-weight:600}'])
+                            '.fig .fv3-n{font-weight:600}', '.q-text .fig .gv-l{font-weight:600}', 'function vnFigFs(f) {', '.qz.fit1>.q-body.kp,.qz.fit2>.q-body.kp{margin-top:16px}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         if (/class="gv-e"/.test(html)) e.push('no lines on the circles (3.273.0, the owner)');
         if (/gvps[^']*in="SourceGraphic" stdDeviation/.test(html)) e.push('zero glow: a part\'s shadow is never made of its own colour (3.274.0, the owner)');
@@ -950,6 +950,36 @@ const server = http.createServer((req, res) => {
         for (const x of await gaps()) found.push(to + ': ' + x);
       }
       if (found.length) throw new Error('gaps in a group: ' + found.slice(0, 4).join('; '));
+      ok(label);
+    } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
+    await ctx.close();
+  }
+  /* 3.279.0 (the owner, 18 Dec 2026: "the panel's size was FINAL, how did it change?") a Venn card over the keypad is as wide as the keypad
+     (row 33) on a short screen too: the empty room gives way first. Measured in the app, not only in its CSS, with its names and numbers
+     at the keys' own size on the screen (16 px), light and dark, motion on and off. */
+  for (const [w, h, scheme, reduce] of [[412, 800, 'dark', false], [405, 830, 'light', false], [360, 780, 'dark', true], [412, 905, 'light', true]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: 'block', colorScheme: scheme, reducedMotion: reduce ? 'reduce' : 'no-preference' });
+    const page = await ctx.newPage(), label = 'the Venn card as wide as the keypad: ' + w + ' x ' + h + ', ' + scheme + (reduce ? ', motion reduced' : '');
+    try {
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
+      await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
+      for (const id of ['x', 'x-nmms', 'x-nmms-hi']) { await page.locator('[data-act=course-open][data-id=' + id + ']').first().click({ timeout: 8000 }); await page.waitForTimeout(900); }
+      await page.locator('[data-act=tab][data-tab=topics]').first().click(); await page.waitForTimeout(900);
+      await page.locator('[data-act=chapter]:not(.locked)').first().click(); await page.waitForTimeout(1200);
+      for (let i = 0; i < 6 && !(await page.locator('.page.qz').count()); i++) { const b = page.locator('.page .btn-primary:visible').first(); if (await b.count()) await b.click(); await page.waitForTimeout(900); }
+      const set = await page.evaluate(() => { const S = __iopetQz.s(), v = __iopetQz.bank().nmvn2.filter(q => q.id === 'nmvn2_10')[0], it = S.items.filter(x => x.g && x.g.t === 'num')[0];
+        if (!v || !it) return 'no ' + (v ? 'typed question' : 'nmvn2_10'); S.items[S.i] = it; it.g.stem = v.q; it.q = Object.assign({}, it.q, { q: v.q }); delete it.fz; delete it.tz; __iopetQz.repaint(); return ''; });
+      if (set) throw new Error(set);
+      await page.waitForTimeout(700);
+      const m = await page.evaluate(() => { const sc = document.querySelector('.screen'), pg = document.querySelector('.page.practice.qz'), svg = document.querySelector('.q-text .fig-venn3 svg'), pad = document.querySelector('.gm-pad');
+        if (!svg || !pad) return null; const k = svg.getBoundingClientRect().width / svg.viewBox.baseVal.width;
+        return { fits: pg.offsetHeight <= sc.clientHeight, card: svg.getBoundingClientRect().width, pad: pad.getBoundingClientRect().width,
+          fs: [].map.call(svg.querySelectorAll('text.gv-l,text.fv3-n'), t => parseFloat(t.getAttribute('font-size')) * k), wt: [].map.call(svg.querySelectorAll('text.gv-l,text.fv3-n'), t => getComputedStyle(t).fontWeight) }; });
+      if (!m) throw new Error('no Venn card or no keypad on the page');
+      if (!m.fits) throw new Error('the page does not fit the screen');
+      if (m.card < m.pad - 1) throw new Error('the card is ' + Math.round(m.card) + ' px, the keypad ' + Math.round(m.pad) + ' px');
+      if (m.fs.some(x => Math.abs(x - 16) > 0.6)) throw new Error('names and numbers drawn at ' + m.fs.map(x => x.toFixed(1)).join(', ') + ' px, not the keys\' 16 px');
+      if (m.wt.some(x => x !== '600')) throw new Error('names and numbers at weight ' + m.wt.join(', ') + ', not the keys\' 600');
       ok(label);
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
