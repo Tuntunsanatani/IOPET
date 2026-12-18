@@ -172,7 +172,7 @@
   /* 3.17.0 page switches (the owner's timeline): the page leaves in 120 ms, then the next one comes in 150 ms. What comes in
      settles on the swift deceleration; what leaves goes evenly: on the swift curve it would be 84 % gone in 50 ms, and the
      screen would stand empty for ~80 ms (five frames) before the next page — a blink. Evenly, the gap is one frame. */
-  --ease-swift:cubic-bezier(.25,1,.5,1);--t-press-dn:90ms;--ease-leave:linear;--t-out:120ms;--t-in:150ms;
+  --ease-swift:cubic-bezier(.25,1,.5,1);--t-press-dn:90ms;--t-spin:800ms;--ease-leave:linear;--t-out:120ms;--t-in:150ms;
   --phone-r:0px;                   /* the phone's corners: none (3.58.0: a tablet has no phone frame any more; it was 40px) */
   --font-display:'IOPET Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;
   --font-body:'IOPET Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;--font-doc:'IOPET Slab','Roboto Slab',Georgia,serif;
@@ -1636,7 +1636,7 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 .qz .q-dock .q-skip:active,.qz .q-dock .q-skip.prs{transform:translateY(2px);box-shadow:var(--edge-in)}
 .qz .q-dock .btn-check:not([disabled]){background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}   /* Check: neutral ink, not the flame */
 .qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{transform:translateY(4px);box-shadow:0 0 0 var(--neutral-lip)}
-.btn.btn-check.sink.sink,.qz .q-dock .btn.btn-check.sink:not([disabled]){transform:translateY(4px);background:var(--off);background-image:none;color:var(--ink3);box-shadow:inset 0 0 0 2px var(--neutral);text-shadow:none;transition:none}.btn.qr-go.sink.sink,.qz .btn.qr-go.ok.sink{transform:translateY(4px);background:var(--off);background-image:none;color:var(--ink3);box-shadow:inset 0 0 0 2px var(--neutral);text-shadow:none;transition:none}.qz .btn.qr-go.ok.sink,.btn.qr-go.ok.sink.sink{color:var(--right);box-shadow:inset 0 0 0 2px var(--right)}   /* 3.281.0 (the owner) Continue sinks as Check: its edge alone, in its own colour */
+.btn.btn-check.sink.sink,.qz .q-dock .btn.btn-check.sink:not([disabled]){transform:translateY(4px);background:var(--off);background-image:none;color:var(--ink3);box-shadow:inset 0 0 0 2px var(--neutral);text-shadow:none;transition:none}.btn.btn-check.sink.sink,.qz .q-dock .btn.btn-check.sink:not([disabled]){color:transparent;position:relative}.btn-check.sink:after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink3);border-top-color:var(--neutral);animation:spin var(--t-spin) linear infinite}   /* 3.282.0 (the owner's pick A, 18 Dec 2026) while Check waits its 100 ms, a small ring turns in it (the words step aside); Continue does not wait */
 .sinking>.btn:not(.sink){opacity:.35;pointer-events:none;transition:opacity var(--t-press) var(--ease-std)}   /* 3.280.0 (the owner's pick S3, on Brilliant's Submit): a pressed Check stays down, only its edge left, and the button beside it steps back, until its answer comes */
 .btn-check.rise{animation:q-on var(--t-snap) linear var(--q-ready) backwards,q-up var(--t-rise) var(--ease-swift) calc(var(--q-ready) + var(--q-flat)) backwards}   /* 3.280.0 (the owner's pick R3 of three prototypes, 18 Dec 2026, on Brilliant's Submit): its colour comes at once, it lies flat 220 ms, then rises in 260 ms */   /* 3.246.0 (the owner, 14 Dec 2026, measured on Brilliant's Submit, 30 fps): the colour turns at once, then the button rises from where it lay, 4 px, in 120 ms, fast at first and settling; its lip shows as it rises */   /* 3.237.0 (the owner, every Check in the app): ready after a short wait, softly, so it does not jump at the student */
 .btn-check.fall{animation:q-fall var(--t-press) var(--ease-std) backwards}
@@ -6332,7 +6332,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.281.0',
+  VERSION: '3.282.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6779,7 +6779,7 @@ var lockUntil = 0;
 /* 3.251.0 (the owner, 14 Dec 2026): every tap presses a button fully, and its work starts the moment it is fully down. A finger
    that leaves sooner keeps it down (.prs, the same look as :active) until --t-press-dn has passed; then, held down, it waits
    PRESS_WAIT (70 ms, 3.252.0, the owner chose it from 40/50/70/100 ms prototypes) and its work starts as it rises */
-var PRESS_DN = 90, PRESS_WAIT = 70, pressEl = null, pressT0 = 0;
+var PRESS_DN = 90, PRESS_WAIT = 0, pressEl = null, pressT0 = 0;   // 3.282.0 (the owner's pick A, 18 Dec 2026: "everything became slow") no rest once a button is down: its work starts as it is down
 function pressDown(ev) {
   if (sinkOn) return;   // 3.280.0 a Check sinking: nothing else goes down
   var b = ev.target && ev.target.closest ? ev.target.closest('.btn') : null;   // every pressed button of the app (its own onclick too, as Training's)
@@ -6792,7 +6792,7 @@ function pressDown(ev) {
   if (pressEl) pressEl.classList.add('prs');
 }
 function pressOff() { if (pressEl) { var b = pressEl; setTimeout(function () { if (pressEl !== b) b.classList.remove('prs'); else if (Date.now() - pressT0 > 400) { b.classList.remove('prs'); pressEl = null; } }, 420); } }
-var pressPass = null, padT = 0, sinkOn = false, CHECK_SINK = 300;   // 3.280.0 a pressed Check stays down 300 ms (the owner's pick S3)
+var pressPass = null, padT = 0, sinkOn = false, CHECK_SINK = 100;   // 3.280.0 a pressed Check stays down (the owner's pick S3); 3.282.0 (pick A) for 100 ms, a spinner in it, then its answer
 /* 3.264.5 (the owner, Brilliant's keypad beside ours: "I can't control it"): a key types the moment the finger touches it, not
    when it lifts, so fast thumbs, two at once or one landing before the other lifts, never lose a key (a click needs the same
    key under the finger from down to up, and the page is drawn anew between). The click that follows is let go. */
@@ -6841,8 +6841,7 @@ function checkSink(b, w) {
       sinkOn = false;
       if (!b.isConnected) return;
       pressPass = b; b.click(); pressPass = null;
-      function up() { if (b.isConnected) { b.classList.remove('prs', 'sink'); if (b.parentNode) b.parentNode.classList.remove('sinking'); } }
-      if (b.classList.contains('qr-go')) setTimeout(up, 1200); else up();   // 3.281.0 Continue stays down while its sheet leaves with the question
+      if (b.isConnected) { b.classList.remove('prs', 'sink'); if (b.parentNode) b.parentNode.classList.remove('sinking'); }
     }, CHECK_SINK);
   }, w);
 }
@@ -6854,7 +6853,7 @@ function pressClick(ev) {                                             // (captur
   pressEl = null; w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;   // 3.252.0 (the owner's pick of four prototypes): fully down, then 70 ms, then its work
   ev.stopPropagation(); ev.preventDefault();
   if (b.closest('.gm-pad')) { keyNow(b); return; }   // 3.263.2 (the owner, Brilliant): a key types the moment it is touched
-  if (b.classList.contains('btn-check') || (b.classList.contains('qr-go') && !b.classList.contains('qr-try') && (!b.getAttribute('data-act') || b.getAttribute('data-act') === 'next'))) { checkSink(b, w); return; }   // 3.281.0 (the owner) Continue sinks as Check
+  if (b.classList.contains('btn-check')) { checkSink(b, w); return; }   // 3.282.0 (the owner's pick A) Continue goes on at once again: only Check waits, 100 ms
   b.classList.add('prs');
   setTimeout(function () { b.classList.remove('prs'); if (b.disabled || !b.isConnected) return; pressPass = b; b.click(); pressPass = null; }, w);
 }
@@ -13762,8 +13761,8 @@ var qDockAt = -1e9;
 function qSettle() { qDockAt = window.performance.now(); }
 function qSettling(el) { return window.performance.now() - qDockAt < CONFIG.Q_LOCK_MS && !!el.closest && !!el.closest('.qz>.q-dock'); }
 /* 3.32.0 one more try after a first wrong answer: the sheet goes down, the wrong option stays out (faded, with its cross) */
-ACTIONS.retry = function (pos) {
-  var it, sh, on;
+ACTIONS.retry = function (pos, key) {
+  var it, sh, on, keys;
   if (!S || S.done || S.leaving) return;
   it = S.items[S.i];
   if (!it || qStage(it) !== 'miss') return;
@@ -13774,9 +13773,12 @@ ACTIONS.retry = function (pos) {
     if (typeof pos === 'number') { it.sel = pos; S.ckRise = true; }   // 3.79.0 the option tapped on the sheet is already chosen
     repaint(); gFly(before); qSettle(); S.ckRise = false;
     if (typeof pos === 'number') showCheck();
+    keys = S.keyQ || []; S.keyQ = null;   // 3.282.0 the keys touched on the sheet, typed in their order (their sound was heard at the touch)
+    for (var i = 0; i < keys.length; i++) gKey(keys[i]);
   };
   sh = $('fb');
-  if (sh && !calmMotion()) { S.leaving = true; sh.classList.add('leave'); setTimeout(on, 200); } else on();
+  if (typeof key === 'string') S.keyQ = [key];
+  if (sh && !calmMotion()) { S.leaving = true; sh.classList.add('leave'); setTimeout(on, typeof key === 'string' ? 100 : 200); } else on();
 };
 ACTIONS.next = function () {
   var it;
@@ -14227,7 +14229,11 @@ function flashNav(el) {
    first wrong answer ("Not quite"), a tap anywhere above the sheet is Try again, and a tap on an option also chooses it, as
    the student meant. With Why? open, a tap above the sheet folds the reason away. The X and the sheet keep their own taps. */
 function qTapAway(t) {
-  var it, dock, act, pos, st;
+  var it, dock, act, pos, st, key;
+  if (S && S.leaving && S.keyQ && elScreens.contains(t)) {   // 3.282.0 the Try again sheet is going: more keys touched meanwhile wait their turn, none is lost
+    act = upTo(t, 'data-act');
+    if (act && act.getAttribute('data-act') === 'gk') { sfx('key'); S.keyQ.push(act.getAttribute('data-k')); return true; }
+  }
   if (!S || S.done || S.exam || S.leaving || !elScreens.contains(t)) return false;
   it = S.items[S.i]; dock = elScreens.querySelector('.qz>.q-dock');
   if (typeof S.peek === 'number' && S.peek !== S.i) {         // 3.73.0 (the owner) the peek's open reason folds at a tap beside it
@@ -14244,7 +14250,9 @@ function qTapAway(t) {
     pos = pos === null ? null : parseInt(pos, 10);
     if (pos !== null && !(typeof it.order[pos] === 'number' && it.order[pos] !== it.pick)) pos = null;   // the option found wrong stays out
     if (pos !== null) { act.classList.add('sel', 'sel-in'); sense('select'); }
-    ACTIONS.retry(pos);
+    key = act && act.getAttribute('data-act') === 'gk' && it.g && it.g.t === 'num' ? act.getAttribute('data-k') : null;   // 3.282.0 (the owner's pick A) a key touched on the Try again sheet is not lost: it starts the new try and types
+    if (key !== null) sfx('key');
+    ACTIONS.retry(pos, key);
     return true;
   }
   if (st === 'done' && it.why) { ACTIONS.why(dock.querySelector('.qr-why') || dock); return true; }
