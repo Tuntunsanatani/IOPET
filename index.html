@@ -2198,7 +2198,9 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .qz .qr-why.tr-replay.hint .qr-q{animation:tr-rp-q var(--t-rp) var(--ease-std) var(--t-sheet) infinite both}
 @keyframes tr-rp{0%{transform:none}18%,62%{transform:scale(1.15)}80%,100%{transform:none}}
 @keyframes tr-rp-q{0%,18%{transform:none}62%,100%{transform:rotate(-360deg)}}
-.qz .qr-why.tr-replay.rp-go{animation:tr-rp var(--t-rp) var(--ease-std) both}.qz .qr-why.tr-replay.rp-go .qr-q{animation:tr-rp-q var(--t-rp) var(--ease-std) both}   /* 3.257.0 (the owner) the very motion it repeats by itself, once */
+.qz .qr-why.tr-replay.rp-go{animation:tr-rp-go var(--t-rp-tap) var(--ease-std) both}.qz .qr-why.tr-replay.rp-go .qr-q{animation:tr-rp-go-q var(--t-rp-tap) var(--ease-std) both}   /* 3.284.5 (the owner, 19 Dec 2026: the tap was late) a tap grows the button and rolls its arrow at once, together, over 800 ms; its own keyframes, for the browser does not start again a running animation of the same name (tr-rp), and the button only snapped to rest */
+@keyframes tr-rp-go{0%{transform:none}22%,78%{transform:scale(1.15)}100%{transform:none}}
+@keyframes tr-rp-go-q{0%{transform:none}100%{transform:rotate(-360deg)}}
 .qz .qr-why.tr-replay,.qz .qr-why.tr-replay:focus,.qz .qr-why.tr-replay:focus-visible{outline:none}   /* 3.257.0 (the owner) no ring round it after a tap */   /* 3.254.0 (the owner, 14 Dec 2026) tapped, the button plays its roll once, then the panel goes */
 .qz .q-result.tr-away{transform:translateY(var(--away,100vh));transition:transform var(--t-away) var(--ease-std)}
 .tr-ghost{position:absolute;margin:0 !important;pointer-events:none;z-index:4;transition:opacity var(--t-xfade) var(--ease-std)}   /* 3.256.0 the solved figure, fading out over the fresh one */
@@ -6336,7 +6338,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.284.4',
+  VERSION: '3.284.5',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9901,12 +9903,13 @@ function trMount(root, ch, p) {
       $stage.innerHTML = ''; $dock.innerHTML = ''; demoFn = null; level(LV[cur]);
       $dock.innerHTML = ''; $dock.appendChild(w);
     }
-    function go() { setTimeout(function () { if (g === gen && demoFn) demoFn(); }, calm ? 0 : 200); }
+    function go() { if (g === gen && demoFn) demoFn(); }   // 3.284.5 (the owner) the answer starts right after the crossfade, no wait
     setTimeout(function () {
       if (g !== gen) return;
+      rb.classList.remove('rp-go');                                    // 3.284.5 its roll is over: put back with the panel (build), it must not roll again
       trAway(w.firstChild);
       trXfade($stage, build, function () { return $stage; }, go, calm);
-    }, calm ? 0 : 800);
+    }, trRpWait(rb, calm));
   }
   function demoEnd() {
     demo = false; var rb = $dock.querySelector('.tr-replay'), r = $dock.querySelector('.tr-res > .q-result');
@@ -10302,6 +10305,9 @@ function trAway(r) {
   var b = r.getBoundingClientRect(); r.style.setProperty('--away', Math.max(0, Math.ceil(window.innerHeight - b.top + b.height)) + 'px');   // past the screen's foot even if the page below it moves
   r.classList.add('tr-away');
 }
+/* 3.284.5 (the owner, 19 Dec 2026): the answer starts as soon as the replay button's roll is over (--t-rp-tap, 800 ms), at once
+   when it does not roll (motion off, the app's or the phone's) */
+function trRpWait(rb, off) { return off || !rb || !window.getComputedStyle || getComputedStyle(rb).animationName !== 'tr-rp-go' ? 0 : 800; }
 function trXfade(el, rebuild, find, done, calm) {
   if (calm || !el || !elPhone) { rebuild(); done(); return; }
   var pr = elPhone.getBoundingClientRect(), r = el.getBoundingClientRect(), gh = el.cloneNode(true), ne;
@@ -10328,9 +10334,9 @@ ACTIONS['tr-replay'] = function () {
       g.pcs.forEach(function (p) { it.P[p.id] = { k: 0, z: -1, r: 0, c: 0, out: false, lock: false }; });
       repaint();
     }, function () { return document.querySelector('.qz .gm-fit'); }, function () {
-      setTimeout(function () { if (S && !S.done && S.items[S.i] === it && it.demo) fitSteps(it); }, off ? 0 : 200);
+      if (S && !S.done && S.items[S.i] === it && it.demo) fitSteps(it);   // 3.284.5 (the owner) right after the crossfade, no wait
     }, off);
-  }, off ? 0 : 800);
+  }, trRpWait(rb, off));
 };
 /* 3.267.0 THE VENN TRAINING (the owner, 17 Dec 2026): three circles of red, green and blue light on a black card, each of its
    seven parts dim until tapped, then lit in its own colour (the parts where circles meet mix as light: yellow, cyan, magenta,
@@ -10401,7 +10407,7 @@ ACTIONS.vr = function (el) {
 };
 /* the answer shown, one part at a time (DESIGN §0 row 30): each part wrongly lit goes dim, then each part of the answer lights up,
    VN_GAP (520 ms, as --t-dot) apart; the card's edge turns green only after the last */
-function vnSteps(it) {
+function vnSteps(it, now) {   // now: the replay, its first part lit at once (3.284.5)
   var g = it.g, list = [], k;
   for (k = 0; k < 7; k++) if (it.on[k] && g.ans.indexOf(k) < 0) list.push([k, 0]);
   g.ans.forEach(function (k) { if (!it.on[k]) list.push([k, 1]); });
@@ -10413,7 +10419,7 @@ function vnSteps(it) {
     repaint();
     setTimeout(one, VN_GAP);
   }
-  setTimeout(one, list.length && !qMotionOff() ? VN_GAP : 0);
+  setTimeout(one, list.length && !qMotionOff() && !now ? VN_GAP : 0);
 }
 /* the replay: the panel steps aside, every part goes dim, then the answer lights up again one part at a time */
 function vnReplay(it) {
@@ -10423,9 +10429,9 @@ function vnReplay(it) {
     if (!S || S.done || S.items[S.i] !== it || !it.demo) return;
     trAway(document.getElementById('fb'));
     trXfade(document.querySelector('.qz .gm-vn'), function () { it.on = {}; repaint(); }, function () { return document.querySelector('.qz .gm-vn'); }, function () {
-      setTimeout(function () { if (S && !S.done && S.items[S.i] === it && it.demo) vnSteps(it); }, off ? 0 : 200);
+      if (S && !S.done && S.items[S.i] === it && it.demo) vnSteps(it, true);   // 3.284.5 (the owner) right after the crossfade, no wait
     }, off);
-  }, off ? 0 : 800);
+  }, trRpWait(rb, off));
 }
 function fitSolve(it) {
   var g = it.g, good = fitGood(it), fixed = {}, sol;
