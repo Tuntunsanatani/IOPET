@@ -2217,6 +2217,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-pc.bad,.trm-pc.bad .trm-ch{color:var(--hl1-e)}
 
 .trm-float{position:absolute;left:0;top:0;z-index:50;pointer-events:none;margin:0;will-change:transform}
+.trm-float.trm-float{position:absolute}   /* 3.284.3 (the owner's bug, 19 Dec 2026: a letter in the hand was not seen, and the page jumped up as it was held) a mirror or water letter is a .trm-lt, whose position:relative came later and won: the letter in the hand (and a letter gliding to its place when the answer is shown) fell into the page below the screen and lifted everything by its height. In the hand, it floats over the page */
 .trm-float.glide{transition:transform var(--t-show) var(--ease-show)}   /* 3.241.0 (the owner, 14 Dec 2026) the answer shown: a slower, even glide that starts and lands softly, never a sudden rush */
 .trm-pc.back{animation:tr-back var(--t-q-in) var(--ease-std)}
 .trm-lt{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -6335,7 +6336,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.284.2',
+  VERSION: '3.284.3',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
