@@ -1669,6 +1669,8 @@ html.on-splash{--bg:#100F1C;--bg-deep:#100F1C;--bar:#100F1C}   /* from the very 
 @keyframes q-ghost{from{background:var(--neutral);color:var(--on-neutral)}}
 .qz .q-dock .q-ghost .q-skip,.qz .q-dock.off .q-skip,.qz .q-dock.off .btn-check{background:var(--off);color:var(--ink-off);border-color:transparent;box-shadow:none;transform:none;animation:none}
 .qz .q-dock .q-ghost .btn-check{animation:none}   /* 3.263.0 (the owner, 15 Dec 2026, Brilliant): Check pressed, Skip steps back with it, grey and out of reach */
+.qz .q-dock .q-ghost .btn-check{transform:translateY(4px);-webkit-text-fill-color:currentColor}.qz .q-dock .q-ghost.up .btn-check{transform:none}   /* 3.284.2 (the owner's bug, 19 Dec 2026: the buttons jumped as a sheet came or went) the grey Check behind a sheet lies where a grey Check lies (sunk, 4 px down), so it does not hop up as the sheet comes over a pressed Check, nor down as Try again goes; Skip pressed while Check was up: it stays up. Its word whole, as a grey Check's (the 88 % is for a button that can be pressed) */
+.qz .q-dock .q-ghost.back .q-skip{background:transparent;color:var(--ink-skip);border-color:var(--edge);box-shadow:0 2px 0 var(--edge),var(--edge-in);transition:none}   /* 3.284.2 Try again tapped: under the going sheet Skip is already the Skip that comes back, so nothing changes as the sheet leaves */
 .calm .qz .opt-btn,.calm .qz .opt-btn::before,.calm .qz .opt-btn::after,.calm .qz .opt-mk,.calm .qz .q-result,.calm .qz .qr-go,.calm .qz .fb-xp,.calm .qz .fb-title,.calm .qz .btn-check{animation:none !important;transition:none !important}
 @media (prefers-reduced-motion:reduce){.qz .opt-btn,.qz .opt-btn::before,.qz .opt-btn::after,.qz .opt-mk,.qz .q-result,.qz .qr-go,.qz .fb-xp,.qz .fb-title,.qz .btn-check{animation:none !important;transition:none !important}}
 /* 3.33.0 PRACTICE AS A GAME (DESIGN.md §12.16). The pieces are the quiz's own: a card is an option's panel, a tile and a key are
@@ -6333,7 +6335,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.284.1',
+  VERSION: '3.284.2',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -11549,7 +11551,7 @@ SCREENS.practice = function () {
     ok = latest === q.a;
     /* the result sheet (3.12.0; 3.32.0 one height in every state, so nothing on the page moves when it comes; the way to the
        answer is one tap away, "Why?", once the answer is shown) */
-    html += '<div class="q-dock res' + (stage === 'done' && it.why ? ' why' : '') + '">' + (fresh ? '<div class="q-ghost" aria-hidden="true"><span class="btn q-skip">Skip</span><span class="btn btn-check">Check</span></div>' : '') + '<div class="q-result ' + (ok ? 'ok' : 'bad') + (stage === 'miss' ? ' try' : '') + (it.why ? ' open' : '') + (fresh ? ' fresh' : '') + (it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '') +
+    html += '<div class="q-dock res' + (stage === 'done' && it.why ? ' why' : '') + '">' + (fresh ? '<div class="q-ghost' + (latest === -1 && S.ghUp ? ' up' : '') + '" aria-hidden="true"><span class="btn q-skip">Skip</span><span class="btn btn-check">Check</span></div>' : '') + '<div class="q-result ' + (ok ? 'ok' : 'bad') + (stage === 'miss' ? ' try' : '') + (it.why ? ' open' : '') + (fresh ? ' fresh' : '') + (it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '') +
       '" id="fb" role="status"><div class="qr-head"><span class="fb-title">' + (ok ? (S.train ? (it.retry || S.trAll0 ? 'Well done!' : 'Nice!') : 'Correct!') : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
       (stage === 'done' && S.train && it.g && (it.g.t === 'fit' || it.g.t === 'vn') ? '<button type="button" class="qr-why tr-replay' + (it.replaySeen ? '' : ' hint') + '" data-act="tr-replay" aria-label="See the answer again, step by step"' + (it.demo ? ' aria-disabled="true"' : '') + '><span class="qr-q">' + trRpIcon() + '</span></button>' : '') +   // 3.243.0 (the owner) every Training
       (stage === 'done' && !S.train ? '<button type="button" class="qr-why' + (it.why || it.whySeen ? '' : ' hint') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (it.why ? 'true' : 'false') + '"><span class="qr-q">?</span></button>' : '') +   // 3.62.0 (the owner) a ? right by the result's word
@@ -13723,11 +13725,12 @@ function checkNow() {
 }
 var SHOWN_AFTER_MISS = 500;
 ACTIONS.skip = function () {
-  var it, stage, before;
+  var it, stage, before, ck;
   if (!S || S.done || S.chkWait) return;   // 3.263.0 Check pressed: Skip is no longer there to press
   it = S.items[S.i];
   if (!it) return;
   stage = qStage(it);
+  ck = elScreens.querySelector('.qz .q-dock [data-act=check]'); S.ghUp = !!(ck && !ck.disabled);   // 3.284.2 Check up as Skip is pressed: its grey ghost stays up
   if (stage === 'ask') { it.pick = -1; S.skipped++; }
   else if (stage === 'ask2') it.pick2 = -1;           // 3.32.0 the second try given up: the answer is shown
   else return;
@@ -13779,7 +13782,7 @@ ACTIONS.retry = function (pos, key) {
   };
   sh = $('fb');
   if (typeof key === 'string') S.keyQ = [key];
-  if (sh && !calmMotion()) { S.leaving = true; sh.classList.add('leave'); setTimeout(on, typeof key === 'string' ? 100 : 200); } else on();
+  if (sh && !calmMotion()) { S.leaving = true; if (sh.previousSibling && sh.previousSibling.classList && sh.previousSibling.classList.contains('q-ghost')) sh.previousSibling.classList.add('back'); sh.classList.add('leave'); setTimeout(on, typeof key === 'string' ? 100 : 200); } else on();
 };
 ACTIONS.next = function () {
   var it;
