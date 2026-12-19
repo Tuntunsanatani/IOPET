@@ -2192,7 +2192,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 @keyframes tr-up{from{transform:translateY(100%)}}
 .tr-res{position:absolute;left:0;right:0;bottom:0;z-index:20}   /* 3.242.0 (the owner) solved by hand: a set's result panel, over the dock as Try again is */
 .tr-replay[disabled]{opacity:1}
-.tr-res.tr-try{pointer-events:none}
+.tr-res.tr-try{pointer-events:none}.tr-res.tr-try .q-result{pointer-events:auto;cursor:pointer}   /* 3.284.4 the sheet takes its own tap (Try again); the room round it stays the page's */
 .qz .qr-why.tr-replay .qr-q{display:inline-flex;transform-origin:50% 50%}
 .qz .qr-why.tr-replay.hint{animation:tr-rp var(--t-rp) var(--ease-std) var(--t-sheet) infinite both}   /* 3.244.0 (the owner) the button grows, its arrow rolls once round, it settles; again after a rest of about 900 ms */
 .qz .qr-why.tr-replay.hint .qr-q{animation:tr-rp-q var(--t-rp) var(--ease-std) var(--t-sheet) infinite both}
@@ -2217,6 +2217,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-pc.bad,.trm-pc.bad .trm-ch{color:var(--hl1-e)}
 
 .trm-float{position:absolute;left:0;top:0;z-index:50;pointer-events:none;margin:0;will-change:transform}
+.trm-float.trm-float{position:absolute}   /* 3.284.3 (the owner's bug, 19 Dec 2026: a letter in the hand was not seen, and the page jumped up as it was held) a mirror or water letter is a .trm-lt, whose position:relative came later and won: the letter in the hand (and a letter gliding to its place when the answer is shown) fell into the page below the screen and lifted everything by its height. In the hand, it floats over the page */
 .trm-float.glide{transition:transform var(--t-show) var(--ease-show)}   /* 3.241.0 (the owner, 14 Dec 2026) the answer shown: a slower, even glide that starts and lands softly, never a sudden rush */
 .trm-pc.back{animation:tr-back var(--t-q-in) var(--ease-std)}
 .trm-lt{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
@@ -6335,7 +6336,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.284.2',
+  VERSION: '3.284.4',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9775,6 +9776,16 @@ AFTER.train = function (sc) {
   ch = root.getAttribute('data-ch');
   trMount(root, ch, p);
 };
+/* 3.284.4 (the owner's bug, 19 Dec 2026) Training's Try again goes as a set's does: a tap on it, or anywhere on the page above it,
+   or a touch on a piece, and it slides down (the set's .leave, 200 ms; at once with Reduce animations). It no longer lets a tap
+   through to Skip or Check under it. */
+function trFold(sheet, calm) {
+  var r = sheet && sheet.parentNode ? sheet.querySelector('.q-result') : null;
+  if (!r) return;
+  if (calm) { sheet.parentNode.removeChild(sheet); return; }
+  r.style.pointerEvents = 'none'; r.classList.add('leave');
+  setTimeout(function () { if (sheet.parentNode) sheet.parentNode.removeChild(sheet); }, 200);
+}
 /* 3.243.0 (the owner, 14 Dec 2026): Try again in Training is the set's own panel (Not quite, and Try again under it), not a band of its own */
 /* 3.244.0 (the owner, 14 Dec 2026) the replay's arrow: one even arc with a square-cut start and a solid, sharp triangle for its head */
 function trRpIcon() {
@@ -9782,6 +9793,9 @@ function trRpIcon() {
 }
 function trTry(h) {
   return h('div', 'qz tr-res tr-try', '<div><div class="q-dock"><div class="q-result bad try fresh"><div class="qr-head"><span class="fb-title">Not quite</span><span class="qr-sp"></span></div><div class="qr-go qr-try"><span>Try again</span></div></div></div></div>');
+}
+function trTryOn(h, fold) {   // 3.284.4 (the owner's bug, 19 Dec 2026: Try again did nothing at a tap) a tap on it is Try again, as in a set
+  var e = trTry(h); e._fold = fold; e.addEventListener('click', fold); return e;
 }
 function trMount(root, ch, p) {
   /* 3.209.0 (the owner, 12 Dec 2026): no words at all. Only the figure, the pieces, Try again, Check and Continue: the child finds out
@@ -9797,6 +9811,7 @@ function trMount(root, ch, p) {
   function sv(tag, at) { var e = document.createElementNS(NS, tag), k; for (k in at) if (has(at, k)) e.setAttribute(k, at[k]); return e; }
   function button(cls, label, fn) { var b = h('button', 'btn ' + cls, label); b.type = 'button'; b.onclick = fn; return b; }
   function clear() { $stage.innerHTML = ''; $dock.innerHTML = ''; $stage.scrollTop = 0; }
+  $stage.addEventListener('click', function () { var t = $dock.querySelector('.tr-try'); if (t && t._fold) t._fold(); });   // 3.284.4 a tap on the page above Try again is Try again
   function contentW() { return Math.min(root.clientWidth || window.innerWidth, 412) - 48; }
   var seen = {};
   function dots(on) {
@@ -10009,7 +10024,7 @@ function trMount(root, ch, p) {
       return null;
     }
     function select(pc) { pieces.forEach(function (q) { if (q.st === 'sel') q.st = ''; }); if (pc) pc.st = 'sel'; }
-    function foldTry() { if (trySheet && trySheet.parentNode) trySheet.parentNode.removeChild(trySheet); trySheet = null; }
+    function foldTry() { trFold(trySheet, calm); trySheet = null; }
     function hook(e) {
       e.addEventListener('pointerdown', function (ev) {
         if (done || (ev.button && ev.button > 0)) return;
@@ -10076,7 +10091,7 @@ function trMount(root, ch, p) {
       if (fl) { fl.className = 'tr-pc float bad'; setTimeout(function () { if (fl.parentNode) fl.parentNode.removeChild(fl); }, calm ? 0 : 420); }
       setTimeout(function () {
         var a = {}; a[pc.id] = 'back'; render(a);
-        if (last) setTimeout(function () { if (c0 === gen) reveal(); }, calm ? 0 : TR_SHOW_WAIT); else { trySheet = trTry(h); /* 3.243.0 (the owner) the set's own Try again panel, in every Training */ $dock.appendChild(trySheet); }
+        if (last) setTimeout(function () { if (c0 === gen) reveal(); }, calm ? 0 : TR_SHOW_WAIT); else { trySheet = trTryOn(h, foldTry); /* 3.243.0 (the owner) the set's own Try again panel, in every Training */ $dock.appendChild(trySheet); }
       }, calm ? 0 : 420);
     }
     /* the tries are over: the right pieces turn and move in by themselves, and the answer shows */
@@ -10788,7 +10803,7 @@ function trmLevel(c, l) {
   var bar = h('div', 'trm-bar'), skip = c.button('btn-line trm-skip', 'Skip', function () { if (!done) { foldTry(); skipped = true; finish(false); } }),
     chk = c.button('btn-primary btn-check', 'Check', function () { check(); });
   chk.disabled = true; bar.appendChild(skip); bar.appendChild(chk); $dock.appendChild(bar);
-  function foldTry() { if (trySheet && trySheet.parentNode) trySheet.parentNode.removeChild(trySheet); trySheet = null; }
+  function foldTry() { trFold(trySheet, calm); trySheet = null; }
   function ready(on) {
     var was = !chk.disabled; chk.disabled = done || !on;
     /* 3.237.0 (the owner) Check comes ready, or steps back, softly: as a set's Check (.rise), and back the same way (.fall) */
@@ -10802,7 +10817,7 @@ function trmLevel(c, l) {
     misses++; c.sense('wrong'); chk.disabled = true;
     G.wrong(r, function () {
       if (misses >= 2) { setTimeout(function () { if (c.gen() === myGen) finish(false); }, calm ? 0 : TR_SHOW_WAIT); return; }   /* 3.260.0 (the owner) the miss is seen, a moment's rest, then the answer */
-      trySheet = trTry(h); /* 3.243.0 (the owner) the set's own Try again panel, in every Training */ $dock.appendChild(trySheet);
+      trySheet = trTryOn(h, foldTry); /* 3.243.0 (the owner) the set's own Try again panel, in every Training */ $dock.appendChild(trySheet);
     });
   }
   function finish(own) {
