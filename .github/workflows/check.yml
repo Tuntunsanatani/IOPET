@@ -10,7 +10,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04          # pinned: Playwright 1.56.1 installs no Chromium on ubuntu-latest (26.04)
-    timeout-minutes: 10
+    timeout-minutes: 30          # the checks grew past 10 minutes (every run was cancelled at 10 since 18 Dec); a full run takes about 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
