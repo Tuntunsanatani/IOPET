@@ -461,9 +461,9 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: 'Every Training teaches its answer step by step, with the result panel and the replay (row 30)', since: '3.243.0-3.244.0', status: 'FINAL, the owner, 14 Dec 2026',
+    ,{ what: 'Every Training teaches its answer step by step, with the result panel and the replay (row 30)', since: '3.243.0-3.244.0', status: 'FINAL, the owner, 14 Dec 2026; the replay\'s tap at once, its own roll, the answer right after it, at the owner\'s request 19 Dec 2026 (3.284.5)',
       test: () => { const e = [];
-        for (const line of ["rb.classList.add('rp-go');", ".qz .qr-why.tr-replay.rp-go{animation:tr-rp var(--t-rp) var(--ease-std) both}", ".trm-el.turn.ccw svg{animation-name:trm-turn-b}", ".qz .q-result.tr-away{transform:translateY(var(--away,100vh));transition:transform var(--t-away) var(--ease-std)}", "function trXfade(el, rebuild, find, done, calm) {", "trXfade($stage, build, function () { return $stage; }, go, calm);", "(it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '')", "r.classList.remove('tr-away'); r.classList.add('tr-back');", "'qr-why hint tr-replay'", 'data-act="tr-replay"', "ACTIONS['tr-replay'] = function () {", 'var FIT_SHOW = 640, FIT_GAP = 360;', "TURN = calm ? 0 : 520;",
+        for (const line of ["rb.classList.add('rp-go');", ".qz .qr-why.tr-replay.rp-go{animation:tr-rp-go var(--t-rp-tap) var(--ease-std) both}", "@keyframes tr-rp-go{0%{transform:none}22%,78%{transform:scale(1.15)}100%{transform:none}}", "@keyframes tr-rp-go-q{0%{transform:none}100%{transform:rotate(-360deg)}}", "--t-rp-tap:800ms;", "function trRpWait(rb, off) {", ".trm-el.turn.ccw svg{animation-name:trm-turn-b}", ".qz .q-result.tr-away{transform:translateY(var(--away,100vh));transition:transform var(--t-away) var(--ease-std)}", "function trXfade(el, rebuild, find, done, calm) {", "trXfade($stage, build, function () { return $stage; }, go, calm);", "(it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '')", "r.classList.remove('tr-away'); r.classList.add('tr-back');", "'qr-why hint tr-replay'", 'data-act="tr-replay"', "ACTIONS['tr-replay'] = function () {", 'var FIT_SHOW = 640, FIT_GAP = 360;', "TURN = calm ? 0 : 520;",
                             '.trm-float.glide{transition:transform var(--t-show) var(--ease-show)}', '.trm-el.turn.slow svg{animation-duration:var(--t-dot)}', "again ? 'Well done!' : 'Nice!'", "it.retry || S.trAll0 ? 'Well done!' : 'Nice!'", 't = setTimeout(take, 160);', 'function trTry(h) {', 'function trRpIcon() {', 'M6.79 16.37A6.8 6.8 0 1 0 8.81 6.00', 'M4.75 8.16L7.21 2.99L10.40 9.00Z', '--t-rp:1600ms;', '@keyframes tr-rp{0%{transform:none}18%,62%{transform:scale(1.15)}80%,100%{transform:none}}', '@keyframes tr-rp-q{0%,18%{transform:none}62%,100%{transform:rotate(-360deg)}}', '.busy .spin{width:26px', '.qz .qr-why.tr-replay,.qz .qr-why.tr-replay:focus,.qz .qr-why.tr-replay:focus-visible{outline:none}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         if (/[}\n]\.spin\{/.test(html) || /classList\.add\('spin'\)/.test(html)) e.push('the replay tap must not wear the busy spinner (3.259.0, FINAL)');
@@ -757,7 +757,7 @@ const server = http.createServer((req, res) => {
         if (!(await page.locator('.mp-n.tr-step.done').count())) throw new Error('after the last level the chapter page does not show Training done');
         await click('[data-act=back]', 900);
       })
-      && await step('Training (3.210.0): दर्पण प्रतिबिंब, गिनती, शृंखला, सादृश्यता: every level played in the browser (letters turned and dragged, corners tapped, pieces carried in, one by touch), Check as the quiz\'s, a miss, the answer shown after two', async () => {
+      && await step('Training (3.210.0): दर्पण प्रतिबिंब, गिनती, शृंखला, सादृश्यता: every level played in the browser (letters turned and dragged, a figure\'s parts selected and counted, pieces carried in, one by touch), Check as the quiz\'s, a miss, the answer shown after two', async () => {
         const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
         const drag = async (g, t, touch) => {
           if (touch) {
@@ -771,7 +771,7 @@ const server = http.createServer((req, res) => {
         const tap = async sel => { const a = await mid(sel); await page.mouse.click(a.x, a.y); await page.waitForTimeout(250); };
         const checkOff = async n => { if (!(await page.locator('.trm-bar .btn-check[disabled]').count())) throw new Error(n + ': Check is not waiting (disabled) before an answer'); };
         const press = async () => { await page.locator('.trm-bar .btn-check:not([disabled])').first().waitFor({ state: 'visible', timeout: 3000 }); await click('.trm-bar .btn-check', 700); };
-        const won = async n => { try { await page.locator('.trm-mfig.won, .trm-cbox.won, .trm-big.won').first().waitFor({ state: 'attached', timeout: 9000 }); } catch (e) { throw new Error(n + ': no green figure'); } };   // 3.243.0 the answer is shown step by step: it takes a few seconds
+        const won = async (n, ms) => { try { await page.locator('.trm-mfig.won, .trm-cbox.won, .trm-big.won').first().waitFor({ state: 'attached', timeout: ms || 9000 }); } catch (e) { throw new Error(n + ': no green figure'); } };   // 3.243.0 the answer is shown step by step: it takes a few seconds
         const v = () => page.evaluate(() => { const w = window.__iopetTrain.view(), l = window.__iopetTrain.data(); return { kind: l.kind, ans: l.ans }; });
         const pickDrag = async (k, touch) => { const g = await mid('.trm-pool .trm-home:nth-child(' + (k + 1) + ') .trm-pc'); const t = await page.evaluate(() => { const f = window.__iopetTrain.view().fig.getBoundingClientRect(); return { x: f.left + f.width / 2, y: f.top + f.height / 2 }; }); await drag(g, t, touch); };
         for (const ch of ['mi', 'cf', 'fs', 'fa']) {
@@ -786,19 +786,43 @@ const server = http.createServer((req, res) => {
             const k = await v(), misses = i === 2 ? 1 : i === 9 ? 2 : 0;
             const wide = await page.evaluate(() => { const st = document.querySelector('.tr-stage'); return [...st.querySelectorAll('.trm-figwrap,.trm-pool,.trm-tray,.trm-brow')].some(e => { const r = e.getBoundingClientRect(); return r.left < -1 || r.right > innerWidth + 1; }); });
             if (wide) throw new Error(n + ': wider than the screen');
-            if (k.kind === 'mopts' || k.kind === 'fopts' || k.kind === 'cnum') {
-              if (k.kind === 'cnum' && i < 2) {   /* the counting aid: tap the corners of every shape */
-                const pts = await page.evaluate(() => { const w = window.__iopetTrain.view(); return w.all.map(s => s.length === 3 ? s : [s[0], s[2]]); });
-                const y0 = await page.evaluate(() => window.__iopetTrain.view().board.getBoundingClientRect().top);
-                for (const sh of pts) for (const j of sh) {   /* each tap where the corner is now */
-                  const q = await page.evaluate(j => { const w = window.__iopetTrain.view(), b = w.board.getBoundingClientRect(); return { x: b.left + w.F.pts[j][0] * w.sc, y: b.top + w.F.pts[j][1] * w.sc }; }, j);
-                  await page.mouse.click(q.x, q.y); await page.waitForTimeout(60);
-                }
-                const y1 = await page.evaluate(() => window.__iopetTrain.view().board.getBoundingClientRect().top);
-                if (Math.abs(y1 - y0) > 1) throw new Error(n + ': the figure moved by ' + Math.round(y1 - y0) + ' px while shapes were found');
-                const f = await page.evaluate(() => window.__iopetTrain.view().found());
-                if (f !== pts.length) throw new Error(n + ': tapping corners found ' + f + ' of ' + pts.length + ' shapes');
+            if (k.kind === 'cnum') {   /* 3.285.0 counted part by part: parts selected (a tap, the thumb drawn on), + adds a shape, Check */
+              const sh = await page.evaluate(() => window.__iopetTrain.view().all.map(a => a.fs));
+              const part = i => page.evaluate(i => { const w = window.__iopetTrain.view(), r = w.board.getBoundingClientRect(), f = w.faces[i]; return { x: r.left + f.c[0] * w.sc, y: r.top + f.c[1] * w.sc }; }, i);
+              const found = () => page.evaluate(() => window.__iopetTrain.view().found());
+              const addK = async j => {
+                if (i < 2) {   /* by hand: one part tapped, or the thumb drawn across a shape's parts */
+                  const q = []; for (const f of sh[j]) q.push(await part(f));
+                  if (q.length === 1) await page.mouse.click(q[0].x, q[0].y);
+                  else { await page.mouse.move(q[0].x, q[0].y); await page.mouse.down(); for (const p of q.slice(1)) await page.mouse.move(p.x, p.y, { steps: 6 }); await page.mouse.up(); }
+                } else await page.evaluate(fs => window.__iopetTrain.view().choose(fs), sh[j]);
+                await page.waitForTimeout(60);
+                const want = sh[j].join('-'), got = await page.evaluate(() => window.__iopetTrain.view().sel());
+                if (got !== want) throw new Error(n + ': the parts selected are ' + got + ', not ' + want);
+                await page.locator('.trm-add.on').first().click(); await page.waitForTimeout(120);
+              };
+              const y0 = await page.evaluate(() => window.__iopetTrain.view().board.getBoundingClientRect().top);
+              if (i === 0) {   /* a shape already counted does not count again */
+                await addK(0); await addK(0); await page.waitForTimeout(800);
+                if (await found() !== 1) throw new Error(n + ': a shape counted twice');
               }
+              const order = sh.map((x, j) => j).filter(j => !(i === 0 && j === 0));
+              if (misses) {
+                await addK(order.shift()); await press(); await page.waitForTimeout(700);
+                if (!(await page.locator('.tr-try .qr-try').count())) throw new Error(n + ': no Try again when shapes are missing');
+                if (misses === 2) { await addK(order.shift()); await press(); await page.waitForTimeout(900); await won(n, 1000 * sh.length + 9000);   // the shapes not found, one at a time
+                  if (await found() !== sh.length) throw new Error(n + ': the answer shown counts ' + (await found()) + ' of ' + sh.length);
+                  await click('.tr-res .qr-go', 600); continue; }
+              }
+              for (const j of order) await addK(j);
+              const y1 = await page.evaluate(() => window.__iopetTrain.view().board.getBoundingClientRect().top);
+              if (Math.abs(y1 - y0) > 1) throw new Error(n + ': the figure moved by ' + Math.round(y1 - y0) + ' px while shapes were counted');
+              if (await found() !== sh.length) throw new Error(n + ': counted ' + (await found()) + ' of ' + sh.length + ' shapes');
+              await press(); await won(n);
+              if (i === 0) await geo('a ' + ch + ' level answered');
+              await click('.tr-res .qr-go', 600); continue;
+            }
+            if (k.kind === 'mopts' || k.kind === 'fopts') {
               for (let m = 0; m < misses; m++) {
                 const w = (k.ans + 1 + m) % 4;
                 await pickDrag(w, false); await press(); await page.waitForTimeout(700);
