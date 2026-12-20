@@ -135,7 +135,8 @@
   --bar:#141414;                    /* the phone's top bar (BAR in app.js, the same value) = the page colour */
   --ic-p:#FFF8E7;--ic-ps:#CFC8B6;--ic-pes:#A39C8C;--ic-pef:#E6DFCC;--ic-pedge:transparent;   /* the drawings' paper: the cream of the diya's bowl */
   --r-sm:12px;--word-shadow:0 1px 2px rgba(0,0,0,.2);--bar-shade:0 6px 10px -4px var(--shadow);--opt-shade:inset 0 1px 2px var(--bw-opt) rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.2);--btn-light:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,0) 50%);--r-md:18px;--r-lg:24px;--r-xl:32px;--r-pill:999px;--r-btn:16px;
-  --tr-drop:drop-shadow(0 1px 2px rgba(0,0,0,.2));   /* 3.209.0 Training: a piece touched and a figure done, with the option panel's outer shadow */
+  --key-drop:drop-shadow(0 1px 2px rgba(0,0,0,.2));   /* 3.285.0 (the owner, 20 Dec 2026) a control (a key, a tool's button) keeps the dark shadow in both looks; the grey one below is for figures */
+  --tr-drop:drop-shadow(0 1px 3px rgba(92,92,92,.9));   /* 3.209.0 Training: a piece touched and a figure done; 3.285.0 (the owner, 20 Dec 2026: "on dark a shadow is grey, charcoal, so it is seen") on dark the charcoal of --ink-deco, as on light the black */
   /* 3.49.0 the NMMS card (the owner): light mint in both looks; the name in the dark of the boy's bag; WIN in green; the
      prize in steel, raised, a glint crossing it; the orange disc behind the boy reaches under the prize's last figures */
   --nm-bg:linear-gradient(170deg,#EAF8F1 0%,#D5F1E4 100%);--nm-ink:#2A2530;--nm-win:#0E8A4E;--nm-steel-flat:#4E585E;
@@ -179,6 +180,7 @@
   color-scheme:dark;
 }
 [data-theme="light"]{
+  --tr-drop:drop-shadow(0 1px 2px rgba(0,0,0,.2));   /* Training's shadow on light: the option panel's outer shadow */
   --try-sheet:#FAE29F;--try-ink:#141414;--try-ink2:#5C5C5C;--try-x:rgba(20,20,20,.42);   /* 3.80.0 one more try: Brilliant's light yellow; at night a deep amber with yellow words (the owner: the light yellow glared in the dark) */
   --hl1:#FACC15;--hl1-e:#CA8A04;--hl2:#38BDF8;--hl2-e:#0284C7;--hl3:#F472B6;--hl3-e:#DB2777;--hl4:#4ADE80;--hl4-e:#16A34A;
   /* LIGHT: a matte light grey page, white cards, the same meanings. The flame is too light for letters on white, so text and
@@ -2262,7 +2264,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 @keyframes trm-no{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .trm-cans .trm-num{min-width:0;padding:0}   /* the count, next to the shape it counts */
 .trm-addrow{display:flex;justify-content:center;height:44px}
-.trm-add{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r-sm);background:var(--kp-key);color:var(--ink2);filter:var(--tr-drop);opacity:0;visibility:hidden;transform:scale(.9);transition:opacity var(--t-state) var(--ease-std),transform var(--t-state) var(--ease-std),visibility 0s linear var(--t-state);-webkit-tap-highlight-color:transparent}
+.trm-add{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r-sm);background:var(--kp-key);color:var(--ink2);filter:var(--key-drop);opacity:0;visibility:hidden;transform:scale(.9);transition:opacity var(--t-state) var(--ease-std),transform var(--t-state) var(--ease-std),visibility 0s linear var(--t-state);-webkit-tap-highlight-color:transparent}
 .trm-add.on{opacity:1;visibility:visible;transform:none;transition:opacity var(--t-state) var(--ease-std),transform var(--t-state) var(--ease-std)}
 .trm-add:active{color:var(--ink)}
 .calm .trm-add,.calm .trm-cpart{transition:none;animation:none}

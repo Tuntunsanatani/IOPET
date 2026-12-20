@@ -1510,8 +1510,9 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
   A letter tapped turns as a mirror (left-right) or as water (upside down); an arrow tapped turns 45°, a mark tapped turns black or
   white. A counting figure (3.285.0, the owner, 20 Dec 2026) is counted part by part: a tap on a part selects it, the thumb drawn
   on selects every part it crosses (a tap on a selected part lets it go); a selected part takes the next shape colour (`TR_COL`),
-  with no line round it and a shadow (`--tr-drop`). Under the figure, + adds the selection: a small flat key (2D, 44 px, the
-  keypad's corners `--r-sm` and key colour `--kp-key`, a shadow), its + charcoal (`--ink2`), black when pressed. A shape of the
+  with no line round it and a shadow (`--tr-drop`: black on light; on dark charcoal grey, `#5C5C5C` at 90 %, so it is seen, the
+  owner, 20 Dec 2026, for every Training's figures and pieces; a control such as + keeps the dark shadow in both looks, `--key-drop`). Under the figure, + adds the selection: a small flat key (2D, 44 px, the
+  keypad's corners `--r-sm` and key colour `--kp-key`, the dark shadow `--key-drop`), its + charcoal (`--ink2`), black when pressed. A shape of the
   kind asked (shown by the icon beside the count) counts one; one already counted flashes grey (`--ink2`), parts that are no such
   shape yellow (`--hl1-e`), and neither counts. Check: every shape found? A miss brings Try again; a second, or Skip, shows the
   shapes not found one at a time (650 ms apart), the count going up with each. No corner dots, no number options. The letters are the exam's (`[[word:]]`), the boxes and marks are drawn as the series questions draw them.
