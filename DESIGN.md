@@ -1510,6 +1510,8 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
   A letter tapped turns as a mirror (left-right) or as water (upside down); an arrow tapped turns 45°, a mark tapped turns black or
   white; a counting figure's corners are tapped to light up each shape (kept below as small pictures), then a number is carried
   onto the figure. The letters are the exam's (`[[word:]]`), the boxes and marks are drawn as the series questions draw them.
+  3.284.6 (the owner, 20 Dec 2026): in the mirror and water levels, "green" is the image's letters alone (the far side of the
+  mirror or the water line), in the right green; no box round the figure, and the word and the mirror MN keep their colours.
   Moving them into the quiz set as games of their own is the next step, so every Training reads as one.
 - **Kept:** a level done is a flag (`tr` + chapter + the level as a letter), synced like a passed Mark.
 - **Checked:** `check.js` plays every level through the quiz in the browser, turning and dragging the pieces (one drag by touch),
