@@ -2262,7 +2262,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-cfw{position:relative}
 .trm-add{position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:center;width:33px;height:33px;padding:0;border:0;border-radius:calc(var(--r-sm) * .75);background:var(--kp-key);color:var(--ink2);filter:var(--key-drop);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-50%) scale(.9);transition:opacity var(--t-state) var(--ease-std),transform var(--t-state) var(--ease-std),visibility 0s linear var(--t-state);-webkit-tap-highlight-color:transparent}
 .trm-add.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%);transition:opacity var(--t-state) var(--ease-std),transform var(--t-state) var(--ease-std),left var(--t-state) var(--ease-std),top var(--t-state) var(--ease-std)}
-.tr-stage>.trm-cnt{flex:0 0 auto}.tr-stage>.trm-figwrap.trm-cmid{margin:auto 0}.tr-stage>.trm-series.trm-ctop{margin-top:auto}.tr-stage>.trm-series.trm-ctop+.trm-cmid{margin-top:0}
+.tr-stage>.trm-cnt{flex:0 0 auto;margin-bottom:56px}   /* 3.288.1 (the owner, 20 Dec 2026: "so it is seen after Check") the count stands 24 px over the result panel (156 px), not under it */.tr-stage>.trm-figwrap.trm-cmid{margin:auto 0}.tr-stage>.trm-series.trm-ctop{margin-top:auto}.tr-stage>.trm-series.trm-ctop+.trm-cmid{margin-top:0}
 .trm-cnt .trm-cic{color:var(--ink)}
 .trm-add:active{color:var(--ink)}
 .calm .trm-add,.calm .trm-cpart{transition:none;animation:none}
@@ -6336,7 +6336,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.288.0',
+  VERSION: '3.288.1',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -11206,7 +11206,7 @@ function trmLevel(c, l) {
     return s;
   }
   function poly(F, ids, col, op) { return sv('polygon', { points: ids.map(function (i) { return F.pts[i][0] + ',' + F.pts[i][1]; }).join(' '), style: 'fill:' + col + ';fill-opacity:' + op + ';stroke:' + col, 'class': 'trm-hp' }); }
-  var SHAPE = { tri: 'M12 4L21 20H3Z', sq: 'M5 5H19V19H5Z', rect: 'M2 7H22V17H2Z' }, CF_PAD = 4, CF_BAR = 68;   // CF_BAR: the count's bar, as the keypad's answer (.gm .gm-field 68 px)
+  var SHAPE = { tri: 'M12 4L21 20H3Z', sq: 'M5 5H19V19H5Z', rect: 'M2 7H22V17H2Z' }, CF_PAD = 4, CF_BAR = 68 + 56;   // CF_BAR: the count's bar, as the keypad's answer (.gm .gm-field 68 px)
   function cnum() {
     /* 3.285.0 (the owner, 20 Dec 2026): the figure is counted part by part. A tap on a part selects it (its colour, no line, a
        shadow); the thumb drawn on selects every part it crosses. Under the figure + adds the selection: a shape of the kind asked
