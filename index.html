@@ -163,7 +163,7 @@
   --bw:1px;--bw-ctl:1.5px;--ring:1px;--bw-opt:1.6px;   /* 3.169.0 (the owner): an option's and a typed answer's line, 20 % under the 2 px edge, the same in every state */
   --h-ctl:56px;--h-btn:48px;--h-row:48px;--tap:44px;--ic:24px;--ic-sm:20px;--ic-xs:16px;
   --sp-icon:8px;--sp-rel:8px;--sp-in:16px;--sp-grp:16px;--sp-sec:24px;
-  --t-press:120ms;--t-state:180ms;--t-fade:200ms;--t-q-out:200ms;--t-q-in:220ms;--t-q-in-o:130ms;--ease-q-out:cubic-bezier(.4,0,1,1);--q-out-x:-8%;--q-in-x:50%;--ease-std:cubic-bezier(.4,0,.2,1);--t-show:640ms;--t-rp:1600ms;--t-rp-tap:800ms;--t-tick:140ms;--t-away:360ms;--t-xfade:640ms;--t-snap:1ms;--ease-show:cubic-bezier(.45,0,.2,1);
+  --t-press:120ms;--t-state:180ms;--t-fade:200ms;--t-q-out:200ms;--t-q-in:220ms;--t-q-in-o:130ms;--ease-q-out:cubic-bezier(.4,0,1,1);--q-out-x:-8%;--q-in-x:50%;--ease-std:cubic-bezier(.4,0,.2,1);--t-show:640ms;--t-rp:1600ms;--t-rp-tap:500ms;--t-tick:140ms;--t-away:360ms;--t-xfade:500ms;--t-snap:1ms;--ease-show:cubic-bezier(.45,0,.2,1);
   /* 3.16.0 MOTION TOKENS (DESIGN.md §7): two springs, written over at start by applyEase() as the real spring curves
      (CSS linear()); these cubic curves are what an old browser keeps. pop: small things, a little overshoot; sheet: no bounce. */
   --try-sheet:#3A3218;--try-ink:#FFDB70;--try-ink2:#D8C79A;--try-x:rgba(255,255,255,.4);--t-pop:250ms;--t-sheet:280ms;--t-nudge:1200ms;--t-hint:1510ms;--ease-pop:cubic-bezier(.34,1.3,.64,1);--ease-sheet:cubic-bezier(.05,.7,.1,1);--skel-hi:rgba(255,255,255,.07);
@@ -2201,8 +2201,8 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 @keyframes tr-rp{0%{transform:none}18%,62%{transform:scale(1.15)}80%,100%{transform:none}}
 @keyframes tr-rp-q{0%,18%{transform:none}62%,100%{transform:rotate(-360deg)}}
 .qz .qr-why.tr-replay.rp-go{animation:tr-rp-go var(--t-rp-tap) var(--ease-std) both}.qz .qr-why.tr-replay.rp-go .qr-q{animation:tr-rp-go-q var(--t-rp-tap) var(--ease-std) both}   /* 3.284.5 (the owner, 19 Dec 2026: the tap was late) a tap grows the button and rolls its arrow at once, together, over 800 ms; its own keyframes, for the browser does not start again a running animation of the same name (tr-rp), and the button only snapped to rest */
-@keyframes tr-rp-go{0%{transform:none}22%,78%{transform:scale(1.15)}100%{transform:none}}
-@keyframes tr-rp-go-q{0%{transform:none}100%{transform:rotate(-360deg)}}
+@keyframes tr-rp-go{0%{transform:scale(var(--rp0,1))}22%,78%{transform:scale(1.15)}100%{transform:none}}
+@keyframes tr-rp-go-q{0%{transform:rotate(var(--rq0,0deg))}100%{transform:rotate(calc(var(--rq0,0deg) - 360deg))}}   /* 3.287.0 (the owner, 20 Dec 2026: no jerk) a tap starts the roll from where the button and its arrow stood in their own repeat (--rp0, --rq0, rpFrom), not from rest */
 .qz .qr-why.tr-replay,.qz .qr-why.tr-replay:focus,.qz .qr-why.tr-replay:focus-visible{outline:none}   /* 3.257.0 (the owner) no ring round it after a tap */   /* 3.254.0 (the owner, 14 Dec 2026) tapped, the button plays its roll once, then the panel goes */
 .qz .q-result.tr-away{transform:translateY(var(--away,100vh));transition:transform var(--t-away) var(--ease-std)}
 .tr-ghost{position:absolute;margin:0 !important;pointer-events:none;z-index:4;transition:opacity var(--t-xfade) var(--ease-std)}   /* 3.256.0 the solved figure, fading out over the fresh one */
@@ -2222,7 +2222,6 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 
 .trm-float{position:absolute;left:0;top:0;z-index:50;pointer-events:none;margin:0;will-change:transform}
 .trm-float.trm-float{position:absolute}   /* 3.284.3 (the owner's bug, 19 Dec 2026: a letter in the hand was not seen, and the page jumped up as it was held) a mirror or water letter is a .trm-lt, whose position:relative came later and won: the letter in the hand (and a letter gliding to its place when the answer is shown) fell into the page below the screen and lifted everything by its height. In the hand, it floats over the page */
-.trm-float.glide{transition:transform var(--t-show) var(--ease-show)}   /* 3.241.0 (the owner, 14 Dec 2026) the answer shown: a slower, even glide that starts and lands softly, never a sudden rush */
 .trm-pc.back{animation:tr-back var(--t-q-in) var(--ease-std)}
 .trm-lt{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .trm-ch{display:block;line-height:1;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;pointer-events:none}   /* the exam's letters, as [[word:]] draws them */
@@ -6339,7 +6338,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.286.0',
+  VERSION: '3.287.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9891,7 +9890,7 @@ function trMount(root, ch, p) {
     /* 3.243.0 (the owner) every Training alike: shown by itself, the panel says Not quite, as in a figure's Training */
     var w = h('div', 'qz tr-res'), r = h('div', 'q-result ' + (own ? 'ok' : 'bad') + ' fresh'), hd = h('div', 'qr-head'), rb = h('button', 'qr-why hint tr-replay', '<span class="qr-q">' + trRpIcon() + '</span>');
     rb.type = 'button'; rb.setAttribute('aria-label', 'See the answer again, step by step');
-    rb.onclick = function () { rb.classList.remove('hint'); replay(w, rb); };
+    rb.onclick = function () { if (!demo) rpFrom(rb); rb.classList.remove('hint'); replay(w, rb); };
     hd.appendChild(h('span', 'fb-title', !own ? (sk ? 'Skipped' : 'Not quite') : again ? 'Well done!' : 'Nice!')); hd.appendChild(rb); hd.appendChild(h('span', 'qr-sp'));
     r.appendChild(hd); r.appendChild(button('qr-go ' + (own ? 'ok' : 'plain'), 'Continue', next)); w.appendChild(r); $dock.appendChild(w);
   }
@@ -9900,17 +9899,16 @@ function trMount(root, ch, p) {
     demo = true; rb.blur(); w.firstChild.classList.remove('fresh'); w.firstChild.classList.remove('tr-back');   // 3.255.0 its coming-back animation would play again when the panel is put back during the replay
     rb.classList.add('rp-go');                                         // 3.259.0 not 'spin': that is the busy spinner (a ring with a coloured arc); 3.254.0 (the owner) the roll once, then the panel goes down while the answer plays
     var g = ++gen;
+    /* 3.287.0 (the owner, 20 Dec 2026): at the tap, all at once, in TR_RP_MS (500 ms): the button grows and its arrow rolls round, the
+       answer in the figure fades out as the figure at the start fades in, and the panel goes down; TR_RP_GAP (75 ms) later the answer
+       starts to show itself. The panel is put back (build) before it is sent down, so it slides from where it stood */
     function build() {
       $stage.innerHTML = ''; $dock.innerHTML = ''; demoFn = null; level(LV[cur]);
-      $dock.innerHTML = ''; $dock.appendChild(w);
+      $dock.innerHTML = ''; $dock.appendChild(w); void w.offsetWidth; trAway(w.firstChild);
     }
-    function go() { if (g === gen && demoFn) demoFn(); }   // 3.284.5 (the owner) the answer starts right after the crossfade, no wait
-    setTimeout(function () {
-      if (g !== gen) return;
-      rb.classList.remove('rp-go');                                    // 3.284.5 its roll is over: put back with the panel (build), it must not roll again
-      trAway(w.firstChild);
-      trXfade($stage, build, function () { return $stage; }, go, calm);
-    }, trRpWait(rb, calm));
+    function go() { if (g === gen && demoFn) demoFn(); }
+    setTimeout(function () { rb.classList.remove('rp-go'); }, calm ? 0 : TR_RP_MS);   // its roll is over: it must not roll again when the panel is put back
+    trXfade($stage, build, function () { return $stage; }, function () { setTimeout(go, calm ? 0 : TR_RP_GAP); }, calm);
   }
   function demoEnd() {
     demo = false; var rb = $dock.querySelector('.tr-replay'), r = $dock.querySelector('.tr-res > .q-result');
@@ -10306,19 +10304,31 @@ function trAway(r) {
   var b = r.getBoundingClientRect(); r.style.setProperty('--away', Math.max(0, Math.ceil(window.innerHeight - b.top + b.height)) + 'px');   // past the screen's foot even if the page below it moves
   r.classList.add('tr-away');
 }
-/* 3.284.5 (the owner, 19 Dec 2026): the answer starts as soon as the replay button's roll is over (--t-rp-tap, 800 ms), at once
-   when it does not roll (motion off, the app's or the phone's) */
-function trRpWait(rb, off) { return off || !rb || !window.getComputedStyle || getComputedStyle(rb).animationName !== 'tr-rp-go' ? 0 : 800; }
+/* 3.287.0 (the owner, 20 Dec 2026: "reverse dabate hi ... 500 ms ... uske 75 ms baad sahi answer uthe"): the replay's roll, the crossfade
+   and the panel going down all start at the tap and take TR_RP_MS (--t-rp-tap, --t-xfade); the answer starts TR_RP_GAP after them */
+var TR_RP_MS = 500, TR_RP_GAP = 75;
+/* where the button and its arrow stand now (the repeat may be half way): the tap's roll starts there */
+function rpFrom(rb, from) {
+  var m, q, a, k;
+  if (!rb || !window.getComputedStyle) return;
+  if (from) { rb.style.setProperty('--rp0', from.style.getPropertyValue('--rp0')); rb.style.setProperty('--rq0', from.style.getPropertyValue('--rq0')); return; }
+  q = rb.querySelector('.qr-q');
+  m = /matrix\(([^,]+),\s*([^,]+)/.exec(getComputedStyle(rb).transform || ''); k = m ? Math.sqrt(m[1] * m[1] + m[2] * m[2]) : 1;
+  m = q && /matrix\(([^,]+),\s*([^,]+)/.exec(getComputedStyle(q).transform || ''); a = m ? Math.atan2(+m[2], +m[1]) * 180 / Math.PI : 0;
+  rb.style.setProperty('--rp0', (Math.round(k * 1000) / 1000) + ''); rb.style.setProperty('--rq0', (Math.round(a * 10) / 10) + 'deg');
+}
 function trXfade(el, rebuild, find, done, calm) {
   if (calm || !el || !elPhone) { rebuild(); done(); return; }
   var pr = elPhone.getBoundingClientRect(), r = el.getBoundingClientRect(), gh = el.cloneNode(true), ne;
   gh.removeAttribute('id'); gh.setAttribute('aria-hidden', 'true'); gh.classList.add('tr-ghost');
+  /* 3.287.0 a piece still moving (its animation is not copied) is held in the copy where it is seen, so it does not jump home */
+  (function (a, b) { var i, cs; for (i = 0; i < a.length && b[i]; i++) if (a[i].getAnimations && a[i].getAnimations().length) { cs = getComputedStyle(a[i]); b[i].style.transform = cs.transform; b[i].style.transformOrigin = cs.transformOrigin; b[i].style.opacity = cs.opacity; } })(el.querySelectorAll('*'), gh.querySelectorAll('*'));
   gh.style.left = (r.left - pr.left) + 'px'; gh.style.top = (r.top - pr.top) + 'px'; gh.style.width = r.width + 'px'; gh.style.height = r.height + 'px';
   elPhone.appendChild(gh);
   rebuild(); ne = find();
   if (ne) { ne.style.opacity = '0'; ne.classList.add('tr-xin'); void ne.offsetWidth; ne.style.opacity = ''; }
   void gh.offsetWidth; gh.style.opacity = '0';
-  setTimeout(function () { if (gh.parentNode) gh.parentNode.removeChild(gh); if (ne) ne.classList.remove('tr-xin'); done(); }, 660);
+  setTimeout(function () { if (gh.parentNode) gh.parentNode.removeChild(gh); if (ne) ne.classList.remove('tr-xin'); done(); }, TR_RP_MS);
 }
 ACTIONS['tr-replay'] = function () {
   var it = S && !S.done ? S.items[S.i] : null, g;
@@ -10326,19 +10336,23 @@ ACTIONS['tr-replay'] = function () {
   g = it.g; it.demo = true; it.replaySeen = true; it.fixed = false; it.touch = '';
   if (g.t === 'vn') { vnReplay(it); return; }
   /* 3.254.0 (the owner, 14 Dec 2026): the button rolls once, the panel goes down out of the way, the answer is shown, the panel comes back */
-  var off = qMotionOff(), rb = document.querySelector('.qz .tr-replay'), rs;
-  if (rb) { rb.classList.remove('hint'); rb.classList.add('rp-go'); rb.blur(); }
-  setTimeout(function () {
-    if (!S || S.done || S.items[S.i] !== it || !it.demo) return;
-    trAway(document.getElementById('fb'));
-    trXfade(document.querySelector('.qz .gm-fit'), function () {
-      g.pcs.forEach(function (p) { it.P[p.id] = { k: 0, z: -1, r: 0, c: 0, out: false, lock: false }; });
-      repaint();
-    }, function () { return document.querySelector('.qz .gm-fit'); }, function () {
-      if (S && !S.done && S.items[S.i] === it && it.demo) fitSteps(it);   // 3.284.5 (the owner) right after the crossfade, no wait
-    }, off);
-  }, trRpWait(rb, off));
+  trQzReplay(it, '.qz .gm-fit', function () { g.pcs.forEach(function (p) { it.P[p.id] = { k: 0, z: -1, r: 0, c: 0, out: false, lock: false }; }); }, function () { fitSteps(it); });
 };
+/* 3.287.0 (the owner, 20 Dec 2026) a question's replay, every kind alike (as a Training's, trMount): at the tap, together, in TR_RP_MS,
+   the button grows and rolls, the answer fades out as the start fades in, and the panel slides down; the answer TR_RP_GAP later. The
+   page drawn anew (repaint) gets the button's roll and the panel's slide back, from where they stood, so neither jumps */
+function trQzReplay(it, sel, reset, steps) {
+  var off = qMotionOff(), rb = document.querySelector('.qz .tr-replay'), t0 = Date.now();
+  if (rb) { rpFrom(rb); rb.classList.remove('hint'); rb.classList.add('rp-go'); rb.blur(); }
+  trXfade(document.querySelector(sel), function () {
+    reset(); repaint();
+    var nb = document.querySelector('.qz .tr-replay'), nf = document.getElementById('fb');
+    if (nb && !off) { rpFrom(nb, rb); nb.classList.add('rp-go'); setTimeout(function () { nb.classList.remove('rp-go'); }, Math.max(0, TR_RP_MS - (Date.now() - t0))); }
+    if (nf) { nf.classList.remove('tr-away'); void nf.offsetWidth; trAway(nf); }
+  }, function () { return document.querySelector(sel); }, function () {
+    setTimeout(function () { if (S && !S.done && S.items[S.i] === it && it.demo) steps(); }, off ? 0 : TR_RP_GAP);
+  }, off);
+}
 /* 3.267.0 THE VENN TRAINING (the owner, 17 Dec 2026): three circles of red, green and blue light on a black card, each of its
    seven parts dim until tapped, then lit in its own colour (the parts where circles meet mix as light: yellow, cyan, magenta,
    white). The student taps every part the question asks for, then Check. The parts are numbered as [[venn3]]'s numbers: 0 A only,
@@ -10423,17 +10437,7 @@ function vnSteps(it, now) {   // now: the replay, its first part lit at once (3.
   setTimeout(one, list.length && !qMotionOff() && !now ? VN_GAP : 0);
 }
 /* the replay: the panel steps aside, every part goes dim, then the answer lights up again one part at a time */
-function vnReplay(it) {
-  var off = qMotionOff(), rb = document.querySelector('.qz .tr-replay');
-  if (rb) { rb.classList.remove('hint'); rb.classList.add('rp-go'); rb.blur(); }
-  setTimeout(function () {
-    if (!S || S.done || S.items[S.i] !== it || !it.demo) return;
-    trAway(document.getElementById('fb'));
-    trXfade(document.querySelector('.qz .gm-vn'), function () { it.on = {}; repaint(); }, function () { return document.querySelector('.qz .gm-vn'); }, function () {
-      if (S && !S.done && S.items[S.i] === it && it.demo) vnSteps(it, true);   // 3.284.5 (the owner) right after the crossfade, no wait
-    }, off);
-  }, trRpWait(rb, off));
-}
+function vnReplay(it) { trQzReplay(it, '.qz .gm-vn', function () { it.on = {}; }, function () { vnSteps(it, true); }); }
 function fitSolve(it) {
   var g = it.g, good = fitGood(it), fixed = {}, sol;
   it.fixed = true; it.touch = '';
@@ -10454,6 +10458,40 @@ var FIT_STEP = 300;
    the rest over the next half second, with no step to see */
 var LIFT_PX = 16, LIFT_MS = 560;
 function liftEase(t) { var k = Math.min(1, Math.max(0, t / LIFT_MS)); return k >= 1 ? 1 : (1 - Math.pow(2, -10 * k)) / (1 - Math.pow(2, -10)); }
+/* 3.287.0 (the owner, 20 Dec 2026) a piece or an option touched pops up: it grows by PICK_POP in PICK_POP_MS (--t-press) as it is chosen,
+   is carried at that size, and comes back to its own size only where it is put down, in PICK_SET_MS (--t-press-dn), with no jump.
+   The answer shown does the same by itself: chosen (it pops), carried, set (its shadow goes, then it shrinks), then green. With motion
+   off nothing grows */
+var PICK_POP = 1.12, PICK_POP_MS = 120, PICK_SET_MS = 90, EASE_STD = 'cubic-bezier(.4,0,.2,1)', TR_SHOW = 640, EASE_SHOW = 'cubic-bezier(.45,0,.2,1)';   /* TR_SHOW, EASE_SHOW: --t-show, --ease-show */
+function bez(x1, y1, x2, y2, x) {   /* a CSS cubic-bezier's value at x (Newton's steps on x, then y) */
+  var t = x, i, cx, dx;
+  for (i = 0; i < 8; i++) { cx = 3 * (1 - t) * (1 - t) * t * x1 + 3 * (1 - t) * t * t * x2 + t * t * t - x; dx = 3 * (1 - t) * (1 - t) * x1 + 6 * (1 - t) * t * (x2 - x1) + 3 * t * t * (1 - x2); if (Math.abs(cx) < 1e-4 || !dx) break; t = Math.min(1, Math.max(0, t - cx / dx)); }
+  return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
+}
+function popK(tp) { if (!tp || qMotionOff()) return 0; var k = (Date.now() - tp) / PICK_POP_MS; return k >= 1 ? 1 : k <= 0 ? 0 : bez(.4, 0, .2, 1, k); }
+function popOn(el) {
+  if (!el || !el.animate || qMotionOff()) return null;
+  try { return el.animate([{ transform: 'none', transformOrigin: '50% 50%' }, { transform: 'scale(' + PICK_POP + ')', transformOrigin: '50% 50%' }], { duration: PICK_POP_MS, easing: EASE_STD, fill: 'forwards' }); } catch (e) { return null; }
+}
+function popOff(el, tp, an) {   /* back to its own size from as big as it has grown, softly */
+  var q = popK(tp);
+  if (an) an.cancel();
+  if (!el || !el.animate || !q) return;
+  try { el.animate([{ transform: 'scale(' + (1 + (PICK_POP - 1) * q) + ')', transformOrigin: '50% 50%' }, { transform: 'none', transformOrigin: '50% 50%' }], { duration: PICK_SET_MS, easing: EASE_STD }); } catch (e) { /* */ }
+}
+/* what a piece draws, without its padding (a word's 8 px, an element's 4 px), on the screen: a piece is matched drawing to drawing */
+function padOf(el) { var cs = window.getComputedStyle ? getComputedStyle(el) : null; return cs ? [parseFloat(cs.paddingLeft) || 0, parseFloat(cs.paddingTop) || 0, parseFloat(cs.paddingRight) || 0, parseFloat(cs.paddingBottom) || 0] : [0, 0, 0, 0]; }
+function boxOf(el) {
+  var r = el.getBoundingClientRect(), p = padOf(el), k = el.offsetWidth ? r.width / el.offsetWidth : 1;
+  return { left: r.left + p[0] * k, top: r.top + p[1] * k, width: r.width - (p[0] + p[2]) * k, height: r.height - (p[1] + p[3]) * k };
+}
+/* the same set down, from where and as big as it was let go (fr, its drawing) to where it is drawn now */
+function popSet(el, fr, ms) {
+  var b;
+  if (!el || !fr || !el.animate || qMotionOff() || !(b = boxOf(el)).width) return;
+  try { el.animate([{ transform: 'translate(' + (fr.left + fr.width / 2 - b.left - b.width / 2) + 'px,' + (fr.top + fr.height / 2 - b.top - b.height / 2) + 'px) scale(' + fr.width / b.width + ')', transformOrigin: '50% 50%' },
+    { transform: 'none', transformOrigin: '50% 50%' }], { duration: ms || PICK_SET_MS, easing: EASE_STD }); } catch (e) { /* */ }
+}
 function fitPlan(it) {
   var g = it.g, good = fitGood(it), fixed = {}, sol, list = [];
   g.pcs.forEach(function (p) { var P = it.P[p.id]; if (good[p.id]) fixed[p.id] = { k: P.k, r: P.r, c: P.c }; });
@@ -10468,16 +10506,28 @@ function fitPlan(it) {
 }
 /* one piece glides from where it was to where it is drawn now, turning the shorter way (transform only) */
 function fitFly(id, a, turns, ms) {
-  var el = elScreens.querySelector('.gm [data-tk="p' + id + '"]'), b, odd = turns % 2 === 1, sc, deg;
+  var el = elScreens.querySelector('.gm [data-tk="p' + id + '"]'), b, odd = turns % 2 === 1, sc, deg, k0, k1, k2, k3, all, an, P = PICK_POP;
   if (!el || !a || !el.animate) return;
   b = zR(el); if (!b.width || !b.height) return;
   sc = a.width / (odd ? b.height : b.width); deg = turns === 3 ? 90 : -90 * turns;
   el.classList.add('fly');
+  function at(k, far) { return { transform: far ? 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) rotate(' + deg + 'deg) scale(' + k + ')' : 'scale(' + k + ')', transformOrigin: '50% 50%' }; }
   try {
-    var an = el.animate([{ transform: 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) rotate(' + deg + 'deg) scale(' + sc + ')', transformOrigin: '50% 50%' },
-      { transform: 'none', transformOrigin: '50% 50%' }], { duration: ms || FIT_STEP, easing: ms ? 'cubic-bezier(.45,0,.2,1)' : EASE.sheet });
-    an.onfinish = an.oncancel = function () { el.classList.remove('fly'); };
-  } catch (e) { el.classList.remove('fly'); }
+    if (!ms) {
+      an = el.animate([at(sc, true), { transform: 'none', transformOrigin: '50% 50%' }], { duration: FIT_STEP, easing: EASE.sheet });
+      an.onfinish = an.oncancel = function () { el.classList.remove('fly'); };
+      return;
+    }
+    /* 3.287.0 (the owner, 20 Dec 2026) the answer shown as a thumb would do it: the piece is chosen where it lies (it pops up, dark with its
+       shadow), turns and glides to its place (ms), and is set there: its shadow goes and it comes back to its size (PICK_SET_MS) */
+    all = PICK_POP_MS + ms + PICK_SET_MS;
+    k0 = at(sc, true); k1 = at(sc * P, true); k2 = at(P, false); k3 = at(1, false);
+    k0.offset = 0; k0.easing = EASE_STD; k1.offset = PICK_POP_MS / all; k1.easing = EASE_SHOW; k2.offset = (PICK_POP_MS + ms) / all; k2.easing = EASE_STD; k3.offset = 1;
+    el.classList.add('gf-sel');
+    an = el.animate([k0, k1, k2, k3], { duration: all });
+    setTimeout(function () { el.classList.remove('gf-sel'); }, PICK_POP_MS + ms);
+    an.onfinish = an.oncancel = function () { el.classList.remove('fly'); el.classList.remove('gf-sel'); };
+  } catch (e) { el.classList.remove('fly'); el.classList.remove('gf-sel'); }
 }
 /* the steps: the first now, each next one when the last has landed; stops if the question is left */
 var FIT_SHOW = 640, FIT_GAP = 360;   /* 3.243.0 (the owner, 14 Dec 2026) the answer shown, as in every Training: each piece glides 640 ms, 360 ms apart */
@@ -10490,7 +10540,7 @@ function fitSteps(it) {
     var m = list[i++], P = it.P[m.id], el = elScreens.querySelector('.gm [data-tk="p' + m.id + '"]'), a = el ? zR(el) : null, k0 = P.k;
     if (m.s) { P.k = m.s.k; P.r = m.s.r; P.c = m.s.c; P.z = g.ans; } else { P.z = -1; P.k = 0; P.out = true; }
     repaint(); fitFly(m.id, a, (P.k - k0 + 4) % 4, FIT_SHOW);
-    setTimeout(one, qMotionOff() ? 0 : FIT_SHOW + FIT_GAP);
+    setTimeout(one, qMotionOff() ? 0 : PICK_POP_MS + FIT_SHOW + PICK_SET_MS + FIT_GAP);
   }
   one();
 }
@@ -10584,7 +10634,8 @@ function fitDown(ev) {
   id = el.getAttribute('data-id'); P = it.P[id];
   if (!P || P.lock || P.out) return false;
   r = zR(el); s = P.z >= 0 ? it.g.bc : it.g.tc; x = zP(ev.clientX); y = zP(ev.clientY);
-  fDrag = { el: el, id: id, x0: x, y0: y, ux: (x - r.left - 3) / s, uy: (y - r.top - 3) / s, pid: ev.pointerId, on: false, lift: ev.pointerType === 'touch' ? LIFT_PX : 0 };
+  fDrag = { el: el, id: id, x0: x, y0: y, ux: (x - r.left - 3) / s, uy: (y - r.top - 3) / s, pid: ev.pointerId, on: false, lift: ev.pointerType === 'touch' ? LIFT_PX : 0, tp: Date.now() };
+  el.classList.add('gf-sel'); fDrag.pop = popOn(el);   // 3.287.0 (the owner, 20 Dec 2026) touched, it is chosen and pops up at once
   if (window.__trLog) window.__trLog.push('down ' + id + ' ' + ev.pointerType);
   return true;
 }
@@ -10598,8 +10649,8 @@ function fitMove(ev) {
     if (!it || !gm || !d.el.isConnected) { fDrag = null; return; }
     d.on = true; d.it = it; d.gm = gm;
     tmp = document.createElement('div'); tmp.innerHTML = fitPieceHtml(it, d.id, it.g.bc, ' gf-sel gf-float', null, true, '');
-    d.fl = tmp.firstChild; d.fl.removeAttribute('data-tk'); d.fl.removeAttribute('data-act'); gm.appendChild(d.fl);
-    d.el.style.visibility = 'hidden'; d.t0 = Date.now();
+    d.fl = tmp.firstChild; d.fl.removeAttribute('data-tk'); d.fl.removeAttribute('data-act'); d.fl.style.transformOrigin = '50% 50%'; gm.appendChild(d.fl);
+    d.el.style.visibility = 'hidden'; d.t0 = Date.now(); if (d.pop) { d.pop.cancel(); d.pop = null; }   // the float carries the pop on
     try { d.el.setPointerCapture(d.pid); } catch (e) { /* */ }
   }
   if (ev.cancelable) ev.preventDefault();
@@ -10610,16 +10661,19 @@ function fitMove(ev) {
   if (!d.raf) d.raf = window.requestAnimationFrame(function () { fitFollow(d); });
 }
 function fitFollow(d) {
-  var e = qMotionOff() ? 1 : liftEase(Date.now() - d.t0), up = d.lift * (1 - e);   // 3.234.0 the lift eases in
+  var e = qMotionOff() ? 1 : liftEase(Date.now() - d.t0), up = d.lift * (1 - e), q = popK(d.tp);   // 3.234.0 the lift eases in
   d.raf = 0; if (!d.fl || !d.fl.parentNode) return;
-  d.fl.style.transform = 'translate3d(' + d.fx + 'px,' + (d.fy + up) + 'px,0)';
-  if (e < 1 && window.requestAnimationFrame && fDrag === d) d.raf = window.requestAnimationFrame(function () { fitFollow(d); });
+  d.fl.style.transform = 'translate3d(' + d.fx + 'px,' + (d.fy + up) + 'px,0) scale(' + (1 + (PICK_POP - 1) * q) + ')';
+  if ((e < 1 || q < 1) && window.requestAnimationFrame && fDrag === d) d.raf = window.requestAnimationFrame(function () { fitFollow(d); });
 }
 function fitUp(ev) {
   var d = fDrag, it, g, P, b, cx, cy, zs, z = -1, i, r, n, from;
   if (!d || ev.pointerId !== d.pid) return;
   fDrag = null; if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0;
-  if (!d.on) return;                                  // a tap: the click does the rest
+  if (!d.on) {                                        // a tap: the click does the rest (the page drawn anew settles it from its popped size, gFly)
+    setTimeout(function () { if (d.el.isConnected) { d.el.classList.remove('gf-sel'); popOff(d.el, d.tp, d.pop); } }, 0);   // no click came: back to its size
+    return;
+  }
   gDragEnd = Date.now();
   it = gIt();
   from = d.fl && d.fl.parentNode ? { tk: 'p' + d.id, r: zR(d.fl) } : null;
@@ -10890,9 +10944,11 @@ function trmLevel(c, l) {
       var rc = el.getBoundingClientRect(), rr = c.root.getBoundingClientRect(), d = { x0: ev.clientX, y0: ev.clientY, ox: mid ? rc.width / 2 : ev.clientX - rc.left, oy: mid ? rc.height / 2 : ev.clientY - rc.top, mid: !!mid, w: rc.width, hh: rc.height, moved: false, lift: ev.pointerType === 'touch' ? LIFT_PX : 0, fl: null };
       d.sc = mid && el._sc ? el._sc : 1;   // 3.234.0 (the owner) a piece taken out of the figure stays its size there until it is put down
       foldTry(); choose(el);                           // 3.234.0 (the owner) no knock on a touch: it felt harsh
+      d.tp = Date.now(); if (!mid) d.pop = popOn(el);  // 3.287.0 (the owner, 20 Dec 2026) touched, it grows a little at once (it pops up), chosen
       c.stage.classList.add('trm-hold');               // 3.239.0 (the owner) the piece in hand stands out: the rest steps back
       function start() {
-        d.moved = true; d.fl = o.make(d.sc); d.fl.classList.add('trm-float'); d.fl.classList.add('sel'); c.root.appendChild(d.fl); el.style.visibility = 'hidden';
+        d.moved = true; d.fl = o.make(d.sc); d.fl.classList.add('trm-float'); d.fl.classList.add('sel'); d.fl.style.transformOrigin = '50% 50%'; c.root.appendChild(d.fl); el.style.visibility = 'hidden';
+        if (d.pop) { d.pop.cancel(); d.pop = null; }   // the float carries the pop on (popK), from the same moment
         d.w = d.fl.offsetWidth; d.hh = d.fl.offsetHeight;
         /* 3.235.0 (the owner) from the figure: drawn as big as it stood there (not stretched), and held where the thumb took it, so it
            does not jump sideways to the thumb */
@@ -10911,24 +10967,28 @@ function trmLevel(c, l) {
       }
       function paint() {
         /* 3.232.0 (the owner): the piece rises the 28 px above the thumb over 180 ms, not at once */
-        var y = d.my - d.oy - d.lift * liftAt(d.t0), k = liftAt(d.t0);
+        var y = d.my - d.oy - d.lift * liftAt(d.t0), k = liftAt(d.t0), q = popK(d.tp);
         d.raf = 0; if (!d.fl) return;
-        d.fl.style.transform = 'translate3d(' + (d.l - rr.left) + 'px,' + (y - rr.top) + 'px,0)';
-        if (k < 1 && window.requestAnimationFrame) d.raf = window.requestAnimationFrame(paint);
+        d.fl.style.transform = 'translate3d(' + (d.l - rr.left) + 'px,' + (y - rr.top) + 'px,0) scale(' + (1 + (PICK_POP - 1) * q) + ')';
+        if ((k < 1 || q < 1) && window.requestAnimationFrame) d.raf = window.requestAnimationFrame(paint);
       }
       function up() {
         c.stage.classList.remove('trm-hold');
         off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0;
-        if (!d.moved) { if (o.tap && !d.mid) o.tap(); return; }
+        if (!d.moved) {                                 // 3.287.0 let go where it was: it comes back to its size (the tap's piece drawn anew does too)
+          var box = el.parentNode;
+          if (o.tap && !d.mid) { o.tap(); popOff(box && box.querySelector('.trm-pc'), d.tp); } else popOff(el, d.tp, d.pop);
+          d.pop = null; return;
+        }
         if (d.mid && !d.far) {                          // 3.235.0 a touch on the figure that did not move: the piece goes back, and the tap is a tap
           if (d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = ''; choose(null);
           if (el._back) el._back(true); return;
         }
-        var fr = d.fl.getBoundingClientRect();
+        var fr = boxOf(d.fl);                           // 3.287.0 its drawing, as big as it is carried (popped)
         if (d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = '';
         o.drop(d.l + d.w / 2, d.t + d.hh / 2, fr);
       }
-      function cancel() { c.stage.classList.remove('trm-hold'); off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0; if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = ''; }
+      function cancel() { c.stage.classList.remove('trm-hold'); if (d.pop) { d.pop.cancel(); d.pop = null; } off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0; if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = ''; }
       function off() { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel); }
       window.addEventListener('pointermove', move, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cancel);
       /* 3.234.0 (the owner) a piece taken out of the figure is in the hand at once: its place in the tray never shows it; 3.235.0 from
@@ -10969,19 +11029,29 @@ function trmLevel(c, l) {
   }
   function inside(r, x, y, pad) { return x > r.left - pad && x < r.right + pad && y > r.top - pad && y < r.bottom + pad; }
   /* a piece that moves by itself (the answer shown) */
+  /* 3.287.0 (the owner, 20 Dec 2026) as a thumb would do it: chosen where it lies (it pops up by PICK_POP in PICK_POP_MS, dark with its
+     shadow, as a piece touched), carried to its place (--t-show 640 ms, --ease-show; growing on the way to the size it lands at, to.grow),
+     then set: its shadow goes and it shrinks to its own size (PICK_SET_MS). One animation on its own layer, so nothing steps */
   function glide(make, from, to, after) {
     if (calm || !from) { after(); return; }
-    var rr = c.root.getBoundingClientRect(), f = make(), fw, fh; f.classList.add('trm-float');
-    f.style.transform = 'translate(' + (from.left - rr.left) + 'px,' + (from.top - rr.top) + 'px)'; c.root.appendChild(f);
+    var rr = c.root.getBoundingClientRect(), f = make(), fw, fh, s0 = 1, s1 = 1, a, b, an, all, pd, P = PICK_POP;
+    f.classList.add('trm-float'); f.style.transformOrigin = '50% 50%'; f.style.transform = 'translate(' + (from.left - rr.left) + 'px,' + (from.top - rr.top) + 'px)'; c.root.appendChild(f);
     fw = f.offsetWidth; fh = f.offsetHeight;
-    /* 3.241.0 (the owner, 14 Dec 2026) to.grow: the piece is drawn at the size it lands at and starts scaled down to the size it left,
-       so it grows evenly on the way and is sharp when it lands, with no jump in size at the end */
-    if (to.grow && from.width) { f.style.transformOrigin = '50% 50%'; f.style.transform = 'translate(' + (from.left + from.width / 2 - rr.left - fw / 2) + 'px,' + (from.top + from.height / 2 - rr.top - fh / 2) + 'px) scale(' + from.width / fw + ')'; f.offsetWidth; }
-    f.offsetWidth; f.classList.add('glide');
-    /* 3.232.0 (the owner) a target given by its centre and size: the piece lands exactly as it is drawn there, in one move */
-    if (to.cx !== undefined) { f.style.transformOrigin = '50% 50%'; f.style.transform = 'translate(' + (to.cx - rr.left - fw / 2) + 'px,' + (to.cy - rr.top - fh / 2) + 'px) scale(' + (to.w ? to.w / fw : to.s || 1) + ')'; }   // 3.241.0 to.w: it grows to the width it is drawn at there, on the way
-    else f.style.transform = 'translate(' + (to.left - rr.left) + 'px,' + (to.top - rr.top) + 'px)';
-    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); after(); }, 700);
+    /* 3.241.0 (the owner) to.grow: the piece is drawn at the size it lands at and starts at the size it left, so it is sharp when it lands */
+    if (to.grow && from.width) s0 = from.width / fw;
+    if (to.cx !== undefined) { pd = padOf(f); s1 = to.w ? to.w / (fw - pd[0] - pd[2]) : to.s || 1; b = [to.cx - rr.left - fw / 2, to.cy - rr.top - fh / 2]; }   // 3.287.0 to.w: the drawing's width there (a word's padding is not drawn)
+    else b = [to.left - rr.left, to.top - rr.top];
+    a = to.grow && from.width ? [from.left + from.width / 2 - rr.left - fw / 2, from.top + from.height / 2 - rr.top - fh / 2] : [from.left - rr.left, from.top - rr.top];
+    function at(p, k) { return { transform: 'translate(' + p[0] + 'px,' + p[1] + 'px) scale(' + k + ')' }; }
+    if (!f.animate) { f.style.transform = at(b, s1).transform; setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); after(); }, 0); return; }
+    all = PICK_POP_MS + TR_SHOW + PICK_SET_MS;
+    var k0 = at(a, s0), k1 = at(a, s0 * P), k2 = at(b, s1 * P), k3 = at(b, s1);
+    k0.offset = 0; k0.easing = EASE_STD; k1.offset = PICK_POP_MS / all; k1.easing = EASE_SHOW; k2.offset = (PICK_POP_MS + TR_SHOW) / all; k2.easing = EASE_STD; k3.offset = 1;
+    f.style.transform = k0.transform; f.style.transition = 'color ' + PICK_POP_MS + 'ms ' + EASE_STD + ',filter ' + PICK_POP_MS + 'ms ' + EASE_STD;
+    f.offsetWidth; f.classList.add('sel');                               // chosen: dark, with its shadow, as a touched piece
+    an = f.animate([k0, k1, k2, k3], { duration: all, fill: 'forwards' });
+    setTimeout(function () { f.style.transition = 'color ' + PICK_SET_MS + 'ms ' + EASE_STD + ',filter ' + PICK_SET_MS + 'ms ' + EASE_STD; f.classList.remove('sel'); }, PICK_POP_MS + TR_SHOW);   // set: its shadow goes as it shrinks, both done together
+    an.onfinish = function () { if (f.parentNode) f.parentNode.removeChild(f); after(); };
   }
   function later(fn) { setTimeout(fn, calm ? 0 : 420); }
 
@@ -10996,15 +11066,16 @@ function trmLevel(c, l) {
       var e = make(k, 'trm-pc' + (tried[k] ? ' tried' : '')); e.setAttribute('data-k', k); cell.appendChild(e);
       grab(e, { locked: function () { return false; }, make: function (sc) { return make(k, 'trm-pc', sc); },
         drop: function (x, y, fr) {
-          if (inside(fig.getBoundingClientRect(), x, y, 24)) { put(k); return; }
+          if (inside(fig.getBoundingClientRect(), x, y, 24)) { put(k, fr); return; }
           draw(k); choose(null); ready(at >= 0);
           /* 3.237.0 (the owner) put down in its place, it settles to its own size from the size it was carried at (120 ms) */
-          var el = homes[k].querySelector('.trm-pc'), b;
-          if (fr && el && el.animate && !calm && (b = el.getBoundingClientRect()).width) el.animate([{ transform: 'translate(' + (fr.left + fr.width / 2 - b.left - b.width / 2) + 'px,' + (fr.top + fr.height / 2 - b.top - b.height / 2) + 'px) scale(' + fr.width / b.width + ')', transformOrigin: '50% 50%' },
-            { transform: 'none', transformOrigin: '50% 50%' }], { duration: 120, easing: 'cubic-bezier(.4,0,.2,1)' });
+          popSet(homes[k].querySelector('.trm-pc'), fr, 120);
         } });
     }
-    function put(k) { var old = at; at = k; if (old >= 0) draw(old); homes[k].innerHTML = ''; show(k, 'sel'); choose(null); ready(true); c.buzz(8); }
+    function put(k, fr) {
+      var old = at; at = k; if (old >= 0) draw(old); homes[k].innerHTML = ''; show(k, fr ? 'sel set' : 'sel'); choose(null); ready(true); c.buzz(8);
+      if (fr) popSet(fig.querySelector('.trm-pc.in'), fr);   // 3.287.0 (the owner) put down in the figure, it fits there and only then comes back to its size
+    }
     G = {
       judge: function () { return at === l.ans ? true : [at]; },
       wrong: function (r, after) {
@@ -11032,12 +11103,12 @@ function trmLevel(c, l) {
     };
     dragOut(fig, function () { return at >= 0 ? { k: at } : null; },
       function (o) {
-        var was = fig.querySelector('.trm-pc.in'), a = was ? was.getBoundingClientRect() : null, sw = was && was.querySelector('svg') ? was.querySelector('svg').getBoundingClientRect().width : 0, el;
+        var was = fig.querySelector('.trm-pc.in'), a = was ? was.getBoundingClientRect() : null, wd = was && (was.querySelector('svg') || was.querySelector('.trm-lt')), sw = wd ? wd.getBoundingClientRect().width : 0, el;
         at = -1; show(-1); draw(o.k); el = homes[o.k].querySelector('.trm-pc');
         if (el) {
           if (a) el._from = { cx: a.left + a.width / 2, cy: a.top + a.height / 2 };
           /* 3.237.0 (the owner) carried out at the size it stood in the figure, as a figure's parts are */
-          var sb = el.querySelector('svg');
+          var sb = el.querySelector('svg') || el.querySelector('.trm-lt');   // 3.287.0 (the owner's bug, 20 Dec 2026: a water image taken out shrank at the touch) a word too: its letters as big as they stood
           if (sw && sb && sb.getBoundingClientRect().width) el._sc = sw / sb.getBoundingClientRect().width;
           el._back = function () { put(o.k); };
         }   // 3.235.0 held where it stood; let go unmoved, it goes back
@@ -11072,6 +11143,7 @@ function trmLevel(c, l) {
     tiles.forEach(function (t) { var sl = h('div', 'trm-slot'); sl.setAttribute('data-id', t.id); sl.style.width = s + 'px'; sl.style.height = Math.round(s * 1.3) + 'px'; tray.appendChild(sl); });
     function home(t) { return tray.querySelector('.trm-slot[data-id="' + t.id + '"]'); }
     function inSpot(i) { for (var k = 0; k < tiles.length; k++) if (tiles[k].at === i) return tiles[k]; return null; }
+    function mine(t) { return (t.at != null ? M.zone : home(t)).querySelector('.trm-pc[data-id="' + t.id + '"]'); }
     function render(anim) {
       M.zone.innerHTML = '';
       tiles.forEach(function (t) {
@@ -11080,12 +11152,12 @@ function trmLevel(c, l) {
         if (t.at != null) { e.style.left = t.at * s + 'px'; e.classList.add('in'); M.zone.appendChild(e); } else home(t).appendChild(e);
         if (!done) grab(e, { locked: function () { return false; }, make: function () { return letter(t.ch, t.f, s, 'trm-pc'); },
           tap: function () { if (t.at != null) { t.at = null; render({ id: t.id, c: 'back' }); } else { t.f = t.f === 'n' ? FL : 'n'; render({ id: t.id, c: water ? 'flipv' : 'fliph' }); } c.buzz(6); after(); },
-          drop: function (x, y) {
+          drop: function (x, y, fr) {
             var r = M.zone.getBoundingClientRect();
-            if (!inside(r, x, y, s * 0.8)) { t.at = null; render(); after(); return; }
+            if (!inside(r, x, y, s * 0.8)) { t.at = null; render(); after(); popSet(mine(t), fr, 120); return; }   // 3.287.0 home in 120 ms, as a piece put down in the tray
             var to = Math.max(0, Math.min(n - 1, Math.floor((x - r.left) / s))), other = inSpot(to);
             if (other && other !== t) other.at = t.at;   /* a swap: the other letter takes this one's place, or goes home */
-            t.at = to; t.st = ''; c.buzz(8); render(); after();
+            t.at = to; t.st = ''; c.buzz(8); render(); after(); popSet(mine(t), fr);   // 3.287.0 it fits its place, then comes back to its size
           } });
       });
     }
@@ -11114,7 +11186,7 @@ function trmLevel(c, l) {
   }
   function mopts() {
     var water = !!l.water, n = l.word.length, s = letterSize(n, water), os = Math.min(s, Math.floor((cw - 24) / (2 * n))), M = mirrorFig(s);
-    pick(M.fig, function (k, cls) { var o = l.opts[k]; return word(o.t, o.f, os, cls); },
+    pick(M.fig, function (k, cls, sc) { var o = l.opts[k]; return word(o.t, o.f, sc ? Math.round(os * sc) : os, cls); },
       function (k, cls) { M.zone.innerHTML = ''; if (k >= 0) M.zone.appendChild(word(l.opts[k].t, l.opts[k].f, s, 'trm-pc in' + (cls ? ' ' + cls : ''))); },
       function () { var r = M.zone.getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width, grow: true }; }, os * 1.3);
   }
@@ -11262,7 +11334,7 @@ function trmLevel(c, l) {
     function home(p) { return tray.querySelector('.trm-slot[data-id="' + p.id + '"]'); }
     function inBox(cls) {
       var parts = { ok: [], bad: [] };
-      pieces.forEach(function (p) { if (p.at) (p.st === 'bad' ? parts.bad : parts.ok).push(p.at); });
+      pieces.forEach(function (p) { if (p.at && !p.hide) (p.st === 'bad' ? parts.bad : parts.ok).push(p.at); });
       Q.put(parts.ok, cls || '', parts.bad.length ? '<g class="trm-bad">' + TRM_FFE.draw(parts.bad) + '</g>' : '');
     }
     function render(anim) {
@@ -11279,17 +11351,27 @@ function trmLevel(c, l) {
             TRM_FFE.POS.forEach(function (q, i) { var d = (q[0] - px) * (q[0] - px) + (q[1] - py) * (q[1] - py); if (d < bd) { bd = d; best = i; } });
             pieces.forEach(function (o) { if (o !== p && o.at && o.at.k !== 'arrow' && p.cur.k !== 'arrow' && o.at.p === best) o.at = null; });   /* one mark a place */
             p.at = p.cur.k === 'arrow' ? { k: 'arrow', a: p.cur.a } : { k: p.cur.k, f: p.cur.f, p: best }; p.st = '';
-            c.buzz(8); render(); inBox(); after();
+            c.buzz(8); render(); after(); boxSet(p, fr);
           } });
       });
     }
     function after() { choose(null); ready(pieces.every(function (p) { return p.at; })); }
     /* 3.234.0 (the owner) a piece put down in the tray settles into its place and its own size from where it was let go (120 ms) */
-    function settle(p, a) {
-      var el = home(p) && home(p).querySelector('.trm-pc'), b;
-      if (calm || !a || !el || !el.animate || !(b = el.getBoundingClientRect()).width) return;
-      el.animate([{ transform: 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) scale(' + a.width / b.width + ')', transformOrigin: '50% 50%' },
-        { transform: 'none', transformOrigin: '50% 50%' }], { duration: 120, easing: 'cubic-bezier(.4,0,.2,1)' });
+    function settle(p, a) { popSet(home(p) && home(p).querySelector('.trm-pc'), a, 120); }
+    /* 3.287.0 (the owner, 20 Dec 2026) a part put down in the figure fits its place and only then comes back to its size (PICK_SET_MS):
+       drawn by itself over the figure for that moment, then in it */
+    function boxSet(p, fr) {
+      var sp, g, rr, w, hh, an, me = myGen;
+      if (calm || !fr || !p.at || !document.body.animate) { inBox(); return; }
+      sp = spot(p.at); g = elEl(p.at, ps, 'trm-pc trm-float'); rr = c.root.getBoundingClientRect();
+      p.hide = true; inBox(); c.root.appendChild(g); w = g.offsetWidth; hh = g.offsetHeight; g.style.transformOrigin = '50% 50%';
+      var pd = padOf(g), dw = w - pd[0] - pd[2];   // drawing to drawing
+      try {
+        an = g.animate([{ transform: 'translate(' + (fr.left + fr.width / 2 - rr.left - w / 2) + 'px,' + (fr.top + fr.height / 2 - rr.top - hh / 2) + 'px) scale(' + fr.width / dw + ')' },
+          { transform: 'translate(' + (sp.cx - rr.left - w / 2) + 'px,' + (sp.cy - rr.top - hh / 2) + 'px) scale(' + sp.s + ')' }], { duration: PICK_SET_MS, easing: EASE_STD, fill: 'forwards' });
+      } catch (e) { an = null; }
+      function end() { if (g.parentNode) g.parentNode.removeChild(g); p.hide = false; if (c.gen() === me) inBox(); }
+      if (an) an.onfinish = an.oncancel = end; else end();
     }
     /* 3.232.0 where a part stands in the figure: its centre, and its size against the piece in the tray */
     function spot(e) {
