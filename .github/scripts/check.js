@@ -777,7 +777,9 @@ const server = http.createServer((req, res) => {
         for (const ch of ['mi', 'cf', 'fs', 'fa']) {
           await page.evaluate(ch => window.__iopetOpenTrain(ch), ch); await page.waitForTimeout(900);
           if (ch === 'mi') await geo('a mirror training');
-          for (let i = 0; i < 10; i++) {
+          const NL = await page.evaluate(() => document.querySelectorAll('.tr-dots .tr-dot').length);   // 3.289.0 a training's own number of levels (counting has 13)
+          if (NL < 10) throw new Error(ch + ': only ' + NL + ' levels');
+          for (let i = 0; i < NL; i++) {
             const n = ch + ' level ' + (i + 1), lv = await page.evaluate(() => window.__iopetTrain.level());
             if (lv !== i) throw new Error(n + ' did not open');
             const words = await page.evaluate(() => (document.querySelector('.tr-stage').innerText || '').replace(/\s+/g, ''));
