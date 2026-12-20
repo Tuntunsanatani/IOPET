@@ -252,6 +252,8 @@ Every part that can be touched has these, in both looks, from tokens only:
 - The action orange is `#FF8D23` (3.175.0, the owner: Brilliant's brick orange, measured; before it `#FF9F0A`, the logo's flame, which keeps its own `--logo-flame`). A suggested `#FFAB00` measured ΔE 2.9 from it, which is the same
   colour to the eye, and it sits closer to the reward gold.
 - Gradients are not used, except the splash light and the skeleton's passing light.
+- The splash, the icon's tile, the manifest's colours and the phone's top bar while the splash shows are `#141414`, the dark
+  page's own grey, in both themes (3.286.0, the owner: the blue-purple `#100F1C` they had before is gone; no tint anywhere).
 - Contrast: normal text ≥ 4.5 : 1, large text and icons ≥ 3 : 1, in both themes.
 
 ## 2b. Two looks, one design (3.20.0)
