@@ -497,9 +497,9 @@ try {
         if (!key || /hiss\(|tone\(/.test(key)) e.push('a keypad key is the owner\'s Tactile: a gentle click and clack, no ringing hiss and no beep (3.278.0, the owner)');
         return e;
       } }
-    ,{ what: 'A Venn of three in red, green and blue on a space-grey card, matte, the lit parts with one short shadow together (row 33)', since: '3.266.0, premium 3.268.0, refined 3.273.0, zero glow 3.274.0, one shadow 3.281.0', status: 'FINAL, the owner, 17 Dec 2026; refined at the owner\'s request, 17 Dec 2026 (3.273.0); one shadow at the owner\'s request, 18 Dec 2026 (3.281.0)',
+    ,{ what: 'A Venn of three in red, green and blue on a space-grey card, matte, the lit parts with one short shadow together (row 33)', since: '3.266.0, premium 3.268.0, refined 3.273.0, zero glow 3.274.0, one shadow 3.281.0', status: 'FINAL, the owner, 17 Dec 2026; refined at the owner\'s request, 17 Dec 2026 (3.273.0); one shadow at the owner\'s request, 18 Dec 2026 (3.281.0); the Training\'s Venn as a counting figure (no card, thin grey circles, bigger, the lit parts one shape with the ink edge and one shadow outside) at the owner\'s request, 20 Dec 2026 (3.291.0)',
       test: () => { const e = [];
-        for (const line of ['--gv-l0:#EE3B45;--gv-l1:#4CB85A;--gv-l2:#3F63D8;--gv-l3:#F5D547;--gv-l4:#3FC4E0;--gv-l5:#C452C0;--gv-l6:#FFFFFF;--gv-h0:#EE3B45;--gv-h1:#4CB85A;--gv-h2:#3F63D8;--gv-h3:#F5D547;--gv-h4:#3FC4E0;--gv-h5:#C452C0;--gv-h6:#FFFFFF;',
+        for (const line of ['var VN_VB = [45, 20, 150, 144];', '.gv-sel{filter:url(#gved) var(--tr-drop)}', 'function vnTrain(lab, on, live, won) {', '--gv-l0:#EE3B45;--gv-l1:#4CB85A;--gv-l2:#3F63D8;--gv-l3:#F5D547;--gv-l4:#3FC4E0;--gv-l5:#C452C0;--gv-l6:#FFFFFF;--gv-h0:#EE3B45;--gv-h1:#4CB85A;--gv-h2:#3F63D8;--gv-h3:#F5D547;--gv-h4:#3FC4E0;--gv-h5:#C452C0;--gv-h6:#FFFFFF;',
                             '--gv-c1:#33353A;--gv-c2:#2A2C30;',
                             '--fv3-n0:#7A1219;--fv3-n1:#0B5A34;--fv3-n2:#12307A;--fv3-n3:#6B5208;--fv3-n4:#0A5A66;--fv3-n5:#6E1563;--fv3-n6:#4A4A5A;',
                             '.gv-l{font-family:var(--font-body);font-weight:500;letter-spacing:.02em;pointer-events:none;opacity:.85}',
@@ -509,7 +509,7 @@ try {
                             '<feGaussianBlur in="SourceAlpha" stdDeviation="4"/><feOffset dy="3"/><feComponentTransfer><feFuncA type="linear" slope=".22"/>',
                             '.gv-r,.gv-b,.gv-sh{opacity:0;transition:opacity var(--t-dot) var(--ease-std)}',
                             "vnBody(l, function () { return true; }, function () { return false; }, v, [-30, 0, 300, 186], 12)",
-                            'null, [0, 4, 240, 168], vnKeyFs(), true)',
+                            'vnTrain(g.lab, function (k) { return !!it.on[k]; }, function (k) { return ask && !it.lockR[k]; }, won)',
                             '.fig .fv3-n{font-weight:600}', '.q-text .fig .gv-l{font-weight:600}', 'function vnFigFs(f) {', '.qz.fit1>.q-body.kp,.qz.fit2>.q-body.kp{margin-top:16px}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         if (/class="gv-e"/.test(html)) e.push('no lines on the circles (3.273.0, the owner)');
@@ -777,7 +777,9 @@ const server = http.createServer((req, res) => {
         for (const ch of ['mi', 'cf', 'fs', 'fa']) {
           await page.evaluate(ch => window.__iopetOpenTrain(ch), ch); await page.waitForTimeout(900);
           if (ch === 'mi') await geo('a mirror training');
-          for (let i = 0; i < 10; i++) {
+          const NL = await page.evaluate(() => document.querySelectorAll('.tr-dots .tr-dot').length);   // 3.289.0 a training's own number of levels (counting has 13)
+          if (NL < 10) throw new Error(ch + ': only ' + NL + ' levels');
+          for (let i = 0; i < NL; i++) {
             const n = ch + ' level ' + (i + 1), lv = await page.evaluate(() => window.__iopetTrain.level());
             if (lv !== i) throw new Error(n + ' did not open');
             const words = await page.evaluate(() => (document.querySelector('.tr-stage').innerText || '').replace(/\s+/g, ''));
