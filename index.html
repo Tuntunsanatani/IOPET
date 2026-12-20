@@ -6339,7 +6339,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.285.0',
+  VERSION: '3.285.1',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -11219,14 +11219,15 @@ function trmLevel(c, l) {
       judge: function () { return nfound === ALL.length ? true : ALL.filter(function (a) { return !found[a.k]; }); },
       wrong: function (r, after) { on = {}; paint(); after(); },
       show: function (cb) {   /* the shapes not found, one at a time, each in its colour, and the count goes up with each */
-        var miss = ALL.filter(function (a) { return !found[a.k]; }), i = 0;
+        var miss = ALL.filter(function (a) { return !found[a.k]; }), i = 0,
+          gap = GAP && Math.max(200, Math.min(GAP, Math.round(8000 / miss.length)));   /* 3.285.1 (the owner, 20 Dec 2026: faster on level 10) the whole answer in about 8 s: 650 ms apart up to 12 shapes, closer for more, never under 200 ms */
         on = {}; paint(); add.classList.remove('on');
         (function step() {
           gShow.innerHTML = '';
-          if (i >= miss.length || !GAP) { miss.slice(i).forEach(function (a) { found[a.k] = 1; }); count(ALL.length); cb(); return; }
+          if (i >= miss.length || !gap) { miss.slice(i).forEach(function (a) { found[a.k] = 1; }); count(ALL.length); cb(); return; }
           var a = miss[i++], g = sv('g', { 'class': 'trm-cpart' });
           parts(g, a.fs, colour()); gShow.appendChild(g); found[a.k] = 1; count(nfound + 1);
-          setTimeout(step, GAP);
+          setTimeout(step, gap);
         })();
       },
       green: function () { gShow.innerHTML = ''; on = {}; paint(); add.classList.remove('on'); box.classList.add('won'); }
