@@ -1508,8 +1508,13 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
   only Check judges. Right: the figure turns green, Continue. Wrong: only the wrong pieces turn yellow, go home as they were and
   dim, and the Try-again sheet shows. A second wrong Check, or Skip: the right pieces move in by themselves, Continue with no green.
   A letter tapped turns as a mirror (left-right) or as water (upside down); an arrow tapped turns 45°, a mark tapped turns black or
-  white; a counting figure's corners are tapped to light up each shape (kept below as small pictures), then a number is carried
-  onto the figure. The letters are the exam's (`[[word:]]`), the boxes and marks are drawn as the series questions draw them.
+  white. A counting figure (3.285.0, the owner, 20 Dec 2026) is counted part by part: a tap on a part selects it, the thumb drawn
+  on selects every part it crosses (a tap on a selected part lets it go); a selected part takes the next shape colour (`TR_COL`),
+  with no line round it and a shadow (`--tr-drop`). Under the figure, + adds the selection: a small flat key (2D, 44 px, the
+  keypad's corners `--r-sm` and key colour `--kp-key`, a shadow), its + charcoal (`--ink2`), black when pressed. A shape of the
+  kind asked (shown by the icon beside the count) counts one; one already counted flashes grey (`--ink2`), parts that are no such
+  shape yellow (`--hl1-e`), and neither counts. Check: every shape found? A miss brings Try again; a second, or Skip, shows the
+  shapes not found one at a time (650 ms apart), the count going up with each. No corner dots, no number options. The letters are the exam's (`[[word:]]`), the boxes and marks are drawn as the series questions draw them.
   3.284.6 (the owner, 20 Dec 2026): in the mirror and water levels, "green" is the image's letters alone (the far side of the
   mirror or the water line), in the right green; no box round the figure, and the word and the mirror MN keep their colours.
   Moving them into the quiz set as games of their own is the next step, so every Training reads as one.

@@ -757,7 +757,7 @@ const server = http.createServer((req, res) => {
         if (!(await page.locator('.mp-n.tr-step.done').count())) throw new Error('after the last level the chapter page does not show Training done');
         await click('[data-act=back]', 900);
       })
-      && await step('Training (3.210.0): दर्पण प्रतिबिंब, गिनती, शृंखला, सादृश्यता: every level played in the browser (letters turned and dragged, corners tapped, pieces carried in, one by touch), Check as the quiz\'s, a miss, the answer shown after two', async () => {
+      && await step('Training (3.210.0): दर्पण प्रतिबिंब, गिनती, शृंखला, सादृश्यता: every level played in the browser (letters turned and dragged, a figure\'s parts selected and counted, pieces carried in, one by touch), Check as the quiz\'s, a miss, the answer shown after two', async () => {
         const cdp = await ctx.newCDPSession(page); await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true, maxTouchPoints: 1 });
         const drag = async (g, t, touch) => {
           if (touch) {
@@ -771,7 +771,7 @@ const server = http.createServer((req, res) => {
         const tap = async sel => { const a = await mid(sel); await page.mouse.click(a.x, a.y); await page.waitForTimeout(250); };
         const checkOff = async n => { if (!(await page.locator('.trm-bar .btn-check[disabled]').count())) throw new Error(n + ': Check is not waiting (disabled) before an answer'); };
         const press = async () => { await page.locator('.trm-bar .btn-check:not([disabled])').first().waitFor({ state: 'visible', timeout: 3000 }); await click('.trm-bar .btn-check', 700); };
-        const won = async n => { try { await page.locator('.trm-mfig.won, .trm-cbox.won, .trm-big.won').first().waitFor({ state: 'attached', timeout: 9000 }); } catch (e) { throw new Error(n + ': no green figure'); } };   // 3.243.0 the answer is shown step by step: it takes a few seconds
+        const won = async (n, ms) => { try { await page.locator('.trm-mfig.won, .trm-cbox.won, .trm-big.won').first().waitFor({ state: 'attached', timeout: ms || 9000 }); } catch (e) { throw new Error(n + ': no green figure'); } };   // 3.243.0 the answer is shown step by step: it takes a few seconds
         const v = () => page.evaluate(() => { const w = window.__iopetTrain.view(), l = window.__iopetTrain.data(); return { kind: l.kind, ans: l.ans }; });
         const pickDrag = async (k, touch) => { const g = await mid('.trm-pool .trm-home:nth-child(' + (k + 1) + ') .trm-pc'); const t = await page.evaluate(() => { const f = window.__iopetTrain.view().fig.getBoundingClientRect(); return { x: f.left + f.width / 2, y: f.top + f.height / 2 }; }); await drag(g, t, touch); };
         for (const ch of ['mi', 'cf', 'fs', 'fa']) {
@@ -786,19 +786,43 @@ const server = http.createServer((req, res) => {
             const k = await v(), misses = i === 2 ? 1 : i === 9 ? 2 : 0;
             const wide = await page.evaluate(() => { const st = document.querySelector('.tr-stage'); return [...st.querySelectorAll('.trm-figwrap,.trm-pool,.trm-tray,.trm-brow')].some(e => { const r = e.getBoundingClientRect(); return r.left < -1 || r.right > innerWidth + 1; }); });
             if (wide) throw new Error(n + ': wider than the screen');
-            if (k.kind === 'mopts' || k.kind === 'fopts' || k.kind === 'cnum') {
-              if (k.kind === 'cnum' && i < 2) {   /* the counting aid: tap the corners of every shape */
-                const pts = await page.evaluate(() => { const w = window.__iopetTrain.view(); return w.all.map(s => s.length === 3 ? s : [s[0], s[2]]); });
-                const y0 = await page.evaluate(() => window.__iopetTrain.view().board.getBoundingClientRect().top);
-                for (const sh of pts) for (const j of sh) {   /* each tap where the corner is now */
-                  const q = await page.evaluate(j => { const w = window.__iopetTrain.view(), b = w.board.getBoundingClientRect(); return { x: b.left + w.F.pts[j][0] * w.sc, y: b.top + w.F.pts[j][1] * w.sc }; }, j);
-                  await page.mouse.click(q.x, q.y); await page.waitForTimeout(60);
-                }
-                const y1 = await page.evaluate(() => window.__iopetTrain.view().board.getBoundingClientRect().top);
-                if (Math.abs(y1 - y0) > 1) throw new Error(n + ': the figure moved by ' + Math.round(y1 - y0) + ' px while shapes were found');
-                const f = await page.evaluate(() => window.__iopetTrain.view().found());
-                if (f !== pts.length) throw new Error(n + ': tapping corners found ' + f + ' of ' + pts.length + ' shapes');
+            if (k.kind === 'cnum') {   /* 3.285.0 counted part by part: parts selected (a tap, the thumb drawn on), + adds a shape, Check */
+              const sh = await page.evaluate(() => window.__iopetTrain.view().all.map(a => a.fs));
+              const part = i => page.evaluate(i => { const w = window.__iopetTrain.view(), r = w.board.getBoundingClientRect(), f = w.faces[i]; return { x: r.left + f.c[0] * w.sc, y: r.top + f.c[1] * w.sc }; }, i);
+              const found = () => page.evaluate(() => window.__iopetTrain.view().found());
+              const addK = async j => {
+                if (i < 2) {   /* by hand: one part tapped, or the thumb drawn across a shape's parts */
+                  const q = []; for (const f of sh[j]) q.push(await part(f));
+                  if (q.length === 1) await page.mouse.click(q[0].x, q[0].y);
+                  else { await page.mouse.move(q[0].x, q[0].y); await page.mouse.down(); for (const p of q.slice(1)) await page.mouse.move(p.x, p.y, { steps: 6 }); await page.mouse.up(); }
+                } else await page.evaluate(fs => window.__iopetTrain.view().choose(fs), sh[j]);
+                await page.waitForTimeout(60);
+                const want = sh[j].join('-'), got = await page.evaluate(() => window.__iopetTrain.view().sel());
+                if (got !== want) throw new Error(n + ': the parts selected are ' + got + ', not ' + want);
+                await page.locator('.trm-add.on').first().click(); await page.waitForTimeout(120);
+              };
+              const y0 = await page.evaluate(() => window.__iopetTrain.view().board.getBoundingClientRect().top);
+              if (i === 0) {   /* a shape already counted does not count again */
+                await addK(0); await addK(0); await page.waitForTimeout(800);
+                if (await found() !== 1) throw new Error(n + ': a shape counted twice');
               }
+              const order = sh.map((x, j) => j).filter(j => !(i === 0 && j === 0));
+              if (misses) {
+                await addK(order.shift()); await press(); await page.waitForTimeout(700);
+                if (!(await page.locator('.tr-try .qr-try').count())) throw new Error(n + ': no Try again when shapes are missing');
+                if (misses === 2) { await addK(order.shift()); await press(); await page.waitForTimeout(900); await won(n, 1000 * sh.length + 9000);   // the shapes not found, one at a time
+                  if (await found() !== sh.length) throw new Error(n + ': the answer shown counts ' + (await found()) + ' of ' + sh.length);
+                  await click('.tr-res .qr-go', 600); continue; }
+              }
+              for (const j of order) await addK(j);
+              const y1 = await page.evaluate(() => window.__iopetTrain.view().board.getBoundingClientRect().top);
+              if (Math.abs(y1 - y0) > 1) throw new Error(n + ': the figure moved by ' + Math.round(y1 - y0) + ' px while shapes were counted');
+              if (await found() !== sh.length) throw new Error(n + ': counted ' + (await found()) + ' of ' + sh.length + ' shapes');
+              await press(); await won(n);
+              if (i === 0) await geo('a ' + ch + ' level answered');
+              await click('.tr-res .qr-go', 600); continue;
+            }
+            if (k.kind === 'mopts' || k.kind === 'fopts') {
               for (let m = 0; m < misses; m++) {
                 const w = (k.ans + 1 + m) % 4;
                 await pickDrag(w, false); await press(); await page.waitForTimeout(700);
