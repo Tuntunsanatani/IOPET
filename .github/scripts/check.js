@@ -788,7 +788,7 @@ const server = http.createServer((req, res) => {
             if (wide) throw new Error(n + ': wider than the screen');
             if (k.kind === 'cnum') {   /* 3.285.0 counted part by part: parts selected (a tap, the thumb drawn on), + adds a shape, Check */
               const sh = await page.evaluate(() => window.__iopetTrain.view().all.map(a => a.fs));
-              const part = i => page.evaluate(i => { const w = window.__iopetTrain.view(), r = w.board.getBoundingClientRect(), f = w.faces[i]; return { x: r.left + f.c[0] * w.sc, y: r.top + f.c[1] * w.sc }; }, i);
+              const part = i => page.evaluate(i => { const w = window.__iopetTrain.view(), r = w.board.getBoundingClientRect(), f = w.faces[i]; return { x: r.left + (f.c[0] - (w.ox || 0)) * w.sc, y: r.top + (f.c[1] - (w.oy || 0)) * w.sc }; }, i);
               const found = () => page.evaluate(() => window.__iopetTrain.view().found());
               const addK = async j => {
                 if (i < 2) {   /* by hand: one part tapped, or the thumb drawn across a shape's parts */

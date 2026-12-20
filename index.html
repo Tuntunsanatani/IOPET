@@ -135,7 +135,7 @@
   --bar:#141414;                    /* the phone's top bar (BAR in app.js, the same value) = the page colour */
   --ic-p:#FFF8E7;--ic-ps:#CFC8B6;--ic-pes:#A39C8C;--ic-pef:#E6DFCC;--ic-pedge:transparent;   /* the drawings' paper: the cream of the diya's bowl */
   --r-sm:12px;--word-shadow:0 1px 2px rgba(0,0,0,.2);--bar-shade:0 6px 10px -4px var(--shadow);--opt-shade:inset 0 1px 2px var(--bw-opt) rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.2);--btn-light:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,0) 50%);--r-md:18px;--r-lg:24px;--r-xl:32px;--r-pill:999px;--r-btn:16px;
-  --key-drop:drop-shadow(0 1px 2px rgba(0,0,0,.2));   /* 3.285.0 (the owner, 20 Dec 2026) a control (a key, a tool's button) keeps the dark shadow in both looks; the grey one below is for figures */
+  --key-drop:drop-shadow(0 1.15px 2.3px rgba(0,0,0,.26));   /* 3.285.0 (the owner, 20 Dec 2026) a control (a key, a tool's button) keeps the dark shadow in both looks; the grey one below is for figures */
   --tr-drop:drop-shadow(0 1px 3px rgba(92,92,92,.9));   /* 3.209.0 Training: a piece touched and a figure done; 3.285.0 (the owner, 20 Dec 2026: "on dark a shadow is grey, charcoal, so it is seen") on dark the charcoal of --ink-deco, as on light the black */
   /* 3.49.0 the NMMS card (the owner): light mint in both looks; the name in the dark of the boy's bag; WIN in green; the
      prize in steel, raised, a glint crossing it; the orange disc behind the boy reaches under the prize's last figures */
@@ -2241,7 +2241,6 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-slot{display:flex;align-items:center;justify-content:center}
 .trm-pool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;touch-action:none}
 .trm-home{display:flex;align-items:center;justify-content:center}
-.trm-num{display:flex;align-items:center;justify-content:center;min-width:72px;height:56px;padding:0 16px;font-size:var(--fs-2xl);font-weight:700;color:var(--ink)}
 /* the answer: its image's letters green */
 .trm-mfig.won .trm-zone .trm-pc,.trm-mfig.won .trm-zone .trm-ch{color:var(--right-opt);background:none;box-shadow:none;filter:none}   /* 3.284.6 (the owner, 20 Dec 2026: "only the letters on the mirror's other side go green") the image alone turns green: no box round the figure, the word and the mirror MN stay as they were */
 .trm-cbox{display:flex;flex-direction:column;align-items:center;gap:12px;color:var(--ink)}
@@ -2252,19 +2251,19 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-hp{stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .trm-flash{animation:trm-flash var(--t-hint) var(--ease-std) both}
 @keyframes trm-flash{0%{opacity:0}12%{opacity:1}75%{opacity:1}100%{opacity:0}}
-.trm-cans{display:flex;align-items:center;gap:8px;min-height:48px}
 /* 3.285.0 (the owner, 20 Dec 2026) counted part by part: a part selected is filled in its colour with no line round it and lifts with
    a shadow; + under the figure, a small flat key (2D) with the keypad's corners, a charcoal + that goes black when pressed */
 .trm-cpart{filter:var(--tr-drop);pointer-events:none}
 .trm-cfill{stroke:none}
-.trm-cedge{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}   /* the figure's lines are 1.6 with round ends: a hair wider, as round */
+.trm-cedge{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}   /* 3.288.0 (the owner, 20 Dec 2026: "the borders stay; no line through it") the selection's outline in the figure's own line, its inside one colour with no line across */
 .trm-cpart.gone{animation:sp-out var(--t-away) var(--ease-std) both}
 .trm-cpart.no{animation:trm-no var(--t-pop) var(--ease-std)}
 @keyframes trm-no{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.trm-cans .trm-num{min-width:0;padding:0}   /* the count, next to the shape it counts */
-.trm-addrow{display:flex;justify-content:center;height:44px}
-.trm-add{display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r-sm);background:var(--kp-key);color:var(--ink2);filter:var(--key-drop);opacity:0;visibility:hidden;transform:scale(.9);transition:opacity var(--t-state) var(--ease-std),transform var(--t-state) var(--ease-std),visibility 0s linear var(--t-state);-webkit-tap-highlight-color:transparent}
-.trm-add.on{opacity:1;visibility:visible;transform:none;transition:opacity var(--t-state) var(--ease-std),transform var(--t-state) var(--ease-std)}
+.trm-cfw{position:relative}
+.trm-add{position:absolute;left:50%;top:50%;display:flex;align-items:center;justify-content:center;width:33px;height:33px;padding:0;border:0;border-radius:calc(var(--r-sm) * .75);background:var(--kp-key);color:var(--ink2);filter:var(--key-drop);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-50%) scale(.9);transition:opacity var(--t-state) var(--ease-std),transform var(--t-state) var(--ease-std),visibility 0s linear var(--t-state);-webkit-tap-highlight-color:transparent}
+.trm-add.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%);transition:opacity var(--t-state) var(--ease-std),transform var(--t-state) var(--ease-std),left var(--t-state) var(--ease-std),top var(--t-state) var(--ease-std)}
+.tr-stage>.trm-cnt{flex:0 0 auto}.tr-stage>.trm-figwrap.trm-cmid{margin:auto 0}.tr-stage>.trm-series.trm-ctop{margin-top:auto}.tr-stage>.trm-series.trm-ctop+.trm-cmid{margin-top:0}
+.trm-cnt .trm-cic{color:var(--ink)}
 .trm-add:active{color:var(--ink)}
 .calm .trm-add,.calm .trm-cpart{transition:none;animation:none}
 @media (prefers-reduced-motion:reduce){.trm-add,.trm-cpart{transition:none;animation:none}}
@@ -2272,7 +2271,6 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-cbox.won .trm-cin{fill:var(--right-opt-bg);stroke:var(--right-opt);stroke-width:1.6;vector-effect:non-scaling-stroke}
 .trm-cbox.won .trm-ln{stroke:var(--right-opt)}
 .trm-cbox.won .trm-board{filter:var(--tr-drop)}
-.trm-cbox.won .trm-cans,.trm-cbox.won .trm-num{color:var(--right-opt);background:none;box-shadow:none;filter:none}
 .trm-series{display:flex;justify-content:center;gap:20px}
 .trm-sn{text-align:center;font-size:var(--fs-lg);font-weight:600;margin-top:4px;color:var(--ink2)}
 .trm-brow{display:flex;justify-content:center;align-items:center;gap:4px;color:var(--ink)}
@@ -6338,7 +6336,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.287.0',
+  VERSION: '3.288.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -11200,46 +11198,49 @@ function trmLevel(c, l) {
     p.slice().reverse().forEach(function (q) { while (up.length >= 2 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); });
     return lo.slice(0, -1).concat(up.slice(0, -1));
   }
-  function cfFig(F, W, H, sc, fill) {
-    var s = sv('svg', { width: Math.round(W * sc), height: Math.round(H * sc), viewBox: '0 0 ' + W + ' ' + H, 'class': 'trm-cfig', 'aria-hidden': 'true' });
+  function cfFig(F, W, H, sc, fill, bx) {
+    var vb = bx || [0, 0, W, H], s = sv('svg', { width: Math.round(vb[2] * sc), height: Math.round(vb[3] * sc), viewBox: vb.join(' '), 'class': 'trm-cfig', 'aria-hidden': 'true' });
     s.appendChild(sv('polygon', { points: hull(F.pts).map(function (p) { return p[0] + ',' + p[1]; }).join(' '), 'class': 'trm-cin' }));
     if (fill) s.appendChild(poly(F, fill.pts, fill.col, 0.75));
     F.segs.forEach(function (g) { s.appendChild(sv('line', { x1: g[0], y1: g[1], x2: g[2], y2: g[3], 'class': 'trm-ln' })); });
     return s;
   }
   function poly(F, ids, col, op) { return sv('polygon', { points: ids.map(function (i) { return F.pts[i][0] + ',' + F.pts[i][1]; }).join(' '), style: 'fill:' + col + ';fill-opacity:' + op + ';stroke:' + col, 'class': 'trm-hp' }); }
-  var SHAPE = { tri: 'M12 4L21 20H3Z', sq: 'M5 5H19V19H5Z', rect: 'M2 7H22V17H2Z' };
+  var SHAPE = { tri: 'M12 4L21 20H3Z', sq: 'M5 5H19V19H5Z', rect: 'M2 7H22V17H2Z' }, CF_PAD = 4, CF_BAR = 68;   // CF_BAR: the count's bar, as the keypad's answer (.gm .gm-field 68 px)
   function cnum() {
     /* 3.285.0 (the owner, 20 Dec 2026): the figure is counted part by part. A tap on a part selects it (its colour, no line, a
        shadow); the thumb drawn on selects every part it crosses. Under the figure + adds the selection: a shape of the kind asked
        counts one; one already counted shows grey, one that is not such a shape yellow, and neither counts. Check: all found? */
-    var F = TRM_CFG.build(l.segs), sc = Math.min((cw - 32) / l.W, (window.innerHeight || 700) * (l.series ? 0.26 : 0.36) / l.H, 1.7);   // with the earlier figures above it, a little smaller, so + and the count fit on a 568 px screen
+    /* 3.288.0 (the owner, 20 Dec 2026) the figure as big as the screen allows, with room left round it, so a thumb finds the part
+       it means: as wide as the page (24 px each side) and as tall as the room over the count leaves. Only the figure's own extent is
+       drawn (CF_PAD px round it for its lines and shadow), not the empty margin of its drawing */
+    var F = TRM_CFG.build(l.segs), X0 = 1e9, Y0 = 1e9, X1 = -1e9, Y1 = -1e9, ser = null;
+    F.pts.forEach(function (q) { X0 = Math.min(X0, q[0]); Y0 = Math.min(Y0, q[1]); X1 = Math.max(X1, q[0]); Y1 = Math.max(Y1, q[1]); });
     if (l.series) {
-      var ser = h('div', 'trm-series');
+      ser = h('div', 'trm-series trm-ctop');
       l.series.forEach(function (sr) { var w = h('div'); w.appendChild(cfFig(TRM_CFG.build(sr.segs), l.W, l.H, 56 / l.W)); w.appendChild(h('div', 'trm-sn num', String(sr.n))); ser.appendChild(w); });
       $stage.appendChild(ser);
     }
+    var cnt = h('div', 'gm trm-cnt'), fld = h('div', 'gm-field'), cbx = h('span', 'gm-box'), num = h('span', 'gm-val num', '0');
+    fld.setAttribute('role', 'status'); fld.setAttribute('aria-label', 'Shapes counted');
+    fld.innerHTML = '<svg viewBox="0 0 24 24" class="trm-cic" aria-hidden="true"><path d="' + SHAPE[l.shape] + '"/></svg>';
+    cbx.appendChild(num); fld.appendChild(cbx); cnt.appendChild(fld);
+    var room = ($stage.clientHeight || (window.innerHeight || 700) - 200) - 48 - 40 - CF_BAR - (ser ? ser.offsetHeight + 40 : 0),
+      sc = Math.min((cw - 2 * CF_PAD) / (X1 - X0), (room - 2 * CF_PAD) / (Y1 - Y0)), pd = CF_PAD / sc, BX = [X0 - pd, Y0 - pd, X1 - X0 + 2 * pd, Y1 - Y0 + 2 * pd];
     var FC = TRM_CFG.faces(F), ALL = TRM_CFG.shapes(F, l.shape).map(function (x) { return TRM_CFG.partsOf(F, FC, x); });
-    var wrap = h('div', 'trm-figwrap'), box = h('div', 'trm-cbox'), s = cfFig(F, l.W, l.H, sc), gShow = sv('g', { 'class': 'trm-cpart' }), gSel = sv('g', { 'class': 'trm-cpart' });
+    var wrap = h('div', 'trm-figwrap trm-cmid'), box = h('div', 'trm-cbox'), fw = h('div', 'trm-cfw'), s = cfFig(F, l.W, l.H, sc, null, BX), gShow = sv('g', { 'class': 'trm-cpart' }), gSel = sv('g', { 'class': 'trm-cpart' });
     s.appendChild(gShow); s.appendChild(gSel); s.setAttribute('class', 'trm-cfig trm-board');
-    box.appendChild(s);
-    var addRow = h('div', 'trm-addrow'), add = h('button', 'trm-add', li('plus', 22));
-    add.type = 'button'; add.setAttribute('aria-label', 'Add this shape'); addRow.appendChild(add); box.appendChild(addRow);
-    var ans = h('div', 'trm-cans', '<svg viewBox="0 0 24 24" class="trm-cic" aria-hidden="true"><path d="' + SHAPE[l.shape] + '"/></svg>'), num = h('span', 'trm-num num', '0');
-    ans.appendChild(num); box.appendChild(ans); wrap.appendChild(box); $stage.appendChild(wrap);
-    var on = {}, found = {}, nfound = 0, busy = false;
+    var add = h('button', 'trm-add', li('plus', 17));
+    add.type = 'button'; add.setAttribute('aria-label', 'Add this shape');
+    fw.appendChild(s); fw.appendChild(add); box.appendChild(fw); wrap.appendChild(box); $stage.appendChild(wrap); $stage.appendChild(cnt);
+    var on = {}, found = {}, nfound = 0, busy = false, MID = mid(FC.map(function (f, i) { return i; }));   // the figure's middle: the centre of all its parts
     function colour() { return TR_COL[nfound % TR_COL.length]; }
     function parts(g, fs, col) {
       /* the parts as one shape in one colour: one fill (no seam where two parts meet), and a line in that colour only round its
          outside, as wide as the figure's own lines and as round at the corners, so it covers them exactly: no line shows */
       if (!fs.length) return;
-      var P = F.pts, side = {}, d = '', loops = '', k, u, v, seen = {};
-      fs.forEach(function (i) {
-        var r = FC[i].v; d += 'M' + r.map(function (j) { return P[j][0] + ' ' + P[j][1]; }).join('L') + 'Z';
-        for (k = 0; k < r.length; k++) side[r[k] + '>' + r[(k + 1) % r.length]] = 1;
-      });
-      var out = {};
-      for (k in side) if (has(side, k)) { u = k.split('>'); if (!side[u[1] + '>' + u[0]]) { (out[u[0]] = out[u[0]] || []).push(+u[1]); } }
+      var P = F.pts, d = '', loops = '', k, seen = {}, out = rim(fs);
+      fs.forEach(function (i) { d += 'M' + FC[i].v.map(function (j) { return P[j][0] + ' ' + P[j][1]; }).join('L') + 'Z'; });
       for (k in out) if (has(out, k)) out[k].forEach(function (w) {
         if (seen[k + '>' + w]) return;
         var a = +k, b = w, guard = 0; loops += 'M' + P[a][0] + ' ' + P[a][1];
@@ -11251,12 +11252,52 @@ function trmLevel(c, l) {
         loops += 'Z';
       });
       g.appendChild(sv('path', { d: d, 'class': 'trm-cfill', style: 'fill:' + col }));
-      g.appendChild(sv('path', { d: loops, 'class': 'trm-cedge', style: 'stroke:' + col }));
+      g.appendChild(sv('path', { d: loops, 'class': 'trm-cedge' }));
+    }
+    /* the sides round the outside of some parts: from a corner, the corners it goes to */
+    function rim(fs) {
+      var side = {}, out = {}, k, u, r;
+      fs.forEach(function (i) { r = FC[i].v; for (k = 0; k < r.length; k++) side[r[k] + '>' + r[(k + 1) % r.length]] = 1; });
+      for (k in side) if (has(side, k)) { u = k.split('>'); if (!side[u[1] + '>' + u[0]]) (out[u[0]] = out[u[0]] || []).push(+u[1]); }
+      return out;
+    }
+    /* 3.288.0 (the owner, 20 Dec 2026) + stands where the thumb comes back to: on the side of the selection that faces the figure's
+       middle (a part on the left: + on its right side; the top half: + on the line under it, at its middle), where the line from the
+       selection's centre to the figure's (the centre of all its parts) leaves it. A selection in the middle has it on its lower side */
+    function mid(fs) {   /* the centre of some parts, by their area */
+      var cx = 0, cy = 0, A = 0;
+      fs.forEach(function (i) {
+        var Q = FC[i].Q, j, a, f, x;
+        for (j = 0; j < Q.length; j++) { a = Q[j]; f = Q[(j + 1) % Q.length]; x = a[0] * f[1] - f[0] * a[1]; A += x; cx += (a[0] + f[0]) * x; cy += (a[1] + f[1]) * x; }
+      });
+      return A ? [cx / (3 * A), cy / (3 * A)] : null;
+    }
+    function spot(fs) {
+      var P = F.pts, m = mid(fs), out = rim(fs), cx, cy, dx, dy, n, t = 1e9, k;
+      if (!m || !MID) return null;
+      cx = m[0]; cy = m[1]; dx = MID[0] - cx; dy = MID[1] - cy; n = Math.sqrt(dx * dx + dy * dy);
+      if (n < 0.08 * Math.min(X1 - X0, Y1 - Y0)) { dx = 0; dy = 1; n = 1; }
+      dx /= n; dy /= n;
+      for (k in out) if (has(out, k)) out[k].forEach(function (b) {
+        var a = P[+k], e = P[b], ex = e[0] - a[0], ey = e[1] - a[1], den = dx * ey - dy * ex, tt, uu;
+        if (Math.abs(den) < 1e-9) return;
+        tt = ((a[0] - cx) * ey - (a[1] - cy) * ex) / den; uu = ((a[0] - cx) * dy - (a[1] - cy) * dx) / den;
+        if (tt > 1e-6 && uu >= -1e-6 && uu <= 1 + 1e-6 && tt < t) t = tt;
+      });
+      if (t === 1e9) t = 0;
+      return [(cx + dx * t - BX[0]) * sc, (cy + dy * t - BX[1]) * sc];
+    }
+    function place(fs, now) {
+      var q = fs.length && spot(fs), W = BX[2] * sc, H = BX[3] * sc;
+      if (!q) return;
+      if (now) add.style.transition = 'none';
+      add.style.left = Math.max(0, Math.min(W, q[0])) + 'px'; add.style.top = Math.max(0, Math.min(H, q[1])) + 'px';
+      if (now) { void add.offsetWidth; add.style.transition = ''; }
     }
     function sel() { var k = [], i; for (i = 0; i < FC.length; i++) if (on[i]) k.push(i); return k; }
-    function paint(col) { gSel.innerHTML = ''; var fs = sel(); parts(gSel, fs, col || colour()); add.classList.toggle('on', !!fs.length && !done); }
+    function paint(col) { gSel.innerHTML = ''; var fs = sel(), was = add.classList.contains('on'), go = !!fs.length && !done; parts(gSel, fs, col || colour()); if (go && !col) place(fs, !was); add.classList.toggle('on', go); }
     function count(n) { nfound = n; num.textContent = String(n); }
-    function where(ev) { var b = s.getBoundingClientRect(); return TRM_CFG.at(FC, (ev.clientX - b.left) / sc, (ev.clientY - b.top) / sc); }
+    function where(ev) { var b = s.getBoundingClientRect(); return TRM_CFG.at(FC, (ev.clientX - b.left) / sc + BX[0], (ev.clientY - b.top) / sc + BX[1]); }
     s.addEventListener('pointerdown', function (ev) {
       if (done || busy || (ev.button && ev.button > 0)) return;
       if (ev.preventDefault) ev.preventDefault();
@@ -11302,9 +11343,9 @@ function trmLevel(c, l) {
           setTimeout(step, gap);
         })();
       },
-      green: function () { gShow.innerHTML = ''; on = {}; paint(); add.classList.remove('on'); box.classList.add('won'); }
+      green: function () { gShow.innerHTML = ''; on = {}; paint(); add.classList.remove('on'); box.classList.add('won'); fld.classList.add('ok'); cbx.classList.add('ok'); }
     };
-    c.view({ F: F, faces: FC, all: ALL, sc: sc, board: s, add: add, found: function () { return nfound; }, sel: function () { return sel().join('-'); }, choose: function (fs) { on = {}; fs.forEach(function (i) { on[i] = 1; }); paint(); },
+    c.view({ F: F, faces: FC, all: ALL, sc: sc, ox: BX[0], oy: BX[1], board: s, add: add, found: function () { return nfound; }, sel: function () { return sel().join('-'); }, choose: function (fs) { on = {}; fs.forEach(function (i) { on[i] = 1; }); paint(); },
       done: function () { return done; }, check: check, skip: function () { skip.onclick(); } });
   }
 
