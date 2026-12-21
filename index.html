@@ -1264,11 +1264,11 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .fig-line{fill:none;stroke:var(--ink2);stroke-width:1.25;vector-effect:non-scaling-stroke}   /* 3.60.0 (the owner) slim and softer: the numbers carry it */
 .fig .fv3-n{font-weight:600}.fig .fv3-n0{fill:var(--fv3-n0)}.fig .fv3-n1{fill:var(--fv3-n1)}.fig .fv3-n2{fill:var(--fv3-n2)}.fig .fv3-n3{fill:var(--fv3-n3)}.fig .fv3-n4{fill:var(--fv3-n4)}.fig .fv3-n5{fill:var(--fv3-n5)}.fig .fv3-n6{fill:var(--fv3-n6)}   /* each number a dark shade of its part: R, G, B, R+G, G+B, B+R, all three */
 .gm-vn{display:flex;justify-content:center}.gv-svg{display:block;width:100%;max-width:420px;height:auto;overflow:visible;-webkit-tap-highlight-color:transparent}   /* 3.267.0 (the owner, 17 Dec 2026) the Venn training: tap the parts that are the answer; each lights up in its own light, with a soft glow */
-.gv-tr{overflow:visible}.gv-ln{fill:none;stroke:var(--ink3);stroke-width:1.6;vector-effect:non-scaling-stroke;transition:stroke var(--t-dot) var(--ease-std)}.gv-tr.gv-won .gv-ln{stroke:var(--right-opt)}   /* 3.291.0 the Training's Venn as a counting figure */
-.gv-sel{filter:url(#gved) var(--tr-drop)}.gv-ink{flood-color:var(--ink)}.gv-p{opacity:0;transition:opacity var(--t-state) var(--ease-std)}.gv-p.on{opacity:1}
+.gv-tr{overflow:visible}.gv-ln{fill:none;stroke:var(--ink3);stroke-width:1.6;vector-effect:non-scaling-stroke;transition:stroke var(--t-dot) var(--ease-std),opacity var(--t-state) var(--ease-std)}.gv-tr.gv-won .gv-ln{stroke:var(--right-opt)}   /* 3.291.0 the Training's Venn as a counting figure */
+.gv-sel{filter:var(--tr-drop)}.gv-ln.off{opacity:0}.gv-ed{fill:none;stroke:var(--ink);stroke-width:1.6;vector-effect:non-scaling-stroke;opacity:0;transition:opacity var(--t-state) var(--ease-std)}.gv-ed.on{opacity:1}.gv-dt{fill:var(--ink);opacity:0;transition:opacity var(--t-state) var(--ease-std)}.gv-dt.on{opacity:1}.gv-p{opacity:0;transition:opacity var(--t-state) var(--ease-std)}.gv-p.on{opacity:1}
 .gv-p0{fill:var(--gv-l0)}.gv-p1{fill:var(--gv-l1)}.gv-p2{fill:var(--gv-l2)}.gv-p3{fill:var(--gv-l3)}.gv-p4{fill:var(--gv-l4)}.gv-p5{fill:var(--gv-l5)}.gv-p6{fill:var(--gv-l6)}
 .gv-nm{fill:var(--ink);font-weight:600;transition:fill var(--t-state) var(--ease-std)}.gv-nm.on{fill:var(--gv-tx)}.gv-hit{outline:none;-webkit-tap-highlight-color:transparent}
-.calm .gv-ln,.calm .gv-p,.calm .gv-nm{transition:none}@media (prefers-reduced-motion:reduce){.gv-ln,.gv-p,.gv-nm{transition:none}}
+.calm .gv-ln,.calm .gv-ed,.calm .gv-dt,.calm .gv-p,.calm .gv-nm{transition:none}@media (prefers-reduced-motion:reduce){.gv-ln,.gv-ed,.gv-dt,.gv-p,.gv-nm{transition:none}}
 .gv-c1{stop-color:var(--gv-c1)}.gv-c2{stop-color:var(--gv-c2)}.gv-hl{fill:none;stroke:var(--right);stroke-opacity:0;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .gv-hl{transition:stroke-opacity var(--t-dot) var(--ease-std)}.gv-won .gv-hl{stroke-opacity:.9}
 .gv-d{pointer-events:none}.gv-d0{fill:var(--gv-d0)}.gv-d1{fill:var(--gv-d1)}.gv-d2{fill:var(--gv-d2)}.gv-d3{fill:var(--gv-d3)}.gv-d4{fill:var(--gv-d4)}.gv-d5{fill:var(--gv-d5)}.gv-d6{fill:var(--gv-d6)}
@@ -6339,7 +6339,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.291.0',
+  VERSION: '3.291.1',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -10433,16 +10433,63 @@ function vnTrain(lab, on, live, won) {
       return '<mask id="gvx' + k + '" maskUnits="userSpaceOnUse" x="0" y="0" width="240" height="190"><rect width="240" height="190" fill="#fff"/>' +
         [0, 1, 2].filter(function (c) { return m.indexOf(c) < 0; }).map(function (c) { return circ(c, ' fill="#000"'); }).join('') + '</mask>';
     }).join('') +
-    '<filter id="gved" x="-10%" y="-10%" width="120%" height="120%"><feMorphology in="SourceAlpha" operator="dilate" radius="' + Math.round(1.6 / sc * 100) / 100 + '" result="d"/>' +
-    '<feFlood class="gv-ink"/><feComposite in2="d" operator="in" result="e"/><feMerge><feMergeNode in="e"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
-  for (k = 0; k < 3; k++) h += circ(k, ' class="gv-ln"');
+    '</defs>';
+  /* each circle's line in four pieces, one in each room the other two circles make: grey where neither side of it is chosen, the ink
+     where one side is (the chosen shape's edge, on the very path of the grey line, so the two meet clean), none where both are */
+  function seg(i, cls) {
+    var j = (i + 1) % 3, n = (i + 2) % 3, out = '', a, b, body, inside, outside, ex;
+    for (a = 0; a < 2; a++) for (b = 0; b < 2; b++) {
+      outside = [a ? j : -1, b ? n : -1].filter(function (c) { return c >= 0; });
+      inside = outside.concat([i]);
+      ex = cls(vnIdx(inside), outside.length ? vnIdx(outside) : -1);
+      body = circ(i, ' class="' + ex + '"');
+      if (a) body = '<g clip-path="url(#gvc' + j + ')">' + body + '</g>';
+      if (b) body = '<g clip-path="url(#gvc' + n + ')">' + body + '</g>';
+      if (!a && !b) body = '<g mask="url(#gvx' + i + ')">' + body + '</g>';
+      else if (!a) body = '<g mask="url(#gvx' + VN_NOT[j] + ')">' + body + '</g>';
+      else if (!b) body = '<g mask="url(#gvx' + VN_NOT[n] + ')">' + body + '</g>';
+      out += body;
+    }
+    return out;
+  }
+  function lit(k) { return k >= 0 && on(k); }
+  for (k = 0; k < 3; k++) h += seg(k, function (pi, po) { return 'gv-ln' + (lit(pi) || lit(po) ? ' off' : ''); });
   h += '<g class="gv-sel">';
   for (k = 0; k < 7; k++) h += part(k, ' class="gv-p gv-p' + k + (on(k) ? ' on' : '') + '"');
+  for (k = 0; k < 3; k++) h += seg(k, function (pi, po) { return 'gv-ed' + (lit(pi) !== lit(po) ? ' on' : ''); });
+  /* where two circles cross and the edge turns there, a round dot of the ink closes the corner (the two lines, each cut at the other's path, leave a notch) */
+  VN_X.forEach(function (x) {
+    var q = [0, 1, 2, 3].map(function (z) {
+      var m = (z & 1 ? [x[0]] : []).concat(z & 2 ? [x[1]] : []).concat(x[3] ? [x[2]] : []);
+      return m.length ? lit(vnIdx(m)) : false;
+    });
+    h += '<circle cx="' + x[4] + '" cy="' + x[5] + '" r="' + Math.round(0.8 / sc * 1000) / 1000 + '" class="gv-dt' + (q[0] === q[1] && q[1] === q[2] && q[2] === q[3] ? '' : ' on') + '"/>';
+  });
   h += '</g>' + [[74, 60], [166, 60], [120, 136]].map(function (q, k) { return '<text x="' + q[0] + '" y="' + q[1] + '" dy=".35em" text-anchor="middle" font-size="' + Math.round(16 / sc * 100) / 100 + '" class="gv-l gv-nm' + (on(k) ? ' on' : '') + '">' + esc(lab[k]) + '</text>'; }).join('');
   /* the taps: each part drawn over the one before (the circles, each pair cut by a clip, the three cut by two), unseen, so a tap lands on the part under the thumb */
   for (k = 0; k < 3; k++) h += circ(k, vnHit(k, on, live));
   for (k = 0; k < 3; k++) h += '<g clip-path="url(#gvc' + VN_PAIR[k][0] + ')">' + circ(VN_PAIR[k][1], vnHit(k + 3, on, live)) + '</g>';
   return h + '<g clip-path="url(#gvc0)"><g clip-path="url(#gvc1)">' + circ(2, vnHit(6, on, live)) + '</g></g></svg>';
+}
+/* the part whose circles are exactly these; VN_NOT[c]: the pair's part without circle c, whose mask cuts circle c out */
+var VN_NOT = [4, 5, 3];
+/* where each two circles cross: [i, j, the third, inside the third?, x, y] */
+var VN_X = (function () {
+  var out = [], p, i, j, n, dx, dy, d, a, hh, mx, my, s, x, y;
+  for (p = 0; p < 3; p++) {
+    i = VN_PAIR[p][0]; j = VN_PAIR[p][1]; n = 3 - i - j;
+    dx = VN_C[j][0] - VN_C[i][0]; dy = VN_C[j][1] - VN_C[i][1]; d = Math.sqrt(dx * dx + dy * dy);
+    a = d / 2; hh = Math.sqrt(46 * 46 - a * a); mx = VN_C[i][0] + dx / 2; my = VN_C[i][1] + dy / 2;
+    for (s = -1; s <= 1; s += 2) {
+      x = mx - s * hh * dy / d; y = my + s * hh * dx / d;
+      out.push([i, j, n, Math.pow(x - VN_C[n][0], 2) + Math.pow(y - VN_C[n][1], 2) < 46 * 46, Math.round(x * 1000) / 1000, Math.round(y * 1000) / 1000]);
+    }
+  }
+  return out;
+})();
+function vnIdx(m) {
+  var s = m.slice().sort(), key = s.join('');
+  return { '0': 0, '1': 1, '2': 2, '01': 3, '12': 4, '02': 5, '012': 6 }[key];
 }
 function vnHit(k, on, live) { return ' class="gv-hit" fill="#000" fill-opacity="0"' + (live(k) ? ' data-act="vr" data-r="' + k + '" role="button" aria-pressed="' + (on(k) ? 'true' : 'false') + '"' : ' pointer-events="none"'); }
 function vnHtml(it, stage, fresh) {
