@@ -775,7 +775,7 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .qr-why{position:relative;flex:none;min-height:40px;padding:0 16px;border-radius:var(--r-pill);background:var(--fill-2);font-size:var(--fs-md);font-weight:700;color:var(--ink)}
 .qr-why:after{content:'';position:absolute;top:-2px;right:0;bottom:-2px;left:0}   /* 40 px drawn, 44 px to touch */
 .qr-flag{flex:none;width:44px;height:44px;margin-left:4px;margin-right:-8px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink-x)}   /* 3.40.0 the owner: not a first action, so the X's quiet grey (Brilliant's flag is #9F9F9F) */
-.qr-flag .li{width:20px;height:20px}
+.qr-flag .li{width:22px;height:22px}   /* 3.291.3 (the owner) a little larger (was 20) */
 .qr-text{display:none;margin-top:12px;max-height:38vh;overflow-y:auto;font-size:var(--fs-md);line-height:1.7;color:var(--ink)}
 .q-result.open .qr-text{display:block}
 .qz .q-result.open .qr-head{display:none}   /* 3.63.0 (the owner) while the reason is read, only the reason: the word, ? and flag step aside; Continue stays */
@@ -1212,7 +1212,9 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .nav-item:active .nav-ic{background:var(--fill-2)}
 
 /* ── MODAL + TOAST (in-app, no browser confirm()/alert()) ── */
-.modal{position:absolute;top:0;right:0;bottom:0;left:0;display:none;align-items:flex-end;justify-content:center;background:var(--scrim);z-index:60}
+.modal{position:absolute;top:0;right:0;bottom:0;left:0;display:none;align-items:flex-end;justify-content:center;z-index:60}
+.modal::before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:var(--veil);-webkit-backdrop-filter:blur(5.2px) saturate(.5);backdrop-filter:blur(5.2px) saturate(.5)}   /* 3.291.4 (the owner, 21 Dec 2026): behind every sheet the page steps back blurred, as behind a question's result sheet (the same veil); only the veil fades in, the sheet rises solid */
+.modal>.m-card{position:relative}
 .modal.open{display:flex}
 /* every dialog is a bottom sheet (3.9.0): it rises from the bottom, where the thumb is */
 .m-card{width:100%;max-width:480px;max-height:92%;overflow-y:auto;background:var(--modal);border-radius:var(--r-xl) var(--r-xl) 0 0;padding:12px 24px 28px;box-shadow:var(--shadow-sheet)}
@@ -1228,6 +1230,11 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .m-err{display:none;font-size:var(--fs-xs);font-weight:600;color:var(--red);letter-spacing:var(--ls-xs)}
 .m-err.show{display:block}
 .m-actions{display:flex;margin-top:20px !important}
+.m-title.m-slab{font-family:'IOPET Slab',var(--font-body);font-size:var(--fs-2xl);font-weight:500;line-height:1.25;letter-spacing:0}   /* 3.291.4 (the owner, 21 Dec 2026) Roboto Slab, on the Quit and Report sheets' heading only */
+.m-col{margin:24px -8px 0 !important}   /* 16 px from the screen's sides, as a question's Continue (the sheet's are 24) */.m-col .btn{margin-bottom:0}.m-col .btn+.btn{margin-top:12px !important}
+.m-col .btn{min-height:var(--h-btn);font-size:var(--fs-in)}   /* as tall and as large as a question's Continue */
+.sh-b{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge);transition:none}.sh-b:active,.sh-b.prs{transform:none}   /* an option's line, and no motion */
+.sh-b.on{background:var(--neutral);color:var(--on-neutral);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral)}   /* tapped: Continue's dark, only its colour */
 .m-actions .btn{flex:1;padding:8px 12px}
 .m-actions .btn+.btn{margin-left:12px}
 .m-list{max-height:230px;max-height:54vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -1287,14 +1294,14 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
    a dialog opens softly, and every tappable thing answers the finger. 3.10.0: the progress bar slides (transform), it is not widened. */
 .opt-btn.pop{animation:opt-pop var(--t-pop) var(--ease-pop)}
 .q-progress>i.grow{animation:qp-grow var(--t-sheet) var(--ease-sheet)}
-.modal.open{animation:m-fade var(--t-fade) var(--ease-std)}
+.modal.open::before{animation:m-fade var(--t-fade) var(--ease-std)}
 .modal.open .m-card{animation:m-up var(--t-sheet) var(--ease-sheet)}   /* 3.16.0 from below the screen */
 @keyframes opt-pop{0%{transform:scale(1)}45%{transform:scale(1.02)}100%{transform:scale(1)}}
 @keyframes qp-grow{from{transform:translateX(var(--from))}}
 @keyframes m-fade{from{opacity:0}to{opacity:1}}
 @keyframes m-up{from{transform:translateY(100%)}to{transform:none}}
-.calm .opt-btn.pop,.calm .q-progress>i.grow,.calm .modal.open,.calm .modal.open .m-card{animation:none}
-@media (prefers-reduced-motion:reduce){.opt-btn.pop,.q-progress>i.grow,.modal.open,.modal.open .m-card{animation:none}}
+.calm .opt-btn.pop,.calm .q-progress>i.grow,.calm .modal.open::before,.calm .modal.open .m-card{animation:none}
+@media (prefers-reduced-motion:reduce){.opt-btn.pop,.q-progress>i.grow,.modal.open::before,.modal.open .m-card{animation:none}}
 .link:active{opacity:.55}
 .faq-q:active{background:var(--surface-2)}
 .seg-btn:active{background:var(--fill-2)}
@@ -6339,7 +6346,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.291.2',
+  VERSION: '3.291.4',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9315,7 +9322,7 @@ var LI_PATHS = {
   trash: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7"/>',
   chat: '<path d="M5 5.5h14v10H10l-4 3.5v-3.5H5z"/>',
   sync: '<path d="M19 9a7 7 0 0 0-12.5-2.5M5 15a7 7 0 0 0 12.5 2.5"/><path d="M6 3.5v3.2h3.2M18 20.5v-3.2h-3.2"/>',
-  flag: '<path d="M6 21V4.5"/><path d="M6 4.5h11l-2.5 4 2.5 4H6"/>',
+  flag: '<path d="M6 21V4.5H17L14.5 8.5L17 12.5H6"/>',   /* 3.291.3 (the owner) one line, pole and cloth, so no stroke lies over another: in a see-through colour (the try sheet's) a crossing read darker */
   logout: '<path d="M14 4.5H6.5v15H14"/><path d="M10.5 12h9M16.5 8.5L20 12l-3.5 3.5"/>',
   chart: '<path d="M5 20V11M12 20V4M19 20v-6"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',                                 /* 3.29.0 the stepper, which wrote "+" and "−" as letters */
@@ -13557,7 +13564,9 @@ function askQuit() {
   }
   if (!S || S.done || S.train || S.learn) { quitNow(); return; }   // (3.211.0 a Training level done is kept the moment it is done)
   if (S.correct + S.wrong === 0) { quitNow(); return; }
-  confirmModal({ title: 'Quit this session?', text: 'Your answers are saved, but you won’t see a result.', no: 'Keep going', yes: 'Quit', act: 'quit-yes', stay: true });   // nothing is lost: not a red button (3.10.0)
+  /* 3.291.4 (the owner, 21 Dec 2026): one heading, then Quit (an option's line) over Keep going (Continue's grey), each as long as Continue */
+  showModal('<div class="m-title m-slab">End the session?</div><div class="m-col"><button type="button" class="btn sh-b" data-act="quit-yes">Quit</button>' +
+    '<button type="button" class="btn qr-go plain" data-act="modal-close">Keep going</button></div>');
 }
 function scrollToEnd() { var sc = elScreens.firstChild; if (sc) sc.scrollTop = sc.scrollHeight; }
 /* no gliding for "Reduce animations", for a phone set to reduce motion, or where the browser cannot glide */
@@ -14228,17 +14237,25 @@ ACTIONS.quit = function () { askQuit(); };
 ACTIONS['quit-yes'] = function () { quitNow(); };
 ACTIONS.review = function () { if (S && S.done) go('review'); };
 ACTIONS.again = function () { if (S) startSession(S.topic); else reset('home'); };
+var REPORT_BEAT = 240;   // how long a tapped reason is seen dark before the sheet goes
 ACTIONS.report = function () {
   if (!S) return;
-  showModal('<div class="m-title">Report this question</div><div class="m-text">What is wrong with it?</div>' +
-    '<button class="btn btn-sec" data-act="report-save" data-reason="Wrong answer key">The answer key is wrong</button>' +
-    '<button class="btn btn-sec" data-act="report-save" data-reason="Unclear question">The question is unclear</button>' +
-    '<button class="btn btn-sec" data-act="report-save" data-reason="Typing mistake">There is a typing mistake</button>' +
+  /* 3.291.4 (the owner, 21 Dec 2026): the heading only (no "What is wrong with it?"), the three reasons with an option's line */
+  showModal('<div class="m-title m-slab">Report this question</div><div class="m-col">' +
+    '<button type="button" class="btn sh-b" data-act="report-save" data-reason="Wrong answer key">The answer key is wrong</button>' +
+    '<button type="button" class="btn sh-b" data-act="report-save" data-reason="Unclear question">The question is unclear</button>' +
+    '<button type="button" class="btn sh-b" data-act="report-save" data-reason="Typing mistake">There is a typing mistake</button></div>' +
     '<button class="link block" data-act="modal-close">Cancel</button>');
 };
 ACTIONS['report-save'] = function (el) {
   var it = S && S.items[S.i];
   if (!it) { hideModal(); return; }
+  if (!el.classList.contains('on')) {   // 3.291.4 (the owner) the reason tapped turns dark first, then the report goes
+    if (el.parentNode.querySelector('.sh-b.on')) return;
+    el.classList.add('on');
+    setTimeout(function () { if (modalOpen && document.body.contains(el)) ACTIONS['report-save'](el); }, REPORT_BEAT);
+    return;
+  }
   user.reports.push({ t: Date.now(), q: it.q.id, r: el.getAttribute('data-reason') });
   if (user.reports.length > 50) user.reports = user.reports.slice(-50);
   save(); hideModal(); toast('Reported. See it in Help → Reported questions.');

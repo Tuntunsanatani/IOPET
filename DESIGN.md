@@ -407,7 +407,7 @@ Dark and light are the same design. Neither is made from the other by turning co
 | Icon button | 44 px circle, `--line-2`, no shadow | ✕ close, ‹ back, flag (report), − + |
 
 - At most one primary per screen. In a pair the way back stands left and the way forward right (§12.2: Skip | Check,
-  Keep going | Quit, Cancel | Delete); the orange goes to the one the app recommends. In a dock the minor one takes about 1/3;
+  Cancel | Delete; a session's Quit sheet is the exception below); the orange goes to the one the app recommends. In a dock the minor one takes about 1/3;
   in a dialog both halves are equal. Stacked: the primary on top, the second under it, text actions last, 12 px from it
   (3.22.0: Skip and Check touched; a stronger rule had set the gap to 0 since 3.12.0).
 - Every button is 48 px (`--h-btn`) with round ends and its words in its middle: 3.40.1, the owner, so that every
@@ -805,7 +805,15 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
 | C, in its card | the action belongs to one card | inside that card, at its foot | Home (Start), Progress (Practice), Account (Create account & back up), Share |
 | D, dangerous | it deletes or resets | the last section ("Danger zone"), a red row, then a dialog in which the safe choice is the orange one | Delete account, Delete guest data, Reset progress |
 
-- Pairs: the way back on the left, the way forward on the right (Skip | Check; Keep going | Quit; Cancel | Delete),
+- The Quit and Report sheets of a question (3.291.4, the owner, 21 Dec 2026): one heading in Roboto Slab (`.m-slab`,
+  `IOPET Slab` 500, 24 px; on these two headings only, nowhere else, never on Hindi): "End the session?" and "Report this
+  question", with no line of text under it. Under it the choices stacked, each exactly a question's Continue (48 px, 16 px
+  type, 16 px from the screen's sides), 12 px apart: Quit, then Keep going in Continue's own grey (`.qr-go.plain`); the
+  three reasons to report. Quit and the reasons are drawn with an option's line (`--bw-opt` in `--edge`), plain, with no
+  motion; a reason tapped turns Continue's dark (`--neutral`), only its colour, and 240 ms later the report is sent.
+- Every sheet (`.modal`) rises solid (only `m-up`); behind it the page steps back blurred under `--veil`
+  (blur 5.2 px, saturate .5), as behind a question's result sheet, and only that veil fades in (3.291.4).
+- Pairs: the way back on the left, the way forward on the right (Skip | Check; Cancel | Delete),
   as the phone's own dialogs do. Orange marks the choice the app recommends: forward in a flow, back in a warning. In a
   dock the minor action takes about a third; in a dialog both halves are equal (two real choices).
 - Stacks: the primary on top, a second button 8 px under it, text actions last and centred.
