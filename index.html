@@ -6380,7 +6380,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.295.3',
+  VERSION: '3.295.4',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -8552,8 +8552,11 @@ function confirmModal(o) {
   showModal(
     (o.emoji ? '<div class="m-emoji">' + o.emoji + '</div>' : '') +
     '<div class="m-title">' + o.title + '</div><div class="m-text">' + o.text + '</div>' +
-    '<div class="m-actions"><button class="btn ' + (o.danger || o.stay ? 'btn-primary' : 'btn-sec') + '" data-act="modal-close">' + (o.no || 'Cancel') + '</button>' +
-    '<button class="btn ' + (o.danger ? 'btn-danger' : o.stay ? 'btn-sec' : 'btn-primary') + '" data-act="' + o.act + '">' + o.yes + '</button></div>');   // 3.10.0 the safe choice is the white one
+    /* 3.295.4 (the owner, 21 Dec 2026: the Quit sheet's layout on every sheet) Cancel above, the main choice under it in Continue's
+       place; a choice to stay (Leave the paper?) as the Quit sheet: Leave above, Stay in Continue's grey under it */
+    (o.stay ? '<div class="m-actions qs"><button class="btn btn-sec" data-act="' + o.act + '">' + o.yes + '</button><button class="btn btn-neutral" data-act="modal-close">' + (o.no || 'Cancel') + '</button></div>'
+      : '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">' + (o.no || 'Cancel') + '</button>' +
+        '<button class="btn ' + (o.danger ? 'btn-danger' : 'btn-neutral') + '" data-act="' + o.act + '">' + o.yes + '</button></div>'));
 }
 function modalErr(msg) { var el = $('m-err'); if (el) { el.textContent = msg; el.classList.add('show'); } else toast(msg); }
 /* A message inside the form of the page. On a page that is redrawn when data arrives ("Confirm your email") it is also kept
@@ -13518,16 +13521,16 @@ function showLocked(t) {
       '<div class="m-text center">' + (lk.kind === 'pass'
         ? 'First pass <b>' + esc(chapterOf(lk.by).name) + ', Mark ' + lk.by.mark + '</b>: answer ' + passNeed(lk.by) + ' of its ' + bs.total + ' questions right. You have ' + bs.mastered + ' so far.'
         : 'It opens after you pass Mark ' + (t.mark - 1) + ' of ' + plural(lk.need, 'more chapter') + '. This gap is on purpose: coming back to a chapter a few days later fixes it in memory.') + '</div>' +
-      '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Close</button>' +
-      (lk.by ? '<button class="btn btn-primary" data-act="start" data-topic="' + lk.by.id + '">Practice it</button>' : '') + '</div>');
+      '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Close</button>' +
+      (lk.by ? '<button class="btn btn-neutral" data-act="start" data-topic="' + lk.by.id + '">Practice it</button>' : '') + '</div>');
     return;
   }
   if (!t.req) return;
   var rt = topicById(t.req.topic), st = topicStats(user, rt), need = Math.ceil(t.req.pct * st.total / 100);
   showModal('<div class="m-emoji">' + li('lock', 40) + '</div><div class="m-title center">' + t.name + ' is locked</div>' +
     '<div class="m-text center">Master ' + need + ' of the ' + st.total + ' questions in <b>' + rt.name + '</b> to unlock it. You have mastered ' + st.mastered + ' so far.</div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Close</button>' +
-    '<button class="btn btn-primary" data-act="start" data-topic="' + rt.id + '">Practice it</button></div>');
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Close</button>' +
+    '<button class="btn btn-neutral" data-act="start" data-topic="' + rt.id + '">Practice it</button></div>');
 }
 function startSession(topicId) {
   var u = user, t = topicById(topicId), lockedBefore = {}, qs;
@@ -13755,7 +13758,7 @@ function quitNow() {
 }
 function askQuit() {
   if (S && S.exam && !S.done) {
-    confirmModal({ title: 'Leave the paper?', text: 'Your answers and time are saved. Open the paper to go on.', no: 'Stay', yes: 'Leave', act: 'quit-yes' });
+    confirmModal({ title: 'Leave the paper?', text: 'Your answers and time are saved. Open the paper to go on.', no: 'Stay', yes: 'Leave', act: 'quit-yes', stay: true });
     return;
   }
   if (!S || S.done || S.train || S.learn) { quitNow(); return; }   // (3.211.0 a Training level done is kept the moment it is done)
@@ -14469,7 +14472,7 @@ ACTIONS['goal-edit'] = function () {
     '<div><label class="field-lbl" for="g-exam">EXAM NAME</label><div class="input-wrap"><input id="g-exam" type="text" maxlength="28" placeholder="e.g. ' + esc(courseGoal(courseOf(user)).exam) + '" value="' + esc(g.exam) + '"></div></div>' +
     '<div><label class="field-lbl" for="g-date">EXAM DATE</label><div class="input-wrap"><input id="g-date" type="date" placeholder="YYYY-MM-DD" min="' + todayKey() + '" value="' + esc(g.date) + '"></div></div>' +
     '<div class="m-err" id="m-err" role="alert"></div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-primary" data-act="goal-save">Save</button></div>' +
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-neutral" data-act="goal-save">Save</button></div>' +
     (user.goal.custom ? '<button class="link block" data-act="goal-auto">Use the target of my course: ' + esc(own.exam) + ', ' + fmtDate(parseDay(own.date)) + '</button>' : ''), 'goal-save');
 };
 ACTIONS['goal-auto'] = function () {
@@ -14667,7 +14670,7 @@ ACTIONS['pass-edit'] = function () {
   showModal('<div class="m-title">Change password</div>' + passField('m-old', 'Current password', 'current-password', false) + passField('m-new', 'New password', 'new-password', false) +
     '<div class="m-text">At least ' + CONFIG.PASS_MIN + ' characters. Every other phone signed in to this account is signed out.</div>' +
     '<div class="m-err" id="m-err" role="alert"></div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-primary" data-act="pass-save">Update</button></div>', 'pass-save');
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-neutral" data-act="pass-save">Update</button></div>', 'pass-save');
 };
 /* The current password is checked by the server first (a fresh sign-in), so an unlocked phone alone is not enough to change it. */
 ACTIONS['pass-save'] = function () {
@@ -14703,7 +14706,7 @@ ACTIONS['reset-ask'] = function () {
     '<div class="m-text">XP, streak, topic progress and achievements go back to zero, on this phone and in your cloud backup. Your account and settings stay. This cannot be undone. Enter your password to confirm.</div>' +
     passField('m-pass', 'Password', 'current-password', false) +
     '<div class="m-err" id="m-err" role="alert"></div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-danger" data-act="reset-yes">Reset</button></div>', 'reset-yes');
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-danger" data-act="reset-yes">Reset</button></div>', 'reset-yes');
 };
 /* An account's progress is wiped everywhere (cloud and every phone), so the owner proves it is him: the password is checked
    by the server, as for "Delete account". A guest has no password; his progress lives on this phone only. */
@@ -14730,7 +14733,7 @@ ACTIONS['delete-ask'] = function () {
     '<div class="m-text">Your login, backup and the data on this phone will be deleted for good. Enter your password to confirm.</div>' +
     passField('m-pass', 'Password', 'current-password', false) +
     '<div class="m-err" id="m-err" role="alert"></div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-danger" data-act="delete-yes">Delete for ever</button></div>', 'delete-yes');
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-danger" data-act="delete-yes">Delete for ever</button></div>', 'delete-yes');
 };
 /* Order matters: 1) prove it is the owner (password); 2) replace the cloud record by an empty "being deleted" marker,
    so that no other phone can write there any more; 3) delete the login; 4) wipe the phone.
@@ -14808,7 +14811,7 @@ ACTIONS.feedback = function () {
   showModal('<div class="m-title">Send feedback</div><div class="m-text">Found a bug or want a feature? Write it here.</div>' +
     '<textarea class="ta" id="m-fb" maxlength="1000" placeholder="Type your message" aria-label="Feedback message"></textarea>' +
     '<div class="m-err" id="m-err" role="alert"></div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-primary" data-act="feedback-send">Send</button></div>');
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-neutral" data-act="feedback-send">Send</button></div>');
 };
 ACTIONS['feedback-send'] = function () {
   var text = val('m-fb').slice(0, 1000), msg;
@@ -14848,7 +14851,7 @@ ACTIONS.reports = function () {
     var q = findQuestion(r.q), text = q ? figPlain(q.q) : 'Question ' + esc(r.q);
     html += '<div class="m-list-item"><b>' + esc(r.r) + ' · ' + fmtShort(r.t) + '</b>' + (text.length > 90 ? text.slice(0, 90) + '…' : text) + '</div>';
   });
-  showModal(html + '</div><div class="m-actions"><button class="btn btn-sec" data-act="reports-clear">Clear</button><button class="btn btn-primary" data-act="reports-copy">Copy list</button></div>' +
+  showModal(html + '</div><div class="m-actions qs"><button class="btn btn-sec" data-act="reports-clear">Clear</button><button class="btn btn-neutral" data-act="reports-copy">Copy list</button></div>' +
     '<button class="link block" data-act="modal-close">Close</button>');
 };
 ACTIONS['reports-copy'] = function () {
@@ -15811,7 +15814,7 @@ ACTIONS['adm-drop'] = function (el) {
   var code = el.getAttribute('data-code') || '';
   if (!CODE_RE.test(code)) return;
   showModal('<div class="m-title">Withdraw ' + showCode(code) + '?</div><div class="m-text">Nobody will be able to use it. (A code that was already used cannot be withdrawn.)</div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-danger" data-act="adm-drop-yes" data-code="' + code + '">Withdraw</button></div>');
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-danger" data-act="adm-drop-yes" data-code="' + code + '">Withdraw</button></div>');
 };
 ACTIONS['adm-drop-yes'] = function (el) {
   var code = el.getAttribute('data-code') || '', e = top();
@@ -15860,7 +15863,7 @@ ACTIONS['adm-gdrop'] = function (el) {
   var email = grantKey(el.getAttribute('data-email')), k = packById(admTop().p.pack) || PACKS[0];
   if (!email) return;
   showModal('<div class="m-title">Remove ' + esc(k.name) + '?</div><div class="m-text"><b>' + esc(email) + '</b> will no longer have it (the next time the app checks).</div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-danger" data-act="adm-gdrop-yes" data-email="' + esc(email) + '">Remove</button></div>');
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-danger" data-act="adm-gdrop-yes" data-email="' + esc(email) + '">Remove</button></div>');
 };
 ACTIONS['adm-gdrop-yes'] = function (el) {
   var email = grantKey(el.getAttribute('data-email')), e = top(), k = packById(e.p && e.p.pack) || PACKS[0];
