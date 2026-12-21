@@ -20,7 +20,7 @@
   Find and fix the same flaw everywhere else in the app.
 - A fix is finished only when it reaches the phone: raise the version in index.html and sw.js. The app takes a new version in
   by itself (3.33.4). When the owner reports a bug that is already fixed, first check which version the phone is running
-  (shown at the bottom of the You tab).
+  (shown at the bottom of the Settings page, the gear on the You tab).
 
 ## One rule, every course (the owner, 5 Dec 2026)
 - A feature is built once and works the same in every course: the same look, the same motion, the same conditions. A rule or fix
@@ -40,3 +40,25 @@
 - One file, `index.html`, plain ES5 (old phones). Its `CONFIG.VERSION` and `VERSION` in `sw.js` change together.
 - Before a pull request: `node .github/scripts/check.js` (ES5, versions, games, FINAL, design system, the app in a browser).
 - Questions and packs are the content chat's work; the UI chat does not change question content.
+
+## Backend and security: think of it now (the owner, 21 Dec 2026)
+- IOPET will launch with real accounts, public profiles, stories and payments. Most users are school students
+  (NMMS: Class 8, under 18). Every change made now must be easy to secure later; nothing may make that harder.
+- Data: keep only what the app needs. Mark every new field as private (owner only) or public. Nothing personal is
+  public by default. Never put an email, phone number or photo where another user can read it unless the owner
+  asks for exactly that.
+- Children: anything that shows a student to others (photo, bio, stories, a public ID) needs parental consent and
+  moderation first (India's DPDP Act). Until then it stays visible to its owner only. Say so when such a feature is asked.
+- Firebase: the app talks to Firebase Auth and Firestore. The database rules are the real lock, not the app's code.
+  Every new collection or field needs its rule written and tested, and the PR must say which rule. Never rely on
+  hiding a button for security.
+- Cost: every request costs money on the Blaze plan. No feature may send requests in a loop, on every keystroke or
+  without a limit. Any sign-in, email or (later) SMS OTP needs rate limits and App Check. SMS OTP only for India.
+- Secrets: never put a secret key (service account, payment key, admin password) in index.html, sw.js or the repo.
+  The public Firebase web config is not a secret. The rules and App Check protect the data.
+- Payments: a payment is confirmed only by a server or the payment provider, never by the app alone.
+- Uploads (pictures, later videos): check the type and size on the phone and again in the rules; make them small
+  on the phone before sending; never show another user's upload before it is checked.
+- Before launch, a checklist the owner signs off: rules tested, App Check on, budget alerts set, abuse limits set,
+  privacy policy updated, delete-my-account deletes everything.
+- When a request would break one of these, say so plainly before doing it.
