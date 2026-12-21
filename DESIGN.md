@@ -813,6 +813,10 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   motion; a reason tapped turns Continue's dark (`--neutral`), only its colour, and 240 ms later the report is sent.
 - Every sheet (`.modal`) rises solid (only `m-up`); behind it the page steps back blurred under `--veil`
   (blur 5.2 px, saturate .5), as behind a question's result sheet, and only that veil fades in (3.291.4).
+  It rises on the sheet spring scaled to end exactly at rest, so it slows to its stop with no last jump (3.291.5). Pulled
+  down by its grab strip, the veil thins as far as the sheet goes (half way down, half the veil); closed (let go, Cancel,
+  Keep going, the strip, the page behind, a reason sent), the sheet goes down in 240 ms and the veil fades with it, then
+  it is gone. With Reduce animations or the phone's reduce-motion it closes at once (3.291.5).
 - Pairs: the way back on the left, the way forward on the right (Skip | Check; Cancel | Delete),
   as the phone's own dialogs do. Orange marks the choice the app recommends: forward in a flow, back in a warning. In a
   dock the minor action takes about a third; in a dialog both halves are equal (two real choices).
