@@ -1056,7 +1056,8 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .pe-head{display:flex;flex-direction:column;align-items:center;padding:8px 0 16px}.pe-pic{display:block;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-head .link{margin-top:8px}
 .pe-note{margin-top:12px}
 /* 3.295.0 (the owner: "zoom in, zoom out, and the part I choose goes on the DP") the picture is moved and zoomed under a round window */
-.crop-box{position:relative;width:100%;max-width:360px;margin:8px auto 0;overflow:hidden;border-radius:var(--r-md);background:var(--surface-3);touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.crop-page{display:flex;flex-direction:column}.crop-mid{flex:1;display:flex;flex-direction:column;padding:0 0 16px}.crop-mid:before{content:'';flex:2}.crop-mid:after{content:'';flex:1}.crop-page .sm-dock{margin-top:0 !important}   /* 3.295.1 (the owner) the picture and its slider low, near the thumb, two thirds of the way down from the title to Use this picture */
+.crop-box{position:relative;width:100%;max-width:360px;margin:0 auto;overflow:hidden;border-radius:var(--r-md);background:var(--surface-3);touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
 .crop-box:before{content:'';display:block;padding-top:100%}
 .crop-img{position:absolute;top:0;left:0;max-width:none;-webkit-transform-origin:0 0;transform-origin:0 0;pointer-events:none;-webkit-user-drag:none}
 .crop-ring{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;box-shadow:0 0 0 999px var(--scrim);pointer-events:none}
@@ -1065,14 +1066,12 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .crop-grid i{position:absolute;background:var(--knob);opacity:.7}
 .crop-grid i:nth-child(1),.crop-grid i:nth-child(2){top:0;bottom:0;width:1px}.crop-grid i:nth-child(1){left:33.333%}.crop-grid i:nth-child(2){left:66.667%}
 .crop-grid i:nth-child(3),.crop-grid i:nth-child(4){left:0;right:0;height:1px}.crop-grid i:nth-child(3){top:33.333%}.crop-grid i:nth-child(4){top:66.667%}
-.crop-zoom{display:flex;align-items:center;max-width:360px;margin:16px auto 0;color:var(--ink2)}
+.crop-zoom{display:flex;align-items:center;width:100%;max-width:360px;margin:16px auto 0;color:var(--ink2)}
 .crop-zoom input{flex:1;min-width:0;height:var(--tap);margin:0 12px;background:none;-webkit-appearance:none;appearance:none}
 .crop-zoom input::-webkit-slider-runnable-track{height:4px;border-radius:var(--r-pill);background:var(--mark-off)}
 .crop-zoom input::-moz-range-track{height:4px;border-radius:var(--r-pill);background:var(--mark-off)}
 .crop-zoom input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border:0;border-radius:50%;background:var(--knob);box-shadow:var(--knob-shadow)}
 .crop-zoom input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--knob);box-shadow:var(--knob-shadow)}
-.crop-hint{max-width:360px;margin:4px auto 16px;text-align:center}
-.crop-page .btn,.crop-page .link{max-width:360px;margin-left:auto;margin-right:auto}
 .ach-strip{display:flex;align-items:center;width:100%;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:16px;text-align:left}
 .ach-strip .chi{margin-right:12px}
 .ach-strip-t{display:block;font-size:var(--fs-lg);font-weight:600;letter-spacing:var(--ls-lg)}
@@ -6373,7 +6372,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.295.0',
+  VERSION: '3.295.1',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -13237,16 +13236,17 @@ SCREENS['profile-edit'] = function () {
     '<div class="small muted pe-note">Only you can see your picture, IOPET ID and bio for now.</div></div>';
 };
 /* the picture just chosen, moved and zoomed here before it is kept. CROP holds it (in the picture's own pixels: the middle of the
-   window cx, cy and the zoom z, 1 = the whole short side), so a redraw of the page or a turn of the phone keeps the choice. */
+   window cx, cy and the zoom z, 1 = the whole short side), so a redraw of the page or a turn of the phone keeps the choice.
+   3.295.1 (the owner) ix, iy is the middle the student chose (by moving, pinching or the wheel). Zoomed out, the window is kept
+   inside the picture and its middle moves toward the picture's; zoomed in again with the slider, it goes back to the chosen
+   middle as soon as there is room. Only moving it chooses a new middle. */
 var CROP = null, CROP_ZMAX = 5;
 SCREENS['photo-crop'] = function () {
   return '<div class="page bg-profile crop-page">' + subHead('Move and zoom') +
-    '<div class="crop-box" id="crop-box"><img class="crop-img" id="crop-img" alt="" draggable="false"' + (CROP ? ' src="' + CROP.src + '"' : '') + '>' +
+    '<div class="crop-mid"><div class="crop-box" id="crop-box"><img class="crop-img" id="crop-img" alt="" draggable="false"' + (CROP ? ' src="' + CROP.src + '"' : '') + '>' +
     '<div class="crop-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="crop-ring" aria-hidden="true"></div></div>' +
-    '<div class="crop-zoom">' + li('minus', 20) + '<input type="range" id="crop-z" min="0" max="1000" step="1" value="0" aria-label="Zoom">' + li('plus', 20) + '</div>' +
-    '<div class="small muted crop-hint">Drag to move. Pinch or slide to zoom.</div>' +
-    '<button class="btn btn-primary" data-act="crop-use">Use this picture</button>' +
-    '<button class="link block" data-act="back">Cancel</button></div>';
+    '<div class="crop-zoom">' + li('minus', 20) + '<input type="range" id="crop-z" min="0" max="1000" step="1" value="0" aria-label="Zoom">' + li('plus', 20) + '</div></div>' +
+    '<div class="sm-dock"><button type="button" class="btn btn-neutral" data-act="crop-use">Use this picture</button></div></div>';   // 3.295.1 (the owner) where and as a question's Continue; the back arrow cancels
 };
 AFTER['photo-crop'] = function (sc) {
   var box = sc.querySelector('#crop-box'), img = sc.querySelector('#crop-img'), zr = sc.querySelector('#crop-z'), pts = {}, n = 0, last = null, quiet = 0;
@@ -13254,12 +13254,13 @@ AFTER['photo-crop'] = function (sc) {
   img.style.width = CROP.w + 'px'; img.style.height = CROP.h + 'px';
   function side() { return Math.min(CROP.w, CROP.h) / CROP.z; }
   function clamp() {
-    var h = side() / 2;
+    var h;
     CROP.z = Math.max(1, Math.min(CROP_ZMAX, CROP.z));
     h = side() / 2;
-    CROP.cx = Math.max(h, Math.min(CROP.w - h, CROP.cx));
-    CROP.cy = Math.max(h, Math.min(CROP.h - h, CROP.cy));
+    CROP.cx = Math.max(h, Math.min(CROP.w - h, CROP.ix));
+    CROP.cy = Math.max(h, Math.min(CROP.h - h, CROP.iy));
   }
+  function chosen() { CROP.ix = CROP.cx; CROP.iy = CROP.cy; }   // where the window is now is the student's choice
   function draw() {
     var V = box.clientWidth, k, x, y;
     if (!V) return;
@@ -13273,8 +13274,8 @@ AFTER['photo-crop'] = function (sc) {
     var V = box.clientWidth, k0 = V / side(), ix = CROP.cx + (px - V / 2) / k0, iy = CROP.cy + (py - V / 2) / k0, k1;
     CROP.z = Math.max(1, Math.min(CROP_ZMAX, z));
     k1 = V / side();
-    CROP.cx = ix - (px - V / 2) / k1; CROP.cy = iy - (py - V / 2) / k1;
-    draw();
+    CROP.ix = ix - (px - V / 2) / k1; CROP.iy = iy - (py - V / 2) / k1;
+    draw(); chosen();
   }
   function moving(on) {
     clearTimeout(quiet);
@@ -13300,12 +13301,12 @@ AFTER['photo-crop'] = function (sc) {
     k = V / side();
     if (n >= 2) {
       now = pair();
-      CROP.cx -= (now.x - last.x) / k; CROP.cy -= (now.y - last.y) / k;      // the two fingers' middle moves the picture with it
+      CROP.ix = CROP.cx - (now.x - last.x) / k; CROP.iy = CROP.cy - (now.y - last.y) / k; draw();   // the two fingers' middle moves the picture with it
       zoomAt(CROP.z * now.d / last.d, now.x, now.y);                       // and their spread zooms it around that middle
     } else {
       now = pts[ev.pointerId];
-      CROP.cx -= (now.x - last.x) / k; CROP.cy -= (now.y - last.y) / k;
-      draw();
+      CROP.ix = CROP.cx - (now.x - last.x) / k; CROP.iy = CROP.cy - (now.y - last.y) / k;
+      draw(); chosen();
     }
     last = n >= 2 ? pair() : { x: now.x, y: now.y };
   });
@@ -13322,7 +13323,7 @@ AFTER['photo-crop'] = function (sc) {
   }, { passive: false });
   zr.addEventListener('input', function () {
     var V = box.clientWidth;
-    moving(true); zoomAt(Math.pow(CROP_ZMAX, (parseInt(zr.value, 10) || 0) / 1000), V / 2, V / 2);
+    moving(true); CROP.z = Math.pow(CROP_ZMAX, (parseInt(zr.value, 10) || 0) / 1000); draw();   // around the chosen middle (see CROP)
   });
   zr.addEventListener('change', function () { moving(false); });
   CROP.redraw = draw;
@@ -14561,7 +14562,7 @@ function photoCrop(im) {
   im2 = new Image();
   im2.onerror = function () { toast('Could not read this picture.'); };
   im2.onload = function () {
-    CROP = { src: d, im: im2, w: c.width, h: c.height, cx: c.width / 2, cy: c.height / 2, z: 1 };   // the middle, the whole short side: as before
+    CROP = { src: d, im: im2, w: c.width, h: c.height, cx: c.width / 2, cy: c.height / 2, ix: c.width / 2, iy: c.height / 2, z: 1 };   // the middle, the whole short side: as before
     if (top() && top().s === 'photo-crop') repaint(); else go('photo-crop');
   };
   im2.src = d;
