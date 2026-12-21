@@ -1214,6 +1214,7 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 /* ── MODAL + TOAST (in-app, no browser confirm()/alert()) ── */
 .modal{position:absolute;top:0;right:0;bottom:0;left:0;display:none;align-items:flex-end;justify-content:center;z-index:60}
 .modal::before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:var(--veil);-webkit-backdrop-filter:blur(5.2px) saturate(.5);backdrop-filter:blur(5.2px) saturate(.5)}   /* 3.291.4 (the owner, 21 Dec 2026): behind every sheet the page steps back blurred, as behind a question's result sheet (the same veil); only the veil fades in, the sheet rises solid */
+.modal::before{opacity:var(--m-o,1);transition:opacity var(--m-ot,0ms) var(--ease-std)}   /* 3.291.5 (the owner) the veil follows the sheet: pulled down, it thins as far as the sheet goes; closed, it fades as the sheet goes down */
 .modal>.m-card{position:relative}
 .modal.open{display:flex}
 /* every dialog is a bottom sheet (3.9.0): it rises from the bottom, where the thumb is */
@@ -6346,7 +6347,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.291.4',
+  VERSION: '3.291.5',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -7487,11 +7488,14 @@ function playSnd(b) {
    drawn once as a CSS linear() curve, so the compositor plays it and no script runs per frame. */
 var MOTION = { pop: { k: 400, c: 28, m: 0.8, ms: 250 }, sheet: { k: 400, c: 35.78, m: 0.8, ms: 280 } };
 var EASE = { pop: 'cubic-bezier(.34,1.3,.64,1)', sheet: 'cubic-bezier(.05,.7,.1,1)' };
+/* 3.291.5 (the owner: the Report sheet "jerked" at the top) the spring is not quite at rest when its time is up (the sheet's is at
+   0.986), and the last point used to be forced to 1: a step three times the one before, a 6 px snap at the top. Now a spring
+   with no bounce is scaled to end at 1, so it slows to its stop and never jumps. */
+function springAt(o, z, w0, wd, t) { return z < 0.999 ? 1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + z * w0 / wd * Math.sin(wd * t)) : 1 - Math.exp(-w0 * t) * (1 + w0 * t); }
 function springEase(o, n) {
-  var w0 = Math.sqrt(o.k / o.m), z = o.c / (2 * Math.sqrt(o.k * o.m)), wd = w0 * Math.sqrt(Math.max(0, 1 - z * z)), pts = [], i, t, x;
+  var w0 = Math.sqrt(o.k / o.m), z = o.c / (2 * Math.sqrt(o.k * o.m)), wd = w0 * Math.sqrt(Math.max(0, 1 - z * z)), pts = [], i, x, end = z < 0.999 ? 1 : springAt(o, z, w0, wd, o.ms / 1000);   // (a spring that overshoots, pop, keeps its own shape)
   for (i = 0; i <= n; i++) {
-    t = o.ms / 1000 * i / n;
-    x = z < 0.999 ? 1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + z * w0 / wd * Math.sin(wd * t)) : 1 - Math.exp(-w0 * t) * (1 + w0 * t);
+    x = springAt(o, z, w0, wd, o.ms / 1000 * i / n) / end;
     pts.push(i === n ? '1' : String(Math.round(x * 1000) / 1000));
   }
   return 'linear(' + pts.join(', ') + ')';
@@ -8452,6 +8456,7 @@ function appBack() {
 var M_GRAB = '<button type="button" class="m-grab" data-act="modal-close" aria-label="Close"></button>';   // 3.14.0
 function showModal(html, enterAct) {
   html = html.replace(/<div class="m-emoji">([^<]{1,4})<\/div>/, function (m, e) { return has(EMOJI_LI, e) ? '<div class="m-emoji">' + li(EMOJI_LI[e], 40) + '</div>' : m; });   // 3.9.0 a line icon, not a picture
+  modalStyleOff();
   elModal.innerHTML = '<div class="m-card" role="dialog" aria-modal="true"' + (enterAct ? ' data-enter="' + enterAct + '"' : '') + '>' + M_GRAB + html + '</div>';
   elModal.classList.add('open');
   modalOpen = true;
@@ -8462,7 +8467,28 @@ function hideModal() {
   elModal.classList.remove('open');
   elModal.innerHTML = '';
   modalOpen = false;
+  modalStyleOff();
   refreshAfter();
+}
+function modalStyleOff() { elModal.style.removeProperty('--m-o'); elModal.style.removeProperty('--m-ot'); }
+/* 3.291.5 (the owner: the blur went at once) a sheet the person closes goes down, and the veil fades with it; then it is gone.
+   With Reduce animations it closes at once. Code that closes a sheet on its way to another page still calls hideModal. */
+var MODAL_OUT = 240, MODAL_EASE = 'cubic-bezier(.2,.7,.2,1)';
+function closeModal() {
+  var c = modalOpen && elModal.querySelector('.m-card');
+  if (!c || sheetStill()) { hideModal(); return; }
+  if (c.getAttribute('data-out')) return;
+  c.setAttribute('data-out', '1');
+  modalGo(c, Math.round((c.offsetHeight || 1) * 1.05), MODAL_OUT);
+}
+function sheetStill() { return calmMotion() || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }   // as the sheet's rise (the style sheet stills it with either)
+function modalGo(c, ty, ms) {                                       // the sheet down to ty, the veil out, then closed
+  c.style.animation = 'none';
+  c.style.transition = ms ? 'transform ' + ms + 'ms ' + MODAL_EASE : 'none';
+  c.style.transform = 'translateY(' + ty + 'px)';
+  elModal.style.setProperty('--m-ot', ms + 'ms'); elModal.style.setProperty('--m-o', '0');
+  lock(ms + 20);
+  setTimeout(function () { if (elModal.firstChild === c) hideModal(); }, ms);
 }
 function confirmModal(o) {
   showModal(
@@ -8939,7 +8965,6 @@ function grabClickAfterDrag(el) { return !!(el && el.classList && (el.classList.
    and comes back. A tap on the strip, on the dimmed page, or Back closes it too. With "Reduce animations" it still follows the
    finger, then goes or comes back at once. */
 var auDrag = null, auDragEnd = 0, fitQ = 0, auQuiet = false;
-function rgbaOf(c) { var m = /rgba?\(([^)]+)\)/.exec(c || ''), v = m ? m[1].split(',') : []; return v.length >= 3 ? { r: +v[0], g: +v[1], b: +v[2], a: v.length > 3 ? +v[3] : 1 } : null; }
 function onAuDown(ev) {
   var g = auUp(ev.target, 'au-grab') || auUp(ev.target, 'm-grab'), pg, sh, er, d;
   if (!g || ev.button > 0) return;
@@ -8950,7 +8975,7 @@ function onAuDown(ev) {
   } else {
     sh = auUp(g, 'm-card');
     if (!sh || !modalOpen) return;
-    d = { sh: sh, modal: true, bg: rgbaOf(getComputedStyle(elModal).backgroundColor) };
+    d = { sh: sh, modal: true };
   }
   d.g = g; d.id = ev.pointerId; d.y0 = d.y = zP(ev.clientY); d.t = d.t0 = Date.now(); d.v = 0; d.dy = 0; d.h = sh.offsetHeight || 1; d.moved = false;
   auDrag = d;
@@ -8962,9 +8987,9 @@ function auDragSet(d, ty, ms, ease, dim) {                            // ty null
   d.sh.style.transition = t; d.sh.style.transform = ty === null ? '' : 'translateY(' + ty + 'px)';
   if (d.er) { d.er.style.transition = t; d.er.style.transform = ty === null ? '' : 'translateY(' + ty + 'px)'; }
   if (d.sc) { d.sc.style.transition = ms ? 'opacity ' + ms + 'ms ease-out' : 'none'; d.sc.style.opacity = o === null ? '' : String(o); }
-  if (d.bg) {
-    elModal.style.transition = ms ? 'background-color ' + ms + 'ms ease-out' : 'none';
-    elModal.style.backgroundColor = o === null ? '' : 'rgba(' + d.bg.r + ',' + d.bg.g + ',' + d.bg.b + ',' + (d.bg.a * o).toFixed(3) + ')';
+  if (d.modal) {                                                     // 3.291.5 the veil (blur and tint) thins as the sheet goes down
+    elModal.style.setProperty('--m-ot', (ms || 0) + 'ms');
+    if (o === null) elModal.style.removeProperty('--m-o'); else elModal.style.setProperty('--m-o', o.toFixed(3));
   }
 }
 function onAuMove(ev) {
@@ -8988,10 +9013,10 @@ function onAuUp(ev) {
   auDragEnd = Date.now();
   go = ev.type === 'pointerup' && (d.dy > d.h / 3 || (d.v > 0.5 && d.dy > 20));
   if (go) {
-    ms = calmMotion() ? 0 : Math.round(Math.max(140, Math.min(280, (d.h * 1.05 - d.dy) / Math.max(d.v, 1.1))));
-    if (d.modal) {                                                   // #modal closes at once, so it goes down first
-      auDragSet(d, Math.round(d.h * 1.05), ms, ease, 0);
-      setTimeout(function () { hideModal(); elModal.style.transition = ''; elModal.style.backgroundColor = ''; }, ms);
+    ms = (d.modal ? sheetStill() : calmMotion()) ? 0 : Math.round(Math.max(140, Math.min(280, (d.h * 1.05 - d.dy) / Math.max(d.v, 1.1))));
+    if (d.modal) {                                                   // #modal closes at once, so it goes down first (the veil with it)
+      d.sh.setAttribute('data-out', '1');
+      if (ms) modalGo(d.sh, Math.round(d.h * 1.05), ms); else hideModal();
       return;
     }
     auDragSet(d, null, ms, ease);
@@ -9002,7 +9027,7 @@ function onAuUp(ev) {
     auDragSet(d, null, ms, 'cubic-bezier(.2,.9,.3,1)');
   }
   setTimeout(function () {
-    d.sh.style.transition = ''; if (d.sc) d.sc.style.transition = ''; if (d.er) d.er.style.transition = ''; if (d.modal) elModal.style.transition = '';
+    d.sh.style.transition = ''; if (d.sc) d.sc.style.transition = ''; if (d.er) d.er.style.transition = ''; if (d.modal) elModal.style.removeProperty('--m-ot');
   }, ms + 40);
 }
 function auClose() {
@@ -13594,7 +13619,7 @@ function revealEnd() {
    ════════════════════════════════════════════════════════════════════ */
 ACTIONS.go = function (el) { var to = el.getAttribute('data-to'); if (has(SCREENS, to) && to !== 'splash') go(to); };
 ACTIONS.back = function () { appBack(); };
-ACTIONS['modal-close'] = function (el) { if (!grabClickAfterDrag(el)) hideModal(); };
+ACTIONS['modal-close'] = function (el) { if (!grabClickAfterDrag(el)) closeModal(); };
 ACTIONS.recover = function () { S = null; reset(user ? 'home' : 'login'); };
 ACTIONS.home = function () { reset('home'); };
 ACTIONS.tab = function (el) {
@@ -14258,7 +14283,7 @@ ACTIONS['report-save'] = function (el) {
   }
   user.reports.push({ t: Date.now(), q: it.q.id, r: el.getAttribute('data-reason') });
   if (user.reports.length > 50) user.reports = user.reports.slice(-50);
-  save(); hideModal(); toast('Reported. See it in Help → Reported questions.');
+  save(); closeModal(); toast('Reported. See it in Help → Reported questions.');
 };
 
 /* ── goals ── */
@@ -14620,7 +14645,7 @@ function onClick(ev) {
   el = upTo(t, 'data-act');
   if (el && /^(pick|gc|gs|gt|gk)$/.test(el.getAttribute('data-act')) && el.getAttribute('aria-disabled') === 'true') return;   // 3.101.0 a game's resting keys, cards and slots too (they are not disabled, so a tap on them is heard: after Not quite it is Try again)   // 3.40.2 a locked option: no knock, nothing (only the options: a not-ready sign-in button still answers)
   if (t === elModal) {                                              // tap outside the dialog closes it —
-    if (backdropDown && !locked()) hideModal();                     // but only if the press also started outside
+    if (backdropDown && !locked()) closeModal();                     // but only if the press also started outside
     backdropDown = false;                                           // (dragging to select text must not close it)
     return;
   }
