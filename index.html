@@ -1054,7 +1054,9 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .prof-edit{width:auto;min-height:var(--h-btn);margin:12px auto 0;padding:8px 24px;font-size:var(--fs-sm)}   /* 3.295.0 (the owner) Edit profile, under the bio, as on Instagram */
 .prof-handle{font-size:var(--fs-sm);color:var(--ink2);margin-top:2px;letter-spacing:var(--ls-sm);overflow-wrap:break-word}
 .pe-head{display:flex;flex-direction:column;align-items:center;padding:8px 0 16px}.pe-pic{display:block;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-head .link{margin-top:8px}
-.pe-note{margin-top:12px}
+.pe-note{margin-top:24px;color:var(--fld-note)}   /* 3.295.5 (the owner) a step away from the box, and only a tenth louder than its line */
+.pe-pw{position:relative;z-index:1}.pe-ed{position:absolute;right:-4px;bottom:-4px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:3px solid var(--bg);border-radius:50%;background:var(--neutral);color:var(--on-neutral);cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-ed:after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}   /* 3.295.5 (the owner) the picture opened again where it was cut: Continue's colours, 48 px to touch */
+.page.low{display:flex;flex-direction:column}.lo-sp{flex:1 1 0;min-height:0}.lo-sp.x2{flex-grow:2}.page.low>.sub-header+.lo-sp+.lo-in>:first-child{margin-top:0 !important}   /* 3.295.5 (the owner) a short page of tiles stands low, in the thumb's reach; a tall one is as before */
 /* 3.295.0 (the owner: "zoom in, zoom out, and the part I choose goes on the DP") the picture is moved and zoomed under a round window */
 .err-page{display:flex;flex-direction:column}.crop-page{display:flex;flex-direction:column}.crop-mid{flex:1;display:flex;flex-direction:column;padding:0 0 16px}.crop-mid:before{content:'';flex:2}.crop-mid:after{content:'';flex:1}.crop-page .sm-dock{margin-top:0 !important}   /* 3.295.1 (the owner) the picture and its slider low, near the thumb, two thirds of the way down from the title to Use this picture */
 .crop-box{position:relative;width:100%;max-width:360px;margin:0 auto;overflow:hidden;border-radius:var(--r-md);background:var(--surface-3);touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
@@ -6380,7 +6382,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.295.4',
+  VERSION: '3.295.5',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -7814,7 +7816,7 @@ function endSession() {
   sync = newSync();
   q.forEach(function (x) { if (x.cb) x.cb('stale'); });
 }
-function dropLocal(uid) { delete db.users[uid]; delete db.sync[uid]; if (db.owns) delete db.owns[uid]; dropPaper(uid); }
+function dropLocal(uid) { if (PSRC) PSRC.drop(uid); delete db.users[uid]; delete db.sync[uid]; if (db.owns) delete db.owns[uid]; dropPaper(uid); }
 
 /* A successful sign-up or sign-in. Returns true when this phone had no copy of the account yet. */
 function enterAccount(j, nameHint, adopt, isNew, carry) {
@@ -13235,13 +13237,14 @@ SCREENS.profile = function () {
 /* 3.295.0 (the owner, 21 Dec 2026) the profile, changed in one place: the picture, the name, the IOPET ID and the bio */
 SCREENS['profile-edit'] = function () {
   var u = user;
-  return '<div class="page bg-profile">' + subHead('Edit profile') +
-    '<div class="pe-head"><button class="pe-pic" data-act="photo-ask" aria-label="' + (u.photo ? 'Change' : 'Add') + ' profile picture">' + avatarHtml(u) + '</button>' +
-    '<button class="link" data-act="photo-ask">' + (u.photo ? 'Change picture' : 'Add a picture') + '</button></div>' +
+  return '<div class="page bg-profile low">' + subHead('Edit profile') + '<div class="lo-sp"></div>' +   // 3.295.5 (the owner) the picture a little lower, the box in the thumb's reach
+    '<div class="pe-head"><div class="pe-pw"><button class="pe-pic" data-act="photo-ask" aria-label="' + (u.photo ? 'Change' : 'Add') + ' profile picture">' + avatarHtml(u) + '</button>' +
+    (u.photo ? '<button type="button" class="pe-ed" data-act="photo-edit" aria-label="Edit picture">' + li('edit', 18) + '</button>' : '') + '</div>' +
+    '<button class="link" data-act="photo-ask">' + (u.photo ? 'Change picture' : 'Add a picture') + '</button></div><div class="lo-sp"></div><div class="lo-in">' +
     grp(menuRow('data-act="edit-name"', '✏️', 'Name', esc(u.name), ' wrap') +
       menuRow('data-act="handle-edit"', li('at', 22), 'IOPET ID', u.handle ? '@' + esc(u.handle) : 'Not set', ' wrap') +
       menuRow('data-act="bio-edit"', li('chat', 22), 'Bio', u.bio ? esc(u.bio.split('\n')[0].slice(0, 40)) + (u.bio.length > 40 || u.bio.indexOf('\n') >= 0 ? '…' : '') : 'Add', ' wrap')) +
-    '<div class="small muted pe-note">Only you can see your picture, IOPET ID and bio for now.</div></div>';
+    '<div class="small pe-note">Only you can see your picture, IOPET ID and bio for now.</div></div><div class="lo-sp"></div></div>';
 };
 /* the picture just chosen, moved and zoomed here before it is kept. CROP holds it (in the picture's own pixels: the middle of the
    window cx, cy and the zoom z, 1 = the whole short side), so a redraw of the page or a turn of the phone keeps the choice.
@@ -13342,12 +13345,13 @@ ACTIONS['crop-use'] = function () {
   if (!CROP) return appBack();
   d = photoCut(CROP.im, CROP.cx, CROP.cy, Math.min(CROP.w, CROP.h) / CROP.z);
   if (!d) { toast('Could not use this picture.'); return; }
+  PSRC.put(user.id, { src: CROP.src, w: CROP.w, h: CROP.h, ix: CROP.ix, iy: CROP.iy, z: CROP.z, out: d });   // 3.295.5 for Edit picture: this phone only
   CROP = null; user.photo = d; touchPrefs(); save(); appBack(); toast('Picture saved.');
 };
 
 /* Everything about the login and the cloud copy in one place. */
 SCREENS.account = function () {
-  var u = user, a = db.auth, html = '<div class="page bg-profile">' + subHead('Account & backup');
+  var u = user, a = db.auth, html = '<div class="page bg-profile low">' + subHead('Account & backup') + '<div class="lo-sp x2"></div><div class="lo-in">';   // 3.295.5 low, in the thumb's reach
   if (u.guest || !a) {
     return html + '<div class="card"><div class="card-title">Guest mode</div>' +
       '<div class="small muted">Your progress is only on this phone. If the phone is lost or reset, it can’t be brought back.</div>' +
@@ -13355,7 +13359,7 @@ SCREENS.account = function () {
       '<div class="center"><button class="link acc" data-act="adopt" data-to="login">I already have an account</button></div></div>' +
       grp(menuRow('data-act="edit-name"', '✏️', 'Edit name', esc(firstName(u.name))) + legalRows()) +
       '<div class="tier-label">Danger zone</div>' +
-      grp(menuRow('data-act="delete-ask"', '❌', 'Delete guest data', '', ' danger')) + '</div>';
+      grp(menuRow('data-act="delete-ask"', '❌', 'Delete guest data', '', ' danger')) + '</div><div class="lo-sp"></div></div>';
   }
   html += '<div class="card"><div class="lbl">Signed in as</div><div class="acct-email">' + esc(a.email) + '</div>' +
     '<div><span class="chip ' + (a.verified ? 'ok">' + li('check', 14) + ' Email confirmed' : 'warn">Email not confirmed') + '</span></div>' +
@@ -13367,7 +13371,7 @@ SCREENS.account = function () {
     menuRow('data-act="pass-edit"', '🔑', 'Change password', '') + legalRows()) +
     '<div class="tier-label">Danger zone</div>' +
     grp(menuRow('data-act="delete-ask"', '❌', 'Delete account', '', ' danger')) +
-    '<div class="foot-note">Your password is never stored on this phone.</div></div>';
+    '<div class="foot-note">Your password is never stored on this phone.</div></div><div class="lo-sp"></div></div>';
   return html;
 };
 
@@ -13406,10 +13410,10 @@ SCREENS.achievements = function () {
 
 SCREENS.notifications = function () {
   var n = user.notif;
-  return '<div class="page bg-profile">' + subHead('Notifications') +
+  return '<div class="page bg-profile low">' + subHead('Notifications') + '<div class="lo-sp x2"></div><div class="lo-in">' +   // 3.295.5 low, in the thumb's reach
     '<div class="alert info">These alerts appear inside the app. Phone notifications are not available yet.</div>' +
     grp(toggleRow('notif', 'streak', n.streak, 'Streak alert', 'Warn on Home when your streak is about to end') +
-    toggleRow('notif', 'weekly', n.weekly, 'Weekly summary', 'Show the week-on-week card on Progress')) + '</div>';
+    toggleRow('notif', 'weekly', n.weekly, 'Weekly summary', 'Show the week-on-week card on Progress')) + '</div><div class="lo-sp"></div></div>';
 };
 
 SCREENS.settings = function () {
@@ -14539,7 +14543,7 @@ ACTIONS['photo-pick'] = function () {
   inp.onchange = function () { var f = inp.files && inp.files[0]; if (f) photoRead(f); };
   try { inp.click(); } catch (e) { toast('This phone could not open its photos.'); }
 };
-ACTIONS['photo-remove'] = function () { user.photo = ''; touchPrefs(); save(); closeModal(); repaint(); toast('Picture removed.'); };
+ACTIONS['photo-remove'] = function () { PSRC.drop(user.id); user.photo = ''; touchPrefs(); save(); closeModal(); repaint(); toast('Picture removed.'); };
 function photoRead(f) {
   var rd;
   if (!/^image\//.test(f.type || '')) { toast('Choose a picture.'); return; }
@@ -14558,7 +14562,7 @@ function photoRead(f) {
    CROP_PX on its long side (a phone's 12-megapixel photo would be slow to move), with a phone's own turn of the photo kept. */
 var CROP_PX = 1600;
 function photoCrop(im) {
-  var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, f = Math.min(1, CROP_PX / Math.max(w, h)), c, x, d, im2;
+  var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, f = Math.min(1, CROP_PX / Math.max(w, h)), c, x, d;
   if (!w || !h) { toast('Could not read this picture.'); return; }
   try {
     c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * f)); c.height = Math.max(1, Math.round(h * f)); x = c.getContext('2d');
@@ -14567,14 +14571,68 @@ function photoCrop(im) {
     x.drawImage(im, 0, 0, c.width, c.height);
     d = c.toDataURL('image/jpeg', 0.9);
   } catch (e) { toast('Could not read this picture.'); return; }
-  im2 = new Image();
-  im2.onerror = function () { toast('Could not read this picture.'); };
-  im2.onload = function () {
-    CROP = { src: d, im: im2, w: c.width, h: c.height, cx: c.width / 2, cy: c.height / 2, ix: c.width / 2, iy: c.height / 2, z: 1 };   // the middle, the whole short side: as before
+  photoOpen(d, null);
+}
+/* the picture d opened on the crop page: at the middle and the whole short side, or where it was cut before (at, 3.295.5) */
+function photoOpen(d, at) {
+  var im = new Image();
+  im.onerror = function () { toast('Could not read this picture.'); };
+  im.onload = function () {
+    var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+    if (!w || !h) { toast('Could not read this picture.'); return; }
+    CROP = { src: d, im: im, w: w, h: h, cx: w / 2, cy: h / 2, ix: w / 2, iy: h / 2, z: 1 };   // the middle, the whole short side: as before
+    if (at && at.w === w && at.h === h && at.z >= 1 && at.z <= CROP_ZMAX && isFinite(at.ix) && isFinite(at.iy)) {
+      CROP.z = at.z; CROP.ix = CROP.cx = at.ix; CROP.iy = CROP.cy = at.iy;
+    }
     if (top() && top().s === 'photo-crop') repaint(); else go('photo-crop');
   };
-  im2.src = d;
+  im.src = d;
 }
+/* 3.295.5 (the owner) the profile picture opened again where it was cut, to move and zoom it anew without choosing it again. The
+   picture it was cut from is kept on this phone only (IndexedDB: a room of its own, so it can never crowd out the progress kept in
+   localStorage), under the profile's id, with the place of the cut and the cut itself; it is never sent anywhere, and goes with the
+   picture (Remove) and with the profile. A picture cut on another phone, or before 3.295.5, opens from the profile picture itself. */
+var PSRC = (function () {
+  var dbh = null, waiting = [];
+  function open(cb) {
+    var r, done;
+    if (dbh !== null) return cb(dbh || null);
+    waiting.push(cb); if (waiting.length > 1) return;
+    done = function (d) { var l; if (dbh !== null) return; dbh = d || false; l = waiting; waiting = []; l.forEach(function (f) { f(d || null); }); };
+    try {
+      r = window.indexedDB && window.indexedDB.open('iopet.photo', 1);
+      if (!r) return done(null);
+      r.onupgradeneeded = function () { try { r.result.createObjectStore('src'); } catch (e) { /* made already */ } };
+      r.onsuccess = function () { done(r.result); };
+      r.onerror = r.onblocked = function () { done(null); };
+    } catch (e) { done(null); }
+  }
+  function run(mode, fn, cb) {
+    open(function (d) {
+      var q;
+      if (!d) { if (cb) cb(null); return; }
+      try { q = fn(d.transaction('src', mode).objectStore('src')); q.onsuccess = function () { if (cb) cb(q.result || null); }; q.onerror = function () { if (cb) cb(null); }; }
+      catch (e) { if (cb) cb(null); }
+    });
+  }
+  return {
+    put: function (id, o) { if (id) run('readwrite', function (s) { return s.put(o, String(id)); }); },
+    get: function (id, cb) { if (id) run('readonly', function (s) { return s.get(String(id)); }, cb); else cb(null); },
+    drop: function (id) { if (id) run('readwrite', function (s) { return s['delete'](String(id)); }); }
+  };
+})();
+var photoEditing = false;
+ACTIONS['photo-edit'] = function () {
+  var u = user, ph = u && u.photo;
+  if (!ph || photoEditing) return;
+  photoEditing = true;
+  PSRC.get(u.id, function (o) {
+    photoEditing = false;
+    if (user !== u || u.photo !== ph || !top() || top().s !== 'profile-edit') return;   // meanwhile changed or left
+    if (o && o.out === ph && typeof o.src === 'string' && /^data:image\/jpeg;base64,/.test(o.src)) photoOpen(o.src, o);
+    else photoOpen(ph, null);
+  });
+};
 /* the square of the picture with its middle at (cx, cy) and the given side, PHOTO_PX wide, as a JPEG small enough to keep */
 function photoCut(im, cx, cy, sd) {
   var c, x, q = 0.85, d;
