@@ -775,7 +775,7 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .qr-why{position:relative;flex:none;min-height:40px;padding:0 16px;border-radius:var(--r-pill);background:var(--fill-2);font-size:var(--fs-md);font-weight:700;color:var(--ink)}
 .qr-why:after{content:'';position:absolute;top:-2px;right:0;bottom:-2px;left:0}   /* 40 px drawn, 44 px to touch */
 .qr-flag{flex:none;width:44px;height:44px;margin-left:4px;margin-right:-8px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink-x)}   /* 3.40.0 the owner: not a first action, so the X's quiet grey (Brilliant's flag is #9F9F9F) */
-.qr-flag .li{width:20px;height:20px}
+.qr-flag .li{width:22px;height:22px}   /* 3.291.3 (the owner) a little larger (was 20) */
 .qr-text{display:none;margin-top:12px;max-height:38vh;overflow-y:auto;font-size:var(--fs-md);line-height:1.7;color:var(--ink)}
 .q-result.open .qr-text{display:block}
 .qz .q-result.open .qr-head{display:none}   /* 3.63.0 (the owner) while the reason is read, only the reason: the word, ? and flag step aside; Continue stays */
@@ -6339,7 +6339,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.291.2',
+  VERSION: '3.291.3',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -9315,7 +9315,7 @@ var LI_PATHS = {
   trash: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7"/>',
   chat: '<path d="M5 5.5h14v10H10l-4 3.5v-3.5H5z"/>',
   sync: '<path d="M19 9a7 7 0 0 0-12.5-2.5M5 15a7 7 0 0 0 12.5 2.5"/><path d="M6 3.5v3.2h3.2M18 20.5v-3.2h-3.2"/>',
-  flag: '<path d="M6 21V4.5"/><path d="M6 4.5h11l-2.5 4 2.5 4H6"/>',
+  flag: '<path d="M6 21V4.5H17L14.5 8.5L17 12.5H6"/>',   /* 3.291.3 (the owner) one line, pole and cloth, so no stroke lies over another: in a see-through colour (the try sheet's) a crossing read darker */
   logout: '<path d="M14 4.5H6.5v15H14"/><path d="M10.5 12h9M16.5 8.5L20 12l-3.5 3.5"/>',
   chart: '<path d="M5 20V11M12 20V4M19 20v-6"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',                                 /* 3.29.0 the stepper, which wrote "+" and "−" as letters */
