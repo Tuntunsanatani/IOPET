@@ -842,6 +842,8 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   3.295.3 (the owner): the ID sheet's heading is "IP ID" (the field's line says IOPET ID); the field's line is Cancel's
   (`--bw-opt` in `--edge`); the note under it in `--fld-note`, `--edge` a tenth of the way to `--ink` (#D0D0D0 by day,
   #404040 at night: about 1.5 : 1, the owner told first).
+- The screen that could not be shown (3.295.4, the owner): its "Go to start" stands where and as a question's Continue
+  (`.sm-dock`, `btn-neutral`); the page is a column (`.err-page`) so the dock sits at the bottom.
 - Every sheet (`.modal`) rises solid (only `m-up`); behind it the page steps back blurred under `--veil`
   (blur 5.2 px, saturate .5), as behind a question's result sheet, and only that veil fades in (3.291.4).
   3.293.0 (the owner, as iOS does): the veil is never faded; its blur grows from 0 to 5.2 px with the rising sheet (`m-veil`, on

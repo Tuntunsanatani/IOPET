@@ -1056,7 +1056,7 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .pe-head{display:flex;flex-direction:column;align-items:center;padding:8px 0 16px}.pe-pic{display:block;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-head .link{margin-top:8px}
 .pe-note{margin-top:12px}
 /* 3.295.0 (the owner: "zoom in, zoom out, and the part I choose goes on the DP") the picture is moved and zoomed under a round window */
-.crop-page{display:flex;flex-direction:column}.crop-mid{flex:1;display:flex;flex-direction:column;padding:0 0 16px}.crop-mid:before{content:'';flex:2}.crop-mid:after{content:'';flex:1}.crop-page .sm-dock{margin-top:0 !important}   /* 3.295.1 (the owner) the picture and its slider low, near the thumb, two thirds of the way down from the title to Use this picture */
+.err-page{display:flex;flex-direction:column}.crop-page{display:flex;flex-direction:column}.crop-mid{flex:1;display:flex;flex-direction:column;padding:0 0 16px}.crop-mid:before{content:'';flex:2}.crop-mid:after{content:'';flex:1}.crop-page .sm-dock{margin-top:0 !important}   /* 3.295.1 (the owner) the picture and its slider low, near the thumb, two thirds of the way down from the title to Use this picture */
 .crop-box{position:relative;width:100%;max-width:360px;margin:0 auto;overflow:hidden;border-radius:var(--r-md);background:var(--surface-3);touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
 .crop-box:before{content:'';display:block;padding-top:100%}
 .crop-img{position:absolute;top:0;left:0;max-width:none;-webkit-transform-origin:0 0;transform-origin:0 0;pointer-events:none;-webkit-user-drag:none}
@@ -6380,7 +6380,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.295.3',
+  VERSION: '3.295.4',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -8254,9 +8254,9 @@ function paint(quiet) {
   try { html = SCREENS[e.s](e.p || {}); }
   catch (err) {
     if (window.console) console.error('IOPET render error on "' + e.s + '"', err);
-    html = '<div class="page bg-auth"><div class="empty"><div class="empty-ico">' + li('alert', 34) + '</div><div class="empty-t">This screen could not be shown</div>' +
+    html = '<div class="page bg-auth err-page"><div class="empty"><div class="empty-ico">' + li('alert', 34) + '</div><div class="empty-t">This screen could not be shown</div>' +
            '<div class="empty-d">Nothing is lost. Go back to the start and try again.</div></div>' +
-           '<button class="btn btn-primary" data-act="recover">Go to start</button></div>';
+           '<div class="sm-dock"><button type="button" class="btn btn-neutral" data-act="recover">Go to start</button></div></div>';   // 3.295.4 (the owner) where and as a question's Continue
   }
   elScreens.innerHTML = '<div class="screen' + (quiet ? ' quiet' : '') + (off ? ' still' : '') + '" data-screen="' + e.s + '">' + html + '</div>';
   sc = elScreens.firstChild;
