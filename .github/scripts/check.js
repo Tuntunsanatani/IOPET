@@ -335,12 +335,13 @@ try {
         has('.sub-header.titled', 'margin-top:-6px');
         return e;
       } },
-    { what: 'the dot under a finger grows and its number rises over it, in the dot\'s colour, at the options\' size and weight; each new dot felt softer the faster the thumb goes', since: '3.72.0', status: 'FINAL, the owner, 27 Nov 2026',
+    { what: 'the dot under a finger grows and its number rises over it, in the dot\'s colour, at the options\' size and weight; each new dot felt softer the faster the thumb goes', since: '3.72.0', status: 'FINAL, the owner, 27 Nov 2026; in a set, where the dots are the top bar, the number under the row and 40 px to one side, at the owner\'s request, 21 Dec 2026 (3.291.2)',
       test: () => {
         const e = [], js = scripts.join('\n'), inc = (sel, d) => { if (!rule(sel).includes(d)) e.push(sel + ' must hold ' + d); };
         inc('.q-dots .qd-b.hot .qd,.pd.hot i', 'transform:scale(1.45)');
         inc('.dot-lbl', 'font-size:var(--fs-lg);font-weight:400');
         inc('.dot-lbl.ok', 'color:var(--win)'); inc('.dot-lbl.on', 'color:var(--primary)');
+        if (!js.includes('x = Math.max(w, Math.min(p.width - w, x + 40 * d.sd));') || !js.includes('y = r.bottom - p.top + 12;')) e.push('with no room over the dots (a set), the number comes under the row, 40 px to one side (3.291.2)');
         if (!js.includes('ms = dt > 160 ? 12 : dt > 80 ? 7 : dt > 40 ? 3 : 0;')) e.push('the knocks must soften with speed: 12 / 7 / 3 ms, none past ~25 dots a second');
         return e;
       } },
