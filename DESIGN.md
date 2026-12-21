@@ -824,7 +824,11 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   (`--scrim` outside the circle); one finger moves it, two pinch around their middle, the zoom slider (track
   `--mark-off`, knob `--knob` as a toggle's) and the wheel zoom up to 5×; it always fills the circle (held, never
   sprung back). A 3×3 grid (`--knob` at .7) shows while it moves. "Use this picture" cuts the circle's square to the
-  256 px JPEG. The IOPET ID under the name (`.prof-handle`, `--ink2`, `--fs-sm`): 3 to 20 of a–z, 0–9, `.` and `_`, at
+  256 px JPEG. 3.295.1 (the owner): no hint line; "Use this picture" is a question's Continue in place and look (`.sm-dock`,
+  `btn-neutral`: dark on the light page, light grey on the dark one, the same words, lip and shadow); the back arrow cancels.
+  The picture and its slider stand two thirds of the way down from the title to it, near the thumb, 16 px apart as before.
+  The slider zooms around the middle the student chose: zoomed out, the window stays inside the picture; zoomed in again,
+  it comes back to that middle. Only moving (a finger, a pinch, the wheel) chooses a new middle. The IOPET ID under the name (`.prof-handle`, `--ink2`, `--fs-sm`): 3 to 20 of a–z, 0–9, `.` and `_`, at
   least one letter, a dot or underscore only between letters or figures, no name that passes for IOPET's own; unique;
   changed once every 14 days; set only on Save (one request). The Firestore rules (`tools/rules/iopet-id.rules`,
   tested by `tools/rules/test.js`) are the lock. Private like the picture and bio until the public profile.

@@ -698,6 +698,11 @@ const server = http.createServer((req, res) => {
         await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await page.mouse.down(); await page.mouse.move(bb.x + bb.width * 0.7, bb.y + bb.height * 0.7, { steps: 6 }); await page.mouse.up();
         const c = await page.evaluate(() => { const C = window.__iopetProf.crop(); return { z: C.z, cx: C.cx, cy: C.cy, w: C.w }; });
         if (!(c.z > 2.5) || !(c.cx < c.w / 2) || !(c.cy < c.w / 2)) throw new Error('zoom or drag did not move the picture: ' + JSON.stringify(c));
+        const slide = v => page.evaluate(v => { const r = document.querySelector('#crop-z'); r.value = String(v); r.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+        for (const v of [0, 300, 0, 600]) await slide(v);   // 3.295.1 (the owner) zoomed out and in again, the picture comes back to the place chosen
+        const c2 = await page.evaluate(() => { const C = window.__iopetProf.crop(); return { cx: C.cx, cy: C.cy }; });
+        if (Math.abs(c2.cx - c.cx) > 1 || Math.abs(c2.cy - c.cy) > 1) throw new Error('zoomed out and in, the picture did not come back to the chosen place: ' + JSON.stringify([c, c2]));
+        if (await page.locator('.crop-page .sm-dock .btn-neutral[data-act=crop-use]').count() !== 1) throw new Error('Use this picture is not a Continue in the dock');
         await click('[data-act=crop-use]');
         const u = await page.evaluate(() => { const u = window.__iopetProf.user(); return { s: window.__iopetProf.screen(), photo: u.photo.length }; });
         if (u.s !== 'profile-edit' || !(u.photo > 100)) throw new Error('Use this picture did not keep it: ' + JSON.stringify(u));
