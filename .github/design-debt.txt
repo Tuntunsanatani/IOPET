@@ -19,6 +19,8 @@ rawColor  .fv-h3 { stroke:#B52E69 }
 rawColor  .fv-h4 { fill:#33C25E }
 rawColor  .fv-h4 { stroke:#1E8A40 }
 rawColor  .lvl-track>i { background:hsl(var(--h),90%,52%) }
+rawColor  .modal::before { background:rgba(var(--veil-c),calc(.5 * var(--vo))) }
+rawColor  .qz>.q-dock::before { background:rgba(var(--veil-c),calc(.5 * var(--vo))) }
 rawColor  .sp-kin { background:radial-gradient(closest-side,rgba(255,181,71,.30),rgba(255,181,71,.12) 45%,rgba(255,181,71,0)) }
 rawColor  .sp-sun { background:radial-gradient(closest-side,#FFF8E7 58%,rgba(255,248,231,0)) }
 rawColor  .splash { background:#141414 }
