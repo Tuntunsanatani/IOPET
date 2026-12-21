@@ -818,6 +818,16 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   Admin, Help & Support), Data and Sign out. The picture is cut square and made 256 px JPEG on the phone; picture and
   bio are private (their owner only: this phone and the owner's own backup document) until a public profile has
   parental consent, moderation and its own rules.
+- Edit profile and the IOPET ID (3.295.0, the owner, 21 Dec 2026): under the bio an "Edit profile" button (`.prof-edit`,
+  `btn-sec`, small) opens Edit profile: the picture with "Change picture", then Name, IOPET ID (`li('at')`) and Bio as menu
+  rows. A chosen picture is not kept at once: it opens "Move and zoom" (`.crop-box`), a square window with a round mask
+  (`--scrim` outside the circle); one finger moves it, two pinch around their middle, the zoom slider (track
+  `--mark-off`, knob `--knob` as a toggle's) and the wheel zoom up to 5×; it always fills the circle (held, never
+  sprung back). A 3×3 grid (`--knob` at .7) shows while it moves. "Use this picture" cuts the circle's square to the
+  256 px JPEG. The IOPET ID under the name (`.prof-handle`, `--ink2`, `--fs-sm`): 3 to 20 of a–z, 0–9, `.` and `_`, at
+  least one letter, a dot or underscore only between letters or figures, no name that passes for IOPET's own; unique;
+  changed once every 14 days; set only on Save (one request). The Firestore rules (`tools/rules/iopet-id.rules`,
+  tested by `tools/rules/test.js`) are the lock. Private like the picture and bio until the public profile.
 - Every sheet (`.modal`) rises solid (only `m-up`); behind it the page steps back blurred under `--veil`
   (blur 5.2 px, saturate .5), as behind a question's result sheet, and only that veil fades in (3.291.4).
   3.293.0 (the owner, as iOS does): the veil is never faded; its blur grows from 0 to 5.2 px with the rising sheet (`m-veil`, on
