@@ -839,6 +839,9 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   under it, in the middle (`.fld .m-err`), each on the sheet's ground so the line stops around it; the errors are short
   enough for one line at 320 px. When the database refuses an ID, the app reads its own `handleOf/` once: refused too means
   the database has no IOPET ID rules yet ("IOPET IDs are not open yet."), otherwise "Not saved. Try another ID."
+  3.295.3 (the owner): the ID sheet's heading is "IP ID" (the field's line says IOPET ID); the field's line is Cancel's
+  (`--bw-opt` in `--edge`); the note under it in `--fld-note`, `--edge` a tenth of the way to `--ink` (#D0D0D0 by day,
+  #404040 at night: about 1.5 : 1, the owner told first).
 - Every sheet (`.modal`) rises solid (only `m-up`); behind it the page steps back blurred under `--veil`
   (blur 5.2 px, saturate .5), as behind a question's result sheet, and only that veil fades in (3.291.4).
   3.293.0 (the owner, as iOS does): the veil is never faded; its blur grows from 0 to 5.2 px with the rising sheet (`m-veil`, on
