@@ -1039,6 +1039,10 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 
 /* ── PROFILE + SUB-SCREENS ── */
 .prof-header{text-align:center;padding:4px 0 0}
+.profile{position:relative}.prof-top{position:absolute;top:12px;right:12px;z-index:1}   /* 3.294.0 (the owner) the gear, top right: the way to every setting */
+.prof-ring{display:block;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.prof-avatar{display:block;margin:0 auto}.prof-photo{object-fit:cover;background:var(--surface-3)}
+.prof-bio{display:block;max-width:100%;margin:4px auto 0;padding:0;border:0;background:none;color:var(--ink2);font-size:var(--fs-sm);line-height:1.45;letter-spacing:var(--ls-sm);white-space:pre-line;overflow-wrap:break-word;text-align:center}
+.prof-bio-add{margin-top:4px;font-size:var(--fs-sm)}
 .prof-ring{width:108px;height:108px;margin:0 auto 12px;border-radius:50%;padding:8px;background:var(--fill-2);background:conic-gradient(var(--primary) calc(var(--p) * 1%),var(--fill-2) 0)}
 .prof-avatar{width:92px;height:92px;line-height:92px;border-radius:50%;background:var(--surface-3);color:var(--ink);font-size:36px;font-weight:700;box-shadow:0 0 0 2px var(--bg)}
 .prof-name{font-size:var(--fs-2xl);font-weight:700;line-height:1.25;word-wrap:break-word;overflow-wrap:break-word;letter-spacing:var(--ls-2xl)}
@@ -6347,7 +6351,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.293.0',
+  VERSION: '3.294.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6526,6 +6530,9 @@ function shuffled(arr) {
   return a;
 }
 function firstName(name) { return String(name).split(' ')[0]; }
+function avatarHtml(u) {                          // 3.294.0 the profile's picture, or its first letter
+  return u.photo ? '<img class="prof-avatar prof-photo" src="' + u.photo + '" alt="">' : '<span class="prof-avatar">' + esc(initialOf(u.name)) + '</span>';
+}
 function initialOf(name) {                       // first character, keeping emoji / surrogate pairs whole
   var m = /^(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[\s\S])/.exec(String(name).trim());
   return m ? m[0].toUpperCase() : '?';
@@ -6653,10 +6660,16 @@ var Store = (function () {
 
 /* Everything read from storage or from the cloud passes through here, so the rest of the app
    can trust the shape and the types of a profile — whatever was stored. */
+/* 3.294.0 (the owner, 21 Dec 2026) a profile of one's own: a picture and a few words. The picture is cut square and made small on the
+   phone (PHOTO_PX, JPEG) before it is kept, so it never weighs on the backup; only a JPEG made here is accepted back. For now it is seen
+   only by its owner (on this phone and in the owner's own backup); a public profile waits for its own rules. */
+var BIO_MAX = 150, PHOTO_PX = 256, PHOTO_MAX = 60000, PHOTO_RE = /^data:image\/jpeg;base64,[A-Za-z0-9+\/]+=*$/;
 function fixUser(u) {
   var g = pobj(u.goal), s = pobj(u.settings), n = pobj(u.notif), src, out;
   delete u.pass; delete u.phone;                               // left over from the old on-device accounts
   u.name = str(u.name, 40) || 'Student';
+  u.bio = typeof u.bio === 'string' ? u.bio.replace(/[\u0000-\u0009\u000B-\u001F]/g, '').slice(0, BIO_MAX) : '';      // 3.294.0 the profile's own words and picture
+  u.photo = typeof u.photo === 'string' && u.photo.length <= PHOTO_MAX && PHOTO_RE.test(u.photo) ? u.photo : '';
   u.email = str(u.email, 120);
   u.guest = u.id === 'guest';
   if (u.np) u.np = 1; else delete u.np;                        // "name, goal and settings still have to come from the cloud" (see enterAccount)
@@ -7287,7 +7300,7 @@ function watchTheme() {
    Known limit: if the SAME question is answered on two phones before they sync, it counts once.
    ════════════════════════════════════════════════════════════════════ */
 var PROGRESS_KEYS = ['xp', 'streak', 'bestStreak', 'lastDay', 'lastTopic', 'answered', 'correct', 'run', 'bestRun', 'at', 'q', 'days', 'sessions', 'ach', 'flags'];
-var CLOUD_KEYS = PROGRESS_KEYS.concat(['name', 'goal', 'settings', 'notif', 'prefsAt', 'created', 'epoch', 'rc', 'reports', 'feedback', 'course', 'courseAt']);
+var CLOUD_KEYS = PROGRESS_KEYS.concat(['name', 'bio', 'photo', 'goal', 'settings', 'notif', 'prefsAt', 'created', 'epoch', 'rc', 'reports', 'feedback', 'course', 'courseAt']);
 /* (CLOUD_V, the format number of the cloud record, is defined at the top of the file: the stored data needs it when the app starts.) */
 
 function cloudString(u) { return stable(pick(u, CLOUD_KEYS)); }
@@ -7379,7 +7392,7 @@ function mergeProfile(L, R, firstTime) {
   var p = (L.np || !(L.prefsAt > R.prefsAt)) ? R : L;         // name, goal and settings: the latest change wins (tie: the other copy)
   M.epoch = join ? R.epoch : W.epoch;
   var c = (L.course && (!R.course || L.courseAt > R.courseAt)) ? L : R;   // the course: the latest choice wins (tie: the other copy); a copy without one never wins
-  M.name = p.name; M.goal = clone(p.goal); M.settings = clone(p.settings); M.notif = clone(p.notif); M.prefsAt = p.prefsAt;
+  M.name = p.name; M.bio = p.bio; M.photo = p.photo; M.goal = clone(p.goal); M.settings = clone(p.settings); M.notif = clone(p.notif); M.prefsAt = p.prefsAt;
   M.course = c.course; M.courseAt = c.course ? c.courseAt : 0;
   M.created = (L.created && R.created) ? Math.min(L.created, R.created) : (L.created || R.created);
   M.rc = Math.max(L.rc, R.rc);                                // "reports cleared at": cleared reports must not come back from another phone
@@ -13159,25 +13172,16 @@ function xpPerSet(u) {
   return n >= 2 && xp > 0 ? Math.round(xp / n) : 0;
 }
 SCREENS.profile = function () {
-  var u = user, lv = levelOf(u.xp), left = examDaysLeft(u), got = achCount(u), need = CONFIG.LEVEL_XP - lv.into, per = xpPerSet(u), ring = pct(lv.into, CONFIG.LEVEL_XP), n = u.notif, on;
-  on = ['streak', 'weekly'].filter(function (k) { return n[k]; }).length;      // (3.9.1 the daily-goal card left Home, and its switch with it)
-  return '<div class="page bg-profile nav-pad profile"><div class="prof-header"><div class="prof-ring" style="--p:' + ring + '"><div class="prof-avatar">' + esc(initialOf(u.name)) + '</div></div>' +
-    '<div class="prof-name">' + esc(u.name) + '</div>' + (u.guest ? '' : '<div class="prof-email">' + esc(u.email) + '</div>') +
-    '<div class="prof-rank">' + li('star', 16) + 'Level ' + lv.n + '<span class="mt-sep">' + esc(lv.title) + '</span></div>' +
-    '<div class="prof-next">Level ' + (lv.n + 1) + ' in <b>' + need + ' XP</b></div></div>' +
+  var u = user, lv = levelOf(u.xp), left = examDaysLeft(u), got = achCount(u), ring = pct(lv.into, CONFIG.LEVEL_XP);   // 3.294.0 (the owner) no e-mail and no level lines here: the e-mail is in Account & backup
+  return '<div class="page bg-profile nav-pad profile"><div class="prof-top"><button class="icon-btn prof-gear" data-act="go" data-to="settings" aria-label="Settings">' + li('gear', 22) + '</button></div>' +   // 3.294.0 (the owner) one way to every setting: the gear, top right
+    '<div class="prof-header"><button class="prof-ring" style="--p:' + ring + '" data-act="photo-ask" aria-label="' + (u.photo ? 'Change' : 'Add') + ' profile picture">' + avatarHtml(u) + '</button>' +
+    '<div class="prof-name">' + esc(u.name) + '</div>' +
+    (u.bio ? '<button class="prof-bio" data-act="bio-edit">' + esc(u.bio) + '</button>' : '<button class="link prof-bio-add" data-act="bio-edit">Add bio</button>') + '</div>' +
     '<button class="ach-strip" data-act="go" data-to="achievements">' + statIcon('star', 40) + '<span class="grow"><span class="ach-strip-t">Achievements</span><span class="ach-strip-l num">' + got + '/' + ACH.length + '</span>' +
     '<span class="pbar thin"><i style="width:' + pct(got, ACH.length) + '%"></i></span></span><span class="menu-arrow">' + li('chev', 20) + '</span></button>' +
     '<div class="menu-group">' +
     menuRow('data-act="go" data-to="course"', '📚', 'Course', esc(courseName(courseOf(u))), ' wrap') +
-    menuRow('data-act="go" data-to="goals"', '🎯', 'My goal', left > 0 ? plural(left, 'day') + ' left' : u.goal.daily + ' a day') +
-    menuRow('data-act="go" data-to="account"', '☁️', 'Account & backup', u.guest ? 'Not backed up' : !(db.auth && db.auth.verified) ? 'Confirm email' : sync.err ? 'Check' : 'On') +
-    menuRow('data-act="go" data-to="notifications"', '🔔', 'Notifications', on + ' of 2 on') +
-    menuRow('data-act="go" data-to="settings"', '⚙️', 'Settings', { system: 'System look', light: 'Light', dark: 'Dark' }[u.settings.theme] || '') + '</div>' +
-    '<div class="menu-group">' +
-    (PLAY ? '' : menuRow('data-act="go" data-to="redeem"', '🎫', 'Redeem a code', '')) +       /* 3.9.7 nothing is sold in the Play app */
-    (isAdminUser() ? menuRow('data-act="go" data-to="admin"', '🔑', 'Admin', 'codes · content') : '') +
-    menuRow('data-act="go" data-to="help"', '❓', 'Help & Support', '') + '</div>' +
-    '<button class="sign-out" data-act="signout-ask">' + li('logout', 20) + 'Sign out</button></div>';   /* CHANGE #4: sign-out lives here only */
+    menuRow('data-act="go" data-to="goals"', '🎯', 'My goal', left > 0 ? plural(left, 'day') + ' left' : u.goal.daily + ' a day') + '</div></div>';
 };
 
 /* Everything about the login and the cloud copy in one place. */
@@ -13248,9 +13252,12 @@ SCREENS.notifications = function () {
 };
 
 SCREENS.settings = function () {
-  var u = user, s = u.settings, seg = '';
+  var u = user, s = u.settings, seg = '', n = u.notif, on = ['streak', 'weekly'].filter(function (k) { return n[k]; }).length;
   CONFIG.SESSION_SIZES.forEach(function (n) { seg += '<button class="seg-btn' + (s.size === n ? ' on' : '') + '" data-act="size" data-n="' + n + '">' + n + '</button>'; });
-  return '<div class="page bg-profile">' + subHead('Settings') +
+  return '<div class="page bg-profile">' + subHead('Settings') +   /* 3.294.0 (the owner, 21 Dec 2026) the one page of every setting, opened by the gear on the You tab */
+    '<div class="tier-label">Account</div>' +
+    grp(menuRow('data-act="go" data-to="account"', '☁️', 'Account & backup', u.guest ? 'Not backed up' : !(db.auth && db.auth.verified) ? 'Confirm email' : sync.err ? 'Check' : 'On') +
+    menuRow('data-act="go" data-to="notifications"', '🔔', 'Notifications', on + ' of 2 on')) +
     '<div class="tier-label">Practice</div>' +
     grp('<div class="card"><div class="toggle-label">Questions per session</div><div class="seg">' + seg + '</div></div>' +
     toggleRow('settings', 'shuffle', s.shuffle, 'Shuffle options', '')) +   /* 3.32.0 no "Show timer": practice has no clock now (a full paper keeps its own) */
@@ -13263,10 +13270,13 @@ SCREENS.settings = function () {
     [['system', 'Auto'], ['light', 'Light'], ['dark', 'Dark']].map(function (o) {
       return '<button class="seg-btn' + (s.theme === o[0] ? ' on' : '') + '" data-act="theme" data-v="' + o[0] + '" aria-pressed="' + (s.theme === o[0]) + '">' + o[1] + '</button>';
     }).join('') + '</div></div></div>' +
-    '<div class="tier-label">Account</div>' +
-    grp(menuRow('data-act="go" data-to="account"', '☁️', 'Account & backup', u.guest ? 'Guest' : esc(firstName(u.name)))) +
+    '<div class="tier-label">More</div>' +
+    grp((PLAY ? '' : menuRow('data-act="go" data-to="redeem"', '🎫', 'Redeem a code', '')) +       /* 3.9.7 nothing is sold in the Play app */
+    (isAdminUser() ? menuRow('data-act="go" data-to="admin"', '🔑', 'Admin', 'codes · content') : '') +
+    menuRow('data-act="go" data-to="help"', '❓', 'Help & Support', '')) +
     '<div class="tier-label">Data</div>' +
     grp(menuRow('data-act="reset-ask"', '🔄', 'Reset progress', '', ' danger')) +
+    '<button class="sign-out" data-act="signout-ask">' + li('logout', 20) + 'Sign out</button>' +   /* CHANGE #4: sign-out lives here only (3.294.0: behind the gear) */
     '<div class="foot-note">IOPET v' + CONFIG.VERSION + (PLAY ? ' · Play' : '') + '<br>' + (!Store.persistent() ? 'Storage is blocked — data will not be saved.' :
       u.guest ? 'Data is saved on this phone only.' : 'Data is saved on this phone and backed up to your account.') + '</div></div>';
 };
@@ -14354,6 +14364,56 @@ ACTIONS.size = function (el) {
   var n = parseInt(el.getAttribute('data-n'), 10);
   if (CONFIG.SESSION_SIZES.indexOf(n) < 0) return;
   user.settings.size = n; touchPrefs(); save(); repaint();
+};
+/* 3.294.0 (the owner, 21 Dec 2026) the profile's picture and bio, as on Instagram: the student's own, chosen and saved here */
+ACTIONS['photo-ask'] = function () {
+  showModal('<div class="m-title">Profile picture</div><div class="m-col">' +
+    '<button class="btn sh-b" data-act="photo-pick">' + (user.photo ? 'Choose another photo' : 'Choose a photo') + '</button>' +
+    (user.photo ? '<button class="btn sh-b" data-act="photo-remove">Remove photo</button>' : '') + '</div>' +
+    '<button class="link block" data-act="modal-close">Cancel</button>');
+};
+ACTIONS['photo-pick'] = function () {
+  var inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/*';
+  inp.onchange = function () { var f = inp.files && inp.files[0]; if (f) photoRead(f); };
+  try { inp.click(); } catch (e) { toast('This phone could not open its photos.'); }
+};
+ACTIONS['photo-remove'] = function () { user.photo = ''; touchPrefs(); save(); closeModal(); repaint(); toast('Picture removed.'); };
+function photoRead(f) {
+  var rd;
+  if (!/^image\//.test(f.type || '')) { toast('Choose a picture.'); return; }
+  if (f.size > 25e6) { toast('That picture is too big.'); return; }
+  rd = new FileReader();
+  rd.onerror = function () { toast('Could not read this picture.'); };
+  rd.onload = function () {
+    var im = new Image();
+    im.onerror = function () { toast('Could not read this picture.'); };
+    im.onload = function () { var d = photoSquare(im); if (!d) { toast('Could not read this picture.'); return; } user.photo = d; touchPrefs(); save(); closeModal(); repaint(); toast('Picture saved.'); };
+    im.src = rd.result;
+  };
+  rd.readAsDataURL(f);
+}
+/* the middle square of the picture, PHOTO_PX wide, as a JPEG small enough to keep (a phone's own turn of the photo is kept) */
+function photoSquare(im) {
+  var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, side = Math.min(w, h), c, x, q = 0.85, d;
+  if (!side) return '';
+  try {
+    c = document.createElement('canvas'); c.width = c.height = PHOTO_PX; x = c.getContext('2d');
+    x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, PHOTO_PX, PHOTO_PX);                  // (a picture with see-through parts gets a white ground)
+    x.imageSmoothingEnabled = true; if ('imageSmoothingQuality' in x) x.imageSmoothingQuality = 'high';
+    x.drawImage(im, (w - side) / 2, (h - side) / 2, side, side, 0, 0, PHOTO_PX, PHOTO_PX);
+    do { d = c.toDataURL('image/jpeg', q); q -= 0.15; } while (d.length > PHOTO_MAX && q > 0.3);
+  } catch (e) { return ''; }
+  return d.length <= PHOTO_MAX && PHOTO_RE.test(d) ? d : '';
+}
+ACTIONS['bio-edit'] = function () {
+  showModal('<div class="m-title">Bio</div><textarea id="m-bio" class="ta" maxlength="' + BIO_MAX + '" aria-label="Bio" placeholder="A few words about you">' + esc(user.bio) + '</textarea>' +
+    '<div class="m-text">Up to ' + BIO_MAX + ' characters. Only you can see it for now.</div>' +
+    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-primary" data-act="bio-save">Save</button></div>', 'bio-save');
+};
+ACTIONS['bio-save'] = function () {
+  var b = val('m-bio').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').replace(/^\s+|\s+$/g, '').slice(0, BIO_MAX);
+  user.bio = b; touchPrefs(); save(); hideModal(); repaint(); toast(b ? 'Bio saved.' : 'Bio removed.');
 };
 ACTIONS['edit-name'] = function () {
   showModal('<div class="m-title">Edit name</div><div class="input-wrap"><span class="input-icon">' + li('edit', 20) + '</span><input id="m-name" type="text" maxlength="40" aria-label="Full name" value="' + esc(user.name) + '"></div>' +

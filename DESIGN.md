@@ -811,6 +811,13 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   type, 16 px from the screen's sides), 12 px apart: Quit, then Keep going in Continue's own grey (`.qr-go.plain`); the
   three reasons to report. Quit and the reasons are drawn with an option's line (`--bw-opt` in `--edge`), plain, with no
   motion; a reason tapped turns Continue's dark (`--neutral`), only its colour, and 240 ms later the report is sent.
+- The You tab (3.294.0, the owner, 21 Dec 2026): the picture (or the first letter) in the ring, the name, the bio
+  under it (`.prof-bio`, `--ink2`, `--fs-sm`; "Add bio" while there is none), then Achievements, Course and My goal.
+  No e-mail and no level lines on it. Every other setting is behind one gear, top right (`.prof-gear`, an `icon-btn`):
+  the Settings page holds Account & backup, Notifications, Practice, Feedback, Appearance, More (Redeem a code,
+  Admin, Help & Support), Data and Sign out. The picture is cut square and made 256 px JPEG on the phone; picture and
+  bio are private (their owner only: this phone and the owner's own backup document) until a public profile has
+  parental consent, moderation and its own rules.
 - Every sheet (`.modal`) rises solid (only `m-up`); behind it the page steps back blurred under `--veil`
   (blur 5.2 px, saturate .5), as behind a question's result sheet, and only that veil fades in (3.291.4).
   3.293.0 (the owner, as iOS does): the veil is never faded; its blur grows from 0 to 5.2 px with the rising sheet (`m-veil`, on

@@ -681,7 +681,7 @@ const server = http.createServer((req, res) => {
       })
       && await step('the pages behind the You tab, each in the system', async () => {
         await click('[data-act=tab][data-tab=profile]');
-        for (const way of [['account'], ['account', 'privacy'], ['account', 'terms'], ['notifications'], ['settings'], ['help']]) {
+        for (const way of [['settings'], ['settings', 'account'], ['settings', 'account', 'privacy'], ['settings', 'account', 'terms'], ['settings', 'notifications'], ['settings', 'help']]) {   // 3.294.0 every setting behind the gear
           for (const to of way) await click('[data-act=go][data-to=' + to + ']');
           await geo('the ' + way[way.length - 1] + ' page');
           for (let i = 0; i < way.length; i++) await click('[data-act=back]');
@@ -977,10 +977,11 @@ const server = http.createServer((req, res) => {
       const found = [];
       await page.locator('[data-act=tab][data-tab=profile]').first().click(); await page.waitForTimeout(1200);
       for (const x of await gaps()) found.push('You: ' + x);
-      for (const to of ['account', 'notifications', 'settings', 'help']) {
-        if (!(await page.locator('[data-act=go][data-to=settings]').count())) { await page.goBack().catch(() => {}); await page.waitForTimeout(800); }
-        if (!(await page.locator('[data-act=go][data-to=settings]').count())) { await page.locator('[data-act=tab][data-tab=profile]').first().click({ timeout: 5000 }); await page.waitForTimeout(900); }
-        const b = page.locator('[data-act=go][data-to=' + to + ']'); if (!(await b.count())) throw new Error('no ' + to + ' row on the You tab');
+      await page.locator('[data-act=go][data-to=settings]').first().click(); await page.waitForTimeout(900);   // 3.294.0 the gear, top right of the You tab
+      for (const x of await gaps()) found.push('settings: ' + x);
+      for (const to of ['account', 'notifications', 'help']) {
+        if (!(await page.locator('[data-act=go][data-to=help]').count())) { await page.goBack().catch(() => {}); await page.waitForTimeout(800); }
+        const b = page.locator('[data-act=go][data-to=' + to + ']'); if (!(await b.count())) throw new Error('no ' + to + ' row on the Settings page');
         await b.first().click(); await page.waitForTimeout(900);
         for (const x of await gaps()) found.push(to + ': ' + x);
       }
