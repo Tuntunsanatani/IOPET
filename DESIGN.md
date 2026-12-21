@@ -832,6 +832,13 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   least one letter, a dot or underscore only between letters or figures, no name that passes for IOPET's own; unique;
   changed once every 14 days; set only on Save (one request). The Firestore rules (`tools/rules/iopet-id.rules`,
   tested by `tools/rules/test.js`) are the lock. Private like the picture and bio until the public profile.
+- Sheets' buttons (3.295.2, the owner, 21 Dec 2026): every sheet's plain button (`.m-actions .btn-sec`) is drawn as the
+  Quit sheet's, an option's line (`--bw-opt` in `--edge`). The IOPET ID, Name and Bio sheets are laid out as the Quit sheet
+  (`.m-actions.qs`): Cancel above, Save (`btn-neutral`, Continue's colours) under it, each as long as a question's Continue.
+  A named field (`.fld`): its name in its own line, top left (`.fld-lbl`, `--fs-xs`, `--ink2`), and its error in the line
+  under it, in the middle (`.fld .m-err`), each on the sheet's ground so the line stops around it; the errors are short
+  enough for one line at 320 px. When the database refuses an ID, the app reads its own `handleOf/` once: refused too means
+  the database has no IOPET ID rules yet ("IOPET IDs are not open yet."), otherwise "Not saved. Try another ID."
 - Every sheet (`.modal`) rises solid (only `m-up`); behind it the page steps back blurred under `--veil`
   (blur 5.2 px, saturate .5), as behind a question's result sheet, and only that veil fades in (3.291.4).
   3.293.0 (the owner, as iOS does): the veil is never faded; its blur grows from 0 to 5.2 px with the rising sheet (`m-veil`, on
