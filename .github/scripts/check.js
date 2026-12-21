@@ -706,6 +706,13 @@ const server = http.createServer((req, res) => {
         await click('[data-act=crop-use]');
         const u = await page.evaluate(() => { const u = window.__iopetProf.user(); return { s: window.__iopetProf.screen(), photo: u.photo.length }; });
         if (u.s !== 'profile-edit' || !(u.photo > 100)) throw new Error('Use this picture did not keep it: ' + JSON.stringify(u));
+        await geo('Edit profile with a picture');
+        await click('.pe-ed', 1200);   // 3.295.5 (the owner) Edit picture: the same picture, opened where it was cut
+        const c3 = await page.evaluate(() => { const C = window.__iopetProf.crop(); return C ? { s: window.__iopetProf.screen(), z: C.z, cx: C.cx, cy: C.cy, w: C.w } : null; });
+        if (!c3 || c3.s !== 'photo-crop' || c3.w !== c.w || Math.abs(c3.z - c.z) > 0.01 || Math.abs(c3.cx - c2.cx) > 1 || Math.abs(c3.cy - c2.cy) > 1) throw new Error('Edit picture did not open the picture where it was cut: ' + JSON.stringify([c, c2, c3]));
+        await click('[data-act=back]');
+        const lo = await page.evaluate(() => { const g = document.querySelector('.page.low .menu-group').getBoundingClientRect(); return { mid: (g.top + g.bottom) / 2, vh: innerHeight }; });
+        if (lo.mid < lo.vh / 2) throw new Error('3.295.5 Edit profile: the box stands above the middle, out of the thumb\'s reach: ' + JSON.stringify(lo));
         await click('[data-act=back]');
       })
       && await step('Training (3.211.0): a set of the quiz itself (dots, Skip, Check, result sheet, Try again, Continue) with no words; every level of टुकड़ों से आकृति played by turning and dragging the pieces (one by touch), misses, and the answer shown after two', async () => {

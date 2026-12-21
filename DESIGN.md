@@ -844,6 +844,13 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   #404040 at night: about 1.5 : 1, the owner told first).
 - The screen that could not be shown (3.295.4, the owner): its "Go to start" stands where and as a question's Continue
   (`.sm-dock`, `btn-neutral`); the page is a column (`.err-page`) so the dock sits at the bottom.
+- Short pages of tiles stand low, in the thumb's reach (3.295.5, the owner): Edit profile, Account & backup and Notifications
+  are columns (`.page.low`) with free room (`.lo-sp`) around their content (`.lo-in`): Edit profile title / 1 / picture / 1 /
+  box and note / 1, the others title / 2 / content / 1. A page taller than the screen is as before (the room is 0).
+  Edit profile's note: 24 px under the box, in `--fld-note`. Edit picture (`.pe-ed`): a 36 px round on the picture's lower
+  right, in Continue's colours (`--neutral`, `--on-neutral`) with a ring of the page, 48 px to touch; it opens the crop page on
+  the picture the profile picture was cut from, where it was cut. That picture is kept on this phone only (IndexedDB
+  `iopet.photo`, under the profile's id, never sent), and goes with Remove photo and with the profile.
 - Every sheet (`.modal`) rises solid (only `m-up`); behind it the page steps back blurred under `--veil`
   (blur 5.2 px, saturate .5), as behind a question's result sheet, and only that veil fades in (3.291.4).
   3.293.0 (the owner, as iOS does): the veil is never faded; its blur grows from 0 to 5.2 px with the rising sheet (`m-veil`, on
