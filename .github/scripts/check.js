@@ -681,11 +681,27 @@ const server = http.createServer((req, res) => {
       })
       && await step('the pages behind the You tab, each in the system', async () => {
         await click('[data-act=tab][data-tab=profile]');
-        for (const way of [['settings'], ['settings', 'account'], ['settings', 'account', 'privacy'], ['settings', 'account', 'terms'], ['settings', 'notifications'], ['settings', 'help']]) {   // 3.294.0 every setting behind the gear
+        for (const way of [['settings'], ['settings', 'account'], ['settings', 'account', 'privacy'], ['settings', 'account', 'terms'], ['settings', 'notifications'], ['settings', 'help'], ['profile-edit']]) {   // 3.294.0 every setting behind the gear; 3.295.0 Edit profile
           for (const to of way) await click('[data-act=go][data-to=' + to + ']');
           await geo('the ' + way[way.length - 1] + ' page');
           for (let i = 0; i < way.length; i++) await click('[data-act=back]');
         }
+      })
+      && await step('3.295.0 a picture is moved and zoomed before it is kept (Edit profile)', async () => {
+        await click('[data-act=go][data-to=profile-edit]'); await click('.pe-pic');
+        const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=photo-pick]').click()]);
+        await fc.setFiles(path.join(ROOT, 'icon-512.png')); await page.waitForTimeout(1500);
+        if ((await page.evaluate(() => window.__iopetProf.screen())) !== 'photo-crop') throw new Error('a chosen picture did not open the crop page');
+        await geo('the crop page');
+        const bb = await page.locator('#crop-box').boundingBox();
+        await page.evaluate(() => { const r = document.querySelector('#crop-z'); r.value = '600'; r.dispatchEvent(new Event('input', { bubbles: true })); });
+        await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await page.mouse.down(); await page.mouse.move(bb.x + bb.width * 0.7, bb.y + bb.height * 0.7, { steps: 6 }); await page.mouse.up();
+        const c = await page.evaluate(() => { const C = window.__iopetProf.crop(); return { z: C.z, cx: C.cx, cy: C.cy, w: C.w }; });
+        if (!(c.z > 2.5) || !(c.cx < c.w / 2) || !(c.cy < c.w / 2)) throw new Error('zoom or drag did not move the picture: ' + JSON.stringify(c));
+        await click('[data-act=crop-use]');
+        const u = await page.evaluate(() => { const u = window.__iopetProf.user(); return { s: window.__iopetProf.screen(), photo: u.photo.length }; });
+        if (u.s !== 'profile-edit' || !(u.photo > 100)) throw new Error('Use this picture did not keep it: ' + JSON.stringify(u));
+        await click('[data-act=back]');
       })
       && await step('Training (3.211.0): a set of the quiz itself (dots, Skip, Check, result sheet, Try again, Continue) with no words; every level of टुकड़ों से आकृति played by turning and dragging the pieces (one by touch), misses, and the answer shown after two', async () => {
         await click('[data-act=tab][data-tab=topics]'); await click('[data-act=chapter][data-ch=fp]');

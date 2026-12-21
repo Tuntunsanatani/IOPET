@@ -1051,6 +1051,28 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .prof-rank .li{margin:0 4px 0 -2px;color:var(--gold)}   /* 3.10.0 the level: a neutral pill, its star gold (a reward) */
 .prof-next{font-size:var(--fs-sm);color:var(--ink2);margin-top:8px;letter-spacing:var(--ls-sm)}
 .prof-next b{color:var(--ink);font-weight:700}
+.prof-edit{width:auto;min-height:var(--tap);margin:12px auto 0;padding:4px 20px;font-size:var(--fs-sm)}   /* 3.295.0 (the owner) Edit profile, under the bio, as on Instagram */
+.prof-handle{font-size:var(--fs-sm);color:var(--ink2);margin-top:2px;letter-spacing:var(--ls-sm);overflow-wrap:break-word}
+.pe-head{display:flex;flex-direction:column;align-items:center;padding:8px 0 16px}.pe-pic{display:block;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-head .link{margin-top:8px}
+.pe-note{margin-top:12px}
+/* 3.295.0 (the owner: "zoom in, zoom out, and the part I choose goes on the DP") the picture is moved and zoomed under a round window */
+.crop-box{position:relative;width:100%;max-width:360px;margin:8px auto 0;overflow:hidden;border-radius:var(--r-md);background:var(--surface-3);touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.crop-box:before{content:'';display:block;padding-top:100%}
+.crop-img{position:absolute;top:0;left:0;max-width:none;-webkit-transform-origin:0 0;transform-origin:0 0;pointer-events:none;-webkit-user-drag:none}
+.crop-ring{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;box-shadow:0 0 0 999px var(--scrim);pointer-events:none}
+.crop-grid{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;pointer-events:none;transition:opacity var(--t-state) var(--ease-std)}
+.crop-box.moving .crop-grid{opacity:1}
+.crop-grid i{position:absolute;background:var(--knob);opacity:.7}
+.crop-grid i:nth-child(1),.crop-grid i:nth-child(2){top:0;bottom:0;width:1px}.crop-grid i:nth-child(1){left:33.333%}.crop-grid i:nth-child(2){left:66.667%}
+.crop-grid i:nth-child(3),.crop-grid i:nth-child(4){left:0;right:0;height:1px}.crop-grid i:nth-child(3){top:33.333%}.crop-grid i:nth-child(4){top:66.667%}
+.crop-zoom{display:flex;align-items:center;max-width:360px;margin:16px auto 0;color:var(--ink2)}
+.crop-zoom input{flex:1;min-width:0;height:var(--tap);margin:0 12px;background:none;-webkit-appearance:none;appearance:none}
+.crop-zoom input::-webkit-slider-runnable-track{height:4px;border-radius:var(--r-pill);background:var(--mark-off)}
+.crop-zoom input::-moz-range-track{height:4px;border-radius:var(--r-pill);background:var(--mark-off)}
+.crop-zoom input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border:0;border-radius:50%;background:var(--knob);box-shadow:var(--knob-shadow)}
+.crop-zoom input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--knob);box-shadow:var(--knob-shadow)}
+.crop-hint{max-width:360px;margin:4px auto 16px;text-align:center}
+.crop-page .btn,.crop-page .link{max-width:360px;margin-left:auto;margin-right:auto}
 .ach-strip{display:flex;align-items:center;width:100%;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:16px;text-align:left}
 .ach-strip .chi{margin-right:12px}
 .ach-strip-t{display:block;font-size:var(--fs-lg);font-weight:600;letter-spacing:var(--ls-lg)}
@@ -6351,7 +6373,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.294.0',
+  VERSION: '3.295.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6664,16 +6686,31 @@ var Store = (function () {
    phone (PHOTO_PX, JPEG) before it is kept, so it never weighs on the backup; only a JPEG made here is accepted back. For now it is seen
    only by its owner (on this phone and in the owner's own backup); a public profile waits for its own rules. */
 var BIO_MAX = 150, PHOTO_PX = 256, PHOTO_MAX = 60000, PHOTO_RE = /^data:image\/jpeg;base64,[A-Za-z0-9+\/]+=*$/;
+/* 3.295.0 (the owner: "IOPET ID बनाना शुरू करो") the IOPET ID: one name for one account, unique across IOPET. 3 to 20 small letters, figures,
+   dots and underscores; at least one letter (so it can never be a phone number); a dot or underscore only between letters or figures;
+   no name that could pass for IOPET's own. The database rules (handles/, handleOf/) check all of this again and are the real lock; the
+   copy here only spares a request that would be refused. A change is allowed once every 14 days (the rules again). Private for now. */
+var HANDLE_RE = /^[a-z0-9]+([._][a-z0-9]+)*$/, HANDLE_BAD = /iopet|admin|official|support|moderat|helpdesk/, HANDLE_GAP_MS = 14 * 864e5;
+function handleProblem(h) {
+  if (h.length < 3) return 'At least 3 characters.';
+  if (h.length > 20) return 'At most 20 characters.';
+  if (!/^[a-z0-9._]*$/.test(h)) return 'Only small letters (a–z), figures, dots and underscores.';
+  if (!HANDLE_RE.test(h)) return 'A dot or underscore can only stand between letters or figures.';
+  if (!/[a-z]/.test(h)) return 'Use at least one letter.';
+  if (HANDLE_BAD.test(h)) return 'This ID can’t be used. Try another.';
+  return '';
+}
 function fixUser(u) {
   var g = pobj(u.goal), s = pobj(u.settings), n = pobj(u.notif), src, out;
   delete u.pass; delete u.phone;                               // left over from the old on-device accounts
   u.name = str(u.name, 40) || 'Student';
   u.bio = typeof u.bio === 'string' ? u.bio.replace(/[\u0000-\u0009\u000B-\u001F]/g, '').slice(0, BIO_MAX) : '';      // 3.294.0 the profile's own words and picture
   u.photo = typeof u.photo === 'string' && u.photo.length <= PHOTO_MAX && PHOTO_RE.test(u.photo) ? u.photo : '';
+  u.handle = typeof u.handle === 'string' && !handleProblem(u.handle) ? u.handle : '';                                // 3.295.0 the IOPET ID
   u.email = str(u.email, 120);
   u.guest = u.id === 'guest';
   if (u.np) u.np = 1; else delete u.np;                        // "name, goal and settings still have to come from the cloud" (see enterAccount)
-  ['xp', 'streak', 'bestStreak', 'answered', 'correct', 'run', 'bestRun', 'quote', 'tip', 'created', 'epoch', 'prefsAt', 'at', 'rc', 'courseAt'].forEach(function (k) { u[k] = nn(u[k]); });
+  ['xp', 'streak', 'bestStreak', 'answered', 'correct', 'run', 'bestRun', 'quote', 'tip', 'created', 'epoch', 'prefsAt', 'at', 'rc', 'courseAt', 'handleAt'].forEach(function (k) { u[k] = nn(u[k]); });
   u.course = (typeof u.course === 'string' && COURSE_RE.test(u.course)) ? u.course : '';      // kept even if this version does not offer it (see courseOf)
   if (!u.course) u.courseAt = 0;
   if (u.correct > u.answered) u.correct = u.answered;
@@ -7300,7 +7337,7 @@ function watchTheme() {
    Known limit: if the SAME question is answered on two phones before they sync, it counts once.
    ════════════════════════════════════════════════════════════════════ */
 var PROGRESS_KEYS = ['xp', 'streak', 'bestStreak', 'lastDay', 'lastTopic', 'answered', 'correct', 'run', 'bestRun', 'at', 'q', 'days', 'sessions', 'ach', 'flags'];
-var CLOUD_KEYS = PROGRESS_KEYS.concat(['name', 'bio', 'photo', 'goal', 'settings', 'notif', 'prefsAt', 'created', 'epoch', 'rc', 'reports', 'feedback', 'course', 'courseAt']);
+var CLOUD_KEYS = PROGRESS_KEYS.concat(['name', 'bio', 'photo', 'handle', 'handleAt', 'goal', 'settings', 'notif', 'prefsAt', 'created', 'epoch', 'rc', 'reports', 'feedback', 'course', 'courseAt']);
 /* (CLOUD_V, the format number of the cloud record, is defined at the top of the file: the stored data needs it when the app starts.) */
 
 function cloudString(u) { return stable(pick(u, CLOUD_KEYS)); }
@@ -7394,6 +7431,7 @@ function mergeProfile(L, R, firstTime) {
   var c = (L.course && (!R.course || L.courseAt > R.courseAt)) ? L : R;   // the course: the latest choice wins (tie: the other copy); a copy without one never wins
   M.name = p.name; M.bio = p.bio; M.photo = p.photo; M.goal = clone(p.goal); M.settings = clone(p.settings); M.notif = clone(p.notif); M.prefsAt = p.prefsAt;
   M.course = c.course; M.courseAt = c.course ? c.courseAt : 0;
+  c = L.handleAt > R.handleAt ? L : R; M.handle = c.handle; M.handleAt = c.handleAt;   // 3.295.0 the IOPET ID: the latest one set wins
   M.created = (L.created && R.created) ? Math.min(L.created, R.created) : (L.created || R.created);
   M.rc = Math.max(L.rc, R.rc);                                // "reports cleared at": cleared reports must not come back from another phone
   M.reports = unionRows(L.reports, R.reports, function (r) { return r.t + '|' + r.q + '|' + r.r; }).filter(function (r) { return !M.rc || r.t > M.rc; }).slice(-50);
@@ -9359,6 +9397,7 @@ var LI_PATHS = {
   shield: '<path d="M12 3.5l7 3v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9v-5z"/>',
   trash: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7"/>',
   chat: '<path d="M5 5.5h14v10H10l-4 3.5v-3.5H5z"/>',
+  at: '<circle cx="12" cy="12" r="3.5"/><path d="M15.5 8.5v4.25a2.75 2.75 0 0 0 5.5 0V12a9 9 0 1 0-3.6 7.2"/>',   // 3.295.0 the IOPET ID
   sync: '<path d="M19 9a7 7 0 0 0-12.5-2.5M5 15a7 7 0 0 0 12.5 2.5"/><path d="M6 3.5v3.2h3.2M18 20.5v-3.2h-3.2"/>',
   flag: '<path d="M6 21V4.5H17L14.5 8.5L17 12.5H6"/>',   /* 3.291.3 (the owner) one line, pole and cloth, so no stroke lies over another: in a see-through colour (the try sheet's) a crossing read darker */
   logout: '<path d="M14 4.5H6.5v15H14"/><path d="M10.5 12h9M16.5 8.5L20 12l-3.5 3.5"/>',
@@ -9810,6 +9849,7 @@ function trGo(ch, lv) { if (trFit(ch)) trStart(ch); else go('train', { ch: ch, l
 ACTIONS.train = function (el) { var ch = el.getAttribute('data-ch') || ''; if (has(TRAIN, ch) && trOpen(user, topicsOf(user), ch)) trGo(ch, trFirst(user, ch)); };
 /* the checks open a training directly (a browser run by a test only: navigator.webdriver) */
 if (navigator.webdriver) window.__iopetOpenTrain = function (ch) { if (has(TRAIN, ch)) trGo(ch, 0); };
+if (navigator.webdriver) window.__iopetProf = { crop: function () { return CROP; }, screen: function () { return top().s; }, user: function () { return user; }, repaint: function () { repaint(); } };   // 3.295.0 the checks move a picture
 if (navigator.webdriver) window.__iopetQz = { s: function () { return S; }, repaint: function () { repaint(); }, bank: function () { return BANK; } };   // 3.247.0 the checks open any question in a set
 ACTIONS['train-locked'] = function () { sense('refuse'); toast('Training opens when you pass Mark 1.', li('lock', 18)); };
 SCREENS.train = function (p) {
@@ -13175,13 +13215,125 @@ SCREENS.profile = function () {
   var u = user, lv = levelOf(u.xp), left = examDaysLeft(u), got = achCount(u), ring = pct(lv.into, CONFIG.LEVEL_XP);   // 3.294.0 (the owner) no e-mail and no level lines here: the e-mail is in Account & backup
   return '<div class="page bg-profile nav-pad profile"><div class="prof-top"><button class="icon-btn prof-gear" data-act="go" data-to="settings" aria-label="Settings">' + li('gear', 22) + '</button></div>' +   // 3.294.0 (the owner) one way to every setting: the gear, top right
     '<div class="prof-header"><button class="prof-ring" style="--p:' + ring + '" data-act="photo-ask" aria-label="' + (u.photo ? 'Change' : 'Add') + ' profile picture">' + avatarHtml(u) + '</button>' +
-    '<div class="prof-name">' + esc(u.name) + '</div>' +
-    (u.bio ? '<button class="prof-bio" data-act="bio-edit">' + esc(u.bio) + '</button>' : '<button class="link prof-bio-add" data-act="bio-edit">Add bio</button>') + '</div>' +
+    '<div class="prof-name">' + esc(u.name) + '</div>' + (u.handle ? '<div class="prof-handle">@' + esc(u.handle) + '</div>' : '') +
+    (u.bio ? '<button class="prof-bio" data-act="bio-edit">' + esc(u.bio) + '</button>' : '<button class="link prof-bio-add" data-act="bio-edit">Add bio</button>') +
+    '<button class="btn btn-sec prof-edit" data-act="go" data-to="profile-edit">Edit profile</button></div>' +
     '<button class="ach-strip" data-act="go" data-to="achievements">' + statIcon('star', 40) + '<span class="grow"><span class="ach-strip-t">Achievements</span><span class="ach-strip-l num">' + got + '/' + ACH.length + '</span>' +
     '<span class="pbar thin"><i style="width:' + pct(got, ACH.length) + '%"></i></span></span><span class="menu-arrow">' + li('chev', 20) + '</span></button>' +
     '<div class="menu-group">' +
     menuRow('data-act="go" data-to="course"', '📚', 'Course', esc(courseName(courseOf(u))), ' wrap') +
     menuRow('data-act="go" data-to="goals"', '🎯', 'My goal', left > 0 ? plural(left, 'day') + ' left' : u.goal.daily + ' a day') + '</div></div>';
+};
+
+/* 3.295.0 (the owner, 21 Dec 2026) the profile, changed in one place: the picture, the name, the IOPET ID and the bio */
+SCREENS['profile-edit'] = function () {
+  var u = user;
+  return '<div class="page bg-profile">' + subHead('Edit profile') +
+    '<div class="pe-head"><button class="pe-pic" data-act="photo-ask" aria-label="' + (u.photo ? 'Change' : 'Add') + ' profile picture">' + avatarHtml(u) + '</button>' +
+    '<button class="link" data-act="photo-ask">' + (u.photo ? 'Change picture' : 'Add a picture') + '</button></div>' +
+    grp(menuRow('data-act="edit-name"', '✏️', 'Name', esc(u.name), ' wrap') +
+      menuRow('data-act="handle-edit"', li('at', 22), 'IOPET ID', u.handle ? '@' + esc(u.handle) : 'Not set', ' wrap') +
+      menuRow('data-act="bio-edit"', li('chat', 22), 'Bio', u.bio ? esc(u.bio.split('\n')[0].slice(0, 40)) + (u.bio.length > 40 || u.bio.indexOf('\n') >= 0 ? '…' : '') : 'Add', ' wrap')) +
+    '<div class="small muted pe-note">Only you can see your picture, IOPET ID and bio for now.</div></div>';
+};
+/* the picture just chosen, moved and zoomed here before it is kept. CROP holds it (in the picture's own pixels: the middle of the
+   window cx, cy and the zoom z, 1 = the whole short side), so a redraw of the page or a turn of the phone keeps the choice. */
+var CROP = null, CROP_ZMAX = 5;
+SCREENS['photo-crop'] = function () {
+  return '<div class="page bg-profile crop-page">' + subHead('Move and zoom') +
+    '<div class="crop-box" id="crop-box"><img class="crop-img" id="crop-img" alt="" draggable="false"' + (CROP ? ' src="' + CROP.src + '"' : '') + '>' +
+    '<div class="crop-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="crop-ring" aria-hidden="true"></div></div>' +
+    '<div class="crop-zoom">' + li('minus', 20) + '<input type="range" id="crop-z" min="0" max="1000" step="1" value="0" aria-label="Zoom">' + li('plus', 20) + '</div>' +
+    '<div class="small muted crop-hint">Drag to move. Pinch or slide to zoom.</div>' +
+    '<button class="btn btn-primary" data-act="crop-use">Use this picture</button>' +
+    '<button class="link block" data-act="back">Cancel</button></div>';
+};
+AFTER['photo-crop'] = function (sc) {
+  var box = sc.querySelector('#crop-box'), img = sc.querySelector('#crop-img'), zr = sc.querySelector('#crop-z'), pts = {}, n = 0, last = null, quiet = 0;
+  if (!CROP || !box || !img) { setTimeout(appBack, 0); return; }
+  img.style.width = CROP.w + 'px'; img.style.height = CROP.h + 'px';
+  function side() { return Math.min(CROP.w, CROP.h) / CROP.z; }
+  function clamp() {
+    var h = side() / 2;
+    CROP.z = Math.max(1, Math.min(CROP_ZMAX, CROP.z));
+    h = side() / 2;
+    CROP.cx = Math.max(h, Math.min(CROP.w - h, CROP.cx));
+    CROP.cy = Math.max(h, Math.min(CROP.h - h, CROP.cy));
+  }
+  function draw() {
+    var V = box.clientWidth, k, x, y;
+    if (!V) return;
+    clamp();
+    k = V / side(); x = V / 2 - CROP.cx * k; y = V / 2 - CROP.cy * k;
+    img.style.transform = img.style.webkitTransform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + k.toFixed(5) + ')';
+    zr.value = String(Math.round(1000 * Math.log(CROP.z) / Math.log(CROP_ZMAX)));
+  }
+  /* zoom to z, keeping the point (px, py) of the window (in screen pixels from its top left) over the same spot of the picture */
+  function zoomAt(z, px, py) {
+    var V = box.clientWidth, k0 = V / side(), ix = CROP.cx + (px - V / 2) / k0, iy = CROP.cy + (py - V / 2) / k0, k1;
+    CROP.z = Math.max(1, Math.min(CROP_ZMAX, z));
+    k1 = V / side();
+    CROP.cx = ix - (px - V / 2) / k1; CROP.cy = iy - (py - V / 2) / k1;
+    draw();
+  }
+  function moving(on) {
+    clearTimeout(quiet);
+    if (on) box.classList.add('moving');
+    else quiet = setTimeout(function () { box.classList.remove('moving'); }, 400);
+  }
+  function local(ev) { var r = box.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; }
+  function pair() {
+    var k = Object.keys(pts), a = pts[k[0]], b = pts[k[1]];
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.max(1, Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y))) };
+  }
+  function start() { last = n >= 2 ? pair() : n === 1 ? pts[Object.keys(pts)[0]] : null; }
+  box.addEventListener('pointerdown', function (ev) {
+    if (n >= 2 || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+    try { box.setPointerCapture(ev.pointerId); } catch (e) {}
+    pts[ev.pointerId] = local(ev); n++; start(); moving(true);
+    ev.preventDefault();
+  });
+  box.addEventListener('pointermove', function (ev) {
+    var k, now, V = box.clientWidth;
+    if (!pts[ev.pointerId] || !last) return;
+    pts[ev.pointerId] = local(ev);
+    k = V / side();
+    if (n >= 2) {
+      now = pair();
+      CROP.cx -= (now.x - last.x) / k; CROP.cy -= (now.y - last.y) / k;      // the two fingers' middle moves the picture with it
+      zoomAt(CROP.z * now.d / last.d, now.x, now.y);                       // and their spread zooms it around that middle
+    } else {
+      now = pts[ev.pointerId];
+      CROP.cx -= (now.x - last.x) / k; CROP.cy -= (now.y - last.y) / k;
+      draw();
+    }
+    last = n >= 2 ? pair() : { x: now.x, y: now.y };
+  });
+  function up(ev) {
+    if (!pts[ev.pointerId]) return;
+    delete pts[ev.pointerId]; n--; start();
+    if (!n) moving(false);
+  }
+  box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up); box.addEventListener('lostpointercapture', up);
+  box.addEventListener('wheel', function (ev) {
+    var p = local(ev);
+    ev.preventDefault(); moving(true); moving(false);
+    zoomAt(CROP.z * Math.pow(1.0015, -ev.deltaY), p.x, p.y);
+  }, { passive: false });
+  zr.addEventListener('input', function () {
+    var V = box.clientWidth;
+    moving(true); zoomAt(Math.pow(CROP_ZMAX, (parseInt(zr.value, 10) || 0) / 1000), V / 2, V / 2);
+  });
+  zr.addEventListener('change', function () { moving(false); });
+  CROP.redraw = draw;
+  draw();
+};
+ACTIONS['crop-use'] = function () {
+  var d;
+  if (!CROP) return appBack();
+  d = photoCut(CROP.im, CROP.cx, CROP.cy, Math.min(CROP.w, CROP.h) / CROP.z);
+  if (!d) { toast('Could not use this picture.'); return; }
+  CROP = null; user.photo = d; touchPrefs(); save(); appBack(); toast('Picture saved.');
 };
 
 /* Everything about the login and the cloud copy in one place. */
@@ -14388,20 +14540,41 @@ function photoRead(f) {
   rd.onload = function () {
     var im = new Image();
     im.onerror = function () { toast('Could not read this picture.'); };
-    im.onload = function () { var d = photoSquare(im); if (!d) { toast('Could not read this picture.'); return; } user.photo = d; touchPrefs(); save(); closeModal(); repaint(); toast('Picture saved.'); };
+    im.onload = function () { photoCrop(im); };
     im.src = rd.result;
   };
   rd.readAsDataURL(f);
 }
-/* the middle square of the picture, PHOTO_PX wide, as a JPEG small enough to keep (a phone's own turn of the photo is kept) */
-function photoSquare(im) {
-  var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, side = Math.min(w, h), c, x, q = 0.85, d;
-  if (!side) return '';
+/* 3.295.0 (the owner) the picture is not kept at once: it opens where the student moves and zooms it. It is first made at most
+   CROP_PX on its long side (a phone's 12-megapixel photo would be slow to move), with a phone's own turn of the photo kept. */
+var CROP_PX = 1600;
+function photoCrop(im) {
+  var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, f = Math.min(1, CROP_PX / Math.max(w, h)), c, x, d, im2;
+  if (!w || !h) { toast('Could not read this picture.'); return; }
+  try {
+    c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * f)); c.height = Math.max(1, Math.round(h * f)); x = c.getContext('2d');
+    x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, c.width, c.height);                    // (a picture with see-through parts gets a white ground)
+    x.imageSmoothingEnabled = true; if ('imageSmoothingQuality' in x) x.imageSmoothingQuality = 'high';
+    x.drawImage(im, 0, 0, c.width, c.height);
+    d = c.toDataURL('image/jpeg', 0.9);
+  } catch (e) { toast('Could not read this picture.'); return; }
+  im2 = new Image();
+  im2.onerror = function () { toast('Could not read this picture.'); };
+  im2.onload = function () {
+    CROP = { src: d, im: im2, w: c.width, h: c.height, cx: c.width / 2, cy: c.height / 2, z: 1 };   // the middle, the whole short side: as before
+    if (top() && top().s === 'photo-crop') repaint(); else go('photo-crop');
+  };
+  im2.src = d;
+}
+/* the square of the picture with its middle at (cx, cy) and the given side, PHOTO_PX wide, as a JPEG small enough to keep */
+function photoCut(im, cx, cy, sd) {
+  var c, x, q = 0.85, d;
+  if (!(sd > 0)) return '';
   try {
     c = document.createElement('canvas'); c.width = c.height = PHOTO_PX; x = c.getContext('2d');
-    x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, PHOTO_PX, PHOTO_PX);                  // (a picture with see-through parts gets a white ground)
+    x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, PHOTO_PX, PHOTO_PX);
     x.imageSmoothingEnabled = true; if ('imageSmoothingQuality' in x) x.imageSmoothingQuality = 'high';
-    x.drawImage(im, (w - side) / 2, (h - side) / 2, side, side, 0, 0, PHOTO_PX, PHOTO_PX);
+    x.drawImage(im, cx - sd / 2, cy - sd / 2, sd, sd, 0, 0, PHOTO_PX, PHOTO_PX);
     do { d = c.toDataURL('image/jpeg', q); q -= 0.15; } while (d.length > PHOTO_MAX && q > 0.3);
   } catch (e) { return ''; }
   return d.length <= PHOTO_MAX && PHOTO_RE.test(d) ? d : '';
@@ -14415,6 +14588,49 @@ ACTIONS['bio-save'] = function () {
   var b = val('m-bio').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').replace(/^\s+|\s+$/g, '').slice(0, BIO_MAX);
   user.bio = b; touchPrefs(); save(); hideModal(); repaint(); toast(b ? 'Bio saved.' : 'Bio removed.');
 };
+/* 3.295.0 the IOPET ID. One request, only on Save: the new name is taken in handles/ (refused by the server if someone has it), this
+   account's handleOf/ points to it, and the old name is let go, all or nothing. The rules check the shape, the owner, the 14 days. */
+ACTIONS['handle-edit'] = function () {
+  var u = user, a = db.auth, wait = u.handle && u.handleAt ? u.handleAt + HANDLE_GAP_MS - Date.now() : 0;
+  if (u.guest || !a) return showModal('<div class="m-title center">Create an account first</div><div class="m-text">An IOPET ID belongs to an account. Create one (it also backs up your progress), then choose your ID.</div>' +
+    '<div class="m-col"><button class="btn btn-primary" data-act="adopt" data-to="signup">Create account</button></div><button class="link block" data-act="modal-close">Cancel</button>');
+  if (!a.verified) return showModal('<div class="m-emoji">✉</div><div class="m-title center">Confirm your email first</div><div class="m-text">Open the link we sent to ' + esc(a.email) + ', then choose your IOPET ID.</div>' +
+    '<div class="m-actions"><button class="btn btn-primary" data-act="modal-close">OK</button></div>');
+  showModal('<div class="m-title">IOPET ID</div><div class="input-wrap"><span class="input-icon">' + li('at', 20) + '</span><input id="m-handle" type="text" maxlength="20" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="IOPET ID" placeholder="yourname" value="' + esc(u.handle) + '"></div>' +
+    '<div class="m-err" id="m-err" role="alert"></div>' +
+    '<div class="m-text">3 to 20 small letters, figures, dots or underscores. ' + (wait > 0 ? 'You can change it again on ' + fmtDate(new Date(Date.now() + wait)) + '.' : 'Once set, it can be changed every 14 days.') + ' Only you can see it for now.</div>' +
+    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-primary" data-act="handle-save">Save</button></div>', 'handle-save');
+};
+ACTIONS['handle-save'] = function () {
+  var u = user, a = db.auth, gen = authGen, h = val('m-handle').toLowerCase().replace(/^@+/, ''), bad = handleProblem(h), old = u.handle, uid, writes;
+  if (!a || u.guest || !a.verified) return;
+  if (h === old) return hideModal();
+  if (bad) return modalErr(bad);
+  if (old && u.handleAt && Date.now() < u.handleAt + HANDLE_GAP_MS) return modalErr('You can change it again on ' + fmtDate(new Date(u.handleAt + HANDLE_GAP_MS)) + '.');
+  uid = a.uid;
+  writes = [
+    { update: { name: fsName('handles/' + h), fields: { uid: fsS(uid) } }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }], currentDocument: { exists: false } },
+    { update: { name: fsName('handleOf/' + uid), fields: { h: fsS(h) } }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] }
+  ];
+  if (old) writes.push({ 'delete': fsName('handles/' + old) });
+  busy('Saving your IOPET ID…');
+  fsAuthed(function (tok, done) { fsWrites(tok, writes, done); }, function (st) {
+    if (st === 'stale' || gen !== authGen) { idle(); return; }
+    idle();
+    if (st === 'ok') { u.handle = h; u.handleAt = Date.now(); touchPrefs(); save(); hideModal(); repaint(); toast('IOPET ID saved.'); return; }
+    if (st === 'conflict') return modalErr('@' + h + ' is taken. Try another.');
+    if (st === 'offline') return modalErr(AUTH_MSG.NETWORK);
+    if (st === 'denied') return modalErr(old ? 'This ID could not be saved. An ID can be changed once every 14 days.' : 'This ID could not be saved. Try another.');
+    modalErr('Something went wrong (' + st + '). Please try again.');
+  });
+};
+/* the IOPET ID goes with the account: its name is let go (handles/ deleted) and the account's handleOf/ keeps no name (h ''). Best effort,
+   as the packs given to its address: with older database rules it is refused, and the account is deleted all the same. cb() always, once. */
+function dropMyHandle(tok, uid, cb) {
+  if (!user || !user.handle) return cb();
+  fsWrites(tok, [{ 'delete': fsName('handles/' + user.handle) },
+    { update: { name: fsName('handleOf/' + uid), fields: { h: fsS('') } }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }] }], function () { cb(); });
+}
 ACTIONS['edit-name'] = function () {
   showModal('<div class="m-title">Edit name</div><div class="input-wrap"><span class="input-icon">' + li('edit', 20) + '</span><input id="m-name" type="text" maxlength="40" aria-label="Full name" value="' + esc(user.name) + '"></div>' +
     '<div class="m-err" id="m-err" role="alert"></div>' +
@@ -14536,7 +14752,7 @@ ACTIONS['delete-yes'] = function () {
       if (st !== 'ok') return fail(st === 'offline' ? AUTH_MSG.NETWORK              // So forget what the cloud copy looked like: the next
         : 'Your cloud backup could not be deleted (' + st + '), so the account was not deleted. Try again.');   // backup looks first, and repairs it
       delTried = uid;
-      dropMyGrants(j.idToken, function () { idp('delete', { idToken: j.idToken }, function (e2) {
+      dropMyGrants(j.idToken, function () { dropMyHandle(j.idToken, uid, function () { idp('delete', { idToken: j.idToken }, function (e2) {
         if (gen !== authGen) { idle(); return; }
         if (e2 && e2 !== 'USER_NOT_FOUND') {                   // the login is probably still there. The marker stays all the same: the server may
           syncUnknown(uid);                                    // have removed the login and only failed to say so. An account that is still
@@ -14546,7 +14762,7 @@ ACTIONS['delete-yes'] = function () {
           return;
         }
         gone();                                                // the empty marker stays (see above)
-      }); });
+      }); }); });
     }
     if (marker) fsPut(j.idToken, uid, fsTomb(), null, step2); else fsDelete(j.idToken, uid, step2);
   });
@@ -15657,7 +15873,7 @@ function boot() {
   elPhone.addEventListener('focusout', onAuFocus);
   elPhone.addEventListener('keydown', onKeyDown);
   elPhone.addEventListener('pointerdown', onAuDown);                 // 3.14.0 the sign-in sheet follows the finger
-  window.addEventListener('resize', function () { if (!fitQ) { fitQ = 1; requestAnimationFrame(function () { fitQ = 0; auFit(); }); } });   // 3.15.0
+  window.addEventListener('resize', function () { if (!fitQ) { fitQ = 1; requestAnimationFrame(function () { fitQ = 0; auFit(); }); } if (CROP && CROP.redraw) CROP.redraw(); });   // 3.15.0 (3.295.0 and the picture being cropped)
   document.addEventListener('pointermove', onAuMove);
   document.addEventListener('pointerup', onAuUp);
   document.addEventListener('pointercancel', onAuUp);

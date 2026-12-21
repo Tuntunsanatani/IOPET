@@ -1,0 +1,46 @@
+// IOPET ID (3.295.0): the Firestore rules for handles/ and handleOf/.
+// Paste these two blocks INSIDE the existing   match /databases/{database}/documents { ... }   of the project's rules
+// (Firebase console > Firestore Database > Rules), next to the rules that are already there. Do not publish this file alone:
+// it would replace every other rule (users/, owns/, codes/, ...). Tested with tools/rules/test.js on the Firestore emulator.
+//
+// handles/{h}    = { uid, at }   one document per IOPET ID: who has it. Private for now: only its owner can read it.
+// handleOf/{uid} = { h, at }     the account's own ID ('' after the account let it go). Only its owner can read it.
+// A change is allowed once every 14 days. The names are checked here again; the app's check only spares a refused request.
+
+    match /handles/{h} {
+      allow get: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow list, update: if false;
+      allow create: if request.auth != null
+        && request.auth.token.email_verified == true
+        && h.size() >= 3 && h.size() <= 20
+        && h.matches('^[a-z0-9]+([._][a-z0-9]+)*$')
+        && h.matches('.*[a-z].*')
+        && !h.matches('.*(iopet|admin|official|support|moderat|helpdesk).*')
+        && request.resource.data.keys().hasOnly(['uid', 'at'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.at == request.time
+        && getAfter(/databases/$(database)/documents/handleOf/$(request.auth.uid)).data.h == h;
+      allow delete: if request.auth != null
+        && resource.data.uid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/handleOf/$(request.auth.uid)).data.h != h;
+    }
+    match /handleOf/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, delete: if false;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['h', 'at'])
+        && request.resource.data.h is string
+        && request.resource.data.at == request.time
+        && (request.resource.data.h == ''
+          // letting the ID go (the account is being deleted): only an ID it has, and that ID's document goes in the same write
+          ? resource != null && resource.data.h != ''
+            && !existsAfter(/databases/$(database)/documents/handles/$(resource.data.h))
+          // a new ID: its handles/ document is made in the same write, for this account; a change at most every 14 days, and the
+          // old ID's document goes in the same write
+          : request.auth.token.email_verified == true
+            && getAfter(/databases/$(database)/documents/handles/$(request.resource.data.h)).data.uid == uid
+            && (resource == null
+              || (request.time > resource.data.at + duration.value(14, 'd')
+                && (resource.data.h == ''
+                  || !existsAfter(/databases/$(database)/documents/handles/$(resource.data.h))))));
+    }
