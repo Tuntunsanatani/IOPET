@@ -82,7 +82,7 @@
      The old names (--cream60, --pur-bg, --flame …) stay as aliases, so every rule keeps working. */
   --hl1:#FFD60A;--hl1-e:#FFD60A;--hl2:#38BDF8;--hl2-e:#38BDF8;--hl3:#F472B6;--hl3-e:#F472B6;--hl4:#4ADE80;--hl4-e:#4ADE80;   /* 3.65.0 a reason's coloured parts: bright on the dark panel */
   --bg:#141414;--bg-deep:#0E0E0E;--surface:#141414;--surface-2:#282828;--surface-3:#323232;
-  --done-bg:#261E15;--path-on:#261E15;--new-ink:#FFFFFF;--path-done:#261E15;--veil:rgba(20,20,20,.5);--veil-c:20,20,20;--done-line:#FF8D23;--lip:6px;
+  --done-bg:#261E15;--path-on:#261E15;--new-ink:#FFFFFF;--path-done:#261E15;--veil:rgba(20,20,20,.5);--fld-note:#404040;--veil-c:20,20,20;--done-line:#FF8D23;--lip:6px;
   --win:#2DCC5A;--miss-sheet:#262626;--off:#1A1A1A;   /* 3.32.0 a right answer, as vivid as Brilliant's (measured: sheet #00350D, button #22B14C); a miss is neutral; not ready lies faint */
   --right:#2FEB64;--right-opt:var(--right);--right-opt-ink:var(--right);--right-lip:#1C9E42;--right-sheet:#0E4520;--right-opt-bg:#0A2914;--right-ink:#6CF294;--on-right:#FFFFFF;   /* 3.42.0 a right answer: Brilliant's green one step brighter (the owner, back from the leaf of 3.41.0, which looked dull on the phone). Same hue (137°) and saturation as 3.40's #2DCC5A, more light: brighter colours are felt as more pleasant, saturated ones as more exciting (Valdez & Mehrabian 1994), so it keeps both. White words (1.6:1 dark, 1.8:1 light, the owner's choice); the ✓ white on the deeper green (FINAL 7). --win stays for the set's dots (FINAL 4) */
   --edge:#2C2C2C;--bw-edge:2px;--edge-in:inset 0 0 0 .34px var(--edge);   /* 3.30.0 Brilliant's rule, measured on the owner's phone: the panel IS the ground and its border
@@ -186,7 +186,7 @@
   /* LIGHT: a matte light grey page, white cards, the same meanings. The flame is too light for letters on white, so text and
      thin marks use its deeper tones (--primary-ink 5.6:1, --primary for marks 3.5:1); the button keeps the bright flame. */
   --bg:#FFFFFF;--bg-deep:#E6E6E6;--surface:#FFFFFF;--surface-2:#F7F7F7;--surface-3:#EDEDED;
-  --edge:#E5E5E5;--done-bg:#F7F0E8;--path-on:#F7F0E8;--new-ink:#0E4520;--path-done:#F7F0E8;--veil:rgba(255,255,255,.5);--veil-c:255,255,255;--win:#29CC57;--miss-sheet:#EBEBEB;--off:#F5F5F5;--right:#2DE060;--right-opt:var(--right);--right-opt-ink:var(--right-lip);--right-lip:#18B348;--right-sheet:#CFF8DB;--right-opt-bg:#EFFCF3;--right-ink:#0E7C3A;   /* 3.32.0 Brilliant's, measured: sheet #D3F5DD, button #29CC57 on #15B440; not ready #F2F2F2 with #C2C2C2 */   /* 3.30.0 Brilliant's rule: white panel on the white page, a #E5E5E5 border */
+  --edge:#E5E5E5;--done-bg:#F7F0E8;--path-on:#F7F0E8;--new-ink:#0E4520;--path-done:#F7F0E8;--veil:rgba(255,255,255,.5);--fld-note:#D0D0D0;--veil-c:255,255,255;--win:#29CC57;--miss-sheet:#EBEBEB;--off:#F5F5F5;--right:#2DE060;--right-opt:var(--right);--right-opt-ink:var(--right-lip);--right-lip:#18B348;--right-sheet:#CFF8DB;--right-opt-bg:#EFFCF3;--right-ink:#0E7C3A;   /* 3.32.0 Brilliant's, measured: sheet #D3F5DD, button #29CC57 on #15B440; not ready #F2F2F2 with #C2C2C2 */   /* 3.30.0 Brilliant's rule: white panel on the white page, a #E5E5E5 border */
   --line:#E5E5E5;--outline:#8A8A8A;--ok-tint:rgba(11,148,104,.08);--field-bad:#C9584E;--bad-tint:rgba(217,45,32,.04);--line-2:#C7C7C7;--fill:rgba(20,20,20,.05);--dot-ring:rgba(20,20,20,.04);--fill-2:rgba(20,20,20,.09);--ink-skip:rgba(20,20,20,.75);
   --ink:#141414;--ink2:#4D4D4D;--ink3:#6A6A6A;--ink-deco:#A3A3A3;--ink-off:#D2D2D2;--ink-x:#A3A3A3;   /* 18.4, 8.4 and 5.4:1 on white (3.22.0: secondary was #5E5E5E, 6.5:1, one small step from tertiary; dark has 14.9 / 8.0 / 5.2) */
   --kp-pad:#EDEDED;--kp-key:#FFFFFF;--kp-lip:#CFCFCF;--kp-key2:#DCDCDC;--kp-key2-lip:#BDBDBD;--kp-blue:#141414;--kp-bkey:#2E2E2E;--kp-bkey-lip:#0A0A0A;--kp-line:rgba(255,255,255,.7);--kp-on:#FFFFFF;
@@ -1263,6 +1263,14 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .sh-b.on{background:var(--neutral);color:var(--on-neutral);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral)}   /* tapped: Continue's dark, only its colour */
 .m-actions .btn{flex:1;padding:8px 12px}
 .m-actions .btn+.btn{margin-left:12px}
+.m-actions .btn-sec{border:0;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}   /* 3.295.2 (the owner) every sheet's plain button drawn as the Quit sheet's: an option's line in --edge */
+.m-actions.qs{flex-direction:column;margin:24px -8px 0 !important}.m-actions.qs .btn{flex:none;min-height:var(--h-btn);font-size:var(--fs-in);padding:8px 24px;margin:0}.m-actions.qs .btn+.btn{margin:12px 0 0}   /* 3.295.2 (the owner) as the Quit sheet: the other choice above, the main one under it where a question's Continue is, each as long as Continue */
+.m-actions.qs .btn-sec{transition:none}.m-actions.qs .btn-sec:active{transform:none}
+.fld{position:relative;margin-top:24px}   /* 3.295.2 (the owner) a field named in its own line, top left, and its error in the line under it, in the middle, as in most apps */
+.fld-lbl{position:absolute;top:0;left:12px;padding:0 4px;background:var(--modal);color:var(--ink2);font-size:var(--fs-xs);font-weight:600;line-height:16px;letter-spacing:var(--ls-xs);-webkit-transform:translateY(-50%);transform:translateY(-50%);pointer-events:none}
+.fld .m-err{position:absolute;bottom:0;left:50%;max-width:calc(100% - 32px);padding:0 8px;background:var(--modal);line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-transform:translate(-50%,50%);transform:translate(-50%,50%)}
+.fld+.m-text{margin-top:16px;color:var(--fld-note)}   /* 3.295.3 (the owner, told it reads about 1.5 : 1) the note under the field 10 % stronger than Cancel's line: --edge a tenth of the way to --ink */
+.fld .input-wrap{border:0;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}.fld .input-wrap:focus-within{background:transparent;box-shadow:inset 0 0 0 var(--bw-opt) var(--outline-on)}   /* 3.295.3 (the owner) the field's line as Cancel's: --bw-opt in --edge */
 .m-list{max-height:230px;max-height:54vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .m-list-item{font-size:var(--fs-xs);line-height:1.5;padding:8px 0;border-top:1px solid var(--line);letter-spacing:var(--ls-xs)}
 .m-list-item:first-child{border-top:0}
@@ -6372,7 +6380,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.295.1',
+  VERSION: '3.295.3',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6691,11 +6699,11 @@ var BIO_MAX = 150, PHOTO_PX = 256, PHOTO_MAX = 60000, PHOTO_RE = /^data:image\/j
    copy here only spares a request that would be refused. A change is allowed once every 14 days (the rules again). Private for now. */
 var HANDLE_RE = /^[a-z0-9]+([._][a-z0-9]+)*$/, HANDLE_BAD = /iopet|admin|official|support|moderat|helpdesk/, HANDLE_GAP_MS = 14 * 864e5;
 function handleProblem(h) {
-  if (h.length < 3) return 'At least 3 characters.';
-  if (h.length > 20) return 'At most 20 characters.';
-  if (!/^[a-z0-9._]*$/.test(h)) return 'Only small letters (a–z), figures, dots and underscores.';
-  if (!HANDLE_RE.test(h)) return 'A dot or underscore can only stand between letters or figures.';
-  if (!/[a-z]/.test(h)) return 'Use at least one letter.';
+  if (h.length < 3) return 'At least 3 characters';                  // 3.295.2 (the owner) short: each fits in the field's line
+  if (h.length > 20) return 'At most 20 characters';
+  if (!/^[a-z0-9._]*$/.test(h)) return 'Only a–z, 0–9, dot and _';
+  if (!HANDLE_RE.test(h)) return 'Dot and _ only between letters';
+  if (!/[a-z]/.test(h)) return 'Add at least one letter';
   if (HANDLE_BAD.test(h)) return 'This ID can’t be used. Try another.';
   return '';
 }
@@ -14583,7 +14591,7 @@ function photoCut(im, cx, cy, sd) {
 ACTIONS['bio-edit'] = function () {
   showModal('<div class="m-title">Bio</div><textarea id="m-bio" class="ta" maxlength="' + BIO_MAX + '" aria-label="Bio" placeholder="A few words about you">' + esc(user.bio) + '</textarea>' +
     '<div class="m-text">Up to ' + BIO_MAX + ' characters. Only you can see it for now.</div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-primary" data-act="bio-save">Save</button></div>', 'bio-save');
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-neutral" data-act="bio-save">Save</button></div>', 'bio-save');
 };
 ACTIONS['bio-save'] = function () {
   var b = val('m-bio').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').replace(/^\s+|\s+$/g, '').slice(0, BIO_MAX);
@@ -14597,17 +14605,17 @@ ACTIONS['handle-edit'] = function () {
     '<div class="m-col"><button class="btn btn-primary" data-act="adopt" data-to="signup">Create account</button></div><button class="link block" data-act="modal-close">Cancel</button>');
   if (!a.verified) return showModal('<div class="m-emoji">✉</div><div class="m-title center">Confirm your email first</div><div class="m-text">Open the link we sent to ' + esc(a.email) + ', then choose your IOPET ID.</div>' +
     '<div class="m-actions"><button class="btn btn-primary" data-act="modal-close">OK</button></div>');
-  showModal('<div class="m-title">IOPET ID</div><div class="input-wrap"><span class="input-icon">' + li('at', 20) + '</span><input id="m-handle" type="text" maxlength="20" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="IOPET ID" placeholder="yourname" value="' + esc(u.handle) + '"></div>' +
-    '<div class="m-err" id="m-err" role="alert"></div>' +
-    '<div class="m-text">3 to 20 small letters, figures, dots or underscores. ' + (wait > 0 ? 'You can change it again on ' + fmtDate(new Date(Date.now() + wait)) + '.' : 'Once set, it can be changed every 14 days.') + ' Only you can see it for now.</div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-primary" data-act="handle-save">Save</button></div>', 'handle-save');
+  showModal('<div class="m-title">IP ID</div><div class="fld"><div class="input-wrap"><span class="input-icon">' + li('at', 20) + '</span><input id="m-handle" type="text" maxlength="20" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="IOPET ID" placeholder="yourname" value="' + esc(u.handle) + '"></div>' +
+    '<span class="fld-lbl" aria-hidden="true">IOPET ID</span><div class="m-err" id="m-err" role="alert"></div></div>' +
+    '<div class="m-text">Your own name on IOPET: a–z, 0–9, dot and _. ' + (wait > 0 ? 'Next change: ' + fmtDate(new Date(Date.now() + wait)) + '.' : 'Change it once in 14 days.') + '</div>' +   // 3.295.2 (the owner) short
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-neutral" data-act="handle-save">Save</button></div>', 'handle-save');
 };
 ACTIONS['handle-save'] = function () {
-  var u = user, a = db.auth, gen = authGen, h = val('m-handle').toLowerCase().replace(/^@+/, ''), bad = handleProblem(h), old = u.handle, uid, writes;
+  var u = user, a = db.auth, gen = authGen, h = val('m-handle').toLowerCase().replace(/^@+/, ''), bad = handleProblem(h), old = u.handle, uid, writes, again = false;
   if (!a || u.guest || !a.verified) return;
   if (h === old) return hideModal();
   if (bad) return modalErr(bad);
-  if (old && u.handleAt && Date.now() < u.handleAt + HANDLE_GAP_MS) return modalErr('You can change it again on ' + fmtDate(new Date(u.handleAt + HANDLE_GAP_MS)) + '.');
+  if (old && u.handleAt && Date.now() < u.handleAt + HANDLE_GAP_MS) return modalErr('Next change: ' + fmtDate(new Date(u.handleAt + HANDLE_GAP_MS)));
   uid = a.uid;
   writes = [
     { update: { name: fsName('handles/' + h), fields: { uid: fsS(uid) } }, updateTransforms: [{ fieldPath: 'at', setToServerValue: 'REQUEST_TIME' }], currentDocument: { exists: false } },
@@ -14615,15 +14623,27 @@ ACTIONS['handle-save'] = function () {
   ];
   if (old) writes.push({ 'delete': fsName('handles/' + old) });
   busy('Saving your IOPET ID…');
-  fsAuthed(function (tok, done) { fsWrites(tok, writes, done); }, function (st) {
+  function send() { fsAuthed(function (tok, done) { fsWrites(tok, writes, done); }, after); }
+  /* 3.295.2 a refusal once more with a fresh sign-in token: a token made before the email was confirmed still says "not confirmed"
+     to the rules for up to an hour */
+  function after(st) {
     if (st === 'stale' || gen !== authGen) { idle(); return; }
+    if (st === 'denied' && !again) { again = true; return getToken(true, function (err) { if (gen !== authGen) { idle(); return; } if (err) after('denied'); else send(); }); }
     idle();
     if (st === 'ok') { u.handle = h; u.handleAt = Date.now(); touchPrefs(); save(); hideModal(); repaint(); toast('IOPET ID saved.'); return; }
-    if (st === 'conflict') return modalErr('@' + h + ' is taken. Try another.');
-    if (st === 'offline') return modalErr(AUTH_MSG.NETWORK);
-    if (st === 'denied') return modalErr(old ? 'This ID could not be saved. An ID can be changed once every 14 days.' : 'This ID could not be saved. Try another.');
-    modalErr('Something went wrong (' + st + '). Please try again.');
-  });
+    if (st === 'conflict') return modalErr('This ID is taken. Try another.');
+    if (st === 'offline') return modalErr('No internet. Try again.');
+    if (st === 'denied') {                                       // why? one read of this account's own handleOf/: refused too means the
+      busy('Saving your IOPET ID…');                             // database has no IOPET ID rules yet (nothing to do with the name)
+      return fsAuthed(function (tok, done) { fsGetMany(tok, ['handleOf/' + uid], done); }, function (s2) {
+        idle();
+        if (gen !== authGen || s2 === 'stale') return;
+        modalErr(s2 === 'denied' ? 'IOPET IDs are not open yet.' : 'Not saved. Try another ID.');
+      });
+    }
+    modalErr('Could not save (' + st + '). Try again.');
+  }
+  send();
 };
 /* the IOPET ID goes with the account: its name is let go (handles/ deleted) and the account's handleOf/ keeps no name (h ''). Best effort,
    as the packs given to its address: with older database rules it is refused, and the account is deleted all the same. cb() always, once. */
@@ -14635,7 +14655,7 @@ function dropMyHandle(tok, uid, cb) {
 ACTIONS['edit-name'] = function () {
   showModal('<div class="m-title">Edit name</div><div class="input-wrap"><span class="input-icon">' + li('edit', 20) + '</span><input id="m-name" type="text" maxlength="40" aria-label="Full name" value="' + esc(user.name) + '"></div>' +
     '<div class="m-err" id="m-err" role="alert"></div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-primary" data-act="name-save">Save</button></div>', 'name-save');
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-neutral" data-act="name-save">Save</button></div>', 'name-save');
 };
 ACTIONS['name-save'] = function () {
   var name = val('m-name').replace(/\s+/g, ' ');
