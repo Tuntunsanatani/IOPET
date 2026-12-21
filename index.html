@@ -6339,7 +6339,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.291.1',
+  VERSION: '3.291.2',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -12010,7 +12010,7 @@ function qHintFelt(ev) {
    shakes). */
 var dLbl = null;
 function dMark() {
-  var d = dScrub, row = dRow(), el, i, p, r, st = '';
+  var d = dScrub, row = dRow(), el, i, p, r, st = '', x, y, w;
   if (row) Array.prototype.forEach.call(row.querySelectorAll('.hot'), function (h) { h.classList.remove('hot'); });
   if (!d || !row || !elPhone || !(d.k >= 0) || !(el = row.querySelector('[data-i="' + d.k + '"]')) || !(i = el.querySelector('i'))) {
     if (dLbl) dLbl.classList.remove('show'); return;
@@ -12021,8 +12021,25 @@ function dMark() {
   r = zR(i); p = zR(elPhone);
   dLbl.textContent = String(d.k + 1);
   dLbl.className = 'dot-lbl show' + st;
-  dLbl.style.left = (r.left + r.width / 2 - p.left) + 'px';
-  dLbl.style.top = (r.top - p.top - 30) + 'px';
+  x = r.left + r.width / 2 - p.left; y = r.top - p.top - 30;
+  /* 3.291.2 (the owner, 21 Dec 2026): a set's dots are the top bar, with no room over them, so there the number comes under the
+     row instead, set off 40 px to one side so the thumb does not hide it: ahead of the finger as it slides (at first, towards
+     the middle of the screen); kept 16 px inside the screen. A paper's row has room over it, so there it stays over its dot. */
+  if (y < dSafeTop() + 4) {
+    if (d.xs === undefined) { d.xs = d.x; d.sd = x > p.width / 2 ? -1 : 1; }
+    else if (Math.abs(d.x - d.xs) > 8) { d.sd = d.x > d.xs ? 1 : -1; d.xs = d.x; }   // a turn of 8 px or more, so a trembling finger does not flip it
+    w = dLbl.offsetWidth / 2 + 16;
+    x = Math.max(w, Math.min(p.width - w, x + 40 * d.sd));
+    y = r.bottom - p.top + 12;
+  }
+  dLbl.style.left = x + 'px';
+  dLbl.style.top = y + 'px';
+}
+var dSafe = -1;
+function dSafeTop() {   // the phone's own bar over the page (0 where there is none)
+  var z;
+  if (dSafe < 0 && elPhone) { z = document.createElement('div'); z.style.cssText = 'position:absolute;visibility:hidden;height:env(safe-area-inset-top)'; elPhone.appendChild(z); dSafe = z.offsetHeight || 0; elPhone.removeChild(z); }
+  return Math.max(dSafe, 0);
 }
 function dTick(d) {
   var t = Date.now(), dt = d.lt ? t - d.lt : 999, ms = dt > 160 ? 12 : dt > 80 ? 7 : dt > 40 ? 3 : 0;
