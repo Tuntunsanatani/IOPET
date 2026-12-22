@@ -1267,6 +1267,8 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .m-actions .btn+.btn{margin-left:12px}
 .m-actions .btn-sec{border:0;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}   /* 3.295.2 (the owner) every sheet's plain button drawn as the Quit sheet's: an option's line in --edge */
 .m-actions.qs{flex-direction:column;margin:24px -8px 0 !important}.m-actions.qs .btn{flex:none;min-height:var(--h-btn);font-size:var(--fs-in);padding:8px 24px;margin:0}.m-actions.qs .btn+.btn{margin:12px 0 0}   /* 3.295.2 (the owner) as the Quit sheet: the other choice above, the main one under it where a question's Continue is, each as long as Continue */
+.m-card.m-form{display:flex;flex-direction:column;min-height:min(500px,92%)}.m-form>.m-actions.qs{margin-top:auto !important;padding-top:32px}   /* 3.295.9 (the owner, 22 Dec 2026) every sheet with fields is as tall as one with three (no sheet has more), its fields under the heading and Cancel/Save at its foot, a clear gap between */
+.modal textarea.ta{border:0;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}.modal textarea.ta:focus{box-shadow:inset 0 0 0 var(--bw-opt) var(--outline-on)}   /* 3.295.9 a sheet's text box has its fields' line */
 .m-actions.qs .btn-sec{transition:none}.m-actions.qs .btn-sec:active{transform:none}
 .fld{position:relative;margin-top:24px}   /* 3.295.2 (the owner) a field named in its own line, top left, and its error in the line under it, in the middle, as in most apps */
 .fld-lbl{position:absolute;top:0;left:12px;padding:0 4px;background:var(--modal);color:var(--ink2);font-size:var(--fs-xs);font-weight:600;line-height:16px;letter-spacing:var(--ls-xs);-webkit-transform:translateY(-50%);transform:translateY(-50%);pointer-events:none}
@@ -6382,7 +6384,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.295.8',
+  VERSION: '3.295.9',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -8517,7 +8519,8 @@ var M_GRAB = '<button type="button" class="m-grab" data-act="modal-close" aria-l
 function showModal(html, enterAct) {
   html = html.replace(/<div class="m-emoji">([^<]{1,4})<\/div>/, function (m, e) { return has(EMOJI_LI, e) ? '<div class="m-emoji">' + li(EMOJI_LI[e], 40) + '</div>' : m; });   // 3.9.0 a line icon, not a picture
   modalStyleOff();
-  elModal.innerHTML = '<div class="m-card" role="dialog" aria-modal="true"' + (enterAct ? ' data-enter="' + enterAct + '"' : '') + '>' + M_GRAB + html + '</div>';
+  var form = /m-actions qs/.test(html) && /<(input|textarea)\b/.test(html);   // 3.295.9 (the owner) a sheet with fields and Cancel/Save
+  elModal.innerHTML = '<div class="m-card' + (form ? ' m-form' : '') + '" role="dialog" aria-modal="true"' + (enterAct ? ' data-enter="' + enterAct + '"' : '') + '>' + M_GRAB + html + '</div>';
   elModal.classList.add('open');
   modalOpen = true;
   lock(220);
@@ -14484,8 +14487,8 @@ ACTIONS['goal-edit'] = function () {
     '<div><label class="field-lbl" for="g-exam">EXAM NAME</label><div class="input-wrap"><input id="g-exam" type="text" maxlength="28" placeholder="e.g. ' + esc(courseGoal(courseOf(user)).exam) + '" value="' + esc(g.exam) + '"></div></div>' +
     '<div><label class="field-lbl" for="g-date">EXAM DATE</label><div class="input-wrap"><input id="g-date" type="date" placeholder="YYYY-MM-DD" min="' + todayKey() + '" value="' + esc(g.date) + '"></div></div>' +
     '<div class="m-err" id="m-err" role="alert"></div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-primary" data-act="goal-save">Save</button></div>' +
-    (user.goal.custom ? '<button class="link block" data-act="goal-auto">Use the target of my course: ' + esc(own.exam) + ', ' + fmtDate(parseDay(own.date)) + '</button>' : ''), 'goal-save');
+    (user.goal.custom ? '<button class="link block" data-act="goal-auto">Use the target of my course: ' + esc(own.exam) + ', ' + fmtDate(parseDay(own.date)) + '</button>' : '') +
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-neutral" data-act="goal-save">Save</button></div>', 'goal-save');   // 3.295.9 (the owner) as every sheet with fields
 };
 ACTIONS['goal-auto'] = function () {
   if (user.goal.custom) { user.goal.custom = false; touchPrefs(); save(); }
@@ -14659,7 +14662,7 @@ function photoCut(im, cx, cy, sd) {
 }
 ACTIONS['bio-edit'] = function () {
   showModal('<div class="m-title">Bio</div><textarea id="m-bio" class="ta" maxlength="' + BIO_MAX + '" aria-label="Bio" placeholder="A few words about you">' + esc(user.bio) + '</textarea>' +
-    '<div class="m-text">Up to ' + BIO_MAX + ' characters. Only you can see it for now.</div>' +
+    '<div class="m-text m-note">Up to ' + BIO_MAX + ' characters. Only you can see it for now.</div>' +
     '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-neutral" data-act="bio-save">Save</button></div>', 'bio-save');
 };
 ACTIONS['bio-save'] = function () {
@@ -14877,7 +14880,7 @@ ACTIONS.feedback = function () {
   showModal('<div class="m-title">Send feedback</div><div class="m-text">Found a bug or want a feature? Write it here.</div>' +
     '<textarea class="ta" id="m-fb" maxlength="1000" placeholder="Type your message" aria-label="Feedback message"></textarea>' +
     '<div class="m-err" id="m-err" role="alert"></div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-primary" data-act="feedback-send">Send</button></div>');
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-neutral" data-act="feedback-send">Send</button></div>');   // 3.295.9 (the owner) as every sheet with fields
 };
 ACTIONS['feedback-send'] = function () {
   var text = val('m-fb').slice(0, 1000), msg;

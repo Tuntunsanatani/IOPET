@@ -861,6 +861,10 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     leaves a gap round the cut); a tap shows the password and the cut goes.
   - A row (`.menu-item`) or the Achievements strip greys (`--surface-2`) under the finger every time. The tap waits
     110 ms, so the grey is seen before a new page comes, and the row stays grey while the sheet it opened is up.
+- 3.295.9 (the owner, 22 Dec 2026) every sheet with fields and Cancel/Save (`.m-form`: Edit name, IP ID, Bio, Change password,
+  Exam target, Send feedback) is one height, 500 px (92% of a short screen at most): room for three fields, and no sheet holds
+  more. Its fields stand under the heading; Cancel/Save stand at its foot (`.m-actions.qs`, Save in Continue's colours), at
+  least 32 px below them. A sheet's text box has its fields' line; the Bio note is quiet as the others.
 - Every sheet (`.modal`) rises solid (only `m-up`); behind it the page steps back blurred under `--veil`
   (blur 5.2 px, saturate .5), as behind a question's result sheet, and only that veil fades in (3.291.4).
   3.293.0 (the owner, as iOS does): the veil is never faded; its blur grows from 0 to 5.2 px with the rising sheet (`m-veil`, on
