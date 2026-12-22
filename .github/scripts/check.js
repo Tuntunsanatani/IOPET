@@ -444,10 +444,18 @@ try {
         for (const f of ['rs-400.woff2','tinos-700.woff2']) if (!fs.existsSync(path.join(ROOT, f))) e.push(f + ' must be in the repo');
         return e;
       } }
-    ,{ what: 'the Topics panels as Brilliant\'s: night #262626 inside, #3E3E3E line and lip (3.297.0, the owner: with the app\'s one ground, #1C1C1C); day white with --edge lines; no shadow', since: '3.187.0-3.191.0', status: 'FINAL, the owner, 11 Dec 2026',
+    ,{ what: 'the Topics panels as Brilliant\'s: night #1C1C1C inside, #333333 line and lip (back since 3.300.1, the owner); day white with --edge lines; no shadow', since: '3.187.0-3.191.0', status: 'FINAL, the owner, 11 Dec 2026',
       test: () => { const e = [];
-        if (!html.includes('--pn:#262626;--bar-track:#494949;--pn-line:#3E3E3E;--pn-shade:none;')) e.push('night panels must be --pn #262626, --pn-line #3E3E3E, no shadow');
+        if (!html.includes('--pn:#1C1C1C;--bar-track:#494949;--pn-line:#333333;--pn-shade:none;')) e.push('night panels must be --pn #1C1C1C, --pn-line #333333, no shadow');
         if (!html.includes('--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;')) e.push('day panels must use --edge lines and no shadow');
+        return e;
+      } }
+    ,{ what: 'a panel\'s inside is the page\'s own colour, by day and at night: its border alone shows it (row 34)', since: '3.30.0, back 3.300.1', status: 'FINAL, the owner, 22 Dec 2026',
+      test: () => { const e = [], v = (b, k) => (new RegExp('(?:^|;)' + k + ':([^;]+);').exec(b) || [])[1];
+        for (const [n, b] of [['night', root], ['day', light]]) { const g = v(b, '--bg');
+          if (!g || v(b, '--surface') !== g) e.push(n + ': --surface (every panel, option, sheet) must be --bg ' + g + ', it is ' + v(b, '--surface')); }
+        if (v(root, '--pn') !== v(root, '--bg')) e.push('night: the Topics panels (--pn) must be --bg');
+        if (v(root, '--off') !== '#222222') e.push('night: a not-ready or chosen control (--off) lies faint on the ground: #222222');
         return e;
       } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
