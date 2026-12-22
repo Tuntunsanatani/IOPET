@@ -813,7 +813,7 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   motion; a reason tapped turns Continue's dark (`--neutral`), only its colour, and 240 ms later the report is sent.
 - The You tab (3.294.0, the owner, 21 Dec 2026): the picture (or the first letter) in the ring, the name, the bio
   under it (`.prof-bio`, `--ink2`, `--fs-sm`; "Add bio" while there is none), then Achievements, Course and My goal.
-  No e-mail and no level lines on it. Every other setting is behind one gear, top right (`.prof-gear`, an `icon-btn`):
+  No e-mail and no level lines on it. Every other setting is behind one gear, top right (`.prof-gear`, an `icon-btn`, no circle since 3.296.0):
   the Settings page holds Account & backup, Notifications, Practice, Feedback, Appearance, More (Redeem a code,
   Admin, Help & Support), Data and Sign out. The picture is cut square and made 256 px JPEG on the phone; picture and
   bio are private (their owner only: this phone and the owner's own backup document) until a public profile has
@@ -1050,6 +1050,14 @@ Settings showed rays round a ring (it read as the sun, the Light look), now a si
 now a closed book with its pages (Course, Terms, the Topics tab); the Progress tab's bars were 2.4, now 2; the ticket's
 dotted line was noise at 16 px. Letters used as icons are line icons now: the stepper's − and +, the week's ▲ ▼, the
 serif italic "i" on Topics.
+
+**The menu's icons** (`mi()`, 3.296.0, the owner, 22 Dec 2026: "all one colour, black and white, a grey shade; actual icons,
+not emoji-like; no circle behind; the thickness felt, as Continue's"): the rows of You, Edit profile, Settings, Account and
+Help, the gear and Sign out. A 64 box, a 4.8 line in `--ink`, the page's colour inside, and the same shape 5 lower in one grey
+(`--mi-lip`: #A6A6A6 light, #6B6B6B dark). 40 px in a row and the gear, 32 px in Sign out; no circle behind, no other colour
+(Reset and Delete keep their red in the words). They do not press; the row greys. One drawing, one meaning: a key is the
+password, a wrench Admin, a padlock cloud security, a page the Terms, an ID card the bio, one turning arrow Reset. Drawn in
+`tools/icon-kit/settings`. Every other line icon stays `li()`.
 
 **Status marks are solid, things to tap are lines.** Passed: a green disc with a dark tick, the same mark as a right
 answer in a set and on Progress (the toothed seal was the one decorated mark). Locked: one solid lock, the same on a
