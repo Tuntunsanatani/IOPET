@@ -251,13 +251,16 @@ Every part that can be touched has these, in both looks, from tokens only:
     they finish), not chosen in advance.
 - The action orange is `#FF8D23` (3.175.0, the owner: Brilliant's brick orange, measured; before it `#FF9F0A`, the logo's flame, which keeps its own `--logo-flame`). A suggested `#FFAB00` measured ΔE 2.9 from it, which is the same
   colour to the eye, and it sits closer to the reward gold.
-- Gradients are not used, except the lamp's own flame and glow and the skeleton's passing light.
-- **One ground at night (3.297.0, the owner, on Uber's app):** the page, the bottom bar, the splash, the phone's top bar and the ground
+- Gradients are not used, except the skeleton's passing light.
+- **One ground at night (3.297.0, the owner, on Uber's app):** the page, the bottom bar, the phone's top bar and the ground (the splash too, until 3.300.0)
   beside the app on a tablet are all `#1C1C1C`, a neutral grey (no blue). What stands on it is one step lighter: a panel, a sheet, an
   option `--surface` `#262626`; the inside of a chosen or not-ready control `--off` `#303030`; edges `--edge` `#363636`; the keypad's
   panel `#262626`, its keys `#363636`. By day nothing changed: the ground is white.
-- The splash, the icon's tile, the manifest's colours and the phone's top bar while the splash shows are `#1C1C1C`, the dark
-  page's own grey, in both themes (3.297.0; `#141414` from 3.286.0, the owner: the blue-purple `#100F1C` they had before is gone; no tint anywhere).
+- **The logo and the opening are plain (3.300.0, the owner, 22 Dec 2026, on Uber's opening):** by night a black ground `#000000`, the lamp and the
+  name one grey, `#B4B4B4`; by day the opposite, a grey ground `#D9D9D9`, the lamp and the name black. No flame colour, no glow. The phone's top bar has
+  the ground's colour while the splash shows. The icon on the phone's home screen and the manifest are the night's (black, grey lamp): an installed web
+  app can give the phone only one icon and one start colour. The icon's lamp is 40 % of the tile's design box (60 % before). A changed icon gets a new
+  file name (`-b`): Chrome takes a new icon only from a new address. The tab's icon follows the phone's look.
 - Contrast: normal text ≥ 4.5 : 1, large text and icons ≥ 3 : 1, in both themes.
 
 ## 2b. Two looks, one design (3.20.0)
@@ -1623,9 +1626,11 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
 
 ### 12.27 The first minute: opening, Welcome, exam, first set (3.297.0, the owner, 22 Dec 2026)
 One page, one job; nothing on it that does not serve that job, and what the app can decide is not asked.
-- **Opening:** the lit lamp stands where the phone's start screen drew it; it gets smaller and goes to the left, and IOPET comes in from the
-  left, each letter out of a blur (10 px). Lamp and letters end exactly as tall as each other, on one line, in the middle. No line under it, no foot
-  line. The first open of the day 1.8 s in all, every other one 0.9 s; with the phone's reduce-motion it only fades in.
+- **Opening** (3.300.0, the owner; colours in §2): a small lamp, 44 px tall, as tall as Uber's name, stands in the middle; it goes to the left (700 ms from
+  750 ms) and IOPET comes in from the left, each letter out of a blur (10 px; 520 ms each, 120 ms apart, from 1150 ms). Lamp and letters end
+  exactly as tall as each other, on one line, in the middle. Calm, not in a hurry, and the same at every fresh start: 2.5 s, then it fades into the app. In the
+  installed app the phone's start screen comes first, so the lamp starts at the icon's size there and gets down to 44 px in 400 ms; by day the ground goes
+  from black to grey meanwhile. With the phone's reduce-motion lamp and name only fade in (1 s).
 - **Welcome** (`SCREENS.hi`): a picture; "Welcome to" and the brand in one line, the lamp and the letters as tall as the words' capitals; the brand
   stands there once. **Start is a Continue**: `.sm-dock` and `.btn-neutral`, 48 px high, 16 px from the sides, 20 px over the bottom. Every button that
   carries a page on stands there. The quiet way ("I have an account", words only) is over it, never under it.
