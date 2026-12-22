@@ -721,7 +721,7 @@ const server = http.createServer((req, res) => {
         const at = () => page.evaluate(() => window.__iopetProf.pf()), near = (a, b) => Math.abs(a - b) < 1, no = (m, v) => { throw new Error(m + ': ' + JSON.stringify(v)); };
         await page.locator('.pf-add').waitFor({ state: 'visible', timeout: 4000 }); await geo('the You tab, no cover');
         await click('.pf-add'); const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=cover-pick]').click()]);
-        await fc.setFiles(path.join(ROOT, 'icon-512.png')); await page.locator('.pf-img').first().waitFor({ state: 'attached', timeout: 6000 }); await page.waitForTimeout(700);
+        await fc.setFiles(path.join(ROOT, 'icon-512-b.png')); await page.locator('.pf-img').first().waitFor({ state: 'attached', timeout: 6000 }); await page.waitForTimeout(700);
         const g = await page.evaluate(() => { const b = q => document.querySelector(q).getBoundingClientRect(), d = b('.pf-dp'), p = b('.pf-paper'); return { w: d.width, mid: d.top + d.height / 2 - p.top, line: p.top, gear: b('.prof-gear').top, sent: JSON.stringify(window.__iopetProf.user()).includes('cover') }; });
         if (g.w !== 136 || Math.abs(g.mid) > 1) no("the picture is not 136 px with the cover's line through its middle", g);
         if (g.line !== 152 || g.gear !== 12) no('the cover is not 152 px high with the gear 12 px from the top', g);
@@ -747,7 +747,7 @@ const server = http.createServer((req, res) => {
       && await step('3.295.0 a picture is moved and zoomed before it is kept (Edit profile)', async () => {
         await click('[data-act=go][data-to=profile-edit]'); await click('.pe-pic');
         const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=photo-pick]').click()]);
-        await fc.setFiles(path.join(ROOT, 'icon-512.png')); await page.waitForTimeout(1500);
+        await fc.setFiles(path.join(ROOT, 'icon-512-b.png')); await page.waitForTimeout(1500);
         if ((await page.evaluate(() => window.__iopetProf.screen())) !== 'photo-crop') throw new Error('a chosen picture did not open the crop page');
         await geo('the crop page');
         const bb = await page.locator('#crop-box').boundingBox();
@@ -971,6 +971,20 @@ const server = http.createServer((req, res) => {
     await page.locator('.screen[data-screen=practice]').waitFor({ state: 'visible', timeout: 8000 }); await page.waitForTimeout(700);   // (a new page takes no tap for a moment)
     await page.locator('[data-act=quit]').first().click({ timeout: 8000 }); await page.waitForTimeout(900);
     await page.locator('.screen[data-screen=home]').waitFor({ state: 'visible', timeout: 4000 });
+  }
+  /* 3.300.0 (the owner) the opening is plain: night black with a grey lamp and name, day grey with black ones; lamp and letters one height, on one line */
+  for (const [scheme, ground, ink] of [['dark', 'rgb(0, 0, 0)', 'rgb(180, 180, 180)'], ['light', 'rgb(217, 217, 217)', 'rgb(0, 0, 0)']]) for (const w of [320, 412]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 800 }, serviceWorkers: 'block', colorScheme: scheme }), page = await ctx.newPage(), label = 'the opening is plain: ' + scheme + ', ' + w + ' px';
+    try {
+      await page.goto(base + 'index.html'); await page.locator('.splash .sp-word').waitFor({ state: 'attached', timeout: 5000 });
+      const m = await page.evaluate(() => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = 2400; });
+        const box = q => { const r = [...document.querySelectorAll(q)].map(e => e.getBoundingClientRect()); return [Math.min(...r.map(x => x.left)), Math.min(...r.map(x => x.top)), Math.max(...r.map(x => x.right)), Math.max(...r.map(x => x.bottom))]; };
+        const l = box('.sp-tile path'), t = box('.sp-l path'), fill = [...new Set([...document.querySelectorAll('.splash path')].map(e => getComputedStyle(e).fill))].join('|');
+        return { g: getComputedStyle(document.querySelector('.splash')).backgroundColor, fill, line: Math.abs(l[1] - t[1]) < .6 && Math.abs(l[3] - t[3]) < .6, mid: Math.abs(l[0] + t[2] - innerWidth) < 1.5, grad: document.querySelectorAll('.splash linearGradient,.splash radialGradient').length }; });
+      if (m.g !== ground || m.fill !== ink || !m.line || !m.mid || m.grad) throw new Error(JSON.stringify(m));
+      ok(label);
+    } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
+    await ctx.close();
   }
   for (const reduce of [false, true]) for (const [cname, path3] of COURSES) {
     const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, serviceWorkers: 'block', reducedMotion: reduce ? 'reduce' : 'no-preference' });
