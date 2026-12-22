@@ -721,9 +721,9 @@ const server = http.createServer((req, res) => {
         const at = () => page.evaluate(() => window.__iopetProf.pf()), near = (a, b) => Math.abs(a - b) < 1, no = (m, v) => { throw new Error(m + ': ' + JSON.stringify(v)); };
         await page.locator('.pf-add').waitFor({ state: 'visible', timeout: 4000 }); await geo('the You tab, no cover');
         await click('.pf-add'); const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=cover-pick]').click()]);
-        await fc.setFiles(path.join(ROOT, 'icon-512.png')); await page.locator('.crop-box.cov').waitFor({ timeout: 6000 }); await page.waitForTimeout(700); await geo('the crop page of the cover');
+        await fc.setFiles(path.join(ROOT, 'icon-512-b.png')); await page.locator('.crop-box.cov').waitFor({ timeout: 6000 }); await page.waitForTimeout(700); await geo('the crop page of the cover');
         const cw = await page.evaluate(() => { const b = q => document.querySelector(q).getBoundingClientRect(), x = b('#crop-box'), z = b('.crop-zoom'), n = b('.crop-band'); return { shape: x.width / x.height - innerWidth / innerHeight, zoom: z.top - x.bottom, foot: b('.crop-page .sm-dock .btn').top - z.bottom, band: n.height / x.height * innerHeight * 1.06 }; });
-        if (Math.abs(cw.shape) > 0.01 || cw.zoom < 8 || cw.foot < 0 || Math.abs(cw.band - 152) > 2) no("3.300.0 the cover's window is not the phone's shape with the 152 px band in it", cw);
+        if (Math.abs(cw.shape) > 0.01 || cw.zoom < 8 || cw.foot < 0 || Math.abs(cw.band - 152) > 2) no("3.301.0 the cover's window is not the phone's shape with the 152 px band in it", cw);
         await page.evaluate(() => { const r = document.querySelector('#crop-z'); r.value = '400'; r.dispatchEvent(new Event('input', { bubbles: true })); });
         const z1 = await page.evaluate(() => window.__iopetProf.crop().z); await click('[data-act=crop-use]', 1000); await page.locator('.pf-img').first().waitFor({ state: 'attached', timeout: 6000 }); await page.waitForTimeout(500);
         const g = await page.evaluate(() => { const b = q => document.querySelector(q).getBoundingClientRect(), d = b('.pf-dp'), p = b('.pf-paper'); return { w: d.width, mid: d.top + d.height / 2 - p.top, line: p.top, gear: b('.prof-gear').top, sent: JSON.stringify(window.__iopetProf.user()).includes('cover') }; });
@@ -739,7 +739,7 @@ const server = http.createServer((req, res) => {
         await page.goBack(); await page.waitForTimeout(900); s = await at(); if (!s || s.y !== 0 || (await page.evaluate(() => window.__iopetProf.screen())) !== 'profile') no("the phone's Back did not shut the cover", s);
         const pull = async (a, b, mid) => { await page.mouse.move(195, a); await page.mouse.down(); for (let i = 1; i <= 10; i++) { await page.mouse.move(195, a + (b - a) * i / 10); await page.waitForTimeout(16); } if (mid) await mid(); await page.mouse.up(); await page.waitForTimeout(900); };
         await pull(400, 660, async () => { const v = await at(); if (v.u !== 1 || v.y < 100) no('pulled by the thumb, the sheet does not follow or does not blur alike', v);
-          const f = await page.evaluate(() => ['.pf-in', '.pf-face', '.pf-shape', '.pf-dp', '.pf-other'].map(q => { const c = getComputedStyle(document.querySelector(q)); return /blur/.test(c.filter) + ' ' + c.opacity; }).join()); if (f !== 'true 1,true 1,false 1,false 1,false 1') no('3.300.0 the sheet: what lies on it blurs, its edge and the half round never do, and nothing is see-through', f); });
+          const f = await page.evaluate(() => ['.pf-in', '.pf-face', '.pf-shape', '.pf-dp', '.pf-other'].map(q => { const c = getComputedStyle(document.querySelector(q)); return /blur/.test(c.filter) + ' ' + c.opacity; }).join()); if (f !== 'true 1,true 1,false 1,false 1,false 1') no('3.301.0 the sheet: what lies on it blurs, its edge and the half round never do, and nothing is see-through', f); });
         s = await at(); if (!near(s.y, s.full)) no('let go low, the cover did not open', s);
         await pull(600, 300); s = await at(); if (s.y !== 0) no('pulled up, the sheet did not come back', s);
         await page.setViewportSize({ width: 320, height: 640 }); await page.waitForTimeout(400); await pull(480, 200); s = await at();
@@ -747,8 +747,8 @@ const server = http.createServer((req, res) => {
         await pull(200, 480); const t = await at(); await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(400);
         if (s.y !== s.min || end < 20) no('on a short phone the last row cannot be reached', [s, end]); if (t.y !== 0) no('scrolled back to its top, the sheet did not stop there', t);
         await click('[data-act=go][data-to=profile-edit]'); await click('.menu-item[data-act=cover-ask]'); await click('[data-act=cover-move]', 1000);
-        const z2 = await page.evaluate(() => { const C = window.__iopetProf.crop(); return C && C.cover ? C.z : 0; }); if (Math.abs(z2 - z1) > 0.01) no('3.300.0 Move and zoom did not open the cover where it was cut', [z1, z2]); await click('[data-act=back]');
-        for (const [n, t] of [['Tuntun', 1], ['Alexandersingh', 1], ['\u091f\u0941\u0928\u091f\u0941\u0928', 0]]) {   // 3.300.0 the DP name
+        const z2 = await page.evaluate(() => { const C = window.__iopetProf.crop(); return C && C.cover ? C.z : 0; }); if (Math.abs(z2 - z1) > 0.01) no('3.301.0 Move and zoom did not open the cover where it was cut', [z1, z2]); await click('[data-act=back]');
+        for (const [n, t] of [['Tuntun', 1], ['Alexandersingh', 1], ['\u091f\u0941\u0928\u091f\u0941\u0928', 0]]) {   // 3.301.0 the DP name
           await click('.menu-item[data-act=dpn-edit]'); await page.fill('#m-dpn', n); await click('[data-act=dpn-save]'); await click('[data-act=back]');
           const v = await page.evaluate(() => { const x = document.querySelector('.dpn text'); return x ? { t: x.textContent, w: x.getComputedTextLength(), curve: x.getElementsByTagName('textPath').length } : null; });
           if (!v || v.t !== n || v.w > 105 || v.curve !== t) no('the DP name is not on the picture as it should be', [n, v]);
@@ -761,7 +761,7 @@ const server = http.createServer((req, res) => {
       && await step('3.295.0 a picture is moved and zoomed before it is kept (Edit profile)', async () => {
         await click('[data-act=go][data-to=profile-edit]'); await click('.pe-pic');
         const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=photo-pick]').click()]);
-        await fc.setFiles(path.join(ROOT, 'icon-512.png')); await page.waitForTimeout(1500);
+        await fc.setFiles(path.join(ROOT, 'icon-512-b.png')); await page.waitForTimeout(1500);
         if ((await page.evaluate(() => window.__iopetProf.screen())) !== 'photo-crop') throw new Error('a chosen picture did not open the crop page');
         await geo('the crop page');
         const bb = await page.locator('#crop-box').boundingBox();
@@ -985,6 +985,20 @@ const server = http.createServer((req, res) => {
     await page.locator('.screen[data-screen=practice]').waitFor({ state: 'visible', timeout: 8000 }); await page.waitForTimeout(700);   // (a new page takes no tap for a moment)
     await page.locator('[data-act=quit]').first().click({ timeout: 8000 }); await page.waitForTimeout(900);
     await page.locator('.screen[data-screen=home]').waitFor({ state: 'visible', timeout: 4000 });
+  }
+  /* 3.300.0 (the owner) the opening is plain: night black with a grey lamp and name, day grey with black ones; lamp and letters one height, on one line */
+  for (const [scheme, ground, ink] of [['dark', 'rgb(0, 0, 0)', 'rgb(180, 180, 180)'], ['light', 'rgb(217, 217, 217)', 'rgb(0, 0, 0)']]) for (const w of [320, 412]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 800 }, serviceWorkers: 'block', colorScheme: scheme }), page = await ctx.newPage(), label = 'the opening is plain: ' + scheme + ', ' + w + ' px';
+    try {
+      await page.goto(base + 'index.html'); await page.locator('.splash .sp-word').waitFor({ state: 'attached', timeout: 5000 });
+      const m = await page.evaluate(() => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = 2400; });
+        const box = q => { const r = [...document.querySelectorAll(q)].map(e => e.getBoundingClientRect()); return [Math.min(...r.map(x => x.left)), Math.min(...r.map(x => x.top)), Math.max(...r.map(x => x.right)), Math.max(...r.map(x => x.bottom))]; };
+        const l = box('.sp-tile path'), t = box('.sp-l path'), fill = [...new Set([...document.querySelectorAll('.splash path')].map(e => getComputedStyle(e).fill))].join('|');
+        return { g: getComputedStyle(document.querySelector('.splash')).backgroundColor, fill, line: Math.abs(l[1] - t[1]) < .6 && Math.abs(l[3] - t[3]) < .6, mid: Math.abs(l[0] + t[2] - innerWidth) < 1.5, grad: document.querySelectorAll('.splash linearGradient,.splash radialGradient').length }; });
+      if (m.g !== ground || m.fill !== ink || !m.line || !m.mid || m.grad) throw new Error(JSON.stringify(m));
+      ok(label);
+    } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
+    await ctx.close();
   }
   for (const reduce of [false, true]) for (const [cname, path3] of COURSES) {
     const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, serviceWorkers: 'block', reducedMotion: reduce ? 'reduce' : 'no-preference' });
