@@ -564,8 +564,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
 | fade (`--t-fade`) | 200 ms | standard (`--ease-std`, `cubic-bezier(.4,0,.2,1)`) | a thing appears or goes in place: the dim behind a sheet, a message |
 | pop (`--t-pop`, `--ease-pop`) | 250 ms | spring k 400, c 28, m 0.8: 1.9 % overshoot | a tapped chip or field (out 3 % and back); a quiz option and the right answer no longer (3.56.0, colours only) |
 | sheet (`--t-sheet`, `--ease-sheet`) | 280 ms | spring k 400, c 35.8, m 0.8: critically damped, no bounce | sheets (from 100 % below), the brand above the sign-in sheet, the progress bar |
-| screen (`scr`) | 200 ms | swift (`--ease-swift`, `cubic-bezier(.25,1,.5,1)`) | a new screen comes in: from 35 % and 6 px below (never from 0, so a throttled WebView still shows it) |
-| tab switch (`--t-out`, `--t-in`) | 120 ms out, then 150 ms in | out `linear` (`--ease-leave`), in swift | the four tabs of the bottom bar (below) |
+| page change (`pageOut()`; `--t-out`, `--t-in`) | 200 ms in all | the page left: 120 ms `linear` (`--ease-leave`); the new one: 160 ms swift, from 40 ms on | every page to every page, the four tabs too (below) |
 | look change | 200 ms | `linear` | light ↔ dark on a screen that is showing: the whole page dissolves (see §2b) |
 | celebrate | 600–1000 ms, once | | reward moments, count-up numbers; they never block the next tap |
 
@@ -573,23 +572,21 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
   the compositor plays them and no script runs per frame; an old browser keeps the cubic fallbacks in `:root`. The
   owner's first spring (320 / 22 / 0.8) overshoots 5 % and needs 300 ms to settle (at 250 ms it is still 4 % off, a
   visible jump), so small things use the tuned pop and sheets never bounce (5 % of a sheet is ~19 px).
-- 3.17.0 **tab switch** (the owner's timeline), native View Transitions (`tabTo()`):
-  - Only the page moves. The bottom bar is never redrawn (only its classes change) and shows the new tab at the tap; the
-    ground, the bar, the top edge's fade and a message that is showing stay exactly as they are, live, in every frame.
-  - The old page leaves in 120 ms (fades out, sinks 10 px); then the new page comes in 150 ms (fades in, rises 10 px into
-    place). Transform and opacity only, on the compositor.
-  - No frame is empty or half-drawn: the browser shows a still picture of the old page while the new one is built, so a
-    slow phone waits on the old page (measured: the move starts 32–60 ms after the tap; 83–130 ms on a 6× slower CPU).
-  - Why the leaving page is `linear`: on the swift curve it is 84 % gone in 50 ms and the screen stands empty for ~80 ms
-    (five frames) before the next page, a blink. Linear keeps that gap to one frame and still answers in the first frame.
+- 3.296.0 **page change** (the owner, 22 Dec 2026: "nothing may move from its place", no wait after the tap, as smooth as
+  iOS; in place of the 6 px rise of a screen and the 10 px sink and rise of a tab, 3.17.0):
+  - One fade for every page and tab, in every course. The page left fades out where it lies; the new one, already whole in
+    its place under it, fades in with it. Nothing slides, no blur (a blur of a whole page stutters on cheap phones).
+  - The two overlap, so no frame is empty, and the page left is always well on its way out before the new one is strong, so
+    two pages' words are never both loud.
+  - It starts at the tap: a row (`.menu-item`, the Achievements strip) opens its page or sheet at once (it waited 110 ms,
+    3.295.8). Its grey is still seen: on the page that fades out, or under the sheet.
+  - Opacity of two layers only, on the compositor. The page left keeps its scroll and its size, takes no taps, and is gone at
+    the end. It needs no View Transitions, so old phones get the same.
+  - The bottom bar stays as it is between two tabs; it fades (`--t-fade`) when it comes or goes. The mark at the top left
+    carries over as before (§12.18). One question to the next keeps its own way (3.160.0).
   - Each tab keeps its place (per profile): coming back to Topics opens it where it was left; a second tap on the tab goes
     to the top. Taps wait 300 ms, as on every screen.
-  - Without View Transitions (older phones) the new page comes in like any screen (`scr`); with "Reduce animations" or the
-    phone's reduce-motion it just appears.
-  - On a tablet or a computer the phone had round corners until 3.58.0 (`--phone-r`, now 0: a tablet shows the page's own
-    column, §12.24).
-  - Tested frame by frame (20 frames per switch, both looks, phone and frame): the bar identical in every frame; the
-    first frame is the old page and the last the new one; between them only the page colour; no other colour anywhere.
+  - With "Reduce animations" or the phone's reduce-motion the page just changes.
 - Anything that answers a touch is done in 300 ms or less.
 - Only `transform` and `opacity` animate, except colour transitions on one element.
 - One thing shakes, asked for by the owner: a sign-in field that turns wrong is nudged 4 px once (3.19.0). A wrong quiz
@@ -859,8 +856,8 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     Update in Continue's colours).
   - The password eye (`eyeSvg()`, sign-in and sheets): while the password is hidden, the eye has a cut across it (a mask
     leaves a gap round the cut); a tap shows the password and the cut goes.
-  - A row (`.menu-item`) or the Achievements strip greys (`--surface-2`) under the finger every time. The tap waits
-    110 ms, so the grey is seen before a new page comes, and the row stays grey while the sheet it opened is up.
+  - A row (`.menu-item`) or the Achievements strip greys (`--surface-2`) under the finger every time. The tap works
+    at once (3.296.0, §7; it waited 110 ms): the grey is seen on the page that fades out, and stays while the sheet it opened is up.
 - 3.295.9 (the owner, 22 Dec 2026) every sheet with fields and Cancel/Save (`.m-form`: Edit name, IP ID, Bio, Change password,
   Exam target, Send feedback) is one height, 500 px (92% of a short screen at most): room for three fields, and no sheet holds
   more. Its fields stand under the heading; Cancel/Save stand at its foot (`.m-actions.qs`, Save in Continue's colours), at

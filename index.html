@@ -170,10 +170,8 @@
   /* 3.32.0 THE ANSWER'S TIMELINE, measured on Brilliant's recordings (DESIGN.md §12.15): what changes when, after Check */
   --q-ans:60ms;--q-ready:30ms;--q-flat:0ms;--t-rise:100ms;--q-dim:80ms;--q-mark:60ms;--q-sheet:60ms;--q-title:200ms;--q-show:240ms;--q-xp:1000ms;--q-go:340ms;   /* 3.261.0 (the owner, 14 Dec 2026) the XP, its coin and its count come on their own, once the right answer's sound (heard to ~900 ms on a phone) and its tick are over: --q-xp 1000 ms. 3.43.0 the right answer's beats follow its sound (the owner): the first soft pulse heard at ~60 ms (green, ✓, the sheet), the second at 200 ("Correct!"), E5 at 270 (the XP), the top note, its chord and the third pulse at 340 (Continue; the sparks until 3.56.0); a phone plays a sound about 60 ms late, so the eye and the ear meet */
   --t-xp:300ms;--ease-win:cubic-bezier(.34,1.7,.5,1);--q-step:40ms;--t-blink:1060ms;--t-dot:460ms;--t-dot-in:90ms;--ease-dot:cubic-bezier(.2,1.55,.36,1);   /* 3.33.0 a game's places light one after another; the caret blinks */
-  /* 3.17.0 page switches (the owner's timeline): the page leaves in 120 ms, then the next one comes in 150 ms. What comes in
-     settles on the swift deceleration; what leaves goes evenly: on the swift curve it would be 84 % gone in 50 ms, and the
-     screen would stand empty for ~80 ms (five frames) before the next page — a blink. Evenly, the gap is one frame. */
-  --ease-swift:cubic-bezier(.25,1,.5,1);--t-press-dn:90ms;--t-spin:800ms;--ease-leave:linear;--t-out:120ms;--t-in:150ms;
+  /* what leaves goes evenly (--ease-leave), so it answers in its first frame and never jumps */
+  --ease-swift:cubic-bezier(.25,1,.5,1);--t-press-dn:90ms;--t-spin:800ms;--ease-leave:linear;--t-out:120ms;--t-in:160ms;
   --phone-r:0px;                   /* the phone's corners: none (3.58.0: a tablet has no phone frame any more; it was 40px) */
   --font-display:'IOPET Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;
   --font-body:'IOPET Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;--font-doc:'IOPET Slab','Roboto Slab',Georgia,serif;
@@ -262,27 +260,21 @@ sub,sup{font-size:.72em;line-height:0}
   .phone.wide .qz .q-result.open .qr-go{margin-top:24px !important}
   .phone.wide .qz.why>.q-body{justify-self:start;max-width:420px}   /* the question stays whole beside the reason */
 }
-#screens,.screen{position:absolute;top:0;right:0;bottom:0;left:0}
-.screen{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none;animation:scr var(--t-fade) var(--ease-swift)}
+#screens,.scr-out,.screen{position:absolute;top:0;right:0;bottom:0;left:0}
+.screen{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
-/* one light fade per screen; never starts invisible, so a throttled WebView still shows content */
-@keyframes scr{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* 3.296.0 ONE PAGE TO THE NEXT (the owner, 22 Dec 2026: nothing may shift, no wait, as smooth as iOS). Every page, a tab's too,
+   changes the same way, in 200 ms: the page left fades out where it lies (120 ms, evenly), and the new one, already whole in
+   its place under it, fades in with it (160 ms, from 40 ms on). So two pages' words are never both strong, and no frame is
+   empty. Opacity of two layers only, on the compositor: nothing slides, nothing is drawn again (pageOut). The bottom bar
+   fades when it comes or goes, and stays as it is between two tabs. */
+.scr-out{z-index:39;overflow:hidden;pointer-events:none;will-change:opacity;animation:scr-out var(--t-out) var(--ease-leave) both}
+.scr-in{z-index:0;will-change:opacity;animation:scr-in var(--t-in) var(--ease-swift) calc(var(--t-fade) - var(--t-in)) both}
+@keyframes scr-out{to{opacity:0}}
+@keyframes scr-in{from{opacity:0}}
 .screen.qn{animation:none}.screen.qn .qz>:not(.q-header){animation:qn-o var(--t-q-in-o) var(--ease-std) both}.screen.qn .qz>.q-body,.screen.qn .qz>.opts,.screen.qn .qz>.gm{animation:qn-o var(--t-q-in-o) var(--ease-std) both,qn-x var(--t-q-in) var(--ease-std) both}.qz.qn-out>:not(.q-header){opacity:0;transition:opacity var(--t-q-out) var(--ease-std),transform var(--t-q-out) var(--ease-q-out)}.qz.qn-out>.q-body,.qz.qn-out>.opts,.qz.qn-out>.gm{transform:translateX(var(--q-out-x))}@keyframes qn-o{from{opacity:0}}@keyframes qn-x{from{transform:translateX(var(--q-in-x))}}   /* 3.160.0 (the owner, on Brilliant's) one question to the next: a calm fade out and in, in place; the X and the dots stay */
-/* 3.17.0 TAB SWITCH (the owner's timeline; see tabTo). Native View Transitions: the browser keeps a still picture of the old
-   page, the new one is built behind it, so no frame is ever empty or half-drawn. Only the page moves: it leaves (120 ms,
-   fading, 10 px down), then the next one comes (150 ms, fading in and rising 10 px into place). Everything else is shown
-   live and does not move: the ground (root), the bottom bar, the top edge's fade and a message that is showing; each has a
-   name only so that it stays above the page, as it always is. Transform and opacity only, on the compositor. */
-.vt-tab #screens>.screen{view-transition-name:page}
-.vt-tab #nav{view-transition-name:nav}
-.vt-tab #toast{view-transition-name:toast}
-.vt-tab .phone::after{view-transition-name:edge}
 ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}
 ::view-transition-old(*){opacity:0}                 /* no still copy of what does not move: only the live one shows */
-::view-transition-old(page){opacity:1;animation:vt-out var(--t-out) var(--ease-leave) both}
-::view-transition-new(page){animation:vt-in var(--t-in) var(--ease-swift) var(--t-out) both}
-@keyframes vt-out{to{opacity:0;transform:translateY(10px)}}
-@keyframes vt-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* 3.20.0 THE LOOK CHANGES (light ↔ dark; themeSet, themeFade). Some parts fade their own colours (a field's border in
    180 ms, a button in 220 ms) while the rest change at once, so for a moment the screen showed two looks. While the
    look is set nothing fades by itself (.th-swap), so every part has its new colour in the same frame. When the student
@@ -292,15 +284,8 @@ sub,sup{font-size:.72em;line-height:0}
 .vt-theme::view-transition-old(root){opacity:1}
 .vt-theme::view-transition-new(root){animation:th-in var(--t-fade) linear both}
 @keyframes th-in{from{opacity:0}}
-/* the browser draws these pictures above the page, without the phone's own clip: they are clipped to its shape here (on a
-   tablet or a computer the phone had round corners until 3.58.0, --phone-r now 0; the bar keeps the 28px fade it has above itself) */
-::view-transition-group(page){clip-path:inset(0 round var(--phone-r))}
-::view-transition-group(nav){clip-path:inset(-28px 0 0 round 0 0 var(--phone-r) var(--phone-r))}
 @keyframes spin{to{transform:rotate(360deg)}}
-.screen.quiet{animation:none}
-.calm .screen{animation:none}
 .calm *{transition:none !important}
-@media (prefers-reduced-motion:reduce){.screen{animation:none}}
 
 /* ── LOGO: the diya is two drawn shapes (bowl, flame), the name is an outline — no font, nothing to download ── */
 .lg{position:relative;display:block;flex:none}
@@ -1223,8 +1208,9 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .btn.btn-primary[disabled]:active{box-shadow:none}
 
 /* ── BOTTOM NAV (CHANGE #6: solid background, no backdrop-filter) ── */
-.bottom-nav{position:absolute;left:0;right:0;bottom:0;display:none;z-index:40;pointer-events:none}
-.bottom-nav.show{display:block}
+.bottom-nav{position:absolute;left:0;right:0;bottom:0;visibility:hidden;opacity:0;z-index:40;pointer-events:none;transition:opacity var(--t-fade) var(--ease-leave),visibility var(--t-fade) var(--ease-leave)}
+.bottom-nav.show{visibility:visible;opacity:1}   /* 3.296.0 it comes and goes with the page, evenly */
+@media (prefers-reduced-motion:reduce){.bottom-nav{transition:none}}
 /* 3.9.1 the bar sits on the bottom edge, full width. No hard line on top: what scrolls under it fades into the bar over 28px —
    soft, yet the bar still reads as its own strip. A fade, not a blur: a blur behind the bar would make cheap phones stutter while scrolling. */
 .bottom-nav:before{content:'';position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(var(--nav-0),var(--nav));pointer-events:none}
@@ -6384,7 +6370,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.295.10',
+  VERSION: '3.296.0',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -7279,7 +7265,7 @@ function themeSet(root, th) {
 function themeFade(fn) {
   var root = document.documentElement, vt, end = function () { root.classList.remove('vt-theme'); };
   if (!document.startViewTransition || calmMotion() || document.hidden) { fn(); return; }
-  vtSeq++; root.classList.remove('vt-tab');                          // (a tab switch still under way gives way)
+  outStop();                                                         // (a page still fading out gives way)
   root.classList.add('vt-theme');
   try { vt = document.startViewTransition(fn); } catch (e) { end(); fn(); return; }
   vt.finished.then(end, end);
@@ -8238,12 +8224,33 @@ function guard() {
   return top();
 }
 
+/* 3.296.0 (the owner) A PAGE CHANGES: the page left stays where it is, untouched (its own container, so it keeps its scroll and
+   nothing of it is found by a search in elScreens), over the new one, and fades out (.scr-out) as the new one fades in (.scr-in). It takes no taps, keeps its
+   height if the keyboard goes, and is gone at the end. With Reduce animations or the phone's reduce-motion the page just changes. */
+var outEl = null, outT = 0;
+function outStop() {
+  clearTimeout(outT);
+  if (outEl && outEl.parentNode) outEl.parentNode.removeChild(outEl);
+  outEl = null; if (elScreens) elScreens.classList.remove('scr-in');
+}
+function pageOut() {
+  var o = elScreens, n, a = document.activeElement, h = o.offsetHeight;
+  n = document.createElement('div'); n.id = 'screens'; n.className = 'scr-in';
+  o.removeAttribute('id'); o.setAttribute('aria-hidden', 'true');
+  o.style.height = h + 'px'; o.style.bottom = 'auto';
+  o.parentNode.insertBefore(n, o);                  // before the old one: an id is always found in the new page first
+  elScreens = n; outEl = o; o.className = 'scr-out';
+  if (a && a.blur && o.contains(a)) a.blur();
+  n.addEventListener('animationend', function (ev) { if (ev.target === n && outEl === o) outStop(); });
+  outT = setTimeout(function () { if (outEl === o) outStop(); }, 1000);   // (should the phone never say that it ended)
+}
+
 /* CHANGE #5: one screen in the DOM at a time. The old screen is replaced in the same
    tick, so screens can never stack up, however fast the user taps. */
 function paint(quiet) {
   var nav = quiet ? null : navCapture();            // 3.36.0 the mark at the top left, carried over to the next screen (§12.18)
   navStop();                                        // 3.35.0 (a morph still going ends with any new drawing)
-  var keep = quiet ? curScroll() : 0, was = stack.length ? top() : null, e, html, sc, old = elScreens.firstChild, off, offMs = 0;
+  var keep = quiet ? curScroll() : 0, was = stack.length ? top() : null, e, html, sc, old = elScreens.firstChild, off, offMs = 0, wide;
   refreshDue = false;                               // this paint shows everything as it is now
   calmClass();
   stopTimer();
@@ -8262,11 +8269,16 @@ function paint(quiet) {
            '<div class="empty-d">Nothing is lost. Go back to the start and try again.</div></div>' +
            '<div class="sm-dock"><button type="button" class="btn btn-neutral" data-act="recover">Go to start</button></div></div>';   // 3.295.4 (the owner) where and as a question's Continue
   }
-  elScreens.innerHTML = '<div class="screen' + (quiet ? ' quiet' : '') + (off ? ' still' : '') + '" data-screen="' + e.s + '">' + html + '</div>';
+  if (!quiet) {
+    outStop();
+    if (old && !off && !qTurnIn && !motionOff() && !(user && user.settings.calm) && !document.hidden) pageOut();   // (one question to the next has its own way)
+  }
+  elScreens.innerHTML = '<div class="screen' + (off ? ' still' : '') + '" data-screen="' + e.s + '">' + html + '</div>';
   sc = elScreens.firstChild;
   if (qTurnIn) { qTurnIn = false; if (e.s === 'practice' && !motionOff() && !(user && user.settings.calm)) sc.classList.add('qn'); }   // 3.161.0 never with Reduce animations or the phone's reduce-motion   // 3.160.0 the next question fades in, nothing moves
   if (elPhone) elPhone.classList.toggle('bar-top', !!sc.querySelector('.subj-row'));   // 3.131.0 the subject bar is pinned at the top: no fade over it
-  if (elPhone) elPhone.classList.toggle('wide', !!sc.querySelector('.page.qz') && wideNow());   // 3.58.0 a lying tablet: a set or a paper across the screen
+  wide = !!sc.querySelector('.page.qz') && wideNow();
+  if (elPhone && elPhone.classList.contains('wide') !== wide) { outStop(); elPhone.classList.toggle('wide', wide); }   // 3.58.0 a lying tablet: a set or a paper across the screen
   hiNums(sc);
   if (AWAKE && (!sc.querySelector('.gm-pad') || !user || !user.settings.sound)) padAwake(false);   // 3.277.0 the keypad gone: its sound sleeps
   qFit(sc);
@@ -8274,7 +8286,7 @@ function paint(quiet) {
   paintNav(e.s);
   if (!quiet) lock(Math.max(e.s === 'practice' ? CONFIG.Q_LOCK_MS : CONFIG.NAV_LOCK_MS, offMs));   // (3.9.5 after the splash: until its light has opened onto the screen)
   if (AFTER[e.s]) { try { AFTER[e.s](sc); } catch (err2) { if (window.console) console.error(err2); } }
-  if (nav) navMorph(nav);
+  if (nav) { navMorph(nav); if (navEl && outEl) nav.el.style.visibility = 'hidden'; }   // (the mark is carried over: not a second one in the page that fades)
   if (upd && upd.ready && TABS[e.s]) setTimeout(function () { updSoon(true); }, 0);   // 3.33.4 a new version waiting: opening a tab is a quiet moment
 }
 /* 3.264.15 (the owner: "17वाँ" — the number looked bigger than the Hindi and stuck to it) a number written inside Hindi words
@@ -8943,7 +8955,7 @@ function auReady() {
 function auUp(el, cls) { while (el && el.classList) { if (el.classList.contains(cls)) return el; el = el.parentNode; } return null; }
 function onAuFocus(ev) {
   var f = auUp(ev.target, 'au-fld');
-  if (!f) return;
+  if (!f || !elScreens.contains(f)) return;                        // (3.296.0 not the page that is fading out)
   if (ev.type === 'focusin') { if (!auQuiet && !f.classList.contains('focus') && !f.classList.contains('bad')) pop(f.querySelector('.au-iw'), 0.015); f.classList.add('focus'); return; }   // 3.18.0 (a wrong field is shown, never moved)
   f.classList.remove('focus');
   if (String(ev.target.value) && !fldOk(f)) fldBad(f, true);                        // left wrong: say so (never while typing)
@@ -13698,7 +13710,7 @@ function navFind() {                                               // the mark o
 function navState(btn, rect) {                                     // all that is needed to draw a mark: where, which state, its colour
   var svg = btn.querySelector('.li'), r = rect || (svg && zRV(svg));   // (drawn px: the mark is drawn over the page, outside the phone)
   if (!svg || !r || !r.width) return null;
-  return { r: r, arrow: btn.getAttribute('data-act') === 'back', c: window.getComputedStyle(svg).color };
+  return { el: btn, r: r, arrow: btn.getAttribute('data-act') === 'back', c: window.getComputedStyle(svg).color };
 }
 function navCapture() { var b = calmMotion() ? null : navFind(); return b ? navState(b) : null; }
 function navSettled(el) {                                          // where the new screen's mark will rest once the screen has come in
@@ -13822,39 +13834,20 @@ ACTIONS.tab = function (el) {
   }
   tabTo(t);
 };
-/* 3.17.0 A TAB SWITCH. The bar shows the new tab at the tap (it is never redrawn, only its classes change), and the app is on the
-   new tab from that moment. The page then changes behind a native View Transition (CSS above): the browser shows a still picture
-   of the old page while the new one is built, so a slow phone waits on the old page and never on an empty or half-drawn one.
-   Each tab keeps its place: coming back to Topics opens it where it was left (a second tap on the tab goes to the top).
-   Without View Transitions (an older phone) the page is drawn at once and comes in on its own, as every screen does; with
-   "Reduce animations" it just appears. Taps wait for the switch (the usual 300 ms lock). */
-var tabScroll = {}, vtSeq = 0;
+/* A TAB SWITCH. The bar shows the new tab at the tap (it is never redrawn, only its classes change); the page changes as every
+   page does (3.296.0, pageOut). Each tab keeps its place: coming back to Topics opens it where it was left (a second tap on
+   the tab goes to the top). */
+var tabScroll = {};
 function tabMem() {                               // where each tab was left, for the profile in use only
   if (!user) return {};
   if (tabScroll.id !== user.id) tabScroll = { id: user.id };
   return tabScroll;
 }
 function tabTo(t) {
-  var mem = tabMem(), from = stack.length ? top().s : '', root = document.documentElement, seq, vt;
-  function show(still) {
-    var sc;
-    paint();
-    sc = elScreens.firstChild;
-    if (!sc || top().s !== t) return;             // the guard sent the student elsewhere (no course yet, signed out)
-    if (still) sc.classList.add('quiet');         // the transition moves it: it does not also come in by itself
-    sc.scrollTop = mem[t] || 0;
-  }
-  function done() { if (seq === vtSeq) root.classList.remove('vt-tab'); }
+  var mem = tabMem(), from = stack.length ? top().s : '';
   if (TABS[from]) mem[from] = curScroll();
-  stack = [{ s: t }];
-  paintNav(t);
-  if (calmMotion() || !document.startViewTransition || document.hidden) { show(false); return; }
-  seq = ++vtSeq;
-  root.classList.add('vt-tab');
-  try { vt = document.startViewTransition(function () { show(true); }); }
-  catch (e) { done(); show(false); return; }
-  lock(CONFIG.NAV_LOCK_MS);
-  vt.finished.then(done, done);
+  stack = [{ s: t, scroll: mem[t] || 0 }];
+  paint();
 }
 
 /* ── auth ── */
@@ -15024,11 +15017,9 @@ function onClick(ev) {
   if (locked() || busyOn) return;                                   // CHANGE #5: navigation lock; nothing is tappable during a network step
   if (/(^| )(btn-primary|ch-card|topic-card-btn|seg-btn|opt-btn|gm-card|gm-tile|gm-slot|gm-key)( |$)/.test(el.className) && !/(^| )btn-check( |$)/.test(el.className) && !(el.closest && el.closest('.gm-pad'))) sense('select');   // 3.264.4 (the owner) the keypad's keys and letters: heard, not felt   // (CHECK has its own rhythm: right or wrong)   // the big buttons answer the finger (an answer has its own rhythm)
   if (el.classList && (el.classList.contains('menu-item') || el.classList.contains('ach-strip'))) {   // 3.295.8 (the owner) the grey is always seen, whatever the tap opens
-    el.classList.add('press'); lock(160);
-    setTimeout(function () {
-      run(el.getAttribute('data-act'), el, ev);
-      if (!modalOpen) setTimeout(function () { el.classList.remove('press'); }, 120);   // nothing rose over it: the grey goes (a new page has taken it away already)
-    }, 110);
+    el.classList.add('press'); lock(160);                          // 3.296.0 (the owner) at once: the 110 ms wait felt like a lag. The grey is still seen: on the page that fades, or under the sheet
+    run(el.getAttribute('data-act'), el, ev);
+    if (!modalOpen) setTimeout(function () { el.classList.remove('press'); }, 230);   // nothing rose over it: the grey goes
     return;
   }
   if (el.classList && el.classList.contains('ch-panel') && !/(^| )k-(locked|soon)( |$)/.test(el.className) && !calmMotion()) {
