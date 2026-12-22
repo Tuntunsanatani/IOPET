@@ -698,6 +698,25 @@ const server = http.createServer((req, res) => {
           for (let i = 0; i < way.length; i++) await click('[data-act=back]');
         }
       })
+      && await step('3.298.0 a page changes at the tap and by a fade alone: nothing moves, no layer is left, the row is not waited for', async () => {
+        const see = async (sel, to) => {
+          await page.evaluate(sel => { const was = document.querySelector('#screens > .screen'), el = document.querySelector(sel); window.__pc = { f: [], wait: null, done: false };
+            el.click(); window.__pc.wait = document.querySelector('#screens > .screen') === was;      // still the old page after the tap: it waits
+            const t0 = performance.now(), frame = () => { const s = document.querySelector('#screens > .screen'), o = document.querySelector('.scr-out');
+              window.__pc.f.push({ out: o ? +getComputedStyle(o).opacity : -1, at: [...s.querySelectorAll('.page > *')].slice(0, 5).map(e => { const r = e.getBoundingClientRect(); return r.left.toFixed(1) + ',' + r.top.toFixed(1); }).join(' '), old: o ? [...o.querySelectorAll('.page > *')].slice(0, 5).map(e => e.getBoundingClientRect().top.toFixed(1)).join(' ') : '' });
+              if (performance.now() - t0 < 600) requestAnimationFrame(frame); else window.__pc.done = true; }; requestAnimationFrame(frame); }, sel);
+          await page.waitForFunction(() => window.__pc.done, null, { timeout: 5000 });
+          const r = await page.evaluate(() => ({ wait: window.__pc.wait, f: window.__pc.f, left: document.querySelectorAll('.scr-out, .scr-in').length, s: window.__iopetProf.screen() }));
+          if (r.s !== to) throw new Error(sel + ' opened ' + r.s + ', not ' + to);
+          if (r.wait) throw new Error(to + ': the page waits after the tap');
+          if (!r.f.some(x => x.out >= 0)) throw new Error(to + ': no fade');
+          if (new Set(r.f.map(x => x.at)).size !== 1) throw new Error(to + ': the new page moves as it comes');
+          if (new Set(r.f.filter(x => x.old).map(x => x.old)).size > 1) throw new Error(to + ': the page left moves as it goes');
+          if (r.left) throw new Error(to + ': the page left is still there after the fade');
+        };
+        await see('.screen [data-act=go][data-to=settings]', 'settings'); await see('.screen [data-act=go][data-to=account]', 'account');
+        await see('.screen [data-act=back]', 'settings'); await see('.screen [data-act=back]', 'profile'); await see('[data-act=tab][data-tab=home]', 'home'); await see('[data-act=tab][data-tab=profile]', 'profile');
+      })
       && await step('3.295.0 a picture is moved and zoomed before it is kept (Edit profile)', async () => {
         await click('[data-act=go][data-to=profile-edit]'); await click('.pe-pic');
         const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=photo-pick]').click()]);
@@ -943,7 +962,11 @@ const server = http.createServer((req, res) => {
       let mb = await mis(); await page.locator('.prof-gear').first().click(); await page.waitForTimeout(900); mb = mb.concat(await mis());
       if (mb.length) throw new Error("the menu's icons: " + mb.slice(0, 4).join('; '));
       await page.goBack(); await page.waitForTimeout(900);
-      await page.locator('[data-act=tab][data-tab=topics]').first().click(); await page.waitForTimeout(1300);
+      // 0. 3.298.0 a page changes by the one fade, at the tap (with motion reduced it just changes)
+      const pc = await page.evaluate(() => { document.querySelector('[data-act=tab][data-tab=topics]').click(); const s = document.querySelector('#screens > .screen'), o = document.querySelector('.scr-out'), n = document.querySelector('.scr-in');
+        return { s: s && s.getAttribute('data-screen'), out: o ? getComputedStyle(o).animationName : '', in: n ? getComputedStyle(n).animationName : '' }; });
+      if (pc.s !== 'topics' || pc.out !== (reduce ? '' : 'scr-out') || pc.in !== (reduce ? '' : 'scr-in')) throw new Error('a page must change at the tap, ' + (reduce ? 'with no motion' : 'by one fade') + ': ' + JSON.stringify(pc));
+      await page.waitForTimeout(1300);
       // 1. a locked panel's lock: its picture box is not the grey emoji box, and its two orange stripes run (or stand still when reduced)
       const lk = await page.evaluate(() => { const l = document.querySelector('.path .k-locked .lk-big'); if (!l) return null; const ic = l.closest('.chp-ic'), a = getComputedStyle(l).backgroundPosition;
         return { grey: getComputedStyle(ic).filter !== 'none' || ic.classList.contains('chp-emo'), a: a, anim: getComputedStyle(l).animationName }; });
