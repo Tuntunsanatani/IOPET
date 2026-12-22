@@ -914,6 +914,17 @@ const server = http.createServer((req, res) => {
       await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
       await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
       for (const id of path3) { await page.locator('[data-act=course-open][data-id=' + id + ']').first().click({ timeout: 8000 }); await page.waitForTimeout(900); }
+      // 0. 3.296.0 (the owner) the menu's icons: one drawing kind, 40 px, ink with a grey thickness, no circle behind, no other colour
+      await page.locator('[data-act=tab][data-tab=profile]').first().click(); await page.waitForTimeout(900);
+      const mis = async () => page.evaluate(() => { const o = [], ink = getComputedStyle(document.body).getPropertyValue('--ink').trim(), t = document.createElement('i'); t.style.color = ink; document.body.appendChild(t);
+        const want = getComputedStyle(t).color; t.remove();
+        for (const e of document.querySelectorAll('.menu-item, .prof-gear')) { const m = e.querySelector('svg.mi'), n = e.textContent.trim().slice(0, 20) || 'the gear'; if (!m) { o.push(n + ': no menu icon'); continue; }
+          if (Math.round(m.getBoundingClientRect().width) !== 40) o.push(n + ': not 40 px'); if (getComputedStyle(m.querySelector('.mi-f')).stroke !== want) o.push(n + ': not in ink');
+          const b = e.querySelector('.menu-ico'); if (b && getComputedStyle(b).backgroundColor !== 'rgba(0, 0, 0, 0)') o.push(n + ': a circle behind'); }
+        return o; });
+      let mb = await mis(); await page.locator('.prof-gear').first().click(); await page.waitForTimeout(900); mb = mb.concat(await mis());
+      if (mb.length) throw new Error("the menu's icons: " + mb.slice(0, 4).join('; '));
+      await page.goBack(); await page.waitForTimeout(900);
       await page.locator('[data-act=tab][data-tab=topics]').first().click(); await page.waitForTimeout(1300);
       // 1. a locked panel's lock: its picture box is not the grey emoji box, and its two orange stripes run (or stand still when reduced)
       const lk = await page.evaluate(() => { const l = document.querySelector('.path .k-locked .lk-big'); if (!l) return null; const ic = l.closest('.chp-ic'), a = getComputedStyle(l).backgroundPosition;
