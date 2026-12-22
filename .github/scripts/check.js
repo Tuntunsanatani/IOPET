@@ -2,7 +2,7 @@
    Locally: npm install --no-save acorn playwright && npx playwright install chromium && node .github/scripts/check.js
    1. the app's code is ES5 (it must run on old phones);  2. index.html and sw.js carry the same version, and every file the
    service worker caches is in the repo;  3. the app opens and works in a real browser, dark and light: splash (with the name),
-   the terms box (it holds the ways in until ticked), guest sign-in, course choice, the four tabs, Home's button on two phones, a chapter, one question
+   Welcome, the sign-in page and its terms line, the exam choice and the first set, the four tabs, Home's button on two phones, a chapter, one question
    checked — with no script error on the way;
    2b. the design system keeps itself: tokens exist, and nothing new is written into a rule that should come from a token;
    2c. every question that becomes a game (3.33.0) gives, played right, its own right option;
@@ -165,7 +165,7 @@ try {
       test: () => {
         const e = [];
         if (rule('.qz .opt-btn.correct .opt-mk') !== 'background:var(--right-opt);color:var(--bg)') e.push('.qz .opt-btn.correct .opt-mk must be exactly background:var(--right-opt);color:var(--bg) (the green of the right option\'s border)');
-        if (!/(^|;)--bg:#141414(;|$)/.test(root) || !/(^|;)--bg:#FFFFFF(;|$)/.test(light)) e.push('--bg must be #141414 (dark) and #FFFFFF (light): the tick is black on the dark look, white on the light');
+        if (!/(^|;)--bg:#1C1C1C(;|$)/.test(root) || !/(^|;)--bg:#FFFFFF(;|$)/.test(light)) e.push('--bg must be #1C1C1C (dark; 3.297.0, the owner: one ground in the whole app) and #FFFFFF (light): the tick is black on the dark look, white on the light');
         if (!rule('.qz .opt-mk').includes('width:19px;height:19px;border-radius:50%')) e.push('.qz .opt-mk must stay a 19 px circle (3.144.0, the owner)');
         if (!rule('.qz .opt-mk .li').includes('width:14px;height:14px;stroke-width:3.2')) e.push('.qz .opt-mk .li must stay 14 px, stroke 3.2');
         if (!rule('.qz .opt-btn.ok-in .opt-mk,.qz .opt-btn.ok-show .opt-mk,.qz .opt-btn.shake .opt-mk,.qz .opt-btn.fade .opt-mk').includes('animation:q-mk-invar(--t-fade)var(--ease-std)var(--q-mark)backwards')) e.push('the marks must come in by q-mk-in (--t-fade, --ease-std, after --q-mark)');
@@ -279,7 +279,7 @@ try {
         if (html.includes('<i class="gm-caret"')) e.push('the typed answer has no caret, only its box (3.264.5, the owner)'); inc('.gm-box', 'border-radius:var(--r-box)'); inc('.gm .gm-field', 'border-radius:var(--r-ans)');
         inc('.gm-ans .gm-slot', 'height:38px');
         inc('.opts.grid.short .opt-btn', 'font-size:var(--fs-lg)');
-        if (!/--kp-pad:#1E1E1E/.test(root) || !/--kp-pad:#EDEDED/.test(light)) e.push('the keypad panel keeps its two greys (3.264.14, the owner: black and white)');
+        if (!/--kp-pad:#262626/.test(root) || !/--kp-pad:#EDEDED/.test(light)) e.push('the keypad panel keeps its two greys (3.264.14, the owner: black and white)');
         if (/'<button type="button" class="gm-key[^']*' \+ \(c === 'del'/.test(html) || /data-k="L"|data-k="R"/.test(html)) e.push('Delete stays alone on the keypad\'s top row, with no arrows (3.263.0)');
         inc('.qz .opts.grid.short .opt-btn', 'min-height:60px;font-size:var(--fs-in)');   // 3.158.0 (the owner, Brilliant measured again): an option 60 px, its words 16 px
         return e;
@@ -299,8 +299,8 @@ try {
         has('.qz .q-result.open .qr-head', 'display:none');
         has('.qz.why>:not(.q-dock)', 'pointer-events:none'); has('.qz.why>.q-dock::before', '--vo:1');   // 3.97.0 one veil under the sheet, faded in (the owner: no flick)
         if (!rule('.qz>.q-dock::before').includes('--vo:0;background:rgba(var(--veil-c),calc(.5*var(--vo)));-webkit-backdrop-filter:blur(calc(5.2px*var(--vo)))saturate(calc(1-.5*var(--vo)));backdrop-filter:blur(calc(5.2px*var(--vo)))saturate(calc(1-.5*var(--vo)));transition:background-colorvar(--t-sheet)var(--ease-sheet),-webkit-backdrop-filtervar(--t-sheet)var(--ease-sheet),backdrop-filtervar(--t-sheet)var(--ease-sheet)')) e.push('the veil must blur 5.2 px, half the colour, over --veil, its blur growing from 0 on --t-sheet / --ease-sheet (3.293.0, the owner: never a faded blur)');
-        if (!/(^|;)--veil-c:20,20,20(;|$)/.test(root) || !/(^|;)--veil-c:255,255,255(;|$)/.test(light)) e.push('--veil-c must be the ground of --veil (dark 20,20,20, light 255,255,255)');
-        if (!/(^|;)--veil:rgba\(20,20,20,\.5\)(;|$)/.test(root) || !/(^|;)--veil:rgba\(255,255,255,\.5\)(;|$)/.test(light)) e.push('--veil must be the ground at 50 % (dark rgba(20,20,20,.5), light rgba(255,255,255,.5))');
+        if (!/(^|;)--veil-c:28,28,28(;|$)/.test(root) || !/(^|;)--veil-c:255,255,255(;|$)/.test(light)) e.push('--veil-c must be the ground of --veil (dark 28,28,28, light 255,255,255)');
+        if (!/(^|;)--veil:rgba\(28,28,28,\.5\)(;|$)/.test(root) || !/(^|;)--veil:rgba\(255,255,255,\.5\)(;|$)/.test(light)) e.push('--veil must be the ground at 50 % (dark rgba(28,28,28,.5), light rgba(255,255,255,.5))');
         if (!rule('.qz .qr-why.hint').includes('animation:qr-hintvar(--t-hint)linearvar(--t-sheet)infiniteboth') || !rule('.qz .qr-why.hint .qr-q').includes('animation:qr-swingvar(--t-hint)linearvar(--t-sheet)infiniteboth') || !scripts.join('').includes('function qHintFelt(')) e.push('an answered question looked at again: its circle grows a little and its ? swings once (qr-hint, qr-swing), the reason is not opened by itself');
         if (/class="page bg-practice practice qz peek why"/.test(js)) e.push('the peek must not open its reason by itself');
         if (!rule('.calm .qz>.q-dock::before').includes('transition:none')) e.push('with the app\'s Reduce animations the blur must come at once');
@@ -444,9 +444,9 @@ try {
         for (const f of ['rs-400.woff2','tinos-700.woff2']) if (!fs.existsSync(path.join(ROOT, f))) e.push(f + ' must be in the repo');
         return e;
       } }
-    ,{ what: 'the Topics panels as Brilliant\'s: night #1C1C1C inside, #333333 line and lip; day white with --edge lines; no shadow', since: '3.187.0-3.191.0', status: 'FINAL, the owner, 11 Dec 2026',
+    ,{ what: 'the Topics panels as Brilliant\'s: night #262626 inside, #3E3E3E line and lip (3.297.0, the owner: with the app\'s one ground, #1C1C1C); day white with --edge lines; no shadow', since: '3.187.0-3.191.0', status: 'FINAL, the owner, 11 Dec 2026',
       test: () => { const e = [];
-        if (!html.includes('--pn:#1C1C1C;--bar-track:#494949;--pn-line:#333333;--pn-shade:none;')) e.push('night panels must be --pn #1C1C1C, --pn-line #333333, no shadow');
+        if (!html.includes('--pn:#262626;--bar-track:#494949;--pn-line:#3E3E3E;--pn-shade:none;')) e.push('night panels must be --pn #262626, --pn-line #3E3E3E, no shadow');
         if (!html.includes('--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;')) e.push('day panels must use --edge lines and no shadow');
         return e;
       } }
@@ -654,18 +654,29 @@ const server = http.createServer((req, res) => {
     const click = async (sel, wait) => { await page.locator(sel).first().click({ timeout: 8000 }); await page.waitForTimeout(wait || 700); };
     const geo = async where => { const bad = await page.evaluate(GEO); if (bad.length) throw new Error(where + ': ' + bad.join('; ')); };
     const go = await step('splash with the name', async () => { await page.goto(base + 'index.html'); await page.locator('.splash .sp-word').waitFor({ state: 'attached', timeout: 5000 }); })
-      && await step('sign-in screen after the splash', async () => {
-        await page.locator('.splash').waitFor({ state: 'detached', timeout: 8000 });      // gone, light and all (taps wait until then)
+      && await step('Welcome after the splash (3.297.0): the brand once, Start where and as every Continue', async () => {
+        await page.locator('.splash').waitFor({ state: 'detached', timeout: 8000 });      // gone (taps wait until then)
         await page.locator('[data-act=guest]').first().waitFor({ state: 'visible', timeout: 3000 }); await page.waitForTimeout(400);
-        await geo('the sign-in page');
+        await geo('Welcome');
+        const m = await page.evaluate(() => { const b = document.querySelector('[data-act=guest]').getBoundingClientRect(), a = document.querySelector('[data-act=have-acc]').getBoundingClientRect();
+          return { n: document.querySelectorAll('.hi-br').length, at: [b.left, innerHeight - b.bottom, innerWidth - b.right, b.height].map(Math.round).join(), over: a.bottom <= b.top, look: document.querySelector('[data-act=guest]').className }; });
+        if (m.n !== 1 || m.at !== '16,20,16,48' || !m.over || m.look !== 'btn btn-neutral') throw new Error('Start is not a Continue in its place, or the brand is not there once: ' + JSON.stringify(m));
       })
-      && await step('the terms line stands above the ways in, with no box (3.46.0)', async () => {
+      && await step('the sign-in page: the terms line above the way in, with no box (3.46.0)', async () => {
+        await click('[data-act=have-acc]'); await geo('the sign-in page');
         if (await page.locator('.au-cb').count()) throw new Error('a terms box is back: the line above the ways in is the agreement');
         const t = await page.evaluate(() => { const l = document.querySelector('.au-terms'), g = document.querySelector('.au-g'); return l && g ? { above: l.getBoundingClientRect().bottom <= g.getBoundingClientRect().top, links: l.querySelectorAll('[data-to=terms],[data-to=privacy]').length } : null; });
-        if (t && (!t.above || t.links !== 2)) throw new Error('the terms line must stand above Continue with Google and name both pages');
+        if (!t || !t.above || t.links !== 2) throw new Error('the terms line must stand above Continue with Google and name both pages');
+        await click('[data-act=au-open]'); await geo('the email sheet');
+        const top = await page.evaluate(() => { const b = document.querySelector('.au-g').getBoundingClientRect(), e = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return !!(e && e.closest('.au-sheet')); });
+        if (!top) throw new Error('the Google button lies over the email sheet');
+        await page.keyboard.press('Escape'); await page.waitForTimeout(500); await click('[data-act=back]');
       })
-      && await step('guest and course choice', async () => {
-        await click('[data-act=guest]'); await click('[data-act=course-open][data-id=x]'); await click('[data-act=course-open][data-id=x-nmms]'); await click('[data-act=course-open][data-id=x-nmms-hi]', 1500);
+      && await step('Start, the exam, the first set: two taps', async () => {
+        await click('[data-act=guest]'); await geo('the exam page');
+        await click('[data-act=course-open][data-id=x-nmms]', 1200);
+        if (!(await page.locator('.screen[data-screen=practice]').count())) throw new Error('choosing an exam did not open the first set');
+        await click('[data-act=quit]', 900);
         await page.locator('[data-act=tab][data-tab=topics]').first().waitFor({ state: 'visible', timeout: 8000 });
       })
       && await step('the four tabs, each in the system', async () => { for (const t of ['topics', 'progress', 'profile', 'home']) { await click('[data-act=tab][data-tab=' + t + ']'); await geo('the ' + t + ' tab'); } })
@@ -906,14 +917,21 @@ const server = http.createServer((req, res) => {
      Here each course is opened as a guest and the same things are measured in both: the locked panel's lock runs its stripes in
      orange (not inside a grey box), the ? by the result swings until its reason is read; and with "Reduce animations" on, both stand
      still in both. A course added later is added to COURSES and must pass the same. */
-  const COURSES = [['nmms', ['x', 'x-nmms', 'x-nmms-hi']], ['neet', ['x', 'x-neet']]];
+  const COURSES = [['nmms', 'x-nmms'], ['neet', 'x-neet']];
+  /* 3.297.0 (the owner) every course begins the same way: Start, the exam, and at once its first set (two taps); the X then leads Home */
+  async function enter(page, id) {
+    await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
+    await page.locator('[data-act=course-open][data-id=' + id + ']').first().click({ timeout: 8000 });
+    await page.locator('.screen[data-screen=practice]').waitFor({ state: 'visible', timeout: 8000 }); await page.waitForTimeout(700);   // (a new page takes no tap for a moment)
+    await page.locator('[data-act=quit]').first().click({ timeout: 8000 }); await page.waitForTimeout(900);
+    await page.locator('.screen[data-screen=home]').waitFor({ state: 'visible', timeout: 4000 });
+  }
   for (const reduce of [false, true]) for (const [cname, path3] of COURSES) {
     const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, serviceWorkers: 'block', reducedMotion: reduce ? 'reduce' : 'no-preference' });
     const page = await ctx.newPage(), label = 'every course alike: ' + cname + (reduce ? ', motion reduced' : '');
     try {
       await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
-      await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
-      for (const id of path3) { await page.locator('[data-act=course-open][data-id=' + id + ']').first().click({ timeout: 8000 }); await page.waitForTimeout(900); }
+      await enter(page, path3);
       // 0. 3.296.0 (the owner) the menu's icons: one drawing kind, 40 px, ink with a grey thickness, no circle behind, no other colour
       await page.locator('[data-act=tab][data-tab=profile]').first().click(); await page.waitForTimeout(900);
       const mis = async () => page.evaluate(() => { const o = [], ink = getComputedStyle(document.body).getPropertyValue('--ink').trim(), t = document.createElement('i'); t.style.color = ink; document.body.appendChild(t);
@@ -947,6 +965,27 @@ const server = http.createServer((req, res) => {
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
   }
+  /* 3.297.0 (the owner: the trial first, the login a day or two later) a guest who finished a set is asked on a later day, once in 3
+     days, 3 times at most, and Not now always leads Home */
+  for (const [cname, path3] of COURSES) {
+    const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, serviceWorkers: 'block' });
+    const page = await ctx.newPage(), label = 'save your progress is asked on a later day, never the same day, 3 times at most: ' + cname;
+    const day = n => { const d = new Date(Date.now() - n * 864e5); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+    const open = async () => { await page.evaluate(() => sessionStorage.clear()); await page.reload(); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 }); await page.waitForTimeout(300); return page.locator('#screens > .screen').getAttribute('data-screen'); };
+    const setAt = n => page.evaluate(n => { const k = Object.keys(localStorage).find(k => { try { return JSON.parse(localStorage[k]).users; } catch (e) { return false; } }), o = JSON.parse(localStorage[k]);
+      o.users.guest.sessions = [{ t: Date.now() - n * 864e5, topic: o.users.guest.lastTopic, n: 5, c: 4, w: 1, s: 0, sec: 60, xp: 40 }]; localStorage[k] = JSON.stringify(o); }, n);
+    try {
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
+      await enter(page, path3); const got = [await open()];
+      await setAt(0); got.push(await open()); await setAt(1); got.push(await open());
+      if (!(await page.locator('.hi-t', { hasText: 'Save your progress' }).count())) throw new Error('the page is not Save your progress');
+      await page.locator('.hi-two [data-act=back]').click(); await page.waitForTimeout(500); got.push(await page.locator('#screens > .screen').getAttribute('data-screen')); got.push(await open());
+      for (let i = 0; i < 3; i++) { await page.evaluate(d => { const a = JSON.parse(localStorage['iopet.ask']); a.d = d; localStorage['iopet.ask'] = JSON.stringify(a); }, day(3)); got.push(await open()); }
+      if (got.join() !== 'home,home,login,home,home,login,login,home') throw new Error(got.join());
+      ok(label);
+    } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
+    await ctx.close();
+  }
   /* 3.205.0 (the owner, 12 Dec 2026) a wrong option's shadow, every course: Continue's shadow is on the right option and on the
      last, fully wrong pick; a try-again miss (the first wrong pick, under the Try-again sheet, once Try again is tapped, and on the
      result) keeps its plain line with no shadow. Measured in a real browser: a first miss, Try again, a second miss. */
@@ -956,8 +995,7 @@ const server = http.createServer((req, res) => {
     const page = await ctx.newPage(), label = 'every wrong pick has no shadow, the right one has it: ' + cname;
     try {
       await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
-      await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
-      for (const id of path3) { await page.locator('[data-act=course-open][data-id=' + id + ']').first().click({ timeout: 8000 }); await page.waitForTimeout(900); }
+      await enter(page, path3);
       await page.locator('[data-act=tab][data-tab=topics]').first().click(); await page.waitForTimeout(1300);
       await page.locator(cname === 'neet' ? '[data-act=start]' : '[data-act=chapter]').first().click(); await page.waitForTimeout(1500);
       for (let g = 0; g < 3 && !(await page.locator('[data-act=skip]').count()); g++) { await page.locator('[data-act=start-smart], [data-act=start]').first().click(); await page.waitForTimeout(1500); }
@@ -1008,8 +1046,7 @@ const server = http.createServer((req, res) => {
     const page = await ctx.newPage(), label = 'a group\'s rows touch: ' + cname + ', ' + w + ' px';
     try {
       await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
-      await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
-      for (const id of path3) { await page.locator('[data-act=course-open][data-id=' + id + ']').first().click({ timeout: 8000 }); await page.waitForTimeout(900); }
+      await enter(page, path3);
       const gaps = () => page.evaluate(() => { const o = []; document.querySelectorAll('.menu-group').forEach(g => { const gr = g.getBoundingClientRect(), bw = parseFloat(getComputedStyle(g).borderTopWidth); let y = gr.top + bw;
         for (const e of g.children) { const r = e.getBoundingClientRect(); if (Math.abs(r.top - y) > 0.5) o.push('.' + e.className.split(' ')[0] + ' ' + (r.top - y).toFixed(1) + ' px'); y = r.bottom; }
         if (Math.abs(gr.bottom - bw - y) > 0.5) o.push('below the last row ' + (gr.bottom - bw - y).toFixed(1) + ' px'); }); return o; });
@@ -1037,8 +1074,7 @@ const server = http.createServer((req, res) => {
     const page = await ctx.newPage(), label = 'the Venn card as wide as the keypad: ' + w + ' x ' + h + ', ' + scheme + (reduce ? ', motion reduced' : '');
     try {
       await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
-      await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
-      for (const id of ['x', 'x-nmms', 'x-nmms-hi']) { await page.locator('[data-act=course-open][data-id=' + id + ']').first().click({ timeout: 8000 }); await page.waitForTimeout(900); }
+      await enter(page, 'x-nmms');
       await page.locator('[data-act=tab][data-tab=topics]').first().click(); await page.waitForTimeout(900);
       await page.locator('[data-act=chapter]:not(.locked)').first().click(); await page.waitForTimeout(1200);
       for (let i = 0; i < 6 && !(await page.locator('.page.qz').count()); i++) { const b = page.locator('.page .btn-primary:visible').first(); if (await b.count()) await b.click(); await page.waitForTimeout(900); }
