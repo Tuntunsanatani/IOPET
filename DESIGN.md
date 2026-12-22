@@ -815,16 +815,26 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
 - The You tab is two pages on one screen (3.299.0, the owner, 22 Dec 2026). **Behind**, the cover photo, the way to the
   profile's own settings; **in front**, the sheet (`.pf-paper`, `--bg`): the picture, the name, the IOPET ID and the bio (if there
   are any), "Edit profile" as a text (`.link`), Achievements, Course, My goal.
-  - The cover is 152 px high at rest; its lower line runs through the middle of the picture, a 136 px round (`.pf-dp`, a quarter bigger than it was, 4 px of it a
+  - The cover is 152 px high at rest; its lower line runs through the middle of the picture, a 170 px round (`--dp`, `.pf-dp`; 136 px until 3.300.0, 4 px of it a
     ring of the page). No level ring. At rest the cover is a little dim (80 %) and soft (2 px), so the sheet leads.
   - A tap on the cover opens it 42 % of the way: it becomes clear and bright, the sheet blurs more toward its foot (three masked
     layers, up to 12 px). A second tap opens all of it, the picture's top still showing over the bar.
-  - Pulled by the thumb, the sheet follows it 1:1 and blurs all alike, dims to 84 % and goes to 65 % opacity; let go, it opens or
+  - Pulled by the thumb, the sheet follows it 1:1 and blurs all alike; let go, it opens or
     shuts by a spring with no bounce, from the thumb's own speed. A tap on the sheet, a pull up or the phone's Back shuts it.
     A tall sheet scrolls first; scrolled back it stops at its top. With motion reduced it goes to its place at once.
+  - 3.300.0 (the owner, 22 Dec 2026) The sheet is solid: never see-through, never dimmed. Only what lies on it blurs (`.pf-in`, and the
+    picture inside its round, `.pf-face`); its straight edge and the half round over it (`.pf-shape`) stay sharp all the way.
+    That one shape throws one shadow on the cover, the same along the line and round the picture, in both themes
+    (`--shade-near`, `--shade-far`).
+  - 3.300.0 (the owner) The DP name: a short name (at most 14 letters) on the picture's foot, which goes to pure black over its lowest
+    part with no edge to see. White (`--on-photo`), handwritten (`'IOPET Hand'`, Kaushan Script, used here only), along the round;
+    a Hindi name straight, in the app's own Hindi face (a curve breaks its head line). A long one is written smaller, never cut.
+    Set in Edit profile; empty, it is the first word of the name; a guest with no name has none. Private, kept with the name.
+  - 3.300.0 (the owner) A cover is moved and zoomed as the profile picture is (the same page): the window is the phone's shape, the
+    clear band is what shows over the sheet at rest, the ring is where the picture stands. "Move and zoom" opens it again.
   - One place, two marks (top right, on `--surface` so they read on any photo): the gear (Settings), and on the open cover "Edit
     profile" with a small gear, written out so the two are never mistaken. They fade and blur into each other.
-  - Edit profile holds the profile and its account: Name, IOPET ID, Bio, Cover photo, then Account & backup, 24 px apart.
+  - Edit profile holds the profile and its account: Name, DP name, IOPET ID, Bio, Cover photo, then Account & backup, 24 px apart.
   - The cover is private and kept on this phone only (IndexedDB `iopet.photo`, `cover:` and the profile's id, at most 1440 px,
     JPEG), never sent; it goes with Remove cover, a sign-out that clears the phone, and the profile. A guest's comes along into the account.
 - The You tab as it was in 3.294.0 (the owner, 21 Dec 2026; its layout replaced in 3.299.0): the picture (or the first letter) in the ring, the name, the bio
