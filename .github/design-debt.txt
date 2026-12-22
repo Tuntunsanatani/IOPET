@@ -1,6 +1,5 @@
 # IOPET design debt (see .github/scripts/check.js, 2b, and DESIGN.md §10). Written by: node .github/scripts/check.js --write-debt
 # Every line is something written into a rule that is not from the system. A line that is not here fails the check.
-offGrid   .auth-logo-row .lg-n { margin-left:11px }
 offGrid   .fig { margin:4px 6px }
 offGrid   .fig-wide { margin:6px 0 }
 offGrid   .figs { margin:10px 0 2px }
@@ -21,9 +20,7 @@ rawColor  .fv-h4 { stroke:#1E8A40 }
 rawColor  .lvl-track>i { background:hsl(var(--h),90%,52%) }
 rawColor  .modal::before { background:rgba(var(--veil-c),calc(.5 * var(--vo))) }
 rawColor  .qz>.q-dock::before { background:rgba(var(--veil-c),calc(.5 * var(--vo))) }
-rawColor  .sp-kin { background:radial-gradient(closest-side,rgba(255,181,71,.30),rgba(255,181,71,.12) 45%,rgba(255,181,71,0)) }
-rawColor  .sp-sun { background:radial-gradient(closest-side,#FFF8E7 58%,rgba(255,248,231,0)) }
-rawColor  .splash { background:#141414 }
+rawColor  .splash { background:#1C1C1C }
 rawColor  [data-theme="light"] .cele.sk { background:radial-gradient(80% 45% at 50% 30%,rgba(255,196,0,.20),transparent 75%),var(--bg) }
 rawColor  [data-theme="light"] .lvl-track>i { background:hsl(var(--h),85%,38%) }
 rawEase   input:-webkit-autofill { transition:background-color 99999s ease-out 0s }
