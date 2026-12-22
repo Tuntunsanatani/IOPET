@@ -82,7 +82,7 @@
      question's figure (.fv-h1..h4) are part of the question, not of the UI.
      The old names (--cream60, --pur-bg, --flame …) stay as aliases, so every rule keeps working. */
   --hl1:#FFD60A;--hl1-e:#FFD60A;--hl2:#38BDF8;--hl2-e:#38BDF8;--hl3:#F472B6;--hl3-e:#F472B6;--hl4:#4ADE80;--hl4-e:#4ADE80;   /* 3.65.0 a reason's coloured parts: bright on the dark panel */
-  --bg:#1C1C1C;--bg-deep:#1C1C1C;--surface:#262626;--surface-2:#303030;--surface-3:#3A3A3A;
+  --bg:#1C1C1C;--mi-lip:#6B6B6B;--bg-deep:#1C1C1C;--surface:#262626;--surface-2:#303030;--surface-3:#3A3A3A;
   --done-bg:#261E15;--path-on:#261E15;--new-ink:#FFFFFF;--path-done:#261E15;--veil:rgba(28,28,28,.5);--fld-note:#4A4A4A;--veil-c:28,28,28;--done-line:#FF8D23;--lip:6px;
   --win:#2DCC5A;--miss-sheet:#2E2E2E;--off:#303030;   /* 3.32.0 a right answer, as vivid as Brilliant's (measured: sheet #00350D, button #22B14C); a miss is neutral; not ready lies faint */
   --right:#2FEB64;--right-opt:var(--right);--right-opt-ink:var(--right);--right-lip:#1C9E42;--right-sheet:#0E4520;--right-opt-bg:#0A2914;--right-ink:#6CF294;--on-right:#FFFFFF;   /* 3.42.0 a right answer: Brilliant's green one step brighter (the owner, back from the leaf of 3.41.0, which looked dull on the phone). Same hue (137°) and saturation as 3.40's #2DCC5A, more light: brighter colours are felt as more pleasant, saturated ones as more exciting (Valdez & Mehrabian 1994), so it keeps both. White words (1.6:1 dark, 1.8:1 light, the owner's choice); the ✓ white on the deeper green (FINAL 7). --win stays for the set's dots (FINAL 4) */
@@ -186,7 +186,7 @@
   --hl1:#FACC15;--hl1-e:#CA8A04;--hl2:#38BDF8;--hl2-e:#0284C7;--hl3:#F472B6;--hl3-e:#DB2777;--hl4:#4ADE80;--hl4-e:#16A34A;
   /* LIGHT: a matte light grey page, white cards, the same meanings. The flame is too light for letters on white, so text and
      thin marks use its deeper tones (--primary-ink 5.6:1, --primary for marks 3.5:1); the button keeps the bright flame. */
-  --bg:#FFFFFF;--bg-deep:#E6E6E6;--surface:#FFFFFF;--surface-2:#F7F7F7;--surface-3:#EDEDED;
+  --bg:#FFFFFF;--mi-lip:#A6A6A6;--bg-deep:#E6E6E6;--surface:#FFFFFF;--surface-2:#F7F7F7;--surface-3:#EDEDED;
   --edge:#E5E5E5;--done-bg:#F7F0E8;--path-on:#F7F0E8;--new-ink:#0E4520;--path-done:#F7F0E8;--veil:rgba(255,255,255,.5);--fld-note:#D0D0D0;--veil-c:255,255,255;--win:#29CC57;--miss-sheet:#EBEBEB;--off:#F5F5F5;--right:#2DE060;--right-opt:var(--right);--right-opt-ink:var(--right-lip);--right-lip:#18B348;--right-sheet:#CFF8DB;--right-opt-bg:#EFFCF3;--right-ink:#0E7C3A;   /* 3.32.0 Brilliant's, measured: sheet #D3F5DD, button #29CC57 on #15B440; not ready #F2F2F2 with #C2C2C2 */   /* 3.30.0 Brilliant's rule: white panel on the white page, a #E5E5E5 border */
   --line:#E5E5E5;--outline:#8A8A8A;--ok-tint:rgba(11,148,104,.08);--field-bad:#C9584E;--bad-tint:rgba(217,45,32,.04);--line-2:#C7C7C7;--fill:rgba(20,20,20,.05);--dot-ring:rgba(20,20,20,.04);--fill-2:rgba(20,20,20,.09);--ink-skip:rgba(20,20,20,.75);
   --ink:#141414;--ink2:#4D4D4D;--ink3:#6A6A6A;--ink-deco:#A3A3A3;--ink-off:#D2D2D2;--ink-x:#A3A3A3;   /* 18.4, 8.4 and 5.4:1 on white (3.22.0: secondary was #5E5E5E, 6.5:1, one small step from tertiary; dark has 14.9 / 8.0 / 5.2) */
@@ -1022,7 +1022,7 @@ html.on-splash{--bg:#1C1C1C;--bg-deep:#1C1C1C;--bar:#1C1C1C}   /* from the very 
 
 /* ── PROFILE + SUB-SCREENS ── */
 .prof-header{text-align:center;padding:4px 0 0}
-.profile{position:relative}.prof-top{position:absolute;top:12px;right:12px;z-index:1}   /* 3.294.0 (the owner) the gear, top right: the way to every setting */
+.profile{position:relative}.prof-top{position:absolute;top:12px;right:12px;z-index:1}.icon-btn.prof-gear{border:0;background:none}.icon-btn.prof-gear:active{background:var(--surface-2)}   /* 3.294.0 (the owner) the gear, top right: the way to every setting */
 .prof-ring{display:block;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.prof-avatar{display:block;margin:0 auto}.prof-photo{object-fit:cover;background:var(--surface-3)}
 .prof-bio{display:block;max-width:100%;margin:4px auto 0;padding:0;border:0;background:none;color:var(--ink2);font-size:var(--fs-sm);line-height:1.45;letter-spacing:var(--ls-sm);white-space:pre-line;overflow-wrap:break-word;text-align:center}
 .prof-bio-add{margin-top:4px;font-size:var(--fs-sm)}
@@ -1069,14 +1069,16 @@ html.on-splash{--bg:#1C1C1C;--bg-deep:#1C1C1C;--bar:#1C1C1C}   /* from the very 
 .menu-item{display:flex;align-items:center;width:100%;min-height:64px;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-md);padding:12px 16px;margin-top:8px !important;text-align:left}
 .menu-group>.menu-item,.menu-group>.toggle-row{margin-top:0 !important;min-height:72px;padding-top:16px;padding-bottom:16px}.menu-group>.faq-item{margin-top:0 !important;padding:4px 0}   /* 3.145.3 a row in a group has no gap above it (the 8 px gap showed the group's edge as a step, the owner); the 8 px goes inside the row, half above and half below, so the rows stay where they were */
 .menu-item:active,.menu-item.press,.ach-strip:active,.ach-strip.press{background:var(--surface-2)}   /* 3.295.8 (the owner) a row or tile greys under the finger, and stays grey while the sheet it opened is up */
-.menu-ico{flex:none;width:36px;height:36px;border-radius:50%;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:18px;margin-right:12px;color:var(--ink2)}
+.menu-ico{flex:none;width:40px;height:40px;display:flex;margin-right:12px}
+.mi{display:block;flex:none;overflow:visible;fill:none;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round}.mi-l{stroke:var(--mi-lip)}.mi-l .mi-b{fill:var(--mi-lip)}.mi-f{stroke:var(--ink)}.mi-f .mi-b{fill:var(--mi-in,var(--surface))}.mi-f .mi-d{fill:var(--ink);stroke:none}   /* 3.296.0 (the owner) the menu's icons: ink, the page's colour inside, a grey thickness below */
+.menu-item:active,.menu-item.press,.prof-gear:active{--mi-in:var(--surface-2)}
 .menu-lbl{flex:1;min-width:0;font-size:var(--fs-md);font-weight:600;letter-spacing:var(--ls-md)}
 .menu-meta{flex:none;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-sm);color:var(--ink2);margin-right:4px;letter-spacing:var(--ls-sm)}
 .menu-arrow{flex:none;display:flex;color:var(--ink3)}
 .menu-item.wrap .menu-meta{white-space:normal;text-align:right;line-height:1.35}
-.menu-item.danger .menu-lbl,.menu-item.danger .menu-ico{color:var(--wrong-ink)}
+.menu-item.danger .menu-lbl{color:var(--wrong-ink)}
 .sign-out{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--h-btn);padding:8px 16px;background:transparent;border:var(--bw-ctl) solid var(--outline);border-radius:var(--r-pill);font-size:var(--fs-lg);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);color:var(--ink2);margin-top:24px !important;transition:transform var(--t-press) var(--ease-swift)}
-.sign-out .li{margin-right:8px}
+.sign-out .mi{margin-right:8px}
 .sign-out:active{transform:scale(.98)}
 .sub-header{display:flex;align-items:center}
 .sub-title{font-size:var(--fs-2xl);font-weight:700;margin-left:12px;letter-spacing:var(--ls-2xl)}
@@ -8649,8 +8651,7 @@ function toggleRow(group, key, on, label, desc) {
 }
 function grp(h) { return '<div class="menu-group">' + h + '</div>'; }   // 3.24.0 the rows of one section in one box, hairlines between (as on the You tab)
 function menuRow(attrs, ico, label, meta, extra) {
-  if (has(EMOJI_LI, ico)) ico = li(EMOJI_LI[ico], 22);
-  return '<button class="menu-item' + (extra || '') + '" ' + attrs + '><span class="menu-ico">' + ico + '</span><span class="menu-lbl">' + label + '</span>' +
+  return '<button class="menu-item' + (extra || '') + '" ' + attrs + '><span class="menu-ico">' + mi(ico, 40) + '</span><span class="menu-lbl">' + label + '</span>' +
     (meta ? '<span class="menu-meta">' + meta + '</span>' : '') + '<span class="menu-arrow">' + li('chev', 20) + '</span></button>';
 }
 /* the bar's colour says the one thing that matters (3.10.0): vermilion while the password would be refused or is weak, green when
@@ -9422,6 +9423,38 @@ var ACH_ICON = { first: 'flag', q25: 'pencil', q100: 'trophy', run5: 'bolt', run
 function achIcon(a, size) { return statIcon(has(ACH_ICON, a.id) ? ACH_ICON[a.id] : 'medal', size); }
 var EMOJI_LI = { '✉': 'mail', '📨': 'mail', '📬': 'mail', '⚠️': 'alert', '⚠': 'alert', '👤': 'edit', '✏': 'edit', '📚': 'book', '☁️': 'cloud', '🎯': 'target', '🏆': 'medal', '🔔': 'bell', '⚙️': 'gear', '🎫': 'ticket', '🔑': 'key', '❓': 'help', '✏️': 'edit',
   '🔒': 'shield', '🔐': 'key', '❌': 'trash', '💬': 'chat', '🔄': 'sync', '🚩': 'flag' };
+/* THE MENU'S ICONS (3.296.0, the owner, 22 Dec 2026): You, Edit profile, Settings, Account, Help. Real icons in one colour, black and
+   white: an ink line round the page's colour, and the same shape straight below in grey (--mi-lip), its thickness, as Continue's lip.
+   No circle behind them. 64 x 64, a 4.8 line, 5 deep. b: the closed body, s: open strokes, m: marks on the body, d: dots, t: a turn.
+   Drawn in tools/icon-kit/settings. One drawing, one meaning: a key is the password, a wrench is Admin, a page is the Terms. */
+var MI = {
+  cloud: { b: 'M17.3 44.7H46.3A11.6 11.6 0 0 0 48 21.5A16 16 0 0 0 17.3 18.8A13 13 0 0 0 17.3 44.7z', m: 'M32 38V25M26 30.5L32 24.5L38 30.5' },
+  bell: { b: 'M32 5C44 5 48.5 14 48.5 24V31L53.5 38.5Q56 43.5 51 43.5H13Q8 43.5 10.5 38.5L15.5 31V24C15.5 14 20 5 32 5z', s: 'M27.5 52H36.5' },
+  ticket: { b: 'M9 11H55a4 4 0 0 1 4 4v7.5a6.5 6.5 0 0 0 0 13V43a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-7.5a6.5 6.5 0 0 0 0-13V15a4 4 0 0 1 4-4z', m: 'M40 19.5V22M40 28V30.5M40 36.5V39' },
+  key: { s: 'M8 38a11 11 0 0 1 22 0a11 11 0 0 1 -22 0zM27 30L52.5 5.5M44.5 13.5L53 22M36.5 21L42.5 27' },
+  wrench: { b: 'M39 5.2V15.5L32 19.5L25 15.5V5.2A13.5 13.5 0 0 0 25.5 29V52a6.5 6.5 0 0 0 13 0V29A13.5 13.5 0 0 0 39 5.2z', t: 'rotate(42 32 30)' },
+  help: { b: 'M7 29a25 25 0 0 1 50 0a25 25 0 0 1 -50 0z', m: 'M24.5 23a7.6 7.6 0 1 1 11.3 6.7c-2.6 1.5-3.8 2.8-3.8 5', d: 'M29 42.5a3 3 0 0 1 6 0a3 3 0 0 1 -6 0z' },
+  reset: { s: 'M10.5 6V19.5H24M12 19A21.5 21.5 0 1 1 11 34.5' },
+  logout: { s: 'M27 7H15a6 6 0 0 0-6 6V45a6 6 0 0 0 6 6H27M25 29H55M43.5 17L55.5 29L43.5 41' },
+  pencil: { b: 'M23 7Q23 2 28 2L36 2Q41 2 41 7L41 41Q41 43 40.02 44.74L33.47 56.39Q32 59 30.53 56.39L23.98 44.74Q23 43 23 41z', m: 'M23 13.5H41', t: 'rotate(42 32 30)' },
+  shield: { b: 'M32 4.5C38 8.6 45.5 10.6 53 10.8Q54.5 10.9 54.5 12.5V27C54.5 40 46 49 33.3 53.7Q32 54.2 30.7 53.7C18 49 9.5 40 9.5 27V12.5Q9.5 10.9 11 10.8C18.5 10.6 26 8.6 32 4.5z', m: 'M22 29.5L29 36.5L42.5 22.5' },
+  doc: { b: 'M15.5 4H37L52 19V48.5a5 5 0 0 1-5 5H16a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5z', m: 'M36.5 5V15a4.5 4.5 0 0 0 4.5 4.5H51M22 31H41M22 41.5H35' },
+  trash: { b: 'M14.58 15Q14.5 14 15.5 14L48.5 14Q49.5 14 49.42 15L46.96 47.02Q46.5 53 40.5 53L23.5 53Q17.5 53 17.04 47.02z', s: 'M10 13H54M24 11V8a4 4 0 0 1 4-4H36a4 4 0 0 1 4 4V11', m: 'M27 25V42M37 25V42' },
+  book: { b: 'M18 4H46a7 7 0 0 1 7 7V46a7 7 0 0 1 -7 7H18a7 7 0 0 1 -7 -7V11a7 7 0 0 1 7 -7z', m: 'M12 45Q13 40 18.5 40H53' },
+  target: { b: 'M7 29a25 25 0 0 1 50 0a25 25 0 0 1 -50 0z', m: 'M18.5 29a13.5 13.5 0 0 1 27 0a13.5 13.5 0 0 1 -27 0z', d: 'M27.5 29a4.5 4.5 0 0 1 9 0a4.5 4.5 0 0 1 -9 0z' },
+  gear: { b: 'M25.15 9.95Q27.37 9.03 27.59 6.64L27.77 4.69Q27.99 2.3 30.39 2.3L33.61 2.3Q36.01 2.3 36.23 4.69L36.41 6.64Q36.63 9.03 38.85 9.95L40.63 10.69Q42.85 11.61 44.69 10.07L46.2 8.82Q48.04 7.28 49.74 8.98L52.02 11.26Q53.72 12.96 52.18 14.8L50.93 16.31Q49.39 18.15 50.31 20.37L51.05 22.15Q51.97 24.37 54.36 24.59L56.31 24.77Q58.7 24.99 58.7 27.39L58.7 30.61Q58.7 33.01 56.31 33.23L54.36 33.41Q51.97 33.63 51.05 35.85L50.31 37.63Q49.39 39.85 50.93 41.69L52.18 43.2Q53.72 45.04 52.02 46.74L49.74 49.02Q48.04 50.72 46.2 49.18L44.69 47.93Q42.85 46.39 40.63 47.31L38.85 48.05Q36.63 48.97 36.41 51.36L36.23 53.31Q36.01 55.7 33.61 55.7L30.39 55.7Q27.99 55.7 27.77 53.31L27.59 51.36Q27.37 48.97 25.15 48.05L23.37 47.31Q21.15 46.39 19.31 47.93L17.8 49.18Q15.96 50.72 14.26 49.02L11.98 46.74Q10.28 45.04 11.82 43.2L13.07 41.69Q14.61 39.85 13.69 37.63L12.95 35.85Q12.03 33.63 9.64 33.41L7.69 33.23Q5.3 33.01 5.3 30.61L5.3 27.39Q5.3 24.99 7.69 24.77L9.64 24.59Q12.03 24.37 12.95 22.15L13.69 20.37Q14.61 18.15 13.07 16.31L11.82 14.8Q10.28 12.96 11.98 11.26L14.26 8.98Q15.96 7.28 17.8 8.82L19.31 10.07Q21.15 11.61 23.37 10.69z', m: 'M23.5 29a8.5 8.5 0 0 1 17 0a8.5 8.5 0 0 1 -17 0z' },
+  at: { s: 'M23 29a9 9 0 0 1 18 0a9 9 0 0 1 -18 0zM41 19.5V32a6.7 6.7 0 0 0 13.4 0V29A22.4 22.4 0 1 0 45.5 47' },
+  idcard: { b: 'M12 8H52a7 7 0 0 1 7 7V43a7 7 0 0 1 -7 7H12a7 7 0 0 1 -7 -7V15a7 7 0 0 1 7 -7z', m: 'M16.5 23.5a4.5 4.5 0 0 1 9 0a4.5 4.5 0 0 1 -9 0zM13.5 39.5C13.5 34.5 16.5 33.5 21 33.5S28.5 34.5 28.5 39.5M39 23.5H48.5M39 34.5H48.5' },
+  chat: { b: 'M14 5H50a9 9 0 0 1 9 9V34a9 9 0 0 1-9 9H32L20.5 52.5Q17 54.5 17 50.5V43H14a9 9 0 0 1-9-9V14a9 9 0 0 1 9-9z', d: 'M16.4 24a3.6 3.6 0 0 1 7.2 0a3.6 3.6 0 0 1 -7.2 0zM28.4 24a3.6 3.6 0 0 1 7.2 0a3.6 3.6 0 0 1 -7.2 0zM40.4 24a3.6 3.6 0 0 1 7.2 0a3.6 3.6 0 0 1 -7.2 0z' },
+  flag: { b: 'M14 8Q14 7 15 7L51 7Q54 7 52.4 9.54L46.57 18.81Q45.5 20.5 46.57 22.19L52.4 31.46Q54 34 51 34L15 34Q14 34 14 33z', s: 'M14 6V53' },
+  lock: { b: 'M17 24H47a7 7 0 0 1 7 7V46a7 7 0 0 1 -7 7H17a7 7 0 0 1 -7 -7V31a7 7 0 0 1 7 -7z', s: 'M19.5 24V17.5a12.5 12.5 0 0 1 25 0V24', m: 'M32 37V43', d: 'M28.2 36a3.8 3.8 0 0 1 7.6 0a3.8 3.8 0 0 1 -7.6 0z' }
+};
+function mi(name, size) {
+  var q = MI[name], t = q.t ? ' ' + q.t : '', side = (q.b ? '<path class="mi-b" d="' + q.b + '"/>' : '') + (q.s ? '<path d="' + q.s + '"/>' : ''), h = '', i;
+  for (i = 3; i > 0; i--) h += '<g transform="translate(0 ' + [0, 1.7, 3.4, 5][i] + ')' + t + '">' + side + '</g>';
+  return '<svg class="mi" viewBox="0 0 64 64" style="width:' + size + 'px;height:' + size + 'px" aria-hidden="true" focusable="false"><g class="mi-l">' + h + '</g><g class="mi-f"' + (q.t ? ' transform="' + q.t + '"' : '') + '>' +
+    side + (q.m ? '<path d="' + q.m + '"/>' : '') + (q.d ? '<path class="mi-d" d="' + q.d + '"/>' : '') + '</g></svg>';
+}
 function li(name, size, cls) {
   return '<svg class="li' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24"' + (size ? ' style="width:' + size + 'px;height:' + size + 'px"' : '') + ' aria-hidden="true" focusable="false">' + LI_PATHS[name] + '</svg>';
 }
@@ -13219,7 +13252,7 @@ function xpPerSet(u) {
 }
 SCREENS.profile = function () {
   var u = user, lv = levelOf(u.xp), left = examDaysLeft(u), got = achCount(u), ring = pct(lv.into, CONFIG.LEVEL_XP);   // 3.294.0 (the owner) no e-mail and no level lines here: the e-mail is in Account & backup
-  return '<div class="page bg-profile nav-pad profile"><div class="prof-top"><button class="icon-btn prof-gear" data-act="go" data-to="settings" aria-label="Settings">' + li('gear', 22) + '</button></div>' +   // 3.294.0 (the owner) one way to every setting: the gear, top right
+  return '<div class="page bg-profile nav-pad profile"><div class="prof-top"><button class="icon-btn prof-gear" data-act="go" data-to="settings" aria-label="Settings">' + mi('gear', 40) + '</button></div>' +   // 3.294.0 (the owner) one way to every setting: the gear, top right
     '<div class="prof-header"><button class="prof-ring" style="--p:' + ring + '" data-act="photo-ask" aria-label="' + (u.photo ? 'Change' : 'Add') + ' profile picture">' + avatarHtml(u) + '</button>' +
     '<div class="prof-name">' + esc(u.name) + '</div>' + (u.handle ? '<div class="prof-handle">@' + esc(u.handle) + '</div>' : '') +
     (u.bio ? '<button class="prof-bio" data-act="bio-edit">' + esc(u.bio) + '</button>' : '<button class="link prof-bio-add" data-act="bio-edit">Add bio</button>') +
@@ -13227,8 +13260,8 @@ SCREENS.profile = function () {
     '<button class="ach-strip" data-act="go" data-to="achievements">' + statIcon('star', 40) + '<span class="grow"><span class="ach-strip-t">Achievements</span><span class="ach-strip-l num">' + got + '/' + ACH.length + '</span>' +
     '<span class="pbar thin"><i style="width:' + pct(got, ACH.length) + '%"></i></span></span><span class="menu-arrow">' + li('chev', 20) + '</span></button>' +
     '<div class="menu-group">' +
-    menuRow('data-act="go" data-to="course"', '📚', 'Course', esc(courseName(courseOf(u))), ' wrap') +
-    menuRow('data-act="go" data-to="goals"', '🎯', 'My goal', left > 0 ? plural(left, 'day') + ' left' : u.goal.daily + ' a day') + '</div></div>';
+    menuRow('data-act="go" data-to="course"', 'book', 'Course', esc(courseName(courseOf(u))), ' wrap') +
+    menuRow('data-act="go" data-to="goals"', 'target', 'My goal', left > 0 ? plural(left, 'day') + ' left' : u.goal.daily + ' a day') + '</div></div>';
 };
 
 /* 3.295.0 (the owner, 21 Dec 2026) the profile, changed in one place: the picture, the name, the IOPET ID and the bio */
@@ -13238,9 +13271,9 @@ SCREENS['profile-edit'] = function () {
     '<div class="pe-head"><div class="pe-pw"><button class="pe-pic" data-act="photo-ask" aria-label="' + (u.photo ? 'Change' : 'Add') + ' profile picture">' + avatarHtml(u) + '</button>' +
     (u.photo ? '<button type="button" class="pe-ed" data-act="photo-edit" aria-label="Edit picture">' + li('edit', 18) + '</button>' : '') + '</div>' +
     '<button class="link" data-act="photo-ask">' + (u.photo ? 'Change picture' : 'Add a picture') + '</button></div><div class="lo-sp"></div><div class="lo-in">' +
-    grp(menuRow('data-act="edit-name"', '✏️', 'Name', esc(u.name), ' wrap') +
-      menuRow('data-act="handle-edit"', li('at', 22), 'IOPET ID', u.handle ? '@' + esc(u.handle) : 'Not set', ' wrap') +
-      menuRow('data-act="bio-edit"', li('chat', 22), 'Bio', u.bio ? esc(u.bio.split('\n')[0].slice(0, 40)) + (u.bio.length > 40 || u.bio.indexOf('\n') >= 0 ? '…' : '') : 'Add', ' wrap')) +
+    grp(menuRow('data-act="edit-name"', 'pencil', 'Name', esc(u.name), ' wrap') +
+      menuRow('data-act="handle-edit"', 'at', 'IOPET ID', u.handle ? '@' + esc(u.handle) : 'Not set', ' wrap') +
+      menuRow('data-act="bio-edit"', 'idcard', 'Bio', u.bio ? esc(u.bio.split('\n')[0].slice(0, 40)) + (u.bio.length > 40 || u.bio.indexOf('\n') >= 0 ? '…' : '') : 'Add', ' wrap')) +
     '<div class="small pe-note">Only you can see your picture, IOPET ID and bio for now.</div></div><div class="lo-sp"></div></div>';
 };
 /* the picture just chosen, moved and zoomed here before it is kept. CROP holds it (in the picture's own pixels: the middle of the
@@ -13354,9 +13387,9 @@ SCREENS.account = function () {
       '<div class="small muted">Your progress is only on this phone. If the phone is lost or reset, it can’t be brought back.</div>' +
       '<button class="btn btn-primary" data-act="adopt" data-to="signup">Create account &amp; back up</button>' +
       '<div class="center"><button class="link acc" data-act="adopt" data-to="login">I already have an account</button></div></div>' +
-      grp(menuRow('data-act="edit-name"', '✏️', 'Edit name', esc(firstName(u.name))) + legalRows()) +
+      grp(menuRow('data-act="edit-name"', 'pencil', 'Edit name', esc(firstName(u.name))) + legalRows()) +
       '<div class="tier-label">Danger zone</div>' +
-      grp(menuRow('data-act="delete-ask"', '❌', 'Delete guest data', '', ' danger')) + '</div><div class="lo-sp"></div></div>';
+      grp(menuRow('data-act="delete-ask"', 'trash', 'Delete guest data', '', ' danger')) + '</div><div class="lo-sp"></div></div>';
   }
   html += '<div class="card"><div class="lbl">Signed in as</div><div class="acct-email">' + esc(a.email) + '</div>' +
     '<div><span class="chip ' + (a.verified ? 'ok">' + li('check', 14) + ' Email confirmed' : 'warn">Email not confirmed') + '</span></div>' +
@@ -13364,10 +13397,10 @@ SCREENS.account = function () {
     '<div class="card"><div class="card-title">Cloud backup</div><div class="small muted" id="sync-line">' + esc(syncText()) + '</div>' +
     '<div class="small detail" id="sync-detail">' + esc(sync.err && sync.detail ? sync.detail : '') + '</div>' +
     (a.verified ? '<button class="btn btn-sec" id="sync-btn" data-act="sync-now"' + (sync.busy ? ' disabled' : '') + '>Back up now</button>' : '') + '</div>' +
-    grp(menuRow('data-act="edit-name"', '✏️', 'Edit name', esc(firstName(u.name))) +
-    menuRow('data-act="pass-edit"', '🔑', 'Change password', '') + legalRows()) +
+    grp(menuRow('data-act="edit-name"', 'pencil', 'Edit name', esc(firstName(u.name))) +
+    menuRow('data-act="pass-edit"', 'key', 'Change password', '') + legalRows()) +
     '<div class="tier-label">Danger zone</div>' +
-    grp(menuRow('data-act="delete-ask"', '❌', 'Delete account', '', ' danger')) +
+    grp(menuRow('data-act="delete-ask"', 'trash', 'Delete account', '', ' danger')) +
     '<div class="foot-note">Your password is never stored on this phone.</div></div><div class="lo-sp"></div></div>';
   return html;
 };
@@ -13418,8 +13451,8 @@ SCREENS.settings = function () {
   CONFIG.SESSION_SIZES.forEach(function (n) { seg += '<button class="seg-btn' + (s.size === n ? ' on' : '') + '" data-act="size" data-n="' + n + '">' + n + '</button>'; });
   return '<div class="page bg-profile">' + subHead('Settings') +   /* 3.294.0 (the owner, 21 Dec 2026) the one page of every setting, opened by the gear on the You tab */
     '<div class="tier-label">Account</div>' +
-    grp(menuRow('data-act="go" data-to="account"', '☁️', 'Account & backup', u.guest ? 'Not backed up' : !(db.auth && db.auth.verified) ? 'Confirm email' : sync.err ? 'Check' : 'On') +
-    menuRow('data-act="go" data-to="notifications"', '🔔', 'Notifications', on + ' of 2 on')) +
+    grp(menuRow('data-act="go" data-to="account"', 'cloud', 'Account & backup', u.guest ? 'Not backed up' : !(db.auth && db.auth.verified) ? 'Confirm email' : sync.err ? 'Check' : 'On') +
+    menuRow('data-act="go" data-to="notifications"', 'bell', 'Notifications', on + ' of 2 on')) +
     '<div class="tier-label">Practice</div>' +
     grp('<div class="card"><div class="toggle-label">Questions per session</div><div class="seg">' + seg + '</div></div>' +
     toggleRow('settings', 'shuffle', s.shuffle, 'Shuffle options', '')) +   /* 3.32.0 no "Show timer": practice has no clock now (a full paper keeps its own) */
@@ -13433,12 +13466,12 @@ SCREENS.settings = function () {
       return '<button class="seg-btn' + (s.theme === o[0] ? ' on' : '') + '" data-act="theme" data-v="' + o[0] + '" aria-pressed="' + (s.theme === o[0]) + '">' + o[1] + '</button>';
     }).join('') + '</div></div></div>' +
     '<div class="tier-label">More</div>' +
-    grp((PLAY ? '' : menuRow('data-act="go" data-to="redeem"', '🎫', 'Redeem a code', '')) +       /* 3.9.7 nothing is sold in the Play app */
-    (isAdminUser() ? menuRow('data-act="go" data-to="admin"', '🔑', 'Admin', 'codes · content') : '') +
-    menuRow('data-act="go" data-to="help"', '❓', 'Help & Support', '')) +
+    grp((PLAY ? '' : menuRow('data-act="go" data-to="redeem"', 'ticket', 'Redeem a code', '')) +       /* 3.9.7 nothing is sold in the Play app */
+    (isAdminUser() ? menuRow('data-act="go" data-to="admin"', 'wrench', 'Admin', 'codes · content') : '') +
+    menuRow('data-act="go" data-to="help"', 'help', 'Help & Support', '')) +
     '<div class="tier-label">Data</div>' +
-    grp(menuRow('data-act="reset-ask"', '🔄', 'Reset progress', '', ' danger')) +
-    '<button class="sign-out" data-act="signout-ask">' + li('logout', 20) + 'Sign out</button>' +   /* CHANGE #4: sign-out lives here only (3.294.0: behind the gear) */
+    grp(menuRow('data-act="reset-ask"', 'reset', 'Reset progress', '', ' danger')) +
+    '<button class="sign-out" data-act="signout-ask">' + mi('logout', 32) + 'Sign out</button>' +   /* CHANGE #4: sign-out lives here only (3.294.0: behind the gear) */
     '<div class="foot-note">IOPET v' + CONFIG.VERSION + (PLAY ? ' · Play' : '') + '<br>' + (!Store.persistent() ? 'Storage is blocked — data will not be saved.' :
       u.guest ? 'Data is saved on this phone only.' : 'Data is saved on this phone and backed up to your account.') + '</div></div>';
 };
@@ -13473,7 +13506,7 @@ SCREENS.privacy = function () { return docPage('Privacy policy', 'Your data<br>s
 /* 3.21.0 the Terms of Service, from CONFIG.TERMS: the same page as the privacy policy (the guard keeps it shut while there are none) */
 SCREENS.terms = function () { return docPage('Terms of Service', '', CONFIG.TERMS); };
 function legalRows() {                                               // the policy, and the terms once there are some
-  return menuRow('data-act="go" data-to="privacy"', '🔒', 'Privacy policy', '') + (CONFIG.TERMS ? menuRow('data-act="go" data-to="terms"', '📚', 'Terms of Service', '') : '');
+  return menuRow('data-act="go" data-to="privacy"', 'shield', 'Privacy policy', '') + (CONFIG.TERMS ? menuRow('data-act="go" data-to="terms"', 'doc', 'Terms of Service', '') : '');
 }
 
 SCREENS.help = function () {
@@ -13483,11 +13516,11 @@ SCREENS.help = function () {
       '<div class="faq-a">' + f.a + '</div></div>';
   });
   html += '</div><div class="tier-label">Contact</div>' +
-    grp(menuRow('data-act="feedback"', '💬', 'Send feedback', u.feedback.length ? u.feedback.length + ' sent' : '') +
-    menuRow('data-act="reports"', '🚩', 'Reported questions', String(u.reports.length))) +
+    grp(menuRow('data-act="feedback"', 'chat', 'Send feedback', u.feedback.length ? u.feedback.length + ' sent' : '') +
+    menuRow('data-act="reports"', 'flag', 'Reported questions', String(u.reports.length))) +
     '<div class="tier-label">Privacy and safety</div>' +
     grp(legalRows() +
-    (db.auth && db.auth.verified ? menuRow('data-act="sec-check"', '🔐', 'Check cloud security', '') : '')) +
+    (db.auth && db.auth.verified ? menuRow('data-act="sec-check"', 'lock', 'Check cloud security', '') : '')) +
     '<div class="about">' + logoStack(19) + '<div class="about-full">Indian Online Platform of Educational Training</div>' +
     '<div class="about-sub">Made in India · ek private pahal</div></div>' +
     '<div class="foot-note">IOPET v' + CONFIG.VERSION + ' · ' + esc(courseName(courseOf(u))) + ': ' + plural(mine.reduce(function (n, t) { return n + (BANK[t.id] || []).length; }, 0), 'question') + ' in ' + plural(mine.length, 'topic') + '</div></div>';
