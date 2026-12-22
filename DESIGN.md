@@ -851,6 +851,16 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   right, in Continue's colours (`--neutral`, `--on-neutral`) with a ring of the page, 48 px to touch; it opens the crop page on
   the picture the profile picture was cut from, where it was cut. That picture is kept on this phone only (IndexedDB
   `iopet.photo`, under the profile's id, never sent), and goes with Remove photo and with the profile.
+- 3.295.8 (the owner, 22 Dec 2026):
+  - Unlock (Redeem a code, and a pack's page) stands where and as a question's Continue (`codeDock()`: `.sm-dock`,
+    `btn-neutral`), one builder for both pages.
+  - Every sheet's field has Cancel's line (`--bw-opt` in `--edge`), as the IOPET ID sheet's. The Change password sheet's note
+    is quiet (`.m-note`, `--fld-note`), and its buttons are laid out as the Quit sheet's (`.m-actions.qs`: Cancel above,
+    Update in Continue's colours).
+  - The password eye (`eyeSvg()`, sign-in and sheets): while the password is hidden, the eye has a cut across it (a mask
+    leaves a gap round the cut); a tap shows the password and the cut goes.
+  - A row (`.menu-item`) or the Achievements strip greys (`--surface-2`) under the finger every time. The tap waits
+    110 ms, so the grey is seen before a new page comes, and the row stays grey while the sheet it opened is up.
 - Every sheet (`.modal`) rises solid (only `m-up`); behind it the page steps back blurred under `--veil`
   (blur 5.2 px, saturate .5), as behind a question's result sheet, and only that veil fades in (3.291.4).
   3.293.0 (the owner, as iOS does): the veil is never faded; its blur grows from 0 to 5.2 px with the rising sheet (`m-veil`, on
