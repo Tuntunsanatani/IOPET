@@ -1,5 +1,5 @@
-# Settings icons (prototypes, 22 Dec 2026)
-Not in the app yet: the owner picks one look first. Look A: grey and the flame. Look B: each thing in its own colour. Look C: B on a 20 x 20 grid.
-- `icons.js`: every drawing (64 box; face, light rim, side straight below as Continue's lip), looks A and B
-- `node pixel.js`: writes `pixel.json` (look C) from look B
-- `node page.js out.html`: the page that compares the three; `node sheet.js out.png`: a contact sheet
+# Settings icons (prototypes, round 2, 22 Dec 2026)
+Not in the app yet: the owner picks one look first. The owner's word: one colour, black and white, grey only as the shade; real icons, not emoji.
+Look 1: solid. Look 2: outline. (Round 1, in colour and in pixels, was turned down; it is in git history.)
+- `icons.js`: every drawing (64 box, plain ES5), both looks, light and dark
+- `node page.js out.html`: the page that compares them; `node sheet.js out.png`: a contact sheet
