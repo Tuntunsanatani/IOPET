@@ -67,10 +67,10 @@ try {
   const root = rule(':root'), light = rule('[data-theme="light"]');
   const BTN = /(^|[\s,>+~])[^,]*(\.btn|\.q-skip|\.au-go|\.sign-out|\.qr-go)(?![\w-])/;
   const FINAL = [
-    { what: 'action buttons: the words one weight lighter (600) with a little space between the letters (.03em)', since: '3.33.1', status: 'FINAL, the owner, 18 Nov 2026',
+    { what: 'action buttons: the words 700, as heavy as Brilliant\'s Continue (3.295.7; 600 from 3.33.1), with a little space between the letters (.03em)', since: '3.33.1, 700 in 3.295.7', status: 'FINAL, the owner, 18 Nov 2026; 700 changed at the owner\'s request, 22 Dec 2026',
       test: () => {
         const e = [];
-        if (!/(^|;)--fw-btn:600(;|$)/.test(root) || !/(^|;)--ls-btn:\.03em(;|$)/.test(root)) e.push(':root must hold --fw-btn:600 and --ls-btn:.03em');
+        if (!/(^|;)--fw-btn:700(;|$)/.test(root) || !/(^|;)--ls-btn:\.03em(;|$)/.test(root)) e.push(':root must hold --fw-btn:700 and --ls-btn:.03em');
         if (/--fw-btn|--ls-btn/.test(light)) e.push('the light look must not redefine --fw-btn / --ls-btn');
         for (const sel of ['.btn', '.btn-sec,.btn-line,.q-skip', '.au-go', '.sign-out'])
           if (!rule(sel).includes('font-weight:var(--fw-btn);letter-spacing:var(--ls-btn)')) e.push(sel + ' must use font-weight:var(--fw-btn);letter-spacing:var(--ls-btn)');
