@@ -127,7 +127,7 @@
   --warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);   /* a warning or an info box has no hue of its own; 3.29.0 a panel like any other */
   --info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);
   --pur-bg:var(--primary-soft);--pur-line:var(--line-2);
-  --nav:#1C1C1C;--nav-0:rgba(28,28,28,0);--flash:#FFFFFF;--flash-glow:rgba(255,255,255,.55);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#2C2C2C;--pn:#1C1C1C;--bar-track:#494949;--pn-line:#333333;--pn-shade:none;--press-hi:rgba(255,255,255,.1);--press-lo:rgba(255,255,255,0);
+  --nav:#1C1C1C;--nav-0:rgba(28,28,28,0);--flash:#FFFFFF;--flash-glow:rgba(255,255,255,.55);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#2C2C2C;--pn:#1C1C1C;--bar-track:#494949;--pn-line:#333333;--pn-shade:none;--pn-en:#636363;--press-hi:rgba(255,255,255,.1);--press-lo:rgba(255,255,255,0);
   --pn-on:#241D12;--pn-on-line:#4A3A1F;   /* a chapter on the go or passed: a faint warmth of the flame on its panel */
   --ripple:rgba(255,255,255,.14);--tap-line:var(--primary);--tap-tint:rgba(255,159,10,.14);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--tap-ring:rgba(255,159,10,.34);   /* a touch on a chapter: the course colour (green is for "right") */
   --modal:var(--surface);--scrim:rgba(0,0,0,.66);--toast:#2A2A2A;--shadow:rgba(0,0,0,.5);
@@ -207,7 +207,7 @@
   --purple-dark:#A35200;
   --green:var(--good-ink);--red:var(--wrong-ink);--blue:#1F58CC;--orange:var(--primary-ink);
   --ok-line:#B4E6D3;--bad-line:#F5C2BD;--warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);--info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);--pur-line:var(--line-2);
-  --nav:#FFFFFF;--nav-0:rgba(255,255,255,0);--flash:#141414;--flash-glow:rgba(20,20,20,.16);--lock:#141414;--lock-hi:#FF8D23;--navsel:#E3E3E3;--pn:var(--surface);--bar-track:var(--fill-2);--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;--press-hi:rgba(0,0,0,0);--press-lo:rgba(0,0,0,.025);--pn-on-line:#F5D3A3;
+  --nav:#FFFFFF;--nav-0:rgba(255,255,255,0);--flash:#141414;--flash-glow:rgba(20,20,20,.16);--lock:#141414;--lock-hi:#FF8D23;--navsel:#E3E3E3;--pn:var(--surface);--bar-track:var(--fill-2);--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;--pn-en:#B1B1B1;--press-hi:rgba(0,0,0,0);--press-lo:rgba(0,0,0,.025);--pn-on-line:#F5D3A3;
   --ripple:rgba(20,20,20,.09);--tap-line:var(--primary);--tap-tint:rgba(255,159,10,.10);--glass:rgba(255,255,255,.5);--glass-hi:rgba(255,255,255,.95);--glass-edge:rgba(255,255,255,.6);--glass-sh:rgba(163,82,0,.14);--tap-ring:rgba(255,159,10,.26);--scrim:rgba(20,20,20,.40);--toast:#141414;--shadow:rgba(20,20,20,.14);
   --glow-a:rgba(255,159,10,.14);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.10);
   --bar:#FFFFFF;
@@ -2112,7 +2112,7 @@ a.link{text-decoration:none}
 .path .topic-info{display:flex;flex-direction:column;justify-content:center}   /* 3.111.0 (the owner) the words in the panel's middle; with a bar under them, the three rise together */
 .path .ch-en{font-weight:700;letter-spacing:var(--ls-xs)}
 .path .ch-name{margin-top:5px}   /* the Hindi name with room to breathe under it (Devanagari reads closer than Latin); 3.111.0 (the owner) 8 px, the pair less crowded */
-.path .ch-panel .ch-en{color:var(--pn-line);opacity:1}   /* 3.292.0 (the owner, 21 Dec 2026, told it reads about 1.3 : 1 in light and 1.5 : 1 in dark, and asked for it all the same) the English name on every panel, locked or open, the Mock papers panel's too, in the panel's own line grey (`--pn-line`): as faint as the line round it, so the Hindi name leads. Was 3.163.0 */   /* 3.163.0 (the owner: the quarter-strength name of 3.135.0 was a bug, 1.7 : 1 in light and 2.1 : 1 in dark) the English name in --ink3, the quiet grey of the app: 5.4 : 1 in light, 5.7 : 1 in dark, on every panel of every course. Was 3.135.0: the Hindi name's ink at 25 %; the Mock papers panel keeps its label */
+.path .ch-panel .ch-en{color:var(--pn-en);opacity:1}   /* 3.295.6 (the owner, 22 Dec 2026: almost lost in the panel) a quarter of the way from the panel's line to the ink: #636363 at night (about 2.9 : 1), #B1B1B1 by day (about 2.1 : 1) */   /* 3.292.0 (the owner, 21 Dec 2026, told it reads about 1.3 : 1 in light and 1.5 : 1 in dark, and asked for it all the same) the English name on every panel, locked or open, the Mock papers panel's too, in the panel's own line grey (`--pn-line`): as faint as the line round it, so the Hindi name leads. Was 3.163.0 */   /* 3.163.0 (the owner: the quarter-strength name of 3.135.0 was a bug, 1.7 : 1 in light and 2.1 : 1 in dark) the English name in --ink3, the quiet grey of the app: 5.4 : 1 in light, 5.7 : 1 in dark, on every panel of every course. Was 3.135.0: the Hindi name's ink at 25 %; the Mock papers panel keeps its label */
 .path .ch-panel .ch-name{font-size:calc(var(--fs-md) * 1.05)}.path .ch-panel .ch-en,.path .ch-panel.pack-panel .ch-name{font-size:calc(var(--fs-xs) * 1.05)}.path .k-done .ch-name{font-weight:600}.path .ch-panel .topic-info{margin-left:12px}   /* 3.136.0 (the owner) the panel's words 10 % smaller (3.137.0; 20 % in 3.136.0 read too small), in the same place; a passed chapter's Hindi name as bold as any other (its tick and coloured line already say it is done) */
 .path .ch-prog{margin-top:12px;padding-top:12px}   /* 3.111.0 the bar 24 px under the name, centred with the words */
 .path .ch-en{text-transform:none;font-size:var(--fs-md);letter-spacing:var(--ls-lg)}   /* 3.133.0 (the owner, 5 Dec 2026) back to Title Case, 15 px, as big to the eye as the Hindi under it, its letters as close as the Hindi's, Inter 700 as before 3.124.0 (800 read too bold at 15 px); was 3.123.0 (the owner, 4 Dec 2026, option 2) capitals again, 20 % smaller (12) with air between the letters: a small label over the Hindi name */   /* 3.93.0 (the owner) the English label in capitals, a pair with the Hindi name under it */
@@ -6382,7 +6382,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.295.5',
+  VERSION: '3.295.6',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
