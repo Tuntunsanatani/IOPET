@@ -865,6 +865,9 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   Exam target, Send feedback) is one height, 500 px (92% of a short screen at most): room for three fields, and no sheet holds
   more. Its fields stand under the heading; Cancel/Save stand at its foot (`.m-actions.qs`, Save in Continue's colours), at
   least 32 px below them. A sheet's text box has its fields' line; the Bio note is quiet as the others.
+- 3.295.10 (the owner, 22 Dec 2026) a sheet with fields has no Cancel: it is closed by pulling it down or tapping the veil.
+  Its one button (Save, Update, Send) stands at its foot; the sheet is 440 px (60 px less), so its fields' room is the same.
+  The Quit sheet keeps its own way out.
 - Every sheet (`.modal`) rises solid (only `m-up`); behind it the page steps back blurred under `--veil`
   (blur 5.2 px, saturate .5), as behind a question's result sheet, and only that veil fades in (3.291.4).
   3.293.0 (the owner, as iOS does): the veil is never faded; its blur grows from 0 to 5.2 px with the rising sheet (`m-veil`, on
