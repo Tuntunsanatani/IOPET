@@ -1008,23 +1008,43 @@ html.on-splash{--bg:#1C1C1C;--bg-deep:#1C1C1C;--bar:#1C1C1C}   /* from the very 
 /* ── PROFILE + SUB-SCREENS ── */
 .prof-header{text-align:center;padding:4px 0 0}
 .profile{position:relative}.prof-top{position:absolute;top:12px;right:12px;z-index:1}.icon-btn.prof-gear{border:0;background:none}.icon-btn.prof-gear:active{background:var(--surface-2)}   /* 3.294.0 (the owner) the gear, top right: the way to every setting */
-.prof-ring{display:block;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.prof-avatar{display:block;margin:0 auto}.prof-photo{object-fit:cover;background:var(--surface-3)}
+.prof-avatar{display:block;margin:0 auto}.prof-photo{object-fit:cover;background:var(--surface-3)}
 .prof-bio{display:block;max-width:100%;margin:4px auto 0;padding:0;border:0;background:none;color:var(--ink2);font-size:var(--fs-sm);line-height:1.45;letter-spacing:var(--ls-sm);white-space:pre-line;overflow-wrap:break-word;text-align:center}
-.prof-bio-add{margin-top:4px;font-size:var(--fs-sm)}
-.prof-ring{width:108px;height:108px;margin:0 auto 12px;border-radius:50%;padding:8px;background:var(--fill-2);background:conic-gradient(var(--primary) calc(var(--p) * 1%),var(--fill-2) 0)}
-.prof-avatar{width:92px;height:92px;line-height:92px;border-radius:50%;background:var(--surface-3);color:var(--ink);font-size:36px;font-weight:700;box-shadow:0 0 0 2px var(--bg)}
+.prof-avatar{width:92px;height:92px;line-height:92px;text-align:center;border-radius:50%;background:var(--surface-3);color:var(--ink);font-size:36px;font-weight:700;box-shadow:0 0 0 2px var(--bg)}
 .prof-name{font-size:var(--fs-2xl);font-weight:700;line-height:1.25;word-wrap:break-word;overflow-wrap:break-word;letter-spacing:var(--ls-2xl)}
 .prof-email{font-size:var(--fs-sm);color:var(--ink2);margin-top:2px;word-break:break-all;letter-spacing:var(--ls-sm)}
 .prof-rank{display:inline-flex;align-items:center;background:var(--primary-soft);border-radius:var(--r-pill);padding:4px 12px;font-size:var(--fs-sm);font-weight:600;color:var(--ink);margin-top:12px;letter-spacing:var(--ls-sm)}
 .prof-rank .li{margin:0 4px 0 -2px;color:var(--gold)}   /* 3.10.0 the level: a neutral pill, its star gold (a reward) */
 .prof-next{font-size:var(--fs-sm);color:var(--ink2);margin-top:8px;letter-spacing:var(--ls-sm)}
 .prof-next b{color:var(--ink);font-weight:700}
-.prof-edit{width:auto;min-height:var(--h-btn);margin:12px auto 0;padding:8px 24px;font-size:var(--fs-sm)}   /* 3.295.0 (the owner) Edit profile, under the bio, as on Instagram */
+.prof-edit{margin-top:4px;font-size:var(--fs-sm)}   /* 3.299.0 (the owner) Edit profile, a text under the name */
+/* 3.299.0 (the owner, 22 Dec 2026) the You tab is two pages on one screen. Behind, the cover photo: the way to the profile's own settings.
+   In front, the sheet with the picture, the name and the rows. The cover's lower line runs through the picture's middle. pfDraw() moves it. */
+.page.pf{position:absolute;top:0;right:0;bottom:0;left:0;min-height:0;padding:0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;--cv:152px}
+.page.pf>*{margin:0 !important}   /* its parts stand where they are put, not one under the other */
+.pf-cover{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;padding:0;border:0;background:var(--surface-3);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-pic{position:absolute;top:0;right:0;bottom:0;left:0;will-change:transform,filter}
+.pf-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}.pf-img.under{top:100%;-webkit-transform:scaleY(-1);transform:scaleY(-1)}   /* under it, its mirror: the see-through sheet never shows where the cover ends */
+.pf-add{position:absolute;left:calc(50% - 80px);top:calc(50% - 22px);width:160px;min-height:var(--tap);text-align:center}
+.pf-other{position:absolute;top:0;left:0;right:0;padding-top:var(--cv);pointer-events:none;will-change:transform,filter,opacity}
+.pf-paper{position:relative;margin:0 -40px;padding:0 64px 136px;padding-bottom:calc(136px + env(safe-area-inset-bottom));background:var(--bg);pointer-events:auto}   /* wider than the screen: its blurred sides are never seen */
+.pf-paper:before{content:'';display:table}
+.pf-paper .prof-header{padding-top:0}.pf-paper .ach-strip{margin-top:12px}.pf-paper .menu-group{margin-top:24px}
+.pf-dp{display:block;width:136px;height:136px;margin:-68px auto 8px;padding:4px;border:0;border-radius:50%;background:var(--bg);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-dp .prof-avatar{width:128px;height:128px;line-height:128px;font-size:var(--fs-end);box-shadow:none;-webkit-user-drag:none}
+.pf-fog{position:absolute;top:0;right:40px;bottom:0;left:40px;display:none;pointer-events:none}.pf-fog.on{display:block}
+.pf-f1{-webkit-mask-image:linear-gradient(transparent,#000 25%);mask-image:linear-gradient(transparent,#000 25%)}
+.pf-f2{-webkit-mask-image:linear-gradient(transparent 18%,#000 48%);mask-image:linear-gradient(transparent 18%,#000 48%)}
+.pf-f3{-webkit-mask-image:linear-gradient(transparent 40%,#000 75%);mask-image:linear-gradient(transparent 40%,#000 75%)}
+.pf-shut{position:absolute;top:-68px;right:0;bottom:0;left:0;width:100%;display:none;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.pf.open .pf-shut{display:block}
+.pf .icon-btn.prof-gear,.pf-me{position:absolute;top:0;right:0;background:var(--surface);--mi-in:var(--surface)}
+.pf-me{display:flex;align-items:center;min-height:var(--tap);padding:0 16px 0 8px;border:0;border-radius:var(--r-pill);color:var(--ink);font-size:var(--fs-sm);font-weight:600;letter-spacing:var(--ls-sm);white-space:nowrap;visibility:hidden;opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.pf-me .mi{margin-right:8px}
+.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--surface-2);--mi-in:var(--surface-2)}
 .prof-handle{font-size:var(--fs-sm);color:var(--ink2);margin-top:2px;letter-spacing:var(--ls-sm);overflow-wrap:break-word}
 .pe-head{display:flex;flex-direction:column;align-items:center;padding:8px 0 16px}.pe-pic{display:block;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-head .link{margin-top:8px}
 .pe-note{margin-top:24px;color:var(--fld-note)}   /* 3.295.5 (the owner) a step away from the box, and only a tenth louder than its line */
 .pe-pw{position:relative;z-index:1}.pe-ed{position:absolute;right:-4px;bottom:-4px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:3px solid var(--bg);border-radius:50%;background:var(--neutral);color:var(--on-neutral);cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-ed:after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}   /* 3.295.5 (the owner) the picture opened again where it was cut: Continue's colours, 48 px to touch */
-.page.low{display:flex;flex-direction:column}.lo-sp{flex:1 1 0;min-height:0}.lo-sp.x2{flex-grow:2}.page.low>.sub-header+.lo-sp+.lo-in>:first-child{margin-top:0 !important}   /* 3.295.5 (the owner) a short page of tiles stands low, in the thumb's reach; a tall one is as before */
+.page.low{display:flex;flex-direction:column}.lo-sp{flex:1 1 0;min-height:0}.lo-in>.menu-group+.menu-group{margin-top:24px}.lo-sp.x2{flex-grow:2}.page.low>.sub-header+.lo-sp+.lo-in>:first-child{margin-top:0 !important}   /* 3.295.5 (the owner) a short page of tiles stands low, in the thumb's reach; a tall one is as before */
 /* 3.295.0 (the owner: "zoom in, zoom out, and the part I choose goes on the DP") the picture is moved and zoomed under a round window */
 .err-page{display:flex;flex-direction:column}   /* a page whose button stands in the dock at its foot (3.295.4; Unlock 3.295.8) */.crop-page{display:flex;flex-direction:column}.crop-mid{flex:1;display:flex;flex-direction:column;padding:0 0 16px}.crop-mid:before{content:'';flex:2}.crop-mid:after{content:'';flex:1}.crop-page .sm-dock{margin-top:0 !important}   /* 3.295.1 (the owner) the picture and its slider low, near the thumb, two thirds of the way down from the title to Use this picture */
 .crop-box{position:relative;width:100%;max-width:360px;margin:0 auto;overflow:hidden;border-radius:var(--r-md);background:var(--surface-3);touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
@@ -6356,7 +6376,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.298.0',
+  VERSION: '3.299.0',
   SPLASH_MS: 560,                              // CHANGE #7 (was 2200); 3.297.0 the least the splash shows: lamp and name have arrived by then
   SPLASH_RM_MS: 400,                           // ... when the phone asks for no animations: the name only fades in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -6391,7 +6411,7 @@ var CONFIG = {
   TERMS: { updated: '20 November 2026', parts: [
       { t: "What IOPET is", d: ["A practice app for school students, run by IOPET Authority (Tuntun Sanatani). It checks your answers and keeps your record.", "It helps you study. It does not replace your school, your teacher or the exam’s official notices, and it cannot promise a result."] },
       { t: "Who can use it", d: ["Anyone can practise as a guest.", "Under 18? Use IOPET with the permission of a parent or guardian, and read these terms together."] },
-      { t: "Your account", d: ["Sign up with your own email and keep your password to yourself: you are responsible for your account.", "Delete it any time: You → Account & backup → Delete account."] },
+      { t: "Your account", d: ["Sign up with your own email and keep your password to yourself: you are responsible for your account.", "Delete it any time: You → Edit profile → Account & backup → Delete account."] },
       { t: "Using IOPET fairly", d: ["Don’t copy, sell or share the questions, explanations, packs or codes.", "Don’t try to get into other people’s accounts or parts of the app, or to break or overload it. An account that does may be closed."] },
       { t: "Questions and answers", d: ["Every question and answer is checked with care, but a mistake can slip through. If one looks wrong, tap its flag and say what is wrong."] },
       { t: "Packs and payments", d: ["Some packs are paid. Pay by UPI outside the app and get a code (or get one from your teacher), or your teacher unlocks the pack for your email. A code works once, for the account that uses it. Keep your payment screenshot.", "Refunds: within 7 days of paying if the pack is not opened yet; within 24 hours of opening it if it is. Write to iopetsupport@gmail.com with the screenshot and your account email; the money goes back to the account it came from.", "A payment or a code that does not work: the same address."] },
@@ -6418,7 +6438,7 @@ var PLAY = (function () {
    The stored positions u.quote / u.tip are still kept as they are, so older versions of the app read the same backup.) */
 var FAQ = [
   { q: 'Where is my data stored?', a: 'On this phone, so the app works offline. With a confirmed account, a copy is also kept in the cloud (Google, Mumbai) that only you can open. As a guest, it stays on this phone.' },
-  { q: 'How do I move to a new phone?', a: 'Sign in with the same email and password; your XP, streak, progress and settings come back. Confirm your email on the old phone first: You → Account & backup.' },
+  { q: 'How do I move to a new phone?', a: 'Sign in with the same email and password; your XP, streak, progress and settings come back. Confirm your email on the old phone first: You → Edit profile → Account & backup.' },
   { q: 'How does the streak work?', a: 'Answer one question a day to keep it growing. Miss a full day and it starts again from 1.' },
   { q: 'How are questions chosen?', a: 'First the ones you got wrong, then new ones, then ones you know, for revision.' },
   { q: 'What does “mastered” mean?', a: 'Your last answer to it was right. Topic progress = mastered ÷ all questions.' },
@@ -6428,7 +6448,7 @@ var FAQ = [
   { q: 'Why is a topic locked?', a: 'Some open only after you master part of an earlier one. Tap it to see what’s needed.' },
   { q: 'Does the app work offline?', a: 'Yes. Only signing in, creating an account and backing up need internet. What you do offline backs up later.' },
   { q: 'I forgot my password', a: 'Tap “Forgot password?” when signing in and enter your email. Open the link we send and choose a new password. Keep your email safe: whoever opens it can do this.' },
-  { q: 'How do I delete my account?', a: 'You → Account & backup → Delete account. Enter your password; your login, backup and the data on this phone are deleted for good.' }
+  { q: 'How do I delete my account?', a: 'You → Edit profile → Account & backup → Delete account. Enter your password; your login, backup and the data on this phone are deleted for good.' }
 ];
 
 /* Achievements — each unlocks from real stats. val(u) is the current value, goal is the target. */
@@ -7790,7 +7810,7 @@ function endSession() {
   sync = newSync();
   q.forEach(function (x) { if (x.cb) x.cb('stale'); });
 }
-function dropLocal(uid) { if (PSRC) PSRC.drop(uid); delete db.users[uid]; delete db.sync[uid]; if (db.owns) delete db.owns[uid]; dropPaper(uid); }
+function dropLocal(uid) { if (PSRC) { PSRC.drop(uid); coverDrop(uid); } delete db.users[uid]; delete db.sync[uid]; if (db.owns) delete db.owns[uid]; dropPaper(uid); }
 
 /* A successful sign-up or sign-in. Returns true when this phone had no copy of the account yet. */
 function enterAccount(j, nameHint, adopt, isNew, carry) {
@@ -7815,6 +7835,7 @@ function enterAccount(j, nameHint, adopt, isNew, carry) {
     if (fresh) { u.goal = clone(g.goal); u.settings = clone(g.settings); u.notif = clone(g.notif); u.quote = g.quote; u.tip = g.tip; }
     if (g.course && (!u.course || g.courseAt > u.courseAt)) { u.course = g.course; u.courseAt = g.courseAt; }   // the course comes along too
     fixUser(u); pruneDays(u); checkAch(u);
+    coverMove(g.id, uid);                                    // 3.299.0 the cover photo comes along (before what is left behind goes)
     if (g.guest) { delete db.users.guest; dropPaper('guest'); } else dropLocal(g.id);
     delete db.sync[uid];                                     // this phone now holds work the cloud has never seen: the next backup joins, never replaces
   }
@@ -8238,7 +8259,7 @@ function paint(quiet) {
   navStop();                                        // 3.35.0 (a morph still going ends with any new drawing)
   var keep = quiet ? curScroll() : 0, was = stack.length ? top() : null, e, html, sc, old = elScreens.firstChild, off, offMs = 0, wide;
   refreshDue = false;                               // this paint shows everything as it is now
-  calmClass();
+  calmClass(); coverLoad();
   stopTimer();
   if (celeEl && !quiet) closeCelebration();         // a new page ends a celebration that is still showing
   hideModal();
@@ -8262,7 +8283,7 @@ function paint(quiet) {
   elScreens.innerHTML = '<div class="screen' + (off ? ' still' : '') + '" data-screen="' + e.s + '">' + html + '</div>';
   sc = elScreens.firstChild;
   if (qTurnIn) { qTurnIn = false; if (e.s === 'practice' && !motionOff() && !(user && user.settings.calm)) sc.classList.add('qn'); }   // 3.161.0 never with Reduce animations or the phone's reduce-motion   // 3.160.0 the next question fades in, nothing moves
-  if (elPhone) elPhone.classList.toggle('bar-top', !!sc.querySelector('.subj-row, .hi-pic'));   // 3.131.0 the subject bar is pinned at the top: no fade over it
+  if (elPhone) elPhone.classList.toggle('bar-top', !!sc.querySelector('.subj-row, .hi-pic, .pf'));   // 3.131.0 the subject bar is pinned at the top: no fade over it
   wide = !!sc.querySelector('.page.qz') && wideNow();
   if (elPhone && elPhone.classList.contains('wide') !== wide) { outStop(); elPhone.classList.toggle('wide', wide); }   // 3.58.0 a lying tablet: a set or a paper across the screen
   hiNums(sc);
@@ -8491,6 +8512,7 @@ function appBack() {
     if (S && !S.exam && !S.done && S.items[S.i] && S.items[S.i].why && qStage(S.items[S.i]) === 'done') { ACTIONS.why(elScreens.querySelector('.qr-why') || elScreens); return true; }
     askQuit(); return true;
   }
+  if (e.s === 'profile' && PF && PF.shut()) return true;   // 3.299.0 the open cover shuts first
   if (stack.length > 1) { stack.pop(); paint(); return true; }
   if (e.s === 'course' && e.p && e.p.must && user && user.guest) { reset('hi'); return true; }   // 3.297.0 the exam question leads back to Welcome
   if (TABS[e.s] && e.s !== 'home') { reset('home'); return true; }
@@ -9456,6 +9478,7 @@ var MI = {
   target: { b: 'M7 29a25 25 0 0 1 50 0a25 25 0 0 1 -50 0z', m: 'M18.5 29a13.5 13.5 0 0 1 27 0a13.5 13.5 0 0 1 -27 0z', d: 'M27.5 29a4.5 4.5 0 0 1 9 0a4.5 4.5 0 0 1 -9 0z' },
   gear: { b: 'M25.15 9.95Q27.37 9.03 27.59 6.64L27.77 4.69Q27.99 2.3 30.39 2.3L33.61 2.3Q36.01 2.3 36.23 4.69L36.41 6.64Q36.63 9.03 38.85 9.95L40.63 10.69Q42.85 11.61 44.69 10.07L46.2 8.82Q48.04 7.28 49.74 8.98L52.02 11.26Q53.72 12.96 52.18 14.8L50.93 16.31Q49.39 18.15 50.31 20.37L51.05 22.15Q51.97 24.37 54.36 24.59L56.31 24.77Q58.7 24.99 58.7 27.39L58.7 30.61Q58.7 33.01 56.31 33.23L54.36 33.41Q51.97 33.63 51.05 35.85L50.31 37.63Q49.39 39.85 50.93 41.69L52.18 43.2Q53.72 45.04 52.02 46.74L49.74 49.02Q48.04 50.72 46.2 49.18L44.69 47.93Q42.85 46.39 40.63 47.31L38.85 48.05Q36.63 48.97 36.41 51.36L36.23 53.31Q36.01 55.7 33.61 55.7L30.39 55.7Q27.99 55.7 27.77 53.31L27.59 51.36Q27.37 48.97 25.15 48.05L23.37 47.31Q21.15 46.39 19.31 47.93L17.8 49.18Q15.96 50.72 14.26 49.02L11.98 46.74Q10.28 45.04 11.82 43.2L13.07 41.69Q14.61 39.85 13.69 37.63L12.95 35.85Q12.03 33.63 9.64 33.41L7.69 33.23Q5.3 33.01 5.3 30.61L5.3 27.39Q5.3 24.99 7.69 24.77L9.64 24.59Q12.03 24.37 12.95 22.15L13.69 20.37Q14.61 18.15 13.07 16.31L11.82 14.8Q10.28 12.96 11.98 11.26L14.26 8.98Q15.96 7.28 17.8 8.82L19.31 10.07Q21.15 11.61 23.37 10.69z', m: 'M23.5 29a8.5 8.5 0 0 1 17 0a8.5 8.5 0 0 1 -17 0z' },
   at: { s: 'M23 29a9 9 0 0 1 18 0a9 9 0 0 1 -18 0zM41 19.5V32a6.7 6.7 0 0 0 13.4 0V29A22.4 22.4 0 1 0 45.5 47' },
+  image: { b: 'M12 7H52a7 7 0 0 1 7 7V44a7 7 0 0 1 -7 7H12a7 7 0 0 1 -7 -7V14a7 7 0 0 1 7 -7z', m: 'M6 42L21 27.5L33 39.5L41 32L58 46', d: 'M39 20a4.2 4.2 0 0 1 8.4 0a4.2 4.2 0 0 1 -8.4 0z' },   // 3.299.0 the cover photo
   idcard: { b: 'M12 8H52a7 7 0 0 1 7 7V43a7 7 0 0 1 -7 7H12a7 7 0 0 1 -7 -7V15a7 7 0 0 1 7 -7z', m: 'M16.5 23.5a4.5 4.5 0 0 1 9 0a4.5 4.5 0 0 1 -9 0zM13.5 39.5C13.5 34.5 16.5 33.5 21 33.5S28.5 34.5 28.5 39.5M39 23.5H48.5M39 34.5H48.5' },
   chat: { b: 'M14 5H50a9 9 0 0 1 9 9V34a9 9 0 0 1-9 9H32L20.5 52.5Q17 54.5 17 50.5V43H14a9 9 0 0 1-9-9V14a9 9 0 0 1 9-9z', d: 'M16.4 24a3.6 3.6 0 0 1 7.2 0a3.6 3.6 0 0 1 -7.2 0zM28.4 24a3.6 3.6 0 0 1 7.2 0a3.6 3.6 0 0 1 -7.2 0zM40.4 24a3.6 3.6 0 0 1 7.2 0a3.6 3.6 0 0 1 -7.2 0z' },
   flag: { b: 'M14 8Q14 7 15 7L51 7Q54 7 52.4 9.54L46.57 18.81Q45.5 20.5 46.57 22.19L52.4 31.46Q54 34 51 34L15 34Q14 34 14 33z', s: 'M14 6V53' },
@@ -9900,7 +9923,7 @@ function trGo(ch, lv) { if (trFit(ch)) trStart(ch); else go('train', { ch: ch, l
 ACTIONS.train = function (el) { var ch = el.getAttribute('data-ch') || ''; if (has(TRAIN, ch) && trOpen(user, topicsOf(user), ch)) trGo(ch, trFirst(user, ch)); };
 /* the checks open a training directly (a browser run by a test only: navigator.webdriver) */
 if (navigator.webdriver) window.__iopetOpenTrain = function (ch) { if (has(TRAIN, ch)) trGo(ch, 0); };
-if (navigator.webdriver) window.__iopetProf = { crop: function () { return CROP; }, screen: function () { return top().s; }, user: function () { return user; }, repaint: function () { repaint(); } };   // 3.295.0 the checks move a picture
+if (navigator.webdriver) window.__iopetProf = { crop: function () { return CROP; }, screen: function () { return top().s; }, user: function () { return user; }, repaint: function () { repaint(); }, pf: function () { return PF && PF.at(); }, cover: function () { return { id: COVER.id, on: !!COVER.im, none: COVER.none }; } };   // 3.295.0 the checks move a picture
 if (navigator.webdriver) window.__iopetQz = { s: function () { return S; }, repaint: function () { repaint(); }, bank: function () { return BANK; } };   // 3.247.0 the checks open any question in a set
 ACTIONS['train-locked'] = function () { sense('refuse'); toast('Training opens when you pass Mark 1.', li('lock', 18)); };
 SCREENS.train = function (p) {
@@ -13263,18 +13286,139 @@ function xpPerSet(u) {
   return n >= 2 && xp > 0 ? Math.round(xp / n) : 0;
 }
 SCREENS.profile = function () {
-  var u = user, lv = levelOf(u.xp), left = examDaysLeft(u), got = achCount(u), ring = pct(lv.into, CONFIG.LEVEL_XP);   // 3.294.0 (the owner) no e-mail and no level lines here: the e-mail is in Account & backup
-  return '<div class="page bg-profile nav-pad profile"><div class="prof-top"><button class="icon-btn prof-gear" data-act="go" data-to="settings" aria-label="Settings">' + mi('gear', 40) + '</button></div>' +   // 3.294.0 (the owner) one way to every setting: the gear, top right
-    '<div class="prof-header"><button class="prof-ring" style="--p:' + ring + '" data-act="photo-ask" aria-label="' + (u.photo ? 'Change' : 'Add') + ' profile picture">' + avatarHtml(u) + '</button>' +
+  var u = user, left = examDaysLeft(u), got = achCount(u);   // 3.294.0 (the owner) no e-mail and no level lines here: the e-mail is in Account & backup
+  return '<div class="page bg-profile profile pf"><button type="button" class="pf-cover" data-act="cover-tap" aria-label="Show the cover photo"><span class="pf-pic"></span></button>' +
+    '<button type="button" class="link pf-add" data-act="cover-ask" hidden>Add cover</button>' +
+    '<div class="pf-other"><div class="pf-paper"><div class="prof-header"><button type="button" class="pf-dp" data-act="photo-ask" aria-label="' + (u.photo ? 'Change' : 'Add') + ' profile picture">' + avatarHtml(u) + '</button>' +
     '<div class="prof-name">' + esc(u.name) + '</div>' + (u.handle ? '<div class="prof-handle">@' + esc(u.handle) + '</div>' : '') +
-    (u.bio ? '<button class="prof-bio" data-act="bio-edit">' + esc(u.bio) + '</button>' : '<button class="link prof-bio-add" data-act="bio-edit">Add bio</button>') +
-    '<button class="btn btn-sec prof-edit" data-act="go" data-to="profile-edit">Edit profile</button></div>' +
+    (u.bio ? '<button class="prof-bio" data-act="bio-edit">' + esc(u.bio) + '</button>' : '') +
+    '<button class="link prof-edit" data-act="go" data-to="profile-edit">Edit profile</button></div>' +
     '<button class="ach-strip" data-act="go" data-to="achievements">' + statIcon('star', 40) + '<span class="grow"><span class="ach-strip-t">Achievements</span><span class="ach-strip-l num">' + got + '/' + ACH.length + '</span>' +
     '<span class="pbar thin"><i style="width:' + pct(got, ACH.length) + '%"></i></span></span><span class="menu-arrow">' + li('chev', 20) + '</span></button>' +
     '<div class="menu-group">' +
     menuRow('data-act="go" data-to="course"', 'book', 'Course', esc(courseName(courseOf(u))), ' wrap') +
-    menuRow('data-act="go" data-to="goals"', 'target', 'My goal', left > 0 ? plural(left, 'day') + ' left' : u.goal.daily + ' a day') + '</div></div>';
+    menuRow('data-act="go" data-to="goals"', 'target', 'My goal', left > 0 ? plural(left, 'day') + ' left' : u.goal.daily + ' a day') + '</div>' +
+    '<div class="pf-fog pf-f1"></div><div class="pf-fog pf-f2"></div><div class="pf-fog pf-f3"></div>' +
+    '<button type="button" class="pf-shut" data-act="cover-shut" aria-label="Back to the profile"></button></div></div>' +
+    '<div class="prof-top"><button class="icon-btn prof-gear" data-act="go" data-to="settings" aria-label="Settings">' + mi('gear', 40) + '</button>' +   // 3.294.0 (the owner) one way to every setting: the gear, top right
+    '<button type="button" class="pf-me" data-act="go" data-to="profile-edit">' + mi('gear', 32) + 'Edit profile</button></div></div>';   // 3.299.0 (the owner) on the open cover, in the gear's place: the profile's own settings
 };
+/* 3.299.0 (the owner, 22 Dec 2026) the cover and the sheet over it, moved by one place. y is how far the sheet is down (below 0: a tall
+   sheet scrolled up); u is how it blurs: 0 by a tap on the cover (more toward its foot), 1 by the thumb (all of it alike). A tap opens the
+   cover part of the way, a second tap all of it; the thumb pulls it as far as it likes, and it comes to rest open or shut. A tap on the
+   sheet, a pull up or the phone's Back shuts it. Where it rests is kept with the page, so coming back from Edit profile finds it so. */
+var PF = null, PF_BLUR = 12;
+AFTER.profile = function (sc) {
+  var pg = sc.querySelector('.pf'), pic, add, oth, pap, fog, gear, me, topb, y = 0, u = 0, H = 0, cv = 0, half = 1, full = 1, min = 0, raf = 0, due = false, d = null, ent = top(), self;
+  if (!pg) { PF = null; return; }
+  function q(c) { return pg.querySelector(c); }
+  function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function ease(v, a, b) { v = cl((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
+  pic = q('.pf-pic'); add = q('.pf-add'); oth = q('.pf-other'); pap = q('.pf-paper'); gear = q('.prof-gear'); me = q('.pf-me'); topb = q('.prof-top'); fog = pg.querySelectorAll('.pf-fog');
+  function size() {
+    var nav = elNav.offsetHeight;
+    H = pg.clientHeight; cv = parseFloat(getComputedStyle(oth).paddingTop) || 0;
+    full = Math.max(1, H - nav - 34 - cv); half = Math.round(full * 0.42);
+    pap.style.minHeight = (H - cv) + 'px';
+    min = H - cv - pap.offsetHeight; if (min > -8) min = 0;       // (a few px of nothing are not a scroll)
+  }
+  function mark(e, v) {
+    e.style.opacity = v.toFixed(3); e.style.visibility = v < 0.01 ? 'hidden' : 'visible'; e.style.pointerEvents = v > 0.5 ? 'auto' : 'none';
+    e.style.filter = v < 1 ? 'blur(' + (4 * (1 - v)).toFixed(1) + 'px)' : 'none';
+  }
+  function draw() {
+    var p = cl(y / full, 0, 1), h = cl(y / half, 0, 1), even = PF_BLUR * h * u, foot = PF_BLUR * h * (1 - u), mid = -(H - cl(cv + y, 0, H)) / 2 * (1 - p), i, b;
+    oth.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
+    oth.style.filter = p > 0.002 ? 'blur(' + even.toFixed(2) + 'px) brightness(' + (1 - 0.16 * p * (0.4 + 0.6 * u)).toFixed(3) + ')' : 'none';
+    oth.style.opacity = (1 - 0.35 * p).toFixed(3);
+    for (i = 0; i < 3; i++) {
+      b = foot * [0.25, 0.55, 1][i]; fog[i].classList.toggle('on', b > 0.05);
+      if (b > 0.05) fog[i].style.webkitBackdropFilter = fog[i].style.backdropFilter = 'blur(' + b.toFixed(2) + 'px)';
+    }
+    pic.style.transform = 'translate3d(0,' + mid.toFixed(2) + 'px,0) scale(' + (1.06 - 0.06 * p).toFixed(4) + ')';   // its middle stays in the middle of what is seen of it
+    pic.style.filter = h < 1 ? 'blur(' + (2 * (1 - h)).toFixed(2) + 'px) brightness(' + (0.8 + 0.2 * h).toFixed(3) + ')' : 'none';
+    add.style.transform = 'translate3d(0,' + (mid - 34 * (1 - p)).toFixed(2) + 'px,0)';   // (shut, in the middle of the room over the picture)
+    mark(gear, 1 - ease(h, 0.15, 0.5)); mark(me, ease(h, 0.5, 0.9));
+    topb.style.transform = y < 0 ? 'translate3d(0,' + y.toFixed(2) + 'px,0)' : 'none';
+    pg.classList.toggle('open', y > 1);
+  }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+  /* a spring with no bounce, from the thumb's own speed, so nothing jerks as it is let go */
+  function to(ty, tu, v) {
+    var w = ty === half && !tu ? 11 : 15, x0 = y - ty, k = (v || 0) + w * x0, u0 = u, t0 = 0;
+    stop(); ent.pf = { at: ty === full ? 2 : ty === half ? 1 : 0, y: ty, u: tu };
+    if (calmMotion()) { y = ty; u = ty <= 0 ? 0 : tu; draw(); return; }
+    function frame(t) {
+      var s, e;
+      if (PF !== self) return;
+      if (!t0) t0 = t - 16;
+      s = (t - t0) / 1000; e = Math.exp(-w * s); y = ty + (x0 + k * s) * e; u = u0 + (tu - u0) * (1 - (1 + w * s) * e);
+      if (s > 0.12 && Math.abs(y - ty) < 0.3 && Math.abs(k * e) < 4) { y = ty; u = ty <= 0 ? 0 : tu; raf = 0; draw(); return; }
+      draw(); raf = requestAnimationFrame(frame);
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function settle(v) {
+    var e = y + v * 0.16, shut;
+    if (y < 0 || e <= 0 && y <= 0) { to(cl(e, min, 0), 0, v); return; }
+    shut = v < -250 || (e < full * 0.35 && v < 250);
+    to(shut ? 0 : full, 1, v);
+  }
+  function rest() {                                                // where it rested before (a new drawing, a turned phone)
+    var o = ent.pf;
+    size();
+    y = o ? (o.at === 2 ? full : o.at === 1 ? half : cl(o.y, min, 0)) : 0; u = o && o.at ? o.u : 0;
+    draw();
+  }
+  pg.addEventListener('pointerdown', function (ev) {
+    if ((d && !ev.isPrimary) || (ev.pointerType === 'mouse' && ev.button !== 0) || topb.contains(ev.target)) return;
+    d = { id: ev.pointerId, x: zP(ev.clientX), y: zP(ev.clientY), y0: 0, u0: 0, on: false, h: [] };
+  });
+  pg.addEventListener('pointermove', function (ev) {
+    var dy, t, cy, v;
+    if (!d || ev.pointerId !== d.id) return;
+    cy = zP(ev.clientY); dy = cy - d.y; t = window.performance.now();
+    if (!d.on) {
+      if (Math.abs(dy) < 7 || Math.abs(dy) < Math.abs(zP(ev.clientX) - d.x)) return;
+      stop(); size(); d.on = true; d.y += dy > 0 ? 7 : -7; d.y0 = y; d.u0 = u; dy = cy - d.y;
+      try { pg.setPointerCapture(d.id); } catch (e) { /* the page still hears it */ }
+    }
+    d.h.push([t, cy]); while (d.h.length > 2 && t - d.h[0][0] > 90) d.h.shift();
+    v = d.y0 + dy; if (d.y0 < -1 && v > 0) v = v * 0.25;           // a scrolled sheet comes back to its top and stops there: the cover opens on the next pull
+    if (v > full) v = full + (v - full) * 0.25; if (v < min) v = min + (v - min) * 0.25;
+    y = v; u = y <= 0 ? 0 : d.y0 <= 1 ? 1 : d.u0 + (1 - d.u0) * cl(Math.abs(dy) / 90, 0, 1);   // from a tap's place it comes to blur alike over 90 px
+    if (!due) { due = true; requestAnimationFrame(function () { due = false; draw(); }); }
+  });
+  function up(ev) {
+    var k = d, a, b, dt;
+    if (!d || ev.pointerId !== d.id) return;
+    d = null; if (!k.on) return;                                   // a tap: its click says what to do
+    swEnd = Date.now();                                            // the end of a pull is not a tap
+    a = k.h[0]; b = k.h[k.h.length - 1]; dt = (b[0] - a[0]) / 1000;
+    if (k.y0 < -1 && y >= 0) { to(0, 0, 0); return; }
+    settle(dt > 0 && window.performance.now() - b[0] < 70 ? (b[1] - a[1]) / dt : 0);
+  }
+  pg.addEventListener('pointerup', up); pg.addEventListener('pointercancel', up);
+  pg.addEventListener('wheel', function (ev) { if (y > 1 || d) return; size(); if (min < 0) { stop(); y = cl(y - ev.deltaY, min, 0); ent.pf = { at: 0, y: y, u: 0 }; draw(); } }, { passive: true });
+  pg.addEventListener('scroll', function () { pg.scrollTop = 0; });
+  pap.addEventListener('focusin', function (ev) {                  // a keyboard or a screen reader reaches a row that is out of sight
+    var r, end;
+    if (d || ev.target === q('.pf-shut')) return;
+    if (y > 1) { to(0, u, 0); return; }
+    r = ev.target.getBoundingClientRect(); end = elNav.getBoundingClientRect().top - 28;
+    if (r.bottom > end) to(cl(y - zP(r.bottom - end), min, 0), 0, 0);
+  });
+  self = PF = {
+    tap: function () { size(); if (y >= full - 2) to(0, u, 0); else if (y >= half - 2) to(full, 1, 0); else { if (y <= 1) u = 0; to(half, 0, 0); } },
+    shut: function () { if (y <= 1) return false; to(0, u, 0); return true; },
+    cover: function () { var im2; pic.innerHTML = ''; if (COVER.im) { pic.appendChild(COVER.im); im2 = COVER.im.cloneNode(false); im2.className = 'pf-img under'; pic.appendChild(im2); } add.hidden = !COVER.none; },
+    size: function () { stop(); d = null; rest(); },
+    at: function () { return { y: y, u: u, half: half, full: full, min: min }; }
+  };
+  self.cover(); rest();
+};
+ACTIONS['cover-tap'] = function () { if (PF) PF.tap(); };
+ACTIONS['cover-shut'] = function () { if (PF) PF.shut(); };
 
 /* 3.295.0 (the owner, 21 Dec 2026) the profile, changed in one place: the picture, the name, the IOPET ID and the bio */
 SCREENS['profile-edit'] = function () {
@@ -13285,8 +13429,10 @@ SCREENS['profile-edit'] = function () {
     '<button class="link" data-act="photo-ask">' + (u.photo ? 'Change picture' : 'Add a picture') + '</button></div><div class="lo-sp"></div><div class="lo-in">' +
     grp(menuRow('data-act="edit-name"', 'pencil', 'Name', esc(u.name), ' wrap') +
       menuRow('data-act="handle-edit"', 'at', 'IOPET ID', u.handle ? '@' + esc(u.handle) : 'Not set', ' wrap') +
-      menuRow('data-act="bio-edit"', 'idcard', 'Bio', u.bio ? esc(u.bio.split('\n')[0].slice(0, 40)) + (u.bio.length > 40 || u.bio.indexOf('\n') >= 0 ? '…' : '') : 'Add', ' wrap')) +
-    '<div class="small pe-note">Only you can see your picture, IOPET ID and bio for now.</div></div><div class="lo-sp"></div></div>';
+      menuRow('data-act="bio-edit"', 'idcard', 'Bio', u.bio ? esc(u.bio.split('\n')[0].slice(0, 40)) + (u.bio.length > 40 || u.bio.indexOf('\n') >= 0 ? '…' : '') : 'Add', ' wrap') +
+      menuRow('data-act="cover-ask"', 'image', 'Cover photo', COVER.im ? 'Change' : 'Add')) +
+    grp(menuRow('data-act="go" data-to="account"', 'cloud', 'Account & backup', u.guest ? 'Not backed up' : !(db.auth && db.auth.verified) ? 'Confirm email' : sync.err ? 'Check' : 'On')) +   // 3.299.0 (the owner) the account is the profile's
+    '<div class="small pe-note">Only you can see your pictures, IOPET ID and bio for now.</div></div><div class="lo-sp"></div></div>';
 };
 /* the picture just chosen, moved and zoomed here before it is kept. CROP holds it (in the picture's own pixels: the middle of the
    window cx, cy and the zoom z, 1 = the whole short side), so a redraw of the page or a turn of the phone keeps the choice.
@@ -13462,9 +13608,8 @@ SCREENS.settings = function () {
   var u = user, s = u.settings, seg = '', n = u.notif, on = ['streak', 'weekly'].filter(function (k) { return n[k]; }).length;
   CONFIG.SESSION_SIZES.forEach(function (n) { seg += '<button class="seg-btn' + (s.size === n ? ' on' : '') + '" data-act="size" data-n="' + n + '">' + n + '</button>'; });
   return '<div class="page bg-profile">' + subHead('Settings') +   /* 3.294.0 (the owner, 21 Dec 2026) the one page of every setting, opened by the gear on the You tab */
-    '<div class="tier-label">Account</div>' +
-    grp(menuRow('data-act="go" data-to="account"', 'cloud', 'Account & backup', u.guest ? 'Not backed up' : !(db.auth && db.auth.verified) ? 'Confirm email' : sync.err ? 'Check' : 'On') +
-    menuRow('data-act="go" data-to="notifications"', 'bell', 'Notifications', on + ' of 2 on')) +
+    '<div class="tier-label">Notifications</div>' +   /* 3.299.0 (the owner) Account & backup is behind Edit profile */
+    grp(menuRow('data-act="go" data-to="notifications"', 'bell', 'Notifications', on + ' of 2 on')) +
     '<div class="tier-label">Practice</div>' +
     grp('<div class="card"><div class="toggle-label">Questions per session</div><div class="seg">' + seg + '</div></div>' +
     toggleRow('settings', 'shuffle', s.shuffle, 'Shuffle options', '')) +   /* 3.32.0 no "Show timer": practice has no clock now (a full paper keeps its own) */
@@ -13496,7 +13641,7 @@ var POLICY = { updated: '20 November 2026', parts: [
     { t: "Where it is kept", d: ["On your phone. Once you confirm your email, a copy is also kept in Google Cloud in Mumbai, India.", "Sign-in is handled by Google Firebase, which may process your email outside India.", "As a guest, nothing leaves your phone."] },
     { t: "Who can see it", d: ["Only you, when signed in. The IOPET developer opens a record only to fix a problem or to answer you.", "We never sell your data, share it with advertisers or use it for ads."] },
     { t: "Other services", d: ["The fonts come with the app; no font service is asked for anything.", "The sign-in page loads Google’s sign-in script from accounts.google.com. If you choose Google, we get only your name and email.", "No ad networks. No tracking tools."] },
-    { t: "Deleting your data", d: ["You → Account & backup → Delete account removes your login, your cloud backup and the data on this phone, for good.", "Settings → Reset progress removes only your practice record."] },
+    { t: "Deleting your data", d: ["You → Edit profile → Account & backup → Delete account removes your login, your cloud backup and the data on this phone, for good.", "Settings → Reset progress removes only your practice record."] },
     { t: "Children", d: ["Under 18? Use IOPET with the permission of a parent or guardian."] },
     { t: "Contact", d: ["Write to iopetsupport@gmail.com."] }
   ] };
@@ -14571,14 +14716,15 @@ ACTIONS['photo-ask'] = function () {
     (user.photo ? '<button class="btn sh-b" data-act="photo-remove">Remove photo</button>' : '') + '</div>' +
     '<button class="link block" data-act="modal-close">Cancel</button>');
 };
-ACTIONS['photo-pick'] = function () {
+ACTIONS['photo-pick'] = function () { photoPick(photoCrop); };
+function photoPick(then) {
   var inp = document.createElement('input');
   inp.type = 'file'; inp.accept = 'image/*';
-  inp.onchange = function () { var f = inp.files && inp.files[0]; if (f) photoRead(f); };
+  inp.onchange = function () { var f = inp.files && inp.files[0]; if (f) photoRead(f, then); };
   try { inp.click(); } catch (e) { toast('This phone could not open its photos.'); }
 };
 ACTIONS['photo-remove'] = function () { PSRC.drop(user.id); user.photo = ''; touchPrefs(); save(); closeModal(); repaint(); toast('Picture removed.'); };
-function photoRead(f) {
+function photoRead(f, then) {
   var rd;
   if (!/^image\//.test(f.type || '')) { toast('Choose a picture.'); return; }
   if (f.size > 25e6) { toast('That picture is too big.'); return; }
@@ -14587,7 +14733,7 @@ function photoRead(f) {
   rd.onload = function () {
     var im = new Image();
     im.onerror = function () { toast('Could not read this picture.'); };
-    im.onload = function () { photoCrop(im); };
+    im.onload = function () { then(im); };
     im.src = rd.result;
   };
   rd.readAsDataURL(f);
@@ -14650,11 +14796,69 @@ var PSRC = (function () {
     });
   }
   return {
-    put: function (id, o) { if (id) run('readwrite', function (s) { return s.put(o, String(id)); }); },
+    put: function (id, o, cb) { if (id) run('readwrite', function (s) { return s.put(o, String(id)); }, cb); },
     get: function (id, cb) { if (id) run('readonly', function (s) { return s.get(String(id)); }, cb); else cb(null); },
     drop: function (id) { if (id) run('readwrite', function (s) { return s['delete'](String(id)); }); }
   };
 })();
+/* 3.299.0 (the owner, 22 Dec 2026) the cover photo. Private: it is kept on this phone only, beside the picture above (IndexedDB, 'cover:' and the
+   profile's id), and never sent anywhere; it goes with Remove cover and with the profile. Made small here (COVER_PX) before it is kept.
+   COVER holds it ready, already read, so the You tab opens with it; none: this profile is known to have no cover. */
+var COVER = { id: '', im: null, none: false }, COVER_PX = 1440, COVER_MAX = 1200000;
+function coverShow() { if (PF && top() && top().s === 'profile') PF.cover(); }
+function coverSet(id, src, cb) {
+  var im = new Image();
+  im.className = 'pf-img'; im.alt = ''; im.draggable = false;
+  im.onload = function () { if (COVER.id === id) { COVER.im = im; COVER.none = false; coverShow(); } if (cb) cb(); };
+  im.onerror = function () { if (COVER.id === id) { COVER.none = !COVER.im; coverShow(); } };
+  im.src = src;
+}
+function coverLoad() {
+  var id = user && user.id;
+  if (!id || COVER.id === id) return;
+  COVER = { id: id, im: null, none: false };
+  PSRC.get('cover:' + id, function (o) {
+    if (COVER.id !== id || COVER.im) return;
+    if (o && typeof o.src === 'string' && PHOTO_RE.test(o.src)) coverSet(id, o.src);
+    else { COVER.none = true; coverShow(); }
+  });
+}
+function coverDrop(id) { PSRC.drop('cover:' + id); if (COVER.id === id) COVER = { id: '', im: null, none: false }; }
+function coverMove(from, to) {                                     // a guest's cover goes with the guest into the account, unless it has one
+  var has1 = null;
+  PSRC.get('cover:' + to, function (o) { has1 = o; });
+  PSRC.get('cover:' + from, function (o) {
+    if (!o || has1) return;
+    PSRC.put('cover:' + to, o, function () { if (COVER.id === to && !COVER.im) { COVER.id = ''; coverLoad(); } });
+  });
+  coverDrop(from);
+}
+ACTIONS['cover-ask'] = function () {
+  showModal('<div class="m-title">Cover photo</div><div class="m-col">' +
+    '<button class="btn sh-b" data-act="cover-pick">' + (COVER.im ? 'Choose another photo' : 'Choose a photo') + '</button>' +
+    (COVER.im ? '<button class="btn sh-b" data-act="cover-remove">Remove cover</button>' : '') + '</div>' +
+    '<div class="m-text m-note center">Kept on this phone only. A tall photo fits best.</div>' +
+    '<button class="link block" data-act="modal-close">Cancel</button>');
+};
+ACTIONS['cover-pick'] = function () { photoPick(coverKeep); };
+ACTIONS['cover-remove'] = function () { var id = user.id; coverDrop(id); COVER = { id: id, im: null, none: true }; closeModal(); repaint(); toast('Cover removed.'); };
+function coverKeep(im) {
+  var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, f = Math.min(1, COVER_PX / Math.max(w, h)), id = user && user.id, c, x, d, k = 0.85;
+  if (!id) return;
+  try {
+    c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * f)); c.height = Math.max(1, Math.round(h * f)); x = c.getContext('2d');
+    x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, c.width, c.height);
+    x.imageSmoothingEnabled = true; if ('imageSmoothingQuality' in x) x.imageSmoothingQuality = 'high';
+    x.drawImage(im, 0, 0, c.width, c.height);
+    do { d = c.toDataURL('image/jpeg', k); k -= 0.15; } while (d.length > COVER_MAX && k > 0.3);
+  } catch (e) { d = ''; }
+  if (!d || d.length > COVER_MAX || !PHOTO_RE.test(d)) { toast('Could not use this picture.'); return; }
+  PSRC.put('cover:' + id, { src: d }, function (ok) {
+    if (!user || user.id !== id) return;
+    if (!ok) { toast('This phone could not keep the picture.'); return; }
+    coverSet(id, d, function () { if (!user || user.id !== id) return; closeModal(); if (top() && (top().s === 'profile' || top().s === 'profile-edit')) repaint(); toast('Cover saved.'); });
+  });
+}
 var photoEditing = false;
 ACTIONS['photo-edit'] = function () {
   var u = user, ph = u && u.photo;
@@ -14831,7 +15035,7 @@ ACTIONS['delete-ask'] = function () {
 ACTIONS['delete-yes'] = function () {
   var a = db.auth, gen = authGen, pw, uid;
   if (user.guest || !a) {
-    delete db.users.guest; dropPaper('guest');
+    delete db.users.guest; dropPaper('guest'); PSRC.drop('guest'); coverDrop('guest');
     try { window.localStorage.removeItem(ASK_KEY); } catch (e0) { /* */ }
     db.session = null; user = null; S = null; saveSignedOut(); applyPrefs(); hideModal();
     reset('hi'); toast('Guest data deleted from this device.');
@@ -15508,7 +15712,7 @@ var REDEEM_MSG = {
   shape: 'A code has 12 letters and numbers, like NMK7-Q2ZP-4D9W.',
   pack: 'This code is not for this app version. Update the app, or check the code.',
   guest: 'Create an account first. A code unlocks the pack for your account, on every phone.',
-  verify: 'Confirm your email first (You tab → Account & backup).',
+  verify: 'Confirm your email first (You tab → Edit profile → Account & backup).',
   have: 'You already have this pack.',
   bad: 'This code doesn’t work, or it has been used.',
   offline: 'No internet connection. Connect and try again.',
@@ -15996,7 +16200,7 @@ function boot() {
   elPhone.addEventListener('focusout', onAuFocus);
   elPhone.addEventListener('keydown', onKeyDown);
   elPhone.addEventListener('pointerdown', onAuDown);                 // 3.14.0 the sign-in sheet follows the finger
-  window.addEventListener('resize', function () { if (!fitQ) { fitQ = 1; requestAnimationFrame(function () { fitQ = 0; auFit(); }); } if (CROP && CROP.redraw) CROP.redraw(); });   // 3.15.0 (3.295.0 and the picture being cropped)
+  window.addEventListener('resize', function () { if (!fitQ) { fitQ = 1; requestAnimationFrame(function () { fitQ = 0; auFit(); }); } if (CROP && CROP.redraw) CROP.redraw(); if (PF && top() && top().s === 'profile') PF.size(); });   // 3.15.0 (3.295.0 and the picture being cropped)
   document.addEventListener('pointermove', onAuMove);
   document.addEventListener('pointerup', onAuUp);
   document.addEventListener('pointercancel', onAuUp);

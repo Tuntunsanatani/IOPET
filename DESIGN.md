@@ -812,15 +812,29 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   type, 16 px from the screen's sides), 12 px apart: Quit, then Keep going in Continue's own grey (`.qr-go.plain`); the
   three reasons to report. Quit and the reasons are drawn with an option's line (`--bw-opt` in `--edge`), plain, with no
   motion; a reason tapped turns Continue's dark (`--neutral`), only its colour, and 240 ms later the report is sent.
-- The You tab (3.294.0, the owner, 21 Dec 2026): the picture (or the first letter) in the ring, the name, the bio
+- The You tab is two pages on one screen (3.299.0, the owner, 22 Dec 2026). **Behind**, the cover photo, the way to the
+  profile's own settings; **in front**, the sheet (`.pf-paper`, `--bg`): the picture, the name, the IOPET ID and the bio (if there
+  are any), "Edit profile" as a text (`.link`), Achievements, Course, My goal.
+  - The cover is 152 px high at rest; its lower line runs through the middle of the picture, a 136 px round (`.pf-dp`, a quarter bigger than it was, 4 px of it a
+    ring of the page). No level ring. At rest the cover is a little dim (80 %) and soft (2 px), so the sheet leads.
+  - A tap on the cover opens it 42 % of the way: it becomes clear and bright, the sheet blurs more toward its foot (three masked
+    layers, up to 12 px). A second tap opens all of it, the picture's top still showing over the bar.
+  - Pulled by the thumb, the sheet follows it 1:1 and blurs all alike, dims to 84 % and goes to 65 % opacity; let go, it opens or
+    shuts by a spring with no bounce, from the thumb's own speed. A tap on the sheet, a pull up or the phone's Back shuts it.
+    A tall sheet scrolls first; scrolled back it stops at its top. With motion reduced it goes to its place at once.
+  - One place, two marks (top right, on `--surface` so they read on any photo): the gear (Settings), and on the open cover "Edit
+    profile" with a small gear, written out so the two are never mistaken. They fade and blur into each other.
+  - Edit profile holds the profile and its account: Name, IOPET ID, Bio, Cover photo, then Account & backup, 24 px apart.
+  - The cover is private and kept on this phone only (IndexedDB `iopet.photo`, `cover:` and the profile's id, at most 1440 px,
+    JPEG), never sent; it goes with Remove cover, a sign-out that clears the phone, and the profile. A guest's comes along into the account.
+- The You tab as it was in 3.294.0 (the owner, 21 Dec 2026; its layout replaced in 3.299.0): the picture (or the first letter) in the ring, the name, the bio
   under it (`.prof-bio`, `--ink2`, `--fs-sm`; "Add bio" while there is none), then Achievements, Course and My goal.
   No e-mail and no level lines on it. Every other setting is behind one gear, top right (`.prof-gear`, an `icon-btn`, no circle since 3.296.0):
-  the Settings page holds Account & backup, Notifications, Practice, Feedback, Appearance, More (Redeem a code,
+  the Settings page holds (Account & backup until 3.299.0) Notifications, Practice, Feedback, Appearance, More (Redeem a code,
   Admin, Help & Support), Data and Sign out. The picture is cut square and made 256 px JPEG on the phone; picture and
   bio are private (their owner only: this phone and the owner's own backup document) until a public profile has
   parental consent, moderation and its own rules.
-- Edit profile and the IOPET ID (3.295.0, the owner, 21 Dec 2026): under the bio an "Edit profile" button (`.prof-edit`,
-  `btn-sec`, small) opens Edit profile: the picture with "Change picture", then Name, IOPET ID (`li('at')`) and Bio as menu
+- Edit profile and the IOPET ID (3.295.0, the owner, 21 Dec 2026): under the bio "Edit profile" (`.prof-edit`, a text since 3.299.0) opens Edit profile: the picture with "Change picture", then Name, IOPET ID (`li('at')`) and Bio as menu
   rows. A chosen picture is not kept at once: it opens "Move and zoom" (`.crop-box`), a square window with a round mask
   (`--scrim` outside the circle); one finger moves it, two pinch around their middle, the zoom slider (track
   `--mark-off`, knob `--knob` as a toggle's) and the wheel zoom up to 5×; it always fills the circle (held, never

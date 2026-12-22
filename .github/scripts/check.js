@@ -692,7 +692,7 @@ const server = http.createServer((req, res) => {
       })
       && await step('the pages behind the You tab, each in the system', async () => {
         await click('[data-act=tab][data-tab=profile]');
-        for (const way of [['settings'], ['settings', 'account'], ['settings', 'account', 'privacy'], ['settings', 'account', 'terms'], ['settings', 'notifications'], ['settings', 'help'], ['profile-edit']]) {   // 3.294.0 every setting behind the gear; 3.295.0 Edit profile
+        for (const way of [['settings'], ['profile-edit', 'account'], ['profile-edit', 'account', 'privacy'], ['profile-edit', 'account', 'terms'], ['settings', 'notifications'], ['settings', 'help'], ['profile-edit']]) {   // 3.294.0 every setting behind the gear; 3.295.0 Edit profile
           for (const to of way) await click('[data-act=go][data-to=' + to + ']');
           await geo('the ' + way[way.length - 1] + ' page');
           for (let i = 0; i < way.length; i++) await click('[data-act=back]');
@@ -714,8 +714,35 @@ const server = http.createServer((req, res) => {
           if (new Set(r.f.filter(x => x.old).map(x => x.old)).size > 1) throw new Error(to + ': the page left moves as it goes');
           if (r.left) throw new Error(to + ': the page left is still there after the fade');
         };
-        await see('.screen [data-act=go][data-to=settings]', 'settings'); await see('.screen [data-act=go][data-to=account]', 'account');
-        await see('.screen [data-act=back]', 'settings'); await see('.screen [data-act=back]', 'profile'); await see('[data-act=tab][data-tab=home]', 'home'); await see('[data-act=tab][data-tab=profile]', 'profile');
+        await see('.screen [data-act=go][data-to=settings]', 'settings'); await see('.screen [data-act=back]', 'profile'); await see('.screen [data-act=go][data-to=profile-edit]', 'profile-edit'); await see('.screen [data-act=go][data-to=account]', 'account');
+        await see('.screen [data-act=back]', 'profile-edit'); await see('.screen [data-act=back]', 'profile'); await see('[data-act=tab][data-tab=home]', 'home'); await see('[data-act=tab][data-tab=profile]', 'profile');
+      })
+      && await step('3.299.0 the You tab: the cover behind, the sheet over it; a tap, a pull, Back, and the cover kept on this phone only', async () => {
+        const at = () => page.evaluate(() => window.__iopetProf.pf()), near = (a, b) => Math.abs(a - b) < 1, no = (m, v) => { throw new Error(m + ': ' + JSON.stringify(v)); };
+        await page.locator('.pf-add').waitFor({ state: 'visible', timeout: 4000 }); await geo('the You tab, no cover');
+        await click('.pf-add'); const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=cover-pick]').click()]);
+        await fc.setFiles(path.join(ROOT, 'icon-512.png')); await page.locator('.pf-img').first().waitFor({ state: 'attached', timeout: 6000 }); await page.waitForTimeout(700);
+        const g = await page.evaluate(() => { const b = q => document.querySelector(q).getBoundingClientRect(), d = b('.pf-dp'), p = b('.pf-paper'); return { w: d.width, mid: d.top + d.height / 2 - p.top, line: p.top, gear: b('.prof-gear').top, sent: JSON.stringify(window.__iopetProf.user()).includes('cover') }; });
+        if (g.w !== 136 || Math.abs(g.mid) > 1) no("the picture is not 136 px with the cover's line through its middle", g);
+        if (g.line !== 152 || g.gear !== 12) no('the cover is not 152 px high with the gear 12 px from the top', g);
+        if (g.sent) no('the cover is in the profile that is backed up: it must stay on this phone', g);
+        const cov = async () => { await page.mouse.click(60, 60); await page.waitForTimeout(1100); return at(); };
+        let s = await cov(); if (!near(s.y, s.half) || s.u !== 0) no('a tap on the cover did not open it part of the way, blurred toward the foot', s);
+        const m = await page.evaluate(() => ['.prof-gear', '.pf-me'].map(q => getComputedStyle(document.querySelector(q)).visibility).join()); if (m !== 'hidden,visible') no("Edit profile is not in the gear's place on the open cover", m);
+        await click('.pf-me'); const e = await page.evaluate(() => [window.__iopetProf.screen(), getComputedStyle(document.querySelector('.bottom-nav')).visibility]); if (e.join() !== 'profile-edit,hidden') no('the mark on the cover did not open Edit profile, or the bar shows on it', e);
+        await geo('Edit profile'); await click('[data-act=back]'); s = await at(); if (!near(s.y, s.half)) no('coming back, the cover is not as it was left', s);
+        s = await cov(); if (!near(s.y, s.full)) no('a second tap did not open the whole cover', s);
+        await page.goBack(); await page.waitForTimeout(900); s = await at(); if (!s || s.y !== 0 || (await page.evaluate(() => window.__iopetProf.screen())) !== 'profile') no("the phone's Back did not shut the cover", s);
+        const pull = async (a, b, mid) => { await page.mouse.move(195, a); await page.mouse.down(); for (let i = 1; i <= 10; i++) { await page.mouse.move(195, a + (b - a) * i / 10); await page.waitForTimeout(16); } if (mid) await mid(); await page.mouse.up(); await page.waitForTimeout(900); };
+        await pull(400, 660, async () => { const v = await at(); if (v.u !== 1 || v.y < 100) no('pulled by the thumb, the sheet does not follow or does not blur alike', v); });
+        s = await at(); if (!near(s.y, s.full)) no('let go low, the cover did not open', s);
+        await pull(600, 300); s = await at(); if (s.y !== 0) no('pulled up, the sheet did not come back', s);
+        await page.setViewportSize({ width: 320, height: 640 }); await page.waitForTimeout(400); await pull(480, 200); s = await at();
+        const end = await page.evaluate(() => document.querySelector('.bottom-nav').getBoundingClientRect().top - document.querySelector('.pf-paper .menu-group').getBoundingClientRect().bottom);
+        await pull(200, 480); const t = await at(); await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(400);
+        if (s.y !== s.min || end < 20) no('on a short phone the last row cannot be reached', [s, end]); if (t.y !== 0) no('scrolled back to its top, the sheet did not stop there', t);
+        await click('[data-act=go][data-to=profile-edit]'); await click('.menu-item[data-act=cover-ask]'); await click('[data-act=cover-remove]'); await click('[data-act=back]');
+        if (await page.locator('.pf-img').count() || !(await page.locator('.pf-add').isVisible())) no('Remove cover did not remove it', 0);
       })
       && await step('3.295.0 a picture is moved and zoomed before it is kept (Edit profile)', async () => {
         await click('[data-act=go][data-to=profile-edit]'); await click('.pe-pic');
@@ -1078,7 +1105,7 @@ const server = http.createServer((req, res) => {
       for (const x of await gaps()) found.push('You: ' + x);
       await page.locator('[data-act=go][data-to=settings]').first().click(); await page.waitForTimeout(900);   // 3.294.0 the gear, top right of the You tab
       for (const x of await gaps()) found.push('settings: ' + x);
-      for (const to of ['account', 'notifications', 'help']) {
+      for (const to of ['notifications', 'help']) {   // (3.299.0 the account is behind Edit profile)
         if (!(await page.locator('[data-act=go][data-to=help]').count())) { await page.goBack().catch(() => {}); await page.waitForTimeout(800); }
         const b = page.locator('[data-act=go][data-to=' + to + ']'); if (!(await b.count())) throw new Error('no ' + to + ' row on the Settings page');
         await b.first().click(); await page.waitForTimeout(900);
