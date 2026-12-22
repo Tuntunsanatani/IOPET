@@ -579,7 +579,7 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .au-fld.ok.focus .au-iw{box-shadow:0 0 0 var(--ring) var(--good)}
 .au-eye{width:var(--tap);height:var(--tap);display:grid;place-items:center;color:var(--ink3);border-radius:var(--r-sm);flex:none}
 .au-eye svg{width:var(--ic-sm);height:var(--ic-sm)}
-.au-eye[aria-pressed="true"]{color:var(--ink)}   /* 3.20.0 shown: brighter, not orange (orange is the button's) */
+.au-eye[aria-pressed="true"]{color:var(--ink)}.au-eye .eye-on,.au-eye[aria-pressed="true"] .eye-off{display:none}.au-eye[aria-pressed="true"] .eye-on{display:inline}   /* 3.295.8 hidden: the eye cut across; shown: the open eye */   /* 3.20.0 shown: brighter, not orange (orange is the button's) */
 .au-fld.bad .au-iw{border-color:var(--field-bad);background:var(--bad-tint);box-shadow:none}
 /* 3.14.0 calm errors (DESIGN.md §6): nothing moves and nothing shakes; the wrong field itself turns into the burgundy
    (dark) / pink (light) panel. 3.15.0 the 8 pt grid: fields 56 px with 8 px between them, so the words are no longer under
@@ -1058,7 +1058,7 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .pe-pw{position:relative;z-index:1}.pe-ed{position:absolute;right:-4px;bottom:-4px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:3px solid var(--bg);border-radius:50%;background:var(--neutral);color:var(--on-neutral);cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-ed:after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}   /* 3.295.5 (the owner) the picture opened again where it was cut: Continue's colours, 48 px to touch */
 .page.low{display:flex;flex-direction:column}.lo-sp{flex:1 1 0;min-height:0}.lo-sp.x2{flex-grow:2}.page.low>.sub-header+.lo-sp+.lo-in>:first-child{margin-top:0 !important}   /* 3.295.5 (the owner) a short page of tiles stands low, in the thumb's reach; a tall one is as before */
 /* 3.295.0 (the owner: "zoom in, zoom out, and the part I choose goes on the DP") the picture is moved and zoomed under a round window */
-.err-page{display:flex;flex-direction:column}.crop-page{display:flex;flex-direction:column}.crop-mid{flex:1;display:flex;flex-direction:column;padding:0 0 16px}.crop-mid:before{content:'';flex:2}.crop-mid:after{content:'';flex:1}.crop-page .sm-dock{margin-top:0 !important}   /* 3.295.1 (the owner) the picture and its slider low, near the thumb, two thirds of the way down from the title to Use this picture */
+.err-page{display:flex;flex-direction:column}   /* a page whose button stands in the dock at its foot (3.295.4; Unlock 3.295.8) */.crop-page{display:flex;flex-direction:column}.crop-mid{flex:1;display:flex;flex-direction:column;padding:0 0 16px}.crop-mid:before{content:'';flex:2}.crop-mid:after{content:'';flex:1}.crop-page .sm-dock{margin-top:0 !important}   /* 3.295.1 (the owner) the picture and its slider low, near the thumb, two thirds of the way down from the title to Use this picture */
 .crop-box{position:relative;width:100%;max-width:360px;margin:0 auto;overflow:hidden;border-radius:var(--r-md);background:var(--surface-3);touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
 .crop-box:before{content:'';display:block;padding-top:100%}
 .crop-img{position:absolute;top:0;left:0;max-width:none;-webkit-transform-origin:0 0;transform-origin:0 0;pointer-events:none;-webkit-user-drag:none}
@@ -1085,7 +1085,7 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .menu-group>.card{padding:12px 16px}   /* 3.24.0 a control in a group keeps the rows' edges */
 .menu-item{display:flex;align-items:center;width:100%;min-height:64px;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-md);padding:12px 16px;margin-top:8px !important;text-align:left}
 .menu-group>.menu-item,.menu-group>.toggle-row{margin-top:0 !important;min-height:72px;padding-top:16px;padding-bottom:16px}.menu-group>.faq-item{margin-top:0 !important;padding:4px 0}   /* 3.145.3 a row in a group has no gap above it (the 8 px gap showed the group's edge as a step, the owner); the 8 px goes inside the row, half above and half below, so the rows stay where they were */
-.menu-item:active{background:var(--surface-2)}
+.menu-item:active,.menu-item.press,.ach-strip:active,.ach-strip.press{background:var(--surface-2)}   /* 3.295.8 (the owner) a row or tile greys under the finger, and stays grey while the sheet it opened is up */
 .menu-ico{flex:none;width:36px;height:36px;border-radius:50%;background:var(--fill);display:flex;align-items:center;justify-content:center;font-size:18px;margin-right:12px;color:var(--ink2)}
 .menu-lbl{flex:1;min-width:0;font-size:var(--fs-md);font-weight:600;letter-spacing:var(--ls-md)}
 .menu-meta{flex:none;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-sm);color:var(--ink2);margin-right:4px;letter-spacing:var(--ls-sm)}
@@ -1267,12 +1267,14 @@ html.on-splash{--bg:#141414;--bg-deep:#141414;--bar:#141414}   /* from the very 
 .m-actions .btn+.btn{margin-left:12px}
 .m-actions .btn-sec{border:0;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}   /* 3.295.2 (the owner) every sheet's plain button drawn as the Quit sheet's: an option's line in --edge */
 .m-actions.qs{flex-direction:column;margin:24px -8px 0 !important}.m-actions.qs .btn{flex:none;min-height:var(--h-btn);font-size:var(--fs-in);padding:8px 24px;margin:0}.m-actions.qs .btn+.btn{margin:12px 0 0}   /* 3.295.2 (the owner) as the Quit sheet: the other choice above, the main one under it where a question's Continue is, each as long as Continue */
+.m-card.m-form{display:flex;flex-direction:column;min-height:min(500px,92%)}.m-form>.m-actions.qs{margin-top:auto !important;padding-top:32px}   /* 3.295.9 (the owner, 22 Dec 2026) every sheet with fields is as tall as one with three (no sheet has more), its fields under the heading and Cancel/Save at its foot, a clear gap between */
+.modal textarea.ta{border:0;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}.modal textarea.ta:focus{box-shadow:inset 0 0 0 var(--bw-opt) var(--outline-on)}   /* 3.295.9 a sheet's text box has its fields' line */
 .m-actions.qs .btn-sec{transition:none}.m-actions.qs .btn-sec:active{transform:none}
 .fld{position:relative;margin-top:24px}   /* 3.295.2 (the owner) a field named in its own line, top left, and its error in the line under it, in the middle, as in most apps */
 .fld-lbl{position:absolute;top:0;left:12px;padding:0 4px;background:var(--modal);color:var(--ink2);font-size:var(--fs-xs);font-weight:600;line-height:16px;letter-spacing:var(--ls-xs);-webkit-transform:translateY(-50%);transform:translateY(-50%);pointer-events:none}
 .fld .m-err{position:absolute;bottom:0;left:50%;max-width:calc(100% - 32px);padding:0 8px;background:var(--modal);line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-transform:translate(-50%,50%);transform:translate(-50%,50%)}
 .fld+.m-text{margin-top:16px;color:var(--fld-note)}   /* 3.295.3 (the owner, told it reads about 1.5 : 1) the note under the field 10 % stronger than Cancel's line: --edge a tenth of the way to --ink */
-.fld .input-wrap{border:0;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}.fld .input-wrap:focus-within{background:transparent;box-shadow:inset 0 0 0 var(--bw-opt) var(--outline-on)}   /* 3.295.3 (the owner) the field's line as Cancel's: --bw-opt in --edge */
+.fld .input-wrap,.modal .input-wrap{border:0;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}.fld .input-wrap:focus-within,.modal .input-wrap:focus-within{background:transparent;box-shadow:inset 0 0 0 var(--bw-opt) var(--outline-on)}.m-text.m-note{color:var(--fld-note)}   /* 3.295.8 every sheet's field so, and its quiet note (the password sheet) */   /* 3.295.3 (the owner) the field's line as Cancel's: --bw-opt in --edge */
 .m-list{max-height:230px;max-height:54vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .m-list-item{font-size:var(--fs-xs);line-height:1.5;padding:8px 0;border-top:1px solid var(--line);letter-spacing:var(--ls-xs)}
 .m-list-item:first-child{border-top:0}
@@ -6382,7 +6384,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.295.7',
+  VERSION: '3.295.9',
   SPLASH_MS: 500,                              // CHANGE #7 (was 2200); 3.9.5 the least the splash shows: the lamp has caught by then (160–500 ms), and its light opens the app
   SPLASH_RM_MS: 300,                           // 3.9.5 ... when the phone asks for no animations: nothing catches, the lamp only fades off
   SPLASH_MAX_MS: 1500,                         // 3.9.2 ... and the most it waits for the app to be ready (the first screen's letters)
@@ -8517,13 +8519,17 @@ var M_GRAB = '<button type="button" class="m-grab" data-act="modal-close" aria-l
 function showModal(html, enterAct) {
   html = html.replace(/<div class="m-emoji">([^<]{1,4})<\/div>/, function (m, e) { return has(EMOJI_LI, e) ? '<div class="m-emoji">' + li(EMOJI_LI[e], 40) + '</div>' : m; });   // 3.9.0 a line icon, not a picture
   modalStyleOff();
-  elModal.innerHTML = '<div class="m-card" role="dialog" aria-modal="true"' + (enterAct ? ' data-enter="' + enterAct + '"' : '') + '>' + M_GRAB + html + '</div>';
+  var form = /m-actions qs/.test(html) && /<(input|textarea)\b/.test(html);   // 3.295.9 (the owner) a sheet with fields and Cancel/Save
+  elModal.innerHTML = '<div class="m-card' + (form ? ' m-form' : '') + '" role="dialog" aria-modal="true"' + (enterAct ? ' data-enter="' + enterAct + '"' : '') + '>' + M_GRAB + html + '</div>';
   elModal.classList.add('open');
   modalOpen = true;
   lock(220);
 }
 function hideModal() {
+  var pr, i;
   if (!modalOpen) return;
+  pr = document.querySelectorAll('.menu-item.press,.ach-strip.press');   // 3.295.8 the row that opened the sheet is let go with it
+  for (i = 0; i < pr.length; i++) pr[i].classList.remove('press');
   elModal.classList.remove('open');
   elModal.innerHTML = '';
   modalOpen = false;
@@ -8702,7 +8708,7 @@ function passStrength(p) {
 function passField(id, placeholder, auto, strength) {
   return '<div class="input-wrap"><span class="input-icon">' + li('lock', 20) + '</span><input id="' + id + '" type="password" autocomplete="' + auto + '" maxlength="64" placeholder="' +
     placeholder + '" aria-label="' + placeholder + '"' + (strength ? ' data-in="pass-new"' : '') + '>' +
-    '<button type="button" class="au-eye" data-act="toggle-pass" data-for="' + id + '" aria-label="Show password" aria-pressed="false">' + EYE_SVG + '</button></div>';   // 3.22.0 the same eye as on the sign-in page (it was the word "Show")
+    '<button type="button" class="au-eye" data-act="toggle-pass" data-for="' + id + '" aria-label="Show password" aria-pressed="false">' + eyeSvg() + '</button></div>';   // 3.22.0 the same eye as on the sign-in page (it was the word "Show")
 }
 
 /* THE SPLASH (3.9.5). The phone opens the installed app on its own start screen: the app's icon on #141414 — and the icon's tile IS
@@ -8823,7 +8829,15 @@ var G_LOGO = '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><pat
 /* 3.48.0 (the owner): the email way shows Gmail's own M, as the Google way shows Google's G */
 var M_LOGO = '<svg viewBox="52 31 88 88" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M58 108h14V74L52 59v43c0 3.32 2.69 6 6 6"/><path fill="#34A853" d="M120 108h14c3.32 0 6-2.69 6-6V59l-20 15"/>' +
   '<path fill="#FBBC04" d="M120 48v26l20-15v-8c0-7.42-8.47-11.65-14.4-7.2"/><path fill="#EA4335" d="M72 74V48l24 18 24-18v26L96 92"/><path fill="#C5221F" d="M52 51v8l20 15V48l-5.6-4.2c-5.94-4.45-14.4-.22-14.4 7.2"/></svg>';
-var EYE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+/* 3.295.8 (the owner, as in most apps) the eye with a cut across it while the password is hidden; a tap shows it and the cut goes.
+   The hidden eye is drawn through a mask that leaves a gap round the cut, so the cut reads on any ground. Each eye has its own mask. */
+var EYE_N = 0;
+function eyeSvg() {
+  var id = 'eye-m' + (++EYE_N), eye = '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<mask id="' + id + '" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff" stroke="none"/><path d="M3.5 3.5l17 17" stroke="#000" stroke-width="5.5"/></mask>' +
+    '<g class="eye-on">' + eye + '</g><g class="eye-off" mask="url(#' + id + ')">' + eye + '</g><path class="eye-off" d="M3.5 3.5l17 17"/></svg>';
+}
 var AU_RULE = {
   email: function (v) { return emailOk(v); },
   pass: function (v) { return v.length >= CONFIG.PASS_MIN; },
@@ -8842,7 +8856,7 @@ function auWay(cls, act, icon, label, other) {
 function auField(id, type, icon, ph, rule, msg, value, attrs, eye, empty, hint) {
   return '<div class="au-fld" data-rule="' + rule + '" data-bad="' + msg + '" data-empty="' + (empty || msg) + '"><div class="au-iw">' + li(icon) +
     '<input id="' + id + '" type="' + type + '" placeholder="' + ph + '" aria-label="' + ph + '" value="' + esc(value || '') + '" ' + attrs + (hint ? ' aria-describedby="au-m"' : '') + '>' +
-    (eye ? '<button type="button" class="au-eye" data-act="toggle-pass" data-for="' + id + '" aria-label="Show password" aria-pressed="false">' + EYE_SVG + '</button>' : '') +
+    (eye ? '<button type="button" class="au-eye" data-act="toggle-pass" data-for="' + id + '" aria-label="Show password" aria-pressed="false">' + eyeSvg() + '</button>' : '') +
     '</div>' + (hint ? '<div class="strength"><i id="st-bar"></i></div>' : '') + '</div>';
 }
 function auEmail(value, auto) {
@@ -14473,8 +14487,8 @@ ACTIONS['goal-edit'] = function () {
     '<div><label class="field-lbl" for="g-exam">EXAM NAME</label><div class="input-wrap"><input id="g-exam" type="text" maxlength="28" placeholder="e.g. ' + esc(courseGoal(courseOf(user)).exam) + '" value="' + esc(g.exam) + '"></div></div>' +
     '<div><label class="field-lbl" for="g-date">EXAM DATE</label><div class="input-wrap"><input id="g-date" type="date" placeholder="YYYY-MM-DD" min="' + todayKey() + '" value="' + esc(g.date) + '"></div></div>' +
     '<div class="m-err" id="m-err" role="alert"></div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-primary" data-act="goal-save">Save</button></div>' +
-    (user.goal.custom ? '<button class="link block" data-act="goal-auto">Use the target of my course: ' + esc(own.exam) + ', ' + fmtDate(parseDay(own.date)) + '</button>' : ''), 'goal-save');
+    (user.goal.custom ? '<button class="link block" data-act="goal-auto">Use the target of my course: ' + esc(own.exam) + ', ' + fmtDate(parseDay(own.date)) + '</button>' : '') +
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-neutral" data-act="goal-save">Save</button></div>', 'goal-save');   // 3.295.9 (the owner) as every sheet with fields
 };
 ACTIONS['goal-auto'] = function () {
   if (user.goal.custom) { user.goal.custom = false; touchPrefs(); save(); }
@@ -14648,7 +14662,7 @@ function photoCut(im, cx, cy, sd) {
 }
 ACTIONS['bio-edit'] = function () {
   showModal('<div class="m-title">Bio</div><textarea id="m-bio" class="ta" maxlength="' + BIO_MAX + '" aria-label="Bio" placeholder="A few words about you">' + esc(user.bio) + '</textarea>' +
-    '<div class="m-text">Up to ' + BIO_MAX + ' characters. Only you can see it for now.</div>' +
+    '<div class="m-text m-note">Up to ' + BIO_MAX + ' characters. Only you can see it for now.</div>' +
     '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-neutral" data-act="bio-save">Save</button></div>', 'bio-save');
 };
 ACTIONS['bio-save'] = function () {
@@ -14723,9 +14737,9 @@ ACTIONS['name-save'] = function () {
 ACTIONS['pass-edit'] = function () {
   if (user.guest || !db.auth) return;
   showModal('<div class="m-title">Change password</div>' + passField('m-old', 'Current password', 'current-password', false) + passField('m-new', 'New password', 'new-password', false) +
-    '<div class="m-text">At least ' + CONFIG.PASS_MIN + ' characters. Every other phone signed in to this account is signed out.</div>' +
+    '<div class="m-text m-note">At least ' + CONFIG.PASS_MIN + ' characters. Every other phone signed in to this account is signed out.</div>' +
     '<div class="m-err" id="m-err" role="alert"></div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-primary" data-act="pass-save">Update</button></div>', 'pass-save');
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-neutral" data-act="pass-save">Update</button></div>', 'pass-save');   // 3.295.8 (the owner) as the IOPET ID sheet and the Quit sheet
 };
 /* The current password is checked by the server first (a fresh sign-in), so an unlocked phone alone is not enough to change it. */
 ACTIONS['pass-save'] = function () {
@@ -14866,7 +14880,7 @@ ACTIONS.feedback = function () {
   showModal('<div class="m-title">Send feedback</div><div class="m-text">Found a bug or want a feature? Write it here.</div>' +
     '<textarea class="ta" id="m-fb" maxlength="1000" placeholder="Type your message" aria-label="Feedback message"></textarea>' +
     '<div class="m-err" id="m-err" role="alert"></div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-primary" data-act="feedback-send">Send</button></div>');
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-neutral" data-act="feedback-send">Send</button></div>');   // 3.295.9 (the owner) as every sheet with fields
 };
 ACTIONS['feedback-send'] = function () {
   var text = val('m-fb').slice(0, 1000), msg;
@@ -15009,6 +15023,14 @@ function onClick(ev) {
   if (el.classList && el.classList.contains('nav-item')) { splash(el, ev); flashNav(el); sense('select'); }   // 3.16.0 a tab: felt, never heard
   if (locked() || busyOn) return;                                   // CHANGE #5: navigation lock; nothing is tappable during a network step
   if (/(^| )(btn-primary|ch-card|topic-card-btn|seg-btn|opt-btn|gm-card|gm-tile|gm-slot|gm-key)( |$)/.test(el.className) && !/(^| )btn-check( |$)/.test(el.className) && !(el.closest && el.closest('.gm-pad'))) sense('select');   // 3.264.4 (the owner) the keypad's keys and letters: heard, not felt   // (CHECK has its own rhythm: right or wrong)   // the big buttons answer the finger (an answer has its own rhythm)
+  if (el.classList && (el.classList.contains('menu-item') || el.classList.contains('ach-strip'))) {   // 3.295.8 (the owner) the grey is always seen, whatever the tap opens
+    el.classList.add('press'); lock(160);
+    setTimeout(function () {
+      run(el.getAttribute('data-act'), el, ev);
+      if (!modalOpen) setTimeout(function () { el.classList.remove('press'); }, 120);   // nothing rose over it: the grey goes (a new page has taken it away already)
+    }, 110);
+    return;
+  }
   if (el.classList && el.classList.contains('ch-panel') && !/(^| )k-(locked|soon)( |$)/.test(el.className) && !calmMotion()) {
     el.classList.add('press'); splash(el, ev, 'go'); lock(260);
     setTimeout(function () { run(el.getAttribute('data-act'), el, ev); }, 170);     // the press is seen first (a sixth of a second)
@@ -15704,7 +15726,7 @@ SCREENS.pack = function (p) {
   html += '<div class="pay-step"><span class="pay-n">3</span><span class="grow">You get a code. Type it here:</span></div>' + codeForm(p) +
     '<div class="small muted pay-or">Or your teacher unlocks it for your email, <b>' + esc(db.auth ? db.auth.email : '') + '</b>: then it opens by itself the next time you open the app.</div></div>';      // 3.9.7
   if (!db.auth.verified) html += '<div class="alert">' + REDEEM_MSG.verify + '</div>';
-  return html + '</div>';
+  return html.replace('class="page bg-profile"', 'class="page bg-profile err-page"') + codeDock() + '</div>';
 };
 /* the UPI payment of a pack: the same link in the QR code and behind "Open a UPI app" (amount filled in, a short note) */
 function upiLink(k) {
@@ -15731,15 +15753,17 @@ function qrSvg(text, quiet) {
 function codeForm(p) {
   return '<div class="code-form" data-enter="redeem"><div class="auth-error' + (p.err ? ' show' : '') + '" id="err" role="alert">' + esc(p.err || '') + '</div>' +
     '<div class="input-wrap"><span class="input-icon">' + li('ticket', 20) + '</span><input id="f-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="NMK7-Q2ZP-4D9W" aria-label="Unlock code"></div>' +
-    '<button type="button" class="btn btn-primary" data-act="redeem">Unlock</button></div>';
+    '</div>';
 }
+/* 3.295.8 (the owner) Unlock stands where and as a question's Continue, on every page with the code's field (one builder) */
+function codeDock() { return '<div class="sm-dock"><button type="button" class="btn btn-neutral" data-act="redeem">Unlock</button></div>'; }
 /* "Redeem a code" in the You tab: the same, for any pack */
 SCREENS.redeem = function (p) {
   var html = '<div class="page bg-profile">' + subHead('Redeem a code');
   if (PLAY) return html + '<div class="empty"><div class="empty-t">Not available in this app.</div></div></div>';     // 3.9.7
   if (!signedUser(user)) return html + '<div class="alert info">' + REDEEM_MSG.guest + '</div><button class="btn btn-primary" data-act="adopt" data-to="signup">Create account</button></div>';
-  return html + '<div class="sub">Enter the code from your teacher.</div><div class="card">' + codeForm(p) + '</div>' +
-    (db.auth.verified ? '' : '<div class="alert">' + REDEEM_MSG.verify + '</div>') + '</div>';
+  return html.replace('class="page bg-profile"', 'class="page bg-profile err-page"') + '<div class="sub">Enter the code from your teacher.</div><div class="card">' + codeForm(p) + '</div>' +
+    (db.auth.verified ? '' : '<div class="alert">' + REDEEM_MSG.verify + '</div>') + codeDock() + '</div>';
 };
 ACTIONS.redeem = function () {
   var raw = val('f-code'), e = top();
