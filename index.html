@@ -50,6 +50,17 @@
 @font-face{font-family:'IOPET Slab';font-style:normal;font-weight:400;font-display:swap;src:url(rs-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'IOPET Slab';font-style:normal;font-weight:500;font-display:swap;src:url(rs-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'IOPET Hand';font-style:normal;font-weight:400;font-display:block;src:url(kaushan-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}   /* 3.302.0 (the owner) Kaushan Script: the DP name written on the picture, nowhere else */
+/* 3.303.0 (the owner) the DP name's other hands: only for the DP editor's Font page, loaded there (sw.js keeps the ones used, for no internet) */
+@font-face{font-family:'DP Dancing';font-style:normal;font-weight:400;font-display:block;src:url(dpf-dancing.woff2) format('woff2')}
+@font-face{font-family:'DP Pacifico';font-style:normal;font-weight:400;font-display:block;src:url(dpf-pacifico.woff2) format('woff2')}
+@font-face{font-family:'DP Satisfy';font-style:normal;font-weight:400;font-display:block;src:url(dpf-satisfy.woff2) format('woff2')}
+@font-face{font-family:'DP Courgette';font-style:normal;font-weight:400;font-display:block;src:url(dpf-courgette.woff2) format('woff2')}
+@font-face{font-family:'DP Caveat';font-style:normal;font-weight:400;font-display:block;src:url(dpf-caveat.woff2) format('woff2')}
+@font-face{font-family:'DP Grand';font-style:normal;font-weight:400;font-display:block;src:url(dpf-grand.woff2) format('woff2')}
+@font-face{font-family:'DP Outfit';font-style:normal;font-weight:400;font-display:block;src:url(dpf-outfit.woff2) format('woff2')}
+@font-face{font-family:'DP Kalam';font-style:normal;font-weight:400;font-display:block;src:url(dpf-kalam.woff2) format('woff2')}
+@font-face{font-family:'DP Baloo';font-style:normal;font-weight:400;font-display:block;src:url(dpf-baloo.woff2) format('woff2')}
+@font-face{font-family:'DP Yatra';font-style:normal;font-weight:400;font-display:block;src:url(dpf-yatra.woff2) format('woff2')}
 @font-face{font-family:'IOPET Times';font-style:normal;font-weight:700;font-display:swap;src:local('Times New Roman Bold'),local('TimesNewRomanPS-BoldMT'),url(tinos-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}   /* 3.149.0 the owner: a document's headings in Times New Roman (the phone's own where it has it; else Tinos, drawn to its measures) */
 
 :root{
@@ -1055,8 +1066,9 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pf-in .prof-header{padding-top:0}.pf-in .ach-strip{margin-top:12px}.pf-in .menu-group{margin-top:24px}
 .pf-dp{position:absolute;top:calc(var(--dp) / -2);left:calc(50% - var(--dp) / 2);width:var(--dp);height:var(--dp);padding:4px;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-clip{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--surface-3)}.pf-face{position:absolute;top:0;right:0;bottom:0;left:0;display:block}
-.pf-face .prof-avatar{width:100%;height:100%;line-height:calc(var(--dp) - 8px);font-size:var(--fs-end);box-shadow:none;-webkit-user-drag:none}.pf-face .prof-avatar.named:not(.prof-photo){line-height:calc(var(--dp) - 40px)}
-.dpn{position:absolute;top:0;left:0;width:100%;height:100%}.dpn text{font-family:'IOPET Hand','IOPET Sans',cursive;fill:var(--on-photo);text-anchor:middle}
+.pf-face.dpv{position:absolute;border-radius:0}.pf-face .prof-avatar{width:100%;height:100%;line-height:calc(var(--dp) - 8px);font-size:var(--fs-end);box-shadow:none;-webkit-user-drag:none}.pf-face .prof-avatar.named:not(.prof-photo){line-height:calc(var(--dp) - 40px)}
+.dpv{position:relative;display:block;overflow:hidden;border-radius:50%;background:var(--surface-3)}.dpv>svg{position:absolute;top:0;left:0;width:100%;height:100%}.dpv .dp-t{overflow:visible;-webkit-transform-origin:0 0;transform-origin:0 0;pointer-events:none}.dpv .dp-t text{text-anchor:middle;stroke-linejoin:round;text-rendering:geometricPrecision}
+.dpv .prof-avatar{width:100%;height:100%;line-height:var(--dv);font-size:calc(var(--dv) * .4);box-shadow:none;-webkit-user-drag:none}.dpv .prof-avatar.named:not(.prof-photo){line-height:calc(var(--dv) * .76)}
 .pf-fog{position:absolute;top:0;right:40px;bottom:0;left:40px;display:none;pointer-events:none}.pf-fog.on{display:block}
 .pf-f1{-webkit-mask-image:linear-gradient(transparent,#000 25%);mask-image:linear-gradient(transparent,#000 25%)}
 .pf-f2{-webkit-mask-image:linear-gradient(transparent 18%,#000 48%);mask-image:linear-gradient(transparent 18%,#000 48%)}
@@ -1067,7 +1079,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pf .prof-top{left:12px;pointer-events:none}.pf .icon-btn.pf-bk{position:absolute;top:0;left:0;background:var(--surface);visibility:hidden;opacity:0}   /* 3.302.0 (the owner) the whole cover is a page of its own: its Back, on its left */
 .pf .icon-btn.pf-bk:active,.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--surface-2);--mi-in:var(--surface-2)}
 .prof-handle{font-size:var(--fs-sm);color:var(--ink2);margin-top:2px;letter-spacing:var(--ls-sm);overflow-wrap:break-word}
-.pe-head{display:flex;flex-direction:column;align-items:center;padding:8px 0 16px}.pe-pic{display:block;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-head .link{margin-top:8px}
+.pe-head{display:flex;flex-direction:column;align-items:center;padding:8px 0 16px}.pe-pic{display:block;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-pic .dpv{--dv:92px;width:92px;height:92px}.pe-head .link{margin-top:8px}
 .lo-sp+.pe-head,.pe-head+.lo-sp{margin-top:0}   /* 3.302.0 an empty spacer adds no gap of its own: 16 under the header on a short phone too, and one more row fits with no scroll */
 .pe-note{margin-top:24px;color:var(--fld-note)}   /* 3.295.5 (the owner) a step away from the box, and only a tenth louder than its line */
 .pe-pw{position:relative;z-index:1}.pe-ed{position:absolute;right:-4px;bottom:-4px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:3px solid var(--bg);border-radius:50%;background:var(--neutral);color:var(--on-neutral);cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-ed:after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}   /* 3.295.5 (the owner) the picture opened again where it was cut: Continue's colours, 48 px to touch */
@@ -1087,11 +1099,11 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .crop-band{position:absolute;right:0;left:0;pointer-events:none;box-shadow:0 0 0 999px var(--photo-veil)}.crop-band:before,.crop-band:after{content:'';position:absolute;right:0;left:0;height:1px;background:var(--knob)}.crop-band:before{top:0}.crop-band:after{bottom:0}
 .crop-dp{position:absolute;left:50%;bottom:0;border:1px solid var(--knob);border-radius:50%;-webkit-transform:translate(-50%,50%);transform:translate(-50%,50%)}   /* 3.302.0 (the owner) the cover's window is the whole phone; the clear band is what shows over the sheet, the ring where the picture stands */
 .crop-zoom{display:flex;align-items:center;width:100%;max-width:360px;margin:16px auto 0;color:var(--ink2)}
-.crop-zoom input{flex:1;min-width:0;height:var(--tap);margin:0 12px;background:none;-webkit-appearance:none;appearance:none}
-.crop-zoom input::-webkit-slider-runnable-track{height:4px;border-radius:var(--r-pill);background:var(--mark-off)}
-.crop-zoom input::-moz-range-track{height:4px;border-radius:var(--r-pill);background:var(--mark-off)}
-.crop-zoom input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border:0;border-radius:50%;background:var(--knob);box-shadow:var(--knob-shadow)}
-.crop-zoom input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--knob);box-shadow:var(--knob-shadow)}
+.crop-zoom input,.de-rw input{flex:1;min-width:0;height:var(--tap);margin:0 12px;background:none;-webkit-appearance:none;appearance:none}
+.crop-zoom input::-webkit-slider-runnable-track,.de-rw input::-webkit-slider-runnable-track{height:4px;border-radius:var(--r-pill);background:var(--mark-off)}
+.crop-zoom input::-moz-range-track,.de-rw input::-moz-range-track{height:4px;border-radius:var(--r-pill);background:var(--mark-off)}
+.crop-zoom input::-webkit-slider-thumb,.de-rw input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border:0;border-radius:50%;background:var(--knob);box-shadow:var(--knob-shadow)}
+.crop-zoom input::-moz-range-thumb,.de-rw input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--knob);box-shadow:var(--knob-shadow)}
 .ach-strip{display:flex;align-items:center;width:100%;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:16px;text-align:left}
 .ach-strip .chi{margin-right:12px}
 .ach-strip-t{display:block;font-size:var(--fs-lg);font-weight:600;letter-spacing:var(--ls-lg)}
@@ -2438,6 +2450,22 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .qz.ln .ln-t{margin-bottom:8px}
 .qz.ln .ln-go{flex:1}
 .calm .gm-fit *{animation:none !important;transition:none !important}
+/* 3.303.0 (the owner, 23 Dec 2026) the DP editor: one DP that stands in one place on every step; only the settings under it change */
+.page.de{display:flex;flex-direction:column;min-height:0;height:100%;overflow:hidden;-webkit-user-select:none;user-select:none}.de .sm-dock{position:relative;margin-top:0 !important}.de.kb .sm-dock{display:none}
+.de-room{flex:1;min-height:0;position:relative}
+.de-box{position:absolute;top:0;left:50%;z-index:6;touch-action:none;will-change:transform}.de-box .crop-win{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;border-radius:var(--r-md);background:var(--surface-3);visibility:hidden;opacity:0;transition:opacity var(--t-fade) linear,visibility var(--t-fade) linear}.de[data-n="1"] .crop-win{visibility:visible;opacity:1}
+.de-box .crop-ring{border-radius:0;box-shadow:none;background:var(--scrim)}.de-box .dpv{position:absolute;top:0;right:0;bottom:0;left:0}.de[data-n="1"] .de-box.moving .crop-grid{opacity:1}.de-box .dp-t{will-change:transform;outline:0 dashed;outline-offset:-3px}.de-box.mv .dp-t{outline-width:1px}
+.de-st{position:absolute;right:0;bottom:0;left:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:4px;visibility:hidden;opacity:0;-webkit-transform:translate3d(28px,0,0);transform:translate3d(28px,0,0);transition:opacity var(--t-out) linear,visibility 0s var(--t-out),transform 0s var(--t-out)}.de-st.l{-webkit-transform:translate3d(-28px,0,0);transform:translate3d(-28px,0,0)}
+.de-st.on{visibility:visible;opacity:1;-webkit-transform:none;transform:none;transition:opacity var(--t-fade) linear var(--t-in-at),visibility 0s,transform var(--t-sheet) var(--ease-swift) var(--t-in-at)}.calm .de-st{-webkit-transform:none;transform:none}@media (prefers-reduced-motion:reduce){.de-st,.de-st.l{-webkit-transform:none;transform:none}}
+.de .de-tt{animation:scr-in var(--t-fade) linear both}.de-gr{border-radius:50%;overflow:hidden}.dp-fly{position:absolute;z-index:45;border-radius:50% !important;pointer-events:none;will-change:transform;-webkit-transform-origin:0 0;transform-origin:0 0}
+.de-st .de-hint{margin:auto 0}.de-ls{width:100%}
+.de-st.up{justify-content:flex-start;padding-top:24px}.de-st.mid{justify-content:center}.de-st .crop-zoom{margin-top:0}.de-st>*{flex:none}.de-in{width:100%;max-width:360px;margin:0 auto}.de-in input{text-align:center}.de-st .seg{width:100%;max-width:360px;margin:16px auto 0}.de-st .seg-btn:disabled{opacity:.4}.de-nt{margin-top:12px;color:var(--ink2);font-size:var(--fs-sm);line-height:20px;text-align:center}.de-st .link{align-self:center}
+.de-rw{display:flex;align-items:center;width:100%;max-width:360px;margin:0 auto;color:var(--ink2);font-size:var(--fs-sm);font-weight:600}.de-rw+.de-rw{margin-top:24px}.de-rw span{flex:none;width:92px}.de-rw input{margin:0}
+.de-cs{display:flex;justify-content:space-between;width:100%;max-width:360px;margin:0 auto 20px}.de-cs button{width:72px;padding:0;color:var(--ink2);font-size:var(--fs-xs);font-weight:600;line-height:16px;text-align:center}.de-cs .dpv{--dv:60px;width:60px;height:60px;margin:0 auto 8px;box-shadow:0 0 0 2px var(--bg),0 0 0 4px transparent}.de-cs .on{color:var(--ink)}.de-cs .on .dpv{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+@media (max-height:700px){.de-rw+.de-rw{margin-top:8px}.de-cs{margin-bottom:8px}}
+.de-wh{position:relative;height:178px;margin:0 -24px;overflow:hidden;touch-action:none;cursor:grab}.de-it{position:absolute;top:0;left:calc(50% - 38px);width:76px;will-change:transform}.de-it .dpv{--dv:76px;width:76px;height:76px;pointer-events:none}.de-rg{position:absolute;top:14px;left:50%;width:104px;height:104px;margin-left:-52px;border:2px solid var(--ink);border-radius:50%;pointer-events:none}.de-fn{position:absolute;right:0;bottom:12px;left:0;color:var(--ink2);font-size:var(--fs-sm);font-weight:600;text-align:center;pointer-events:none}
+.de-sc{position:absolute;top:0;right:0;bottom:0;left:0;z-index:5;display:none}.de.pp .de-sc{display:block}.de .sub-header,.de .de-st[data-s="4"],.de .sm-dock{-webkit-backface-visibility:hidden;backface-visibility:hidden}.de .sub-header,.de .sm-dock,.de-st>.de-soft{transition:filter var(--t-state) linear,opacity var(--t-state) linear}.de.pp .sub-header,.de.pp .sm-dock,.de.pp .de-soft{-webkit-filter:blur(8px);filter:blur(8px);opacity:.5}
+.de-pop{position:absolute;left:50%;z-index:7;width:264px;margin-left:-132px;padding:8px 20px;border:var(--bw-opt) solid var(--edge);border-radius:var(--r-md);background:var(--modal);box-shadow:0 12px 40px var(--shade-near);visibility:hidden;opacity:0;-webkit-transform-origin:50% 0;transform-origin:50% 0;-webkit-transform:scale(.6);transform:scale(.6);transition:transform var(--t-sheet) var(--ease-swift),opacity var(--t-tick) linear,visibility var(--t-sheet)}.de.pp .de-pop{visibility:visible;opacity:1;-webkit-transform:none;transform:none}.de.pp.dr .de-pop{opacity:0;pointer-events:none}.de-pop .de-rw+.de-rw{margin-top:0}.de-pop span{width:52px}
 </style>
 </head>
 <body>
@@ -6406,7 +6434,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.302.0',
+  VERSION: '3.303.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -6590,26 +6618,146 @@ function avatarHtml(u) {                          // 3.294.0 the profile's pictu
    student's own, or else the first word of the name (its letters only) */
 function dpName(u) {
   var w, i, m;
+  if (u.dps && u.dps.off) return '';             // 3.303.0 the student wants none
   if (u.dpn) return u.dpn;
   if (u.name === 'Guest') return '';             // no name given yet
   w = String(u.name).split(/\s+/);
   for (i = 0; i < w.length; i++) { m = w[i].replace(/^[^A-Za-z\u00C0-\u024F\u0900-\u097F]+|[^A-Za-z\u00C0-\u024F\u0900-\u097F]+$/g, ''); if (m) return m.slice(0, DPN_MAX); }
   return '';
 }
-/* the foot of the picture goes to pure black with no edge to see; the name stands on it along the round, a Hindi one straight (a curve breaks its head line) */
-function dpNameHtml(u) {
-  var n = dpName(u), hi = /[\u0900-\u097F]/.test(n), st = [[0.54, 0], [0.6, 0.04], [0.66, 0.15], [0.72, 0.36], [0.77, 0.6], [0.82, 0.82], [0.87, 0.95], [0.92, 1]];
-  if (!n) return '';
-  return '<svg class="dpn" viewBox="0 0 162 162" aria-hidden="true" focusable="false"><defs><linearGradient id="dpn-g" x1="0" y1="0" x2="0" y2="1">' +
-    st.map(function (x) { return '<stop offset="' + x[0] + '" stop-color="#000" stop-opacity="' + x[1] + '"/>'; }).join('') + '</linearGradient><path id="dpn-p" d="M16 127Q81 159 146 127"/></defs>' +
-    '<rect width="162" height="162" fill="url(#dpn-g)"/>' + (hi ? '<text x="81" y="144" font-size="22">' + esc(n) + '</text>' : '<text font-size="24"><textPath href="#dpn-p" startOffset="50%">' + esc(n) + '</textPath></text>') + '</svg>';
+/* 3.303.0 (the owner, 23 Dec 2026) how the DP name looks, chosen in the DP editor (u.dps; private, as the picture). off: no name at all;
+   cv: along the round; en, hi: its hand; tx, ts: the words' strength and shadow; bd: bold; sz: size (null: the hand's own); ox, oy: moved from
+   its first place; ht, eb, dk, col: the dark foot's height, soft edge, strength and colour */
+var DP0 = { off: 0, cv: 1, en: 'kaushan', hi: 'tiro', tx: 100, ts: 30, bd: 0, sz: null, ox: 0, oy: 0, ht: 45, eb: 40, dk: 100, col: 0 },
+  DP_EN = [['kaushan', 'Kaushan', 24, 'IOPET Hand'], ['dancing', 'Dancing', 26], ['pacifico', 'Pacifico', 20], ['satisfy', 'Satisfy', 24], ['courgette', 'Courgette', 22], ['caveat', 'Caveat', 29], ['grand', 'Grand Hotel', 29], ['outfit', 'Outfit', 22], ['iopet', 'IOPET', 21, 'IOPET Sans']],
+  DP_HI = [['tiro', 'Tiro', 22, 'IOPET Sans'], ['kalam', 'Kalam', 22], ['baloo', 'Baloo', 22], ['yatra', 'Yatra', 21]],
+  DP_COL = [['Black', '#000000', '#FFFFFF'], ['White', '#FFFFFF', '#141414'], ['Charcoal', '#36393D', '#FFFFFF'], ['Space grey', '#5B5D61', '#FFFFFF']];
+function dpHin(n) { return /[\u0900-\u097F]/.test(n); }
+function dpAt(L, id) { var i; for (i = 0; i < L.length; i++) if (L[i][0] === id) return i; return 0; }
+function dpFam(f) { return f[3] || 'DP ' + f[0].charAt(0).toUpperCase() + f[0].slice(1); }
+/* whatever was kept or came from the cloud, made safe: known hands, numbers inside their limits; the plain look is kept as null */
+function dpClean(v) {
+  var o = {}, k, x, lim = { off: [0, 1], cv: [0, 1], tx: [20, 100], ts: [0, 100], bd: [0, 100], ox: [-81, 81], oy: [-81, 81], ht: [0, 100], eb: [0, 100], dk: [0, 100], col: [0, 3] }, same = true;
+  if (!v || typeof v !== 'object') return null;
+  for (k in DP0) {
+    x = v[k];
+    if (lim[k]) { x = typeof x === 'number' && isFinite(x) ? Math.max(lim[k][0], Math.min(lim[k][1], Math.round(x * 100) / 100)) : DP0[k]; if (k === 'off' || k === 'cv' || k === 'col') x = Math.round(x); }
+    else if (k === 'sz') x = typeof x === 'number' && isFinite(x) ? Math.max(0, Math.min(100, Math.round(x * 100) / 100)) : null;
+    else x = (k === 'en' ? DP_EN : DP_HI)[dpAt(k === 'en' ? DP_EN : DP_HI, x)][0];
+    o[k] = x; if (x !== DP0[k]) same = false;
+  }
+  return same ? null : o;
 }
-function dpNameFit(root) {                       // a long name is written smaller, never cut
-  var t = root.querySelector('.dpn text'), z, w;
-  if (!t || !t.getComputedTextLength) return;
-  z = t.getElementsByTagName('textPath').length ? 24 : 22; t.setAttribute('font-size', z); w = t.getComputedTextLength();
-  if (w > 104) t.setAttribute('font-size', (z * 104 / w).toFixed(2));
+function dpOf(u) { var o = {}, k, v = u.dps || DP0; for (k in DP0) o[k] = v[k]; o.name = dpName(u); return o; }
+function dpFace(u, named) { var h = avatarHtml(u); return named ? h.replace('"prof-avatar', '"prof-avatar named') : h; }
+var DP_NS = 'http://www.w3.org/2000/svg', dpId = 0, dpGot = {}, dpLive = [];
+function dpEl(n, a, p) { var e = document.createElementNS(DP_NS, n), k; for (k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+/* a DP is built once in its round (el holds the picture already); after that only its numbers change, so a slider or a finger draws no photo again */
+function dpMake(el) {
+  var q = { el: el, id: ++dpId, st: [] }, i, g;
+  q.sv = dpEl('svg', { viewBox: '0 0 162 162', 'aria-hidden': 'true', focusable: 'false' }, el);
+  g = dpEl('linearGradient', { id: 'dpg' + q.id, x1: 0, y1: 0, x2: 0, y2: 1 }, dpEl('defs', {}, q.sv));
+  for (i = 0; i <= 16; i++) q.st.push(dpEl('stop', {}, g));
+  dpEl('rect', { x: -1, y: -1, width: 164, height: 164, fill: 'url(#dpg' + q.id + ')' }, q.sv);
+  q.nl = dpEl('svg', { 'class': 'dp-t', 'aria-hidden': 'true', focusable: 'false' }, el);
+  dpEl('path', { id: 'dpc' + q.id, d: 'M16 127Q81 159 146 127' }, dpEl('defs', {}, q.nl));
+  q.g = dpEl('g', {}, q.nl); q.t = dpEl('text', {}, q.g);
+  return q;
 }
+function dpShade(q, o) {
+  var L = 0.92 - 0.42 * o.ht / 100, w = 0.004 + 0.16 * o.eb / 100, a = Math.max(0, L - w), b = L + w, i, y, t;
+  for (i = 0; i <= 16; i++) {
+    y = a + (b - a) * i / 16; t = Math.max(0, Math.min(1, (y - (L - w)) / (2 * w)));
+    q.st[i].setAttribute('offset', Math.min(1, y).toFixed(4)); q.st[i].setAttribute('stop-color', DP_COL[o.col][1]); q.st[i].setAttribute('stop-opacity', (o.dk / 100 * t * t * (3 - 2 * t)).toFixed(3));
+  }
+}
+function dpBold(q, o) { q.t.setAttribute('stroke-width', (o.bd / 100 * 0.07 * (q.b || 24)).toFixed(2)); }
+function dpLook(q, o) {
+  var c = DP_COL[o.col][2], f = o.ts ? 'drop-shadow(0 .6px ' + (1 + o.ts / 50).toFixed(2) + 'px rgba(' + (o.col === 1 ? '255,255,255' : '0,0,0') + ',' + (o.ts / 100).toFixed(2) + '))' : 'none';
+  q.t.setAttribute('fill', c); q.t.setAttribute('stroke', c); dpBold(q, o); q.nl.style.color = c; q.nl.style.opacity = o.tx / 100; q.g.style.webkitFilter = f; q.g.style.filter = f;
+}
+/* The name is drawn once, as large as it may ever be, on a sheet of its own. Moving it and changing its size only move and scale that sheet:
+   no letter is laid out or drawn again, so nothing trembles and nothing waits.
+   Its room is the piece of the round below y = DP_LOW (never on the face). D: the letters' outer corners round the anchor; the limits are exact
+   (no steps), and the name goes to the point of its room nearest to the finger: along an edge it slides. */
+var DP_LOW = 106, DP_RAD = 78, DP_MIN = 13, DP_MAX = 34;
+function dpHull(p) {
+  function h(q) { var r = [], i, n; for (i = 0; i < q.length; i++) { while ((n = r.length) > 1 && (r[n - 1][0] - r[n - 2][0]) * (q[i][1] - r[n - 2][1]) - (r[n - 1][1] - r[n - 2][1]) * (q[i][0] - r[n - 2][0]) <= 0) r.pop(); r.push(q[i]); } r.pop(); return r; }
+  p.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+  return p.length < 3 ? p : h(p).concat(h(p.slice().reverse()));
+}
+function dpPoints(t, fs, ay) {
+  var n = t.getNumberOfChars(), r = [], i, a, b;
+  for (i = 0; i < n; i++) {
+    try { a = t.getStartPositionOfChar(i); b = t.getEndPositionOfChar(i); r.push([a.x - 81, a.y - fs * 0.72 - ay], [a.x - 81, a.y + fs * 0.16 - ay], [b.x - 81, b.y - fs * 0.72 - ay], [b.x - 81, b.y + fs * 0.16 - ay]); } catch (e) { /* a sign drawn with the letter before it */ }
+  }
+  return dpHull(r);
+}
+function dpTop(D) { var i, m = 1e9; for (i = 0; i < D.length; i++) m = Math.min(m, D[i][1]); return m; }
+function dpRoom(D, k) {                          // straight above and below the middle: from where to where, at this size
+  var a = DP_LOW - 81 - k * dpTop(D), b = 1e9, i, x, h;
+  for (i = 0; i < D.length; i++) { x = k * D[i][0]; if (Math.abs(x) >= DP_RAD) return null; h = Math.sqrt(DP_RAD * DP_RAD - x * x); a = Math.max(a, -h - k * D[i][1]); b = Math.min(b, h - k * D[i][1]); }
+  return a <= b ? [a, b] : null;
+}
+function dpNear(D, k, x, y) {
+  var L = DP_LOW - 81 - k * dpTop(D), R2 = DP_RAD * DP_RAD, C = [], i, j, a, b, d, e, h, mx, my, u, best = null, bd = 1e18;
+  function fits(x, y) { var i, a, b; if (y < L - 1e-6) return false; for (i = 0; i < C.length; i++) { a = x - C[i][0]; b = y - C[i][1]; if (a * a + b * b > R2 + 1e-5) return false; } return true; }
+  function tr(px, py) { var d = (px - x) * (px - x) + (py - y) * (py - y); if (d < bd && fits(px, py)) { bd = d; best = [px, py]; } }
+  for (i = 0; i < D.length; i++) C.push([-k * D[i][0], -k * D[i][1]]);
+  if (fits(x, y)) return [x, y];
+  if (y < L) tr(x, L);
+  for (i = 0; i < C.length; i++) { a = x - C[i][0]; b = y - C[i][1]; d = Math.sqrt(a * a + b * b); if (d > DP_RAD) tr(C[i][0] + a * DP_RAD / d, C[i][1] + b * DP_RAD / d); }
+  if (best) return best;
+  for (i = 0; i < C.length; i++) {
+    e = L - C[i][1]; if (Math.abs(e) < DP_RAD) { h = Math.sqrt(R2 - e * e); tr(C[i][0] + h, L); tr(C[i][0] - h, L); }
+    for (j = i + 1; j < C.length; j++) {
+      a = C[j][0] - C[i][0]; b = C[j][1] - C[i][1]; d = a * a + b * b; if (d < 1e-9 || d > 4 * R2) continue;
+      h = Math.sqrt(R2 / d - 0.25); mx = (C[i][0] + C[j][0]) / 2; my = (C[i][1] + C[j][1]) / 2; tr(mx - b * h, my + a * h); tr(mx + b * h, my - a * h);
+    }
+  }
+  if (best) return best;
+  u = dpRoom(D, k); return u ? [0, Math.max(u[0], Math.min(u[1], y))] : [0, L];
+}
+function dpWords(q, o, f) {
+  var n = o.name, cv = o.cv && !dpHin(n), t = q.t, key = n + '|' + cv + '|' + f[0] + (dpGot[f[0]] || 0), i, b, w, lo, hi, m;
+  q.sv.style.display = q.nl.style.display = n ? '' : 'none'; if (!n) return;
+  if (q.k !== key) {
+    q.k = key; q.ay = cv ? 143 : 142; q.b = f[2];
+    while (t.firstChild) t.removeChild(t.firstChild);
+    t.style.fontFamily = "'" + dpFam(f) + "','IOPET Sans',sans-serif"; t.setAttribute('x', 81); t.setAttribute('y', 142); t.setAttribute('font-size', q.b); t.textContent = n;
+    if (cv) { w = t.getComputedTextLength(); if (w > 126) { q.b = f[2] * 126 / w; t.setAttribute('font-size', q.b); } t.textContent = ''; t.removeAttribute('x'); t.removeAttribute('y'); dpEl('textPath', { href: '#dpc' + q.id, startOffset: '50%' }, t).textContent = n; }
+    q.D = dpPoints(t, q.b, q.ay); lo = 0.1; hi = DP_MAX / q.b;
+    if (dpRoom(q.D, hi)) lo = hi; else for (i = 0; i < 30; i++) { m = (lo + hi) / 2; if (dpRoom(q.D, m)) lo = m; else hi = m; }
+    q.mx = lo * q.b; q.mn = Math.min(DP_MIN, q.mx); q.S = Math.max(1, lo);
+    b = t.getBBox(); q.B = { x: b.x - 5, y: b.y - 2, w: b.width + 10, h: b.height + 4 }; b = q.B;
+    q.nl.setAttribute('viewBox', b.x + ' ' + b.y + ' ' + b.w + ' ' + b.h); q.nl.style.width = b.w * q.S / 1.62 + '%'; q.nl.style.height = b.h * q.S / 1.62 + '%';
+  }
+  dpBold(q, o); dpSize(q, o, f);
+}
+function dpSize(q, o, f) { if (!o.name) return; if (f) q.df = f[2]; q.fs = o.sz === null ? Math.min(q.df, q.mx) : q.mn + (q.mx - q.mn) * o.sz / 100; dpMove(q, o.ox, o.oy); }
+function dpMove(q, ox, oy) {                     // the sheet goes to its place: ox, oy from where the name first stood
+  var k = q.fs / q.b, p = dpNear(q.D, k, ox, oy + q.ay - 81), b = q.B;
+  q.ox = p[0]; q.oy = p[1] + 81 - q.ay; q.l = 81 + k * (b.x - 81) + q.ox; q.u = q.ay + k * (b.y - q.ay) + q.oy;
+  q.nl.style.webkitTransform = q.nl.style.transform = 'translate3d(' + (q.l / (b.w * q.S) * 100).toFixed(4) + '%,' + (q.u / (b.h * q.S) * 100).toFixed(4) + '%,0) scale(' + (k / q.S).toFixed(5) + ')';
+}
+function dpList(o) { return dpHin(o.name) ? DP_HI : DP_EN; }
+function dpKey(o) { return dpHin(o.name) ? 'hi' : 'en'; }
+/* fi: a hand of its own (the Font wheel); f stays the one chosen */
+function dpPut(q, o, fi) { var L = dpList(o), f = L[fi === undefined ? dpAt(L, o[dpKey(o)]) : fi]; q.o = o; q.fi = fi; dpShade(q, o); dpLook(q, o); dpWords(q, o, f); if (o.name) dpFont(f, o.name); if (dpLive.indexOf(q) < 0) dpLive.push(q); return q; }
+/* a hand comes when it is first used; once here, every DP on the page that shows it is measured again */
+function dpFont(f, n) {
+  if (dpGot[f[0]] !== undefined || !document.fonts || !document.fonts.load) return;
+  dpGot[f[0]] = 0;
+  document.fonts.load("20px '" + dpFam(f) + "'", n).then(function (l) {
+    if (!l || !l.length) { delete dpGot[f[0]]; return; }
+    dpGot[f[0]] = 1;
+    dpLive = dpLive.filter(function (q) { return document.documentElement.contains(q.el); });
+    dpLive.forEach(function (q) { var L = dpList(q.o), i = q.fi === undefined ? dpAt(L, q.o[dpKey(q.o)]) : q.fi; if (L[i] === f) dpPut(q, q.o, q.fi); });
+    if (DE && DE.fresh) DE.fresh();
+  }, function () { delete dpGot[f[0]]; });        // no internet: the app's own letters for now
+}
+/* the DP where it is only shown: the picture with its name */
+function dpShow(el, u) { dpLive = dpLive.filter(function (q) { return document.documentElement.contains(q.el); }); return el ? dpPut(dpMake(el), dpOf(u)) : null; }
 function initialOf(name) {                       // first character, keeping emoji / surrogate pairs whole
   var m = /^(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[\s\S])/.exec(String(name).trim());
   return m ? m[0].toUpperCase() : '?';
@@ -6761,6 +6909,7 @@ function fixUser(u) {
   u.name = str(u.name, 40) || 'Student';
   u.bio = typeof u.bio === 'string' ? u.bio.replace(/[\u0000-\u0009\u000B-\u001F]/g, '').slice(0, BIO_MAX) : '';      // 3.294.0 the profile's own words and picture
   u.dpn = typeof u.dpn === 'string' ? u.dpn.replace(/[\u0000-\u001F<>]/g, '').trim().slice(0, DPN_MAX) : '';               // 3.302.0 the DP name; private, as the picture
+  u.dps = dpClean(u.dps);                                    // 3.303.0 how it looks; private too
   u.photo = typeof u.photo === 'string' && u.photo.length <= PHOTO_MAX && PHOTO_RE.test(u.photo) ? u.photo : '';
   u.handle = typeof u.handle === 'string' && !handleProblem(u.handle) ? u.handle : '';                                // 3.295.0 the IOPET ID
   u.email = str(u.email, 120);
@@ -7391,7 +7540,7 @@ function watchTheme() {
    Known limit: if the SAME question is answered on two phones before they sync, it counts once.
    ════════════════════════════════════════════════════════════════════ */
 var PROGRESS_KEYS = ['xp', 'streak', 'bestStreak', 'lastDay', 'lastTopic', 'answered', 'correct', 'run', 'bestRun', 'at', 'q', 'days', 'sessions', 'ach', 'flags'];
-var CLOUD_KEYS = PROGRESS_KEYS.concat(['name', 'dpn', 'bio', 'photo', 'handle', 'handleAt', 'goal', 'settings', 'notif', 'prefsAt', 'created', 'epoch', 'rc', 'reports', 'feedback', 'course', 'courseAt']);
+var CLOUD_KEYS = PROGRESS_KEYS.concat(['name', 'dpn', 'dps', 'bio', 'photo', 'handle', 'handleAt', 'goal', 'settings', 'notif', 'prefsAt', 'created', 'epoch', 'rc', 'reports', 'feedback', 'course', 'courseAt']);
 /* (CLOUD_V, the format number of the cloud record, is defined at the top of the file: the stored data needs it when the app starts.) */
 
 function cloudString(u) { return stable(pick(u, CLOUD_KEYS)); }
@@ -7483,7 +7632,7 @@ function mergeProfile(L, R, firstTime) {
   var p = (L.np || !(L.prefsAt > R.prefsAt)) ? R : L;         // name, goal and settings: the latest change wins (tie: the other copy)
   M.epoch = join ? R.epoch : W.epoch;
   var c = (L.course && (!R.course || L.courseAt > R.courseAt)) ? L : R;   // the course: the latest choice wins (tie: the other copy); a copy without one never wins
-  M.name = p.name; M.dpn = p.dpn; M.bio = p.bio; M.photo = p.photo; M.goal = clone(p.goal); M.settings = clone(p.settings); M.notif = clone(p.notif); M.prefsAt = p.prefsAt;
+  M.name = p.name; M.dpn = p.dpn; M.dps = clone(p.dps); M.bio = p.bio; M.photo = p.photo; M.goal = clone(p.goal); M.settings = clone(p.settings); M.notif = clone(p.notif); M.prefsAt = p.prefsAt;
   M.course = c.course; M.courseAt = c.course ? c.courseAt : 0;
   c = L.handleAt > R.handleAt ? L : R; M.handle = c.handle; M.handleAt = c.handleAt;   // 3.295.0 the IOPET ID: the latest one set wins
   M.created = (L.created && R.created) ? Math.min(L.created, R.created) : (L.created || R.created);
@@ -8556,6 +8705,7 @@ function appBack() {
     if (S && !S.exam && !S.done && S.items[S.i] && S.items[S.i].why && qStage(S.items[S.i]) === 'done') { ACTIONS.why(elScreens.querySelector('.qr-why') || elScreens); return true; }
     askQuit(); return true;
   }
+  if (e.s === 'dp-edit') { if (!DE || !DE.back || !DE.back()) dpLeave(); return true; }   // 3.303.0 a step back; from the first, out, nothing kept
   if (e.s === 'profile' && PF && PF.shut()) return true;   // 3.299.0 the open cover shuts first
   if (stack.length > 1) { stack.pop(); paint(); return true; }
   if (e.s === 'course' && e.p && e.p.must && user && user.guest) { reset('hi'); return true; }   // 3.297.0 the exam question leads back to Welcome
@@ -9960,7 +10110,7 @@ function trGo(ch, lv) { if (trFit(ch)) trStart(ch); else go('train', { ch: ch, l
 ACTIONS.train = function (el) { var ch = el.getAttribute('data-ch') || ''; if (has(TRAIN, ch) && trOpen(user, topicsOf(user), ch)) trGo(ch, trFirst(user, ch)); };
 /* the checks open a training directly (a browser run by a test only: navigator.webdriver) */
 if (navigator.webdriver) window.__iopetOpenTrain = function (ch) { if (has(TRAIN, ch)) trGo(ch, 0); };
-if (navigator.webdriver) window.__iopetProf = { crop: function () { return CROP; }, screen: function () { return top().s; }, user: function () { return user; }, repaint: function () { repaint(); }, pf: function () { return PF && PF.at(); }, cover: function () { return { id: COVER.id, on: !!COVER.im, none: COVER.none }; } };   // 3.295.0 the checks move a picture
+if (navigator.webdriver) window.__iopetProf = { crop: function () { return CROP; }, dp: function () { return DE; }, screen: function () { return top().s; }, user: function () { return user; }, repaint: function () { repaint(); }, pf: function () { return PF && PF.at(); }, cover: function () { return { id: COVER.id, on: !!COVER.im, none: COVER.none }; } };   // 3.295.0 the checks move a picture
 if (navigator.webdriver) window.__iopetQz = { s: function () { return S; }, repaint: function () { repaint(); }, bank: function () { return BANK; } };   // 3.247.0 the checks open any question in a set
 ACTIONS['train-locked'] = function () { sense('refuse'); toast('Training opens when you pass Mark 1.', li('lock', 18)); };
 SCREENS.train = function (p) {
@@ -13336,8 +13486,8 @@ SCREENS.profile = function () {
     menuRow('data-act="go" data-to="course"', 'book', 'Course', esc(courseName(courseOf(u))), ' wrap') +
     menuRow('data-act="go" data-to="goals"', 'target', 'My goal', left > 0 ? plural(left, 'day') + ' left' : u.goal.daily + ' a day') + '</div></div>' +
     '<div class="pf-fog pf-f1"></div><div class="pf-fog pf-f2"></div><div class="pf-fog pf-f3"></div>' +
-    '<button type="button" class="pf-dp" data-act="photo-ask" aria-label="' + (u.photo ? 'Change' : 'Add') + ' profile picture"><span class="pf-clip"><span class="pf-face">' +
-    (dpName(u) ? avatarHtml(u).replace('"prof-avatar', '"prof-avatar named') : avatarHtml(u)) + dpNameHtml(u) + '</span></span></button>' +
+    '<button type="button" class="pf-dp" data-act="photo-ask" aria-label="' + (u.photo ? 'Change' : 'Add') + ' profile picture"><span class="pf-clip"><span class="pf-face dpv">' +
+    dpFace(u, dpName(u)) + '</span></span></button>' +
     '<button type="button" class="pf-shut" data-act="cover-shut" aria-label="Back to the profile"></button></div></div>' +
     '<div class="prof-top"><button class="icon-btn prof-gear" data-act="go" data-to="settings" aria-label="Settings">' + mi('gear', 40) + '</button>' +   // 3.294.0 (the owner) one way to every setting: the gear, top right
     '<button type="button" class="pf-me" data-act="go" data-to="profile-edit">' + mi('gear', 32) + 'Edit profile</button>' +
@@ -13360,7 +13510,7 @@ AFTER.profile = function (sc) {
     H = pg.clientHeight; cv = parseFloat(getComputedStyle(oth).paddingTop) || 0;
     half = Math.round(Math.max(1, H - nav - 34 - cv) * 0.42);
     full = Math.max(half + 1, H - nav - cv + pap.querySelector('.pf-dp').offsetHeight / 2 + 30);   // 3.302.0 (the owner) all of the sheet, its picture and its shadow, is behind the bar: nothing of it is left on the cover
-    pap.style.minHeight = (H - cv) + 'px'; dpNameFit(pg);
+    pap.style.minHeight = (H - cv) + 'px';
     min = H - cv - pap.offsetHeight; if (min > -8) min = 0;       // (a few px of nothing are not a scroll)
   }
   function mark(e, v) {
@@ -13478,8 +13628,8 @@ AFTER.profile = function (sc) {
     size: function () { stop(); d = null; rest(); },
     at: function () { return { y: y, u: u, half: half, full: full, min: min }; }
   };
+  dpShow(face, user);
   self.cover(); rest();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (PF === self) dpNameFit(pg); });
 };
 ACTIONS['cover-tap'] = function () { if (PF) PF.tap(); };
 ACTIONS['cover-shut'] = function () { if (PF) PF.shut(); };
@@ -13488,7 +13638,7 @@ ACTIONS['cover-shut'] = function () { if (PF) PF.shut(); };
 SCREENS['profile-edit'] = function () {
   var u = user;
   return '<div class="page bg-profile low">' + subHead('Edit profile') + '<div class="lo-sp"></div>' +   // 3.295.5 (the owner) the picture a little lower, the box in the thumb's reach
-    '<div class="pe-head"><div class="pe-pw"><button class="pe-pic" data-act="photo-ask" aria-label="' + (u.photo ? 'Change' : 'Add') + ' profile picture">' + avatarHtml(u) + '</button>' +
+    '<div class="pe-head"><div class="pe-pw"><button class="pe-pic" data-act="photo-ask" aria-label="' + (u.photo ? 'Change' : 'Add') + ' profile picture"><span class="dpv">' + dpFace(u, dpName(u)) + '</span></button>' +
     (u.photo ? '<button type="button" class="pe-ed" data-act="photo-edit" aria-label="Edit picture">' + li('edit', 18) + '</button>' : '') + '</div>' +
     '<button class="link" data-act="photo-ask">' + (u.photo ? 'Change picture' : 'Add a picture') + '</button></div><div class="lo-sp"></div><div class="lo-in">' +
     grp(menuRow('data-act="edit-name"', 'pencil', 'Name', esc(u.name), ' wrap') +
@@ -13499,6 +13649,7 @@ SCREENS['profile-edit'] = function () {
     grp(menuRow('data-act="go" data-to="account"', 'cloud', 'Account & backup', u.guest ? 'Not backed up' : !(db.auth && db.auth.verified) ? 'Confirm email' : sync.err ? 'Check' : 'On')) +   // 3.299.0 (the owner) the account is the profile's
     '<div class="small pe-note">Only you can see your pictures, DP name, IOPET ID and bio for now.</div></div><div class="lo-sp"></div></div>';
 };
+AFTER['profile-edit'] = function (sc) { dpShow(sc.querySelector('.pe-pic .dpv'), user); };   // 3.303.0 the whole DP, its name too
 /* the picture just chosen, moved and zoomed here before it is kept. CROP holds it (in the picture's own pixels: the middle of the
    window cx, cy and the zoom z, 1 = the whole short side), so a redraw of the page or a turn of the phone keeps the choice.
    3.295.1 (the owner) ix, iy is the middle the student chose (by moving, pinching or the wheel). Zoomed out, the window is kept
@@ -13513,9 +13664,16 @@ SCREENS['photo-crop'] = function () {
     '<div class="sm-dock"><button type="button" class="btn btn-neutral" data-act="crop-use">Use this picture</button></div></div>';   // 3.295.1 (the owner) where and as a question's Continue; the back arrow cancels
 };
 AFTER['photo-crop'] = function (sc) {
-  var box = sc.querySelector('#crop-box'), img = sc.querySelector('#crop-img'), zr = sc.querySelector('#crop-z'), pts = {}, n = 0, last = null, quiet = 0;
-  if (!CROP || !box || !img) { setTimeout(appBack, 0); return; }
-  img.style.width = CROP.w + 'px'; img.style.height = CROP.h + 'px';
+  var box = sc.querySelector('#crop-box');
+  if (!CROP || !box) { setTimeout(appBack, 0); return; }
+  cropMove(box, sc.querySelectorAll('.crop-img'), sc.querySelector('#crop-z'), null);
+};
+/* the picture in its window moved and zoomed by the finger, two fingers, the wheel and the slider: one and the same for the cover's page and
+   the DP editor (3.303.0). imgs: the picture, once or twice (the editor's square window and its round); live: whether it may be moved now */
+function cropMove(box, imgs, zr, live) {
+  var pts = {}, n = 0, last = null, quiet = 0;
+  function each(f) { var i; for (i = 0; i < imgs.length; i++) f(imgs[i].style); }
+  each(function (st) { st.width = CROP.w + 'px'; st.height = CROP.h + 'px'; });
   function side() { return Math.min(CROP.w, CROP.h * CROP.a) / CROP.z; }        // the window's width in the picture's own pixels; its height is that / CROP.a (1: the round)
   function fit() {                                                 // 3.302.0 the cover: the phone's own shape, as big as the room between the title and the slider
     var mid = box.parentNode, H, W, band = box.querySelector('.crop-band'), dp = box.querySelector('.crop-dp'), k;
@@ -13540,7 +13698,7 @@ AFTER['photo-crop'] = function (sc) {
     if (!V) return;
     clamp();
     k = V / side(); x = V / 2 - CROP.cx * k; y = V / CROP.a / 2 - CROP.cy * k;
-    img.style.transform = img.style.webkitTransform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + k.toFixed(5) + ')';
+    each(function (st) { st.transform = st.webkitTransform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + k.toFixed(5) + ')'; });
     zr.value = String(Math.round(1000 * Math.log(CROP.z) / Math.log(CROP_ZMAX)));
   }
   /* zoom to z, keeping the point (px, py) of the window (in screen pixels from its top left) over the same spot of the picture */
@@ -13563,7 +13721,7 @@ AFTER['photo-crop'] = function (sc) {
   }
   function start() { last = n >= 2 ? pair() : n === 1 ? pts[Object.keys(pts)[0]] : null; }
   box.addEventListener('pointerdown', function (ev) {
-    if (n >= 2 || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+    if (n >= 2 || (live && !live()) || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
     try { box.setPointerCapture(ev.pointerId); } catch (e) {}
     pts[ev.pointerId] = local(ev); n++; start(); moving(true);
     ev.preventDefault();
@@ -13592,26 +13750,225 @@ AFTER['photo-crop'] = function (sc) {
   box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up); box.addEventListener('lostpointercapture', up);
   box.addEventListener('wheel', function (ev) {
     var p = local(ev);
+    if (live && !live()) return;
     ev.preventDefault(); moving(true); moving(false);
     zoomAt(CROP.z * Math.pow(1.0015, -ev.deltaY), p.x, p.y);
   }, { passive: false });
   zr.addEventListener('input', function () {
-    var V = box.clientWidth;
     moving(true); CROP.z = Math.pow(CROP_ZMAX, (parseInt(zr.value, 10) || 0) / 1000); draw();   // around the chosen middle (see CROP)
   });
   zr.addEventListener('change', function () { moving(false); });
   CROP.redraw = function () { fit(); draw(); };
   CROP.redraw();
-};
+}
 ACTIONS['crop-use'] = function () {
-  var d;
   if (!CROP) return appBack();
-  if (CROP.cover) return coverUse();
-  d = photoCut(CROP.im, CROP.cx, CROP.cy, Math.min(CROP.w, CROP.h) / CROP.z);
-  if (!d) { toast('Could not use this picture.'); return; }
-  PSRC.put(user.id, { src: CROP.src, w: CROP.w, h: CROP.h, ix: CROP.ix, iy: CROP.iy, z: CROP.z, out: d });   // 3.295.5 for Edit picture: this phone only
-  CROP = null; user.photo = d; touchPrefs(); save(); appBack(); toast('Picture saved.');
+  return coverUse();                                 // (the profile picture is used at the DP editor's end, dpUse)
 };
+/* 3.303.0 (the owner, 23 Dec 2026) THE DP EDITOR: the profile picture and the name on it, one thing at a time. 1 Move and zoom, 2 DP name,
+   3 Font, 4 Text, 5 DP shadow, then Use it; nothing is kept before that. One DP stands in one place on every step, in one size, worked out from
+   the step that needs the most room under it; only what is under it changes. DE: n the step, first where it was opened (1 by a new picture or
+   the pencil, 2 by the DP name's row), K the look being chosen, cut the picture as it will be kept */
+var DE = null, DE_T = ['', 'Move and zoom', 'DP name', 'Font', 'Text', 'DP shadow'], DE_R = 250, DE_ST = 22 * Math.PI / 180;
+function dpAtRect() { var e = elScreens.querySelector('.de-box,.pe-pic .dpv,.pf-face'); return e ? e.getBoundingClientRect() : null; }
+function dpOpen(n) { DE = { n: n, first: n, id: user.id, K: dpOf(user), cut: user.photo, from: dpAtRect() }; go('dp-edit'); }
+function dpLeave() {
+  var a = dpAtRect(), e;
+  DE = null; CROP = null;
+  if (stack.length > 1) { stack.pop(); paint(); } else reset('home');
+  e = elScreens.querySelector('.pe-pic .dpv,.pf-face');
+  if (e && !(top().s === 'profile' && PF && PF.at().y)) dpFly(a, e);
+}
+/* the picture goes from its place on the page left to its place on the new one, over both */
+var dpFlyT = 0, dpFlyEnd = null;
+function dpFly(a, to) {
+  var b, c, f, p, st, i, l;
+  if (dpFlyEnd) dpFlyEnd();
+  if (!a || !a.width || !to || calmMotion()) return;
+  b = to.getBoundingClientRect(); p = elPhone.getBoundingClientRect(); if (!b.width) return;
+  if (outEl) { l = outEl.querySelectorAll('.de-box,.pe-pic .dpv,.pf-face'); for (i = 0; i < l.length; i++) l[i].style.visibility = 'hidden'; }
+  c = to.cloneNode(true); st = c.style; c.className = 'dpv dp-fly' + (to.className.indexOf('pf-face') >= 0 ? ' pf-face' : ''); c.setAttribute('aria-hidden', 'true');
+  f = to.offsetWidth ? b.width / to.offsetWidth : 1;                                  // (a tablet draws the app bigger)
+  st.left = (b.left - p.left) / f + 'px'; st.top = (b.top - p.top) / f + 'px'; st.width = st.height = to.offsetWidth + 'px';
+  st.setProperty('--dv', to.offsetWidth + 'px'); st.setProperty('--dp', getComputedStyle(to).getPropertyValue('--dp') || '0px');
+  st.transform = 'translate3d(' + (a.left - b.left) / f + 'px,' + (a.top - b.top) / f + 'px,0) scale(' + a.width / b.width + ')';
+  elPhone.appendChild(c); to.style.visibility = 'hidden';
+  dpFlyEnd = function () { clearTimeout(dpFlyT); dpFlyEnd = null; to.style.visibility = ''; if (c.parentNode) c.parentNode.removeChild(c); };
+  c.offsetWidth; st.transition = 'transform var(--t-away) var(--ease-swift)'; st.transform = 'none';
+  dpFlyT = setTimeout(dpFlyEnd, 380);
+}
+function deRow(id, k, name, lo) { return '<div class="de-rw"><span>' + name + '</span><input type="range" step="any" id="de-' + id + '" data-k="' + k + '" min="' + (lo || 0) + '" max="100" aria-label="' + name + '"></div>'; }
+SCREENS['dp-edit'] = function () {
+  var c = CROP && DE, im = c ? '<img class="crop-img" alt="" draggable="false" decoding="sync" src="' + CROP.src + '">' : '';
+  if (!DE) return '<div class="page bg-profile">' + subHead(DE_T[1]) + '</div>';
+  return '<div class="page bg-profile de" data-n="' + DE.n + '">' + subHead(DE_T[DE.n]) + '<div class="de-room">' +
+    '<div class="de-st mid" data-s="1">' + (c ? '<div class="crop-zoom">' + li('minus', 20) + '<input type="range" id="crop-z" min="0" max="1000" step="any" value="0" aria-label="Zoom">' + li('plus', 20) + '</div>' +
+      '<button type="button" class="link" data-act="photo-pick">Choose another photo</button>' : '') + '</div>' +
+    '<div class="de-st up" data-s="2"><div class="input-wrap de-in"><input id="de-nm" type="text" maxlength="' + DPN_MAX + '" autocomplete="off" aria-label="DP name" placeholder="Short name"></div>' +
+      '<div class="seg"><button type="button" class="seg-btn" data-act="de-cv" data-v="1">Curved</button><button type="button" class="seg-btn" data-act="de-cv" data-v="0">Straight</button></div><div class="de-nt" id="de-nt"></div></div>' +
+    '<div class="de-st" data-s="3"><div class="de-wh"><div class="de-rg"></div><div class="de-fn"></div></div></div>' +
+    '<div class="de-st" data-s="4"><div class="de-nt de-soft de-hint">Touch the name to move it</div><div class="de-soft">' + deRow('tx', 'tx', 'Text', 20) + deRow('ts', 'ts', 'Text shadow') + '</div></div>' +
+    '<div class="de-st" data-s="5"><div class="de-ls"><div class="de-cs">' + DP_COL.map(function (x, i) { return '<button type="button" data-act="de-col" data-v="' + i + '"><span class="dpv"></span>' + x[0] + '</button>'; }).join('') + '</div>' +
+      deRow('ht', 'ht', 'Height') + deRow('eb', 'eb', 'Edge blur') + deRow('dk', 'dk', 'Darkness') + '</div></div>' +
+    '<div class="de-sc"></div><div class="de-box">' + (c ? '<div class="crop-win">' + im + '<div class="crop-ring"></div><div class="crop-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>' : '') +
+      '<div class="dpv de-dp">' + (c ? im : dpFace({ photo: DE.cut, name: user.name }, true)) + '</div>' + (c ? '<div class="crop-grid de-gr" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' : '') + '</div>' +
+    '<div class="de-pop">' + deRow('sz', 'sz', 'Size') + deRow('bd', 'bd', 'Bold') + '</div></div>' +
+    '<div class="sm-dock"><button type="button" class="btn btn-neutral" data-act="de-next">Continue</button></div></div>';
+};
+AFTER['dp-edit'] = function (sc) {
+  var pg = sc.querySelector('.de'), D = DE, K, Q, room, box, wh, its = [], a = 0, raf = 0, due = 0, dr = null, shown = -1, mv = null, HH = 0, WW = 0, nm;
+  if (!D || !pg || D.id !== user.id || (D.first === 1 && !CROP)) { setTimeout(appBack, 0); return; }
+  function q(c) { return pg.querySelector(c); }
+  K = D.K; room = q('.de-room'); box = q('.de-box'); wh = q('.de-wh'); nm = q('#de-nm');
+  Q = dpMake(q('.de-dp'));
+  function soon(f) { var on = 0; return function () { if (!on) { on = 1; requestAnimationFrame(function () { on = 0; if (DE === D) f(); }); } }; }
+  function copy(o) { var x = {}, k; for (k in o) x[k] = o[k]; return x; }
+  /* the DP's one place and size. A keyboard does not move it */
+  function size() {
+    var i, st, h, p, z, t, kb;
+    if (window.innerWidth !== WW) { WW = window.innerWidth; HH = 0; }
+    HH = Math.max(HH, window.innerHeight); kb = window.innerHeight < HH - 120;
+    pg.classList.toggle('kb', kb); if (kb) return;
+    pg.scrollTop = 0; h = room.clientHeight; p = q('.de-ls').offsetHeight + 4;
+    z = Math.max(132, Math.min(240, 2 * Math.floor((h - p - 14) / 2))); t = Math.max(0, Math.round((h - p - z) / 2));
+    box.style.top = t + 'px'; box.style.width = box.style.height = z + 'px'; box.style.marginLeft = -z / 2 + 'px'; box.style.setProperty('--dv', z + 'px');
+    q('.de-pop').style.top = t + z + 12 + 'px';
+    st = pg.querySelectorAll('.de-st'); for (i = 0; i < st.length; i++) st[i].style.top = t + z + 'px';
+    if (CROP && CROP.redraw) CROP.redraw();
+  }
+  function shut() { pg.classList.remove('pp'); pg.classList.remove('dr'); }
+  function small(e, o, i) { e.innerHTML = dpFace({ photo: D.cut, name: user.name }, !!o.name); return dpPut(dpMake(e), o, i); }
+  function vals(l) { l.forEach(function (k) { q('#de-' + k).value = K[k]; }); }
+  /* 2 the name */
+  function name() {
+    var h = dpHin(K.name), b = pg.querySelectorAll('.seg-btn'), i, on, av = q('.de-dp>.prof-avatar');
+    if (nm.value !== K.name && document.activeElement !== nm) nm.value = K.name;
+    for (i = 0; i < b.length; i++) { on = (b[i].getAttribute('data-v') === '1') === !!(K.cv && !h); b[i].classList.toggle('on', on); b[i].setAttribute('aria-pressed', on ? 'true' : 'false'); b[i].disabled = h && i === 0; }
+    q('#de-nt').textContent = h ? 'A Hindi name is always straight.' : '';
+    if (av) av.classList.toggle('named', !!K.name);
+    foot(); dpPut(Q, K);
+  }
+  function clean(v) { return v.replace(/[\u0000-\u001F<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, DPN_MAX); }
+  nm.addEventListener('input', function () { K.name = clean(nm.value); name(); });
+  nm.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); nm.blur(); } });
+  nm.addEventListener('blur', function () { nm.value = K.name; pg.scrollTop = 0; });
+  D.cv = function (v) { K.cv = v; name(); };
+  /* 3 the wheel: small DPs on the top of a big ring; the thumb turns it, it runs on and stops with one in the middle */
+  function wheel() {
+    var L = dpList(K), i, e;
+    its.forEach(function (x) { wh.removeChild(x); }); its = [];
+    for (i = 0; i < L.length; i++) { e = document.createElement('div'); e.className = 'de-it'; e.innerHTML = '<div class="dpv"></div>'; wh.appendChild(e); small(e.firstChild, K, i); its.push(e); }
+    cancelAnimationFrame(raf); raf = 0; a = dpAt(L, K[dpKey(K)]); shown = -1; turn();
+  }
+  function turn() {
+    var L = dpList(K), i, t, d, st, n = Math.max(0, Math.min(its.length - 1, Math.round(a)));
+    for (i = 0; i < its.length; i++) {
+      t = (i - a) * DE_ST; d = Math.min(1, Math.abs(i - a)); st = its[i].style;
+      st.visibility = Math.abs(t) > 1.2 ? 'hidden' : ''; st.opacity = (1 - 0.45 * d).toFixed(3);
+      st.transform = st.webkitTransform = 'translate3d(' + (DE_R * Math.sin(t)).toFixed(2) + 'px,' + (28 + DE_R * (1 - Math.cos(t))).toFixed(2) + 'px,0) rotate(' + (t * 0.5).toFixed(3) + 'rad) scale(' + (1.18 - 0.34 * d).toFixed(3) + ')';
+    }
+    if (n !== shown) { if (shown >= 0) buzz(4); shown = n; K[dpKey(K)] = L[n][0]; dpPut(Q, K); q('.de-fn').textContent = L[n][1]; }
+  }
+  function to(n, v) {                              // the ring runs out from the thumb's own speed, with no kick and no swing back
+    var x0, t0 = 0, w = 14, k;
+    n = Math.max(0, Math.min(its.length - 1, n)); cancelAnimationFrame(raf); x0 = a - n;
+    if (v && x0 * v < 0) w = Math.max(8.5, Math.min(18, -v / x0));
+    k = (v || 0) + w * x0;
+    if (calmMotion()) { a = n; turn(); return; }
+    function f(t) {
+      var s, e;
+      if (DE !== D) return;
+      if (!t0) t0 = t;
+      s = (t - t0) / 1000; e = Math.exp(-w * s); a = n + (x0 + k * s) * e;
+      if (s > 0.1 && Math.abs(a - n) < 0.004) { a = n; raf = 0; turn(); return; }
+      turn(); raf = requestAnimationFrame(f);
+    }
+    raf = requestAnimationFrame(f);
+  }
+  due = soon(turn);
+  wh.addEventListener('pointerdown', function (ev) { if (dr) return; cancelAnimationFrame(raf); raf = 0; dr = { id: ev.pointerId, x: ev.clientX, a: a, h: [[Date.now(), ev.clientX]], m: 0 }; try { wh.setPointerCapture(ev.pointerId); } catch (e) { /* */ } });
+  wh.addEventListener('pointermove', function (ev) {
+    var t = Date.now(), d, m = its.length - 1;
+    if (!dr || ev.pointerId !== dr.id) return;
+    d = ev.clientX - dr.x;
+    if (!dr.m) { if (Math.abs(d) < 4) return; dr.m = 1; dr.x += d > 0 ? 4 : -4; d = ev.clientX - dr.x; }
+    a = dr.a - d / (DE_R * DE_ST); if (a < 0) a *= 0.3; if (a > m) a = m + (a - m) * 0.3;
+    dr.h.push([t, ev.clientX]); while (dr.h.length > 2 && t - dr.h[0][0] > 90) dr.h.shift();
+    due();
+  });
+  function wu(ev) {
+    var h, p, l, dt, v, r;
+    if (!dr || ev.pointerId !== dr.id) return;
+    h = dr.h; p = h[0]; l = h[h.length - 1]; dt = (l[0] - p[0]) / 1000; v = dt > 0 && Date.now() - l[0] < 70 ? -(l[1] - p[1]) / dt / (DE_R * DE_ST) : 0; r = wh.getBoundingClientRect();
+    if (!dr.m && ev.type === 'pointerup') to(Math.round(a + Math.asin(Math.max(-1, Math.min(1, (ev.clientX - r.left - r.width / 2) / DE_R))) / DE_ST)); else to(Math.round(a + v * 0.22), v);
+    dr = null;
+  }
+  wh.addEventListener('pointerup', wu); wh.addEventListener('pointercancel', wu);
+  /* 4 the words */
+  function text() { vals(['tx', 'ts', 'bd']); q('#de-sz').value = K.sz === null ? (Q.fs - Q.mn) / Math.max(0.01, Q.mx - Q.mn) * 100 : K.sz; }
+  function sl(k, f) { var e = q('#de-' + k), g = soon(function () { K[k] = +e.value; f(); }); e.addEventListener('input', g); }
+  function look() { dpLook(Q, K); }
+  sl('tx', look); sl('ts', look); sl('bd', look);
+  q('#de-sz').addEventListener('input', function () { K.sz = +this.value; dpSize(Q, K); });
+  /* the name under the finger, moved the moment the finger moves. A phone tells of a move only after the first few px: that first jump is
+     given back over the next moves, not all at once */
+  box.addEventListener('pointerdown', function (ev) {
+    var b, k, x, y, s, w, h;
+    if (D.n !== 4 || mv) return;
+    b = box.getBoundingClientRect(); k = 162 / b.width; x = (ev.clientX - b.left) * k; y = (ev.clientY - b.top) * k; s = Q.fs / Q.b; w = Q.B.w * s; h = Q.B.h * s;
+    if (x < Q.l - 12 || x > Q.l + w + 12 || y < Q.u - 10 || y > Q.u + h + 16) { shut(); return; }
+    mv = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, ox: Q.ox, oy: Q.oy, k: k, jx: 0, jy: 0, n: 0 };
+    try { box.setPointerCapture(ev.pointerId); } catch (e) { /* */ }
+    box.classList.add('mv'); pg.classList.add('dr');
+  });
+  box.addEventListener('pointermove', function (ev) {
+    var x, y;
+    if (!mv || ev.pointerId !== mv.id) return;
+    x = (ev.clientX - mv.x) * mv.k; y = (ev.clientY - mv.y) * mv.k;
+    if (!mv.n++) { mv.jx = x; mv.jy = y; } else { mv.jx *= 0.8; mv.jy *= 0.8; }
+    dpMove(Q, mv.ox + x - mv.jx, mv.oy + y - mv.jy); K.ox = Q.ox; K.oy = Q.oy;
+  });
+  function mu(ev) { if (!mv || ev.pointerId !== mv.id) return; mv = null; box.classList.remove('mv'); pg.classList.remove('dr'); pg.classList.add('pp'); }
+  box.addEventListener('pointerup', mu); box.addEventListener('pointercancel', mu);
+  q('.de-sc').addEventListener('click', shut);
+  /* 5 the shadow under the name: its colour is seen on four small DPs */
+  function four(made) {
+    var b = q('.de-cs').children, i, o;
+    for (i = 0; i < b.length; i++) { o = copy(K); o.col = i; if (made) dpShade(b[i]._q, o); else b[i]._q = small(b[i].firstChild, o); b[i].classList.toggle('on', i === K.col); b[i].setAttribute('aria-pressed', i === K.col ? 'true' : 'false'); }
+  }
+  ['ht', 'eb', 'dk'].forEach(function (k) { sl(k, function () { dpShade(Q, K); four(true); }); });
+  D.col = function (i) { K.col = i; dpShade(Q, K); look(); four(true); };
+  function foot() { q('.sm-dock .btn').textContent = D.n === 5 ? 'Use it' : D.n === 2 && !K.name ? 'Use it without a name' : 'Continue'; }
+  function step(n) {
+    var st = pg.querySelectorAll('.de-st'), i, s, t = q('.sub-title');
+    shut(); nm.blur(); cancelAnimationFrame(raf); raf = 0; dr = null;
+    if (n === 1 && CROP.redraw) CROP.redraw(); if (n === 2) name(); if (n === 3) wheel(); if (n === 4) text(); if (n === 5) { vals(['ht', 'eb', 'dk']); four(); }
+    if (t.textContent !== DE_T[n]) { t.textContent = DE_T[n]; t.classList.remove('de-tt'); t.offsetWidth; t.classList.add('de-tt'); }
+    D.n = n; pg.setAttribute('data-n', n); foot();
+    for (i = 0; i < st.length; i++) { s = +st[i].getAttribute('data-s'); st[i].classList.toggle('on', s === n); st[i].classList.toggle('l', s < n); }
+  }
+  D.back = function () { if (pg.classList.contains('pp')) { shut(); return true; } if (D.n > D.first) { lock(180); step(D.n - 1); return true; } return false; };
+  D.next = function () {
+    var d;
+    if (D.n === 1) { d = photoCut(CROP.im, CROP.cx, CROP.cy, Math.min(CROP.w, CROP.h) / CROP.z); if (!d) { toast('Could not use this picture.'); return; } D.cut = d; }
+    if (D.n === 5 || (D.n === 2 && !K.name)) dpUse(); else { lock(180); step(D.n + 1); }
+  };
+  D.size = size;
+  D.fresh = function () { if (D.n === 4) text(); };
+  if (CROP) cropMove(box, pg.querySelectorAll('.crop-img'), q('#crop-z'), function () { return D.n === 1; });
+  size(); dpPut(Q, K); step(D.n);
+  if (D.from) { sc.offsetWidth; dpFly(D.from, q('.de-dp')); D.from = null; }
+};
+/* the end: only now the picture, the name and its look are kept. All three private: this phone and the owner's own backup, as before */
+function dpUse() {
+  var D = DE, K = D.K, own = dpName({ name: user.name }), pic = D.first === 1;
+  if (pic) { PSRC.put(user.id, { src: CROP.src, w: CROP.w, h: CROP.h, ix: CROP.ix, iy: CROP.iy, z: CROP.z, out: D.cut }); user.photo = D.cut; }   // 3.295.5 for Edit picture: this phone only
+  user.dpn = K.name === own ? '' : K.name; K.off = !K.name && own ? 1 : 0; user.dps = dpClean(K);
+  touchPrefs(); save(); dpLeave(); toast(pic ? 'Picture saved.' : 'DP name saved.');
+}
+ACTIONS['de-next'] = function () { if (DE && DE.next) DE.next(); };
+ACTIONS['de-cv'] = function (el) { if (DE && DE.cv) DE.cv(+el.getAttribute('data-v')); };
+ACTIONS['de-col'] = function (el) { if (DE && DE.col) DE.col(+el.getAttribute('data-v')); };
 
 /* Everything about the login and the cloud copy in one place. */
 SCREENS.account = function () {
@@ -14840,6 +15197,7 @@ function photoOpen(d, at, cover) {
     if (at && at.w === w && at.h === h && at.z >= 1 && at.z <= CROP_ZMAX && isFinite(at.ix) && isFinite(at.iy)) {
       CROP.z = at.z; CROP.ix = CROP.cx = at.ix; CROP.iy = CROP.cy = at.iy;
     }
+    if (!cover) { if (DE && top() && top().s === 'dp-edit') { DE.n = DE.first = 1; repaint(); } else dpOpen(1); return; }   // 3.303.0 the profile picture: the DP editor
     if (top() && top().s === 'photo-crop') repaint(); else go('photo-crop');
   };
   im.src = d;
@@ -15043,14 +15401,7 @@ ACTIONS['name-save'] = function () {
   if (name.length < 2) return modalErr('Enter at least 2 characters.');
   user.name = name.slice(0, 40); touchPrefs(); save(); repaint(); toast('Name updated.');
 };
-ACTIONS['dpn-edit'] = function () {
-  showModal('<div class="m-title">DP name</div><div class="input-wrap"><span class="input-icon">' + li('edit', 20) + '</span><input id="m-dpn" type="text" maxlength="' + DPN_MAX + '" aria-label="DP name" placeholder="' + esc(dpName({ name: user.name })) + '" value="' + esc(user.dpn) + '"></div>' +
-    '<div class="m-text m-note">The short name written on your picture. Empty: your first name.</div>' +
-    '<div class="m-actions qs"><button class="btn btn-neutral" data-act="dpn-save">Save</button></div>', 'dpn-save');
-};
-ACTIONS['dpn-save'] = function () {
-  user.dpn = val('m-dpn').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, DPN_MAX); touchPrefs(); save(); hideModal(); repaint(); toast('DP name saved.');
-};
+ACTIONS['dpn-edit'] = function () { CROP = null; dpOpen(2); };   // 3.303.0 the DP editor from its second step
 ACTIONS['pass-edit'] = function () {
   if (user.guest || !db.auth) return;
   showModal('<div class="m-title">Change password</div>' + passField('m-old', 'Current password', 'current-password', false) + passField('m-new', 'New password', 'new-password', false) +
@@ -16293,7 +16644,7 @@ function boot() {
   elPhone.addEventListener('focusout', onAuFocus);
   elPhone.addEventListener('keydown', onKeyDown);
   elPhone.addEventListener('pointerdown', onAuDown);                 // 3.14.0 the sign-in sheet follows the finger
-  window.addEventListener('resize', function () { if (!fitQ) { fitQ = 1; requestAnimationFrame(function () { fitQ = 0; auFit(); }); } if (CROP && CROP.redraw) CROP.redraw(); if (PF && top() && top().s === 'profile') PF.size(); });   // 3.15.0 (3.295.0 and the picture being cropped)
+  window.addEventListener('resize', function () { if (!fitQ) { fitQ = 1; requestAnimationFrame(function () { fitQ = 0; auFit(); }); } if (DE && DE.size && top() && top().s === 'dp-edit') DE.size(); else if (CROP && CROP.redraw) CROP.redraw(); if (PF && top() && top().s === 'profile') PF.size(); });   // 3.15.0 (3.295.0 and the picture being cropped)
   document.addEventListener('pointermove', onAuMove);
   document.addEventListener('pointerup', onAuUp);
   document.addEventListener('pointercancel', onAuUp);
