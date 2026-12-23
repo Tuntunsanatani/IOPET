@@ -839,6 +839,11 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     picture inside its round, `.pf-face`); its straight edge and the half round over it (`.pf-shape`) stay sharp all the way.
     That one shape throws one shadow on the cover, the same along the line and round the picture, in both themes
     (`--shade-near`, `--shade-far`).
+  - 3.305.0 (the owner, 24 Dec 2026) On every sheet that rises from the bottom the heading is the loudest: its options (`.sh-b`) and its plain
+    button (Cancel, Close) speak in `--ink2`, at the 88 % of §0 row 3. The one main button (Save, Continue) keeps its fill.
+  - 3.305.0 (the owner, 24 Dec 2026) No crowd: the profile (picture, name, IOPET ID, bio, Edit profile) stands above; Achievements and the panel of Course
+    and My goal stand low, over the bar, in the thumb's reach. The free room is between the two, 24 px at the least; with no room the sheet scrolls.
+  - 3.305.0 (the owner) The sheet goes on far below its rows: however hard it is pulled up, the cover never shows under it.
   - 3.302.0 (the owner) The DP name: a short name (at most 14 letters) on the picture's foot, which goes to pure black over its lowest
     part with no edge to see. White, handwritten (`'IOPET Hand'`, Kaushan Script, used here only), along the round (since 3.303.0 the look it starts with);
     a Hindi name straight, in the app's own Hindi face (a curve breaks its head line). A long one is written smaller, never cut.
