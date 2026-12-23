@@ -173,7 +173,7 @@
   --q-ans:60ms;--q-ready:30ms;--q-flat:0ms;--t-rise:100ms;--q-dim:80ms;--q-mark:60ms;--q-sheet:60ms;--q-title:200ms;--q-show:240ms;--q-xp:1000ms;--q-go:340ms;   /* 3.261.0 (the owner, 14 Dec 2026) the XP, its coin and its count come on their own, once the right answer's sound (heard to ~900 ms on a phone) and its tick are over: --q-xp 1000 ms. 3.43.0 the right answer's beats follow its sound (the owner): the first soft pulse heard at ~60 ms (green, ✓, the sheet), the second at 200 ("Correct!"), E5 at 270 (the XP), the top note, its chord and the third pulse at 340 (Continue; the sparks until 3.56.0); a phone plays a sound about 60 ms late, so the eye and the ear meet */
   --t-xp:300ms;--ease-win:cubic-bezier(.34,1.7,.5,1);--q-step:40ms;--t-blink:1060ms;--t-dot:460ms;--t-dot-in:90ms;--ease-dot:cubic-bezier(.2,1.55,.36,1);   /* 3.33.0 a game's places light one after another; the caret blinks */
   /* what leaves goes evenly (--ease-leave), so it answers in its first frame and never jumps */
-  --ease-swift:cubic-bezier(.25,1,.5,1);--t-press-dn:90ms;--t-spin:800ms;--ease-leave:linear;--t-out:120ms;--t-in:160ms;
+  --ease-swift:cubic-bezier(.25,1,.5,1);--t-press-dn:90ms;--t-spin:800ms;--ease-leave:linear;--t-out:80ms;--t-in:110ms;--t-in-at:20ms;--t-late:120ms;--t-late-at:120ms;
   --phone-r:0px;                   /* the phone's corners: none (3.58.0: a tablet has no phone frame any more; it was 40px) */
   --font-display:'IOPET Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;
   --font-body:'IOPET Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;--font-doc:'IOPET Slab','Roboto Slab',Georgia,serif;
@@ -266,12 +266,18 @@ sub,sup{font-size:.72em;line-height:0}
 .screen{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
 /* 3.298.0 ONE PAGE TO THE NEXT (the owner, 22 Dec 2026: nothing may shift, no wait, as smooth as iOS). Every page, a tab's too,
-   changes the same way, in 200 ms: the page left fades out where it lies (120 ms, evenly), and the new one, already whole in
-   its place under it, fades in with it (160 ms, from 40 ms on). So two pages' words are never both strong, and no frame is
-   empty. Opacity of two layers only, on the compositor: nothing slides, nothing is drawn again (pageOut). The bottom bar
-   fades when it comes or goes, and stays as it is between two tabs. */
+   changes the same way: the page left fades out where it lies (80 ms, evenly), and the new one, already whole in its place
+   under it, fades in with it (110 ms, from 20 ms on; 3.301.0, it was 160 from 40). So two pages' words are never both strong,
+   and no frame is empty. Opacity only, on the compositor: nothing slides, nothing is drawn again (pageOut). The bottom bar
+   fades when it comes or goes, and stays as it is between two tabs.
+   3.301.0 WHAT MATTERS COMES FIRST (the owner, 23 Dec 2026): what a page is for comes with the page; what is there only to
+   know (the list under .scr-in) comes just after, from 120 ms on, as fast. Out of the opening (.from-sp) the same order,
+   calmer. A new page's quiet part goes on the list; what is not on it comes first. */
 .scr-out{z-index:39;overflow:hidden;pointer-events:none;will-change:opacity;animation:scr-out var(--t-out) var(--ease-leave) both}
-.scr-in{z-index:0;will-change:opacity;animation:scr-in var(--t-in) var(--ease-swift) calc(var(--t-fade) - var(--t-in)) both}
+.scr-in{z-index:0;will-change:opacity;animation:scr-in var(--t-in) var(--ease-swift) var(--t-in-at) both}
+.scr-in.from-sp,.scr-in.from-sp~.bottom-nav{--t-in:200ms;--t-in-at:260ms;--t-late:200ms;--t-late-at:420ms}
+.scr-in .hm-top,.scr-in .mat-hero,.scr-in .ch-new,.scr-in .chp-why,.scr-in .ach-strip,.scr-in .pf-add,.scr-in .hi-s,.scr-in .au-ghost,.scr-in .au-terms,.scr-in .au-foot,.scr-in .q-dock:not(.res),.scr-in .pi-past,.scr-in .pi-pass,.scr-in .stat-grid,.scr-in .sign-out,.scr-in .foot-note,.scr-in .about,.scr-in .doc-date,.scr-in .pe-note,
+.scr-in .progress>.card:not(.empty),.scr-in .page>.alert.info,.scr-in.from-sp~.bottom-nav{animation:scr-in var(--t-late) var(--ease-swift) var(--t-late-at) both}
 @keyframes scr-out{to{opacity:0}}
 @keyframes scr-in{from{opacity:0}}
 .screen.qn{animation:none}.screen.qn .qz>:not(.q-header){animation:qn-o var(--t-q-in-o) var(--ease-std) both}.screen.qn .qz>.q-body,.screen.qn .qz>.opts,.screen.qn .qz>.gm{animation:qn-o var(--t-q-in-o) var(--ease-std) both,qn-x var(--t-q-in) var(--ease-std) both}.qz.qn-out>:not(.q-header){opacity:0;transition:opacity var(--t-q-out) var(--ease-std),transform var(--t-q-out) var(--ease-q-out)}.qz.qn-out>.q-body,.qz.qn-out>.opts,.qz.qn-out>.gm{transform:translateX(var(--q-out-x))}@keyframes qn-o{from{opacity:0}}@keyframes qn-x{from{transform:translateX(var(--q-in-x))}}   /* 3.160.0 (the owner, on Brilliant's) one question to the next: a calm fade out and in, in place; the X and the dots stay */
@@ -423,11 +429,13 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
   .sp-tile>svg,.sp-app .sp-tile>svg,.sp-l{animation:none}
   .sp-tile,.sp-word{animation:sp-show .2s linear backwards}
 }
-/* The exit (splashOff), the same in both looks: lamp and name fade first, so they never lie over the page, then the ground fades
-   off into the first screen, which is drawn underneath. */
-.sp-done.splash,.sp-done .sp-tile>svg,.sp-done .sp-tile path,.sp-done .sp-l{animation:none}                /* arrived: lifting the page out replays nothing */
-.screen.sp-out{z-index:66;pointer-events:none;animation:sp-out .22s cubic-bezier(.4,0,.2,1) .12s both}
-.sp-done .sp-tile,.sp-done .sp-word{will-change:opacity;animation:sp-out .14s cubic-bezier(.4,0,.2,1) both}
+/* The exit (splashOff), the same in both looks (3.301.0, the owner: one calm fade): lamp and name fade into their ground
+   (200 ms), the ground turns into the page's colour (200 ms from 140), and then the first screen comes in on it, what matters
+   first (.from-sp). .sp-done is on the screen, the splash is inside it; its rules must win over .sp-app's, or lifting the page
+   out plays the installed app's black first frame again (3.300.0 to 3.300.2 did, by day). */
+.sp-done .splash.splash,.sp-done .splash.splash .sp-tile>svg,.sp-done .splash.splash .sp-tile path,.sp-done .splash.splash .sp-l{animation:none}
+.screen.sp-out{z-index:66;pointer-events:none;animation:sp-out .2s cubic-bezier(.4,0,.2,1) .14s both}
+.sp-done .sp-tile,.sp-done .sp-word{will-change:opacity;animation:sp-out .2s cubic-bezier(.4,0,.2,1) both}
 .screen.still{animation:none}                                 /* that first screen does not come in by itself: the splash opens onto it */
 @keyframes sp-go{from{transform:translateX(var(--sp-dx))}}
 @keyframes sp-fit{from{transform:translateY(var(--sp-dy)) scale(var(--sp-s))}}
@@ -6383,7 +6391,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.300.2',
+  VERSION: '3.301.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -8236,12 +8244,13 @@ function guard() {
 
 /* 3.298.0 (the owner) A PAGE CHANGES: the page left stays where it is, untouched (its own container, so it keeps its scroll and
    nothing of it is found by a search in elScreens), over the new one, and fades out (.scr-out) as the new one fades in (.scr-in). It takes no taps, keeps its
-   height if the keyboard goes, and is gone at the end. With Reduce animations or the phone's reduce-motion the page just changes. */
-var outEl = null, outT = 0;
+   height if the keyboard goes, and is gone at the end; .scr-in goes once the quiet parts are in too (inFor). With Reduce animations or the phone's reduce-motion the page just changes. */
+var outEl = null, outT = 0, inT = 0;
+function inStop() { clearTimeout(inT); if (elScreens) elScreens.className = ''; }
+function inFor(ms) { clearTimeout(inT); inT = setTimeout(inStop, ms); }
+function outGone() { clearTimeout(outT); if (outEl && outEl.parentNode) outEl.parentNode.removeChild(outEl); outEl = null; }
 function outStop() {
-  clearTimeout(outT);
-  if (outEl && outEl.parentNode) outEl.parentNode.removeChild(outEl);
-  outEl = null; if (elScreens) elScreens.classList.remove('scr-in');
+  outGone(); inStop();
 }
 function pageOut() {
   var o = elScreens, n, a = document.activeElement, h = o.offsetHeight;
@@ -8251,8 +8260,9 @@ function pageOut() {
   o.parentNode.insertBefore(n, o);                  // before the old one: an id is always found in the new page first
   elScreens = n; outEl = o; o.className = 'scr-out';
   if (a && a.blur && o.contains(a)) a.blur();
-  n.addEventListener('animationend', function (ev) { if (ev.target === n && outEl === o) outStop(); });
-  outT = setTimeout(function () { if (outEl === o) outStop(); }, 1000);   // (should the phone never say that it ended)
+  o.addEventListener('animationend', function (ev) { if (ev.target === o && outEl === o) outGone(); });
+  outT = setTimeout(function () { if (outEl === o) outGone(); }, 1000);   // (should the phone never say that it ended)
+  inFor(450);
 }
 
 /* CHANGE #5: one screen in the DOM at a time. The old screen is replaced in the same
@@ -8282,7 +8292,8 @@ function paint(quiet) {
   if (!quiet) {
     outStop();
     if (old && !off && !qTurnIn && !motionOff() && !(user && user.settings.calm) && !document.hidden) pageOut();   // (one question to the next has its own way)
-  }
+    if (off && !motionOff() && !(user && user.settings.calm)) { elScreens.className = 'scr-in from-sp'; inFor(900); }   // 3.301.0 out of the opening: what matters first
+  } else inStop();                                  // (a redraw shows all of it at once: nothing comes in twice)
   elScreens.innerHTML = '<div class="screen' + (off ? ' still' : '') + '" data-screen="' + e.s + '">' + html + '</div>';
   sc = elScreens.firstChild;
   if (qTurnIn) { qTurnIn = false; if (e.s === 'practice' && !motionOff() && !(user && user.settings.calm)) sc.classList.add('qn'); }   // 3.161.0 never with Reduce animations or the phone's reduce-motion   // 3.160.0 the next question fades in, nothing moves
@@ -8409,17 +8420,17 @@ function qFit(sc) {
   if (f && it.tz < 1 && pg.classList.contains('fp')) f.style.zoom = 1 / it.tz;   /* 3.258.0 a piece question's square keeps its scale when its words are made smaller */
 }
 /* The splash leaves (3.9.2): it is lifted out of the screens (moving it replays nothing) and laid over the first screen, which is
-   drawn underneath at once and does not come in by itself. 3.297.0 one way out in both looks: lamp and name fade in 140 ms, then
-   the ground fades off, 220 ms from 120 ms; the phone's top bar takes the page's colour half-way. Returns how long it lasts (taps
+   drawn underneath at once and does not come in by itself. One way out in both looks (3.301.0): lamp and name fade in 200 ms,
+   the ground turns into the page's, 200 ms from 140 ms; the phone's top bar takes the page's colour half-way. Returns how long it lasts (taps
    wait that long). */
 function splashOff(sp) {
   sp.classList.add('sp-done');
   elPhone.appendChild(sp);
   sp.classList.add('sp-out');
   barHold = true;
-  setTimeout(function () { barHold = false; applyTheme(); }, 230);
+  setTimeout(function () { barHold = false; applyTheme(); }, 240);
   setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 390);
-  return 340;
+  return 460;
 }
 function motionOff() { try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } }
 /* The splash is for a fresh start of the app only (3.9.2): a reload in the same session skips it (this tab's sessionStorage

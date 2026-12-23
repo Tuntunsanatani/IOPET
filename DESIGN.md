@@ -572,7 +572,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
 | fade (`--t-fade`) | 200 ms | standard (`--ease-std`, `cubic-bezier(.4,0,.2,1)`) | a thing appears or goes in place: the dim behind a sheet, a message |
 | pop (`--t-pop`, `--ease-pop`) | 250 ms | spring k 400, c 28, m 0.8: 1.9 % overshoot | a tapped chip or field (out 3 % and back); a quiz option and the right answer no longer (3.56.0, colours only) |
 | sheet (`--t-sheet`, `--ease-sheet`) | 280 ms | spring k 400, c 35.8, m 0.8: critically damped, no bounce | sheets (from 100 % below), the brand above the sign-in sheet, the progress bar |
-| page change (`pageOut()`; `--t-out`, `--t-in`) | 200 ms in all | the page left: 120 ms `linear` (`--ease-leave`); the new one: 160 ms swift, from 40 ms on | every page to every page, the four tabs too (below) |
+| page change (`pageOut()`; `--t-out`, `--t-in`, `--t-late`) | 130 ms, the quiet parts 240 ms | the page left: 80 ms `linear` (`--ease-leave`); the new one: 110 ms swift, from 20 ms on; its quiet parts: 120 ms swift, from 120 ms on (3.301.0) | every page to every page, the four tabs too (below) |
 | look change | 200 ms | `linear` | light ↔ dark on a screen that is showing: the whole page dissolves (see §2b) |
 | celebrate | 600–1000 ms, once | | reward moments, count-up numbers; they never block the next tap |
 
@@ -588,7 +588,13 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
     two pages' words are never both loud.
   - It starts at the tap: a row (`.menu-item`, the Achievements strip) opens its page or sheet at once (it waited 110 ms,
     3.295.8). Its grey is still seen: on the page that fades out, or under the sheet.
-  - Opacity of two layers only, on the compositor. The page left keeps its scroll and its size, takes no taps, and is gone at
+  - **What matters comes first** (3.301.0, the owner, 23 Dec 2026: "everything at once pulls at the eye; first what is used most, then,
+    not slower but after it, the rest"). What the page is for comes with the page, faster than before. What is there only to know comes
+    120 ms after the tap: the streak and XP pills (Home), a part's heading and the New tag (Topics), "About n questions" (chapter), the
+    charts (Progress), Achievements and Add cover (You), Skip and Check as a set opens (nothing is chosen yet), notes, small print and
+    second ways in. One list in the CSS under `.scr-in`, the same in every course; what is not on it comes first. Back, the X and the
+    dots, the subjects and the bottom bar never wait: they stand in the same place on the next page and would blink.
+  - Opacity only, on the compositor. The page left keeps its scroll and its size, takes no taps, and is gone at
     the end. It needs no View Transitions, so old phones get the same.
   - The bottom bar stays as it is between two tabs; it fades (`--t-fade`) when it comes or goes. The mark at the top left
     carries over as before (§12.18). One question to the next keeps its own way (3.160.0).
@@ -1629,7 +1635,10 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
 One page, one job; nothing on it that does not serve that job, and what the app can decide is not asked.
 - **Opening** (3.300.0, the owner; colours in §2): a small lamp, 44 px tall, stands in the middle; it goes to the left (700 ms from
   750 ms) and IOPET comes in from the left, each letter out of a blur (10 px; 520 ms each, 120 ms apart, from 1150 ms). The letters are 30 px,
-  smaller than the lamp (3.300.2, the owner: the lamp's size is right, the name was too big; both were 44), and the bowl stands on the letters' line. Calm, not in a hurry, and the same at every fresh start: 2.5 s, then it fades into the app. In the
+  smaller than the lamp (3.300.2, the owner: the lamp's size is right, the name was too big; both were 44), and the bowl stands on the letters' line. Calm, not in a hurry, and the same at every fresh start: 2.5 s.
+  Then one calm fade into the app (3.301.0, the owner): lamp and name fade into their ground (200 ms), the ground turns into the page's colour (200 ms
+  from 140), the first screen comes in on it (200 ms from 260) and its quiet parts and the bottom bar last (200 ms from 420; §7, what matters
+  comes first). No other colour shows on the way. In the
   installed app the phone's start screen comes first, so the lamp starts at the icon's size there and gets down to 44 px in 400 ms; by day the ground goes
   from black to grey meanwhile. With the phone's reduce-motion lamp and name only fade in (1 s).
 - **Welcome** (`SCREENS.hi`): a picture; "Welcome to" and the brand in one line, the lamp and the letters as tall as the words' capitals; the brand

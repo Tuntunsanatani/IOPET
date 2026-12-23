@@ -994,6 +994,30 @@ const server = http.createServer((req, res) => {
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
   }
+  /* 3.301.0 (the owner) the opening leaves by one calm fade: no colour but its ground's and the page's (the installed app's black first frame came again
+     by day), and what matters on the first page comes before the rest */
+  for (const [scheme, app, red] of [['dark', 1, 0], ['light', 1, 0], ['light', 0, 0], ['light', 1, 1]]) {
+    const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, screen: { width: 360, height: 780 }, serviceWorkers: 'block', colorScheme: scheme, reducedMotion: red ? 'reduce' : 'no-preference', userAgent: 'Mozilla/5.0 (Linux; Android 14) Chrome/140 Mobile' });
+    const page = await ctx.newPage(), label = 'the opening leaves by one fade: ' + scheme + (app ? ', installed' : '') + (red ? ', motion reduced' : '');
+    try {
+      await page.addInitScript(app => {
+        if (app) { const m = window.matchMedia.bind(window); window.matchMedia = q => q === '(display-mode: standalone)' ? { matches: true, addListener() {}, addEventListener() {} } : m(q); }
+        window.__f = []; const op = q => { const e = document.querySelector(q); return e ? +getComputedStyle(e).opacity : -1; };
+        const frame = () => { const o = document.querySelector('.sp-out'); if (o) window.__f.push({ g: getComputedStyle(o.querySelector('.splash')).backgroundColor, l: getComputedStyle(o.querySelector('.sp-tile path')).fill, again: o.getAnimations({ subtree: true }).filter(a => a.animationName !== 'sp-out').length, page: op('#screens'), late: op('.au-ghost'), logo: op('.sp-tile') });
+          if (!o && window.__f.length) return; requestAnimationFrame(frame); }; requestAnimationFrame(frame); }, app);
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
+      const f = await page.evaluate(() => window.__f), g = scheme === 'dark' ? 'rgb(0, 0, 0)' : 'rgb(217, 217, 217)', l = scheme === 'dark' ? 'rgb(180, 180, 180)' : 'rgb(0, 0, 0)', bad1 = f.find(x => x.g !== g || x.l !== l || x.again);
+      if (!f.length) throw new Error('the fade was not seen');
+      if (bad1) throw new Error('the opening plays again as it leaves: ' + JSON.stringify(bad1));
+      if (!red && f.some(x => x.late > x.page + .01 || (x.page > .05 && x.logo > .3))) throw new Error('the page comes before its turn: ' + JSON.stringify(f.find(x => x.late > x.page + .01 || (x.page > .05 && x.logo > .3))));
+      if (red && f.some(x => x.page !== 1)) throw new Error('with motion reduced the page is there at once');
+      await page.waitForTimeout(1000);
+      const end = await page.evaluate(() => ['#screens', '.au-ghost', '.sm-dock'].map(q => getComputedStyle(document.querySelector(q)).opacity).join() + document.querySelectorAll('.scr-in, .sp-out').length);
+      if (end !== '1,1,10') throw new Error('something is still hidden: ' + end);
+      ok(label);
+    } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
+    await ctx.close();
+  }
   for (const reduce of [false, true]) for (const [cname, path3] of COURSES) {
     const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, serviceWorkers: 'block', reducedMotion: reduce ? 'reduce' : 'no-preference' });
     const page = await ctx.newPage(), label = 'every course alike: ' + cname + (reduce ? ', motion reduced' : '');
@@ -1015,7 +1039,13 @@ const server = http.createServer((req, res) => {
       const pc = await page.evaluate(() => { document.querySelector('[data-act=tab][data-tab=topics]').click(); const s = document.querySelector('#screens > .screen'), o = document.querySelector('.scr-out'), n = document.querySelector('.scr-in');
         return { s: s && s.getAttribute('data-screen'), out: o ? getComputedStyle(o).animationName : '', in: n ? getComputedStyle(n).animationName : '' }; });
       if (pc.s !== 'topics' || pc.out !== (reduce ? '' : 'scr-out') || pc.in !== (reduce ? '' : 'scr-in')) throw new Error('a page must change at the tap, ' + (reduce ? 'with no motion' : 'by one fade') + ': ' + JSON.stringify(pc));
+      // 0b. 3.301.0 (the owner) what matters comes first: the subjects and the panels with the page, a part's heading after it, and nothing stays hidden
+      const wv = await page.evaluate(() => { const an = q => { const e = document.querySelector(q), a = e && e.getAnimations().find(x => x.animationName === 'scr-in'); return a ? a.effect.getTiming().delay + '+' + a.effect.getTiming().duration : ''; };
+        return [an('#screens'), an('.subj-row') || an('.ch-list') || '', an('.mat-hero')].join('|'); });
+      if (wv !== (reduce ? '||' : '20+110||120+120')) throw new Error('what matters must come first, the rest just after: ' + wv);
       await page.waitForTimeout(1300);
+      const hid = await page.evaluate(() => document.querySelectorAll('.scr-in').length + '|' + getComputedStyle(document.querySelector('.mat-hero')).opacity);
+      if (hid !== '0|1') throw new Error('a part of the page is still hidden: ' + hid);
       // 1. a locked panel's lock: its picture box is not the grey emoji box, and its two orange stripes run (or stand still when reduced)
       const lk = await page.evaluate(() => { const l = document.querySelector('.path .k-locked .lk-big'); if (!l) return null; const ic = l.closest('.chp-ic'), a = getComputedStyle(l).backgroundPosition;
         return { grey: getComputedStyle(ic).filter !== 'none' || ic.classList.contains('chp-emo'), a: a, anim: getComputedStyle(l).animationName }; });
