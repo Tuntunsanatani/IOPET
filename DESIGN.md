@@ -261,7 +261,7 @@ Every part that can be touched has these, in both looks, from tokens only:
 - **The logo and the opening are plain (3.300.0, the owner, 22 Dec 2026, on Uber's opening):** by night a black ground `#000000`, the lamp and
   the name white, `#FFFFFF`, as bright as Uber's (3.303.1, the owner: "not grey, pure bright"; the lamp was `#B4B4B4`); by day the opposite, a grey ground `#D9D9D9`, the lamp and the name black. No flame colour, no glow. The phone's top bar has
   the ground's colour while the splash shows. The icon on the phone's home screen and the manifest are the night's (black, white lamp): an installed web
-  app can give the phone only one icon and one start colour. The icon's lamp is 60 % of the tile's design box, as large as it was until 3.300.0 (3.304.1, the owner: "far too small" at 40 %). A changed icon gets a new
+  app can give the phone only one icon and one start colour. The icon's lamp is 60 % of the tile's design box, as large as it was until 3.300.0 (3.304.2, the owner: "far too small" at 40 %). A changed icon gets a new
   file name (`-d` now): Chrome takes a new icon only from a new address. The tab's icon follows the phone's look.
 - Contrast: normal text ≥ 4.5 : 1, large text and icons ≥ 3 : 1, in both themes.
 
@@ -1110,11 +1110,12 @@ serif italic "i" on Topics.
 
 **The menu's icons** (`mi()`, 3.296.0, the owner, 22 Dec 2026: "all one colour, black and white, a grey shade; actual icons,
 not emoji-like; no circle behind; the thickness felt, as Continue's"): the rows of You, Edit profile, Settings, Account and
-Help, the gear and Sign out. A 64 box, a 4.8 line in `--ink`, the page's colour inside, and the same shape 5 lower in one grey
-(`--mi-lip`: #A6A6A6 light, #6B6B6B dark). 40 px in a row and the gear, 32 px in Sign out; no circle behind, no other colour
+Help, the gear and Sign out. A 64 box, a 4.8 line in `--ink`, the page's colour inside, and no shadow under it
+(3.304.1, the owner, 23 Dec 2026: "take the shadow off every icon completely"; it had one in grey). 40 px in a row and the gear, 32 px in Sign out; no circle behind, no other colour
 (Reset and Delete keep their red in the words). They do not press; the row greys. One drawing, one meaning: a key is the
 password, a wrench Admin, a padlock cloud security, a page the Terms, an ID card the bio, one turning arrow Reset. Drawn in
 `tools/icon-kit/settings`. Every other line icon stays `li()`.
+A row's name keeps its longest word whole and its value gives way, so they never lie over each other, from 320 px (3.304.1).
 
 **Status marks are solid, things to tap are lines.** Passed: a green disc with a dark tick, the same mark as a right
 answer in a set and on Progress (the toothed seal was the one decorated mark). Locked: one solid lock, the same on a
@@ -1672,7 +1673,7 @@ One page, one job; nothing on it that does not serve that job, and what the app 
   from 140), the first screen comes in on it (200 ms from 260) and its quiet parts and the bottom bar last (200 ms from 420; §7, what matters
   comes first). No other colour shows on the way.
   With the phone's reduce-motion lamp and name only fade in (1 s).
-- **The opening in the installed app** (3.304.1, the owner: "why does it go up and then come down, why does it look cheap?"): the phone's start screen comes
+- **The opening in the installed app** (3.304.2, the owner: "why does it go up and then come down, why does it look cheap?"): the phone's start screen comes
   first, black with the icon's lamp, and Chrome keeps a picture of it over the page until the page has painted, then fades it out (300 ms). So the opening
   begins with that very lamp, the same size in the same place, and stands still for 450 ms; then it gets down to 44 px in 450 ms where it stands, and goes to
   the left. **Its middle never moves up or down**, and two lamps are never seen at once. By day the page is grey from the first: that one fade turns
