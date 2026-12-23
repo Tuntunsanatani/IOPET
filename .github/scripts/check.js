@@ -1021,6 +1021,7 @@ const server = http.createServer((req, res) => {
   const COURSES = [['nmms', 'x-nmms'], ['neet', 'x-neet']];
   /* 3.297.0 (the owner) every course begins the same way: Start, the exam, and at once its first set (two taps); the X then leads Home */
   async function enter(page, id) {
+    await page.waitForTimeout(400);   // a new screen takes no tap for 300 ms (NAV_LOCK_MS); with motion reduced the opening is gone before that is over, and Start was tapped too early
     await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
     await page.locator('[data-act=course-open][data-id=' + id + ']').first().click({ timeout: 8000 });
     await page.locator('.screen[data-screen=practice]').waitFor({ state: 'visible', timeout: 8000 }); await page.waitForTimeout(700);   // (a new page takes no tap for a moment)
@@ -1110,6 +1111,8 @@ const server = http.createServer((req, res) => {
         // 3.304.1 a row's name and its value never lie over each other; the letter of a picture not set is big and in the middle
         for (const e of document.querySelectorAll('.menu-item')) { const l = e.querySelector('.menu-lbl'), m = e.querySelector('.menu-meta'), r = document.createRange(); r.selectNodeContents(l); if (m && r.getBoundingClientRect().right > m.getBoundingClientRect().left) o.push(l.textContent + ': its value lies over it'); }
         const f = document.querySelector('.pf-face .prof-avatar:not(.prof-photo)'); if (f) { const c = getComputedStyle(f); if (parseFloat(c.fontSize) < 50 || Math.abs(parseFloat(c.lineHeight) - f.offsetHeight) > 1) o.push('the letter in the picture is small or not in the middle: ' + c.fontSize + ', ' + c.lineHeight); }
+        // 3.305.0 (the owner's drawing) Settings is a solid hexagon with a hexagon hole, everywhere it stands
+        for (const q of ['.prof-gear', '.pf-me']) { const e = document.querySelector(q); if (!e) continue; const n = e.querySelector('.mi-n'), c = n && getComputedStyle(n); if (!n || c.fill !== want || c.fillRule !== 'evenodd' || n.getAttribute('d').split('L').length !== 11) o.push(q + ': not the solid hexagon'); }
         return o; });
       let mb = await mis(); const vp = page.viewportSize(); await page.setViewportSize({ width: 320, height: vp.height }); await page.waitForTimeout(300); mb = mb.concat(await mis()); await page.setViewportSize(vp); await page.waitForTimeout(300); await page.locator('.prof-gear').first().click(); await page.waitForTimeout(900); mb = mb.concat(await mis());
       if (mb.length) throw new Error("the menu's icons: " + mb.slice(0, 4).join('; '));

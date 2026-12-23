@@ -1115,6 +1115,8 @@ Help, the gear and Sign out. A 64 box, a 4.8 line in `--ink`, the page's colour 
 (Reset and Delete keep their red in the words). They do not press; the row greys. One drawing, one meaning: a key is the
 password, a wrench Admin, a padlock cloud security, a page the Terms, an ID card the bio, one turning arrow Reset. Drawn in
 `tools/icon-kit/settings`. Every other line icon stays `li()`.
+**Settings' own mark** (3.305.0, the owner's drawing, his pick 1 of 3, 23 Dec 2026) is no cog: a true hexagon, solid `--ink`, flat side up,
+with a hexagon hole (radius 25 and 9.4 in the 64 box), no line and no shadow; the ground shows through the hole. The same in `.pf-me`.
 A row's name keeps its longest word whole and its value gives way, so they never lie over each other, from 320 px (3.304.1).
 
 **Status marks are solid, things to tap are lines.** Passed: a green disc with a dark tick, the same mark as a right
