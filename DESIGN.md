@@ -1627,10 +1627,10 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
 
 ### 12.27 The first minute: opening, Welcome, exam, first set (3.297.0, the owner, 22 Dec 2026)
 One page, one job; nothing on it that does not serve that job, and what the app can decide is not asked.
-- **Opening** (3.300.0, the owner; colours in §2): a small lamp, 44 px tall, as tall as Uber's name, stands in the middle; it goes to the left (700 ms from
+- **Opening** (3.300.0, the owner; colours in §2): a small lamp, 24 px tall (3.300.2, the owner: 44 px was far too big; lamp and name together are now 144 px, about as wide as Uber's name), stands in the middle; it goes to the left (700 ms from
   750 ms) and IOPET comes in from the left, each letter out of a blur (10 px; 520 ms each, 120 ms apart, from 1150 ms). Lamp and letters end
   exactly as tall as each other, on one line, in the middle. Calm, not in a hurry, and the same at every fresh start: 2.5 s, then it fades into the app. In the
-  installed app the phone's start screen comes first, so the lamp starts at the icon's size there and gets down to 44 px in 400 ms; by day the ground goes
+  installed app the phone's start screen comes first, so the lamp starts at the icon's size there and gets down to 24 px in 400 ms; by day the ground goes
   from black to grey meanwhile. With the phone's reduce-motion lamp and name only fade in (1 s).
 - **Welcome** (`SCREENS.hi`): a picture; "Welcome to" and the brand in one line, the lamp and the letters as tall as the words' capitals; the brand
   stands there once. **Start is a Continue**: `.sm-dock` and `.btn-neutral`, 48 px high, 16 px from the sides, 20 px over the bottom. Every button that

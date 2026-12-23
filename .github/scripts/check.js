@@ -988,8 +988,8 @@ const server = http.createServer((req, res) => {
       const m = await page.evaluate(() => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = 2400; });
         const box = q => { const r = [...document.querySelectorAll(q)].map(e => e.getBoundingClientRect()); return [Math.min(...r.map(x => x.left)), Math.min(...r.map(x => x.top)), Math.max(...r.map(x => x.right)), Math.max(...r.map(x => x.bottom))]; };
         const l = box('.sp-tile path'), t = box('.sp-l path'), fill = [...new Set([...document.querySelectorAll('.splash path')].map(e => getComputedStyle(e).fill))].join('|');
-        return { g: getComputedStyle(document.querySelector('.splash')).backgroundColor, fill, line: Math.abs(l[1] - t[1]) < .6 && Math.abs(l[3] - t[3]) < .6, mid: Math.abs(l[0] + t[2] - innerWidth) < 1.5, grad: document.querySelectorAll('.splash linearGradient,.splash radialGradient').length }; });
-      if (m.g !== ground || m.fill !== ink || !m.line || !m.mid || m.grad) throw new Error(JSON.stringify(m));
+        return { g: getComputedStyle(document.querySelector('.splash')).backgroundColor, fill, line: Math.abs(l[1] - t[1]) < .6 && Math.abs(l[3] - t[3]) < .6, mid: Math.abs(l[0] + t[2] - innerWidth) < 1.5, h: Math.round(l[3] - l[1]), grad: document.querySelectorAll('.splash linearGradient,.splash radialGradient').length }; });
+      if (m.g !== ground || m.fill !== ink || !m.line || !m.mid || m.h !== 24 || m.grad) throw new Error(JSON.stringify(m));
       ok(label);
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
