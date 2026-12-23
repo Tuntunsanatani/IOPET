@@ -853,7 +853,7 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
       settings follow the finger with the neighbour's beside them, and go on past a quarter of the page or with a flick. A slider, the font wheel,
       the photo on Move and zoom and the name on Text keep their own sideways move. At the first and last step it only gives a little: a swipe
       never saves ("Use it" does) and never leaves. With motion reduced the step changes when the finger lets go.
-    - 3.304.0 (the owner) The name can be touched and moved on every step, at any time (Text says so); let go, Size and Bold come and the rest blurs.
+    - 3.304.0 (the owner) The name can be touched and moved on every step, at any time (Text says so); let go, Size, Bold and Curved or Straight come and the rest blurs.
       On Move and zoom a finger on the name moves the name, elsewhere the photo; two fingers always zoom the photo.
     - Font: small DPs on the top of a ring of 250 px, 22° apart, turned by the thumb; it runs on and stops with one in the middle.
     - Text: the name is dragged by touch, never onto the face (below 106 of 162) or outside the round; let go, Size and Bold come under the DP
