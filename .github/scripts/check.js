@@ -1021,6 +1021,7 @@ const server = http.createServer((req, res) => {
   const COURSES = [['nmms', 'x-nmms'], ['neet', 'x-neet']];
   /* 3.297.0 (the owner) every course begins the same way: Start, the exam, and at once its first set (two taps); the X then leads Home */
   async function enter(page, id) {
+    await page.waitForTimeout(400);   // a new screen takes no tap for 300 ms (NAV_LOCK_MS); with motion reduced the opening is gone before that is over, and Start was tapped too early
     await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
     await page.locator('[data-act=course-open][data-id=' + id + ']').first().click({ timeout: 8000 });
     await page.locator('.screen[data-screen=practice]').waitFor({ state: 'visible', timeout: 8000 }); await page.waitForTimeout(700);   // (a new page takes no tap for a moment)
