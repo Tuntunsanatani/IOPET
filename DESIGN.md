@@ -1678,7 +1678,8 @@ One page, one job; nothing on it that does not serve that job, and what the app 
   begins with that very lamp, the same size in the same place, and stands still for 450 ms; then it gets down to 44 px in 450 ms where it stands, and goes to
   the left. **Its middle never moves up or down**, and two lamps are never seen at once. By day the page is grey from the first: that one fade turns
   black into grey, and the phone's top bar changes half-way. Android 11 and older has a smaller lamp there: the lamp has its 44 px from the first. Not ours:
-  Chrome 142 to 154 shows its picture half a top bar (20 px) higher than the start screen had it, before the page is there (mended in Chrome 155).
+  Chrome shows its picture half a top bar (20 to 24 px) higher than the start screen had it, before the page is there; the opening begins where that picture is, whatever
+  Chrome's version (3.304.3, measured in two of the owner's videos).
 - **Welcome** (`SCREENS.hi`): a picture; "Welcome to" and the brand in one line, the lamp and the letters as tall as the words' capitals; the brand
   stands there once. **Start is a Continue**: `.sm-dock` and `.btn-neutral`, 48 px high, 16 px from the sides, 20 px over the bottom. Every button that
   carries a page on stands there. The quiet way ("I have an account", words only) is over it, never under it.

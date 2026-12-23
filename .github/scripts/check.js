@@ -1043,9 +1043,9 @@ const server = http.createServer((req, res) => {
   }
   /* 3.304.2 (the owner: "why does it go up and then come down?") in the installed app the opening takes the lamp over from the phone's start screen: its size, in its
      place, and still until Chrome's picture of that screen has faded away (450 ms). The lamp's middle never moves up or down, it only gets smaller and goes to the
-     left, and no colour changes under that fade; by day the phone's top bar goes from the start screen's black to the grey meanwhile. The place is the page's middle, or
-     in Chrome 142 to 154 the whole screen's (splashGeom); on Android 11 and older, and with motion reduced, the lamp has its 44 px from the first */
-  for (const [scheme, w, chrome, y, first, os, red] of [['dark', 360, 150, 351.3, 144.8, 16, 0], ['light', 320, 150, 351.3, 144.8, 16, 0], ['light', 412, 159, 371.3, 144.8, 16, 0], ['dark', 360, 159, 371.3, 44.6, 11, 0], ['light', 360, 159, 371.3, 44.6, 16, 1]]) {
+     left, and no colour changes under that fade; by day the phone's top bar goes from the start screen's black to the grey meanwhile. The place is the whole
+     screen's middle, whatever Chrome's version (splashGeom, 3.304.3); on Android 11 and older, and with motion reduced, the lamp has its 44 px from the first */
+  for (const [scheme, w, chrome, y, first, os, red] of [['dark', 360, 150, 351.3, 144.8, 16, 0], ['light', 320, 150, 351.3, 144.8, 16, 0], ['light', 412, 159, 351.3, 144.8, 16, 0], ['dark', 360, 159, 351.3, 44.6, 11, 0], ['light', 360, 159, 351.3, 44.6, 16, 1]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 751 }, screen: { width: w, height: 792 }, serviceWorkers: 'block', colorScheme: scheme, reducedMotion: red ? 'reduce' : 'no-preference', userAgent: 'Mozilla/5.0 (Linux; Android ' + os + ') Chrome/' + chrome + ' Mobile' });
     const page = await ctx.newPage(), label = 'the opening stands still: installed, ' + scheme + ', ' + w + ' px, Chrome ' + chrome + ', Android ' + os + (red ? ', motion reduced' : '');
     try {

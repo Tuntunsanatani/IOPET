@@ -6433,7 +6433,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.304.2',
+  VERSION: '3.304.3',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -8933,22 +8933,21 @@ var TILE = 241;   // the start screen's tile (the icon's design box), px
 /* Where the phone's start screen has the lamp, in the page's px (3.304.2: read in Chromium's own source, chrome/android/webapk and
    WebappSplashController, and measured on the owner's phone). The installed app draws its start screen itself, between the phone's bars:
    the icon in the middle, its tile 241 px wide on every phone from Android 12 on. Chrome then lays a picture of that over the page until
-   the page has painted:
-   - Chrome 155 and later: just where it was, so its middle is the page's middle;
-   - Chrome 142 to 154: in the middle of the WHOLE screen, so the lamp jumps up by half the phone's top bar before the page is there. That
-     is a bug of Chrome's (mended in 155), which no page can undo; the page takes the lamp over where Chrome has left it: half the
-     screen's height less the top bar (what the page lacks of the screen's height, but for the 48 px of a bar with buttons at the bottom).
+   the page has painted, in the middle of the WHOLE screen, so the lamp jumps up by half the phone's top bar before the page is there. That is Chrome's own, and no
+   page can undo it; the page takes the lamp over where Chrome has left it: half the screen's height less the top bar (what the page lacks of
+   the screen's height, but for the 48 px of a bar with buttons at the bottom). Chromium's source puts it right from 155 on, and 3.304.2 trusted
+   that by the version; the owner's phone still showed the jump, and two lamps 24 px apart (3.304.3). So the place is the measured one, whatever the version.
    Android 8 to 11 has another start screen (splashOld). On a computer or in a browser tab there is none: there it is simply the middle. */
 function splashGeom() {
   var pw = (elPhone && elPhone.clientWidth) || window.innerWidth || 390, ph = (elPhone && elPhone.clientHeight) || window.innerHeight || 844,
-    g = { app: false, w: TILE, cy: ph / 2, pw: pw, ph: ph }, ua = navigator.userAgent, m, d, e;
+    g = { app: false, w: TILE, cy: ph / 2, pw: pw, ph: ph }, d, e;
   try {
-    if (!framed() && /Android/.test(ua) && window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
+    if (!framed() && /Android/.test(navigator.userAgent) && window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
       g.app = true;
       e = document.createElement('i'); e.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-bottom)';      // the phone's gesture bar, where the page goes under it
       document.body.appendChild(e); g.cy = (ph - e.offsetHeight) / 2; document.body.removeChild(e);
-      m = /Chrome\/(\d+)/.exec(ua); d = window.screen.height - window.innerHeight;
-      if (m && +m[1] > 141 && +m[1] < 155 && d > 0 && d < 120 && Math.abs(window.screen.width - window.innerWidth) < 2) g.cy = window.screen.height / 2 - (d > 64 ? d - 48 : d) + .5;
+      d = window.screen.height - window.innerHeight;
+      if (d > 0 && d < 120 && Math.abs(window.screen.width - window.innerWidth) < 2) g.cy = window.screen.height / 2 - (d > 64 ? d - 48 : d) + .5;
     }
   } catch (err) { /* the middle it is */ }
   return g;
