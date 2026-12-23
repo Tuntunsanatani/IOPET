@@ -66,6 +66,21 @@ try {
   const rule = sel => rules.filter(r => r.sel === sel).map(r => r.body).join(';');
   const root = rule(':root'), light = rule('[data-theme="light"]');
   const BTN = /(^|[\s,>+~])[^,]*(\.btn|\.q-skip|\.au-go|\.sign-out|\.qr-go)(?![\w-])/;
+  // the lamp's width in an icon file, as a part of the file's width (a PNG of 8 bits, RGBA, as a canvas writes it): from the first to the last light column
+  const lampPart = f => {
+    const b = fs.readFileSync(path.join(ROOT, f)), w = b.readUInt32BE(16), s = w * 4, z = []; let l = w, r = 0, up = Buffer.alloc(s);
+    if (b[24] !== 8 || b[25] !== 6 || b[28]) return NaN;
+    for (let p = 8; p < b.length; p += b.readUInt32BE(p) + 12) if (b.toString('latin1', p + 4, p + 8) === 'IDAT') z.push(b.subarray(p + 8, p + 8 + b.readUInt32BE(p)));
+    const d = require('zlib').inflateSync(Buffer.concat(z));
+    for (let y = 0, h = b.readUInt32BE(20); y < h; y++) {
+      const t = d[y * (s + 1)], row = Buffer.from(d.subarray(y * (s + 1) + 1, (y + 1) * (s + 1)));
+      for (let x = 0; x < s; x++) { const a = x > 3 ? row[x - 4] : 0, u = up[x], c = x > 3 ? up[x - 4] : 0, pa = Math.abs(u - c), pu = Math.abs(a - c), pc = Math.abs(a + u - 2 * c);
+        row[x] += t === 1 ? a : t === 2 ? u : t === 3 ? (a + u) >> 1 : t === 4 ? (pa <= pu && pa <= pc ? a : pu <= pc ? u : c) : 0; }
+      for (let x = 0; x < w; x++) if (row[x * 4] > 127 && row[x * 4 + 3] > 127) { l = Math.min(l, x); r = Math.max(r, x + 1); }
+      up = row;
+    }
+    return (r - l) / w;
+  };
   const FINAL = [
     { what: 'action buttons: the words 700, as heavy as Brilliant\'s Continue (3.295.7; 600 from 3.33.1), with a little space between the letters (.03em)', since: '3.33.1, 700 in 3.295.7', status: 'FINAL, the owner, 18 Nov 2026; 700 changed at the owner\'s request, 22 Dec 2026',
       test: () => {
@@ -465,6 +480,14 @@ try {
         if (!/PSRC\.put\(user\.id, \{[^}]*ix: CROP\.ix, iy: CROP\.iy/.test(js)) e.push('the chosen middle must be kept with the picture, for Edit picture');
         return e;
       } }
+    ,{ what: 'the icon\'s lamp: 55 % of its tile in every icon file, and the opening in the installed app begins with that lamp (row 36)', since: '3.305.1', status: 'FINAL, the owner, 23 Dec 2026',
+      test: () => { const e = [];
+        if (!html.includes('var LAMP = { part: 0.55,')) e.push('the opening must begin with the icon\'s lamp: LAMP.part 0.55');
+        for (const i of JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.webmanifest'), 'utf8')).icons) {
+          const w = lampPart(i.src), want = i.purpose === 'any' ? .505 : .487;      // 55 % of the tile's design box, as a part of the file
+          if (!(Math.abs(w - want) < .01)) e.push(i.src + ': its lamp is ' + (w * 100).toFixed(1) + ' % of the file\'s width, it must be ' + (want * 100).toFixed(1) + ' %'); }
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
@@ -736,7 +759,7 @@ const server = http.createServer((req, res) => {
         const at = () => page.evaluate(() => window.__iopetProf.pf()), near = (a, b) => Math.abs(a - b) < 1, no = (m, v) => { throw new Error(m + ': ' + JSON.stringify(v)); };
         await page.locator('.pf-add').waitFor({ state: 'visible', timeout: 4000 }); await geo('the You tab, no cover');
         await click('.pf-add'); const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=cover-pick]').click()]);
-        await fc.setFiles(path.join(ROOT, 'icon-512-d.png')); await page.locator('.crop-box.cov').waitFor({ timeout: 6000 }); await page.waitForTimeout(700); await geo('the crop page of the cover');
+        await fc.setFiles(path.join(ROOT, 'icon-512-e.png')); await page.locator('.crop-box.cov').waitFor({ timeout: 6000 }); await page.waitForTimeout(700); await geo('the crop page of the cover');
         const cw = await page.evaluate(() => { const b = q => document.querySelector(q).getBoundingClientRect(), x = b('#crop-box'), z = b('.crop-zoom'), n = b('.crop-band'); return { shape: x.width / x.height - innerWidth / innerHeight, zoom: z.top - x.bottom, foot: b('.crop-page .sm-dock .btn').top - z.bottom, band: n.height / x.height * innerHeight * 1.06 }; });
         if (Math.abs(cw.shape) > 0.01 || cw.zoom < 8 || cw.foot < 0 || Math.abs(cw.band - 152) > 2) no("3.302.0 the cover's window is not the phone's shape with the 152 px band in it", cw);
         await page.evaluate(() => { const r = document.querySelector('#crop-z'); r.value = '400'; r.dispatchEvent(new Event('input', { bubbles: true })); });
@@ -755,6 +778,12 @@ const server = http.createServer((req, res) => {
         await gone('a tap'); s = await cov(); if (!near(s.y, s.full)) no('3.302.0 a tap on the whole cover moved it: only Back brings the sheet', s);
         await page.goBack(); await page.waitForTimeout(900); s = await at(); if (!s || s.y !== 0 || (await page.evaluate(() => window.__iopetProf.screen())) !== 'profile') no("the phone's Back did not shut the cover", s);
         const pull = async (a, b, mid) => { await page.mouse.move(195, a); await page.mouse.down(); for (let i = 1; i <= 10; i++) { await page.mouse.move(195, a + (b - a) * i / 10); await page.waitForTimeout(16); } if (mid) await mid(); await page.mouse.up(); await page.waitForTimeout(900); };
+        const lay = await page.evaluate(() => { const b = q => document.querySelector(q).getBoundingClientRect(), n = b('.bottom-nav').top; return [n - b('.pf-in .menu-group').bottom, b('.pf-in .menu-group').top - b('.pf-in .ach-strip').bottom, b('.pf-in .ach-strip').top - b('.prof-edit').bottom]; });
+        if (lay[0] < 20 || lay[0] > 60 || Math.abs(lay[1] - 24) > 1 || lay[2] < 60) no('3.305.0 the panels do not stand low, over the bar, apart from the profile', lay);
+        await page.locator('.pf-dp').click(); await page.waitForTimeout(500);
+        const loud = await page.evaluate(() => { const l = q => { const c = getComputedStyle(document.querySelector('.m-card ' + q)).color.match(/\d+/g); return Math.abs(c[0] - getComputedStyle(document.body).backgroundColor.match(/\d+/g)[0]); }; return [l('.m-title'), l('.sh-b')]; });
+        if (loud[1] > loud[0] * 0.85) no('3.305.0 an option on a sheet is as loud as its heading', loud); await page.goBack(); await page.waitForTimeout(500);
+        await pull(740, 5, async () => { const v = await page.evaluate(() => [window.__iopetProf.pf().y, document.querySelector('.pf-shape').getBoundingClientRect().bottom - innerHeight]); if (v[0] > -100 || v[1] < 0) no('3.305.0 pulled up, the cover shows under the sheet', v); });
         await pull(400, 660, async () => { const v = await at(); if (v.u !== 1 || v.y < 100) no('pulled by the thumb, the sheet does not follow or does not blur alike', v);
           const f = await page.evaluate(() => ['.pf-in', '.pf-face', '.pf-shape', '.pf-dp', '.pf-other'].map(q => { const c = getComputedStyle(document.querySelector(q)); return /blur/.test(c.filter) + ' ' + c.opacity; }).join()); if (f !== 'true 1,true 1,false 1,false 1,false 1') no('3.302.0 the sheet: what lies on it blurs, its edge and the half round never do, and nothing is see-through', f); });
         s = await at(); if (!near(s.y, s.full)) no('let go low, the cover did not open', s);
@@ -780,7 +809,7 @@ const server = http.createServer((req, res) => {
       && await step('3.295.0, 3.303.0 the DP editor: a picture is moved and zoomed, its name written, and one DP stands still on every step', async () => {
         await click('[data-act=go][data-to=profile-edit]'); await click('.pe-pic');
         const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=photo-pick]').click()]);
-        await fc.setFiles(path.join(ROOT, 'icon-512-d.png')); await page.waitForTimeout(1500);
+        await fc.setFiles(path.join(ROOT, 'icon-512-e.png')); await page.waitForTimeout(1500);
         if ((await page.evaluate(() => window.__iopetProf.screen())) !== 'dp-edit') throw new Error('a chosen picture did not open the DP editor');
         await geo('the DP editor, Move and zoom');
         const bb = await page.locator('.de-box').boundingBox();
@@ -1021,6 +1050,7 @@ const server = http.createServer((req, res) => {
   const COURSES = [['nmms', 'x-nmms'], ['neet', 'x-neet']];
   /* 3.297.0 (the owner) every course begins the same way: Start, the exam, and at once its first set (two taps); the X then leads Home */
   async function enter(page, id) {
+    await page.waitForTimeout(400);   // a new screen takes no tap for 300 ms (NAV_LOCK_MS); with motion reduced the opening is gone before that is over, and Start was tapped too early
     await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
     await page.locator('[data-act=course-open][data-id=' + id + ']').first().click({ timeout: 8000 });
     await page.locator('.screen[data-screen=practice]').waitFor({ state: 'visible', timeout: 8000 }); await page.waitForTimeout(700);   // (a new page takes no tap for a moment)
@@ -1044,8 +1074,8 @@ const server = http.createServer((req, res) => {
   /* 3.304.2 (the owner: "why does it go up and then come down?") in the installed app the opening takes the lamp over from the phone's start screen: its size, in its
      place, and still until Chrome's picture of that screen has faded away (450 ms). The lamp's middle never moves up or down, it only gets smaller and goes to the
      left, and no colour changes under that fade; by day the phone's top bar goes from the start screen's black to the grey meanwhile. The place is the whole
-     screen's middle, whatever Chrome's version (splashGeom, 3.304.3); on Android 11 and older, and with motion reduced, the lamp has its 44 px from the first */
-  for (const [scheme, w, chrome, y, first, os, red] of [['dark', 360, 150, 351.3, 144.8, 16, 0], ['light', 320, 150, 351.3, 144.8, 16, 0], ['light', 412, 159, 351.3, 144.8, 16, 0], ['dark', 360, 159, 351.3, 44.6, 11, 0], ['light', 360, 159, 351.3, 44.6, 16, 1]]) {
+     screen's middle, whatever Chrome's version (splashGeom, 3.305.1); on Android 11 and older, and with motion reduced, the lamp has its 44 px from the first */
+  for (const [scheme, w, chrome, y, first, os, red] of [['dark', 360, 150, 351.3, 132.7, 16, 0], ['light', 320, 150, 351.3, 132.7, 16, 0], ['light', 412, 159, 351.3, 132.7, 16, 0], ['dark', 360, 159, 351.3, 44.6, 11, 0], ['light', 360, 159, 351.3, 44.6, 16, 1]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 751 }, screen: { width: w, height: 792 }, serviceWorkers: 'block', colorScheme: scheme, reducedMotion: red ? 'reduce' : 'no-preference', userAgent: 'Mozilla/5.0 (Linux; Android ' + os + ') Chrome/' + chrome + ' Mobile' });
     const page = await ctx.newPage(), label = 'the opening stands still: installed, ' + scheme + ', ' + w + ' px, Chrome ' + chrome + ', Android ' + os + (red ? ', motion reduced' : '');
     try {
@@ -1110,6 +1140,8 @@ const server = http.createServer((req, res) => {
         // 3.304.1 a row's name and its value never lie over each other; the letter of a picture not set is big and in the middle
         for (const e of document.querySelectorAll('.menu-item')) { const l = e.querySelector('.menu-lbl'), m = e.querySelector('.menu-meta'), r = document.createRange(); r.selectNodeContents(l); if (m && r.getBoundingClientRect().right > m.getBoundingClientRect().left) o.push(l.textContent + ': its value lies over it'); }
         const f = document.querySelector('.pf-face .prof-avatar:not(.prof-photo)'); if (f) { const c = getComputedStyle(f); if (parseFloat(c.fontSize) < 50 || Math.abs(parseFloat(c.lineHeight) - f.offsetHeight) > 1) o.push('the letter in the picture is small or not in the middle: ' + c.fontSize + ', ' + c.lineHeight); }
+        // 3.305.0 (the owner's drawing) Settings is a solid hexagon with a hexagon hole, everywhere it stands
+        for (const q of ['.prof-gear', '.pf-me']) { const e = document.querySelector(q); if (!e) continue; const n = e.querySelector('.mi-n'), c = n && getComputedStyle(n); if (!n || c.fill !== want || c.fillRule !== 'evenodd' || n.getAttribute('d').split('L').length !== 11) o.push(q + ': not the solid hexagon'); }
         return o; });
       let mb = await mis(); const vp = page.viewportSize(); await page.setViewportSize({ width: 320, height: vp.height }); await page.waitForTimeout(300); mb = mb.concat(await mis()); await page.setViewportSize(vp); await page.waitForTimeout(300); await page.locator('.prof-gear').first().click(); await page.waitForTimeout(900); mb = mb.concat(await mis());
       if (mb.length) throw new Error("the menu's icons: " + mb.slice(0, 4).join('; '));
