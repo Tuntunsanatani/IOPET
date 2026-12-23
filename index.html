@@ -390,23 +390,24 @@ textarea.ta{display:block;width:100%;min-height:110px;resize:none;background:tra
 input[type=date]{color-scheme:inherit}
 
 /* ── SPLASH (3.9.2; 3.297.0 the owner: the lamp first, then it goes to the left and IOPET comes in, letter by letter) ──
-   3.300.0 (the owner, on Uber's opening): a plain ground and one small flat lamp. Night: black, the lamp and the name grey. Day: just the
-   opposite, a grey ground, the lamp and the name black. No flame colour, no glow. The lamp stands in the middle, 24 px tall (3.300.2;
-   with the name as wide as Uber's), goes to the left, and IOPET comes in beside it, each letter out of a blur; calm, the same at every fresh start.
+   3.300.0 (the owner, on Uber's opening): a plain ground and one small flat lamp. Night: black, the lamp grey, the name white, as bright as Uber's (3.300.2). Day: just the
+   opposite, a grey ground, the lamp and the name black. No flame colour, no glow. The lamp stands in the middle, 44 px tall (the name's
+   letters 30, 3.300.2), goes to the left, and IOPET comes in beside it, each letter out of a blur; calm, the same at every fresh start.
    In the installed app (sp-app) the phone's own start screen comes first: black, with the icon's lamp. The first frame is that picture,
-   and the lamp gets down to its 24 px in its place; by day the ground goes from that black to its grey meanwhile (one manifest
+   and the lamp gets down to its 44 px in its place; by day the ground goes from that black to its grey meanwhile (one manifest
    colour for both looks: the phone allows no other).
    0-500 ms the lamp is there · 750-1450 it goes to the left · 1150-2150 the letters, 520 ms each, 120 ms apart · 2500 it leaves. */
 html.on-splash{--bg:#000000;--bg-deep:#000000;--bar:#000000}   /* from the very first paint (the page starts with this class) until the splash leaves: body, frame and phone */
 html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 @media (prefers-color-scheme:light) and (display-mode:browser){html.on-splash:not([data-theme]){--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}}   /* a browser tab has no start screen: the day's grey at once */
 .screen[data-screen="splash"]{animation:none;overflow:hidden}   /* the page itself does not come in */
-.splash{--sp-g:#000000;--sp-c:#B4B4B4;position:absolute;top:0;right:0;bottom:0;left:0;min-height:0;padding:0;background:var(--sp-g)}
-.splash.sp-light{--sp-g:#D9D9D9;--sp-c:#000000}
+.splash{--sp-g:#000000;--sp-c:#B4B4B4;--sp-w:#FFFFFF;position:absolute;top:0;right:0;bottom:0;left:0;min-height:0;padding:0;background:var(--sp-g)}
+.splash.sp-light{--sp-g:#D9D9D9;--sp-c:#000000;--sp-w:#000000}
 .splash>*{margin:0}                                           /* (not the gap between a page's blocks: here everything has its own place) */
 .sp-tile,.sp-word{position:absolute;pointer-events:none}      /* the lamp's box and the name's box, where they end */
 .sp-tile>svg,.sp-l{position:absolute;top:0;left:0;display:block;overflow:visible}
-.sp-tile path,.sp-l path{fill:var(--sp-c)}
+.sp-tile path{fill:var(--sp-c)}
+.sp-l path{fill:var(--sp-w)}
 .sp-l{will-change:opacity,filter}
 .sp-tile{animation:sp-go .7s cubic-bezier(.4,0,.2,1) .75s backwards}
 .sp-tile>svg{animation:sp-show .3s linear backwards}
@@ -8736,15 +8737,16 @@ function splashGeom() {
 function fx1(v) { return Math.round(v * 100) / 100; }
 SCREENS.splash = function () {
   var g = splashGeom(), T = BRAND_TXT.word, o = '', i, light = themeOf(user || bootUser()) === 'light',
-    /* 3.300.2 (the owner: 44 px was far too big) 24 px letters, so lamp and name are together as wide as Uber's name; the lamp as tall as them; both in the middle */
-    h = 24, lw = 80 * h / 79, ww = h * T.w / T.h, gap = h * 16 / 44, x0 = (g.pw - lw - gap - ww) / 2, y0 = g.y + g.w / 2 - h / 2,
+    /* 3.300.2 (the owner: the lamp's size is right, the name was too big) the lamp 44 px tall, the letters 30, 12 px between; the bowl stands on
+       the letters' line; both together in the middle */
+    lh = 44, lw = 80 * lh / 79, h = 30, ww = h * T.w / T.h, gap = 12, x0 = (g.pw - lw - gap - ww) / 2, y0 = g.y + g.w / 2 - lh / 2,
     /* where it comes from: --sp-dx the middle; in the installed app --sp-dy and --sp-s the start screen's place and size */
     at = '--sp-dx:' + fx1((g.pw - lw) / 2 - x0) + 'px;--sp-dy:' + fx1(-LAMP.lift * g.w) + 'px;--sp-s:' + fx1(g.w * LAMP.part / lw);
   for (i = 0; i < T.l.length; i++) o += '<svg class="sp-l" viewBox="0 0 ' + T.w + ' ' + T.h + '" width="100%" height="100%" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="' + T.l[i] + '"/></svg>';
   return '<div class="page splash' + (g.app ? ' sp-app' : '') + (light ? ' sp-light' : '') + '" role="img" aria-label="IOPET">' +
-    '<div class="sp-tile" style="' + at + ';left:' + fx1(x0) + 'px;top:' + fx1(y0) + 'px;width:' + fx1(lw) + 'px;height:' + fx1(h) + 'px">' +
+    '<div class="sp-tile" style="' + at + ';left:' + fx1(x0) + 'px;top:' + fx1(y0) + 'px;width:' + fx1(lw) + 'px;height:' + lh + 'px">' +
       '<svg viewBox="0 0 80 79" width="100%" height="100%" aria-hidden="true" focusable="false"><path d="M40 0C54 22 60 34 40 54C20 34 26 22 40 0Z"/><path d="M0 60Q40 98 80 60Z"/></svg></div>' +
-    '<div class="sp-word" style="left:' + fx1(x0 + lw + gap) + 'px;top:' + fx1(y0) + 'px;width:' + fx1(ww) + 'px;height:' + fx1(h) + 'px">' + o + '</div></div>';
+    '<div class="sp-word" style="left:' + fx1(x0 + lw + gap) + 'px;top:' + fx1(y0 + lh - h) + 'px;width:' + fx1(ww) + 'px;height:' + fx1(h) + 'px">' + o + '</div></div>';
 };
 
 function backBtn() { return '<button type="button" class="icon-btn" data-act="back" aria-label="Back">' + li('arrow') + '</button>'; }   // 3.21.0 one back button on every page (the "← Back" words are gone)

@@ -257,8 +257,8 @@ Every part that can be touched has these, in both looks, from tokens only:
   beside the app on a tablet are all `#1C1C1C`, a neutral grey (no blue). A panel, a sheet, an option (`--surface`) is that same
   ground, told by its border alone (§0 row 34; 3.300.1); the inside of a chosen or not-ready control `--off` `#222222`, faint; edges `--edge` `#363636`; the keypad's
   panel `#262626`, its keys `#363636`. By day nothing changed: the ground is white.
-- **The logo and the opening are plain (3.300.0, the owner, 22 Dec 2026, on Uber's opening):** by night a black ground `#000000`, the lamp and the
-  name one grey, `#B4B4B4`; by day the opposite, a grey ground `#D9D9D9`, the lamp and the name black. No flame colour, no glow. The phone's top bar has
+- **The logo and the opening are plain (3.300.0, the owner, 22 Dec 2026, on Uber's opening):** by night a black ground `#000000`, the lamp grey,
+  `#B4B4B4`, the name white, `#FFFFFF`, as bright as Uber's (3.300.2, the owner; it was the lamp's grey); by day the opposite, a grey ground `#D9D9D9`, the lamp and the name black. No flame colour, no glow. The phone's top bar has
   the ground's colour while the splash shows. The icon on the phone's home screen and the manifest are the night's (black, grey lamp): an installed web
   app can give the phone only one icon and one start colour. The icon's lamp is 40 % of the tile's design box (60 % before). A changed icon gets a new
   file name (`-b`): Chrome takes a new icon only from a new address. The tab's icon follows the phone's look.
@@ -1627,10 +1627,10 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
 
 ### 12.27 The first minute: opening, Welcome, exam, first set (3.297.0, the owner, 22 Dec 2026)
 One page, one job; nothing on it that does not serve that job, and what the app can decide is not asked.
-- **Opening** (3.300.0, the owner; colours in §2): a small lamp, 24 px tall (3.300.2, the owner: 44 px was far too big; lamp and name together are now 144 px, about as wide as Uber's name), stands in the middle; it goes to the left (700 ms from
-  750 ms) and IOPET comes in from the left, each letter out of a blur (10 px; 520 ms each, 120 ms apart, from 1150 ms). Lamp and letters end
-  exactly as tall as each other, on one line, in the middle. Calm, not in a hurry, and the same at every fresh start: 2.5 s, then it fades into the app. In the
-  installed app the phone's start screen comes first, so the lamp starts at the icon's size there and gets down to 24 px in 400 ms; by day the ground goes
+- **Opening** (3.300.0, the owner; colours in §2): a small lamp, 44 px tall, stands in the middle; it goes to the left (700 ms from
+  750 ms) and IOPET comes in from the left, each letter out of a blur (10 px; 520 ms each, 120 ms apart, from 1150 ms). The letters are 30 px,
+  smaller than the lamp (3.300.2, the owner: the lamp's size is right, the name was too big; both were 44), and the bowl stands on the letters' line. Calm, not in a hurry, and the same at every fresh start: 2.5 s, then it fades into the app. In the
+  installed app the phone's start screen comes first, so the lamp starts at the icon's size there and gets down to 44 px in 400 ms; by day the ground goes
   from black to grey meanwhile. With the phone's reduce-motion lamp and name only fade in (1 s).
 - **Welcome** (`SCREENS.hi`): a picture; "Welcome to" and the brand in one line, the lamp and the letters as tall as the words' capitals; the brand
   stands there once. **Start is a Continue**: `.sm-dock` and `.btn-neutral`, 48 px high, 16 px from the sides, 20 px over the bottom. Every button that

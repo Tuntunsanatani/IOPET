@@ -980,16 +980,16 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-act=quit]').first().click({ timeout: 8000 }); await page.waitForTimeout(900);
     await page.locator('.screen[data-screen=home]').waitFor({ state: 'visible', timeout: 4000 });
   }
-  /* 3.300.0 (the owner) the opening is plain: night black with a grey lamp and name, day grey with black ones; lamp and letters one height, on one line */
-  for (const [scheme, ground, ink] of [['dark', 'rgb(0, 0, 0)', 'rgb(180, 180, 180)'], ['light', 'rgb(217, 217, 217)', 'rgb(0, 0, 0)']]) for (const w of [320, 412]) {
+  /* 3.300.0 (the owner) the opening is plain: night black with a grey lamp and a white name, day grey with black ones; the lamp 44 px, the letters 30 (3.300.2), on one line */
+  for (const [scheme, ground, ink] of [['dark', 'rgb(0, 0, 0)', 'rgb(180, 180, 180)|rgb(255, 255, 255)'], ['light', 'rgb(217, 217, 217)', 'rgb(0, 0, 0)']]) for (const w of [320, 412]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 800 }, serviceWorkers: 'block', colorScheme: scheme }), page = await ctx.newPage(), label = 'the opening is plain: ' + scheme + ', ' + w + ' px';
     try {
       await page.goto(base + 'index.html'); await page.locator('.splash .sp-word').waitFor({ state: 'attached', timeout: 5000 });
       const m = await page.evaluate(() => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = 2400; });
         const box = q => { const r = [...document.querySelectorAll(q)].map(e => e.getBoundingClientRect()); return [Math.min(...r.map(x => x.left)), Math.min(...r.map(x => x.top)), Math.max(...r.map(x => x.right)), Math.max(...r.map(x => x.bottom))]; };
         const l = box('.sp-tile path'), t = box('.sp-l path'), fill = [...new Set([...document.querySelectorAll('.splash path')].map(e => getComputedStyle(e).fill))].join('|');
-        return { g: getComputedStyle(document.querySelector('.splash')).backgroundColor, fill, line: Math.abs(l[1] - t[1]) < .6 && Math.abs(l[3] - t[3]) < .6, mid: Math.abs(l[0] + t[2] - innerWidth) < 1.5, h: Math.round(l[3] - l[1]), grad: document.querySelectorAll('.splash linearGradient,.splash radialGradient').length }; });
-      if (m.g !== ground || m.fill !== ink || !m.line || !m.mid || m.h !== 24 || m.grad) throw new Error(JSON.stringify(m));
+        return { g: getComputedStyle(document.querySelector('.splash')).backgroundColor, fill, line: Math.abs(l[3] - t[3]) < .6, mid: Math.abs(l[0] + t[2] - innerWidth) < 1.5, h: Math.round(l[3] - l[1]) + '/' + Math.round(t[3] - t[1]), grad: document.querySelectorAll('.splash linearGradient,.splash radialGradient').length }; });
+      if (m.g !== ground || m.fill !== ink || !m.line || !m.mid || m.h !== '44/30' || m.grad) throw new Error(JSON.stringify(m));
       ok(label);
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
