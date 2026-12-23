@@ -7,6 +7,7 @@ Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotyp
 Copyright 2022 The Tiro Devanagari Hindi Project Authors (https://github.com/TiroTypeworks/Indigenous)
 Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
 Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+Copyright (c) 2011, Pablo Impallari (www.impallari.com|impallari@gmail.com), Copyright (c) 2011, Igino Marini. (www.ikern.com|mail@iginomarini.com), with Reserved Font Name Kaushan Script. (kaushan-400.woff2: Kaushan Script, Latin, the DP name)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

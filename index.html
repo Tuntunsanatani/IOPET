@@ -49,6 +49,7 @@
 /* 3.46.0 Roboto Slab 500 (Fontsource 5.3.0, Apache-2.0: LICENSE-Roboto-Slab.txt): only the large lines of a document (docPage) */
 @font-face{font-family:'IOPET Slab';font-style:normal;font-weight:400;font-display:swap;src:url(rs-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'IOPET Slab';font-style:normal;font-weight:500;font-display:swap;src:url(rs-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IOPET Hand';font-style:normal;font-weight:400;font-display:block;src:url(kaushan-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}   /* 3.302.0 (the owner) Kaushan Script: the DP name written on the picture, nowhere else */
 @font-face{font-family:'IOPET Times';font-style:normal;font-weight:700;font-display:swap;src:local('Times New Roman Bold'),local('TimesNewRomanPS-BoldMT'),url(tinos-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}   /* 3.149.0 the owner: a document's headings in Times New Roman (the phone's own where it has it; else Tinos, drawn to its measures) */
 
 :root{
@@ -133,6 +134,7 @@
   --pn-on:#241D12;--pn-on-line:#4A3A1F;   /* a chapter on the go or passed: a faint warmth of the flame on its panel */
   --ripple:rgba(255,255,255,.14);--tap-line:var(--primary);--tap-tint:rgba(255,159,10,.14);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--tap-ring:rgba(255,159,10,.34);   /* a touch on a chapter: the course colour (green is for "right") */
   --modal:var(--surface);--scrim:rgba(0,0,0,.66);--toast:#323232;--shadow:rgba(0,0,0,.5);
+  --on-photo:#FFFFFF;--photo-veil:rgba(0,0,0,.45);--shade-near:rgba(0,0,0,.3);--shade-far:rgba(0,0,0,.5);   /* 3.302.0 on a photo, alike in both themes: a word, the veil outside the cover's band, the sheet's shadow */
   --glow-a:rgba(255,159,10,.20);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.12);   /* only the celebration glows (--glow-a) */
   --bar:#1C1C1C;                    /* the phone's top bar (BAR in app.js, the same value) = the page colour */
   --ic-p:#FFF8E7;--ic-ps:#CFC8B6;--ic-pes:#A39C8C;--ic-pef:#E6DFCC;--ic-pedge:transparent;   /* the drawings' paper: the cream of the diya's bowl */
@@ -1035,28 +1037,38 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .prof-edit{margin-top:4px;font-size:var(--fs-sm)}   /* 3.299.0 (the owner) Edit profile, a text under the name */
 /* 3.299.0 (the owner, 22 Dec 2026) the You tab is two pages on one screen. Behind, the cover photo: the way to the profile's own settings.
    In front, the sheet with the picture, the name and the rows. The cover's lower line runs through the picture's middle. pfDraw() moves it. */
-.page.pf{position:absolute;top:0;right:0;bottom:0;left:0;min-height:0;padding:0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;--cv:152px}
+.page.pf{position:absolute;top:0;right:0;bottom:0;left:0;min-height:0;padding:0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;--cv:152px;--dp:170px}
 .page.pf>*{margin:0 !important}   /* its parts stand where they are put, not one under the other */
 .pf-cover{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;padding:0;border:0;background:var(--surface-3);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-pic{position:absolute;top:0;right:0;bottom:0;left:0;will-change:transform,filter}
 .pf-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}.pf-img.under{top:100%;-webkit-transform:scaleY(-1);transform:scaleY(-1)}   /* under it, its mirror: the see-through sheet never shows where the cover ends */
 .pf-add{position:absolute;left:calc(50% - 80px);top:calc(50% - 22px);width:160px;min-height:var(--tap);text-align:center}
-.pf-other{position:absolute;top:0;left:0;right:0;padding-top:var(--cv);pointer-events:none;will-change:transform,filter,opacity}
-.pf-paper{position:relative;margin:0 -40px;padding:0 64px 136px;padding-bottom:calc(136px + env(safe-area-inset-bottom));background:var(--bg);pointer-events:auto}   /* wider than the screen: its blurred sides are never seen */
-.pf-paper:before{content:'';display:table}
-.pf-paper .prof-header{padding-top:0}.pf-paper .ach-strip{margin-top:12px}.pf-paper .menu-group{margin-top:24px}
-.pf-dp{display:block;width:136px;height:136px;margin:-68px auto 8px;padding:4px;border:0;border-radius:50%;background:var(--bg);cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pf-dp .prof-avatar{width:128px;height:128px;line-height:128px;font-size:var(--fs-end);box-shadow:none;-webkit-user-drag:none}
+.pf-other{position:absolute;top:0;left:0;right:0;padding-top:var(--cv);pointer-events:none;will-change:transform}
+/* 3.302.0 (the owner) the sheet's own shape, its straight edge and the half round over it, is one solid thing: it never blurs or thins, and throws one shadow on the cover. Only what lies on it blurs */
+.pf-shape{position:absolute;top:var(--cv);right:-40px;bottom:0;left:-40px;background:var(--bg);will-change:transform}
+.pf-shape i{position:absolute;top:0;right:0;left:0;height:24px;-webkit-filter:drop-shadow(0 -1px 2px var(--shade-near)) drop-shadow(0 -4px 12px var(--shade-far));filter:drop-shadow(0 -1px 2px var(--shade-near)) drop-shadow(0 -4px 12px var(--shade-far))}   /* inside the moving layer: drawn once, then only carried along */
+.pf-shape i:before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:var(--bg)}
+.pf-shape i:after{content:'';position:absolute;top:calc(var(--dp) / -2);left:calc(50% - var(--dp) / 2);width:var(--dp);height:var(--dp);border-radius:50%;background:var(--bg)}
+.pf-shape:after{content:'';position:absolute;top:24px;right:0;left:0;height:120px;background:var(--bg)}   /* the shadow falls on the cover only, not down the sheet */
+.pf-paper{position:relative;margin:0 -40px;pointer-events:auto}   /* wider than the screen: its blurred sides are never seen */
+.pf-in{padding:calc(var(--dp) / 2 + 8px) 64px 136px;padding-bottom:calc(136px + env(safe-area-inset-bottom))}
+.pf-in .prof-header{padding-top:0}.pf-in .ach-strip{margin-top:12px}.pf-in .menu-group{margin-top:24px}
+.pf-dp{position:absolute;top:calc(var(--dp) / -2);left:calc(50% - var(--dp) / 2);width:var(--dp);height:var(--dp);padding:4px;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-clip{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--surface-3)}.pf-face{position:absolute;top:0;right:0;bottom:0;left:0;display:block}
+.pf-face .prof-avatar{width:100%;height:100%;line-height:calc(var(--dp) - 8px);font-size:var(--fs-end);box-shadow:none;-webkit-user-drag:none}.pf-face .prof-avatar.named:not(.prof-photo){line-height:calc(var(--dp) - 40px)}
+.dpn{position:absolute;top:0;left:0;width:100%;height:100%}.dpn text{font-family:'IOPET Hand','IOPET Sans',cursive;fill:var(--on-photo);text-anchor:middle}
 .pf-fog{position:absolute;top:0;right:40px;bottom:0;left:40px;display:none;pointer-events:none}.pf-fog.on{display:block}
 .pf-f1{-webkit-mask-image:linear-gradient(transparent,#000 25%);mask-image:linear-gradient(transparent,#000 25%)}
 .pf-f2{-webkit-mask-image:linear-gradient(transparent 18%,#000 48%);mask-image:linear-gradient(transparent 18%,#000 48%)}
 .pf-f3{-webkit-mask-image:linear-gradient(transparent 40%,#000 75%);mask-image:linear-gradient(transparent 40%,#000 75%)}
-.pf-shut{position:absolute;top:-68px;right:0;bottom:0;left:0;width:100%;display:none;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.pf.open .pf-shut{display:block}
+.pf-shut{position:absolute;top:calc(var(--dp) / -2);right:0;bottom:0;left:0;width:100%;display:none;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.pf.open .pf-shut{display:block}
 .pf .icon-btn.prof-gear,.pf-me{position:absolute;top:0;right:0;background:var(--surface);--mi-in:var(--surface)}
 .pf-me{display:flex;align-items:center;min-height:var(--tap);padding:0 16px 0 8px;border:0;border-radius:var(--r-pill);color:var(--ink);font-size:var(--fs-sm);font-weight:600;letter-spacing:var(--ls-sm);white-space:nowrap;visibility:hidden;opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.pf-me .mi{margin-right:8px}
-.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--surface-2);--mi-in:var(--surface-2)}
+.pf .prof-top{left:12px;pointer-events:none}.pf .icon-btn.pf-bk{position:absolute;top:0;left:0;background:var(--surface);visibility:hidden;opacity:0}   /* 3.302.0 (the owner) the whole cover is a page of its own: its Back, on its left */
+.pf .icon-btn.pf-bk:active,.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--surface-2);--mi-in:var(--surface-2)}
 .prof-handle{font-size:var(--fs-sm);color:var(--ink2);margin-top:2px;letter-spacing:var(--ls-sm);overflow-wrap:break-word}
 .pe-head{display:flex;flex-direction:column;align-items:center;padding:8px 0 16px}.pe-pic{display:block;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-head .link{margin-top:8px}
+.lo-sp+.pe-head,.pe-head+.lo-sp{margin-top:0}   /* 3.302.0 an empty spacer adds no gap of its own: 16 under the header on a short phone too, and one more row fits with no scroll */
 .pe-note{margin-top:24px;color:var(--fld-note)}   /* 3.295.5 (the owner) a step away from the box, and only a tenth louder than its line */
 .pe-pw{position:relative;z-index:1}.pe-ed{position:absolute;right:-4px;bottom:-4px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:3px solid var(--bg);border-radius:50%;background:var(--neutral);color:var(--on-neutral);cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-ed:after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}   /* 3.295.5 (the owner) the picture opened again where it was cut: Continue's colours, 48 px to touch */
 .page.low{display:flex;flex-direction:column}.lo-sp{flex:1 1 0;min-height:0}.lo-in>.menu-group+.menu-group{margin-top:24px}.lo-sp.x2{flex-grow:2}.page.low>.sub-header+.lo-sp+.lo-in>:first-child{margin-top:0 !important}   /* 3.295.5 (the owner) a short page of tiles stands low, in the thumb's reach; a tall one is as before */
@@ -1071,6 +1083,9 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .crop-grid i{position:absolute;background:var(--knob);opacity:.7}
 .crop-grid i:nth-child(1),.crop-grid i:nth-child(2){top:0;bottom:0;width:1px}.crop-grid i:nth-child(1){left:33.333%}.crop-grid i:nth-child(2){left:66.667%}
 .crop-grid i:nth-child(3),.crop-grid i:nth-child(4){left:0;right:0;height:1px}.crop-grid i:nth-child(3){top:33.333%}.crop-grid i:nth-child(4){top:66.667%}
+.crop-box.cov{max-width:none}.crop-box.cov:before{padding-top:0}
+.crop-band{position:absolute;right:0;left:0;pointer-events:none;box-shadow:0 0 0 999px var(--photo-veil)}.crop-band:before,.crop-band:after{content:'';position:absolute;right:0;left:0;height:1px;background:var(--knob)}.crop-band:before{top:0}.crop-band:after{bottom:0}
+.crop-dp{position:absolute;left:50%;bottom:0;border:1px solid var(--knob);border-radius:50%;-webkit-transform:translate(-50%,50%);transform:translate(-50%,50%)}   /* 3.302.0 (the owner) the cover's window is the whole phone; the clear band is what shows over the sheet, the ring where the picture stands */
 .crop-zoom{display:flex;align-items:center;width:100%;max-width:360px;margin:16px auto 0;color:var(--ink2)}
 .crop-zoom input{flex:1;min-width:0;height:var(--tap);margin:0 12px;background:none;-webkit-appearance:none;appearance:none}
 .crop-zoom input::-webkit-slider-runnable-track{height:4px;border-radius:var(--r-pill);background:var(--mark-off)}
@@ -6391,7 +6406,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.301.0',
+  VERSION: '3.302.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -6571,6 +6586,30 @@ function firstName(name) { return String(name).split(' ')[0]; }
 function avatarHtml(u) {                          // 3.294.0 the profile's picture, or its first letter
   return u.photo ? '<img class="prof-avatar prof-photo" src="' + u.photo + '" alt="">' : '<span class="prof-avatar">' + esc(initialOf(u.name)) + '</span>';
 }
+/* 3.302.0 (the owner, 22 Dec 2026) the DP name: a short name written on the picture's foot, so a glance at the picture tells who it is. The
+   student's own, or else the first word of the name (its letters only) */
+function dpName(u) {
+  var w, i, m;
+  if (u.dpn) return u.dpn;
+  if (u.name === 'Guest') return '';             // no name given yet
+  w = String(u.name).split(/\s+/);
+  for (i = 0; i < w.length; i++) { m = w[i].replace(/^[^A-Za-z\u00C0-\u024F\u0900-\u097F]+|[^A-Za-z\u00C0-\u024F\u0900-\u097F]+$/g, ''); if (m) return m.slice(0, DPN_MAX); }
+  return '';
+}
+/* the foot of the picture goes to pure black with no edge to see; the name stands on it along the round, a Hindi one straight (a curve breaks its head line) */
+function dpNameHtml(u) {
+  var n = dpName(u), hi = /[\u0900-\u097F]/.test(n), st = [[0.54, 0], [0.6, 0.04], [0.66, 0.15], [0.72, 0.36], [0.77, 0.6], [0.82, 0.82], [0.87, 0.95], [0.92, 1]];
+  if (!n) return '';
+  return '<svg class="dpn" viewBox="0 0 162 162" aria-hidden="true" focusable="false"><defs><linearGradient id="dpn-g" x1="0" y1="0" x2="0" y2="1">' +
+    st.map(function (x) { return '<stop offset="' + x[0] + '" stop-color="#000" stop-opacity="' + x[1] + '"/>'; }).join('') + '</linearGradient><path id="dpn-p" d="M16 127Q81 159 146 127"/></defs>' +
+    '<rect width="162" height="162" fill="url(#dpn-g)"/>' + (hi ? '<text x="81" y="144" font-size="22">' + esc(n) + '</text>' : '<text font-size="24"><textPath href="#dpn-p" startOffset="50%">' + esc(n) + '</textPath></text>') + '</svg>';
+}
+function dpNameFit(root) {                       // a long name is written smaller, never cut
+  var t = root.querySelector('.dpn text'), z, w;
+  if (!t || !t.getComputedTextLength) return;
+  z = t.getElementsByTagName('textPath').length ? 24 : 22; t.setAttribute('font-size', z); w = t.getComputedTextLength();
+  if (w > 104) t.setAttribute('font-size', (z * 104 / w).toFixed(2));
+}
 function initialOf(name) {                       // first character, keeping emoji / surrogate pairs whole
   var m = /^(?:[\uD800-\uDBFF][\uDC00-\uDFFF]|[\s\S])/.exec(String(name).trim());
   return m ? m[0].toUpperCase() : '?';
@@ -6701,7 +6740,7 @@ var Store = (function () {
 /* 3.294.0 (the owner, 21 Dec 2026) a profile of one's own: a picture and a few words. The picture is cut square and made small on the
    phone (PHOTO_PX, JPEG) before it is kept, so it never weighs on the backup; only a JPEG made here is accepted back. For now it is seen
    only by its owner (on this phone and in the owner's own backup); a public profile waits for its own rules. */
-var BIO_MAX = 150, PHOTO_PX = 256, PHOTO_MAX = 60000, PHOTO_RE = /^data:image\/jpeg;base64,[A-Za-z0-9+\/]+=*$/;
+var DPN_MAX = 14, BIO_MAX = 150, PHOTO_PX = 256, PHOTO_MAX = 60000, PHOTO_RE = /^data:image\/jpeg;base64,[A-Za-z0-9+\/]+=*$/;
 /* 3.295.0 (the owner: "IOPET ID बनाना शुरू करो") the IOPET ID: one name for one account, unique across IOPET. 3 to 20 small letters, figures,
    dots and underscores; at least one letter (so it can never be a phone number); a dot or underscore only between letters or figures;
    no name that could pass for IOPET's own. The database rules (handles/, handleOf/) check all of this again and are the real lock; the
@@ -6721,6 +6760,7 @@ function fixUser(u) {
   delete u.pass; delete u.phone;                               // left over from the old on-device accounts
   u.name = str(u.name, 40) || 'Student';
   u.bio = typeof u.bio === 'string' ? u.bio.replace(/[\u0000-\u0009\u000B-\u001F]/g, '').slice(0, BIO_MAX) : '';      // 3.294.0 the profile's own words and picture
+  u.dpn = typeof u.dpn === 'string' ? u.dpn.replace(/[\u0000-\u001F<>]/g, '').trim().slice(0, DPN_MAX) : '';               // 3.302.0 the DP name; private, as the picture
   u.photo = typeof u.photo === 'string' && u.photo.length <= PHOTO_MAX && PHOTO_RE.test(u.photo) ? u.photo : '';
   u.handle = typeof u.handle === 'string' && !handleProblem(u.handle) ? u.handle : '';                                // 3.295.0 the IOPET ID
   u.email = str(u.email, 120);
@@ -7351,7 +7391,7 @@ function watchTheme() {
    Known limit: if the SAME question is answered on two phones before they sync, it counts once.
    ════════════════════════════════════════════════════════════════════ */
 var PROGRESS_KEYS = ['xp', 'streak', 'bestStreak', 'lastDay', 'lastTopic', 'answered', 'correct', 'run', 'bestRun', 'at', 'q', 'days', 'sessions', 'ach', 'flags'];
-var CLOUD_KEYS = PROGRESS_KEYS.concat(['name', 'bio', 'photo', 'handle', 'handleAt', 'goal', 'settings', 'notif', 'prefsAt', 'created', 'epoch', 'rc', 'reports', 'feedback', 'course', 'courseAt']);
+var CLOUD_KEYS = PROGRESS_KEYS.concat(['name', 'dpn', 'bio', 'photo', 'handle', 'handleAt', 'goal', 'settings', 'notif', 'prefsAt', 'created', 'epoch', 'rc', 'reports', 'feedback', 'course', 'courseAt']);
 /* (CLOUD_V, the format number of the cloud record, is defined at the top of the file: the stored data needs it when the app starts.) */
 
 function cloudString(u) { return stable(pick(u, CLOUD_KEYS)); }
@@ -7443,7 +7483,7 @@ function mergeProfile(L, R, firstTime) {
   var p = (L.np || !(L.prefsAt > R.prefsAt)) ? R : L;         // name, goal and settings: the latest change wins (tie: the other copy)
   M.epoch = join ? R.epoch : W.epoch;
   var c = (L.course && (!R.course || L.courseAt > R.courseAt)) ? L : R;   // the course: the latest choice wins (tie: the other copy); a copy without one never wins
-  M.name = p.name; M.bio = p.bio; M.photo = p.photo; M.goal = clone(p.goal); M.settings = clone(p.settings); M.notif = clone(p.notif); M.prefsAt = p.prefsAt;
+  M.name = p.name; M.dpn = p.dpn; M.bio = p.bio; M.photo = p.photo; M.goal = clone(p.goal); M.settings = clone(p.settings); M.notif = clone(p.notif); M.prefsAt = p.prefsAt;
   M.course = c.course; M.courseAt = c.course ? c.courseAt : 0;
   c = L.handleAt > R.handleAt ? L : R; M.handle = c.handle; M.handleAt = c.handleAt;   // 3.295.0 the IOPET ID: the latest one set wins
   M.created = (L.created && R.created) ? Math.min(L.created, R.created) : (L.created || R.created);
@@ -9474,6 +9514,7 @@ var MI = {
   target: { b: 'M7 29a25 25 0 0 1 50 0a25 25 0 0 1 -50 0z', m: 'M18.5 29a13.5 13.5 0 0 1 27 0a13.5 13.5 0 0 1 -27 0z', d: 'M27.5 29a4.5 4.5 0 0 1 9 0a4.5 4.5 0 0 1 -9 0z' },
   gear: { b: 'M25.15 9.95Q27.37 9.03 27.59 6.64L27.77 4.69Q27.99 2.3 30.39 2.3L33.61 2.3Q36.01 2.3 36.23 4.69L36.41 6.64Q36.63 9.03 38.85 9.95L40.63 10.69Q42.85 11.61 44.69 10.07L46.2 8.82Q48.04 7.28 49.74 8.98L52.02 11.26Q53.72 12.96 52.18 14.8L50.93 16.31Q49.39 18.15 50.31 20.37L51.05 22.15Q51.97 24.37 54.36 24.59L56.31 24.77Q58.7 24.99 58.7 27.39L58.7 30.61Q58.7 33.01 56.31 33.23L54.36 33.41Q51.97 33.63 51.05 35.85L50.31 37.63Q49.39 39.85 50.93 41.69L52.18 43.2Q53.72 45.04 52.02 46.74L49.74 49.02Q48.04 50.72 46.2 49.18L44.69 47.93Q42.85 46.39 40.63 47.31L38.85 48.05Q36.63 48.97 36.41 51.36L36.23 53.31Q36.01 55.7 33.61 55.7L30.39 55.7Q27.99 55.7 27.77 53.31L27.59 51.36Q27.37 48.97 25.15 48.05L23.37 47.31Q21.15 46.39 19.31 47.93L17.8 49.18Q15.96 50.72 14.26 49.02L11.98 46.74Q10.28 45.04 11.82 43.2L13.07 41.69Q14.61 39.85 13.69 37.63L12.95 35.85Q12.03 33.63 9.64 33.41L7.69 33.23Q5.3 33.01 5.3 30.61L5.3 27.39Q5.3 24.99 7.69 24.77L9.64 24.59Q12.03 24.37 12.95 22.15L13.69 20.37Q14.61 18.15 13.07 16.31L11.82 14.8Q10.28 12.96 11.98 11.26L14.26 8.98Q15.96 7.28 17.8 8.82L19.31 10.07Q21.15 11.61 23.37 10.69z', m: 'M23.5 29a8.5 8.5 0 0 1 17 0a8.5 8.5 0 0 1 -17 0z' },
   at: { s: 'M23 29a9 9 0 0 1 18 0a9 9 0 0 1 -18 0zM41 19.5V32a6.7 6.7 0 0 0 13.4 0V29A22.4 22.4 0 1 0 45.5 47' },
+  face: { b: 'M7 29a25 25 0 0 1 50 0a25 25 0 0 1 -50 0z', m: 'M25.5 21a6.5 6.5 0 0 1 13 0a6.5 6.5 0 0 1 -13 0zM17.5 39Q32 48.5 46.5 39' },   // 3.302.0 the DP name
   image: { b: 'M12 7H52a7 7 0 0 1 7 7V44a7 7 0 0 1 -7 7H12a7 7 0 0 1 -7 -7V14a7 7 0 0 1 7 -7z', m: 'M6 42L21 27.5L33 39.5L41 32L58 46', d: 'M39 20a4.2 4.2 0 0 1 8.4 0a4.2 4.2 0 0 1 -8.4 0z' },   // 3.299.0 the cover photo
   idcard: { b: 'M12 8H52a7 7 0 0 1 7 7V43a7 7 0 0 1 -7 7H12a7 7 0 0 1 -7 -7V15a7 7 0 0 1 7 -7z', m: 'M16.5 23.5a4.5 4.5 0 0 1 9 0a4.5 4.5 0 0 1 -9 0zM13.5 39.5C13.5 34.5 16.5 33.5 21 33.5S28.5 34.5 28.5 39.5M39 23.5H48.5M39 34.5H48.5' },
   chat: { b: 'M14 5H50a9 9 0 0 1 9 9V34a9 9 0 0 1-9 9H32L20.5 52.5Q17 54.5 17 50.5V43H14a9 9 0 0 1-9-9V14a9 9 0 0 1 9-9z', d: 'M16.4 24a3.6 3.6 0 0 1 7.2 0a3.6 3.6 0 0 1 -7.2 0zM28.4 24a3.6 3.6 0 0 1 7.2 0a3.6 3.6 0 0 1 -7.2 0zM40.4 24a3.6 3.6 0 0 1 7.2 0a3.6 3.6 0 0 1 -7.2 0z' },
@@ -13285,7 +13326,7 @@ SCREENS.profile = function () {
   var u = user, left = examDaysLeft(u), got = achCount(u);   // 3.294.0 (the owner) no e-mail and no level lines here: the e-mail is in Account & backup
   return '<div class="page bg-profile profile pf"><button type="button" class="pf-cover" data-act="cover-tap" aria-label="Show the cover photo"><span class="pf-pic"></span></button>' +
     '<button type="button" class="link pf-add" data-act="cover-ask" hidden>Add cover</button>' +
-    '<div class="pf-other"><div class="pf-paper"><div class="prof-header"><button type="button" class="pf-dp" data-act="photo-ask" aria-label="' + (u.photo ? 'Change' : 'Add') + ' profile picture">' + avatarHtml(u) + '</button>' +
+    '<div class="pf-other"><div class="pf-shape"><i></i></div><div class="pf-paper"><div class="pf-in"><div class="prof-header">' +
     '<div class="prof-name">' + esc(u.name) + '</div>' + (u.handle ? '<div class="prof-handle">@' + esc(u.handle) + '</div>' : '') +
     (u.bio ? '<button class="prof-bio" data-act="bio-edit">' + esc(u.bio) + '</button>' : '') +
     '<button class="link prof-edit" data-act="go" data-to="profile-edit">Edit profile</button></div>' +
@@ -13293,11 +13334,14 @@ SCREENS.profile = function () {
     '<span class="pbar thin"><i style="width:' + pct(got, ACH.length) + '%"></i></span></span><span class="menu-arrow">' + li('chev', 20) + '</span></button>' +
     '<div class="menu-group">' +
     menuRow('data-act="go" data-to="course"', 'book', 'Course', esc(courseName(courseOf(u))), ' wrap') +
-    menuRow('data-act="go" data-to="goals"', 'target', 'My goal', left > 0 ? plural(left, 'day') + ' left' : u.goal.daily + ' a day') + '</div>' +
+    menuRow('data-act="go" data-to="goals"', 'target', 'My goal', left > 0 ? plural(left, 'day') + ' left' : u.goal.daily + ' a day') + '</div></div>' +
     '<div class="pf-fog pf-f1"></div><div class="pf-fog pf-f2"></div><div class="pf-fog pf-f3"></div>' +
+    '<button type="button" class="pf-dp" data-act="photo-ask" aria-label="' + (u.photo ? 'Change' : 'Add') + ' profile picture"><span class="pf-clip"><span class="pf-face">' +
+    (dpName(u) ? avatarHtml(u).replace('"prof-avatar', '"prof-avatar named') : avatarHtml(u)) + dpNameHtml(u) + '</span></span></button>' +
     '<button type="button" class="pf-shut" data-act="cover-shut" aria-label="Back to the profile"></button></div></div>' +
     '<div class="prof-top"><button class="icon-btn prof-gear" data-act="go" data-to="settings" aria-label="Settings">' + mi('gear', 40) + '</button>' +   // 3.294.0 (the owner) one way to every setting: the gear, top right
-    '<button type="button" class="pf-me" data-act="go" data-to="profile-edit">' + mi('gear', 32) + 'Edit profile</button></div></div>';   // 3.299.0 (the owner) on the open cover, in the gear's place: the profile's own settings
+    '<button type="button" class="pf-me" data-act="go" data-to="profile-edit">' + mi('gear', 32) + 'Edit profile</button>' +
+    '<button type="button" class="icon-btn pf-bk" data-act="cover-shut" aria-label="Back">' + li('arrow') + '</button></div></div>';   // 3.299.0 (the owner) on the open cover, in the gear's place: the profile's own settings
 };
 /* 3.299.0 (the owner, 22 Dec 2026) the cover and the sheet over it, moved by one place. y is how far the sheet is down (below 0: a tall
    sheet scrolled up); u is how it blurs: 0 by a tap on the cover (more toward its foot), 1 by the thumb (all of it alike). A tap opens the
@@ -13305,36 +13349,58 @@ SCREENS.profile = function () {
    sheet, a pull up or the phone's Back shuts it. Where it rests is kept with the page, so coming back from Edit profile finds it so. */
 var PF = null, PF_BLUR = 12;
 AFTER.profile = function (sc) {
-  var pg = sc.querySelector('.pf'), pic, add, oth, pap, fog, gear, me, topb, y = 0, u = 0, H = 0, cv = 0, half = 1, full = 1, min = 0, raf = 0, due = false, d = null, ent = top(), self;
+  var pg = sc.querySelector('.pf'), pic, add, oth, pap, inn, face, fog, gear, me, topb, y = 0, u = 0, H = 0, cv = 0, half = 1, full = 1, min = 0, raf = 0, due = false, g = 0, gt = 0, gr = 0, going = 0, bk, d = null, ent = top(), self;
   if (!pg) { PF = null; return; }
   function q(c) { return pg.querySelector(c); }
   function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
   function ease(v, a, b) { v = cl((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
-  pic = q('.pf-pic'); add = q('.pf-add'); oth = q('.pf-other'); pap = q('.pf-paper'); gear = q('.prof-gear'); me = q('.pf-me'); topb = q('.prof-top'); fog = pg.querySelectorAll('.pf-fog');
+  pic = q('.pf-pic'); add = q('.pf-add'); oth = q('.pf-other'); pap = q('.pf-paper'); inn = q('.pf-in'); face = q('.pf-face'); gear = q('.prof-gear'); me = q('.pf-me'); bk = q('.pf-bk'); topb = q('.prof-top'); fog = pg.querySelectorAll('.pf-fog');
   function size() {
     var nav = elNav.offsetHeight;
     H = pg.clientHeight; cv = parseFloat(getComputedStyle(oth).paddingTop) || 0;
-    full = Math.max(1, H - nav - 34 - cv); half = Math.round(full * 0.42);
-    pap.style.minHeight = (H - cv) + 'px';
+    half = Math.round(Math.max(1, H - nav - 34 - cv) * 0.42);
+    full = Math.max(half + 1, H - nav - cv + pap.querySelector('.pf-dp').offsetHeight / 2 + 30);   // 3.302.0 (the owner) all of the sheet, its picture and its shadow, is behind the bar: nothing of it is left on the cover
+    pap.style.minHeight = (H - cv) + 'px'; dpNameFit(pg);
     min = H - cv - pap.offsetHeight; if (min > -8) min = 0;       // (a few px of nothing are not a scroll)
   }
   function mark(e, v) {
     e.style.opacity = v.toFixed(3); e.style.visibility = v < 0.01 ? 'hidden' : 'visible'; e.style.pointerEvents = v > 0.5 ? 'auto' : 'none';
     e.style.filter = v < 1 ? 'blur(' + (4 * (1 - v)).toFixed(1) + 'px)' : 'none';
   }
+  /* 3.302.0 (the owner) the blur never creeps up from nothing (that looks like grease on the glass): in 75 ms it is a quarter of the whole,
+     and from there it follows the sheet; in the last px of a way back it goes as fast */
+  function quick() {
+    var want = y > (going < 0 ? 24 : 1) ? 1 : 0;
+    if (want === gt) return;
+    gt = want; cancelAnimationFrame(gr);
+    if (calmMotion()) { g = gt; return; }
+    (function (g0, t0) {
+      function f(t) {
+        var k;
+        if (PF !== self) return;
+        if (!t0) t0 = t - 16;
+        k = cl((t - t0) / 75, 0, 1); g = g0 + (gt - g0) * k; if (!raf) draw();
+        if (k < 1) gr = requestAnimationFrame(f);
+      }
+      gr = requestAnimationFrame(f);
+    })(g, 0);
+  }
   function draw() {
-    var p = cl(y / full, 0, 1), h = cl(y / half, 0, 1), even = PF_BLUR * h * u, foot = PF_BLUR * h * (1 - u), mid = -(H - cl(cv + y, 0, H)) / 2 * (1 - p), i, b;
+    var p = cl(y / full, 0, 1), h = cl(y / half, 0, 1), bl, even, foot, mid = -(H - cl(cv + y, 0, H)) / 2 * (1 - p), i, b;
+    quick(); bl = PF_BLUR * (0.25 * g + 0.75 * h * g); even = bl * u; foot = bl * (1 - u);
+    oth.style.visibility = y >= full - 0.5 ? 'hidden' : 'visible';
     oth.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
-    oth.style.filter = p > 0.002 ? 'blur(' + even.toFixed(2) + 'px) brightness(' + (1 - 0.16 * p * (0.4 + 0.6 * u)).toFixed(3) + ')' : 'none';
-    oth.style.opacity = (1 - 0.35 * p).toFixed(3);
+    inn.style.filter = even > 0.05 ? 'blur(' + even.toFixed(2) + 'px)' : 'none';
+    b = even + foot * 0.5;                                         // the picture blurs inside its round, a little larger so that the blur has no pale rim
+    face.style.filter = b > 0.05 ? 'blur(' + b.toFixed(2) + 'px)' : 'none'; face.style.transform = b > 0.05 ? 'scale(' + (1 + b * 0.018).toFixed(4) + ')' : 'none';
     for (i = 0; i < 3; i++) {
-      b = foot * [0.25, 0.55, 1][i]; fog[i].classList.toggle('on', b > 0.05);
+      b = foot * [0.45, 0.7, 1][i]; fog[i].classList.toggle('on', b > 0.05);
       if (b > 0.05) fog[i].style.webkitBackdropFilter = fog[i].style.backdropFilter = 'blur(' + b.toFixed(2) + 'px)';
     }
     pic.style.transform = 'translate3d(0,' + mid.toFixed(2) + 'px,0) scale(' + (1.06 - 0.06 * p).toFixed(4) + ')';   // its middle stays in the middle of what is seen of it
     pic.style.filter = h < 1 ? 'blur(' + (2 * (1 - h)).toFixed(2) + 'px) brightness(' + (0.8 + 0.2 * h).toFixed(3) + ')' : 'none';
-    add.style.transform = 'translate3d(0,' + (mid - 34 * (1 - p)).toFixed(2) + 'px,0)';   // (shut, in the middle of the room over the picture)
-    mark(gear, 1 - ease(h, 0.15, 0.5)); mark(me, ease(h, 0.5, 0.9));
+    add.style.transform = 'translate3d(0,' + (mid - 42 * (1 - p)).toFixed(2) + 'px,0)';   // (shut, in the middle of the room over the picture)
+    mark(gear, 1 - ease(h, 0.15, 0.5)); mark(me, ease(h, 0.5, 0.9)); mark(bk, ease(p, 0.7, 0.98));
     topb.style.transform = y < 0 ? 'translate3d(0,' + y.toFixed(2) + 'px,0)' : 'none';
     pg.classList.toggle('open', y > 1);
   }
@@ -13342,14 +13408,14 @@ AFTER.profile = function (sc) {
   /* a spring with no bounce, from the thumb's own speed, so nothing jerks as it is let go */
   function to(ty, tu, v) {
     var w = ty === half && !tu ? 11 : 15, x0 = y - ty, k = (v || 0) + w * x0, u0 = u, t0 = 0;
-    stop(); ent.pf = { at: ty === full ? 2 : ty === half ? 1 : 0, y: ty, u: tu };
-    if (calmMotion()) { y = ty; u = ty <= 0 ? 0 : tu; draw(); return; }
+    stop(); going = ty - y; ent.pf = { at: ty === full ? 2 : ty === half ? 1 : 0, y: ty, u: tu };
+    if (calmMotion()) { y = ty; u = ty <= 0 ? 0 : tu; going = 0; draw(); return; }
     function frame(t) {
       var s, e;
       if (PF !== self) return;
       if (!t0) t0 = t - 16;
       s = (t - t0) / 1000; e = Math.exp(-w * s); y = ty + (x0 + k * s) * e; u = u0 + (tu - u0) * (1 - (1 + w * s) * e);
-      if (s > 0.12 && Math.abs(y - ty) < 0.3 && Math.abs(k * e) < 4) { y = ty; u = ty <= 0 ? 0 : tu; raf = 0; draw(); return; }
+      if (s > 0.12 && Math.abs(y - ty) < 0.3 && Math.abs(k * e) < 4) { y = ty; u = ty <= 0 ? 0 : tu; raf = 0; going = 0; draw(); return; }
       draw(); raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);
@@ -13362,12 +13428,13 @@ AFTER.profile = function (sc) {
   }
   function rest() {                                                // where it rested before (a new drawing, a turned phone)
     var o = ent.pf;
-    size();
-    y = o ? (o.at === 2 ? full : o.at === 1 ? half : cl(o.y, min, 0)) : 0; u = o && o.at ? o.u : 0;
+    size(); going = 0;
+    y = o ? (o.at === 2 ? full : o.at === 1 ? half : cl(o.y, min, 0)) : 0; u = o && o.at ? o.u : 0; g = gt = y > 1 ? 1 : 0;
     draw();
   }
   pg.addEventListener('pointerdown', function (ev) {
     if ((d && !ev.isPrimary) || (ev.pointerType === 'mouse' && ev.button !== 0) || topb.contains(ev.target)) return;
+    if (ent.pf && ent.pf.at === 2) return;                         // 3.302.0 (the owner) on the whole cover no pull brings the sheet back: only Back does
     d = { id: ev.pointerId, x: zP(ev.clientX), y: zP(ev.clientY), y0: 0, u0: 0, on: false, h: [] };
   });
   pg.addEventListener('pointermove', function (ev) {
@@ -13376,7 +13443,7 @@ AFTER.profile = function (sc) {
     cy = zP(ev.clientY); dy = cy - d.y; t = window.performance.now();
     if (!d.on) {
       if (Math.abs(dy) < 7 || Math.abs(dy) < Math.abs(zP(ev.clientX) - d.x)) return;
-      stop(); size(); d.on = true; d.y += dy > 0 ? 7 : -7; d.y0 = y; d.u0 = u; dy = cy - d.y;
+      stop(); size(); going = 0; d.on = true; d.y += dy > 0 ? 7 : -7; d.y0 = y; d.u0 = u; dy = cy - d.y;
       try { pg.setPointerCapture(d.id); } catch (e) { /* the page still hears it */ }
     }
     d.h.push([t, cy]); while (d.h.length > 2 && t - d.h[0][0] > 90) d.h.shift();
@@ -13405,13 +13472,14 @@ AFTER.profile = function (sc) {
     if (r.bottom > end) to(cl(y - zP(r.bottom - end), min, 0), 0, 0);
   });
   self = PF = {
-    tap: function () { size(); if (y >= full - 2) to(0, u, 0); else if (y >= half - 2) to(full, 1, 0); else { if (y <= 1) u = 0; to(half, 0, 0); } },
+    tap: function () { size(); if (ent.pf && ent.pf.at === 2) return; if (y >= half - 2) to(full, 1, 0); else { if (y <= 1) u = 0; to(half, 0, 0); } },
     shut: function () { if (y <= 1) return false; to(0, u, 0); return true; },
     cover: function () { var im2; pic.innerHTML = ''; if (COVER.im) { pic.appendChild(COVER.im); im2 = COVER.im.cloneNode(false); im2.className = 'pf-img under'; pic.appendChild(im2); } add.hidden = !COVER.none; },
     size: function () { stop(); d = null; rest(); },
     at: function () { return { y: y, u: u, half: half, full: full, min: min }; }
   };
   self.cover(); rest();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (PF === self) dpNameFit(pg); });
 };
 ACTIONS['cover-tap'] = function () { if (PF) PF.tap(); };
 ACTIONS['cover-shut'] = function () { if (PF) PF.shut(); };
@@ -13424,11 +13492,12 @@ SCREENS['profile-edit'] = function () {
     (u.photo ? '<button type="button" class="pe-ed" data-act="photo-edit" aria-label="Edit picture">' + li('edit', 18) + '</button>' : '') + '</div>' +
     '<button class="link" data-act="photo-ask">' + (u.photo ? 'Change picture' : 'Add a picture') + '</button></div><div class="lo-sp"></div><div class="lo-in">' +
     grp(menuRow('data-act="edit-name"', 'pencil', 'Name', esc(u.name), ' wrap') +
+      menuRow('data-act="dpn-edit"', 'face', 'DP name', esc(dpName(u)) || 'Add', ' wrap') +
       menuRow('data-act="handle-edit"', 'at', 'IOPET ID', u.handle ? '@' + esc(u.handle) : 'Not set', ' wrap') +
       menuRow('data-act="bio-edit"', 'idcard', 'Bio', u.bio ? esc(u.bio.split('\n')[0].slice(0, 40)) + (u.bio.length > 40 || u.bio.indexOf('\n') >= 0 ? '…' : '') : 'Add', ' wrap') +
       menuRow('data-act="cover-ask"', 'image', 'Cover photo', COVER.im ? 'Change' : 'Add')) +
     grp(menuRow('data-act="go" data-to="account"', 'cloud', 'Account & backup', u.guest ? 'Not backed up' : !(db.auth && db.auth.verified) ? 'Confirm email' : sync.err ? 'Check' : 'On')) +   // 3.299.0 (the owner) the account is the profile's
-    '<div class="small pe-note">Only you can see your pictures, IOPET ID and bio for now.</div></div><div class="lo-sp"></div></div>';
+    '<div class="small pe-note">Only you can see your pictures, DP name, IOPET ID and bio for now.</div></div><div class="lo-sp"></div></div>';
 };
 /* the picture just chosen, moved and zoomed here before it is kept. CROP holds it (in the picture's own pixels: the middle of the
    window cx, cy and the zoom z, 1 = the whole short side), so a redraw of the page or a turn of the phone keeps the choice.
@@ -13438,8 +13507,8 @@ SCREENS['profile-edit'] = function () {
 var CROP = null, CROP_ZMAX = 5;
 SCREENS['photo-crop'] = function () {
   return '<div class="page bg-profile crop-page">' + subHead('Move and zoom') +
-    '<div class="crop-mid"><div class="crop-box" id="crop-box"><img class="crop-img" id="crop-img" alt="" draggable="false"' + (CROP ? ' src="' + CROP.src + '"' : '') + '>' +
-    '<div class="crop-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="crop-ring" aria-hidden="true"></div></div>' +
+    '<div class="crop-mid"><div class="crop-box' + (CROP && CROP.cover ? ' cov' : '') + '" id="crop-box"><img class="crop-img" id="crop-img" alt="" draggable="false"' + (CROP ? ' src="' + CROP.src + '"' : '') + '>' +
+    '<div class="crop-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' + (CROP && CROP.cover ? '<div class="crop-band" aria-hidden="true"><div class="crop-dp"></div></div>' : '<div class="crop-ring" aria-hidden="true"></div>') + '</div>' +
     '<div class="crop-zoom">' + li('minus', 20) + '<input type="range" id="crop-z" min="0" max="1000" step="1" value="0" aria-label="Zoom">' + li('plus', 20) + '</div></div>' +
     '<div class="sm-dock"><button type="button" class="btn btn-neutral" data-act="crop-use">Use this picture</button></div></div>';   // 3.295.1 (the owner) where and as a question's Continue; the back arrow cancels
 };
@@ -13447,12 +13516,22 @@ AFTER['photo-crop'] = function (sc) {
   var box = sc.querySelector('#crop-box'), img = sc.querySelector('#crop-img'), zr = sc.querySelector('#crop-z'), pts = {}, n = 0, last = null, quiet = 0;
   if (!CROP || !box || !img) { setTimeout(appBack, 0); return; }
   img.style.width = CROP.w + 'px'; img.style.height = CROP.h + 'px';
-  function side() { return Math.min(CROP.w, CROP.h) / CROP.z; }
+  function side() { return Math.min(CROP.w, CROP.h * CROP.a) / CROP.z; }        // the window's width in the picture's own pixels; its height is that / CROP.a (1: the round)
+  function fit() {                                                 // 3.302.0 the cover: the phone's own shape, as big as the room between the title and the slider
+    var mid = box.parentNode, H, W, band = box.querySelector('.crop-band'), dp = box.querySelector('.crop-dp'), k;
+    if (!CROP.cover) return;
+    box.style.height = '0'; H = Math.max(160, mid.clientHeight - (mid.querySelector('.crop-zoom').offsetHeight + 40)); W = Math.min(mid.clientWidth, H * CROP.a); H = W / CROP.a;
+    box.style.width = W.toFixed(1) + 'px'; box.style.height = H.toFixed(1) + 'px';
+    k = W / elPhone.clientWidth;
+    band.style.height = (152 / 1.06 * k).toFixed(1) + 'px'; band.style.top = ((H - 152 / 1.06 * k) / 2).toFixed(1) + 'px';
+    dp.style.width = dp.style.height = (170 / 1.06 * k).toFixed(1) + 'px';
+  }
   function clamp() {
     var h;
     CROP.z = Math.max(1, Math.min(CROP_ZMAX, CROP.z));
     h = side() / 2;
     CROP.cx = Math.max(h, Math.min(CROP.w - h, CROP.ix));
+    h /= CROP.a;
     CROP.cy = Math.max(h, Math.min(CROP.h - h, CROP.iy));
   }
   function chosen() { CROP.ix = CROP.cx; CROP.iy = CROP.cy; }   // where the window is now is the student's choice
@@ -13460,16 +13539,16 @@ AFTER['photo-crop'] = function (sc) {
     var V = box.clientWidth, k, x, y;
     if (!V) return;
     clamp();
-    k = V / side(); x = V / 2 - CROP.cx * k; y = V / 2 - CROP.cy * k;
+    k = V / side(); x = V / 2 - CROP.cx * k; y = V / CROP.a / 2 - CROP.cy * k;
     img.style.transform = img.style.webkitTransform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + k.toFixed(5) + ')';
     zr.value = String(Math.round(1000 * Math.log(CROP.z) / Math.log(CROP_ZMAX)));
   }
   /* zoom to z, keeping the point (px, py) of the window (in screen pixels from its top left) over the same spot of the picture */
   function zoomAt(z, px, py) {
-    var V = box.clientWidth, k0 = V / side(), ix = CROP.cx + (px - V / 2) / k0, iy = CROP.cy + (py - V / 2) / k0, k1;
+    var V = box.clientWidth, k0 = V / side(), ix = CROP.cx + (px - V / 2) / k0, iy = CROP.cy + (py - V / CROP.a / 2) / k0, k1;
     CROP.z = Math.max(1, Math.min(CROP_ZMAX, z));
     k1 = V / side();
-    CROP.ix = ix - (px - V / 2) / k1; CROP.iy = iy - (py - V / 2) / k1;
+    CROP.ix = ix - (px - V / 2) / k1; CROP.iy = iy - (py - V / CROP.a / 2) / k1;
     draw(); chosen();
   }
   function moving(on) {
@@ -13521,12 +13600,13 @@ AFTER['photo-crop'] = function (sc) {
     moving(true); CROP.z = Math.pow(CROP_ZMAX, (parseInt(zr.value, 10) || 0) / 1000); draw();   // around the chosen middle (see CROP)
   });
   zr.addEventListener('change', function () { moving(false); });
-  CROP.redraw = draw;
-  draw();
+  CROP.redraw = function () { fit(); draw(); };
+  CROP.redraw();
 };
 ACTIONS['crop-use'] = function () {
   var d;
   if (!CROP) return appBack();
+  if (CROP.cover) return coverUse();
   d = photoCut(CROP.im, CROP.cx, CROP.cy, Math.min(CROP.w, CROP.h) / CROP.z);
   if (!d) { toast('Could not use this picture.'); return; }
   PSRC.put(user.id, { src: CROP.src, w: CROP.w, h: CROP.h, ix: CROP.ix, iy: CROP.iy, z: CROP.z, out: d });   // 3.295.5 for Edit picture: this phone only
@@ -14737,7 +14817,7 @@ function photoRead(f, then) {
 /* 3.295.0 (the owner) the picture is not kept at once: it opens where the student moves and zooms it. It is first made at most
    CROP_PX on its long side (a phone's 12-megapixel photo would be slow to move), with a phone's own turn of the photo kept. */
 var CROP_PX = 1600;
-function photoCrop(im) {
+function photoCrop(im, cover) {
   var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, f = Math.min(1, CROP_PX / Math.max(w, h)), c, x, d;
   if (!w || !h) { toast('Could not read this picture.'); return; }
   try {
@@ -14747,16 +14827,16 @@ function photoCrop(im) {
     x.drawImage(im, 0, 0, c.width, c.height);
     d = c.toDataURL('image/jpeg', 0.9);
   } catch (e) { toast('Could not read this picture.'); return; }
-  photoOpen(d, null);
+  photoOpen(d, null, cover);
 }
 /* the picture d opened on the crop page: at the middle and the whole short side, or where it was cut before (at, 3.295.5) */
-function photoOpen(d, at) {
+function photoOpen(d, at, cover) {
   var im = new Image();
   im.onerror = function () { toast('Could not read this picture.'); };
   im.onload = function () {
     var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
     if (!w || !h) { toast('Could not read this picture.'); return; }
-    CROP = { src: d, im: im, w: w, h: h, cx: w / 2, cy: h / 2, ix: w / 2, iy: h / 2, z: 1 };   // the middle, the whole short side: as before
+    CROP = { src: d, im: im, w: w, h: h, cx: w / 2, cy: h / 2, ix: w / 2, iy: h / 2, z: 1, cover: !!cover, a: cover ? elPhone.clientWidth / elPhone.clientHeight : 1 };   // the middle, the whole short side: as before
     if (at && at.w === w && at.h === h && at.z >= 1 && at.z <= CROP_ZMAX && isFinite(at.ix) && isFinite(at.iy)) {
       CROP.z = at.z; CROP.ix = CROP.cx = at.ix; CROP.iy = CROP.cy = at.iy;
     }
@@ -14832,27 +14912,36 @@ function coverMove(from, to) {                                     // a guest's 
 ACTIONS['cover-ask'] = function () {
   showModal('<div class="m-title">Cover photo</div><div class="m-col">' +
     '<button class="btn sh-b" data-act="cover-pick">' + (COVER.im ? 'Choose another photo' : 'Choose a photo') + '</button>' +
-    (COVER.im ? '<button class="btn sh-b" data-act="cover-remove">Remove cover</button>' : '') + '</div>' +
-    '<div class="m-text m-note center">Kept on this phone only. A tall photo fits best.</div>' +
+    (COVER.im ? '<button class="btn sh-b" data-act="cover-move">Move and zoom</button><button class="btn sh-b" data-act="cover-remove">Remove cover</button>' : '') + '</div>' +
+    '<div class="m-text m-note center">Kept on this phone only.</div>' +
     '<button class="link block" data-act="modal-close">Cancel</button>');
 };
-ACTIONS['cover-pick'] = function () { photoPick(coverKeep); };
+ACTIONS['cover-pick'] = function () { photoPick(function (im) { photoCrop(im, true); }); };
+ACTIONS['cover-move'] = function () {                              // 3.302.0 (the owner) the cover moved and zoomed again, from the photo it was cut from
+  var id = user.id;
+  PSRC.get('cover:' + id, function (o) {
+    if (!user || user.id !== id || !modalOpen) return;
+    if (o && PHOTO_RE.test(o.from || '')) photoOpen(o.from, o, true); else if (o && PHOTO_RE.test(o.src || '')) photoOpen(o.src, null, true);
+  });
+};
 ACTIONS['cover-remove'] = function () { var id = user.id; coverDrop(id); COVER = { id: id, im: null, none: true }; closeModal(); repaint(); toast('Cover removed.'); };
-function coverKeep(im) {
-  var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, f = Math.min(1, COVER_PX / Math.max(w, h)), id = user && user.id, c, x, d, k = 0.85;
-  if (!id) return;
+function coverUse() {
+  var C = CROP, id = user && user.id, sw = Math.min(C.w, C.h * C.a) / C.z, sh = sw / C.a, h = Math.min(COVER_PX, Math.round(sh)), w = Math.round(h * C.a), c, x, d, k = 0.85;
+  if (!id || C.busy) return;
   try {
-    c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * f)); c.height = Math.max(1, Math.round(h * f)); x = c.getContext('2d');
+    c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h); x = c.getContext('2d');
     x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, c.width, c.height);
     x.imageSmoothingEnabled = true; if ('imageSmoothingQuality' in x) x.imageSmoothingQuality = 'high';
-    x.drawImage(im, 0, 0, c.width, c.height);
+    x.drawImage(C.im, C.cx - sw / 2, C.cy - sh / 2, sw, sh, 0, 0, c.width, c.height);
     do { d = c.toDataURL('image/jpeg', k); k -= 0.15; } while (d.length > COVER_MAX && k > 0.3);
   } catch (e) { d = ''; }
   if (!d || d.length > COVER_MAX || !PHOTO_RE.test(d)) { toast('Could not use this picture.'); return; }
-  PSRC.put('cover:' + id, { src: d }, function (ok) {
+  C.busy = true;
+  PSRC.put('cover:' + id, { src: d, from: C.src, w: C.w, h: C.h, ix: C.ix, iy: C.iy, z: C.z }, function (ok) {
+    C.busy = false;
     if (!user || user.id !== id) return;
     if (!ok) { toast('This phone could not keep the picture.'); return; }
-    coverSet(id, d, function () { if (!user || user.id !== id) return; closeModal(); if (top() && (top().s === 'profile' || top().s === 'profile-edit')) repaint(); toast('Cover saved.'); });
+    coverSet(id, d, function () { if (!user || user.id !== id || CROP !== C) return; CROP = null; if (top() && top().s === 'photo-crop') appBack(); toast('Cover saved.'); });
   });
 }
 var photoEditing = false;
@@ -14953,6 +15042,14 @@ ACTIONS['name-save'] = function () {
   var name = val('m-name').replace(/\s+/g, ' ');
   if (name.length < 2) return modalErr('Enter at least 2 characters.');
   user.name = name.slice(0, 40); touchPrefs(); save(); repaint(); toast('Name updated.');
+};
+ACTIONS['dpn-edit'] = function () {
+  showModal('<div class="m-title">DP name</div><div class="input-wrap"><span class="input-icon">' + li('edit', 20) + '</span><input id="m-dpn" type="text" maxlength="' + DPN_MAX + '" aria-label="DP name" placeholder="' + esc(dpName({ name: user.name })) + '" value="' + esc(user.dpn) + '"></div>' +
+    '<div class="m-text m-note">The short name written on your picture. Empty: your first name.</div>' +
+    '<div class="m-actions qs"><button class="btn btn-neutral" data-act="dpn-save">Save</button></div>', 'dpn-save');
+};
+ACTIONS['dpn-save'] = function () {
+  user.dpn = val('m-dpn').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, DPN_MAX); touchPrefs(); save(); hideModal(); repaint(); toast('DP name saved.');
 };
 ACTIONS['pass-edit'] = function () {
   if (user.guest || !db.auth) return;
