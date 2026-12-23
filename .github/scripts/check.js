@@ -736,7 +736,7 @@ const server = http.createServer((req, res) => {
         const at = () => page.evaluate(() => window.__iopetProf.pf()), near = (a, b) => Math.abs(a - b) < 1, no = (m, v) => { throw new Error(m + ': ' + JSON.stringify(v)); };
         await page.locator('.pf-add').waitFor({ state: 'visible', timeout: 4000 }); await geo('the You tab, no cover');
         await click('.pf-add'); const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=cover-pick]').click()]);
-        await fc.setFiles(path.join(ROOT, 'icon-512-b.png')); await page.locator('.crop-box.cov').waitFor({ timeout: 6000 }); await page.waitForTimeout(700); await geo('the crop page of the cover');
+        await fc.setFiles(path.join(ROOT, 'icon-512-c.png')); await page.locator('.crop-box.cov').waitFor({ timeout: 6000 }); await page.waitForTimeout(700); await geo('the crop page of the cover');
         const cw = await page.evaluate(() => { const b = q => document.querySelector(q).getBoundingClientRect(), x = b('#crop-box'), z = b('.crop-zoom'), n = b('.crop-band'); return { shape: x.width / x.height - innerWidth / innerHeight, zoom: z.top - x.bottom, foot: b('.crop-page .sm-dock .btn').top - z.bottom, band: n.height / x.height * innerHeight * 1.06 }; });
         if (Math.abs(cw.shape) > 0.01 || cw.zoom < 8 || cw.foot < 0 || Math.abs(cw.band - 152) > 2) no("3.302.0 the cover's window is not the phone's shape with the 152 px band in it", cw);
         await page.evaluate(() => { const r = document.querySelector('#crop-z'); r.value = '400'; r.dispatchEvent(new Event('input', { bubbles: true })); });
@@ -780,7 +780,7 @@ const server = http.createServer((req, res) => {
       && await step('3.295.0, 3.303.0 the DP editor: a picture is moved and zoomed, its name written, and one DP stands still on every step', async () => {
         await click('[data-act=go][data-to=profile-edit]'); await click('.pe-pic');
         const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=photo-pick]').click()]);
-        await fc.setFiles(path.join(ROOT, 'icon-512-b.png')); await page.waitForTimeout(1500);
+        await fc.setFiles(path.join(ROOT, 'icon-512-c.png')); await page.waitForTimeout(1500);
         if ((await page.evaluate(() => window.__iopetProf.screen())) !== 'dp-edit') throw new Error('a chosen picture did not open the DP editor');
         await geo('the DP editor, Move and zoom');
         const bb = await page.locator('.de-box').boundingBox();
@@ -1027,8 +1027,8 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-act=quit]').first().click({ timeout: 8000 }); await page.waitForTimeout(900);
     await page.locator('.screen[data-screen=home]').waitFor({ state: 'visible', timeout: 4000 });
   }
-  /* 3.300.0 (the owner) the opening is plain: night black with a grey lamp and a white name, day grey with black ones; the lamp 44 px, the letters 30 (3.300.2), on one line */
-  for (const [scheme, ground, ink] of [['dark', 'rgb(0, 0, 0)', 'rgb(180, 180, 180)|rgb(255, 255, 255)'], ['light', 'rgb(217, 217, 217)', 'rgb(0, 0, 0)']]) for (const w of [320, 412]) {
+  /* 3.300.0 (the owner) the opening is plain: night black with a white lamp and name, day grey with black ones; the lamp 44 px, the letters 30 (3.300.2), on one line */
+  for (const [scheme, ground, ink] of [['dark', 'rgb(0, 0, 0)', 'rgb(255, 255, 255)'], ['light', 'rgb(217, 217, 217)', 'rgb(0, 0, 0)']]) for (const w of [320, 412]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: 800 }, serviceWorkers: 'block', colorScheme: scheme }), page = await ctx.newPage(), label = 'the opening is plain: ' + scheme + ', ' + w + ' px';
     try {
       await page.goto(base + 'index.html'); await page.locator('.splash .sp-word').waitFor({ state: 'attached', timeout: 5000 });
@@ -1053,7 +1053,7 @@ const server = http.createServer((req, res) => {
         const frame = () => { const o = document.querySelector('.sp-out'); if (o) window.__f.push({ g: getComputedStyle(o.querySelector('.splash')).backgroundColor, l: getComputedStyle(o.querySelector('.sp-tile path')).fill, again: o.getAnimations({ subtree: true }).filter(a => a.animationName !== 'sp-out').length, page: op('#screens'), late: op('.au-ghost'), logo: op('.sp-tile') });
           if (!o && window.__f.length) return; requestAnimationFrame(frame); }; requestAnimationFrame(frame); }, app);
       await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
-      const f = await page.evaluate(() => window.__f), g = scheme === 'dark' ? 'rgb(0, 0, 0)' : 'rgb(217, 217, 217)', l = scheme === 'dark' ? 'rgb(180, 180, 180)' : 'rgb(0, 0, 0)', bad1 = f.find(x => x.g !== g || x.l !== l || x.again);
+      const f = await page.evaluate(() => window.__f), g = scheme === 'dark' ? 'rgb(0, 0, 0)' : 'rgb(217, 217, 217)', l = scheme === 'dark' ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)', bad1 = f.find(x => x.g !== g || x.l !== l || x.again);
       if (!f.length) throw new Error('the fade was not seen');
       if (bad1) throw new Error('the opening plays again as it leaves: ' + JSON.stringify(bad1));
       if (!red && f.some(x => x.late > x.page + .01 || (x.page > .05 && x.logo > .3))) throw new Error('the page comes before its turn: ' + JSON.stringify(f.find(x => x.late > x.page + .01 || (x.page > .05 && x.logo > .3))));
