@@ -1054,15 +1054,16 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pf-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}.pf-img.under{top:100%;-webkit-transform:scaleY(-1);transform:scaleY(-1)}   /* under it, its mirror: the see-through sheet never shows where the cover ends */
 .pf-add{position:absolute;left:calc(50% - 80px);top:calc(50% - 22px);width:160px;min-height:var(--tap);text-align:center}
 .pf-other{position:absolute;top:0;left:0;right:0;padding-top:var(--cv);pointer-events:none;will-change:transform}
-/* 3.302.0 (the owner) the sheet's own shape, its straight edge and the half round over it, is one solid thing: it never blurs or thins, and throws one shadow on the cover. Only what lies on it blurs */
-.pf-shape{position:absolute;top:var(--cv);right:-40px;bottom:0;left:-40px;background:var(--bg);will-change:transform}
+/* 3.302.0 (the owner) the sheet's own shape, its straight edge and the half round over it, is one solid thing: it never blurs or thins, and throws one shadow on the cover. Only what lies on it blurs.
+   3.305.0 (the owner) it goes on a whole page below its rows: however far it is pulled up, the cover behind never shows under it */
+.pf-shape{position:absolute;top:var(--cv);right:-40px;bottom:-100%;left:-40px;background:var(--bg);will-change:transform}
 .pf-shape i{position:absolute;top:0;right:0;left:0;height:24px;-webkit-filter:drop-shadow(0 -1px 2px var(--shade-near)) drop-shadow(0 -4px 12px var(--shade-far));filter:drop-shadow(0 -1px 2px var(--shade-near)) drop-shadow(0 -4px 12px var(--shade-far))}   /* inside the moving layer: drawn once, then only carried along */
 .pf-shape i:before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:var(--bg)}
 .pf-shape i:after{content:'';position:absolute;top:calc(var(--dp) / -2);left:calc(50% - var(--dp) / 2);width:var(--dp);height:var(--dp);border-radius:50%;background:var(--bg)}
 .pf-shape:after{content:'';position:absolute;top:24px;right:0;left:0;height:120px;background:var(--bg)}   /* the shadow falls on the cover only, not down the sheet */
 .pf-paper{position:relative;margin:0 -40px;pointer-events:auto}   /* wider than the screen: its blurred sides are never seen */
-.pf-in{padding:calc(var(--dp) / 2 + 8px) 64px 136px;padding-bottom:calc(136px + env(safe-area-inset-bottom))}
-.pf-in .prof-header{padding-top:0}.pf-in .ach-strip{margin-top:12px}.pf-in .menu-group{margin-top:24px}
+.pf-in{display:flex;flex-direction:column;box-sizing:border-box;padding:calc(var(--dp) / 2 + 8px) 64px 136px;padding-bottom:calc(136px + env(safe-area-inset-bottom))}
+.pf-in .prof-header{padding-top:0}.pf-in .ach-strip{flex:none;margin-top:auto}.pf-in .prof-header{flex:none;margin-bottom:24px}.pf-in .menu-group{flex:none;margin-top:24px}   /* 3.305.0 (the owner) the profile stands above, the panels low, in the thumb's reach, with the free room between them */
 .pf-dp{position:absolute;top:calc(var(--dp) / -2);left:calc(50% - var(--dp) / 2);width:var(--dp);height:var(--dp);padding:4px;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-clip{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--surface-3)}.pf-face{position:absolute;top:0;right:0;bottom:0;left:0;display:block}
 .pf-face.dpv{position:absolute;border-radius:0}.pf-face.dpv .prof-avatar{width:100%;height:100%;line-height:calc(var(--dp) - 8px);font-size:var(--fs-end);box-shadow:none;-webkit-user-drag:none}.pf-face.dpv .prof-avatar.named:not(.prof-photo){line-height:calc(var(--dp) - 40px)}   /* 3.304.1 .dpv in it: the general rule below had taken it over, and the letter was small and at the top */
@@ -1293,11 +1294,11 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .m-title.m-slab{font-family:'IOPET Slab',var(--font-body);font-size:var(--fs-2xl);font-weight:500;line-height:1.25;letter-spacing:0}   /* 3.291.4 (the owner, 21 Dec 2026) Roboto Slab, on the Quit and Report sheets' heading only */
 .m-col{margin:24px -8px 0 !important}   /* 16 px from the screen's sides, as a question's Continue (the sheet's are 24) */.m-col .btn{margin-bottom:0}.m-col .btn+.btn{margin-top:12px !important}
 .m-col .btn{min-height:var(--h-btn);font-size:var(--fs-in)}   /* as tall and as large as a question's Continue */
-.sh-b{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge);transition:none}.sh-b:active,.sh-b.prs{transform:none}   /* an option's line, and no motion */
+.sh-b{background:transparent;color:var(--ink2);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge);transition:none}.sh-b:active,.sh-b.prs{transform:none}   /* an option's line, and no motion. 3.305.0 (the owner) on every sheet the heading is the loudest: an option and a plain button speak in --ink2 */
 .sh-b.on{background:var(--neutral);color:var(--on-neutral);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral)}   /* tapped: Continue's dark, only its colour */
 .m-actions .btn{flex:1;padding:8px 12px}
 .m-actions .btn+.btn{margin-left:12px}
-.m-actions .btn-sec{border:0;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}   /* 3.295.2 (the owner) every sheet's plain button drawn as the Quit sheet's: an option's line in --edge */
+.m-actions .btn-sec{border:0;color:var(--ink2);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}   /* 3.295.2 (the owner) every sheet's plain button drawn as the Quit sheet's: an option's line in --edge */
 .m-actions.qs{flex-direction:column;margin:24px -8px 0 !important}.m-actions.qs .btn{flex:none;min-height:var(--h-btn);font-size:var(--fs-in);padding:8px 24px;margin:0}.m-actions.qs .btn+.btn{margin:12px 0 0}   /* 3.295.2 (the owner) as the Quit sheet: the other choice above, the main one under it where a question's Continue is, each as long as Continue */
 .m-card.m-form{display:flex;flex-direction:column;min-height:min(440px,92%)}.m-form>.m-actions.qs{margin-top:auto !important;padding-top:32px}   /* 3.295.9 (the owner, 22 Dec 2026) every sheet with fields is as tall as one with three (no sheet has more), its fields under the heading and its one button at its foot, a clear gap between. 3.295.10 (the owner) no Cancel: the sheet is pulled down, or the veil tapped; 60 px less, the fields' room the same */
 .modal textarea.ta{border:0;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}.modal textarea.ta:focus{box-shadow:inset 0 0 0 var(--bw-opt) var(--outline-on)}   /* 3.295.9 a sheet's text box has its fields' line */
@@ -13527,7 +13528,7 @@ AFTER.profile = function (sc) {
     H = pg.clientHeight; cv = parseFloat(getComputedStyle(oth).paddingTop) || 0;
     half = Math.round(Math.max(1, H - nav - 34 - cv) * 0.42);
     full = Math.max(half + 1, H - nav - cv + pap.querySelector('.pf-dp').offsetHeight / 2 + 30);   // 3.302.0 (the owner) all of the sheet, its picture and its shadow, is behind the bar: nothing of it is left on the cover
-    pap.style.minHeight = (H - cv) + 'px';
+    pap.style.minHeight = inn.style.minHeight = (H - cv) + 'px';
     min = H - cv - pap.offsetHeight; if (min > -8) min = 0;       // (a few px of nothing are not a scroll)
   }
   function mark(e, v) {
