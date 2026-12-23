@@ -412,10 +412,14 @@ input[type=date]{color-scheme:inherit}
    3.300.0 (the owner, on Uber's opening): a plain ground and one small flat lamp. Night: black, the lamp and the name white, as bright as Uber's (3.303.1). Day: just the
    opposite, a grey ground, the lamp and the name black. No flame colour, no glow. The lamp stands in the middle, 44 px tall (the name's
    letters 30, 3.300.2), goes to the left, and IOPET comes in beside it, each letter out of a blur; calm, the same at every fresh start.
-   In the installed app (sp-app) the phone's own start screen comes first: black, with the icon's lamp. The first frame is that picture,
-   and the lamp gets down to its 44 px in its place; by day the ground goes from that black to its grey meanwhile (one manifest
-   colour for both looks: the phone allows no other).
-   0-500 ms the lamp is there · 750-1450 it goes to the left · 1150-2150 the letters, 520 ms each, 120 ms apart · 2500 it leaves. */
+   In the installed app (sp-app) the phone's own start screen comes first: black, with the icon's lamp. Chrome keeps a picture of it over the
+   page until the page has painted and then fades it out (300 ms; on the owner's phone it was gone 390 ms after the opening began). 3.304.2
+   (the owner: "why does it go up and down, why does it look cheap"): the lamp used to shrink and sink under that fade, so two lamps were
+   seen. Now the page's first picture is the start screen's, the same lamp in the same place, and stays so for 450 ms: nobody sees the
+   change of hands. Then the lamp gets small where it stands: its middle never moves up or down (splashGeom). By day the start screen is black
+   too (one manifest colour for both looks: the phone allows no other), and it is Chrome's own fade that turns it into the day's grey.
+   0 the lamp is there · 450-900 (installed) it gets small · 750-1450 it goes to the left · 1150-2150 the letters, 520 ms each, 120 ms
+   apart · 2500 it leaves. */
 html.on-splash{--bg:#000000;--bg-deep:#000000;--bar:#000000}   /* from the very first paint (the page starts with this class) until the splash leaves: body, frame and phone */
 html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 @media (prefers-color-scheme:light) and (display-mode:browser){html.on-splash:not([data-theme]){--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}}   /* a browser tab has no start screen: the day's grey at once */
@@ -429,9 +433,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .sp-l{will-change:opacity,filter}
 .sp-tile{animation:sp-go .7s cubic-bezier(.4,0,.2,1) .75s backwards}
 .sp-tile>svg{animation:sp-show .3s linear backwards}
-.sp-app .sp-tile>svg{animation:sp-fit .4s cubic-bezier(.4,0,.2,1) .1s backwards}
-.sp-app.sp-light{animation:sp-day .3s linear .1s backwards}
-.sp-app.sp-light .sp-tile path{animation:sp-dayc .3s linear .1s backwards}
+.sp-app .sp-tile>svg{animation:sp-fit .45s cubic-bezier(.4,0,.2,1) .45s backwards}
 .sp-l{animation:sp-let .52s cubic-bezier(.2,0,.2,1) 1.15s backwards}
 .sp-l:nth-child(2){animation-delay:1.27s}
 .sp-l:nth-child(3){animation-delay:1.39s}
@@ -444,15 +446,13 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 /* The exit (splashOff), the same in both looks (3.301.0, the owner: one calm fade): lamp and name fade into their ground
    (200 ms), the ground turns into the page's colour (200 ms from 140), and then the first screen comes in on it, what matters
    first (.from-sp). .sp-done is on the screen, the splash is inside it; its rules must win over .sp-app's, or lifting the page
-   out plays the installed app's black first frame again (3.300.0 to 3.300.2 did, by day). */
-.sp-done .splash.splash,.sp-done .splash.splash .sp-tile>svg,.sp-done .splash.splash .sp-tile path,.sp-done .splash.splash .sp-l{animation:none}
+   out plays the installed app's first frame again (3.300.0 to 3.300.2 did). */
+.sp-done .splash.splash .sp-tile>svg,.sp-done .splash.splash .sp-l{animation:none}
 .screen.sp-out{z-index:66;pointer-events:none;animation:sp-out .2s cubic-bezier(.4,0,.2,1) .14s both}
 .sp-done .sp-tile,.sp-done .sp-word{will-change:opacity;animation:sp-out .2s cubic-bezier(.4,0,.2,1) both}
 .screen.still{animation:none}                                 /* that first screen does not come in by itself: the splash opens onto it */
 @keyframes sp-go{from{transform:translateX(var(--sp-dx))}}
-@keyframes sp-fit{from{transform:translateY(var(--sp-dy)) scale(var(--sp-s))}}
-@keyframes sp-day{from{background-color:#000000}}
-@keyframes sp-dayc{from{fill:#FFFFFF}}
+@keyframes sp-fit{from{transform:scale(var(--sp-s))}}
 @keyframes sp-let{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:blur(0)}}
 @keyframes sp-show{from{opacity:0}to{opacity:1}}
 @keyframes sp-out{from{opacity:1}to{opacity:0}}
@@ -7447,7 +7447,7 @@ function themeOf(u) {
    3.300.0 (the owner): the splash follows the look too: black with a grey lamp by night, grey with a black lamp by day. */
 function applyTheme(s) {
   var on = (s || (stack.length ? top().s : 'splash')) === 'splash', th = themeOf(user || bootUser()), root = document.documentElement,
-    meta = document.querySelector('meta[name="theme-color"]'), bar = on || barHold ? SPLASH_BAR[th] : (framed() ? BAR_FRAMED : BAR)[th],
+    meta = document.querySelector('meta[name="theme-color"]'), bar = on || barHold ? SPLASH_BAR[on && barStart ? 'dark' : th] : (framed() ? BAR_FRAMED : BAR)[th],
     changed = root.getAttribute('data-theme') !== th;
   if (changed) themeSet(root, th);
   if (meta && meta.getAttribute('content') !== bar) meta.setAttribute('content', bar);      // the colour of the phone's top bar
@@ -7478,6 +7478,7 @@ function themeFade(fn) {
 function themeDue() { return !!stack.length && top().s !== 'splash' && themeOf(user || bootUser()) !== document.documentElement.getAttribute('data-theme'); }
 var SPLASH_BAR = { dark: '#000000', light: '#D9D9D9' };   // 3.300.0 the splash, the page under it and the phone's top bar: one colour (the manifest has the night's black)
 var barHold = false;                      // the splash is fading out: the phone's top bar keeps the splash's colour until half-way
+var barStart = false;                     // 3.304.2 the installed app has just opened: the top bar keeps the start screen's black until half-way of its fade
 /* THE PHONE'S TOP BAR (3.7.2). An installed web app cannot draw under the phone's own top bar (clock, battery); it can only give it
    one colour. So the bar takes the colour of the top of the app (--bar in the style sheet, the same two values): bar and page
    meet without a line, as in the phone's own apps. 3.10.0: in dark that is the page colour itself (no haze, no purple), the same
@@ -8636,6 +8637,17 @@ function splashWait() {
   var t = false, r = false, leave = function () { if (t && r && stack.length && top().s === 'splash') enterApp(); };
   setTimeout(function () { t = true; leave(); }, motionOff() ? CONFIG.SPLASH_RM_MS : CONFIG.SPLASH_MS);
   appReady(function () { r = true; leave(); });
+  if (barStart) requestAnimationFrame(function () { setTimeout(function () { barStart = false; applyTheme(); }, 240); });      // (half-way of Chrome's fade)
+  splashOld();
+}
+/* 3.304.2 Android 8 to 11 has another start screen, its lamp smaller: there the lamp has its own 44 px from the first. The phone tells its
+   version a moment after the opening has begun, while Chrome's picture still covers the page. */
+function splashOld() {
+  var ud = navigator.userAgentData, t = Date.now();
+  if (ud && ud.getHighEntropyValues) ud.getHighEntropyValues(['platformVersion']).then(function (r) {
+    var e = document.querySelector('.sp-app .sp-tile');
+    if (e && parseInt(r.platformVersion, 10) < 12 && Date.now() - t < 200) e.style.setProperty('--sp-s', 1);
+  }, function () {});
 }
 function appReady(cb) {
   var done = false, left = 4, fin = function () { if (!done) { done = true; cb(); } }, one = function () { if (--left <= 0) fin(); };
@@ -8903,9 +8915,9 @@ function passField(id, placeholder, auto, strength) {
 }
 
 /* THE SPLASH (3.9.5; 3.300.0). The phone opens the installed app on its own start screen: the app's icon on black, and the icon's
-   tile IS black, so all that shows there is the grey lamp. There the splash's first frame is that very picture (LAMP, splashGeom);
+   tile IS black, so all that shows there is the lamp. There the splash's first frame is that very picture (LAMP, splashGeom);
    in a browser tab the small lamp simply comes in. Then the lamp goes to the left and IOPET comes in beside it (CSS, SPLASH). */
-var LAMP = { part: 0.40, lift: 6 / 512 };   // the lamp in the icon's design box: its width, and how far above the middle it stands
+var LAMP = { part: 0.60, lift: 9 / 512 };   // the lamp in the icon's design box: its width, and how far above the middle it stands
 /* The brand's letters (3.10.0), traced from the logo (brand artwork, 1200 px): IOPET one path per letter (they rise one after another),
    in a 979 x 211 box. */
 var BRAND_TXT = {
@@ -8917,31 +8929,38 @@ var BRAND_TXT = {
     'M867.8 128.2L867.5 48.5 L837.2 48.2L807 48 L807 26.5L807 5 L893 5L979 5 L979 26.5L979 48 L948.2 48.2L917.5 48.5 L917.2 128.2L917 208 L892.5 208L868 208 L867.8 128.2Z'
   ] }
 };
-var TILE_FRAC = 0.748;   // the start screen's tile: 74.8 % of the screen's width
-/* Where the phone's start screen draws the lamp, in the page's px: the tile (the icon's design box) is 74.8 % of the screen's width
-   (measured on the user's phone: 280 px of 374; here 200..300 px). Its middle is the middle of the WHOLE screen, the phone's top bar
-   included, while the page starts under that bar: so in the installed app on Android the lamp sits a little above the page's middle
-   (screen.height / 2 - the bar; the bar = what the page lacks of the screen's height but a 4 px sliver at the bottom, the gesture
-   line). On a computer or in a browser tab there is no start screen: there it is simply the middle. */
+var TILE = 241;   // the start screen's tile (the icon's design box), px
+/* Where the phone's start screen has the lamp, in the page's px (3.304.2: read in Chromium's own source, chrome/android/webapk and
+   WebappSplashController, and measured on the owner's phone). The installed app draws its start screen itself, between the phone's bars:
+   the icon in the middle, its tile 241 px wide on every phone from Android 12 on. Chrome then lays a picture of that over the page until
+   the page has painted:
+   - Chrome 155 and later: just where it was, so its middle is the page's middle;
+   - Chrome 142 to 154: in the middle of the WHOLE screen, so the lamp jumps up by half the phone's top bar before the page is there. That
+     is a bug of Chrome's (mended in 155), which no page can undo; the page takes the lamp over where Chrome has left it: half the
+     screen's height less the top bar (what the page lacks of the screen's height, but for the 48 px of a bar with buttons at the bottom).
+   Android 8 to 11 has another start screen (splashOld). On a computer or in a browser tab there is none: there it is simply the middle. */
 function splashGeom() {
   var pw = (elPhone && elPhone.clientWidth) || window.innerWidth || 390, ph = (elPhone && elPhone.clientHeight) || window.innerHeight || 844,
-    w = Math.round(Math.min(300, Math.max(200, pw * TILE_FRAC)) * 10) / 10, cy = ph / 2, app = false, sh, d;
+    g = { app: false, w: TILE, cy: ph / 2, pw: pw, ph: ph }, ua = navigator.userAgent, m, d, e;
   try {
-    if (!framed() && /Android/.test(navigator.userAgent) && window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
-      app = true; sh = window.screen.height; d = sh - window.innerHeight;
-      if (d > 0 && d < 100 && Math.abs(window.screen.width - window.innerWidth) < 2) cy = sh / 2 - Math.min(Math.max(d - 4, 0), 56);
+    if (!framed() && /Android/.test(ua) && window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) {
+      g.app = true;
+      e = document.createElement('i'); e.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-bottom)';      // the phone's gesture bar, where the page goes under it
+      document.body.appendChild(e); g.cy = (ph - e.offsetHeight) / 2; document.body.removeChild(e);
+      m = /Chrome\/(\d+)/.exec(ua); d = window.screen.height - window.innerHeight;
+      if (m && +m[1] > 141 && +m[1] < 155 && d > 0 && d < 120 && Math.abs(window.screen.width - window.innerWidth) < 2) g.cy = window.screen.height / 2 - (d > 64 ? d - 48 : d) + .5;
     }
-  } catch (e) { cy = ph / 2; }
-  return { app: app, w: w, x: Math.round((pw - w) / 2 * 10) / 10, y: Math.round((cy - w / 2) * 10) / 10, pw: pw, ph: ph };
+  } catch (err) { /* the middle it is */ }
+  return g;
 }
 function fx1(v) { return Math.round(v * 100) / 100; }
 SCREENS.splash = function () {
   var g = splashGeom(), T = BRAND_TXT.word, o = '', i, light = themeOf(user || bootUser()) === 'light',
     /* 3.300.2 (the owner: the lamp's size is right, the name was too big) the lamp 44 px tall, the letters 30, 12 px between; the bowl stands on
        the letters' line; both together in the middle */
-    lh = 44, lw = 80 * lh / 79, h = 30, ww = h * T.w / T.h, gap = 12, x0 = (g.pw - lw - gap - ww) / 2, y0 = g.y + g.w / 2 - lh / 2,
-    /* where it comes from: --sp-dx the middle; in the installed app --sp-dy and --sp-s the start screen's place and size */
-    at = '--sp-dx:' + fx1((g.pw - lw) / 2 - x0) + 'px;--sp-dy:' + fx1(-LAMP.lift * g.w) + 'px;--sp-s:' + fx1(g.w * LAMP.part / lw);
+    lh = 44, lw = 80 * lh / 79, h = 30, ww = h * T.w / T.h, gap = 12, x0 = (g.pw - lw - gap - ww) / 2, y0 = g.cy - (g.app ? LAMP.lift * g.w : 0) - lh / 2,
+    /* where it comes from: --sp-dx the middle of the width; in the installed app --sp-s the start screen's size (its height is the start screen's all along) */
+    at = '--sp-dx:' + fx1((g.pw - lw) / 2 - x0) + 'px;--sp-s:' + fx1(g.w * LAMP.part / lw);
   for (i = 0; i < T.l.length; i++) o += '<svg class="sp-l" viewBox="0 0 ' + T.w + ' ' + T.h + '" width="100%" height="100%" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="' + T.l[i] + '"/></svg>';
   return '<div class="page splash' + (g.app ? ' sp-app' : '') + (light ? ' sp-light' : '') + '" role="img" aria-label="IOPET">' +
     '<div class="sp-tile" style="' + at + ';left:' + fx1(x0) + 'px;top:' + fx1(y0) + 'px;width:' + fx1(lw) + 'px;height:' + lh + 'px">' +
@@ -16757,6 +16776,7 @@ function boot() {
   });
 
   loadPacks();                                                      // 3.8.0 packs downloaded earlier (shown only to who may see them)
+  barStart = splashGeom().app;
   applyTheme(); watchTheme();                                       // light or dark before anything is drawn
   setTimeout(registerHelper, CONFIG.SPLASH_MS + 1000);              // (after the first screens: they come first)
   if (db.session && has(db.users, db.session) && db.users[db.session].settings.calm) elPhone.classList.add('calm');   // "Reduce animations": no screen fades (the logo itself still lights up)
