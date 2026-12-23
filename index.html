@@ -49,7 +49,7 @@
 /* 3.46.0 Roboto Slab 500 (Fontsource 5.3.0, Apache-2.0: LICENSE-Roboto-Slab.txt): only the large lines of a document (docPage) */
 @font-face{font-family:'IOPET Slab';font-style:normal;font-weight:400;font-display:swap;src:url(rs-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'IOPET Slab';font-style:normal;font-weight:500;font-display:swap;src:url(rs-500.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:'IOPET Hand';font-style:normal;font-weight:400;font-display:block;src:url(kaushan-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}   /* 3.301.0 (the owner) Kaushan Script: the DP name written on the picture, nowhere else */
+@font-face{font-family:'IOPET Hand';font-style:normal;font-weight:400;font-display:block;src:url(kaushan-400.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F}   /* 3.302.0 (the owner) Kaushan Script: the DP name written on the picture, nowhere else */
 @font-face{font-family:'IOPET Times';font-style:normal;font-weight:700;font-display:swap;src:local('Times New Roman Bold'),local('TimesNewRomanPS-BoldMT'),url(tinos-700.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}   /* 3.149.0 the owner: a document's headings in Times New Roman (the phone's own where it has it; else Tinos, drawn to its measures) */
 
 :root{
@@ -134,7 +134,7 @@
   --pn-on:#241D12;--pn-on-line:#4A3A1F;   /* a chapter on the go or passed: a faint warmth of the flame on its panel */
   --ripple:rgba(255,255,255,.14);--tap-line:var(--primary);--tap-tint:rgba(255,159,10,.14);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--tap-ring:rgba(255,159,10,.34);   /* a touch on a chapter: the course colour (green is for "right") */
   --modal:var(--surface);--scrim:rgba(0,0,0,.66);--toast:#323232;--shadow:rgba(0,0,0,.5);
-  --on-photo:#FFFFFF;--photo-veil:rgba(0,0,0,.45);--shade-near:rgba(0,0,0,.3);--shade-far:rgba(0,0,0,.5);   /* 3.301.0 on a photo, alike in both themes: a word, the veil outside the cover's band, the sheet's shadow */
+  --on-photo:#FFFFFF;--photo-veil:rgba(0,0,0,.45);--shade-near:rgba(0,0,0,.3);--shade-far:rgba(0,0,0,.5);   /* 3.302.0 on a photo, alike in both themes: a word, the veil outside the cover's band, the sheet's shadow */
   --glow-a:rgba(255,159,10,.20);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.12);   /* only the celebration glows (--glow-a) */
   --bar:#1C1C1C;                    /* the phone's top bar (BAR in app.js, the same value) = the page colour */
   --ic-p:#FFF8E7;--ic-ps:#CFC8B6;--ic-pes:#A39C8C;--ic-pef:#E6DFCC;--ic-pedge:transparent;   /* the drawings' paper: the cream of the diya's bowl */
@@ -1036,7 +1036,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pf-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}.pf-img.under{top:100%;-webkit-transform:scaleY(-1);transform:scaleY(-1)}   /* under it, its mirror: the see-through sheet never shows where the cover ends */
 .pf-add{position:absolute;left:calc(50% - 80px);top:calc(50% - 22px);width:160px;min-height:var(--tap);text-align:center}
 .pf-other{position:absolute;top:0;left:0;right:0;padding-top:var(--cv);pointer-events:none;will-change:transform}
-/* 3.301.0 (the owner) the sheet's own shape, its straight edge and the half round over it, is one solid thing: it never blurs or thins, and throws one shadow on the cover. Only what lies on it blurs */
+/* 3.302.0 (the owner) the sheet's own shape, its straight edge and the half round over it, is one solid thing: it never blurs or thins, and throws one shadow on the cover. Only what lies on it blurs */
 .pf-shape{position:absolute;top:var(--cv);right:-40px;bottom:0;left:-40px;background:var(--bg);will-change:transform}
 .pf-shape i{position:absolute;top:0;right:0;left:0;height:24px;-webkit-filter:drop-shadow(0 -1px 2px var(--shade-near)) drop-shadow(0 -4px 12px var(--shade-far));filter:drop-shadow(0 -1px 2px var(--shade-near)) drop-shadow(0 -4px 12px var(--shade-far))}   /* inside the moving layer: drawn once, then only carried along */
 .pf-shape i:before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:var(--bg)}
@@ -1060,7 +1060,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pf .icon-btn.pf-bk:active,.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--surface-2);--mi-in:var(--surface-2)}
 .prof-handle{font-size:var(--fs-sm);color:var(--ink2);margin-top:2px;letter-spacing:var(--ls-sm);overflow-wrap:break-word}
 .pe-head{display:flex;flex-direction:column;align-items:center;padding:8px 0 16px}.pe-pic{display:block;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-head .link{margin-top:8px}
-.lo-sp+.pe-head,.pe-head+.lo-sp{margin-top:0}   /* 3.301.0 an empty spacer adds no gap of its own: 16 under the header on a short phone too, and one more row fits with no scroll */
+.lo-sp+.pe-head,.pe-head+.lo-sp{margin-top:0}   /* 3.302.0 an empty spacer adds no gap of its own: 16 under the header on a short phone too, and one more row fits with no scroll */
 .pe-note{margin-top:24px;color:var(--fld-note)}   /* 3.295.5 (the owner) a step away from the box, and only a tenth louder than its line */
 .pe-pw{position:relative;z-index:1}.pe-ed{position:absolute;right:-4px;bottom:-4px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:3px solid var(--bg);border-radius:50%;background:var(--neutral);color:var(--on-neutral);cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-ed:after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}   /* 3.295.5 (the owner) the picture opened again where it was cut: Continue's colours, 48 px to touch */
 .page.low{display:flex;flex-direction:column}.lo-sp{flex:1 1 0;min-height:0}.lo-in>.menu-group+.menu-group{margin-top:24px}.lo-sp.x2{flex-grow:2}.page.low>.sub-header+.lo-sp+.lo-in>:first-child{margin-top:0 !important}   /* 3.295.5 (the owner) a short page of tiles stands low, in the thumb's reach; a tall one is as before */
@@ -1077,7 +1077,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .crop-grid i:nth-child(3),.crop-grid i:nth-child(4){left:0;right:0;height:1px}.crop-grid i:nth-child(3){top:33.333%}.crop-grid i:nth-child(4){top:66.667%}
 .crop-box.cov{max-width:none}.crop-box.cov:before{padding-top:0}
 .crop-band{position:absolute;right:0;left:0;pointer-events:none;box-shadow:0 0 0 999px var(--photo-veil)}.crop-band:before,.crop-band:after{content:'';position:absolute;right:0;left:0;height:1px;background:var(--knob)}.crop-band:before{top:0}.crop-band:after{bottom:0}
-.crop-dp{position:absolute;left:50%;bottom:0;border:1px solid var(--knob);border-radius:50%;-webkit-transform:translate(-50%,50%);transform:translate(-50%,50%)}   /* 3.301.0 (the owner) the cover's window is the whole phone; the clear band is what shows over the sheet, the ring where the picture stands */
+.crop-dp{position:absolute;left:50%;bottom:0;border:1px solid var(--knob);border-radius:50%;-webkit-transform:translate(-50%,50%);transform:translate(-50%,50%)}   /* 3.302.0 (the owner) the cover's window is the whole phone; the clear band is what shows over the sheet, the ring where the picture stands */
 .crop-zoom{display:flex;align-items:center;width:100%;max-width:360px;margin:16px auto 0;color:var(--ink2)}
 .crop-zoom input{flex:1;min-width:0;height:var(--tap);margin:0 12px;background:none;-webkit-appearance:none;appearance:none}
 .crop-zoom input::-webkit-slider-runnable-track{height:4px;border-radius:var(--r-pill);background:var(--mark-off)}
@@ -6578,7 +6578,7 @@ function firstName(name) { return String(name).split(' ')[0]; }
 function avatarHtml(u) {                          // 3.294.0 the profile's picture, or its first letter
   return u.photo ? '<img class="prof-avatar prof-photo" src="' + u.photo + '" alt="">' : '<span class="prof-avatar">' + esc(initialOf(u.name)) + '</span>';
 }
-/* 3.301.0 (the owner, 22 Dec 2026) the DP name: a short name written on the picture's foot, so a glance at the picture tells who it is. The
+/* 3.302.0 (the owner, 22 Dec 2026) the DP name: a short name written on the picture's foot, so a glance at the picture tells who it is. The
    student's own, or else the first word of the name (its letters only) */
 function dpName(u) {
   var w, i, m;
@@ -6752,7 +6752,7 @@ function fixUser(u) {
   delete u.pass; delete u.phone;                               // left over from the old on-device accounts
   u.name = str(u.name, 40) || 'Student';
   u.bio = typeof u.bio === 'string' ? u.bio.replace(/[\u0000-\u0009\u000B-\u001F]/g, '').slice(0, BIO_MAX) : '';      // 3.294.0 the profile's own words and picture
-  u.dpn = typeof u.dpn === 'string' ? u.dpn.replace(/[\u0000-\u001F<>]/g, '').trim().slice(0, DPN_MAX) : '';               // 3.301.0 the DP name; private, as the picture
+  u.dpn = typeof u.dpn === 'string' ? u.dpn.replace(/[\u0000-\u001F<>]/g, '').trim().slice(0, DPN_MAX) : '';               // 3.302.0 the DP name; private, as the picture
   u.photo = typeof u.photo === 'string' && u.photo.length <= PHOTO_MAX && PHOTO_RE.test(u.photo) ? u.photo : '';
   u.handle = typeof u.handle === 'string' && !handleProblem(u.handle) ? u.handle : '';                                // 3.295.0 the IOPET ID
   u.email = str(u.email, 120);
@@ -9503,7 +9503,7 @@ var MI = {
   target: { b: 'M7 29a25 25 0 0 1 50 0a25 25 0 0 1 -50 0z', m: 'M18.5 29a13.5 13.5 0 0 1 27 0a13.5 13.5 0 0 1 -27 0z', d: 'M27.5 29a4.5 4.5 0 0 1 9 0a4.5 4.5 0 0 1 -9 0z' },
   gear: { b: 'M25.15 9.95Q27.37 9.03 27.59 6.64L27.77 4.69Q27.99 2.3 30.39 2.3L33.61 2.3Q36.01 2.3 36.23 4.69L36.41 6.64Q36.63 9.03 38.85 9.95L40.63 10.69Q42.85 11.61 44.69 10.07L46.2 8.82Q48.04 7.28 49.74 8.98L52.02 11.26Q53.72 12.96 52.18 14.8L50.93 16.31Q49.39 18.15 50.31 20.37L51.05 22.15Q51.97 24.37 54.36 24.59L56.31 24.77Q58.7 24.99 58.7 27.39L58.7 30.61Q58.7 33.01 56.31 33.23L54.36 33.41Q51.97 33.63 51.05 35.85L50.31 37.63Q49.39 39.85 50.93 41.69L52.18 43.2Q53.72 45.04 52.02 46.74L49.74 49.02Q48.04 50.72 46.2 49.18L44.69 47.93Q42.85 46.39 40.63 47.31L38.85 48.05Q36.63 48.97 36.41 51.36L36.23 53.31Q36.01 55.7 33.61 55.7L30.39 55.7Q27.99 55.7 27.77 53.31L27.59 51.36Q27.37 48.97 25.15 48.05L23.37 47.31Q21.15 46.39 19.31 47.93L17.8 49.18Q15.96 50.72 14.26 49.02L11.98 46.74Q10.28 45.04 11.82 43.2L13.07 41.69Q14.61 39.85 13.69 37.63L12.95 35.85Q12.03 33.63 9.64 33.41L7.69 33.23Q5.3 33.01 5.3 30.61L5.3 27.39Q5.3 24.99 7.69 24.77L9.64 24.59Q12.03 24.37 12.95 22.15L13.69 20.37Q14.61 18.15 13.07 16.31L11.82 14.8Q10.28 12.96 11.98 11.26L14.26 8.98Q15.96 7.28 17.8 8.82L19.31 10.07Q21.15 11.61 23.37 10.69z', m: 'M23.5 29a8.5 8.5 0 0 1 17 0a8.5 8.5 0 0 1 -17 0z' },
   at: { s: 'M23 29a9 9 0 0 1 18 0a9 9 0 0 1 -18 0zM41 19.5V32a6.7 6.7 0 0 0 13.4 0V29A22.4 22.4 0 1 0 45.5 47' },
-  face: { b: 'M7 29a25 25 0 0 1 50 0a25 25 0 0 1 -50 0z', m: 'M25.5 21a6.5 6.5 0 0 1 13 0a6.5 6.5 0 0 1 -13 0zM17.5 39Q32 48.5 46.5 39' },   // 3.301.0 the DP name
+  face: { b: 'M7 29a25 25 0 0 1 50 0a25 25 0 0 1 -50 0z', m: 'M25.5 21a6.5 6.5 0 0 1 13 0a6.5 6.5 0 0 1 -13 0zM17.5 39Q32 48.5 46.5 39' },   // 3.302.0 the DP name
   image: { b: 'M12 7H52a7 7 0 0 1 7 7V44a7 7 0 0 1 -7 7H12a7 7 0 0 1 -7 -7V14a7 7 0 0 1 7 -7z', m: 'M6 42L21 27.5L33 39.5L41 32L58 46', d: 'M39 20a4.2 4.2 0 0 1 8.4 0a4.2 4.2 0 0 1 -8.4 0z' },   // 3.299.0 the cover photo
   idcard: { b: 'M12 8H52a7 7 0 0 1 7 7V43a7 7 0 0 1 -7 7H12a7 7 0 0 1 -7 -7V15a7 7 0 0 1 7 -7z', m: 'M16.5 23.5a4.5 4.5 0 0 1 9 0a4.5 4.5 0 0 1 -9 0zM13.5 39.5C13.5 34.5 16.5 33.5 21 33.5S28.5 34.5 28.5 39.5M39 23.5H48.5M39 34.5H48.5' },
   chat: { b: 'M14 5H50a9 9 0 0 1 9 9V34a9 9 0 0 1-9 9H32L20.5 52.5Q17 54.5 17 50.5V43H14a9 9 0 0 1-9-9V14a9 9 0 0 1 9-9z', d: 'M16.4 24a3.6 3.6 0 0 1 7.2 0a3.6 3.6 0 0 1 -7.2 0zM28.4 24a3.6 3.6 0 0 1 7.2 0a3.6 3.6 0 0 1 -7.2 0zM40.4 24a3.6 3.6 0 0 1 7.2 0a3.6 3.6 0 0 1 -7.2 0z' },
@@ -13506,7 +13506,7 @@ AFTER['photo-crop'] = function (sc) {
   if (!CROP || !box || !img) { setTimeout(appBack, 0); return; }
   img.style.width = CROP.w + 'px'; img.style.height = CROP.h + 'px';
   function side() { return Math.min(CROP.w, CROP.h * CROP.a) / CROP.z; }        // the window's width in the picture's own pixels; its height is that / CROP.a (1: the round)
-  function fit() {                                                 // 3.301.0 the cover: the phone's own shape, as big as the room between the title and the slider
+  function fit() {                                                 // 3.302.0 the cover: the phone's own shape, as big as the room between the title and the slider
     var mid = box.parentNode, H, W, band = box.querySelector('.crop-band'), dp = box.querySelector('.crop-dp'), k;
     if (!CROP.cover) return;
     box.style.height = '0'; H = Math.max(160, mid.clientHeight - (mid.querySelector('.crop-zoom').offsetHeight + 40)); W = Math.min(mid.clientWidth, H * CROP.a); H = W / CROP.a;
@@ -14906,7 +14906,7 @@ ACTIONS['cover-ask'] = function () {
     '<button class="link block" data-act="modal-close">Cancel</button>');
 };
 ACTIONS['cover-pick'] = function () { photoPick(function (im) { photoCrop(im, true); }); };
-ACTIONS['cover-move'] = function () {                              // 3.301.0 (the owner) the cover moved and zoomed again, from the photo it was cut from
+ACTIONS['cover-move'] = function () {                              // 3.302.0 (the owner) the cover moved and zoomed again, from the photo it was cut from
   var id = user.id;
   PSRC.get('cover:' + id, function (o) {
     if (!user || user.id !== id || !modalOpen) return;

@@ -458,6 +458,13 @@ try {
         if (v(root, '--off') !== '#222222') e.push('night: a not-ready or chosen control (--off) lies faint on the ground: #222222');
         return e;
       } }
+    ,{ what: 'the zoom slider goes back to the point the student chose: only a finger, a pinch or the wheel chooses it (row 35)', since: '3.295.1', status: 'FINAL, the owner, 23 Dec 2026',
+      test: () => { const e = [], js = scripts.join('\n'), sl = (/zr\.addEventListener\('input', function \(\) \{([\s\S]*?)\n  \}\);/.exec(js) || [])[1] || '';
+        if (!/CROP\.cx = Math\.max\(h, Math\.min\(CROP\.w - h, CROP\.ix\)\)/.test(js) || !/CROP\.cy = Math\.max\(h, Math\.min\(CROP\.h - h, CROP\.iy\)\)/.test(js)) e.push('the window (cx, cy) must be worked out from the chosen middle (ix, iy) each time');
+        if (!/CROP\.z =/.test(sl) || /chosen\(|CROP\.i[xy]|zoomAt/.test(sl)) e.push('the slider must change the zoom only, never the chosen middle');
+        if (!/PSRC\.put\(user\.id, \{[^}]*ix: CROP\.ix, iy: CROP\.iy/.test(js)) e.push('the chosen middle must be kept with the picture, for Edit picture');
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
@@ -731,7 +738,7 @@ const server = http.createServer((req, res) => {
         await click('.pf-add'); const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=cover-pick]').click()]);
         await fc.setFiles(path.join(ROOT, 'icon-512-b.png')); await page.locator('.crop-box.cov').waitFor({ timeout: 6000 }); await page.waitForTimeout(700); await geo('the crop page of the cover');
         const cw = await page.evaluate(() => { const b = q => document.querySelector(q).getBoundingClientRect(), x = b('#crop-box'), z = b('.crop-zoom'), n = b('.crop-band'); return { shape: x.width / x.height - innerWidth / innerHeight, zoom: z.top - x.bottom, foot: b('.crop-page .sm-dock .btn').top - z.bottom, band: n.height / x.height * innerHeight * 1.06 }; });
-        if (Math.abs(cw.shape) > 0.01 || cw.zoom < 8 || cw.foot < 0 || Math.abs(cw.band - 152) > 2) no("3.301.0 the cover's window is not the phone's shape with the 152 px band in it", cw);
+        if (Math.abs(cw.shape) > 0.01 || cw.zoom < 8 || cw.foot < 0 || Math.abs(cw.band - 152) > 2) no("3.302.0 the cover's window is not the phone's shape with the 152 px band in it", cw);
         await page.evaluate(() => { const r = document.querySelector('#crop-z'); r.value = '400'; r.dispatchEvent(new Event('input', { bubbles: true })); });
         const z1 = await page.evaluate(() => window.__iopetProf.crop().z); await click('[data-act=crop-use]', 1000); await page.locator('.pf-img').first().waitFor({ state: 'attached', timeout: 6000 }); await page.waitForTimeout(500);
         const g = await page.evaluate(() => { const b = q => document.querySelector(q).getBoundingClientRect(), d = b('.pf-dp'), p = b('.pf-paper'); return { w: d.width, mid: d.top + d.height / 2 - p.top, line: p.top, gear: b('.prof-gear').top, sent: JSON.stringify(window.__iopetProf.user()).includes('cover') }; });
@@ -749,7 +756,7 @@ const server = http.createServer((req, res) => {
         await page.goBack(); await page.waitForTimeout(900); s = await at(); if (!s || s.y !== 0 || (await page.evaluate(() => window.__iopetProf.screen())) !== 'profile') no("the phone's Back did not shut the cover", s);
         const pull = async (a, b, mid) => { await page.mouse.move(195, a); await page.mouse.down(); for (let i = 1; i <= 10; i++) { await page.mouse.move(195, a + (b - a) * i / 10); await page.waitForTimeout(16); } if (mid) await mid(); await page.mouse.up(); await page.waitForTimeout(900); };
         await pull(400, 660, async () => { const v = await at(); if (v.u !== 1 || v.y < 100) no('pulled by the thumb, the sheet does not follow or does not blur alike', v);
-          const f = await page.evaluate(() => ['.pf-in', '.pf-face', '.pf-shape', '.pf-dp', '.pf-other'].map(q => { const c = getComputedStyle(document.querySelector(q)); return /blur/.test(c.filter) + ' ' + c.opacity; }).join()); if (f !== 'true 1,true 1,false 1,false 1,false 1') no('3.301.0 the sheet: what lies on it blurs, its edge and the half round never do, and nothing is see-through', f); });
+          const f = await page.evaluate(() => ['.pf-in', '.pf-face', '.pf-shape', '.pf-dp', '.pf-other'].map(q => { const c = getComputedStyle(document.querySelector(q)); return /blur/.test(c.filter) + ' ' + c.opacity; }).join()); if (f !== 'true 1,true 1,false 1,false 1,false 1') no('3.302.0 the sheet: what lies on it blurs, its edge and the half round never do, and nothing is see-through', f); });
         s = await at(); if (!near(s.y, s.full)) no('let go low, the cover did not open', s);
         await gone('a pull'); await pull(600, 300); s = await at(); if (!near(s.y, s.full)) no('3.302.0 pulled up on the whole cover, the sheet came: only Back brings it', s);
         await click('.pf-bk', 1000); s = await at(); if (s.y !== 0) no("the cover's Back did not bring the sheet up", s);
@@ -758,8 +765,8 @@ const server = http.createServer((req, res) => {
         await pull(200, 480); const t = await at(); await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(400);
         if (s.y !== s.min || end < 20) no('on a short phone the last row cannot be reached', [s, end]); if (t.y !== 0) no('scrolled back to its top, the sheet did not stop there', t);
         await click('[data-act=go][data-to=profile-edit]'); await click('.menu-item[data-act=cover-ask]'); await click('[data-act=cover-move]', 1000);
-        const z2 = await page.evaluate(() => { const C = window.__iopetProf.crop(); return C && C.cover ? C.z : 0; }); if (Math.abs(z2 - z1) > 0.01) no('3.301.0 Move and zoom did not open the cover where it was cut', [z1, z2]); await click('[data-act=back]');
-        for (const [n, t] of [['Tuntun', 1], ['Alexandersingh', 1], ['\u091f\u0941\u0928\u091f\u0941\u0928', 0]]) {   // 3.301.0 the DP name
+        const z2 = await page.evaluate(() => { const C = window.__iopetProf.crop(); return C && C.cover ? C.z : 0; }); if (Math.abs(z2 - z1) > 0.01) no('3.302.0 Move and zoom did not open the cover where it was cut', [z1, z2]); await click('[data-act=back]');
+        for (const [n, t] of [['Tuntun', 1], ['Alexandersingh', 1], ['\u091f\u0941\u0928\u091f\u0941\u0928', 0]]) {   // 3.302.0 the DP name
           await click('.menu-item[data-act=dpn-edit]'); await page.fill('#m-dpn', n); await click('[data-act=dpn-save]'); await click('[data-act=back]');
           const v = await page.evaluate(() => { const x = document.querySelector('.dpn text'); return x ? { t: x.textContent, w: x.getComputedTextLength(), curve: x.getElementsByTagName('textPath').length } : null; });
           if (!v || v.t !== n || v.w > 105 || v.curve !== t) no('the DP name is not on the picture as it should be', [n, v]);
@@ -782,7 +789,7 @@ const server = http.createServer((req, res) => {
         if (!(c.z > 2.5) || !(c.cx < c.w / 2) || !(c.cy < c.w / 2)) throw new Error('zoom or drag did not move the picture: ' + JSON.stringify(c));
         const slide = v => page.evaluate(v => { const r = document.querySelector('#crop-z'); r.value = String(v); r.dispatchEvent(new Event('input', { bubbles: true })); }, v);
         for (const v of [0, 300, 0, 600]) await slide(v);   // 3.295.1 (the owner) zoomed out and in again, the picture comes back to the place chosen
-        const c2 = await page.evaluate(() => { const C = window.__iopetProf.crop(); return { cx: C.cx, cy: C.cy }; });
+        const c2 = await page.evaluate(() => { const C = window.__iopetProf.crop(); return { cx: C.cx, cy: C.cy }; });   // row 35, FINAL
         if (Math.abs(c2.cx - c.cx) > 1 || Math.abs(c2.cy - c.cy) > 1) throw new Error('zoomed out and in, the picture did not come back to the chosen place: ' + JSON.stringify([c, c2]));
         if (await page.locator('.crop-page .sm-dock .btn-neutral[data-act=crop-use]').count() !== 1) throw new Error('Use this picture is not a Continue in the dock');
         await click('[data-act=crop-use]');
