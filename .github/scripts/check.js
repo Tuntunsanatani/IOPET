@@ -744,12 +744,15 @@ const server = http.createServer((req, res) => {
         await click('.pf-me'); const e = await page.evaluate(() => [window.__iopetProf.screen(), getComputedStyle(document.querySelector('.bottom-nav')).visibility]); if (e.join() !== 'profile-edit,hidden') no('the mark on the cover did not open Edit profile, or the bar shows on it', e);
         await geo('Edit profile'); await click('[data-act=back]'); s = await at(); if (!near(s.y, s.half)) no('coming back, the cover is not as it was left', s);
         s = await cov(); if (!near(s.y, s.full)) no('a second tap did not open the whole cover', s);
+        const gone = async w => { const v = await page.evaluate(() => { const c = q => getComputedStyle(document.querySelector(q)).visibility; return [c('.pf-other'), c('.pf-bk'), document.querySelector('.pf-dp').getBoundingClientRect().top - document.querySelector('.bottom-nav').getBoundingClientRect().top]; }); if (v[0] !== 'hidden' || v[1] !== 'visible' || v[2] < 10) no('3.302.0 on the whole cover (' + w + ') something of the sheet is left, or its Back is missing', v); };
+        await gone('a tap'); s = await cov(); if (!near(s.y, s.full)) no('3.302.0 a tap on the whole cover moved it: only Back brings the sheet', s);
         await page.goBack(); await page.waitForTimeout(900); s = await at(); if (!s || s.y !== 0 || (await page.evaluate(() => window.__iopetProf.screen())) !== 'profile') no("the phone's Back did not shut the cover", s);
         const pull = async (a, b, mid) => { await page.mouse.move(195, a); await page.mouse.down(); for (let i = 1; i <= 10; i++) { await page.mouse.move(195, a + (b - a) * i / 10); await page.waitForTimeout(16); } if (mid) await mid(); await page.mouse.up(); await page.waitForTimeout(900); };
         await pull(400, 660, async () => { const v = await at(); if (v.u !== 1 || v.y < 100) no('pulled by the thumb, the sheet does not follow or does not blur alike', v);
           const f = await page.evaluate(() => ['.pf-in', '.pf-face', '.pf-shape', '.pf-dp', '.pf-other'].map(q => { const c = getComputedStyle(document.querySelector(q)); return /blur/.test(c.filter) + ' ' + c.opacity; }).join()); if (f !== 'true 1,true 1,false 1,false 1,false 1') no('3.301.0 the sheet: what lies on it blurs, its edge and the half round never do, and nothing is see-through', f); });
         s = await at(); if (!near(s.y, s.full)) no('let go low, the cover did not open', s);
-        await pull(600, 300); s = await at(); if (s.y !== 0) no('pulled up, the sheet did not come back', s);
+        await gone('a pull'); await pull(600, 300); s = await at(); if (!near(s.y, s.full)) no('3.302.0 pulled up on the whole cover, the sheet came: only Back brings it', s);
+        await click('.pf-bk', 1000); s = await at(); if (s.y !== 0) no("the cover's Back did not bring the sheet up", s);
         await page.setViewportSize({ width: 320, height: 640 }); await page.waitForTimeout(400); await pull(480, 200); s = await at();
         const end = await page.evaluate(() => document.querySelector('.bottom-nav').getBoundingClientRect().top - document.querySelector('.pf-paper .menu-group').getBoundingClientRect().bottom);
         await pull(200, 480); const t = await at(); await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(400);

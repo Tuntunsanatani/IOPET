@@ -822,7 +822,9 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   - The cover is 152 px high at rest; its lower line runs through the middle of the picture, a 170 px round (`--dp`, `.pf-dp`; 136 px until 3.301.0, 4 px of it a
     ring of the page). No level ring. At rest the cover is a little dim (80 %) and soft (2 px), so the sheet leads.
   - A tap on the cover opens it 42 % of the way: it becomes clear and bright, the sheet blurs more toward its foot (three masked
-    layers, up to 12 px). A second tap opens all of it, the picture's top still showing over the bar.
+    layers, up to 12 px). A second tap opens all of it: since 3.302.0 (the owner) nothing of the sheet is left on it, not even the
+    picture's top, and a round Back stands top left (`.pf-bk`). There no tap and no pull brings the sheet: only a Back does.
+  - 3.302.0 (the owner) The blur never creeps up from nothing: it is at a quarter within 75 ms of the sheet's first move, then follows it.
   - Pulled by the thumb, the sheet follows it 1:1 and blurs all alike; let go, it opens or
     shuts by a spring with no bounce, from the thumb's own speed. A tap on the sheet, a pull up or the phone's Back shuts it.
     A tall sheet scrolls first; scrolled back it stops at its top. With motion reduced it goes to its place at once.
