@@ -1081,6 +1081,8 @@ const server = http.createServer((req, res) => {
         // 3.304.1 a row's name and its value never lie over each other; the letter of a picture not set is big and in the middle
         for (const e of document.querySelectorAll('.menu-item')) { const l = e.querySelector('.menu-lbl'), m = e.querySelector('.menu-meta'), r = document.createRange(); r.selectNodeContents(l); if (m && r.getBoundingClientRect().right > m.getBoundingClientRect().left) o.push(l.textContent + ': its value lies over it'); }
         const f = document.querySelector('.pf-face .prof-avatar:not(.prof-photo)'); if (f) { const c = getComputedStyle(f); if (parseFloat(c.fontSize) < 50 || Math.abs(parseFloat(c.lineHeight) - f.offsetHeight) > 1) o.push('the letter in the picture is small or not in the middle: ' + c.fontSize + ', ' + c.lineHeight); }
+        // 3.305.0 (the owner's drawing) Settings is a solid hexagon with a hexagon hole, everywhere it stands
+        for (const q of ['.prof-gear', '.pf-me']) { const e = document.querySelector(q); if (!e) continue; const n = e.querySelector('.mi-n'), c = n && getComputedStyle(n); if (!n || c.fill !== want || c.fillRule !== 'evenodd' || n.getAttribute('d').split('L').length !== 11) o.push(q + ': not the solid hexagon'); }
         return o; });
       let mb = await mis(); const vp = page.viewportSize(); await page.setViewportSize({ width: 320, height: vp.height }); await page.waitForTimeout(300); mb = mb.concat(await mis()); await page.setViewportSize(vp); await page.waitForTimeout(300); await page.locator('.prof-gear').first().click(); await page.waitForTimeout(900); mb = mb.concat(await mis());
       if (mb.length) throw new Error("the menu's icons: " + mb.slice(0, 4).join('; '));

@@ -1116,7 +1116,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .menu-group>.menu-item,.menu-group>.toggle-row{margin-top:0 !important;min-height:72px;padding-top:16px;padding-bottom:16px}.menu-group>.faq-item{margin-top:0 !important;padding:4px 0}   /* 3.145.3 a row in a group has no gap above it (the 8 px gap showed the group's edge as a step, the owner); the 8 px goes inside the row, half above and half below, so the rows stay where they were */
 .menu-item:active,.menu-item.press,.ach-strip:active,.ach-strip.press{background:var(--surface-2)}   /* 3.295.8 (the owner) a row or tile greys under the finger, and stays grey while the sheet it opened is up */
 .menu-ico{flex:none;width:40px;height:40px;display:flex;margin-right:12px}
-.mi{display:block;flex:none;overflow:visible;fill:none;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round}.mi-f{stroke:var(--ink)}.mi-f .mi-b{fill:var(--mi-in,var(--surface))}.mi-f .mi-d{fill:var(--ink);stroke:none}   /* 3.296.0 (the owner) the menu's icons: ink, the page's colour inside; 3.304.1 no shadow */
+.mi{display:block;flex:none;overflow:visible;fill:none;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round}.mi-f{stroke:var(--ink)}.mi-f .mi-b{fill:var(--mi-in,var(--surface))}.mi-f .mi-d,.mi-f .mi-n{fill:var(--ink);stroke:none}.mi-n{fill-rule:evenodd}   /* 3.296.0 (the owner) the menu's icons: ink, the page's colour inside; 3.304.1 no shadow */
 .menu-item:active,.menu-item.press,.prof-gear:active{--mi-in:var(--surface-2)}
 .menu-lbl{flex:1;min-width:0;min-width:min-content;font-size:var(--fs-md);font-weight:600;letter-spacing:var(--ls-md)}
 .menu-meta{flex:0 1 auto;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-sm);color:var(--ink2);margin-right:4px;letter-spacing:var(--ls-sm)}
@@ -6433,7 +6433,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.304.1',
+  VERSION: '3.305.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -9644,7 +9644,7 @@ var EMOJI_LI = { '✉': 'mail', '📨': 'mail', '📬': 'mail', '⚠️': 'alert
   '🔒': 'shield', '🔐': 'key', '❌': 'trash', '💬': 'chat', '🔄': 'sync', '🚩': 'flag' };
 /* THE MENU'S ICONS (3.296.0, the owner, 22 Dec 2026): You, Edit profile, Settings, Account, Help. Real icons in one colour, black and
    white: an ink line round the page's colour; no shadow under it (3.304.1, the owner; it had a grey one until then).
-   No circle behind them. 64 x 64, a 4.8 line, 5 deep. b: the closed body, s: open strokes, m: marks on the body, d: dots, t: a turn.
+   No circle behind them. 64 x 64, a 4.8 line, 5 deep. b: the closed body, s: open strokes, m: marks on the body, d: dots, n: a solid shape with its hole, t: a turn.
    Drawn in tools/icon-kit/settings. One drawing, one meaning: a key is the password, a wrench is Admin, a page is the Terms. */
 var MI = {
   cloud: { b: 'M17.3 44.7H46.3A11.6 11.6 0 0 0 48 21.5A16 16 0 0 0 17.3 18.8A13 13 0 0 0 17.3 44.7z', m: 'M32 38V25M26 30.5L32 24.5L38 30.5' },
@@ -9661,7 +9661,7 @@ var MI = {
   trash: { b: 'M14.58 15Q14.5 14 15.5 14L48.5 14Q49.5 14 49.42 15L46.96 47.02Q46.5 53 40.5 53L23.5 53Q17.5 53 17.04 47.02z', s: 'M10 13H54M24 11V8a4 4 0 0 1 4-4H36a4 4 0 0 1 4 4V11', m: 'M27 25V42M37 25V42' },
   book: { b: 'M18 4H46a7 7 0 0 1 7 7V46a7 7 0 0 1 -7 7H18a7 7 0 0 1 -7 -7V11a7 7 0 0 1 7 -7z', m: 'M12 45Q13 40 18.5 40H53' },
   target: { b: 'M7 29a25 25 0 0 1 50 0a25 25 0 0 1 -50 0z', m: 'M18.5 29a13.5 13.5 0 0 1 27 0a13.5 13.5 0 0 1 -27 0z', d: 'M27.5 29a4.5 4.5 0 0 1 9 0a4.5 4.5 0 0 1 -9 0z' },
-  gear: { b: 'M25.15 9.95Q27.37 9.03 27.59 6.64L27.77 4.69Q27.99 2.3 30.39 2.3L33.61 2.3Q36.01 2.3 36.23 4.69L36.41 6.64Q36.63 9.03 38.85 9.95L40.63 10.69Q42.85 11.61 44.69 10.07L46.2 8.82Q48.04 7.28 49.74 8.98L52.02 11.26Q53.72 12.96 52.18 14.8L50.93 16.31Q49.39 18.15 50.31 20.37L51.05 22.15Q51.97 24.37 54.36 24.59L56.31 24.77Q58.7 24.99 58.7 27.39L58.7 30.61Q58.7 33.01 56.31 33.23L54.36 33.41Q51.97 33.63 51.05 35.85L50.31 37.63Q49.39 39.85 50.93 41.69L52.18 43.2Q53.72 45.04 52.02 46.74L49.74 49.02Q48.04 50.72 46.2 49.18L44.69 47.93Q42.85 46.39 40.63 47.31L38.85 48.05Q36.63 48.97 36.41 51.36L36.23 53.31Q36.01 55.7 33.61 55.7L30.39 55.7Q27.99 55.7 27.77 53.31L27.59 51.36Q27.37 48.97 25.15 48.05L23.37 47.31Q21.15 46.39 19.31 47.93L17.8 49.18Q15.96 50.72 14.26 49.02L11.98 46.74Q10.28 45.04 11.82 43.2L13.07 41.69Q14.61 39.85 13.69 37.63L12.95 35.85Q12.03 33.63 9.64 33.41L7.69 33.23Q5.3 33.01 5.3 30.61L5.3 27.39Q5.3 24.99 7.69 24.77L9.64 24.59Q12.03 24.37 12.95 22.15L13.69 20.37Q14.61 18.15 13.07 16.31L11.82 14.8Q10.28 12.96 11.98 11.26L14.26 8.98Q15.96 7.28 17.8 8.82L19.31 10.07Q21.15 11.61 23.37 10.69z', m: 'M23.5 29a8.5 8.5 0 0 1 17 0a8.5 8.5 0 0 1 -17 0z' },
+  gear: { n: 'M57.00 29.50L44.50 51.15L19.50 51.15L7.00 29.50L19.50 7.85L44.50 7.85zM41.40 29.50L36.70 37.64L27.30 37.64L22.60 29.50L27.30 21.36L36.70 21.36z' },   // 3.305.0 (the owner's own drawing, 23 Dec 2026) Settings: a true hexagon, solid, with a hexagon hole
   at: { s: 'M23 29a9 9 0 0 1 18 0a9 9 0 0 1 -18 0zM41 19.5V32a6.7 6.7 0 0 0 13.4 0V29A22.4 22.4 0 1 0 45.5 47' },
   face: { b: 'M7 29a25 25 0 0 1 50 0a25 25 0 0 1 -50 0z', m: 'M25.5 21a6.5 6.5 0 0 1 13 0a6.5 6.5 0 0 1 -13 0zM17.5 39Q32 48.5 46.5 39' },   // 3.302.0 the DP name
   image: { b: 'M12 7H52a7 7 0 0 1 7 7V44a7 7 0 0 1 -7 7H12a7 7 0 0 1 -7 -7V14a7 7 0 0 1 7 -7z', m: 'M6 42L21 27.5L33 39.5L41 32L58 46', d: 'M39 20a4.2 4.2 0 0 1 8.4 0a4.2 4.2 0 0 1 -8.4 0z' },   // 3.299.0 the cover photo
@@ -9673,7 +9673,7 @@ var MI = {
 function mi(name, size) {
   var q = MI[name], side = (q.b ? '<path class="mi-b" d="' + q.b + '"/>' : '') + (q.s ? '<path d="' + q.s + '"/>' : '');
   return '<svg class="mi" viewBox="0 -2.5 64 64" style="width:' + size + 'px;height:' + size + 'px" aria-hidden="true" focusable="false"><g class="mi-f"' + (q.t ? ' transform="' + q.t + '"' : '') + '>' +
-    side + (q.m ? '<path d="' + q.m + '"/>' : '') + (q.d ? '<path class="mi-d" d="' + q.d + '"/>' : '') + '</g></svg>';
+    side + (q.m ? '<path d="' + q.m + '"/>' : '') + (q.d ? '<path class="mi-d" d="' + q.d + '"/>' : '') + (q.n ? '<path class="mi-n" d="' + q.n + '"/>' : '') + '</g></svg>';
 }
 function li(name, size, cls) {
   return '<svg class="li' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24"' + (size ? ' style="width:' + size + 'px;height:' + size + 'px"' : '') + ' aria-hidden="true" focusable="false">' + LI_PATHS[name] + '</svg>';
