@@ -840,9 +840,22 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     That one shape throws one shadow on the cover, the same along the line and round the picture, in both themes
     (`--shade-near`, `--shade-far`).
   - 3.302.0 (the owner) The DP name: a short name (at most 14 letters) on the picture's foot, which goes to pure black over its lowest
-    part with no edge to see. White (`--on-photo`), handwritten (`'IOPET Hand'`, Kaushan Script, used here only), along the round;
+    part with no edge to see. White, handwritten (`'IOPET Hand'`, Kaushan Script, used here only), along the round (since 3.303.0 the look it starts with);
     a Hindi name straight, in the app's own Hindi face (a curve breaks its head line). A long one is written smaller, never cut.
     Set in Edit profile; empty, it is the first word of the name; a guest with no name has none. Private, kept with the name.
+  - 3.303.0 (the owner, 23 Dec 2026) THE DP EDITOR (`dp-edit`). A new picture or the pencil opens it at its first step, the DP name's row at its
+    second: Move and zoom, DP name (Curved or Straight), Font, Text, DP shadow, then "Use it". Nothing is kept before that; Back goes one step
+    back, from the first step out. An empty name shows "Use it without a name": the picture then has no name and no dark foot.
+    - One DP, in one place and one size on every step (240 px, 132 at the least, from the step that needs the most room): only what is under it
+      changes, fading and sliding 28 px (fading only with motion reduced). It travels from the profile's picture to its place and back
+      (`--t-away`). A keyboard does not move it. Move and zoom is as before (row 35, the dimmed square, the grid, the pinch, "Choose another photo").
+    - Font: small DPs on the top of a ring of 250 px, 22° apart, turned by the thumb; it runs on and stops with one in the middle.
+    - Text: the name is dragged by touch, never onto the face (below 106 of 162) or outside the round; let go, Size and Bold come under the DP
+      and the rest blurs. Two sliders: Text (its strength) and Text shadow.
+    - DP shadow: Black, White (dark letters), Charcoal and Space grey, each shown on a small DP; Height, Edge blur, Darkness.
+    - The name's fonts, only here: Kaushan Script, Dancing Script, Pacifico, Satisfy, Courgette, Caveat, Grand Hotel, Outfit and the app's own;
+      in Hindi Tiro, Kalam, Baloo 2 and Yatra One. `dpf-*.woff2` (436 KB in all) are fetched only when one is shown, then kept for no internet.
+    - The look (`u.dps`) is private, kept and backed up with the name.
   - 3.302.0 (the owner) A cover is moved and zoomed as the profile picture is (the same page): the window is the phone's shape, the
     clear band is what shows over the sheet at rest, the ring is where the picture stands. "Move and zoom" opens it again.
   - One place, two marks (top right, on `--surface` so they read on any photo): the gear (Settings), and on the open cover "Edit

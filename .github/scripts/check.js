@@ -767,22 +767,23 @@ const server = http.createServer((req, res) => {
         await click('[data-act=go][data-to=profile-edit]'); await click('.menu-item[data-act=cover-ask]'); await click('[data-act=cover-move]', 1000);
         const z2 = await page.evaluate(() => { const C = window.__iopetProf.crop(); return C && C.cover ? C.z : 0; }); if (Math.abs(z2 - z1) > 0.01) no('3.302.0 Move and zoom did not open the cover where it was cut', [z1, z2]); await click('[data-act=back]');
         for (const [n, t] of [['Tuntun', 1], ['Alexandersingh', 1], ['\u091f\u0941\u0928\u091f\u0941\u0928', 0]]) {   // 3.302.0 the DP name
-          await click('.menu-item[data-act=dpn-edit]'); await page.fill('#m-dpn', n); await click('[data-act=dpn-save]'); await click('[data-act=back]');
-          const v = await page.evaluate(() => { const x = document.querySelector('.dpn text'); return x ? { t: x.textContent, w: x.getComputedTextLength(), curve: x.getElementsByTagName('textPath').length } : null; });
-          if (!v || v.t !== n || v.w > 105 || v.curve !== t) no('the DP name is not on the picture as it should be', [n, v]);
+          await click('.menu-item[data-act=dpn-edit]', 900); if (n === 'Tuntun') await geo('the DP editor'); await page.fill('#de-nm', n); for (let i = 0; i < 4; i++) await click('[data-act=de-next]', 450); await page.waitForTimeout(500); await click('[data-act=back]');
+          const v = await page.evaluate(() => { const x = document.querySelector('.pf-face .dp-t'), t = x && x.querySelector('text'), d = document.querySelector('.pf-face').getBoundingClientRect(), r = x && x.getBoundingClientRect(); return x ? { t: t.textContent, in: r.left >= d.left - 4 && r.right <= d.right + 4 && r.bottom <= d.bottom + 4 && r.top > d.top + d.height * 0.55, curve: x.getElementsByTagName('textPath').length } : null; });
+          if (!v || v.t !== n || !v.in || v.curve !== t) no('the DP name is not on the picture as it should be', [n, v]);
           await click('[data-act=go][data-to=profile-edit]');
         }
-        await click('.menu-item[data-act=dpn-edit]'); await page.fill('#m-dpn', ''); await click('[data-act=dpn-save]');
+        await click('.menu-item[data-act=dpn-edit]', 900); await page.fill('#de-nm', ''); await click('[data-act=de-next]', 900);   // no name at all
+        if ((await page.evaluate(() => window.__iopetProf.screen())) !== 'profile-edit' || (await page.evaluate(() => getComputedStyle(document.querySelector('.pe-pic .dp-t')).display)) !== 'none') no('an empty DP name is not used at once, with nothing on the picture', 0);
         await click('.menu-item[data-act=cover-ask]'); await click('[data-act=cover-remove]'); await click('[data-act=back]');
         if (await page.locator('.pf-img').count() || !(await page.locator('.pf-add').isVisible())) no('Remove cover did not remove it', 0);
       })
-      && await step('3.295.0 a picture is moved and zoomed before it is kept (Edit profile)', async () => {
+      && await step('3.295.0, 3.303.0 the DP editor: a picture is moved and zoomed, its name written, and one DP stands still on every step', async () => {
         await click('[data-act=go][data-to=profile-edit]'); await click('.pe-pic');
         const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=photo-pick]').click()]);
         await fc.setFiles(path.join(ROOT, 'icon-512-b.png')); await page.waitForTimeout(1500);
-        if ((await page.evaluate(() => window.__iopetProf.screen())) !== 'photo-crop') throw new Error('a chosen picture did not open the crop page');
-        await geo('the crop page');
-        const bb = await page.locator('#crop-box').boundingBox();
+        if ((await page.evaluate(() => window.__iopetProf.screen())) !== 'dp-edit') throw new Error('a chosen picture did not open the DP editor');
+        await geo('the DP editor, Move and zoom');
+        const bb = await page.locator('.de-box').boundingBox();
         await page.evaluate(() => { const r = document.querySelector('#crop-z'); r.value = '600'; r.dispatchEvent(new Event('input', { bubbles: true })); });
         await page.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await page.mouse.down(); await page.mouse.move(bb.x + bb.width * 0.7, bb.y + bb.height * 0.7, { steps: 6 }); await page.mouse.up();
         const c = await page.evaluate(() => { const C = window.__iopetProf.crop(); return { z: C.z, cx: C.cx, cy: C.cy, w: C.w }; });
@@ -791,14 +792,29 @@ const server = http.createServer((req, res) => {
         for (const v of [0, 300, 0, 600]) await slide(v);   // 3.295.1 (the owner) zoomed out and in again, the picture comes back to the place chosen
         const c2 = await page.evaluate(() => { const C = window.__iopetProf.crop(); return { cx: C.cx, cy: C.cy }; });   // row 35, FINAL
         if (Math.abs(c2.cx - c.cx) > 1 || Math.abs(c2.cy - c.cy) > 1) throw new Error('zoomed out and in, the picture did not come back to the chosen place: ' + JSON.stringify([c, c2]));
-        if (await page.locator('.crop-page .sm-dock .btn-neutral[data-act=crop-use]').count() !== 1) throw new Error('Use this picture is not a Continue in the dock');
-        await click('[data-act=crop-use]');
+        if (await page.locator('.de .sm-dock .btn-neutral[data-act=de-next]').count() !== 1) throw new Error('the DP editor has no Continue in the dock');
+        const place = () => page.evaluate(() => { const r = document.querySelector('.de-box').getBoundingClientRect(); return [r.left, r.top, r.width, r.height].join(); }), at1 = await place(), dp = () => page.evaluate(() => { const D = window.__iopetProf.dp(); return Object.assign({ n: D.n }, D.K); });
+        const put = (id, v) => page.evaluate(([id, v]) => { const r = document.querySelector(id); r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })); }, [id, String(v)]);
+        for (const n of [2, 3, 4, 5]) {
+          await click('[data-act=de-next]', 600); const k = await dp(), p = await place(); if (k.n !== n) throw new Error('Continue did not lead to step ' + n); if (p !== at1) throw new Error('the DP moved on step ' + n + ': ' + at1 + ' to ' + p);
+          await geo('the DP editor, step ' + n);
+          if (n === 2) await page.fill('#de-nm', 'Tuntun');
+          if (n === 3) { const w = await page.locator('.de-wh').boundingBox(); await page.mouse.click(w.x + w.width / 2 + 96, w.y + 90); await page.waitForTimeout(900); if ((await dp()).en !== 'dancing') throw new Error('a tap on the next font did not turn the wheel to it'); }
+          if (n === 4) {
+            const q = await page.locator('.de-dp .dp-t').boundingBox(), b = await page.locator('.de-box').boundingBox(); await page.mouse.move(q.x + q.width / 2, q.y + q.height / 2); await page.mouse.down(); await page.mouse.move(q.x + q.width / 2, q.y - 200, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(450);
+            const q2 = await page.locator('.de-dp .dp-t').boundingBox(); if (!(q2.y < q.y) || q2.y < b.y + b.height * 0.55) throw new Error('the name did not follow the finger, or it went onto the face: ' + JSON.stringify([q, q2, b]));
+            if (!(await page.locator('.de-pop').isVisible())) throw new Error('Size and Bold did not come after the name was touched'); await put('#de-sz', 30); await page.goBack(); await page.waitForTimeout(450);
+            if ((await dp()).n !== 4 || (await page.locator('.de-pop').isVisible())) throw new Error("the phone's Back did not shut Size and Bold first");
+          }
+        }
+        await put('#de-ht', 80); await page.waitForTimeout(100); await click('[data-act=de-col][data-v="1"]', 200); await click('[data-act=de-next]', 1000);
+        const lk = await page.evaluate(() => window.__iopetProf.user().dps); if (!lk || lk.en !== 'dancing' || lk.sz !== 30 || lk.ht !== 80 || lk.col !== 1) throw new Error('Use it did not keep the look of the name: ' + JSON.stringify(lk));
         const u = await page.evaluate(() => { const u = window.__iopetProf.user(); return { s: window.__iopetProf.screen(), photo: u.photo.length }; });
-        if (u.s !== 'profile-edit' || !(u.photo > 100)) throw new Error('Use this picture did not keep it: ' + JSON.stringify(u));
+        if (u.s !== 'profile-edit' || !(u.photo > 100)) throw new Error('Use it did not keep the picture: ' + JSON.stringify(u));
         await geo('Edit profile with a picture');
         await click('.pe-ed', 1200);   // 3.295.5 (the owner) Edit picture: the same picture, opened where it was cut
         const c3 = await page.evaluate(() => { const C = window.__iopetProf.crop(); return C ? { s: window.__iopetProf.screen(), z: C.z, cx: C.cx, cy: C.cy, w: C.w } : null; });
-        if (!c3 || c3.s !== 'photo-crop' || c3.w !== c.w || Math.abs(c3.z - c.z) > 0.01 || Math.abs(c3.cx - c2.cx) > 1 || Math.abs(c3.cy - c2.cy) > 1) throw new Error('Edit picture did not open the picture where it was cut: ' + JSON.stringify([c, c2, c3]));
+        if (!c3 || c3.s !== 'dp-edit' || c3.w !== c.w || Math.abs(c3.z - c.z) > 0.01 || Math.abs(c3.cx - c2.cx) > 1 || Math.abs(c3.cy - c2.cy) > 1) throw new Error('Edit picture did not open the picture where it was cut: ' + JSON.stringify([c, c2, c3]));
         await click('[data-act=back]');
         const lo = await page.evaluate(() => { const g = document.querySelector('.page.low .menu-group').getBoundingClientRect(); return { mid: (g.top + g.bottom) / 2, vh: innerHeight }; });
         if (lo.mid < lo.vh / 2) throw new Error('3.295.5 Edit profile: the box stands above the middle, out of the thumb\'s reach: ' + JSON.stringify(lo));
@@ -1059,6 +1075,12 @@ const server = http.createServer((req, res) => {
       let mb = await mis(); await page.locator('.prof-gear').first().click(); await page.waitForTimeout(900); mb = mb.concat(await mis());
       if (mb.length) throw new Error("the menu's icons: " + mb.slice(0, 4).join('; '));
       await page.goBack(); await page.waitForTimeout(900);
+      // 0. 3.303.0 the DP editor: the picture travels to its place (with motion reduced it is just there), then stands still while the steps change
+      await page.locator('.prof-edit').click(); await page.waitForTimeout(700);
+      const de = await page.evaluate(() => { document.querySelector('[data-act=dpn-edit]').click(); const f = document.querySelectorAll('.dp-fly').length, b = document.querySelector('.de-box').getBoundingClientRect(); return { f: f, w: b.width, t: getComputedStyle(document.querySelector('.de-st:not(.on)')).transform }; });
+      if (de.f !== (reduce ? 0 : 1) || de.w < 132 || (de.t === 'none') !== reduce) throw new Error('the DP editor does not open as it should: ' + JSON.stringify(de));
+      await page.waitForTimeout(700); if (await page.locator('.dp-fly').count() || !(await page.locator('.de-box').isVisible())) throw new Error('the travelling picture was not put away');
+      await page.goBack(); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(700);
       // 0. 3.298.0 a page changes by the one fade, at the tap (with motion reduced it just changes)
       const pc = await page.evaluate(() => { document.querySelector('[data-act=tab][data-tab=topics]').click(); const s = document.querySelector('#screens > .screen'), o = document.querySelector('.scr-out'), n = document.querySelector('.scr-in');
         return { s: s && s.getAttribute('data-screen'), out: o ? getComputedStyle(o).animationName : '', in: n ? getComputedStyle(n).animationName : '' }; });
