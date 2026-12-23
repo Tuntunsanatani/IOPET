@@ -1071,8 +1071,11 @@ const server = http.createServer((req, res) => {
         for (const e of document.querySelectorAll('.menu-item, .prof-gear')) { const m = e.querySelector('svg.mi'), n = e.textContent.trim().slice(0, 20) || 'the gear'; if (!m) { o.push(n + ': no menu icon'); continue; }
           if (Math.round(m.getBoundingClientRect().width) !== 40) o.push(n + ': not 40 px'); if (m.children.length !== 1) o.push(n + ': a shadow under it'); if (getComputedStyle(m.querySelector('.mi-f')).stroke !== want) o.push(n + ': not in ink');
           const b = e.querySelector('.menu-ico'); if (b && getComputedStyle(b).backgroundColor !== 'rgba(0, 0, 0, 0)') o.push(n + ': a circle behind'); }
+        // 3.303.1 a row's name and its value never lie over each other; the letter of a picture not set is big and in the middle
+        for (const e of document.querySelectorAll('.menu-item')) { const l = e.querySelector('.menu-lbl'), m = e.querySelector('.menu-meta'), r = document.createRange(); r.selectNodeContents(l); if (m && r.getBoundingClientRect().right > m.getBoundingClientRect().left) o.push(l.textContent + ': its value lies over it'); }
+        const f = document.querySelector('.pf-face .prof-avatar:not(.prof-photo)'); if (f) { const c = getComputedStyle(f); if (parseFloat(c.fontSize) < 50 || Math.abs(parseFloat(c.lineHeight) - f.offsetHeight) > 1) o.push('the letter in the picture is small or not in the middle: ' + c.fontSize + ', ' + c.lineHeight); }
         return o; });
-      let mb = await mis(); await page.locator('.prof-gear').first().click(); await page.waitForTimeout(900); mb = mb.concat(await mis());
+      let mb = await mis(); const vp = page.viewportSize(); await page.setViewportSize({ width: 320, height: vp.height }); await page.waitForTimeout(300); mb = mb.concat(await mis()); await page.setViewportSize(vp); await page.waitForTimeout(300); await page.locator('.prof-gear').first().click(); await page.waitForTimeout(900); mb = mb.concat(await mis());
       if (mb.length) throw new Error("the menu's icons: " + mb.slice(0, 4).join('; '));
       await page.goBack(); await page.waitForTimeout(900);
       // 0. 3.303.0 the DP editor: the picture travels to its place (with motion reduced it is just there), then stands still while the steps change

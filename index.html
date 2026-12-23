@@ -1066,7 +1066,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pf-in .prof-header{padding-top:0}.pf-in .ach-strip{margin-top:12px}.pf-in .menu-group{margin-top:24px}
 .pf-dp{position:absolute;top:calc(var(--dp) / -2);left:calc(50% - var(--dp) / 2);width:var(--dp);height:var(--dp);padding:4px;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-clip{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--surface-3)}.pf-face{position:absolute;top:0;right:0;bottom:0;left:0;display:block}
-.pf-face.dpv{position:absolute;border-radius:0}.pf-face .prof-avatar{width:100%;height:100%;line-height:calc(var(--dp) - 8px);font-size:var(--fs-end);box-shadow:none;-webkit-user-drag:none}.pf-face .prof-avatar.named:not(.prof-photo){line-height:calc(var(--dp) - 40px)}
+.pf-face.dpv{position:absolute;border-radius:0}.pf-face.dpv .prof-avatar{width:100%;height:100%;line-height:calc(var(--dp) - 8px);font-size:var(--fs-end);box-shadow:none;-webkit-user-drag:none}.pf-face.dpv .prof-avatar.named:not(.prof-photo){line-height:calc(var(--dp) - 40px)}   /* 3.303.1 .dpv in it: the general rule below had taken it over, and the letter was small and at the top */
 .dpv{position:relative;display:block;overflow:hidden;border-radius:50%;background:var(--surface-3)}.dpv>svg{position:absolute;top:0;left:0;width:100%;height:100%}.dpv .dp-t{overflow:visible;-webkit-transform-origin:0 0;transform-origin:0 0;pointer-events:none}.dpv .dp-t text{text-anchor:middle;stroke-linejoin:round;text-rendering:geometricPrecision}
 .dpv .prof-avatar{width:100%;height:100%;line-height:var(--dv);font-size:calc(var(--dv) * .4);box-shadow:none;-webkit-user-drag:none}.dpv .prof-avatar.named:not(.prof-photo){line-height:calc(var(--dv) * .76)}
 .pf-fog{position:absolute;top:0;right:40px;bottom:0;left:40px;display:none;pointer-events:none}.pf-fog.on{display:block}
@@ -1119,8 +1119,8 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .menu-ico{flex:none;width:40px;height:40px;display:flex;margin-right:12px}
 .mi{display:block;flex:none;overflow:visible;fill:none;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round}.mi-f{stroke:var(--ink)}.mi-f .mi-b{fill:var(--mi-in,var(--surface))}.mi-f .mi-d{fill:var(--ink);stroke:none}   /* 3.296.0 (the owner) the menu's icons: ink, the page's colour inside; 3.303.1 no shadow */
 .menu-item:active,.menu-item.press,.prof-gear:active{--mi-in:var(--surface-2)}
-.menu-lbl{flex:1;min-width:0;font-size:var(--fs-md);font-weight:600;letter-spacing:var(--ls-md)}
-.menu-meta{flex:none;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-sm);color:var(--ink2);margin-right:4px;letter-spacing:var(--ls-sm)}
+.menu-lbl{flex:1;min-width:0;min-width:min-content;font-size:var(--fs-md);font-weight:600;letter-spacing:var(--ls-md)}
+.menu-meta{flex:0 1 auto;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-sm);color:var(--ink2);margin-right:4px;letter-spacing:var(--ls-sm)}
 .menu-arrow{flex:none;display:flex;color:var(--ink3)}
 .menu-item.wrap .menu-meta{white-space:normal;text-align:right;line-height:1.35}
 .menu-item.danger .menu-lbl{color:var(--wrong-ink)}
