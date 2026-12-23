@@ -261,8 +261,8 @@ Every part that can be touched has these, in both looks, from tokens only:
 - **The logo and the opening are plain (3.300.0, the owner, 22 Dec 2026, on Uber's opening):** by night a black ground `#000000`, the lamp and
   the name white, `#FFFFFF`, as bright as Uber's (3.303.1, the owner: "not grey, pure bright"; the lamp was `#B4B4B4`); by day the opposite, a grey ground `#D9D9D9`, the lamp and the name black. No flame colour, no glow. The phone's top bar has
   the ground's colour while the splash shows. The icon on the phone's home screen and the manifest are the night's (black, white lamp): an installed web
-  app can give the phone only one icon and one start colour. The icon's lamp is 40 % of the tile's design box (60 % before). A changed icon gets a new
-  file name (`-b`): Chrome takes a new icon only from a new address. The tab's icon follows the phone's look.
+  app can give the phone only one icon and one start colour. The icon's lamp is 60 % of the tile's design box, as large as it was until 3.300.0 (3.303.2, the owner: "far too small" at 40 %). A changed icon gets a new
+  file name (`-d` now): Chrome takes a new icon only from a new address. The tab's icon follows the phone's look.
 - Contrast: normal text ≥ 4.5 : 1, large text and icons ≥ 3 : 1, in both themes.
 
 ## 2b. Two looks, one design (3.20.0)

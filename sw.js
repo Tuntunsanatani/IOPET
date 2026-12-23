@@ -8,9 +8,9 @@
    time. So a new version reaches every phone the next time the app is opened, and nobody stays stuck on an old one.
    The pictures (icons), the font and the manifest: kept on the phone, renewed with every new version of this file. */
 'use strict';
-var VERSION = '3.303.1';
+var VERSION = '3.303.2';
 var CACHE = 'iopet-' + VERSION;
-var FILES = ['./', 'manifest.webmanifest', 'icon-192-c.png', 'icon-512-c.png', 'maskable-192-c.png', 'maskable-512-c.png', 'monochrome-512-b.png', 'nmms-boy.svg',
+var FILES = ['./', 'manifest.webmanifest', 'icon-192-d.png', 'icon-512-d.png', 'maskable-192-d.png', 'maskable-512-d.png', 'monochrome-512-d.png', 'nmms-boy.svg',
   'figtree-400.woff2', 'figtree-500.woff2', 'figtree-600.woff2', 'figtree-700.woff2', 'figtree-800.woff2', 'rs-400.woff2', 'rs-500.woff2', 'tinos-700.woff2', 'tiro-hi.woff2', 'inter-700.woff2', 'inter-800.woff2', 'kaushan-400.woff2'];   // the font: Plus Jakarta Sans (3.14.0) + Noto Sans Devanagari
 var WAIT_MS = 3000;
 

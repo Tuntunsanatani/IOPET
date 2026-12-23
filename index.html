@@ -6433,7 +6433,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.303.1',
+  VERSION: '3.303.2',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -8903,9 +8903,9 @@ function passField(id, placeholder, auto, strength) {
 }
 
 /* THE SPLASH (3.9.5; 3.300.0). The phone opens the installed app on its own start screen: the app's icon on black, and the icon's
-   tile IS black, so all that shows there is the grey lamp. There the splash's first frame is that very picture (LAMP, splashGeom);
+   tile IS black, so all that shows there is the lamp. There the splash's first frame is that very picture (LAMP, splashGeom);
    in a browser tab the small lamp simply comes in. Then the lamp goes to the left and IOPET comes in beside it (CSS, SPLASH). */
-var LAMP = { part: 0.40, lift: 6 / 512 };   // the lamp in the icon's design box: its width, and how far above the middle it stands
+var LAMP = { part: 0.60, lift: 9 / 512 };   // the lamp in the icon's design box: its width, and how far above the middle it stands
 /* The brand's letters (3.10.0), traced from the logo (brand artwork, 1200 px): IOPET one path per letter (they rise one after another),
    in a 979 x 211 box. */
 var BRAND_TXT = {
