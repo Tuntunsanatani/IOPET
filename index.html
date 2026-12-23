@@ -10,7 +10,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://accounts.google.com/gsi/client; style-src 'unsafe-inline' https://accounts.google.com/gsi/style; font-src 'self'; img-src data: 'self'; connect-src https://accounts.google.com/gsi/ https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; frame-src https://accounts.google.com/gsi/; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"/>
 <title>IOPET — Padho. Samjho. Aage badho.</title>
 <link rel="manifest" href="manifest.webmanifest"/>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cstyle%3E.t{fill:%23000}.l{fill:%23B4B4B4}@media (prefers-color-scheme:light){.t{fill:%23D9D9D9}.l{fill:%23000}}%3C/style%3E%3Crect class='t' width='96' height='96' rx='21'/%3E%3Cg class='l' transform='translate(19.2 19.56) scale(.72)'%3E%3Cpath d='M40 0C54 22 60 34 40 54C20 34 26 22 40 0Z'/%3E%3Cpath d='M0 60Q40 98 80 60Z'/%3E%3C/g%3E%3C/svg%3E"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cstyle%3E.t{fill:%23000}.l{fill:%23FFF}@media (prefers-color-scheme:light){.t{fill:%23D9D9D9}.l{fill:%23000}}%3C/style%3E%3Crect class='t' width='96' height='96' rx='21'/%3E%3Cg class='l' transform='translate(19.2 19.56) scale(.72)'%3E%3Cpath d='M40 0C54 22 60 34 40 54C20 34 26 22 40 0Z'/%3E%3Cpath d='M0 60Q40 98 80 60Z'/%3E%3C/g%3E%3C/svg%3E"/>
 
 <style>
 /* ── FONT: "IOPET Sans", kept next to the app — no request to anyone else, works offline. One family name, two drawings:
@@ -409,7 +409,7 @@ textarea.ta{display:block;width:100%;min-height:110px;resize:none;background:tra
 input[type=date]{color-scheme:inherit}
 
 /* ── SPLASH (3.9.2; 3.297.0 the owner: the lamp first, then it goes to the left and IOPET comes in, letter by letter) ──
-   3.300.0 (the owner, on Uber's opening): a plain ground and one small flat lamp. Night: black, the lamp grey, the name white, as bright as Uber's (3.300.2). Day: just the
+   3.300.0 (the owner, on Uber's opening): a plain ground and one small flat lamp. Night: black, the lamp and the name white, as bright as Uber's (3.303.1). Day: just the
    opposite, a grey ground, the lamp and the name black. No flame colour, no glow. The lamp stands in the middle, 44 px tall (the name's
    letters 30, 3.300.2), goes to the left, and IOPET comes in beside it, each letter out of a blur; calm, the same at every fresh start.
    In the installed app (sp-app) the phone's own start screen comes first: black, with the icon's lamp. The first frame is that picture,
@@ -420,13 +420,12 @@ html.on-splash{--bg:#000000;--bg-deep:#000000;--bar:#000000}   /* from the very 
 html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 @media (prefers-color-scheme:light) and (display-mode:browser){html.on-splash:not([data-theme]){--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}}   /* a browser tab has no start screen: the day's grey at once */
 .screen[data-screen="splash"]{animation:none;overflow:hidden}   /* the page itself does not come in */
-.splash{--sp-g:#000000;--sp-c:#B4B4B4;--sp-w:#FFFFFF;position:absolute;top:0;right:0;bottom:0;left:0;min-height:0;padding:0;background:var(--sp-g)}
-.splash.sp-light{--sp-g:#D9D9D9;--sp-c:#000000;--sp-w:#000000}
+.splash{--sp-g:#000000;--sp-c:#FFFFFF;position:absolute;top:0;right:0;bottom:0;left:0;min-height:0;padding:0;background:var(--sp-g)}
+.splash.sp-light{--sp-g:#D9D9D9;--sp-c:#000000}
 .splash>*{margin:0}                                           /* (not the gap between a page's blocks: here everything has its own place) */
 .sp-tile,.sp-word{position:absolute;pointer-events:none}      /* the lamp's box and the name's box, where they end */
 .sp-tile>svg,.sp-l{position:absolute;top:0;left:0;display:block;overflow:visible}
-.sp-tile path{fill:var(--sp-c)}
-.sp-l path{fill:var(--sp-w)}
+.sp-tile path,.sp-l path{fill:var(--sp-c)}
 .sp-l{will-change:opacity,filter}
 .sp-tile{animation:sp-go .7s cubic-bezier(.4,0,.2,1) .75s backwards}
 .sp-tile>svg{animation:sp-show .3s linear backwards}
@@ -453,7 +452,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 @keyframes sp-go{from{transform:translateX(var(--sp-dx))}}
 @keyframes sp-fit{from{transform:translateY(var(--sp-dy)) scale(var(--sp-s))}}
 @keyframes sp-day{from{background-color:#000000}}
-@keyframes sp-dayc{from{fill:#B4B4B4}}
+@keyframes sp-dayc{from{fill:#FFFFFF}}
 @keyframes sp-let{from{opacity:0;filter:blur(10px)}to{opacity:1;filter:blur(0)}}
 @keyframes sp-show{from{opacity:0}to{opacity:1}}
 @keyframes sp-out{from{opacity:1}to{opacity:0}}
@@ -6434,7 +6433,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.303.0',
+  VERSION: '3.303.1',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
