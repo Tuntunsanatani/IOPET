@@ -849,6 +849,12 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     - One DP, in one place and one size on every step (240 px, 132 at the least, from the step that needs the most room): only what is under it
       changes, fading and sliding 28 px (fading only with motion reduced). It travels from the profile's picture to its place and back
       (`--t-away`). A keyboard does not move it. Move and zoom is as before (row 35, the dimmed square, the grid, the pinch, "Choose another photo").
+    - 3.304.0 (the owner, 24 Dec 2026) On every step alike a finger moved left or right goes to the next or the last step: the DP stands still, the
+      settings follow the finger with the neighbour's beside them, and go on past a quarter of the page or with a flick. A slider, the font wheel,
+      the photo on Move and zoom and the name on Text keep their own sideways move. At the first and last step it only gives a little: a swipe
+      never saves ("Use it" does) and never leaves. With motion reduced the step changes when the finger lets go.
+    - 3.304.0 (the owner) The name can be touched and moved on every step, at any time (Text says so); let go, Size, Bold and Curved or Straight come and the rest blurs.
+      On Move and zoom a finger on the name moves the name, elsewhere the photo; two fingers always zoom the photo.
     - Font: small DPs on the top of a ring of 250 px, 22° apart, turned by the thumb; it runs on and stops with one in the middle.
     - Text: the name is dragged by touch, never onto the face (below 106 of 162) or outside the round; let go, Size and Bold come under the DP
       and the rest blurs. Two sliders: Text (its strength) and Text shadow.
@@ -1105,11 +1111,11 @@ serif italic "i" on Topics.
 **The menu's icons** (`mi()`, 3.296.0, the owner, 22 Dec 2026: "all one colour, black and white, a grey shade; actual icons,
 not emoji-like; no circle behind; the thickness felt, as Continue's"): the rows of You, Edit profile, Settings, Account and
 Help, the gear and Sign out. A 64 box, a 4.8 line in `--ink`, the page's colour inside, and no shadow under it
-(3.303.2, the owner, 23 Dec 2026: "take the shadow off every icon completely"; it had one in grey). 40 px in a row and the gear, 32 px in Sign out; no circle behind, no other colour
+(3.304.1, the owner, 23 Dec 2026: "take the shadow off every icon completely"; it had one in grey). 40 px in a row and the gear, 32 px in Sign out; no circle behind, no other colour
 (Reset and Delete keep their red in the words). They do not press; the row greys. One drawing, one meaning: a key is the
 password, a wrench Admin, a padlock cloud security, a page the Terms, an ID card the bio, one turning arrow Reset. Drawn in
 `tools/icon-kit/settings`. Every other line icon stays `li()`.
-A row's name keeps its longest word whole and its value gives way, so they never lie over each other, from 320 px (3.303.2).
+A row's name keeps its longest word whole and its value gives way, so they never lie over each other, from 320 px (3.304.1).
 
 **Status marks are solid, things to tap are lines.** Passed: a green disc with a dark tick, the same mark as a right
 answer in a set and on Progress (the toothed seal was the one decorated mark). Locked: one solid lock, the same on a

@@ -800,6 +800,10 @@ const server = http.createServer((req, res) => {
           await geo('the DP editor, step ' + n);
           if (n === 2) await page.fill('#de-nm', 'Tuntun');
           if (n === 3) { const w = await page.locator('.de-wh').boundingBox(); await page.mouse.click(w.x + w.width / 2 + 96, w.y + 90); await page.waitForTimeout(900); if ((await dp()).en !== 'dancing') throw new Error('a tap on the next font did not turn the wheel to it'); }
+          if (n !== 4) { const q = await page.locator('.de-dp .dp-t').boundingBox(), o = (await dp()).ox; await page.mouse.move(q.x + q.width / 2, q.y + q.height / 2); await page.mouse.down(); await page.mouse.move(q.x + q.width / 2 + (n === 3 ? -24 : 24), q.y + q.height / 2, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(400);
+            const o2 = await dp(); if (o2.n !== n || !(Math.abs(o2.ox - o) > 1) || !(await page.locator('.de-pop').isVisible())) throw new Error('3.304.0 the name is not moved by touch on step ' + n + ': ' + JSON.stringify([o, o2])); 
+            for (const v of ['0', '1']) { await page.locator('.de-pop [data-act=de-cv][data-v="' + v + '"]').click(); await page.waitForTimeout(150); const c4 = await page.evaluate(() => [window.__iopetProf.dp().K.cv, document.querySelectorAll('.de-dp .dp-t textPath').length, document.querySelectorAll('.seg-btn.on').length]); if (c4.join() !== v + ',' + v + ',2') throw new Error('Curved and Straight with Size and Bold do not turn the name: ' + c4); }
+            await page.goBack(); await page.waitForTimeout(450); }
           if (n === 4) {
             const q = await page.locator('.de-dp .dp-t').boundingBox(), b = await page.locator('.de-box').boundingBox(); await page.mouse.move(q.x + q.width / 2, q.y + q.height / 2); await page.mouse.down(); await page.mouse.move(q.x + q.width / 2, q.y - 200, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(450);
             const q2 = await page.locator('.de-dp .dp-t').boundingBox(); if (!(q2.y < q.y) || q2.y < b.y + b.height * 0.55) throw new Error('the name did not follow the finger, or it went onto the face: ' + JSON.stringify([q, q2, b]));
@@ -807,6 +811,9 @@ const server = http.createServer((req, res) => {
             if ((await dp()).n !== 4 || (await page.locator('.de-pop').isVisible())) throw new Error("the phone's Back did not shut Size and Bold first");
           }
         }
+        const swipe = async d => { const b = await page.locator('.de-box').boundingBox(), y = b.y + b.height + 8; await page.mouse.move(195 - d / 2, y); await page.mouse.down(); await page.mouse.move(195 + d / 2, y, { steps: 8 }); if (Math.abs(d) < 50) await page.waitForTimeout(150); await page.mouse.up(); await page.waitForTimeout(500); return (await dp()).n; };   // 3.304.0
+        const sq = []; for (const d of [-200, 200, 200, 200, 200, 200, -200, -200, -40, -200, -200]) sq.push(await swipe(d));
+        if (sq.join() !== '5,4,3,2,1,1,2,3,3,4,5' || (await place()) !== at1) throw new Error('a swipe does not lead from step to step with the DP standing still: ' + sq);
         await put('#de-ht', 80); await page.waitForTimeout(100); await click('[data-act=de-col][data-v="1"]', 200); await click('[data-act=de-next]', 1000);
         const lk = await page.evaluate(() => window.__iopetProf.user().dps); if (!lk || lk.en !== 'dancing' || lk.sz !== 30 || lk.ht !== 80 || lk.col !== 1) throw new Error('Use it did not keep the look of the name: ' + JSON.stringify(lk));
         const u = await page.evaluate(() => { const u = window.__iopetProf.user(); return { s: window.__iopetProf.screen(), photo: u.photo.length }; });
@@ -1064,14 +1071,14 @@ const server = http.createServer((req, res) => {
     try {
       await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
       await enter(page, path3);
-      // 0. 3.296.0 (the owner) the menu's icons: one drawing kind, 40 px, ink, no shadow (3.303.2), no circle behind, no other colour
+      // 0. 3.296.0 (the owner) the menu's icons: one drawing kind, 40 px, ink, no shadow (3.304.1), no circle behind, no other colour
       await page.locator('[data-act=tab][data-tab=profile]').first().click(); await page.waitForTimeout(900);
       const mis = async () => page.evaluate(() => { const o = [], ink = getComputedStyle(document.body).getPropertyValue('--ink').trim(), t = document.createElement('i'); t.style.color = ink; document.body.appendChild(t);
         const want = getComputedStyle(t).color; t.remove();
         for (const e of document.querySelectorAll('.menu-item, .prof-gear')) { const m = e.querySelector('svg.mi'), n = e.textContent.trim().slice(0, 20) || 'the gear'; if (!m) { o.push(n + ': no menu icon'); continue; }
           if (Math.round(m.getBoundingClientRect().width) !== 40) o.push(n + ': not 40 px'); if (m.children.length !== 1) o.push(n + ': a shadow under it'); if (getComputedStyle(m.querySelector('.mi-f')).stroke !== want) o.push(n + ': not in ink');
           const b = e.querySelector('.menu-ico'); if (b && getComputedStyle(b).backgroundColor !== 'rgba(0, 0, 0, 0)') o.push(n + ': a circle behind'); }
-        // 3.303.2 a row's name and its value never lie over each other; the letter of a picture not set is big and in the middle
+        // 3.304.1 a row's name and its value never lie over each other; the letter of a picture not set is big and in the middle
         for (const e of document.querySelectorAll('.menu-item')) { const l = e.querySelector('.menu-lbl'), m = e.querySelector('.menu-meta'), r = document.createRange(); r.selectNodeContents(l); if (m && r.getBoundingClientRect().right > m.getBoundingClientRect().left) o.push(l.textContent + ': its value lies over it'); }
         const f = document.querySelector('.pf-face .prof-avatar:not(.prof-photo)'); if (f) { const c = getComputedStyle(f); if (parseFloat(c.fontSize) < 50 || Math.abs(parseFloat(c.lineHeight) - f.offsetHeight) > 1) o.push('the letter in the picture is small or not in the middle: ' + c.fontSize + ', ' + c.lineHeight); }
         return o; });
