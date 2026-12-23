@@ -800,6 +800,8 @@ const server = http.createServer((req, res) => {
           await geo('the DP editor, step ' + n);
           if (n === 2) await page.fill('#de-nm', 'Tuntun');
           if (n === 3) { const w = await page.locator('.de-wh').boundingBox(); await page.mouse.click(w.x + w.width / 2 + 96, w.y + 90); await page.waitForTimeout(900); if ((await dp()).en !== 'dancing') throw new Error('a tap on the next font did not turn the wheel to it'); }
+          if (n !== 4) { const q = await page.locator('.de-dp .dp-t').boundingBox(), o = (await dp()).ox; await page.mouse.move(q.x + q.width / 2, q.y + q.height / 2); await page.mouse.down(); await page.mouse.move(q.x + q.width / 2 + (n === 3 ? -24 : 24), q.y + q.height / 2, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(400);
+            const o2 = await dp(); if (o2.n !== n || !(Math.abs(o2.ox - o) > 1) || !(await page.locator('.de-pop').isVisible())) throw new Error('3.304.0 the name is not moved by touch on step ' + n + ': ' + JSON.stringify([o, o2])); await page.goBack(); await page.waitForTimeout(450); }
           if (n === 4) {
             const q = await page.locator('.de-dp .dp-t').boundingBox(), b = await page.locator('.de-box').boundingBox(); await page.mouse.move(q.x + q.width / 2, q.y + q.height / 2); await page.mouse.down(); await page.mouse.move(q.x + q.width / 2, q.y - 200, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(450);
             const q2 = await page.locator('.de-dp .dp-t').boundingBox(); if (!(q2.y < q.y) || q2.y < b.y + b.height * 0.55) throw new Error('the name did not follow the finger, or it went onto the face: ' + JSON.stringify([q, q2, b]));
@@ -807,7 +809,7 @@ const server = http.createServer((req, res) => {
             if ((await dp()).n !== 4 || (await page.locator('.de-pop').isVisible())) throw new Error("the phone's Back did not shut Size and Bold first");
           }
         }
-        const swipe = async d => { const b = await page.locator('.de-box').boundingBox(), y = b.y + b.height + 8; await page.mouse.move(195 - d / 2, y); await page.mouse.down(); await page.mouse.move(195 + d / 2, y, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(500); return (await dp()).n; };   // 3.304.0
+        const swipe = async d => { const b = await page.locator('.de-box').boundingBox(), y = b.y + b.height + 8; await page.mouse.move(195 - d / 2, y); await page.mouse.down(); await page.mouse.move(195 + d / 2, y, { steps: 8 }); if (Math.abs(d) < 50) await page.waitForTimeout(150); await page.mouse.up(); await page.waitForTimeout(500); return (await dp()).n; };   // 3.304.0
         const sq = []; for (const d of [-200, 200, 200, 200, 200, 200, -200, -200, -40, -200, -200]) sq.push(await swipe(d));
         if (sq.join() !== '5,4,3,2,1,1,2,3,3,4,5' || (await place()) !== at1) throw new Error('a swipe does not lead from step to step with the DP standing still: ' + sq);
         await put('#de-ht', 80); await page.waitForTimeout(100); await click('[data-act=de-col][data-v="1"]', 200); await click('[data-act=de-next]', 1000);
