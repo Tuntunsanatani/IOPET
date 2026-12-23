@@ -1064,12 +1064,12 @@ const server = http.createServer((req, res) => {
     try {
       await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
       await enter(page, path3);
-      // 0. 3.296.0 (the owner) the menu's icons: one drawing kind, 40 px, ink with a grey thickness, no circle behind, no other colour
+      // 0. 3.296.0 (the owner) the menu's icons: one drawing kind, 40 px, ink, no shadow (3.303.1), no circle behind, no other colour
       await page.locator('[data-act=tab][data-tab=profile]').first().click(); await page.waitForTimeout(900);
       const mis = async () => page.evaluate(() => { const o = [], ink = getComputedStyle(document.body).getPropertyValue('--ink').trim(), t = document.createElement('i'); t.style.color = ink; document.body.appendChild(t);
         const want = getComputedStyle(t).color; t.remove();
         for (const e of document.querySelectorAll('.menu-item, .prof-gear')) { const m = e.querySelector('svg.mi'), n = e.textContent.trim().slice(0, 20) || 'the gear'; if (!m) { o.push(n + ': no menu icon'); continue; }
-          if (Math.round(m.getBoundingClientRect().width) !== 40) o.push(n + ': not 40 px'); if (getComputedStyle(m.querySelector('.mi-f')).stroke !== want) o.push(n + ': not in ink');
+          if (Math.round(m.getBoundingClientRect().width) !== 40) o.push(n + ': not 40 px'); if (m.children.length !== 1) o.push(n + ': a shadow under it'); if (getComputedStyle(m.querySelector('.mi-f')).stroke !== want) o.push(n + ': not in ink');
           const b = e.querySelector('.menu-ico'); if (b && getComputedStyle(b).backgroundColor !== 'rgba(0, 0, 0, 0)') o.push(n + ': a circle behind'); }
         return o; });
       let mb = await mis(); await page.locator('.prof-gear').first().click(); await page.waitForTimeout(900); mb = mb.concat(await mis());
