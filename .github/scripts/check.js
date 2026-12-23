@@ -1041,6 +1041,35 @@ const server = http.createServer((req, res) => {
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
   }
+  /* 3.304.1 (the owner: "why does it go up and then come down?") in the installed app the opening takes the lamp over from the phone's start screen: its size, in its
+     place, and still until Chrome's picture of that screen has faded away (450 ms). The lamp's middle never moves up or down, it only gets smaller and goes to the
+     left, and no colour changes under that fade; by day the phone's top bar goes from the start screen's black to the grey meanwhile. The place is the page's middle, or
+     in Chrome 142 to 154 the whole screen's (splashGeom); on Android 11 and older, and with motion reduced, the lamp has its 44 px from the first */
+  for (const [scheme, w, chrome, y, first, os, red] of [['dark', 360, 150, 351.3, 144.8, 16, 0], ['light', 320, 150, 351.3, 144.8, 16, 0], ['light', 412, 159, 371.3, 144.8, 16, 0], ['dark', 360, 159, 371.3, 44.6, 11, 0], ['light', 360, 159, 371.3, 44.6, 16, 1]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 751 }, screen: { width: w, height: 792 }, serviceWorkers: 'block', colorScheme: scheme, reducedMotion: red ? 'reduce' : 'no-preference', userAgent: 'Mozilla/5.0 (Linux; Android ' + os + ') Chrome/' + chrome + ' Mobile' });
+    const page = await ctx.newPage(), label = 'the opening stands still: installed, ' + scheme + ', ' + w + ' px, Chrome ' + chrome + ', Android ' + os + (red ? ', motion reduced' : '');
+    try {
+      await page.addInitScript(() => { const m = window.matchMedia.bind(window); window.matchMedia = q => q === '(display-mode: standalone)' ? { matches: true, addListener() {}, addEventListener() {} } : m(q); window.__bar = [];
+        const st = window.setTimeout; window.setTimeout = (f, t, ...a) => st(f, t === 2500 || t === 1000 ? 1e7 : t, ...a);      // it stays up while it is measured, its motion held from the first frame
+        const hold = () => { window.__a = document.getAnimations(); if (document.querySelector('.sp-tile') && window.__a.length) window.__a.forEach(a => a.pause()); else requestAnimationFrame(hold); }; requestAnimationFrame(hold);
+        new MutationObserver(() => { const e = document.querySelector('meta[name="theme-color"]'), b = window.__bar; if (e && b[b.length - 1] !== e.content && !document.querySelector('.sp-out')) b.push(e.content); }).observe(document, { subtree: true, childList: true, attributes: true }); });
+      await page.goto(base + 'index.html'); await page.locator('.sp-app .sp-word').waitFor({ state: 'attached', timeout: 5000 }); await page.waitForTimeout(500);
+      const f = await page.evaluate(() => { const all = window.__a, o = [];
+        for (let t = 0; t <= 2400; t += 40) { all.forEach(a => { a.currentTime = t; });
+          const r = [...document.querySelectorAll('.sp-tile path')].map(e => e.getBoundingClientRect()), l = Math.min(...r.map(x => x.left)), g = Math.max(...r.map(x => x.right));
+          o.push({ t, w: g - l, x: (l + g) / 2, y: (Math.min(...r.map(x => x.top)) + Math.max(...r.map(x => x.bottom))) / 2, c: getComputedStyle(document.querySelector('.splash')).backgroundColor + getComputedStyle(document.querySelector('.sp-tile path')).fill }); }
+        return o; }), bar = await page.evaluate(() => window.__bar.join());
+      const at = JSON.stringify(f[0]) + ' ' + JSON.stringify(f[f.length - 1]);
+      if (Math.abs(f[0].w - first) > 1) throw new Error("it does not begin with the start screen's lamp: " + at);
+      if (f.some(o => Math.abs(o.y - y) > .3)) throw new Error('the lamp moves up or down, or stands elsewhere: ' + JSON.stringify(f.find(o => Math.abs(o.y - y) > .3)));
+      if (f.some(o => o.t < 450 && Math.abs(o.w - f[0].w) + Math.abs(o.x - f[0].x) > .1)) throw new Error("the lamp moves while the start screen's picture is still fading");
+      if (f.some((o, i) => i && (o.w > f[i - 1].w + .1 || o.x > f[i - 1].x + .1))) throw new Error('the lamp grows or goes back: ' + at);
+      if (f.some(o => o.c !== f[0].c) || Math.abs(f[f.length - 1].w - 44.6) > .5) throw new Error('a colour changes, or the lamp does not end at 44 px: ' + at);
+      if (bar !== (scheme === 'dark' ? '#000000' : '#000000,#D9D9D9')) throw new Error("the phone's top bar: " + bar);
+      ok(label);
+    } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
+    await ctx.close();
+  }
   /* 3.301.0 (the owner) the opening leaves by one calm fade: no colour but its ground's and the page's (the installed app's black first frame came again
      by day), and what matters on the first page comes before the rest */
   for (const [scheme, app, red] of [['dark', 1, 0], ['light', 1, 0], ['light', 0, 0], ['light', 1, 1]]) {
