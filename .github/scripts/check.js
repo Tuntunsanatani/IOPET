@@ -807,6 +807,9 @@ const server = http.createServer((req, res) => {
             if ((await dp()).n !== 4 || (await page.locator('.de-pop').isVisible())) throw new Error("the phone's Back did not shut Size and Bold first");
           }
         }
+        const swipe = async d => { const b = await page.locator('.de-box').boundingBox(), y = b.y + b.height + 8; await page.mouse.move(195 - d / 2, y); await page.mouse.down(); await page.mouse.move(195 + d / 2, y, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(500); return (await dp()).n; };   // 3.304.0
+        const sq = []; for (const d of [-200, 200, 200, 200, 200, 200, -200, -200, -40, -200, -200]) sq.push(await swipe(d));
+        if (sq.join() !== '5,4,3,2,1,1,2,3,3,4,5' || (await place()) !== at1) throw new Error('a swipe does not lead from step to step with the DP standing still: ' + sq);
         await put('#de-ht', 80); await page.waitForTimeout(100); await click('[data-act=de-col][data-v="1"]', 200); await click('[data-act=de-next]', 1000);
         const lk = await page.evaluate(() => window.__iopetProf.user().dps); if (!lk || lk.en !== 'dancing' || lk.sz !== 30 || lk.ht !== 80 || lk.col !== 1) throw new Error('Use it did not keep the look of the name: ' + JSON.stringify(lk));
         const u = await page.evaluate(() => { const u = window.__iopetProf.user(); return { s: window.__iopetProf.screen(), photo: u.photo.length }; });
