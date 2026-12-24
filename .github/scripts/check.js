@@ -552,6 +552,18 @@ try {
         for (const line of ['data-act="go" data-to="achievements"', "ACH.forEach(function (a) {\n    var earned = !!u.ach[a.id]"]) if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: "the marks on the open cover are glass: Back, Edit profile and Settings (row 47; measured in \"every course alike\")", since: '3.310.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["--cv-gl:rgba(40,40,40,.68);--cv-gl-on:rgba(54,54,54,.76);", "--cv-gl:rgba(255,255,255,.52);--cv-gl-on:rgba(255,255,255,.76);", ".pf .icon-btn.pf-bk,.pf .icon-btn.prof-gear,.pf-me{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}}", ".pf .icon-btn.pf-bk:active,.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--cv-gl-on)}"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: "the open cover's Back: one tap is enough, it grows, its arrow flies off as the sheet comes (row 48; measured in \"every course alike\")", since: '3.310.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        for (const line of [".pf-bk.sw{transform:scale(1.15)}", ".pf-bk.fly{animation:pf-fly calc(.44 * var(--t-rp-tap)) linear both}.pf-bk.fly .li{animation:pf-fly-a calc(.44 * var(--t-rp-tap)) var(--ease-q-out) both}", "@keyframes pf-fly{0%,45%{opacity:1}100%{opacity:0}}", "@keyframes pf-fly-a{to{transform:translate3d(-40px,0,0)}}", "if (el && el.classList.contains('pf-bk')) PF.fly(); PF.shut(); };", "var TAP1_SEL = NAV_SEL + ', .pf-bk, .prof-gear, .pf-me'", "if (el) swEnd = 0;"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
