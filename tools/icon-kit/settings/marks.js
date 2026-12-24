@@ -1,11 +1,15 @@
-/* THE TWO MARKS OF STRAIGHT EDGES (3.311.0, the owner's own drawings, 24 Dec 2026): solid and sharp as Settings' hexagon, no curve and no round corner.
+/* THE MARKS OF STRAIGHT EDGES (3.311.0, the owner's own drawings, 24 Dec 2026): solid and sharp as Settings' hexagon, no curve and no round corner.
    The numbers in index.html (SHARP, and the bar's Topics tab) come from here: `node tools/icon-kit/settings/marks.js` prints them, .github/scripts/check.js
    compares them with the app. To change a mark, change it here first. y goes down; angles in degrees.
    THE COURSE, which is also Topics: two cards of one size, fanned as in the hand. A card is a square whose upper left corner is cut at the hexagon's 60:
    a third of the side down its left edge. The back one, grey, is the front one turned 30 about its lower left corner, so its cut stands upright;
    it stops short of the front one, and the ground shows between them in an even line (the owner's pick): 1 px in a row, 2 in the bar, whole pixels on every screen.
    THE PENCIL, Edit: at 45, a sharp point of 60, one cut line, a square end with both its corners cut. In parts of its own width (measured on the owner's
-   picture): the body 1.546, the cut line .19, the end .685; a corner's cut is .25. */
+   picture): the body 1.546, the cut line .19, the end .685; a corner's cut is .25.
+   THE FLAG, report a question (3.314.0): an outline 2 px thick, 12 x 16, every corner sharp, the cloth's notch cut at 60; its middle is the middle of its box.
+   THE REPLAY of a Training (3.314.0): round, as it rolls; its ring's middle is the button's, so it never wobbles. As large as the owner's own of 3.244.0; its line is
+   the X's and the Back's (2.5 px at the 20 px it is drawn), as heavy to the eye as the "?" that stands in its place elsewhere; the arc goes on under the head, so no
+   seam shows between them. */
 var R = Math.PI / 180;
 function path(p) {                                       /* level and upright edges are written H and V: they lie on whole pixels */
   var n = function (v) { return String(+v.toFixed(4)); }, d = 'M' + n(p[0][0]) + ' ' + n(p[0][1]), i, a, b;
@@ -24,8 +28,21 @@ function pen(x, y, size) {                               /* x, y: its point; siz
   return path([at(0, 0), at(tip, -.5), at(body, -.5), at(body, .5), at(tip, .5)]) +
     path([at(end, -.5), at(L - cut, -.5), at(L, cut - .5), at(L, .5 - cut), at(L - cut, .5), at(end, .5)]);
 }
+function flag(x, y, w, h, cloth, s) {                    /* x, y: its upper left corner; s: how thick its line is */
+  var t = Math.tan(30 * R), c = Math.cos(30 * R), mid = y + cloth / 2, notch = x + w - cloth / 2 * t, top = y + s, low = y + cloth - s;
+  var r = notch - s / c;                                   /* the notch seen from inside: the same line, s further in */
+  var ir = r + (mid - top) * t;
+  return path([[x, y + h], [x, y], [x + w, y], [notch, mid], [x + w, y + cloth], [x + s, y + cloth], [x + s, y + h]]) +
+    path([[x + s, top], [x + s, low], [ir, low], [r, mid], [ir, top]]);
+}
+function replay(r, s, from, to, len, wide) {             /* about 12,12 in a 24 box; from, to: where the arc begins and the head stands; the arc runs 8 degrees under the head */
+  function at(a, q) { return [12 + q * Math.cos(a * R), 12 + q * Math.sin(a * R)]; }
+  function n(q) { return q.map(function (v) { return +v.toFixed(3); }).join(' '); }
+  var e = at(to, r), tip = [e[0] + Math.sin(to * R) * len, e[1] - Math.cos(to * R) * len];
+  return { line: s, arc: 'M' + n(at(from, r)) + 'A' + r + ' ' + r + ' 0 1 0 ' + n(at(to - 8, r)), head: 'M' + n(tip) + 'L' + n(at(to, r + wide / 2)) + 'L' + n(at(to, r - wide / 2)) + 'Z' };
+}
 /* row: a 22 box, one unit is one pixel of a menu row. bar: the bottom bar's 35 px box. Neither is set by the middle of its outline: the back card is faint, so the
    middle of the outline lies a little to one side of the box's middle and the middle of what the eye weighs as much to the other (0.7 and 1.1 px in a row) */
-var M = { row: cards(6, 19, 13, 1), bar: cards(10, 31, 21, 2), pen: pen(2, 20, 18) };
+var M = { row: cards(6, 19, 13, 1), bar: cards(10, 31, 21, 2), pen: pen(2, 20, 18), flag: flag(5, 3, 12, 16, 10, 2), replay: replay(6.4, 3, 140, -118, 5, 7.4) };
 if (typeof module !== 'undefined') module.exports = M;
 if (typeof require !== 'undefined' && require.main === module) console.log(M);
