@@ -70,7 +70,7 @@
   --fs-end:56px;--orb-a:#FFFFFF;--orb-b:#F4F4F4;--orb-c:#E6E6E6;--fs-doc:36px;--fs-cap:12px;--fs-xs:13px;--fs-sm:14px;--fs-md:15px;--fs-lg:17px;--fs-xl:20px;--fs-2xl:24px;--fs-3xl:28px;--fs-in:16px;   /* --fs-in: what is typed */
   /* 3.33.1 THE WORDS ON AN ACTION BUTTON (the owner; DESIGN.md §0, FINAL register): one weight lighter than they were (they drew
      in the 800 face) and a little space between the letters, so a word on a button is read at a glance. Every action button. */
-  --fw-btn:700;--ls-btn:.03em;--btn-ink:88%;   /* 3.295.7 (the owner, 22 Dec 2026, Brilliant's Continue measured on his phone: the same size and place, its words heavier) a button's words 700 (Figtree's own 700); was 600, FINAL 3.33.1 */   /* 3.33.3 the owner's pick: a button's words at 88 % of their colour (§0) */
+  --fw-btn:600;--ls-btn:.01em;--btn-ink:88%;   /* 3.310.0 (the owner's pick no. 4, 24 Dec 2026, beside Brilliant's Keep learning) a button's words 600 and .01em; were 700 and .03em */   /* 3.33.3 the owner's pick: a flat button's words at 88 % of their colour; 3.310.0 whole on a button that stands on an edge (§0 3) */
   /* 3.44.0 TYPE v2 (the owner chose T3, 20 Nov 2026; DESIGN.md §3): one letter-spacing for each size, the smaller the text the
      more room between its letters (measured against Brilliant's text and Material's type scale). Every rule that sets a size
      sets its spacing with it; not the words on buttons (--ls-btn, FINAL 1) and not the practice pages. CAPS labels: --ls-cap. */
@@ -98,7 +98,7 @@
   --bg:#1C1C1C;--bg-deep:#1C1C1C;--surface:#1C1C1C;--surface-2:#303030;--surface-3:#3A3A3A;
   --done-bg:#261E15;--path-on:#261E15;--new-ink:#FFFFFF;--path-done:#261E15;--veil:rgba(28,28,28,.5);--fld-note:#4A4A4A;--veil-c:28,28,28;--done-line:#FF8D23;--lip:6px;
   --win:#2DCC5A;--miss-sheet:#2E2E2E;--off:#222222;   /* 3.32.0 a right answer, as vivid as Brilliant's (measured: sheet #00350D, button #22B14C); a miss is neutral; not ready lies faint */
-  --right:#2FEB64;--right-opt:var(--right);--right-opt-ink:var(--right);--right-lip:#1C9E42;--right-sheet:#0E4520;--right-opt-bg:#0A2914;--right-ink:#6CF294;--on-right:#FFFFFF;   /* 3.42.0 a right answer: Brilliant's green one step brighter (the owner, back from the leaf of 3.41.0, which looked dull on the phone). Same hue (137°) and saturation as 3.40's #2DCC5A, more light: brighter colours are felt as more pleasant, saturated ones as more exciting (Valdez & Mehrabian 1994), so it keeps both. White words (1.6:1 dark, 1.8:1 light, the owner's choice); the ✓ white on the deeper green (FINAL 7). --win stays for the set's dots (FINAL 4) */
+  --right:#2FEB64;--right-opt:var(--right);--right-opt-ink:var(--right);--right-lip:#25B84E;--right-sheet:#0E4520;--right-opt-bg:#0A2914;--right-ink:#6CF294;--on-right:#FFFFFF;   /* 3.42.0 a right answer: Brilliant's green one step brighter (the owner, back from the leaf of 3.41.0, which looked dull on the phone). Same hue (137°) and saturation as 3.40's #2DCC5A, more light: brighter colours are felt as more pleasant, saturated ones as more exciting (Valdez & Mehrabian 1994), so it keeps both. White words (1.6:1 dark, 1.8:1 light, the owner's choice); the ✓ white on the deeper green (FINAL 7). --win stays for the set's dots (FINAL 4) */
   --edge:#363636;--bw-edge:2px;--edge-in:inset 0 0 0 .34px var(--edge);   /* 3.30.0 Brilliant's rule, measured on the owner's phone: the panel IS the ground and its border
      shows it (#2C2C2C on #141414; #E5E5E5 on white), 7 px at 3x = 2.33 px. A browser floors a border to whole px, so the border is
      2 px and --edge-in, the same colour inside it, adds the last .34 px (7 px exactly at 3x) */
@@ -110,7 +110,7 @@
   --mark-off:#707070;               /* a mark that is not text and is off: chart bars of other days, the off switch, an empty ring (3.4:1) */
   --cream:var(--ink);--cream60:var(--ink2);--cream40:var(--ink3);--border:var(--line);
   --primary:#FF8D23;--primary-2:#FFAA5C;--primary-soft:#303030;--primary-ink:#FFAA5C;   /* 8.1:1; its text tone 9.4:1. A chosen thing: orange ring + ink on a neutral fill */
-  --cta:#FF8D23;--on-cta:#141414;--on-mark:#141414;                    /* the button to press: dark letters on the flame, 9:1 */
+  --cta:#FF8D23;--on-cta:#000000;--on-mark:#141414;                    /* the button to press: black letters on the flame, 9:1 */
   --gold:#FFD84D;--gold-ink:#FFD84D;--gold-fill:#FFD84D;--gold-soft:#2E2A16;
   --wrong:#FF453A;--wrong-soft:#2C1A1A;--wrong-ink:#FF6961;--on-wrong:#141414;   /* 3.13.0 the wrong-answer panel: burgundy (white text 14.8:1) */
   /* 3.20.0 SIGN-IN, both looks (DESIGN.md §2b): the colours that were written into its rules are tokens now.
@@ -125,15 +125,15 @@
   --flame:var(--gold);--flame-soft:var(--gold-soft);--flame-ink:var(--gold);--warn:var(--ink2);
   --good:#2FD39A;--good-soft:#16302A;--good-ink:#2FD39A;--good-lip:#1F8C66;
   --knob:#FFFFFF;--knob-shadow:0 2px 4px rgba(0,0,0,.3);--on-toast:#FFFFFF;--toast-line:rgba(255,255,255,.12);--toast-star:#FFD84D;   /* 3.23.1 a switch's knob and a message look the same in both looks */
-  --neutral:#E6E6E6;--on-neutral:#141414;--neutral-lip:#8F8F8F;   /* 3.22.0 the button after a wrong answer and on a reward: light grey on dark, near-black on light (they were written into the rules) */
+  --neutral:#E5E5E5;--on-neutral:#000000;--neutral-lip:#B3B3B3;   /* 3.310.0 (the owner's pick no. 4) as Brilliant's Keep learning, measured: a flat face, black words, an edge one soft step darker (1.7 : 1; it was 2.6 : 1) */   /* 3.22.0 the button after a wrong answer and on a reward: light grey on dark, near-black on light (they were written into the rules) */
   --haze:rgba(0,0,0,0);--haze-2:rgba(0,0,0,0);--hero-1:var(--surface);--hero-2:var(--surface);--hero-3:var(--surface);
   --chart:#303030;--track:rgba(255,255,255,.10);--glow:rgba(255,255,255,.06);
   --t-violet:#303030;--t-blue:#303030;--t-teal:#303030;--t-green:#303030;--t-pink:#303030;--t-yellow:#303030;--t-orange:#303030;   /* every icon sits on one neutral plate */
   --shadow-1:none;--shadow-2:none;   /* a card is lifted by its lighter grey: a shadow only darkens the page round it */
-  --shadow-cta:0 4px 0 #A3520A;     /* the button stands on its own darker edge, like the drawings and the chapter panels; a press sinks it */
+  --shadow-cta:0 4px 0 #CC6A0C;     /* 3.310.0 the light look's edge, 1.6 : 1 (was #A3520A, 2.4 : 1): every edge one soft step under its face */   /* the button stands on its own darker edge, like the drawings and the chapter panels; a press sinks it */
   --shadow-nav:0 14px 34px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.3);
   --shadow-sheet:0 -10px 40px rgba(0,0,0,.5);
-  --purple:var(--primary);--purple-dark:#A3520A;--brand:var(--primary);--brand-lip:transparent;--brand-ink:#141414;
+  --purple:var(--primary);--purple-dark:#CC6A0C;--brand:var(--primary);--brand-lip:transparent;--brand-ink:#141414;
   --go:var(--cta);--go-ink:var(--on-cta);--go-lip:transparent;
   --green:var(--good);--amber:var(--ink2);--red:var(--wrong-ink);--blue:#8CC4FF;--orange:var(--primary);
   --ok-bg:var(--good-soft);--ok-line:#1F5A47;--ok-ink:var(--good-ink);--ok-lip:transparent;
@@ -149,7 +149,7 @@
   --glow-a:rgba(255,159,10,.20);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.12);   /* only the celebration glows (--glow-a) */
   --bar:#1C1C1C;                    /* the phone's top bar (BAR in app.js, the same value) = the page colour */
   --ic-p:#FFF8E7;--ic-ps:#CFC8B6;--ic-pes:#A39C8C;--ic-pef:#E6DFCC;--ic-pedge:transparent;   /* the drawings' paper: the cream of the diya's bowl */
-  --r-sm:12px;--word-shadow:0 1px 2px rgba(0,0,0,.2);--bar-shade:0 6px 10px -4px var(--shadow);--opt-shade:inset 0 1px 2px var(--bw-opt) rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.2);--btn-light:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,0) 50%);--r-md:18px;--r-lg:24px;--r-xl:32px;--r-pill:999px;--r-btn:16px;
+  --r-sm:12px;--word-shadow:0 1px 2px rgba(0,0,0,.2);--word-halo:0 0 4px rgba(0,0,0,.25);--bar-shade:0 6px 10px -4px var(--shadow);--opt-shade:inset 0 1px 2px var(--bw-opt) rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.2);--r-md:18px;--r-lg:24px;--r-xl:32px;--r-pill:999px;--r-btn:16px;
   --key-drop:drop-shadow(0 1.15px 2.3px rgba(0,0,0,.26));   /* 3.285.0 (the owner, 20 Dec 2026) a control (a key, a tool's button) keeps the dark shadow in both looks; the grey one below is for figures */
   --tr-drop:drop-shadow(0 1px 3px rgba(92,92,92,.9));   /* 3.209.0 Training: a piece touched and a figure done; 3.285.0 (the owner, 20 Dec 2026: "on dark a shadow is grey, charcoal, so it is seen") on dark the charcoal of --ink-deco, as on light the black */
   /* 3.49.0 the NMMS card (the owner): light mint in both looks; the name in the dark of the boy's bag; WIN in green; the
@@ -205,7 +205,7 @@
   --kp-pad:#EDEDED;--kp-key:#FFFFFF;--kp-lip:#CFCFCF;--kp-key2:#DCDCDC;--kp-key2-lip:#BDBDBD;--kp-blue:#141414;--kp-bkey:#2E2E2E;--kp-bkey-lip:#0A0A0A;--kp-line:rgba(255,255,255,.7);--kp-on:#FFFFFF;
   --mark-off:#858585;
   --primary:#FF8D23;--primary-2:#FF8D23;--primary-soft:#F7F7F7;--primary-ink:#A3520A;
-  --cta:#FF8D23;--on-cta:#141414;--on-mark:#141414;
+  --cta:#FF8D23;--on-cta:#000000;--on-mark:#141414;
   --gold:#8A5A00;--gold-ink:#8A5A00;--gold-fill:#FFC400;--gold-soft:#FFF6D6;
   --wrong:#D92D20;--wrong-soft:#FDECEA;--wrong-ink:#B42318;--on-wrong:#FFFFFF;--skel-hi:rgba(255,255,255,.8);   /* 3.13.0 the wrong-answer panel: a soft pink (ink 16:1) */
   --g-line:var(--outline);--scrim-soft:rgba(20,20,20,.40);--logo-flame:#F29A0B;--outline-on:#5E5E5E;--ctl-on:#FFFFFF;
@@ -217,7 +217,7 @@
   --shadow-cta:0 4px 0 #CC6A0C;
   --shadow-nav:0 14px 34px rgba(20,20,20,.13),0 2px 6px rgba(20,20,20,.05);
   --shadow-sheet:0 -10px 40px rgba(20,20,20,.10);
-  --purple-dark:#A35200;
+  --purple-dark:#CC6A0C;
   --green:var(--good-ink);--red:var(--wrong-ink);--blue:#1F58CC;--orange:var(--primary-ink);
   --ok-line:#B4E6D3;--bad-line:#F5C2BD;--warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);--info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);--pur-line:var(--line-2);
   --nav:#FFFFFF;--nav-0:rgba(255,255,255,0);--flash:#141414;--flash-glow:rgba(20,20,20,.16);--lock:#141414;--lock-hi:#FF8D23;--navsel:#E3E3E3;--pn:var(--surface);--bar-track:var(--fill-2);--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;--pn-en:#B1B1B1;--press-hi:rgba(0,0,0,0);--press-lo:rgba(0,0,0,.025);--pn-on-line:#F5D3A3;
@@ -342,7 +342,7 @@ sub,sup{font-size:.72em;line-height:0}
    53.5, 56 and 58 px. The one to press is orange on its 4 px edge and sinks onto it. The second button of a page is a
    line on what it stands on (.btn-sec, .btn-line: --outline; it was a filled white button with a shadow in some places
    and a fainter line in others) and gets 2 % smaller under the finger, like every flat control. */
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--h-btn);padding:8px 24px;border-radius:var(--r-pill);font-size:var(--fs-lg);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);line-height:1.3;text-align:center;transition:transform var(--t-press) var(--ease-swift),box-shadow var(--t-press) var(--ease-swift);margin-bottom:4px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--h-btn);padding:8px 24px;border-radius:var(--r-pill);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);line-height:1.3;text-align:center;transition:transform var(--t-press) var(--ease-swift),box-shadow var(--t-press) var(--ease-swift);margin-bottom:4px}
 .btn:not([disabled]):not(.q-skip),.au-go:not(.off),.sign-out{-webkit-text-fill-color:color-mix(in srgb,currentColor var(--btn-ink),transparent)}   /* 3.33.3 the words of every action button at 88 % of their colour (the owner's pick, §0); a browser without color-mix keeps them whole. Skip has its own 75 %; a button that cannot be pressed keeps the not-ready look */
 .btn:active,.btn.prs{transform:scale(.98)}
 .btn:not([disabled]):active,.btn.prs{transition-duration:var(--t-press-dn)}   /* 3.250.0 (the owner, 14 Dec 2026): every tap, light or firm, presses the button fully (it is down in 90 ms, quick from the start) and works at once; 3.248.0's rule that a light tap does nothing is gone (a tired or gentle finger is a real press) */
@@ -500,7 +500,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 /* 3.20.0 the ways to sign in are one column: each mark sits in the same 24 px box and each line of words starts at the
    same place (the words' box is as wide as the longest of them: its other label is in it, unseen), so the Google "G" and
    the envelope stand exactly under each other. The block of mark and words is in the middle of the button. */
-.au-g,.au-e{gap:var(--sp-icon);font-weight:600;border:var(--bw-ctl) solid}
+.au-g,.au-e{gap:var(--sp-icon);font-weight:var(--fw-btn);border:var(--bw-ctl) solid}
 .au-g{background:var(--g-bg);color:var(--g-ink);border-color:var(--g-line);box-shadow:none}
 .au-e{background:var(--g-bg);color:var(--g-ink);border-color:var(--g-line);box-shadow:none}   /* 3.47.0 (the owner): the email way dressed like the Google one, its envelope beside the words */   /* (the same look as .btn-line, the second button of a page) */
 .au-ic{flex:none;width:var(--ic);height:var(--ic);display:grid;place-items:center}
@@ -608,7 +608,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .au-fgt{display:flex;justify-content:flex-end}
 .au-fgt button{position:relative;font-size:var(--fs-md);font-weight:600;color:var(--ink2);min-height:40px;padding:0 4px;letter-spacing:var(--ls-md)}
 .au-fgt button:after,.au-alt button:after{content:'';position:absolute;top:-4px;right:0;bottom:-4px;left:0}   /* 40 px drawn, 48 px to touch */
-.au-go{margin-top:var(--sp-rel);min-height:var(--h-btn);font-size:var(--fs-lg);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);border-radius:var(--r-pill);transition:background-color var(--t-state) var(--ease-swift),color var(--t-state) var(--ease-swift),box-shadow var(--t-state) var(--ease-swift),transform var(--t-press) var(--ease-swift)}
+.au-go{margin-top:var(--sp-rel);min-height:var(--h-btn);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);border-radius:var(--r-pill);transition:background-color var(--t-state) var(--ease-swift),color var(--t-state) var(--ease-swift),box-shadow var(--t-state) var(--ease-swift),transform var(--t-press) var(--ease-swift)}
 .au-go.off{background:var(--off);color:var(--ink-off);box-shadow:none}   /* 3.24.0 not ready: the one not-ready look (see .btn-primary[disabled]); the outline it wore (3.19.0) was the second button's look */
 .au-go.on{background:var(--cta);color:var(--on-cta);box-shadow:var(--shadow-cta);animation:au-ready var(--t-pop) var(--ease-swift)}
 .au-go.on:active{transform:translateY(4px);box-shadow:0 0 0 var(--purple-dark)}
@@ -640,7 +640,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .au-body>.btn+.btn{margin-top:12px}                 /* 8 px seen: the orange button's edge takes 4 */
 .au-body>.btn+.au-ghost{margin-top:var(--sp-rel)}
 /* "You're all set": the sign-in page's own shape, the tick where the brand is, the button where its buttons are */
-.success-circle{width:88px;height:88px;border-radius:50%;background:var(--good);color:var(--on-cta);display:flex;align-items:center;justify-content:center}   /* 3.10.0 the tick is dark: white on green was 2.3:1 */
+.success-circle{width:88px;height:88px;border-radius:50%;background:var(--good);color:var(--on-mark);display:flex;align-items:center;justify-content:center}   /* 3.10.0 the tick is dark: white on green was 2.3:1 */
 .au-hero .au-title{margin-top:var(--sp-sec);text-align:center}
 .au-hero .au-note{margin-top:8px;text-align:center}
 @media (max-height:640px){.au-mark{display:none}}   /* a short phone: the mark gives its room to the words and the buttons */
@@ -856,7 +856,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .paper-res .btn-sec{display:flex;align-items:center;justify-content:center}
 .paper-res .btn-sec .li,.sh-btn .li{margin-right:8px}
 .share-card{display:flex;align-items:center}
-.sh-btn{flex:none;width:auto;min-height:var(--tap);padding:8px 16px;margin:0 0 0 12px;font-size:var(--fs-md)}
+.sh-btn{flex:none;width:auto;min-height:var(--tap);padding:8px 16px;margin:0 0 0 12px}
 
 /* ── SET COMPLETE / REVIEW ── */
 .summary>*+*{margin-top:20px}
@@ -1133,7 +1133,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .li.li-go{display:block;width:20px;height:20px;color:var(--edge)}.co-row .li-go{color:var(--line-2)}   /* 3.308.0 (the owner) a row's ›: as large as the Back's head, in the 20 px place it had, so no word moves (rowGo); as faint as its own panel's border */
 .menu-item.wrap .menu-meta{white-space:normal;text-align:right;line-height:1.35}
 .menu-item.danger .menu-lbl{color:var(--wrong-ink)}
-.sign-out{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--h-btn);padding:8px 16px;background:transparent;border:var(--bw-ctl) solid var(--outline);border-radius:var(--r-pill);font-size:var(--fs-lg);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);color:var(--ink2);margin-top:24px !important;transition:transform var(--t-press) var(--ease-swift)}
+.sign-out{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--h-btn);padding:8px 16px;background:transparent;border:var(--bw-ctl) solid var(--outline);border-radius:var(--r-pill);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);color:var(--ink2);margin-top:24px !important;transition:transform var(--t-press) var(--ease-swift)}
 .sign-out .mi{margin-right:8px}
 .sign-out:active{transform:scale(.98)}
 .sub-header{display:flex;align-items:center}
@@ -1835,10 +1835,11 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 /* 3.172.0 (the owner, 9 Dec 2026, Brilliant's Continue beside ours): the words on every quiz button with a lip (Continue, Check, See results, Back, Submit) are 16 px (were 17; the .03em spacing is FINAL and stays), with a soft shadow under them so they stand off the colour */
 .qz .qr-go,.qz .btn-check,.qz .btn-neutral{font-size:var(--fs-in)}   /* 3.310.0 (the owner, 24 Dec 2026) no shadow under the words of any button */
 .qz .qr-go.qr-try{text-shadow:none}
-/* 3.173.0 (the owner, 9 Dec 2026): every button in the app reads as the quiz's Continue (3.172.0, FINAL): 16 px words, and the soft word shadow where the words are light on a lipped button (orange keeps its dark words clean, a shadow under dark words only blurs them); and the light falls from above: each lipped button is a little darker at its top edge, fading out by its middle. A button that cannot be pressed keeps neither */
-.btn,.au-go{font-size:var(--fs-in)}
+/* 3.173.0 (the owner, 9 Dec 2026): every button in the app reads as the quiz's Continue (3.172.0, FINAL): 16 px words. Its light from above and its word shadow are gone since 3.310.0 (below) */
+.btn,.au-go,.sign-out{font-size:var(--fs-in)}   /* 3.310.0 (the owner, 24 Dec 2026) the one place that says how large a button's word is: 16 px on every button, whatever the word's length; one that does not fit takes a second line and the button grows (DESIGN.md §5). Sign out was 17, Open WhatsApp 13 */
 .btn.btn,.au-go.au-go{text-shadow:none}
-.btn.btn.btn-primary,.btn.btn.btn-neutral,.btn.btn.qr-go.ok,.btn.btn.qr-go.plain,.au-go.au-go.on,.pack-hero-price.pack-hero-price,.qz .q-dock .btn.btn-check:not([disabled]){background-image:var(--btn-light)}
+.btn-primary,.btn-neutral,.qr-go.ok,.qr-go.plain,.tr-check,.au-go,.sh-b.on,.trm-skip{--btn-ink:100%}   /* 3.310.0 (the owner's pick no. 4) every button on an edge: one flat colour, its word whole, black on a light face, white on a dark or a green one; the light from above (3.173.0) is gone. Training's Skip has its own 75 % (it was dimmed twice, to 66 %) */
+.btn.btn.qr-go.ok{text-shadow:var(--word-halo)}   /* 3.310.0 (the owner) only here: white on our bright green is 1.6 : 1, so a little shade, as Brilliant's on its green and blue (fitted to the owner's zoom: even on all sides, nothing falls down) */
 .qz .q-dock .q-ghost .btn.btn.btn,.btn.btn.btn.btn[disabled]{background-image:none;text-shadow:none}   /* 3.283.1 (the owner, 18 Dec 2026) the light from above only on a button that can be pressed: a grey (silent) Check, waiting or stepped back, is flat; 3.284.1 (the owner) its word has no shadow either
 .qz .btn-check[disabled],.btn.btn.btn[disabled],.btn.btn.btn[aria-disabled="true"],.au-go.au-go:not(.on){text-shadow:none;background-image:none}
 /* 3.174.0 (the owner, 9 Dec 2026, Brilliant's panels beside ours, measured): depth by shades of one colour. In the dark the page stays #141414 while the panels, the subjects' bar and the bottom bar stand a step lighter (#1C1C1C) with #333 edges; a done or chosen panel, the chosen subject and the head's glow share the colour's deepest shade (#2A1A02); in the light a clear tint (#FEF6EB); Skip keeps its plain white (no light from above) */
@@ -2005,7 +2006,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pay-step{display:flex;font-size:var(--fs-xs);line-height:1.5;letter-spacing:var(--ls-xs)}
 .pay-n{flex:none;margin-right:8px;width:24px;height:24px;border-radius:50%;background:var(--pur-bg);color:var(--primary-ink);font-size:var(--fs-xs);font-weight:900;display:flex;align-items:center;justify-content:center;letter-spacing:var(--ls-xs)}
 .pay-row{display:flex;flex-wrap:wrap;margin:8px -4px 0}
-.pay-btn{width:auto;flex:1 1 130px;min-height:var(--tap);margin:4px;padding:8px 12px;font-size:var(--fs-xs);text-decoration:none}
+.pay-btn{width:auto;flex:1 1 130px;min-height:var(--tap);margin:4px;padding:8px 12px;text-decoration:none}
 .code-form>*+*{margin-top:12px}
 .code-form input{letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
 .sel{-webkit-user-select:all;user-select:all}
@@ -10198,7 +10199,7 @@ function lnCard(k, go, act) {
   var it = S.items[k];
   return '<div class="page bg-practice practice qz ln"><div class="q-header"><button class="icon-btn" data-act="quit" aria-label="Quit session">' + li('close') + '</button>' + qDots(false, k) + '<span class="q-hd-sp" aria-hidden="true"></span></div>' +
     '<div class="q-body"><div class="ln-fig" aria-hidden="true">' + it.card.fig + '</div><div class="q-text ln-t" lang="hi" role="heading" aria-level="2">' + esc(it.card.t) + '</div><div class="q-text ln-b" lang="hi">' + it.card.b + '</div></div>' +
-    '<div class="q-dock"><button type="button" class="btn btn-primary ln-go" data-act="' + act + '">' + go + '</button></div></div>';
+    '<div class="q-dock"><button type="button" class="btn btn-neutral ln-go" data-act="' + act + '">' + go + '</button></div></div>';   // 3.310.0 (the owner) every Continue alike; it was orange
 }
 /* the open step's name for "Back to …": a card is not a question, and only the questions are counted (3.213.0) */
 function qBackTo() {
@@ -10386,7 +10387,7 @@ function trMount(root, ch, p) {
     var hero = h('div', 'tr-end'), m = h('div', 'tr-medal', li('check', 48)), k;
     if (!calm) for (k = 0; k < 12; k++) { var sp = h('i', 'tr-spark'); sp.style.cssText = '--a:' + (k * 30) + 'deg;--sc:' + TR_COL[k % 4]; m.appendChild(sp); }
     hero.appendChild(m); $stage.appendChild(hero);
-    $dock.appendChild(button('btn-primary', 'Continue', function () { appBack(); }));
+    $dock.appendChild(button('btn-neutral', 'Continue', function () { appBack(); }));   // 3.310.0 (the owner) every Continue alike; it was orange
     sense('milestone');
   }
   /* a figure drawn as the exam draws it: thin lines between the cells, the outline heavier */

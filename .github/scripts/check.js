@@ -85,10 +85,10 @@ try {
     return (r - l) / w;
   };
   const FINAL = [
-    { what: 'action buttons: the words 700, as heavy as Brilliant\'s Continue (3.295.7; 600 from 3.33.1), with a little space between the letters (.03em)', since: '3.33.1, 700 in 3.295.7', status: 'FINAL, the owner, 18 Nov 2026; 700 changed at the owner\'s request, 22 Dec 2026',
+    { what: 'action buttons: the words 600, .01em between the letters, 16 px whatever the word\'s length (3.310.0, the owner\'s pick no. 4 beside Brilliant\'s Keep learning; 700 and .03em from 3.295.7)', since: '3.33.1, 3.295.7, 3.310.0', status: 'FINAL, the owner, 18 Nov 2026; weight, spacing and the one size changed at the owner\'s request, 24 Dec 2026',
       test: () => {
         const e = [];
-        if (!/(^|;)--fw-btn:700(;|$)/.test(root) || !/(^|;)--ls-btn:\.03em(;|$)/.test(root)) e.push(':root must hold --fw-btn:700 and --ls-btn:.03em');
+        if (!/(^|;)--fw-btn:600(;|$)/.test(root) || !/(^|;)--ls-btn:\.01em(;|$)/.test(root)) e.push(':root must hold --fw-btn:600 and --ls-btn:.01em');
         if (/--fw-btn|--ls-btn/.test(light)) e.push('the light look must not redefine --fw-btn / --ls-btn');
         for (const sel of ['.btn', '.btn-sec,.btn-line,.q-skip', '.au-go', '.sign-out'])
           if (!rule(sel).includes('font-weight:var(--fw-btn);letter-spacing:var(--ls-btn)')) e.push(sel + ' must use font-weight:var(--fw-btn);letter-spacing:var(--ls-btn)');
@@ -96,6 +96,10 @@ try {
           for (const m of r.body.matchAll(/(?:^|;)font-weight:([^;]+)/g)) if (m[1] !== 'var(--fw-btn)') e.push(r.sel + ' sets font-weight:' + m[1]);
           for (const m of r.body.matchAll(/(?:^|;)letter-spacing:([^;]+)/g)) if (m[1] !== 'var(--ls-btn)') e.push(r.sel + ' sets letter-spacing:' + m[1]);
         }
+        // one size for every button's word (DESIGN.md §5): no kind of button has its own, and none is cut with "…"
+        const KIND = /\.(btn(-(primary|neutral|sec|line|danger|check|cta))?|q-skip|trm-skip|au-go|au-g|au-e|sign-out|qr-go|sh-btn|sh-b|pay-btn|ln-go|end-go|tr-check)(?![\w-])/;
+        if (!html.includes('\n.btn,.au-go,.sign-out{font-size:var(--fs-in)}') || !/(^|;)--fs-in:16px(;|$)/.test(root)) e.push('.btn,.au-go,.sign-out must be font-size:var(--fs-in), 16 px');
+        for (const r of rules) if (KIND.test(r.sel)) { const m = r.body.match(/(?:^|;)font(?:-size)?:([^;]+)/); if (m && m[1] !== 'var(--fs-in)') e.push(r.sel + ' sets its own text size: ' + m[1]); if (/text-overflow:|white-space:nowrap/.test(r.body)) e.push(r.sel + ' cuts its words'); }
         return e;
       } },
     { what: 'Skip: its word the ink at 75 % (--ink-skip), so it never calls louder than Check', since: '3.33.1, 75 % in 3.33.3', status: 'FINAL, the owner, 18 Nov 2026; greys with a pressed Check (3.263.0), the owner, 15 Dec 2026',
@@ -111,13 +115,18 @@ try {
         }
         return e;
       } },
-    { what: 'action buttons: their words at 88 % of their colour (--btn-ink), Skip apart', since: '3.33.3', status: 'FINAL, the owner, 18 Nov 2026',
+    { what: 'action buttons: a flat one\'s words at 88 % of their colour (--btn-ink), Skip apart; whole on a button that stands on an edge, black on a light face, white on a dark or a green one', since: '3.33.3, 3.310.0', status: 'FINAL, the owner, 18 Nov 2026; whole on an edge at the owner\'s request (his pick no. 4), 24 Dec 2026',
       test: () => {
         const e = [], SEL = '.btn:not([disabled]):not(.q-skip),.au-go:not(.off),.sign-out';
         if (!/(^|;)--btn-ink:88%(;|$)/.test(root)) e.push(':root must hold --btn-ink:88%');
         if (/--btn-ink/.test(light)) e.push('the light look must not redefine --btn-ink');
         if (!rule(SEL).includes('-webkit-text-fill-color:color-mix(insrgb,currentColorvar(--btn-ink),transparent)')) e.push(SEL + ' must set -webkit-text-fill-color:color-mix(in srgb,currentColor var(--btn-ink),transparent)');
         for (const r of rules) if (r.sel !== SEL && BTN.test(r.sel) && /-webkit-text-fill-color:/.test(r.body)) e.push(r.sel + ' sets -webkit-text-fill-color');
+        const EDGED = '.btn-primary,.btn-neutral,.qr-go.ok,.qr-go.plain,.tr-check,.au-go,.sh-b.on,.trm-skip';
+        for (const r of rules) if (/--btn-ink:/.test(r.body) && r.sel !== ':root' && (r.sel !== EDGED || r.body !== '--btn-ink:100%')) e.push(r.sel + ' sets --btn-ink');
+        if (rule(EDGED) !== '--btn-ink:100%') e.push(EDGED + ' must be --btn-ink:100%');
+        for (const [name, part, want] of [['dark', root, ['--neutral:#E5E5E5', '--on-neutral:#000000', '--neutral-lip:#B3B3B3', '--on-cta:#000000', '--shadow-cta:04px0#CC6A0C', '--purple-dark:#CC6A0C']], ['light', light, ['--neutral:#363636', '--on-neutral:#FFFFFF', '--neutral-lip:#000000', '--on-cta:#000000', '--shadow-cta:04px0#CC6A0C', '--purple-dark:#CC6A0C']]])
+          for (const w of want) if (!(';' + part + ';').includes(';' + w + ';')) e.push('the ' + name + ' look must hold ' + w);
         return e;
       } }
     ,{ what: 'the set\'s dots in practice: one dot a question (right green growing in, wrong or skipped dark grey at once, the open one in a faint thin ring, the rest faint; an answered dot opens its question; a long set scrolls)', since: '3.34.0, 3.34.2, 3.51.0', status: 'FINAL, the owner, 18 Nov 2026; ring, tap and scroll changed at the owner\'s request 25 Nov 2026',
@@ -201,10 +210,10 @@ try {
         return e;
       } }
 ,
-    { what: 'the right answer\'s green: Brilliant\'s green one step brighter, on the sheet, Continue, the right option (its border, words and mark in one green) and a game\'s right answer', since: '3.42.0; the right option 3.56.0', status: 'FINAL, the owner, 20 Nov 2026; the right option changed at the owner\'s request 26 Nov 2026; its inside darker at night (--right-opt-bg) at the owner\'s request 28 Nov 2026',
+    { what: 'the right answer\'s green: Brilliant\'s green one step brighter, on the sheet, Continue, the right option (its border, words and mark in one green) and a game\'s right answer', since: '3.42.0; the right option 3.56.0', status: 'FINAL, the owner, 20 Nov 2026; the right option changed at the owner\'s request 26 Nov 2026; its inside darker at night (--right-opt-bg) at the owner\'s request 28 Nov 2026; Continue\'s edge at night one soft step (--right-lip) with the owner\'s pick no. 4, 24 Dec 2026',
       test: () => {
         const e = [];
-        const want = { root: { '--right': '#2FEB64', '--right-lip': '#1C9E42', '--right-sheet': '#0E4520', '--right-opt-bg': '#0A2914', '--right-ink': '#6CF294', '--on-right': '#FFFFFF' },
+        const want = { root: { '--right': '#2FEB64', '--right-lip': '#25B84E', '--right-sheet': '#0E4520', '--right-opt-bg': '#0A2914', '--right-ink': '#6CF294', '--on-right': '#FFFFFF' },
                        light: { '--right': '#2DE060', '--right-lip': '#18B348', '--right-sheet': '#CFF8DB', '--right-opt-bg': '#EFFCF3', '--right-ink': '#0E7C3A' } };
         for (const [k, v] of Object.entries(want.root)) if (!new RegExp('(^|;)' + k + ':' + v + '(;|$)').test(root)) e.push(':root must hold ' + k + ':' + v);
         for (const [k, v] of Object.entries(want.light)) if (!new RegExp('(^|;)' + k + ':' + v + '(;|$)').test(light)) e.push('the light look must hold ' + k + ':' + v);
@@ -439,20 +448,20 @@ try {
         if (!html.includes('.qz .q-result.try{padding-top:8px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.qz .q-dock .q-result.try .qr-go.qr-try{margin-top:4px !important;min-height:40px}')) e.push('the Try again sheet must keep 8 px above, 4 px gap, 40 px Try again, 12 px below');
         return e;
       } },
-    { what: 'the words on a quiz button with a lip: 16 px, no shadow since 3.310.0, the owner\'s request (row 25)', since: '3.172.0', status: 'FINAL (9 Dec 2026)',
+    { what: 'the words on a quiz button with a lip: 16 px, no shadow since 3.310.0 but a faint even shade round the white ones on the green, both the owner\'s request (row 25)', since: '3.172.0', status: 'FINAL (9 Dec 2026)',
       test: () => { const e = [];
         if (!html.includes('--word-shadow:0 1px 2px rgba(0,0,0,.2);')) e.push('--word-shadow must stay 0 1px 2px rgba(0,0,0,.2)');
         if (!html.includes('.qz .qr-go,.qz .btn-check,.qz .btn-neutral{font-size:var(--fs-in)}')) e.push('quiz button words must be 16 px');
+        if (!html.includes('--word-halo:0 0 4px rgba(0,0,0,.25);') || !html.includes('\n.btn.btn.qr-go.ok{text-shadow:var(--word-halo)}')) e.push('the white words on the green Continue: a faint even shade (0 0 4px, .25), as Brilliant\'s');
         if (!html.includes('.qz .qr-go.qr-try{text-shadow:none}')) e.push('Try again (not a button) has no shadow');
         return e;
       } },
-    { what: 'every button as the quiz\'s Continue: 16 px words with no shadow (3.310.0), light from above on each lipped button, none on a disabled one (row 26)', since: '3.173.0', status: 'FINAL (9 Dec 2026)',
+    { what: 'every button as the quiz\'s Continue: 16 px words with no shadow, the green one\'s faint shade apart, and a face of one flat colour (row 26; its light from above is gone since 3.310.0, the owner\'s pick no. 4)', since: '3.173.0, 3.310.0', status: 'FINAL (9 Dec 2026); flat at the owner\'s request, 24 Dec 2026',
       test: () => { const e = [];
-        if (!html.includes('--btn-light:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,0) 50%);')) e.push('--btn-light must stay');
-        if (!html.includes('.btn,.au-go{font-size:var(--fs-in)}')) e.push('every button\'s words 16 px');
+        if (html.includes('--btn-light')) e.push('a button\'s face is one flat colour: --btn-light is gone');
+        for (const r of rules) if (/\.btn|\.qr-go|\.au-go|\.sign-out|\.pack-hero-price|\.tr-check/.test(r.sel) && !/\.(icon|opt|seg)-btn/.test(r.sel) && /gradient\(/.test(r.body)) e.push('a button\'s face is one flat colour: ' + r.sel);
         if (!html.includes('.btn.btn,.au-go.au-go{text-shadow:none}')) e.push('no shadow under the words of a button');
-        for (const m of html.matchAll(/([^{}\n]*)\{[^{}]*text-shadow:(?!none)[^{}]*\}/g)) if (/\.btn|\.qr-go|\.au-go|\.sign-out|\.pack-hero-price/.test(m[1])) e.push('a button has a word shadow again: ' + m[1]);
-        if (!html.includes('.btn.btn.btn-primary,.btn.btn.btn-neutral,.btn.btn.qr-go.ok,.btn.btn.qr-go.plain,.au-go.au-go.on,.pack-hero-price.pack-hero-price,.qz .q-dock .btn.btn-check:not([disabled]){background-image:var(--btn-light)}')) e.push('light from above on each lipped button (not Skip)');
+        for (const m of html.matchAll(/([^{}\n]*)\{[^{}]*text-shadow:(?!none)[^{}]*\}/g)) if (/\.btn|\.qr-go|\.au-go|\.sign-out|\.pack-hero-price/.test(m[1]) && m[1].trim() !== '.btn.btn.qr-go.ok') e.push('a button has a word shadow again: ' + m[1]);
         if (!html.includes('.qz .btn-check[disabled],.btn.btn.btn[disabled],.btn.btn.btn[aria-disabled="true"],.au-go.au-go:not(.on){text-shadow:none;background-image:none}')) e.push('a disabled button plain');
         return e;
       } },
@@ -1389,6 +1398,47 @@ const server = http.createServer((req, res) => {
       bad(label + ' — ' + String(e.message).split('\n')[0]);
       try { fs.mkdirSync(SHOTS, { recursive: true }); await page.screenshot({ path: path.join(SHOTS, 'try-again-shadow-' + cname + '.png') }); } catch (e2) { /* no picture */ }
     }
+    await ctx.close();
+  }
+  /* 3.310.0 (the owner, 24 Dec 2026: "measure everything and make it a rule") the word on a button has one size whatever its length, on every
+     button of every page met here, in each course, on the narrowest phone by night and a wide one by day: 16 px, 600, .01em; the face one flat
+     colour; no shadow under a word but the faint even one on the green; whole black or white on a button that stands on an edge. A word too long
+     for its button goes to a second line and the button grows: it is never made smaller and never cut. */
+  for (const [cname, path3] of COURSES) for (const [w, scheme] of [[320, 'dark'], [412, 'light']]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: 800 }, serviceWorkers: 'block', colorScheme: scheme, reducedMotion: 'reduce' });
+    const page = await ctx.newPage(), label = 'one size for every button\'s word: ' + cname + ', ' + w + ' px, ' + scheme, met = new Set(); page.setDefaultTimeout(8000);
+    const words = async at => { const r = await page.evaluate(() => { const o = [], n = [];
+      for (const b of document.querySelectorAll('.btn, .au-go, .sign-out')) { const t = b.textContent.trim(), c = getComputedStyle(b), q = b.getBoundingClientRect(); if (!t || !q.width || c.visibility === 'hidden') continue; n.push(t);
+        const say = x => o.push(t.slice(0, 24) + ': ' + x), green = b.matches('.qr-go.ok'), edged = b.matches('.btn-primary, .btn-neutral, .qr-go') && !b.disabled && b.tagName === 'BUTTON';
+        if ([c.fontSize, c.fontWeight, c.letterSpacing].join(' ') !== '16px 600 0.16px') say([c.fontSize, c.fontWeight, c.letterSpacing].join(' '));
+        if (b.scrollWidth > b.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1 || c.textOverflow === 'ellipsis') say('its word is cut');
+        if (c.backgroundImage !== 'none') say('its face is not one flat colour');
+        if (c.textShadow !== (green ? 'rgba(0, 0, 0, 0.25) 0px 0px 4px' : 'none')) say('a shadow under its word: ' + c.textShadow);
+        if (edged) { const m = c.webkitTextFillColor.match(/[\d.]+/g).map(Number), k = m.slice(0, 3).join(); if (m.length > 3 && m[3] < 1 || (k !== '0,0,0' && k !== '255,255,255' && k !== '1,1,1')) say('its word is not whole black or white: ' + c.webkitTextFillColor); } }
+      return [o, n]; }); if (!r[1].length) throw new Error(at + ': no button here'); if (r[0].length) throw new Error(at + ': ' + r[0].slice(0, 4).join('; ')); r[1].forEach(x => met.add(x)); };
+    /* the last button of the page is given a very long word for a moment: the same size, more lines, a taller button, nothing cut */
+    const grows = async at => { const r = await page.evaluate(() => { const b = [...document.querySelectorAll('.btn')].filter(e => e.offsetWidth && !e.disabled).pop(), was = b.innerHTML, h = b.offsetHeight; b.textContent = 'Continue with the next chapter of this whole subject today';
+      const r = [h, getComputedStyle(b).fontSize, b.offsetHeight > h, b.scrollWidth <= b.clientWidth].join(); b.innerHTML = was; return r + ',' + (b.offsetHeight === h); }); if (r !== '48,16px,true,true,true') throw new Error(at + ', a long word: ' + r); };
+    try {
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 }); await words('the first page');
+      await enter(page, path3); await words('Home'); await grows('Home');
+      await page.locator('[data-act=start-smart]').first().click(); await page.waitForTimeout(900); await words('a question');
+      let right = 0, wrong = 0;
+      for (let n = 0; n < 8 && !(right && wrong); n++) {
+        const p = await page.evaluate(() => { const S = window.__iopetQz.s(), it = S.items[S.i], r = []; if (!it || it.card || !document.querySelector('.qz .opts .opt-btn')) return null; it.order.forEach((o, i) => { if (typeof o === 'number') r[o === it.q.a ? 'unshift' : 'push'](i); }); return r; });
+        if (!p) { const k = page.locator('button.q-skip:visible, .ln-go:visible').first(); await k.click(); await page.waitForTimeout(900); }
+        else for (const i of right ? p.slice(1, 3) : p.slice(0, 1)) { const again = page.locator('[data-act=retry]'); if (await again.count()) { await again.first().click(); await page.waitForTimeout(1000); }
+          await page.locator('[data-act=pick][data-i="' + i + '"]').first().click(); await page.waitForTimeout(400); await words('a question, chosen'); await page.locator('[data-act=check]').first().click(); await page.waitForTimeout(1500); await words('a question, checked'); }
+        if (p) { if (right) wrong++; else right++; }
+        const go = page.locator('button.qr-go:visible'); if (await go.count()) { if (right + wrong === 1) await grows('a question, checked'); await go.first().click(); await page.waitForTimeout(900); }
+      }
+      if (!right || !wrong) throw new Error('no right and wrong answer in reach (' + right + ', ' + wrong + ')');
+      await page.locator('[data-act=quit]').first().click(); await page.waitForTimeout(700); await words('the Quit sheet');
+      await page.locator('.m-card .btn', { hasText: 'Quit' }).first().click(); await page.waitForTimeout(900);
+      await page.locator('[data-act=tab][data-tab=profile]').first().click(); await page.waitForTimeout(900); await page.locator('.prof-gear').first().click(); await page.waitForTimeout(900); await words('Settings');
+      for (const t of ['Start', 'Skip', 'Check', 'Continue']) if (!met.has(t)) throw new Error('never met: ' + t + ' (' + [...met].join(', ') + ')');
+      ok(label + ' (' + met.size + ' words)');
+    } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
   }
   /* 3.145.3 a group's rows touch (the owner): a gap between two rows of a .menu-group showed the group's own edge as a step on its left
