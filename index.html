@@ -364,6 +364,7 @@ sub,sup{font-size:.72em;line-height:0}
 .icon-btn svg{width:22px;height:22px}
 .icon-btn[data-act=back]{border:0;background:none;color:var(--ink-x);position:relative;top:-22px;left:-12px}   /* 3.37.0 the owner: every Back is an arrow (←) in the X's place (§12.18): no circle, its grey, 12 px up and left */
 .icon-btn[data-act=back]:active{background:var(--fill)}
+.icon-btn[data-act=back],.icon-btn[data-act=quit],.tr-x,.sm-top .icon-btn[data-act=home]{touch-action:none}   /* 3.310.0 a finger that slides a little on a mark is a tap, not a scroll (tap1) */
 .icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li{width:30px;height:30px}   /* 3.307.1 (the owner) the X and the arrow in one box, whole pixels: a 23 px X stood half a pixel to the right and down */
 .nav-morph{position:absolute;z-index:59;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}   /* 3.35.0 the X ↔ ← morph (§12.18) */
 .nav-morph .nm-s{position:absolute;top:0;left:0;width:100%;height:100%;will-change:transform,opacity}.nav-morph .nm-c{overflow:hidden}.nav-morph .li{display:block;width:100%;height:100%}
@@ -13759,7 +13760,7 @@ AFTER.profile = function (sc) {
     size: function () { stop(); d = null; rest(); },
     at: function () { return { y: y, u: u, half: half, full: full, min: min }; }
   };
-  dpShow(face, user); [gear, me, bk].forEach(function (e) { swell(e); sureTap(e); });
+  dpShow(face, user); [gear, me, bk].forEach(swell);
   self.cover(); rest();
 };
 /* 3.306.0 (the owner, 24 Dec 2026) a hexagon under the finger grows as the replay button does (TR_RP_MS: up in its first 22 %, back in its last) */
@@ -13771,21 +13772,6 @@ function swell(el) {
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { el.addEventListener(n, off); });
 }
 ACTIONS['cover-tap'] = function () { if (PF) PF.tap(); };
-/* 3.310.0 (the owner: "one tap does nothing, it takes two") a mark on the cover is a real button: let go on it, it is tapped. The phone gives no
-   click when the finger slid a few px meanwhile, and a tap just after a pull was taken for the pull's own end (onClick, swEnd) */
-function sureTap(el) {
-  var id = null, tm = 0, did = 0;
-  el.addEventListener('pointerdown', function (ev) { if (!ev.isPrimary || (ev.pointerType === 'mouse' && ev.button !== 0)) return; id = ev.pointerId; swEnd = 0; clearTimeout(tm); tm = 0; });
-  el.addEventListener('pointercancel', function () { id = null; });
-  el.addEventListener('pointerup', function (ev) {
-    var r;
-    if (ev.pointerId !== id) return;
-    id = null; r = el.getBoundingClientRect();
-    if (ev.clientX < r.left - 8 || ev.clientX > r.right + 8 || ev.clientY < r.top - 8 || ev.clientY > r.bottom + 8) return;
-    tm = setTimeout(function () { tm = 0; if (!document.body.contains(el)) return; el.click(); did = Date.now(); }, 50);   // the phone's own click comes first, if it comes
-  });
-  el.addEventListener('click', function (ev) { clearTimeout(tm); tm = 0; if (Date.now() - did < 400) { ev.stopPropagation(); ev.preventDefault(); } });   // never twice
-}
 ACTIONS['cover-shut'] = function (el) { if (!PF) return; if (el && el.classList.contains('pf-bk')) PF.fly(); PF.shut(); };
 
 /* 3.295.0 (the owner, 21 Dec 2026) the profile, changed in one place: the picture, the name, the IOPET ID and the bio */
@@ -14569,6 +14555,30 @@ function confetti(cv, hue) {
    there: calmMotion). */
 var NAV_MS = 300, NAV_EASE = 'cubic-bezier(.35,.1,.55,1)';   // 3.307.1 (the owner, 24 Dec 2026: ultra smooth, and no more time than it needs)
 var NAV_SEL = '.icon-btn[data-act=back], .icon-btn[data-act=quit], .tr-x, .sm-top .icon-btn[data-act=home]';
+/* 3.310.0 (the owner: "one tap does nothing, it takes two") every mark at the top (each Back, each X, the three on the cover) is a real
+   button: let go on it, it is tapped, once. Until then the phone gave no click when the finger slid a few px meanwhile (it took that for
+   a scroll; touch-action is none on them now), and a tap soon after a swipe or a pull was taken for the end of that (onClick, swEnd).
+   The end of a swipe is still no tap: only a new finger, put down on a mark, is heard at once */
+var TAP1_SEL = NAV_SEL + ', .pf-bk, .prof-gear, .pf-me', tap1 = null, tap1Late = false;
+function tap1Down(ev) {
+  var el;
+  if (!ev.isPrimary) return;
+  el = ev.target && ev.target.closest && !(ev.pointerType === 'mouse' && ev.button !== 0) ? ev.target.closest(TAP1_SEL) : null;
+  tap1Late = false; if (tap1) clearTimeout(tap1.tm);
+  tap1 = el ? { id: ev.pointerId, el: el, tm: 0 } : null;
+  if (el) swEnd = 0;
+}
+function tap1Up(ev) {
+  var d = tap1, r, x, y;
+  if (!d || ev.pointerId !== d.id || d.tm) return;
+  r = zR(d.el); x = zP(ev.clientX); y = zP(ev.clientY);
+  if (ev.type !== 'pointerup' || x < r.left - 8 || x > r.right + 8 || y < r.top - 8 || y > r.bottom + 8) { tap1 = null; return; }   // the finger went off it: no tap
+  d.tm = setTimeout(function () { tap1 = null; if (document.body.contains(d.el)) { tap1Late = true; d.el.click(); } }, 50);   // the phone's own click comes first, if it comes
+}
+function tap1Click(ev) {
+  if (tap1Late && ev.isTrusted && ev.detail > 0) { tap1Late = false; ev.stopImmediatePropagation(); ev.preventDefault(); return; }   // it came after all: never twice, wherever it lands
+  if (tap1) { clearTimeout(tap1.tm); tap1 = null; }
+}
 /* the mark's strokes as they lie in the X, and how far each slides to its place in the arrow (24-unit drawing): the right half, a <, is
    the arrow's head; the two left half-strokes come to lie on its arms. The shaft, as it lies in the arrow: where it begins (the point),
    how far right of there the point is in the X, and its length, which in the X is all still inside the point. */
@@ -16953,7 +16963,9 @@ function boot() {
   elPhone.addEventListener('pointerdown', dDown);                    // 3.52.0 the dots follow a finger slid along them
   elPhone.addEventListener('pointerdown', swDown);
   elPhone.addEventListener('pointerdown', pressDown, true);
+  elPhone.addEventListener('click', tap1Click, true);
   elPhone.addEventListener('click', pressClick, true);
+  elPhone.addEventListener('pointerdown', tap1Down, true); document.addEventListener('pointerup', tap1Up, true); document.addEventListener('pointercancel', tap1Up, true);   // 3.310.0 one tap on a mark at the top is enough
   window.addEventListener('pointerup', padUp, true); window.addEventListener('pointercancel', padUp, true);         // 3.251.0 a button fully down before its work
   elPhone.addEventListener('pointercancel', pressOff, true); elPhone.addEventListener('pointerup', pressOff, true);
   elPhone.addEventListener('animationstart', qHintFelt);             // 3.76.0

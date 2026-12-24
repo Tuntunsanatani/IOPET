@@ -878,8 +878,7 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   - 3.310.0 (the owner, 24 Dec 2026: "translucent, as the ? and the replay button") The three patches on the cover (`.prof-gear`, `.pf-me`,
     `.pf-bk`) are glass: `--cv-gl` over the photo blurred 14 px (`saturate(180%)`), no line and no shadow. The colour in it is as thin as lets the
     words read at 4.5 : 1 on any photo: the ?'s own fill lies on a plain sheet and is thinner; on a white sky white words would be lost in it. Without `backdrop-filter`: `--surface`.
-  - 3.310.0 (the owner: "one tap does nothing, it takes two") Each of the three is tapped when the finger is let go on it, though it slid a few px, and
-    also right after a pull (`sureTap()`); never twice.
+  - 3.310.0 (the owner: "one tap does nothing, it takes two") One tap on any of the three is enough, as on every Back and X (§12.18).
   - 3.302.0 (the owner) The blur never creeps up from nothing: it is at a quarter within 75 ms of the sheet's first move, then follows it.
   - Pulled by the thumb, the sheet follows it 1:1 and blurs all alike; let go, it opens or
     shuts by a spring with no bounce, from the thumb's own speed. A tap on the sheet, a pull up or the phone's Back shuts it.
@@ -1414,6 +1413,10 @@ X and ← is smooth.
   stand in one column and in the middle of their row. It was a round 1.7 px line in `--ink3`. Under 3:1 on purpose: the whole row is the button, its words name it.
 - **Not the Back** (left as they are): the review pager's ‹ › and the paper's "‹ Previous / Next ›" are a pair that step
   through questions; they stay chevrons, 30 px with their own thinner line (1.4 units).
+- **One tap is enough** (3.310.0, the owner: "one tap does nothing, it takes two"): every Back and X, and the three marks on the You tab's
+  cover, is tapped when the finger is let go on it (up to 8 px beside it), though it slid meanwhile, and also right after a swipe or a pull;
+  never twice; gone off it, not at all (`tap1Down`, `tap1Up`, `tap1Click`; `touch-action:none` on them, so the phone does not take the slide for a
+  scroll). The end of a swipe is still not a tap (§0 19).
 
 **The morph (in place).**
 - **X → ←** (starting from the chapter page, Review, the paper page, Training; or the other way): the X is three strokes: its
@@ -1825,5 +1828,5 @@ One page, one job; nothing on it that does not serve that job, and what the app 
 - 3.268.0 (the owner, 17 Dec 2026: "premium, not a cheap AI look"): the Venn's light softened, with a brighter heart and a glow; hairlines in place of the coloured edges; the solved card a green hairline and a soft glow, not a thick border; a question's Venn drawn by the training's own builder (§0 row 33).
 - 3.267.0 (the owner, 17 Dec 2026): the Venn chapter's Training, 25 levels in three stages (8 one part, 8 several parts, 9 as in Mark 3). The question is written above; the figure is row 33's card, its seven parts dim (the part's own light at 28 %) until tapped, then lit in their own light (red + green yellow, green + blue cyan, blue + red magenta, all three white); Check, Try again (the right parts stay lit), the answer shown and the replay one part at a time, 520 ms apart, the card's edge green after the last (row 30). Each part is drawn over the one before (circles, pairs cut by a clip, the three cut by two), so a tap lands on the part seen. Every level's answer is worked out from its rule, not written by hand.
 - 3.264.18 (the owner, option A): taps wait 100 ms (not 300) after one question gives way to the next, and the dock's second tap the same (`CONFIG.Q_LOCK_MS`); other screens keep 300 ms.
-- 3.310.0 (the owner, 24 Dec 2026): the marks on the cover are glass, the cover's Back grows and its arrow flies off, and one tap on them is always enough (§0 rows 40 and 41, §7, the You tab).
+- 3.310.0 (the owner, 24 Dec 2026): the marks on the cover are glass, the cover's Back grows and its arrow flies off (§0 rows 40 and 41, §7, the You tab); one tap on them, and on every Back and X, is always enough (§12.18).
 - 3.309.0 (the owner, 24 Dec 2026: "the border is thick and the lines inside thin, it breaks the consistency"): on a page of panels the border and the rules inside it are one 1.6 px line (§2, A1). A row's value is short (`courseBrief`: NMMS Bihar, Class 11, BSEB; Notifications On / 1 on / Off; Admin none; a long bio on one line) and in a quiet grey (`--fld-note`), one step clearer than the border. Also mended: Achievements could not be shown (the medal's gold, `IC_GOLD`, had no rim and no deep side since 3.176.0).

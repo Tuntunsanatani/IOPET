@@ -1277,14 +1277,20 @@ const server = http.createServer((req, res) => {
           return D[0].filter((v, i) => Math.abs(v - D[1][i]) > 3).length + ' ' + document.querySelectorAll('.nav-morph').length; }, [a, b]);
         if (d !== '0 0') throw new Error(n + ', where the real mark takes over: ' + d + ' (pixels that change, drawings left)');
       };
-      await same("Settings' Back", true, '#screens .icon-btn[data-act=back]'); await page.goBack(); await page.waitForTimeout(900); await same("the open cover's Back", true, '.pf-bk');
+      // 3.310.0 (the owner: "one tap does nothing, it takes two") on every Back and X a tap is a tap though the finger slides 16 px meanwhile, and once only; gone off the mark it is none
+      const cdp = await ctx.newCDPSession(page), th = (t, x, y) => cdp.send('Input.dispatchTouchEvent', { type: t, touchPoints: t === 'touchEnd' ? [] : [{ x, y }] });
+      const slidTap = async (n, q) => { for (const [dx, dy, want] of [[0, 70, 0], [0, 16, 1]]) {
+        const b = await page.evaluate(q => { const e = [...document.querySelectorAll(q)].find(e => e.offsetWidth), r = e.getBoundingClientRect(); window.__tap1 = 0; if (!e.__tap1) { e.__tap1 = true; e.addEventListener('click', () => window.__tap1++); } return [r.left + r.width / 2, r.top + r.height / 2]; }, q);
+        await th('touchStart', b[0], b[1]); for (let i = 1; i <= 4; i++) await th('touchMove', b[0] + dx * i / 4, b[1] + dy * i / 4); await th('touchEnd'); await page.waitForTimeout(want ? 900 : 300);
+        const got = await page.evaluate(() => window.__tap1); if (got !== want) throw new Error(n + ', the finger slid ' + dy + ' px: tapped ' + got + ' times, not ' + want); } };
+      await same("Settings' Back", true, '#screens .icon-btn[data-act=back]'); await slidTap("Settings' Back", '#screens .icon-btn[data-act=back]'); await same("the open cover's Back", true, '.pf-bk');
       // 3.307.3 (the owner) on the open cover the arrow is as large as every other Back (30 px drawn, see same() above), in the middle of its 44 px round, no line round that
       const cb = await page.evaluate(() => { const o = [], k = document.querySelector('.pf-bk .li').getBoundingClientRect(), y = document.querySelector('.pf-bk'), z = y.getBoundingClientRect(), g = k.width - 30;
         if (Math.abs(g) > .05) o.push('not as large as every other Back: ' + g.toFixed(2) + ' px'); if (Math.abs(k.left + k.width / 2 - z.left - z.width / 2) > .1 || Math.abs(k.top + k.height / 2 - z.top - z.height / 2) > .1) o.push('not in the middle'); if (getComputedStyle(y).borderTopWidth !== '0px' || Math.abs(z.width - 44) > .1 || Math.abs(z.height - 44) > .1) o.push('a line round it, or not 44 px'); return o.join('; '); });
       if (cb) throw new Error("the open cover's Back: " + cb);
       // 3.310.0 (the owner) the three marks on the cover are glass; one tap on the Back is enough though the finger slid 12 px or a pull has just ended; its arrow flies only with motion on
-      const cdp = await ctx.newCDPSession(page), th = (t, x, y) => cdp.send('Input.dispatchTouchEvent', { type: t, touchPoints: t === 'touchEnd' ? [] : [{ x, y }] }), pull = async () => { await th('touchStart', 180, 180); for (let i = 1; i <= 8; i++) { await th('touchMove', 180, 180 + i * 45); await page.waitForTimeout(12); } await th('touchEnd'); };
       const gl = await page.evaluate(() => ['.prof-gear', '.pf-me', '.pf-bk'].filter(q => { const c = getComputedStyle(document.querySelector(q)); return !/blur\(14px\)/.test(c.backdropFilter) || !/^rgba\(.*0\.\d+\)$/.test(c.backgroundColor); })); if (gl.length) throw new Error('not glass: ' + gl);
+      const pull = async () => { await th('touchStart', 180, 180); for (let i = 1; i <= 8; i++) { await th('touchMove', 180, 180 + i * 45); await page.waitForTimeout(12); } await th('touchEnd'); };
       for (const slid of [12, 0]) {
         await pull(); await page.waitForTimeout(slid ? 900 : 230); if (await page.evaluate(() => window.__iopetProf.pf().y) < 100) throw new Error('a pull did not open the cover');
         await page.evaluate(() => { window.__flew = 0; document.querySelector('.pf-bk').addEventListener('animationstart', e => { if (e.animationName === 'pf-fly') window.__flew++; }); });
@@ -1347,7 +1353,14 @@ const server = http.createServer((req, res) => {
       if (!reduce && seen.size < 3) throw new Error('the ? by the result does not swing (' + seen.size + ' look(s) in 2.4 s)');
       if (reduce && seen.size > 1) throw new Error('with motion reduced the ? must stand still, it moved');
       if (ch) { await carry('the X into the arrow', '#screens .icon-btn[data-act=quit]'); await same("a chapter's Back, back from a set", true, '#screens .icon-btn[data-act=back]');
-        await page.waitForTimeout(500); await page.evaluate(() => window.__iopetOpenTrain('mi')); await page.waitForTimeout(1200); await same("Training's X", false, '#screens .tr-x'); await carry("Training's X into the arrow", '#screens .tr-x'); }
+        await page.waitForTimeout(500); await page.evaluate(() => window.__iopetOpenTrain('mi')); await page.waitForTimeout(1200); await same("Training's X", false, '#screens .tr-x'); await carry("Training's X into the arrow", '#screens .tr-x');
+        // on a slow phone (the next page takes 0.7 s to build) the phone's own click comes after ours, when that page's arrow already stands under the finger: one tap is still one page back
+        await page.waitForTimeout(600); await page.locator('#screens [data-act=start-smart], #screens [data-act=start]').first().click(); await page.waitForTimeout(1500);
+        await page.evaluate(() => { const busy = ms => { const t = performance.now(); while (performance.now() - t < ms); }; document.addEventListener('pointerup', window.__slowUp = () => busy(90)); document.addEventListener('click', window.__slowPg = e => { if (!e.isTrusted) busy(700); }); });
+        const qx = await page.locator('#screens .icon-btn[data-act=quit]').boundingBox(); await th('touchStart', qx.x + 22, qx.y + 22); await th('touchEnd'); await page.waitForTimeout(2200); await page.evaluate(() => { document.removeEventListener('pointerup', window.__slowUp); document.removeEventListener('click', window.__slowPg); });
+        if (await scr() !== 'chapter') throw new Error("on a slow phone one tap on the set's X does not go one page back: " + await scr());
+        await slidTap("a chapter's Back", '#screens .icon-btn[data-act=back]'); }
+      else await slidTap("the set's X", '#screens .icon-btn[data-act=quit]');
       ok(label);
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
