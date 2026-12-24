@@ -1341,9 +1341,11 @@ X and ← is smooth.
 **One drawing, twins.**
 - **The X** (`close`): FINAL (§0 5). 30 px, a 1.4-unit line (1.75 px), round ends, `--ink-x`, no circle, 12 px higher and
   further left than its place (the button at 12,12 on a page with 24 px sides; its drawing at 19,19).
-- **The Back** (`arrow`, ←): the X's twin. The same 30 px, the same line, the same `--ink-x`, no circle, the same place.
-  The arrow sits in the X's own 12 x 12 box (`M12 6l-6 6 6 6M6 12h12`): its point at the box's left edge, its shaft the
-  box's width, its two arms exactly the X's two right half-strokes (6√2 units, 45°).
+- **The Back** (`arrow`, ←): in the X's place, 30 px, the same `--ink-x`, no circle. 3.305.3 (the owner, 24 Dec 2026: "the shaft's
+  length is right, the fins are too long; bolder, the same darkness, sharp edges"): a 2-unit line (2.5 px; it was 1.4), square
+  ends and a sharp point, arms 4.29 units each way (they were 6), as long over all as before
+  (`M11 7.71L6.71 12L11 16.29M6.71 12H18.7`). Its line and ends are in the drawing itself, so it is the same everywhere,
+  the open cover's Back (22 px) too.
 - **Every Back** is this one: the 19 page headers (`subHead`), the sign-in pages (`backBtn`), the chapter page, Review.
 - **A page header with a title** (Settings, Account, Review answers and the rest): the title stays on the arrow's line,
   beside it (the header 12 px higher, the title 12 px from the button), and the page under it keeps its 16 px (§12.5).
@@ -1353,20 +1355,20 @@ X and ← is smooth.
 **The morph (in place).**
 - **X → ←** (starting from the chapter page, Review, the paper page; or the other way): the X is three strokes: its right
   half (a <) and its two left half-strokes.
-  - The < slides left 6 units and is the arrow's head.
-  - The two left half-strokes slide 6 units down and up onto the head's two arms, and are let go there (0.5 → 0.75 of
+  - The < slides left and is the arrow's head; its arms shorten and its line grows on the way (3.305.3).
+  - The two left half-strokes slide down and up onto the head's two arms, and are let go there (0.5 → 0.75 of
     the time), so no line is drawn twice.
-  - The shaft draws out of the point as the point moves (scaleX 0 → 1 from the point).
+  - The shaft draws out of the point as the point moves.
   - ← → X is the same, backwards.
-- **Nothing else moves**: no circle, no glide, no colour change (the two states share size, place and colour). If the
+- **Nothing else moves**: no circle, no glide, no colour change (the two states share place and colour). If the
   page left was scrolled so the mark was not in its place, the mark slides back to it (the only case).
 - **Not used**: a turn of the whole, a crossfade from one icon to the other, a swap.
 
 **How it is drawn (smoothness).**
-- **Strokes**: each stroke is one small SVG drawing, drawn once where it will end, and then only slid (`translate`) or, the
-  shaft, stretched (`scaleX`) from where it was (Web Animations). Its last frame is the real icon's own drawing, untouched.
-- **Frame rate**: transform and opacity are the properties the graphics chip animates by itself, at the screen's own
-  refresh rate (60, 90, 120, 144 or 200 Hz). No frame loop runs, and nothing is drawn when nothing moves.
+- **Strokes** (3.305.3): the arrow's arms and line differ from the X's, so each stroke's points (`d`) and its line's width change
+  together (Web Animations), from the old mark as it stood to the new one as it will stand, size and place included. One 30 px
+  drawing is drawn again each frame for 420 ms; a browser that cannot animate `d` shows no morph.
+- **Frame rate**: the screen's own. No frame loop runs, and nothing is drawn when nothing moves.
 - **The hand-over**: the overlay and the real mark change places in one frame (two animations started together end
   together). A crossfade of two copies was measured to lighten the mark for about 60 ms, so it is not used. Measured on the
   last frame: the carry-overs differ from the real mark by 1/255, the morph into the X by 7/255, the morph into ← by under

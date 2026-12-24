@@ -1164,7 +1164,11 @@ const server = http.createServer((req, res) => {
         return o; });
       let mb = await mis(); const vp = page.viewportSize(); await page.setViewportSize({ width: 320, height: vp.height }); await page.waitForTimeout(300); mb = mb.concat(await mis()); await page.setViewportSize(vp); await page.waitForTimeout(300); await page.locator('.prof-gear').first().click(); await page.waitForTimeout(900); mb = mb.concat(await mis());
       if (mb.length) throw new Error("the menu's icons: " + mb.slice(0, 4).join('; '));
-      await page.goBack(); await page.waitForTimeout(900);
+      // 0. 3.305.3 (the owner) every Back is one arrow: short arms, a bolder line, square ends, a sharp point, the X's grey
+      const arw = () => page.evaluate(() => { const o = [], t = document.createElement('i'); t.style.color = 'var(--ink-x)'; document.body.appendChild(t); const x = getComputedStyle(t).color; t.remove(); const L = document.querySelectorAll('[data-act=back] .li, .pf-bk .li');
+        if (L.length < 1) o.push('no Back found'); for (const e of L) { const p = e.querySelector('path'), c = getComputedStyle(p), b = p.getBBox(); if (c.strokeWidth !== '2px' || c.strokeLinecap !== 'butt' || c.strokeLinejoin !== 'miter' || Math.abs(b.height - 8.58) > .02 || Math.abs(b.width - 11.99) > .02) o.push('the arrow is not as drawn'); if (e.closest('[data-act=back]') && (c.stroke !== x || Math.round(e.getBoundingClientRect().width) !== 30)) o.push('its grey or size'); } return o; });
+      const ar = await arw(); await page.goBack(); await page.waitForTimeout(900); ar.push(...await arw());   // Settings' Back, then the open cover's on You
+      if (ar.length) throw new Error('the Back: ' + ar.join('; '));
       // 0. 3.303.0 the DP editor: the picture travels to its place (with motion reduced it is just there), then stands still while the steps change
       await page.locator('.prof-edit').click(); await page.waitForTimeout(700);
       const de = await page.evaluate(() => { document.querySelector('[data-act=dpn-edit]').click(); const f = document.querySelectorAll('.dp-fly').length, b = document.querySelector('.de-box').getBoundingClientRect(); return { f: f, w: b.width, t: getComputedStyle(document.querySelector('.de-st:not(.on)')).transform }; });
