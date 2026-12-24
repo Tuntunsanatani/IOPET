@@ -364,14 +364,14 @@ sub,sup{font-size:.72em;line-height:0}
 .icon-btn svg{width:22px;height:22px}
 .icon-btn[data-act=back]{border:0;background:none;color:var(--ink-x);position:relative;top:-22px;left:-12px}   /* 3.37.0 the owner: every Back is an arrow (←) in the X's place (§12.18): no circle, its grey, 12 px up and left */
 .icon-btn[data-act=back]:active{background:var(--fill)}
-.icon-btn[data-act=back] .li{width:30px;height:30px}
-.nav-morph{position:fixed;z-index:80;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}   /* 3.35.0 the X ↔ ← morph (§12.18) */
-.nav-morph .nm-s{position:absolute;top:0;left:0;display:block;overflow:visible}
+.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li{width:30px;height:30px}   /* 3.307.1 (the owner) the X and the arrow in one box, whole pixels: a 23 px X stood half a pixel to the right and down */
+.nav-morph{position:absolute;z-index:59;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}   /* 3.35.0 the X ↔ ← morph (§12.18) */
+.nav-morph .nm-s{position:absolute;top:0;left:0;width:100%;height:100%;will-change:transform,opacity}.nav-morph .nm-c{overflow:hidden}.nav-morph .li{display:block;width:100%;height:100%}
 /* 3.36.0 one mark everywhere (§12.18): every X is the practice X (no circle, --ink-x, 30 px, 12 px up and left of its place);
    3.37.0 every Back is its twin (above). The review's ‹ › (a pair that steps through questions) are drawn at the mark's size */
 .paper .q-header .icon-btn[data-act=quit]{border:0;background:none;color:var(--ink-x);position:relative;top:-6px;left:-12px}.sm-top .icon-btn[data-act=home]{border:0;background:none;color:var(--ink-x);position:relative;top:-22px;left:-12px}
 .paper .q-header .icon-btn[data-act=quit]:active,.sm-top .icon-btn[data-act=home]:active{background:var(--fill)}
-.paper .q-header .icon-btn[data-act=quit] .li,.sm-top .icon-btn[data-act=home] .li,.rv-nav .icon-btn .li{width:30px;height:30px;stroke-width:1.4}
+.rv-nav .icon-btn .li{width:30px;height:30px;stroke-width:1.4}
 .icon-btn:active{background:var(--surface-2)}
 .alert{background:var(--warn-bg);border:var(--bw-edge) solid var(--warn-line);border-radius:var(--r-md);padding:12px 16px;font-size:var(--fs-xs);font-weight:600;color:var(--warn-ink);line-height:1.5;box-shadow:var(--edge-in);letter-spacing:var(--ls-xs)}
 .alert.warn{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad-ink)}
@@ -592,7 +592,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .au-err{position:absolute;left:16px;right:16px;z-index:4;display:flex;align-items:flex-start;gap:8px;padding:16px;border-radius:var(--r-md);background:var(--wrong-soft);border:var(--bw) solid var(--bad-line);color:var(--ink);font-size:var(--fs-sm);font-weight:600;line-height:1.45;opacity:0;visibility:hidden;transform:translateY(8px);pointer-events:none;transition:opacity var(--t-fade) var(--ease-std),transform var(--t-fade) var(--ease-sheet),visibility 0s var(--t-fade);letter-spacing:var(--ls-sm)}
 .au-err.show{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity var(--t-fade) var(--ease-std),transform var(--t-fade) var(--ease-sheet),visibility 0s}
 .au-err-ico{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--wrong);color:var(--on-wrong);margin-top:0}
-.au-err-ico .li{width:13px;height:13px}
+.au-err-ico .li{width:18px;height:18px}
 /* 3.16.0 SKELETON — content on its way: grey blocks in its shape, and one soft light passing over them (1.2 s; a loading
    sign is the one loop the app allows). Transform only. With "Reduce animations" or the phone's reduce-motion they stay still. */
 .skel{position:relative;overflow:hidden;background:var(--fill-2);border-radius:var(--r-md)}   /* (a grey that shows in both looks) */
@@ -1077,7 +1077,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pf .icon-btn.prof-gear,.pf-me{position:absolute;top:0;right:0;background:var(--surface);--mi-in:var(--surface)}
 .pf-me,.mk-fc.wide{display:flex;align-items:center;padding:0 16px 0 12px;font-size:var(--fs-sm);font-weight:600;letter-spacing:var(--ls-sm);white-space:nowrap}.pf-me .mi,.mk-fc.wide .mi{margin-right:8px}.pf-me{min-height:var(--tap);border:0;border-radius:var(--r-pill);color:var(--ink);visibility:hidden;opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf .prof-top{left:12px;pointer-events:none}.pf .icon-btn.pf-bk{position:absolute;top:0;left:0;border:0;background:var(--surface);visibility:hidden;opacity:0}   /* 3.302.0 (the owner) the whole cover is a page of its own: its Back, on its left */
-.pf .icon-btn.pf-bk .li{-webkit-transform:scale(1.3987);transform:scale(1.3987)}   /* 3.307.1 (the owner) its arrow as wide as the hexagon across from it, 17.19 px: 22 x 1.3987 x 13.4/24 = 22 x 50/64; scaled, not sized, so it stays in the very middle; no line round its patch, as round the hexagon's */
+.pf .icon-btn.pf-bk .li{-webkit-transform:scale(1.3987);transform:scale(1.3987)}   /* 3.307.2 (the owner) its arrow as wide as the hexagon across from it, 17.19 px: 22 x 1.3987 x 13.4/24 = 22 x 50/64; scaled, not sized, so it stays in the very middle; no line round its patch, as round the hexagon's */
 .pf .icon-btn.pf-bk:active,.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--surface-2);--mi-in:var(--surface-2)}
 .pf .icon-btn.prof-gear,.pf .icon-btn.prof-gear:active{padding:4px;background-clip:content-box}   /* 3.305.4 (the owner) the patch behind Settings a little smaller, 36 px; the place to tap stays 44 */
 .prof-gear,.pf-me{transition:transform calc(.22 * var(--t-rp-tap)) var(--ease-std)}.prof-gear.sw,.pf-me.sw{transform:scale(1.15)}   /* 3.306.0 (the owner, 24 Dec 2026) under the finger the two hexagons grow just as the Training's replay button does (tr-rp-go) */
@@ -1335,8 +1335,9 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 
 @media (max-width:340px){
   .page,.page.auth.au.hi{padding-left:16px;padding-right:16px}
-  .hi .au-top{left:16px}
+  .hi .au-top{left:16px}.page.auth.au:not(.hi)>.au-top{margin-left:-8px}   /* 3.307.1 (the owner) the Back of Sign up, Forgot and the mail pages where every other one stands (those pages keep their 24 px sides) */
   .page.qz>.q-header{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
+  .page.tr>.tr-top{padding-left:4px;padding-right:4px}   /* 3.307.1 Training's X with the others here too */
   .sm-dock{margin-left:-16px !important;margin-right:-16px !important;padding-left:16px;padding-right:16px}.qz>.q-dock{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}.qz>.q-dock.res{padding:0}.qz .q-ghost{left:16px;right:16px}   /* 3.27.0 the dock keeps the page's sides */
   .stat-grid{grid-template-columns:1fr 1fr}
   }
@@ -1537,7 +1538,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
    (a question box) but under the messages and the "please wait" card; the celebration brings its own. On a tablet or a computer
    (the page's column, 3.58.0) there is no such edge, so nothing changes there. */
 @media not all and (min-width:500px) and (min-height:560px){
-  .phone::after{content:'';position:absolute;top:0;left:0;right:0;height:24px;background:linear-gradient(var(--bar),var(--bar) 2px,transparent);pointer-events:none;z-index:65}
+  .phone::after{content:'';position:absolute;top:0;left:0;right:0;height:16px;background:linear-gradient(var(--bar),var(--bar) 2px,transparent);pointer-events:none;z-index:65}   /* 3.307.1 16 px (24 before): it lay over the upper half of the X, of the ← and of a page's title, and dimmed it */
   .cele{background:linear-gradient(var(--bar),transparent 24px),radial-gradient(90% 55% at 50% 38%,var(--glow-a),transparent 75%),var(--bg)}
 }
 .cele canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
@@ -1601,9 +1602,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
    first (~140 ms: its colour, then its corner mark), the sheet comes up at ~220 ms over 280 ms, its button lights and the XP
    rises at ~400-500 ms; a first wrong option fades at ~550 ms over 250 ms. Practice only (.qz): a full paper keeps its look. */
 .qz .q-header .icon-btn{border:0;background:none;color:var(--ink-x);position:relative;top:0;left:-12px}   /* 3.34.0 the X stays findable without calling to the eye (the owner). 3.34.2 the owner: higher and further left than the dots' line, so the two never read as one row (12 px each way; the place to tap moves with it) */
-.qz .q-header .icon-btn .li{width:23px;height:23px;stroke-width:1.8}   /* 3.34.2 the owner: larger (30 px) and fainter; its line stays 1.75 px as drawn */
 .qz .q-header .icon-btn:active{background:var(--fill)}
-.qz.paper .q-header .icon-btn[data-act=quit] .li{width:23px;height:23px;stroke-width:1.8}   /* 3.51.0 the paper's X the same size (its place stays on the time's line) */
 /* 3.34.0 THE SET'S DOTS (DESIGN.md §12.17), measured on the owner's Brilliant screenshot: dots 3.5 % of the screen wide with
    two thirds of a dot between them; the open question's dot a light grey (#CCC there) inside a 2 px ring of the faintest grey
    (#F2F2F2), 3 px from it; a right answer green, a wrong one or a skip dark grey (#666), the rest the faintest grey. */
@@ -1656,7 +1655,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
    room starts 40 px under the dots and the page scrolls, as before. The two shares are the page's own ::before / ::after. */
 .qz>.q-header{order:-2}
 .qz>.q-header{position:sticky;top:0;z-index:5;margin:-24px -24px 0;padding:24px 24px 8px;background:var(--bg)}   /* 3.198.0 (the owner) the X and the dots are the top bar: pinned while the page scrolls, over the bg, with no line under them (3.200.0, the owner) */
-.qz:not(.paper)>.q-header{padding-top:0;border-top:2px solid transparent}   /* 3.199.0 (the owner, as Brilliant's) the X and the dots centred 24 px down, the bar's line 16 px higher */
+.qz:not(.paper)>.q-header{padding-top:2px}   /* 3.199.0 (the owner, as Brilliant's) the X and the dots centred 24 px down, the bar's line 16 px higher */
 .qz.paper>.q-header{padding-top:8px}   /* 3.71.0 (the owner) the X, the dots and every Back on one line, 40 px down (the centre): the X and the dots 6 px up, the Back 6 px down, so nothing jumps from page to page */
 .page.practice.qz::before{content:'';order:-1;flex:2 1 0}
 .page.practice.qz::after{content:'';order:1;flex:1 1 0}
@@ -2222,10 +2221,9 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .doc-mk .hm-tick{left:2.183em;top:-.366em;width:.845em;height:.588em}   /* where his tick sat on the loop's corner */
 /* 3.209.0 TRAINING (the owner, 12 Dec 2026): a chapter's playful step between Mark 1 and Mark 2, with no words (DESIGN.md §12.26) */
 .page.tr{position:relative;display:flex;flex-direction:column;padding:0}
-.tr-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:56px;padding:0 8px;margin-top:env(safe-area-inset-top)}
+.tr-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:56px;padding:0 12px 8px;margin-top:env(safe-area-inset-top)}   /* 3.307.1 (the owner) its X where every X and every ← stands, its dots on that line (it stood 4 px to the left and down) */
 .tr-top{position:sticky;top:0;z-index:5;background:var(--bg)}   /* 3.214.0 (the owner) the X and the dots stay at the top while the page scrolls, as in the quiz (3.198.0) */
-.tr-x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink-x)}
-.tr-x .li{width:23px;height:23px;stroke-width:1.8}
+.tr-x{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink-x)}.tr-x:active{background:var(--fill)}
 .tr-dots{display:flex;justify-content:center;align-items:center;gap:8px}
 .tr-dot{position:relative;width:12px;height:12px;border-radius:var(--r-pill);background:var(--fill)}
 .tr-dot::before{content:'';position:absolute;top:-16px;bottom:-16px;left:-4px;right:-4px}
@@ -6442,7 +6440,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.307.1',
+  VERSION: '3.307.2',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -7503,8 +7501,7 @@ function framed() {
 /* 3.58.0 A TABLET draws the app bigger: CSS zoom on .phone (--k; 1 on a phone, so nothing below changes there). Browsers
    disagree on what getBoundingClientRect gives inside a zoomed box: Chrome 128 and later the drawn pixels, Safari and older
    Chrome the box's own pixels; a finger's clientX/clientY are always drawn pixels. So every sum that turns a box or a finger
-   into a style, a scroll or a hit is done in the box's own pixels: zR(el) a box, zP(v) a finger's coordinate. zRV(el) gives
-   the drawn pixels, for a mark drawn outside the phone (navMorph). zRectK says which way this browser measures. */
+   into a style, a scroll or a hit is done in the box's own pixels: zR(el) a box, zP(v) a finger's coordinate. zRectK says which way this browser measures. */
 var WIDE_MQ = '(min-width:900px) and (min-height:560px) and (orientation:landscape)', zK = 1, zRectK = 1;
 function zoomSet() {
   var W = window.innerWidth || 0, H = window.innerHeight || 0, k = 1, r, sc;
@@ -7522,10 +7519,6 @@ function zR(el) {
   return f === 1 ? r : { left: r.left / f, top: r.top / f, right: r.right / f, bottom: r.bottom / f, width: r.width / f, height: r.height / f };
 }
 function zP(v) { return v / zK; }
-function zRV(el) {
-  var r = zR(el), k = zK;
-  return k === 1 ? r : { left: r.left * k, top: r.top * k, right: r.right * k, bottom: r.bottom * k, width: r.width * k, height: r.height * k };
-}
 function bootUser() { return db && db.session && has(db.users, db.session) ? db.users[db.session] : null; }
 function watchTheme() {
   themeOf(null); framed();
@@ -9716,12 +9709,12 @@ var LI_PATHS = {
   play: '<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>',
   chev: '<path d="M9.5 6l6 6-6 6"/>',
   back: '<path d="M14.5 6l-6 6 6 6"/>',
-  arrow: '<path d="M11 7.71L6.71 12L11 16.29M6.71 12H18.7" stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"/>',   /* Back. 3.305.3 (the owner): short arms, a bolder line, sharp ends and point; as long as before. Its line is its own at every size (§12.18) */
+  arrow: '<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M11 7.71L6.71 12L11 16.29"/><path d="M6.71 12H18.7"/></g>',   /* the Back. 3.305.3 (the owner) short arms, a bolder line, square ends and a sharp point: held in the drawing, so it is the same everywhere (§12.18). 3.307.1 its strokes apart, as they move (navMorph) */
   check: '<path d="M4.15 11.65L9.5 17L19.85 6.65" stroke-linecap="butt" stroke-linejoin="miter"/>',   /* 3.142.0 (the owner) every tick as Brilliant's: flat-cut ends, a sharp elbow (the ends reach as far as the round ones did) */
   wrong: '<path d="M5.15 5.15L18.85 18.85M18.85 5.15L5.15 18.85" stroke-linecap="butt" stroke-linejoin="miter"/>',   /* 3.142.0 (the owner) a wrong answer's cross, cut as sharp as the tick */
   del: '<path d="M8 5.5h9.25a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8L2 12z" stroke-linejoin="miter"/><path d="M9.75 9.75l4.5 4.5M14.25 9.75l-4.5 4.5"/>',   /* 3.263.4 (the owner) the cross itself in the key's middle */   /* 3.263.1 (the owner, as Brilliant's): its corners rounded, the whole in the key's middle, the cross in the middle of its body */   /* 3.33.0 delete a digit (the number game); 3.61.0 the cross in the key's optical middle (the owner: it sat to the right) */
   grip: '<path d="M9 6.5v.01M15 6.5v.01M9 12v.01M15 12v.01M9 17.5v.01M15 17.5v.01"/>',   /* 3.33.0 a card that can be moved */
-  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  close: '<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M16.29 7.71L12 12L16.29 16.29"/><path d="M7.71 7.71L12 12"/><path d="M7.71 16.29L12 12"/></g>',   /* the X. 3.307.1 (the owner): built as the Back's arrow: its line, its square ends, and each of its four arms is one of the arrow's (4.29 units), so the two are as tall to the pixel (§12.18) */
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
   unlock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.8-1.2"/>',
   star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
@@ -14529,20 +14522,24 @@ function confetti(cv, hue) {
 /* 3.35.0 / 3.36.0 / 3.37.0 ONE NAVIGATION MARK, TWO STATES, EVERYWHERE (the owner; DESIGN.md §12.18). The mark at the top left
    of a screen is one component in two states, the X (close) and the Back (←), in the same place and the same grey, no circle.
    Whenever the screen changes and both screens have the mark, it is not drawn again with the page: it carries over. Between
-   an X and a ← it morphs where it stands: the X's two right half-strokes slide left and become the arrow's head, its two
-   left half-strokes slide onto them (and are let go there), and the shaft draws out of the point as the point moves; the
-   other way, the same backwards. Nothing else moves: no circle, no glide, no colour. Between two of the same state it simply
-   stays while the page comes in under it: the next question's X, the summary's X, the next page's ← never flicker.
-   3.305.3 the arrow has shorter arms and a bolder line than the X (the owner), so a stroke's points and its line change
-   together, from the one mark as it stood to the other as it will stand (one small drawing; a browser that cannot animate a
-   path's d has no morph). 420 ms on --ease-std (3.38.1: smooth on the owner's recording): it starts gently, does most of its change over the middle 200 ms, and
-   settles; no frame steps more than 11 % of the way (17 % before), measured frame by frame at real speed. At its end the real mark (the same
-   geometry) takes its place in the same frame, so the hand-over cannot be seen. With Reduce animations: none. */
-var NAV_MS = 420, NAV_EASE = 'cubic-bezier(.4,0,.2,1)';   // 3.38.1 the app's own --ease-std, so the change is spread out (the owner: it was not smooth)
-var NAV_SEL = '.icon-btn[data-act=back], .icon-btn[data-act=quit], .sm-top .icon-btn[data-act=home]';
-/* the strokes in the X and in the arrow (24-unit drawing): its right half, a < (the arrow's head), its two left half-strokes, the shaft (in the X, nothing yet).
-   The last value: which ends are free (1 the first, 2 the last): only those carry the X's round ends */
-var NAV_PART = [[[18, 6, 12, 12, 18, 18], [11, 7.71, 6.71, 12, 11, 16.29], 3], [[12, 12, 6, 6], [11, 16.29, 6.71, 12], 2], [[12, 12, 6, 18], [11, 7.71, 6.71, 12], 2], [[12, 12, 12, 12], [6.71, 12, 18.7, 12], 2]];
+   an X and a ← it morphs where it stands: the X's right half (a <) slides left and is the arrow's head, its two left half-strokes
+   slide onto the head's arms (and are let go there), and the shaft slides out of the point as the point moves; the other way, the
+   same backwards. Nothing else moves: no circle, no glide, no colour. Between two of the same state it simply stays while the page
+   comes in under it: the next question's X, the summary's X, the next page's ← never flicker.
+   3.307.1 (the owner: the X and the arrow one line, one height, one place to the pixel, the change ultra smooth) the two are drawn of
+   the same strokes (LI_PATHS.close and .arrow), so no stroke changes its shape: each is drawn once and only slides. Only transform and
+   opacity move, so the phone's compositor plays it by itself and a busy app cannot hold it up (until then every frame drew the strokes
+   anew). 300 ms, and it is over with the page it belongs to; it was 420 on --ease-std (3.38.1). Its pace is that of a page out of its mark
+   (markPace) as one curve: soon up to speed, then even, a soft stop, so it takes less time and yet its largest step from one picture to
+   the next is smaller (8.9 % of the way; 10.8 before). At its end the real mark, the same strokes on the same screen pixels, takes its
+   place in the same frame: not one pixel changes. With Reduce animations: none, on the way into a question too (its own motion plays
+   there: calmMotion). */
+var NAV_MS = 300, NAV_EASE = 'cubic-bezier(.35,.1,.55,1)';   // 3.307.1 (the owner, 24 Dec 2026: ultra smooth, and no more time than it needs)
+var NAV_SEL = '.icon-btn[data-act=back], .icon-btn[data-act=quit], .tr-x, .sm-top .icon-btn[data-act=home]';
+/* the mark's strokes as they lie in the X, and how far each slides to its place in the arrow (24-unit drawing): the right half, a <, is
+   the arrow's head; the two left half-strokes come to lie on its arms. The shaft, as it lies in the arrow: where it begins (the point),
+   how far right of there the point is in the X, and its length, which in the X is all still inside the point. */
+var NAV_PART = [['M16.29 7.71L12 12L16.29 16.29', -5.29, 0], ['M7.71 7.71L12 12', -1, 4.29], ['M7.71 16.29L12 12', -1, -4.29]], NAV_SHAFT = ['M6.71 12H18.7', 6.71, 5.29, 11.99];
 var navEl = null;
 function navFind() {                                               // the mark of the screen now drawn (the first in its top-left corner)
   var all = elScreens.querySelectorAll(NAV_SEL), p = zR(elPhone), i, r;
@@ -14552,65 +14549,63 @@ function navFind() {                                               // the mark o
   }
   return null;
 }
+function navBox(el) { var r = zR(el), p = zR(elPhone); return { left: r.left - p.left, top: r.top - p.top, width: r.width, height: r.height }; }   // from the phone's own corner, in its own px: the moving mark is drawn inside it, under the same fade, as the real one is
 function navState(btn, rect) {                                     // all that is needed to draw a mark: where, which state, its colour
-  var svg = btn.querySelector('.li'), r = rect || (svg && zRV(svg));   // (drawn px: the mark is drawn over the page, outside the phone)
+  var svg = btn.querySelector('.li'), r = rect || (svg && navBox(svg));
   if (!svg || !r || !r.width) return null;
-  var ar = btn.getAttribute('data-act') === 'back';
-  return { el: btn, r: r, arrow: ar, c: window.getComputedStyle(svg).color, w: parseFloat(window.getComputedStyle(svg.querySelector('path')).strokeWidth) || (ar ? 2 : 1.8) };   // w: its line, in the drawing's units
+  return { el: btn, r: r, arrow: btn.getAttribute('data-act') === 'back' && !btn.classList.contains('tr-x'), c: window.getComputedStyle(svg).color };   // (Training's X goes back)
 }
 function navCapture() { var b = calmMotion() ? null : navFind(); return b ? navState(b) : null; }
 function navSettled(el) {                                          // where the new screen's mark will rest once the screen has come in
   var sc = elScreens.firstChild, an = sc && sc.getAnimations ? sc.getAnimations() : [], was = [], r;
   an.forEach(function (a) { was.push(a.currentTime); try { a.currentTime = a.effect.getComputedTiming().endTime; } catch (e) { /* */ } });
-  r = zRV(el);
+  r = navBox(el);
   an.forEach(function (a, i) { try { a.currentTime = was[i]; } catch (e) { /* */ } });
   return r;
 }
 function navStop() { if (navEl && navEl.parentNode) navEl.parentNode.removeChild(navEl); navEl = null; }
-function navPath(m, st, at) {                                       // a stroke of NAV_PART in one state, in px from the corner `at`, for square ends (the X's round ends are half a line longer)
-  var q = m[st.arrow ? 1 : 0].slice(), k = st.r.width / 24, x = st.r.left - at.left, y = st.r.top - at.top, n = q.length, add = st.arrow ? 0 : st.w / 2, d = '', i;
-  function pull(e, f) { var l = Math.sqrt(Math.pow(q[e] - q[f], 2) + Math.pow(q[e + 1] - q[f + 1], 2)); if (l) { q[e] += (q[e] - q[f]) * add / l; q[e + 1] += (q[e + 1] - q[f + 1]) * add / l; } }
-  if (m[2] & 1) pull(0, 2);
-  if (m[2] & 2) pull(n - 2, n - 4);
-  for (i = 0; i < n; i += 2) d += (i ? 'L' : 'M') + (x + q[i] * k).toFixed(3) + ' ' + (y + q[i + 1] * k).toFixed(3);
-  return d;
-}
 function navMorph(from) {
-  var btn, svg, to, r, box, end, morph, dx, dy, el, NS = 'http://www.w3.org/2000/svg';
+  var btn, svg, to, r, p, k, px, box, end, dx, dy, cut, el, x, t = { duration: NAV_MS, easing: NAV_EASE, fill: 'both' };
   navStop();
-  if (!from || calmMotion() || !document.body || !document.body.animate) return;
+  if (!from || calmMotion() || !elPhone || !elPhone.animate) return;
   btn = navFind(); svg = btn && btn.querySelector('.li');
   if (!svg) return;
   to = navState(btn, navSettled(svg));
-  if (!to) return;
-  r = to.r; morph = from.arrow !== to.arrow;
-  if (morph && !(window.CSS && CSS.supports && CSS.supports('d', 'path("M0 0L1 1")'))) return;
+  if (!to || (from.arrow !== to.arrow && (motionOff() || (user && user.settings.calm)))) return;
+  r = to.r; k = r.width / 24; px = zK * (window.devicePixelRatio || 1); p = zR(elPhone);
+  function whole(v) { return Math.round(v * px) / px; }            // on the screen's own pixels, as the phone draws the real mark
+  function draw(at, d, x, y) {
+    var el = document.createElement('div');
+    el.className = 'nm-s'; el.innerHTML = '<svg class="li" viewBox="0 0 24 24"><g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="' + d + '"' + (x || y ? ' transform="translate(' + x + ' ' + y + ')"' : '') + '/></g></svg>';
+    at.appendChild(el);
+    return el;
+  }
+  function slide(el, x, y, back) {                                 // from x, y (24-unit px) to its own place, or the other way
+    var a = { transform: 'translate(' + x * k + 'px,' + y * k + 'px)' }, b = { transform: 'translate(0px,0px)' };
+    el.animate(back ? [b, a] : [a, b], t);
+  }
   box = document.createElement('div');
   box.className = 'nav-morph'; box.setAttribute('aria-hidden', 'true');
-  box.style.left = r.left + 'px'; box.style.top = r.top + 'px'; box.style.width = r.width + 'px'; box.style.height = r.height + 'px';
+  box.style.left = (whole(p.left + r.left) - p.left) + 'px'; box.style.top = (whole(p.top + r.top) - p.top) + 'px'; box.style.width = r.width + 'px'; box.style.height = r.height + 'px'; box.style.color = to.c;
   try {
-    if (!morph) {                                                  // the same state: the mark itself, as it is drawn, held still
-      el = svg.cloneNode(true);
-      el.setAttribute('class', 'li nm-s'); el.style.width = r.width + 'px'; el.style.height = r.height + 'px'; el.style.color = to.c; el.style.strokeWidth = String(to.w);
-      box.appendChild(el);
-      dx = from.r.left - r.left; dy = from.r.top - r.top;          // the same place, unless the page it leaves was scrolled
-      if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) box.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], { duration: NAV_MS, easing: NAV_EASE, fill: 'backwards' });
-    } else {
-      /* every stroke ends as the real mark's own drawing (square ends, as the arrow's; on the X's thin line round and square look the same), and starts where the old mark stood */
-      el = document.createElementNS(NS, 'svg'); el.setAttribute('class', 'nm-s'); el.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height); el.style.width = r.width + 'px'; el.style.height = r.height + 'px'; box.appendChild(el);
+    dx = from.r.left - r.left; dy = from.r.top - r.top;            // the same place, unless the page it leaves was scrolled
+    if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) box.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], t);
+    if (from.arrow === to.arrow) box.innerHTML = '<div class="nm-s"><svg class="li" viewBox="0 0 24 24">' + svg.innerHTML + '</svg></div>';   // the same state: the mark itself, held still
+    else {
+      /* each stroke is drawn once, where it will end, and only slides there from its place in the old mark: the graphics chip moves it by itself */
       NAV_PART.forEach(function (m, i) {
-        var ln = document.createElementNS(NS, 'path'), a = navPath(m, from, r), b = navPath(m, to, r), wa = from.w * from.r.width / 24, wb = to.w * r.width / 24;
-        ln.setAttribute('d', b); ln.setAttribute('fill', 'none'); ln.setAttribute('stroke', to.c); ln.setAttribute('stroke-width', String(wb));
-        ln.setAttribute('stroke-linecap', 'butt'); ln.setAttribute('stroke-linejoin', 'miter');
-        el.appendChild(ln);
-        ln.animate([{ d: 'path("' + a + '")', strokeWidth: wa + 'px' }, { d: 'path("' + b + '")', strokeWidth: wb + 'px' }], { duration: NAV_MS, easing: NAV_EASE, fill: 'both' });
-        /* the two left half-strokes slide onto the head: in the arrow they lie on them, and a stroke drawn twice looks heavier,
-           so they are let go as they settle there (and taken up as they leave, the other way) */
-        if (i === 1 || i === 2) ln.animate(to.arrow ? [{ opacity: 1 }, { opacity: 1, offset: 0.5 }, { opacity: 0, offset: 0.75 }, { opacity: 0 }]
-                                                   : [{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 1 }], { duration: NAV_MS, fill: 'both' });
+        var ar = to.arrow, el = draw(box, m[0], ar ? m[1] : 0, ar ? m[2] : 0);
+        slide(el, ar ? -m[1] : m[1], ar ? -m[2] : m[2]);
+        /* a left half-stroke and an arm of the head are one straight line all the way, sliding into each other. Lying on each other they
+           would be drawn twice (a hair heavier): there the half-stroke is let go, and taken up again as it leaves */
+        if (i) el.animate(ar ? [{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0, offset: 0.95 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1 }], { duration: NAV_MS, fill: 'both' });
       });
+      /* the shaft comes out of the point as the point moves: a window that begins at the point goes with it, and the shaft slides out in it */
+      cut = document.createElement('div'); cut.className = 'nm-s nm-c'; x = whole(NAV_SHAFT[1] * k); cut.style.left = x + 'px'; box.appendChild(cut);
+      slide(cut, NAV_SHAFT[2], 0, !to.arrow);
+      el = draw(cut, NAV_SHAFT[0], 0, 0); el.style.left = -x + 'px'; el.style.width = r.width + 'px'; slide(el, -NAV_SHAFT[3], 0, !to.arrow);
     }
-    document.body.appendChild(box); navEl = box;
+    elPhone.appendChild(box); navEl = box;
     /* the hand-over: the drawing and the real mark are the same geometry, so they change places in one frame (two animations
        started together end together). A crossfade of two copies would lighten the mark while both are half there. */
     box.style.opacity = '0';
