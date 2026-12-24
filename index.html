@@ -143,7 +143,7 @@
   --pur-bg:var(--primary-soft);--pur-line:var(--line-2);
   --nav:#1C1C1C;--nav-0:rgba(28,28,28,0);--flash:#FFFFFF;--flash-glow:rgba(255,255,255,.55);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#303030;--pn:#1C1C1C;--bar-track:#494949;--pn-line:#333333;--pn-shade:none;--pn-en:#6C6C6C;--press-hi:rgba(255,255,255,.1);--press-lo:rgba(255,255,255,0);
   --pn-on:#241D12;--pn-on-line:#4A3A1F;   /* a chapter on the go or passed: a faint warmth of the flame on its panel */
-  --ripple:rgba(255,255,255,.14);--tap-line:var(--primary);--tap-tint:rgba(255,159,10,.14);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--tap-ring:rgba(255,159,10,.34);   /* a touch on a chapter: the course colour (green is for "right") */
+  --ripple:rgba(255,255,255,.14);--tap-line:var(--primary);--tap-tint:rgba(255,159,10,.14);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--cv-gl:rgba(40,40,40,.68);--cv-gl-on:rgba(54,54,54,.76);--tap-ring:rgba(255,159,10,.34);   /* a touch on a chapter: the course colour (green is for "right") */
   --modal:var(--surface);--scrim:rgba(0,0,0,.66);--toast:#323232;--shadow:rgba(0,0,0,.5);
   --photo-veil:rgba(0,0,0,.45);--shade-near:rgba(0,0,0,.3);--shade-far:rgba(0,0,0,.5);   /* 3.302.0 on a photo, alike in both themes: the veil outside the cover's band, the sheet's shadow */
   --glow-a:rgba(255,159,10,.20);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.12);   /* only the celebration glows (--glow-a) */
@@ -221,7 +221,7 @@
   --green:var(--good-ink);--red:var(--wrong-ink);--blue:#1F58CC;--orange:var(--primary-ink);
   --ok-line:#B4E6D3;--bad-line:#F5C2BD;--warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);--info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);--pur-line:var(--line-2);
   --nav:#FFFFFF;--nav-0:rgba(255,255,255,0);--flash:#141414;--flash-glow:rgba(20,20,20,.16);--lock:#141414;--lock-hi:#FF8D23;--navsel:#E3E3E3;--pn:var(--surface);--bar-track:var(--fill-2);--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;--pn-en:#B1B1B1;--press-hi:rgba(0,0,0,0);--press-lo:rgba(0,0,0,.025);--pn-on-line:#F5D3A3;
-  --ripple:rgba(20,20,20,.09);--tap-line:var(--primary);--tap-tint:rgba(255,159,10,.10);--glass:rgba(255,255,255,.5);--glass-hi:rgba(255,255,255,.95);--glass-edge:rgba(255,255,255,.6);--glass-sh:rgba(163,82,0,.14);--tap-ring:rgba(255,159,10,.26);--scrim:rgba(20,20,20,.40);--toast:#141414;--shadow:rgba(20,20,20,.14);
+  --ripple:rgba(20,20,20,.09);--tap-line:var(--primary);--tap-tint:rgba(255,159,10,.10);--glass:rgba(255,255,255,.5);--glass-hi:rgba(255,255,255,.95);--glass-edge:rgba(255,255,255,.6);--glass-sh:rgba(163,82,0,.14);--cv-gl:rgba(255,255,255,.52);--cv-gl-on:rgba(255,255,255,.76);--tap-ring:rgba(255,159,10,.26);--scrim:rgba(20,20,20,.40);--toast:#141414;--shadow:rgba(20,20,20,.14);
   --glow-a:rgba(255,159,10,.14);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.10);
   --bar:#FFFFFF;
   --ic-p:#FFFFFF;--ic-ps:#CFCFCF;--ic-pes:#8E8E8E;--ic-pef:#E4E4E4;--ic-pedge:#B5B5B5;   /* 3.29.0 neutral: the light look has no warm grey */
@@ -1074,14 +1074,18 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pf-f2{-webkit-mask-image:linear-gradient(transparent 18%,#000 48%);mask-image:linear-gradient(transparent 18%,#000 48%)}
 .pf-f3{-webkit-mask-image:linear-gradient(transparent 40%,#000 75%);mask-image:linear-gradient(transparent 40%,#000 75%)}
 .pf-shut{position:absolute;top:calc(var(--dp) / -2);right:0;bottom:0;left:0;width:100%;display:none;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.pf.open .pf-shut{display:block}
-.pf .icon-btn.prof-gear,.pf-me{position:absolute;top:0;right:0;background:var(--surface);--mi-in:var(--surface)}
+.pf .icon-btn.prof-gear,.pf-me{position:absolute;top:0;right:0;background:var(--surface)}
 .pf-me,.mk-fc.wide{display:flex;align-items:center;padding:0 16px 0 12px;font-size:var(--fs-sm);font-weight:600;letter-spacing:var(--ls-sm);white-space:nowrap}.pf-me .mi,.mk-fc.wide .mi{margin-right:8px}.pf-me{min-height:var(--tap);border:0;border-radius:var(--r-pill);color:var(--ink);visibility:hidden;opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pf .prof-top{left:12px;pointer-events:none}.pf .icon-btn.pf-bk{position:absolute;top:0;left:0;border:0;background:var(--surface);visibility:hidden;opacity:0}   /* 3.302.0 (the owner) the whole cover is a page of its own: its Back, on its left */
+.pf .prof-top{left:12px;pointer-events:none}.pf .icon-btn.pf-bk{position:absolute;top:0;left:0;border:0;background:var(--surface);overflow:hidden;visibility:hidden;opacity:0}   /* 3.302.0 (the owner) the whole cover is a page of its own: its Back, on its left */
 .pf .icon-btn.pf-bk .li{width:30px;height:30px}   /* 3.307.3 (the owner: one arrow in the whole app) as large as every other Back, in the very middle; no line round its patch, as round the hexagon's (3.307.2) */
-.pf .icon-btn.pf-bk:active,.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--surface-2);--mi-in:var(--surface-2)}
-.pf .icon-btn.prof-gear,.pf .icon-btn.prof-gear:active{padding:4px;background-clip:content-box}   /* 3.305.4 (the owner) the patch behind Settings a little smaller, 36 px; the place to tap stays 44 */
-.prof-gear,.pf-me{transition:transform calc(.22 * var(--t-rp-tap)) var(--ease-std)}.prof-gear.sw,.pf-me.sw{transform:scale(1.15)}   /* 3.306.0 (the owner, 24 Dec 2026) under the finger the two hexagons grow just as the Training's replay button does (tr-rp-go) */
-.mk-pg{z-index:41;overflow:hidden;border-radius:calc(2 * var(--r-lg));will-change:transform,opacity;-webkit-transform-origin:0 0;transform-origin:0 0}.mk-un{z-index:0}.mk-un .pf:not(.open) .pf-cover{-webkit-clip-path:inset(-8px -8px calc(100% - var(--cv) - 8px));clip-path:inset(-8px -8px calc(100% - var(--cv) - 8px))}.mk-off{pointer-events:none}.mk-no,.mk-hd{visibility:hidden !important}   /* 3.306.0 (the owner) a page that opens out of its hexagon and closes into it (markMove): the moving page over all, the bar too; the other lies still under it; the page left takes no taps */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.pf .icon-btn.pf-bk,.pf .icon-btn.prof-gear,.pf-me{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}}   /* 3.310.0 (the owner, 24 Dec 2026) the patches on the cover are glass, as the result's ? and replay: see-through, the photo behind them blurred; just enough colour in them that the words read (4.5 : 1) on any photo, a white one too */
+.pf .icon-btn.pf-bk:active,.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--cv-gl-on)}
+.pf .icon-btn.prof-gear{top:4px;right:4px;width:36px;height:36px;min-width:0;min-height:0;padding:0}.pf .prof-gear:after{content:'';position:absolute;top:-4px;right:-4px;bottom:-4px;left:-4px}   /* 3.305.4 (the owner) the patch behind Settings a little smaller, 36 px; the place to tap stays 44 */
+.prof-gear,.pf-me,.pf-bk{transition:transform calc(.22 * var(--t-rp-tap)) var(--ease-std)}.prof-gear.sw,.pf-me.sw,.pf-bk.sw{transform:scale(1.15)}   /* 3.306.0 (the owner, 24 Dec 2026) under the finger the two hexagons grow just as the Training's replay button does (tr-rp-go) */
+.pf-bk.fly{animation:pf-fly calc(.44 * var(--t-rp-tap)) linear both}.pf-bk.fly .li{animation:pf-fly-a calc(.44 * var(--t-rp-tap)) var(--ease-q-out) both}   /* 3.310.0 (the owner) tapped, the arrow flies on, out of its patch, and the patch goes with it, while the sheet already comes: 220 ms, nothing waits for it */
+@keyframes pf-fly{0%,45%{opacity:1}100%{opacity:0}}
+@keyframes pf-fly-a{to{transform:translate3d(-40px,0,0)}}
+.mk-pg{z-index:41;overflow:hidden;border-radius:calc(2 * var(--r-lg));will-change:transform,opacity;-webkit-transform-origin:0 0;transform-origin:0 0}.mk-un{z-index:0}.mk-un .pf:not(.open) .pf-cover{-webkit-clip-path:inset(-8px -8px calc(100% - var(--cv) - 8px));clip-path:inset(-8px -8px calc(100% - var(--cv) - 8px))}.mk-off{pointer-events:none}.mk-no,.mk-hd{visibility:hidden !important}.pf .mk-no{visibility:visible !important;color:transparent;pointer-events:none}.pf .mk-no .mi{visibility:hidden}   /* 3.306.0 (the owner) a page that opens out of its hexagon and closes into it (markMove): the moving page over all, the bar too; the other lies still under it; the page left takes no taps */
 .mk-bk{position:absolute;top:0;right:0;bottom:0;left:0;z-index:41;overflow:hidden;pointer-events:none}.mk-bk i,.mk-gh{position:absolute;top:0;left:0;-webkit-transform-origin:0 0;transform-origin:0 0}.mk-v,.mk-b{width:100%;height:100%}.mk-v,.mk-d,.mk-b{background:var(--bg)}.mk-d{border-radius:50%}   /* 3.306.1 under the moving page: the veil, then its ground, four discs and two bars that together are the round window, all in the page's colour */
 .mk-fc{display:flex;align-items:center;height:var(--tap);color:var(--ink);-webkit-transform-origin:0 0;transform-origin:0 0}
 .mk-tw{position:absolute;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4px);mask-image:linear-gradient(90deg,transparent,#000 4px)}.mk-tx{position:absolute;top:0;left:0;display:flex;align-items:center;height:var(--tap);color:var(--ink);font-size:var(--fs-sm);font-weight:600;letter-spacing:var(--ls-sm);white-space:nowrap;-webkit-transform-origin:0 0;transform-origin:0 0}   /* 3.306.1 (the owner) Edit profile's words go into the rolling hexagon: their last 4 px before it they fade, as if they went into something */
@@ -6442,7 +6446,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.309.0',
+  VERSION: '3.310.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -8497,12 +8501,12 @@ function markStop() {
    place it had come to; then it goes back the way it came, its words too */
 function markMove(out, m, s) {
   var pg = out ? outEl : elScreens, un = out ? elScreens : outEl, W = m.W, H = m.H, half = out && s.q < 1, a = half ? s.m : m, go = m.tx && !out ? ME_GO : 0,
-    T = out ? MARK_OUT * (half ? 0.5 + s.q / 2 : 1) : go + MARK_IN, N = Math.ceil(T * 0.12), wide = out && !half && !!m.tx, words = !!m.tx && !wide, bk = document.createElement('div'), kf = [], el = [], all = [], st = [], i, j, D = 0, K, ic, fc, tw, tx = 0, ty = 0, g, o = { duration: T, fill: 'both' };
+    T = out ? MARK_OUT * (half ? 0.5 + s.q / 2 : 1) : go + MARK_IN, N = Math.ceil(T * 0.12), wide = out && !half && !!m.tx, words = !!m.tx && !wide, bk = document.createElement('div'), gp = document.createElement('div'), kf = [], el = [], all = [], st = [], i, j, D = 0, K, ic, fc, tw, tx = 0, ty = 0, g, o = { duration: T, fill: 'both' };
   function part(v, x, y) { return Math.max(0, Math.min(1, (v - x) / (y - x))); }
   function mix(x, y, v) { return x + (y - x) * v; }
   function px(x, y) { return 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)'; }
   function at(t) { var p = markPace(t / T); return out ? { q: s.q * (1 - p), e: half ? s.e * (1 - p) : 0, p: p, m: m } : { q: markPace((t - go) / MARK_IN), e: words ? markPace(t / ME_IN) : 0, p: 1, m: m }; }
-  function add(cls, n) { n = n || document.createElement('i'); if (cls) n.className = cls; bk.appendChild(n); el.push(n); kf.push([]); return n; }
+  function add(cls, n) { n = n || document.createElement('i'); if (cls) n.className = cls; (/^mk-[db]$/.test(cls) ? gp : bk).appendChild(n); el.push(n); kf.push([]); return n; }
   clearTimeout(inT);
   for (i = 0; i <= N; i++) {                                       // the round window at each step (120 a second)
     j = at(T * i / N); j.k = mix(a.k, m.k, j.p); j.X = mix(a.x, m.x, j.p); j.Y = mix(a.y, m.y, j.p);
@@ -8511,7 +8515,7 @@ function markMove(out, m, s) {
     D = Math.max(D, 2 * j.r); st.push(j);
   }
   bk.className = 'mk-bk'; bk.setAttribute('aria-hidden', 'true');
-  add('mk-v'); for (i = 0; i < 4; i++) { ic = add('mk-d'); ic.style.width = ic.style.height = D.toFixed(2) + 'px'; } add('mk-b'); add('mk-b');
+  add('mk-v'); bk.appendChild(gp); for (i = 0; i < 4; i++) { ic = add('mk-d'); ic.style.width = ic.style.height = D.toFixed(2) + 'px'; } add('mk-b'); add('mk-b');
   if (words) {                                                     // the words behind an edge just before the hexagon (its corner reaches 8.6 px from its middle)
     tw = document.createElement('div'); tw.className = 'mk-tw'; bk.appendChild(tw);
     el.push(tw.appendChild(document.createElement('span'))); kf.push([]); j = el[7]; j.className = 'mk-tx'; j.textContent = m.tx;
@@ -8531,6 +8535,9 @@ function markMove(out, m, s) {
   });
   el.push(pg); kf.push(st.map(function (j) { return j.c; }));
   if (words) { el.push(ic); kf.push(st.map(function (j) { return j.i; })); }
+  /* 3.310.0 the mark's patch is glass, the window solid: one fades into the other in the first (on the way back the last) 40 ms, so nothing jumps */
+  g = st.map(function (j, i) { return out ? part(T * (1 - i / N), 0, 40) : part(T * i / N, 0, 40); });
+  el.push(gp, m.el); kf.push(g.map(function (v) { return { opacity: v }; }), g.map(function (v) { return { opacity: 1 - v }; }));
   markNow = g = { out: out, el: m.el, bk: bk, all: all, at: at, bar: elPhone.classList.contains('bar-top') };
   elPhone.insertBefore(bk, pg); pg.className = out ? 'mk-pg' : 'mk-pg mk-hd'; un.className = 'mk-un'; outEl.className += ' mk-off'; m.el.classList.add('mk-no');   // (the mark itself is the moving one meanwhile: never two)
   if (!out) elPhone.classList.add('bar-top');                      // the top fade is the new page's: it comes when the page is there
@@ -13669,7 +13676,7 @@ AFTER.profile = function (sc) {
     pic.style.transform = 'translate3d(0,' + mid.toFixed(2) + 'px,0) scale(' + (1.06 - 0.06 * p).toFixed(4) + ')';   // its middle stays in the middle of what is seen of it
     pic.style.filter = h < 1 ? 'blur(' + (2 * (1 - h)).toFixed(2) + 'px) brightness(' + (0.8 + 0.2 * h).toFixed(3) + ')' : 'none';
     add.style.transform = 'translate3d(0,' + (mid - 42 * (1 - p)).toFixed(2) + 'px,0)';   // (shut, in the middle of the room over the picture)
-    mark(gear, 1 - ease(h, 0.15, 0.5)); mark(me, ease(h, 0.5, 0.9)); mark(bk, ease(p, 0.7, 0.98));
+    mark(gear, 1 - ease(h, 0.15, 0.5)); mark(me, ease(h, 0.5, 0.9)); if (!bk.classList.contains('fly')) mark(bk, ease(p, 0.7, 0.98));
     topb.style.transform = y < 0 ? 'translate3d(0,' + y.toFixed(2) + 'px,0)' : 'none';
     pg.classList.toggle('open', y > 1);
   }
@@ -13743,11 +13750,16 @@ AFTER.profile = function (sc) {
   self = PF = {
     tap: function () { size(); if (ent.pf && ent.pf.at === 2) return; if (y >= half - 2) to(full, 1, 0); else { if (y <= 1) u = 0; to(half, 0, 0); } },
     shut: function () { if (y <= 1) return false; to(0, u, 0); return true; },
+    fly: function () {                                             // 3.310.0 the cover's Back, tapped: its arrow flies off as the sheet comes
+      if (y <= 1 || calmMotion() || bk.classList.contains('fly') || getComputedStyle(bk).visibility === 'hidden') return;
+      mark(bk, 1); bk.classList.add('fly');
+      setTimeout(function () { bk.classList.remove('fly'); if (PF === self) draw(); }, TR_RP_MS * 0.44);
+    },
     cover: function () { var im2; pic.innerHTML = ''; if (COVER.im) { pic.appendChild(COVER.im); im2 = COVER.im.cloneNode(false); im2.className = 'pf-img under'; pic.appendChild(im2); } add.hidden = !COVER.none; },
     size: function () { stop(); d = null; rest(); },
     at: function () { return { y: y, u: u, half: half, full: full, min: min }; }
   };
-  dpShow(face, user); swell(gear); swell(me);
+  dpShow(face, user); [gear, me, bk].forEach(function (e) { swell(e); sureTap(e); });
   self.cover(); rest();
 };
 /* 3.306.0 (the owner, 24 Dec 2026) a hexagon under the finger grows as the replay button does (TR_RP_MS: up in its first 22 %, back in its last) */
@@ -13759,7 +13771,22 @@ function swell(el) {
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { el.addEventListener(n, off); });
 }
 ACTIONS['cover-tap'] = function () { if (PF) PF.tap(); };
-ACTIONS['cover-shut'] = function () { if (PF) PF.shut(); };
+/* 3.310.0 (the owner: "one tap does nothing, it takes two") a mark on the cover is a real button: let go on it, it is tapped. The phone gives no
+   click when the finger slid a few px meanwhile, and a tap just after a pull was taken for the pull's own end (onClick, swEnd) */
+function sureTap(el) {
+  var id = null, tm = 0, did = 0;
+  el.addEventListener('pointerdown', function (ev) { if (!ev.isPrimary || (ev.pointerType === 'mouse' && ev.button !== 0)) return; id = ev.pointerId; swEnd = 0; clearTimeout(tm); tm = 0; });
+  el.addEventListener('pointercancel', function () { id = null; });
+  el.addEventListener('pointerup', function (ev) {
+    var r;
+    if (ev.pointerId !== id) return;
+    id = null; r = el.getBoundingClientRect();
+    if (ev.clientX < r.left - 8 || ev.clientX > r.right + 8 || ev.clientY < r.top - 8 || ev.clientY > r.bottom + 8) return;
+    tm = setTimeout(function () { tm = 0; if (!document.body.contains(el)) return; el.click(); did = Date.now(); }, 50);   // the phone's own click comes first, if it comes
+  });
+  el.addEventListener('click', function (ev) { clearTimeout(tm); tm = 0; if (Date.now() - did < 400) { ev.stopPropagation(); ev.preventDefault(); } });   // never twice
+}
+ACTIONS['cover-shut'] = function (el) { if (!PF) return; if (el && el.classList.contains('pf-bk')) PF.fly(); PF.shut(); };
 
 /* 3.295.0 (the owner, 21 Dec 2026) the profile, changed in one place: the picture, the name, the IOPET ID and the bio */
 SCREENS['profile-edit'] = function () {
