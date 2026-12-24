@@ -1128,7 +1128,8 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .menu-item:active,.menu-item.press,.prof-gear:active{--mi-in:var(--surface-2)}
 .menu-lbl{flex:1;min-width:0;min-width:min-content;font-size:var(--fs-md);font-weight:600;letter-spacing:var(--ls-md)}
 .menu-meta{flex:0 1 auto;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-sm);color:var(--ink2);margin-right:4px;letter-spacing:var(--ls-sm)}
-.menu-arrow{flex:none;display:flex;color:var(--ink3)}
+.menu-arrow{flex:none;display:flex}
+.li.li-go{display:block;width:20px;height:20px;color:var(--edge)}.co-row .li-go{color:var(--line-2)}   /* 3.308.0 (the owner) a row's ›: as large as the Back's head, in the 20 px place it had, so no word moves (rowGo); as faint as its own panel's border */
 .menu-item.wrap .menu-meta{white-space:normal;text-align:right;line-height:1.35}
 .menu-item.danger .menu-lbl{color:var(--wrong-ink)}
 .sign-out{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--h-btn);padding:8px 16px;background:transparent;border:var(--bw-ctl) solid var(--outline);border-radius:var(--r-pill);font-size:var(--fs-lg);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);color:var(--ink2);margin-top:24px !important;transition:transform var(--t-press) var(--ease-swift)}
@@ -1182,7 +1183,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .ach-card.locked .ach-desc{margin-bottom:8px}
 .faq-item{background:var(--surface);border:var(--bw-edge) solid var(--edge);border-radius:var(--r-md);margin-top:8px !important;overflow:hidden;box-shadow:var(--edge-in)}
 .faq-q{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:var(--h-row);padding:12px 16px;font-size:var(--fs-xs);font-weight:600;line-height:1.4;letter-spacing:var(--ls-xs)}
-.faq-chev{flex:none;margin-left:8px;color:var(--cream40);font-size:var(--fs-xs);transition:transform var(--t-state) var(--ease-swift);letter-spacing:var(--ls-xs)}
+.faq-chev{flex:none;margin-left:8px;transition:transform var(--t-state) var(--ease-swift)}
 .faq-chev .li{transform:rotate(90deg)}
 .faq-item.open .faq-chev{transform:rotate(180deg)}
 .faq-a{display:none;padding:0 16px 16px;font-size:var(--fs-xs);color:var(--cream60);line-height:1.6;letter-spacing:var(--ls-xs)}
@@ -1249,7 +1250,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 /* ── ACCOUNT & BACKUP ── */
 .nudge{display:flex;align-items:flex-start;width:100%;text-align:left;background:var(--info-bg);border:var(--bw-edge) solid var(--info-line);border-radius:var(--r-md);padding:12px 16px;font-size:var(--fs-xs);font-weight:600;color:var(--info-ink);line-height:1.5;box-shadow:var(--edge-in);letter-spacing:var(--ls-xs)}
 .nudge .li{margin:0 8px 0 0}
-.nudge .li.nudge-go{margin:0 0 0 auto;color:var(--ink3)}   /* 3.31.0 the row is the button: a chevron instead of "Tap here" */
+.nudge .li.nudge-go{margin:0 0 0 auto;align-self:center}   /* 3.31.0 the row is the button: a chevron instead of "Tap here" */
 .nudge:active{transform:scale(.98)}
 .acct-email{font-size:var(--fs-md);font-weight:600;word-break:break-all;margin-top:4px !important;letter-spacing:var(--ls-md)}
 .chip{display:inline-block;border-radius:var(--r-pill);padding:4px 8px;font-size:var(--fs-cap);font-weight:700;letter-spacing:var(--ls-cap);text-transform:uppercase}   /* 3.11.0 a small label: CAPS, spaced */
@@ -6440,7 +6441,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.307.3',
+  VERSION: '3.308.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -8988,7 +8989,7 @@ function toggleRow(group, key, on, label, desc) {
 function grp(h) { return '<div class="menu-group">' + h + '</div>'; }   // 3.24.0 the rows of one section in one box, hairlines between (as on the You tab)
 function menuRow(attrs, ico, label, meta, extra) {
   return '<button class="menu-item' + (extra || '') + '" ' + attrs + '><span class="menu-ico">' + mi(ico, 22) + '</span><span class="menu-lbl">' + label + '</span>' +
-    (meta ? '<span class="menu-meta">' + meta + '</span>' : '') + '<span class="menu-arrow">' + li('chev', 20) + '</span></button>';
+    (meta ? '<span class="menu-meta">' + meta + '</span>' : '') + '<span class="menu-arrow">' + rowGo() + '</span></button>';
 }
 /* the bar's colour says the one thing that matters (3.10.0): vermilion while the password would be refused or is weak, green when
    it is strong, grey in between — the theme's own colours, never red */
@@ -9514,7 +9515,7 @@ function courseRow(c, cur, big) {
   if (c.banner && !c.group && courseOpen(c.id)) return courseBanner(c, cur);
   var open = c.group || courseOpen(c.id), mine = !c.group && cur && (cur === c.id || cur.indexOf(c.id + '-') === 0), right, sub = esc(c.sub);
   if (c.group) sub += '<span class="co-state' + (c.n ? ' on' : '') + '">' + (c.n ? c.n + ' ' + c.unit[c.n === 1 ? 0 : 1] + ' available now' : 'Opening soon') + '</span>';
-  right = !open ? '<span class="co-soon">Coming soon</span>' : (mine ? '<span class="co-cur">Current</span>' : '') + '<span class="menu-arrow">' + li('chev', 20) + '</span>';
+  right = !open ? '<span class="co-soon">Coming soon</span>' : (mine ? '<span class="co-cur">Current</span>' : '') + '<span class="menu-arrow">' + rowGo() + '</span>';
   return '<button type="button" class="co-row' + (big ? ' big' : '') + (open ? '' : ' locked') + (c.group && !c.n ? ' soon' : '') + (mine ? ' current' : '') + '" data-act="course-open" data-id="' + c.id + '"' +
     (open ? '' : ' aria-disabled="true"') + (mine ? ' aria-current="true"' : '') + '><span class="co-ico" aria-hidden="true">' + (c.num ? '<b>' + c.num + '</b>' : li(has(EMOJI_LI, c.emoji) ? EMOJI_LI[c.emoji] : 'book', 22)) + '</span>' +
     '<span class="co-info"><span class="co-name">' + esc(c.name) + '</span>' + (sub ? '<span class="co-sub">' + sub + '</span>' : '') + '</span>' +
@@ -9647,8 +9648,8 @@ SCREENS.home = function () {
   for (i = 0; i < 7; i++) wxp += dayRec(u, dayKey(addDays(now(), -i))).xp;
   html = '<div class="page bg-dash nav-pad home hm' + (done ? ' is-done' : '') + '">' + homeTop(u, st, wxp);
   if (!Store.persistent()) html += '<div class="alert warn">This browser blocks saving: progress is lost on close</div>';
-  if (db.auth && !db.auth.verified) html += '<button class="nudge" data-act="go" data-to="verify">' + li('mail', 18) + '<span>Confirm your email to back up</span>' + li('chev', 18, 'nudge-go') + '</button>';
-  else if (u.guest && u.answered >= 20) html += '<button class="nudge" data-act="go" data-to="account">' + li('cloud', 18) + '<span>Back up your progress</span>' + li('chev', 18, 'nudge-go') + '</button>';
+  if (db.auth && !db.auth.verified) html += '<button class="nudge" data-act="go" data-to="verify">' + li('mail', 18) + '<span>Confirm your email to back up</span>' + rowGo('nudge-go') + '</button>';
+  else if (u.guest && u.answered >= 20) html += '<button class="nudge" data-act="go" data-to="account">' + li('cloud', 18) + '<span>Back up your progress</span>' + rowGo('nudge-go') + '</button>';
   t = recommendTopic(u);
   if (done) html += homeDone(u, st);
   else if (t) html += homeToday(u, t, st > 0 && u.lastDay !== tk ? '<div class="hm-line">Practise today to keep your streak</div>' : '');
@@ -9708,6 +9709,7 @@ var LI_PATHS = {
   share: '<circle cx="17.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/><path d="M8.7 10.7l6.6-3.9M8.7 13.3l6.6 3.9"/>',
   play: '<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>',
   chev: '<path d="M9.5 6l6 6-6 6"/>',
+  go: '<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M9.86 7.71L14.15 12L9.86 16.29"/></g>',   /* 3.308.0 (the owner) a row's ›: the Back arrow's own head, turned round: its line, its square ends, its two fins (§12.18). Drawn by rowGo() only */
   back: '<path d="M14.5 6l-6 6 6 6"/>',
   arrow: '<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M11 7.71L6.71 12L11 16.29"/><path d="M6.71 12H18.7"/></g>',   /* the Back. 3.305.3 (the owner) short arms, a bolder line, square ends and a sharp point: held in the drawing, so it is the same everywhere (§12.18). 3.307.1 its strokes apart, as they move (navMorph) */
   check: '<path d="M4.15 11.65L9.5 17L19.85 6.65" stroke-linecap="butt" stroke-linejoin="miter"/>',   /* 3.142.0 (the owner) every tick as Brilliant's: flat-cut ends, a sharp elbow (the ends reach as far as the round ones did) */
@@ -9790,6 +9792,7 @@ function mi(name, size) {
   return '<svg class="mi" viewBox="0 -2.5 64 64" style="width:' + size + 'px;height:' + size + 'px" aria-hidden="true" focusable="false"><g class="mi-f"' + (q.t ? ' transform="' + q.t + '"' : '') + '>' +
     side + (q.m ? '<path d="' + q.m + '"/>' : '') + (q.d ? '<path class="mi-d" d="' + q.d + '"/>' : '') + (q.n ? '<path class="mi-n" d="' + q.n + '"/>' : '') + '</g></svg>';
 }
+function rowGo(cls) { return li('go', 0, 'li-go' + (cls ? ' ' + cls : '')).replace('0 0 24 24', '4 4 16 16'); }   // 3.308.0 the › at the end of a row that opens something: one drawing, its panel's border colour. The middle 16 units in 20 px: as large as in the Back's 30 px box, without its empty rim
 function li(name, size, cls) {
   return '<svg class="li' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24"' + (size ? ' style="width:' + size + 'px;height:' + size + 'px"' : '') + ' aria-hidden="true" focusable="false">' + LI_PATHS[name] + '</svg>';
 }
@@ -13594,7 +13597,7 @@ SCREENS.profile = function () {
     (u.bio ? '<button class="prof-bio" data-act="bio-edit">' + esc(u.bio) + '</button>' : '') +
     '<button class="link prof-edit" data-act="go" data-to="profile-edit">Edit profile</button></div>' +
     '<button class="ach-strip" data-act="go" data-to="achievements">' + statIcon('star', 40) + '<span class="grow"><span class="ach-strip-t">Achievements</span><span class="ach-strip-l num">' + got + '/' + ACH.length + '</span>' +
-    '<span class="pbar thin"><i style="width:' + pct(got, ACH.length) + '%"></i></span></span><span class="menu-arrow">' + li('chev', 20) + '</span></button>' +
+    '<span class="pbar thin"><i style="width:' + pct(got, ACH.length) + '%"></i></span></span><span class="menu-arrow">' + rowGo() + '</span></button>' +
     '<div class="menu-group">' +
     menuRow('data-act="go" data-to="course"', 'book', 'Course', esc(courseName(courseOf(u))), ' wrap') +
     menuRow('data-act="go" data-to="goals"', 'target', 'My goal', left > 0 ? plural(left, 'day') + ' left' : u.goal.daily + ' a day') + '</div></div>' +
@@ -14348,7 +14351,7 @@ function legalRows() {                                               // the poli
 SCREENS.help = function () {
   var u = user, mine = topicsOf(u), html = '<div class="page bg-profile">' + subHead('Help & Support') + '<div class="tier-label">Frequently asked</div><div class="menu-group">';
   FAQ.forEach(function (f, i) {
-    html += '<div class="faq-item"><button class="faq-q" data-act="faq" data-i="' + i + '" aria-expanded="false"><span>' + f.q + '</span><span class="faq-chev">' + li('chev', 18) + '</span></button>' +
+    html += '<div class="faq-item"><button class="faq-q" data-act="faq" data-i="' + i + '" aria-expanded="false"><span>' + f.q + '</span><span class="faq-chev">' + rowGo() + '</span></button>' +
       '<div class="faq-a">' + f.a + '</div></div>';
   });
   html += '</div><div class="tier-label">Contact</div>' +
@@ -16592,7 +16595,7 @@ function packRows(u, p) {
     }
     return '<button class="topic-row" data-act="start" data-topic="' + t.id + '"><span class="topic-emoji-big" style="background:var(--t-violet)">' + t.emoji + '</span><span class="topic-info">' +
       '<span class="topic-row-name">' + t.name + '</span><span class="topic-row-meta">' + meta + '</span><span class="pbar thin"><i style="width:' + bar + '%"></i></span></span>' +
-      '<span class="topic-right">' + (t.mock && !past.n ? li('chev', 18) : bar + '%') + '</span></button>';
+      '<span class="topic-right">' + (t.mock && !past.n ? rowGo() : bar + '%') + '</span></button>';
   }).join('');
 }
 function packSection(u) {
