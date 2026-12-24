@@ -516,9 +516,9 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: 'the open cover\'s Back: its arrow as wide as the hexagon across from it, in the middle, no line round it (row 41; measured in "every course alike")', since: '3.307.2', status: 'FINAL, the owner, 24 Dec 2026',
+    ,{ what: 'the open cover\'s Back: its arrow as large as every other Back, in the middle, no line round it (row 41; measured in "every course alike")', since: '3.307.2, 3.307.3', status: 'FINAL, the owner, 24 Dec 2026',
       test: () => { const e = [];
-        for (const line of ['.pf .icon-btn.pf-bk{position:absolute;top:0;left:0;border:0;background:var(--surface);', '.pf .icon-btn.pf-bk .li{-webkit-transform:scale(1.3987);transform:scale(1.3987)}'])
+        for (const line of ['.pf .icon-btn.pf-bk{position:absolute;top:0;left:0;border:0;background:var(--surface);', '.pf .icon-btn.pf-bk .li{width:30px;height:30px}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
@@ -1236,9 +1236,9 @@ const server = http.createServer((req, res) => {
         if (d !== '0 0') throw new Error(n + ', where the real mark takes over: ' + d + ' (pixels that change, drawings left)');
       };
       await same("Settings' Back", true, '#screens .icon-btn[data-act=back]'); await page.goBack(); await page.waitForTimeout(900); await same("the open cover's Back", true, '.pf-bk');
-      // 3.307.2 (the owner) on the open cover the arrow (13.40 of its 24, point and line) is as wide as the hexagon across from it (50 of 64), in the middle of its 44 px round, no line round that
-      const cb = await page.evaluate(() => { const o = [], k = document.querySelector('.pf-bk .li').getBoundingClientRect(), y = document.querySelector('.pf-bk'), z = y.getBoundingClientRect(), g = k.width * 13.404 / 24 - document.querySelector('.pf-me .mi').getBoundingClientRect().width * 50 / 64;
-        if (Math.abs(g) > .1) o.push('not as wide as the hexagon: ' + g.toFixed(2) + ' px'); if (Math.abs(k.left + k.width / 2 - z.left - z.width / 2) > .1 || Math.abs(k.top + k.height / 2 - z.top - z.height / 2) > .1) o.push('not in the middle'); if (getComputedStyle(y).borderTopWidth !== '0px' || Math.abs(z.width - 44) > .1 || Math.abs(z.height - 44) > .1) o.push('a line round it, or not 44 px'); return o.join('; '); });
+      // 3.307.3 (the owner) on the open cover the arrow is as large as every other Back (30 px drawn, see same() above), in the middle of its 44 px round, no line round that
+      const cb = await page.evaluate(() => { const o = [], k = document.querySelector('.pf-bk .li').getBoundingClientRect(), y = document.querySelector('.pf-bk'), z = y.getBoundingClientRect(), g = k.width - 30;
+        if (Math.abs(g) > .05) o.push('not as large as every other Back: ' + g.toFixed(2) + ' px'); if (Math.abs(k.left + k.width / 2 - z.left - z.width / 2) > .1 || Math.abs(k.top + k.height / 2 - z.top - z.height / 2) > .1) o.push('not in the middle'); if (getComputedStyle(y).borderTopWidth !== '0px' || Math.abs(z.width - 44) > .1 || Math.abs(z.height - 44) > .1) o.push('a line round it, or not 44 px'); return o.join('; '); });
       if (cb) throw new Error("the open cover's Back: " + cb);
       // 0. 3.306.0 (the owner) the You tab's two hexagons grow under the finger and go back if it slides off; their page opens out of them and closes into them; 3.306.1 "Edit profile" first: its words slide left and are gone just before the rolling hexagon (with motion reduced nothing grows, rolls or opens)
       const one = fn => page.evaluate(fn), left = () => one(() => document.querySelectorAll('.mk-pg, .mk-un, .mk-bk, .mk-no, .mk-hd, .sw, .scr-out, .scr-in').length), scr = () => one(() => document.querySelector('#screens > .screen').getAttribute('data-screen'));
