@@ -579,9 +579,9 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
 | pop (`--t-pop`, `--ease-pop`) | 250 ms | spring k 400, c 28, m 0.8: 1.9 % overshoot | a tapped chip or field (out 3 % and back); a quiz option and the right answer no longer (3.56.0, colours only) |
 | sheet (`--t-sheet`, `--ease-sheet`) | 280 ms | spring k 400, c 35.8, m 0.8: critically damped, no bounce | sheets (from 100 % below), the brand above the sign-in sheet, the progress bar |
 | page change (`pageOut()`; `--t-out`, `--t-in`, `--t-late`) | 130 ms, the quiet parts 240 ms | the page left: 80 ms `linear` (`--ease-leave`); the new one: 110 ms swift, from 20 ms on; its quiet parts: 120 ms swift, from 120 ms on (3.301.0) | every page to every page, the four tabs too (below) |
-| a page out of its mark (`markMove()`; `MARK_IN`, `MARK_OUT`) | 400 ms open, 340 ms shut | the sheet's spring, no bounce | Settings and Edit profile, out of their hexagon on the You tab and into it again (3.306.0, below) |
+| a page out of its mark (`markMove()`; `MARK_IN`, `MARK_OUT`) | 300 ms open, 260 ms shut (400 and 340 until 3.306.1) | `markPace()`: up to speed in the first fifth, then even, a soft stop, no bounce | Settings and Edit profile, out of their hexagon on the You tab and into it again (3.306.0, below) |
 | a mark grows (`swell()`; 22 % of `--t-rp-tap`) | 110 ms | standard | the You tab's two hexagons under a finger: to 1.15, as the Training's replay button (3.306.0) |
-| words into a mark (`meWind()`; `ME_MS`, `ME_GO`) | 360 ms, the page starts at 270 | `cubic-bezier(.33,.1,.6,1)` | "Edit profile" rolls up into its hexagon (3.306.0) |
+| words into a mark (`ME_IN`, `ME_GO`) | 220 ms, the page starts at 150: 450 ms in all | the same pace | "Edit profile" slides into its rolling hexagon and is gone (3.306.1, below) |
 | look change | 200 ms | `linear` | light ↔ dark on a screen that is showing: the whole page dissolves (see §2b) |
 | celebrate | 600–1000 ms, once | | reward moments, count-up numbers; they never block the next tap |
 
@@ -610,12 +610,22 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
     - Settings opens at the tap, with no wait: the patch, which has the page's own ground, grows from where it stands into the page. It is
       round at first and its hexagon grows with it; the hexagon goes as the page's words come (never both loud); the You tab lies still
       under it and fades. No shadow, no dimming, no colour.
-    - Edit profile: first its words roll up. The hexagon turns left like a reel and the letters run into it one after another, over its top and
-      round it, smaller and closer, while the patch draws in to the hexagon's round; as the last ones go in, the page opens out of that round.
+    - Edit profile: first its words go in (3.306.1, the owner: "no need to wrap the whole text round it; as the icon rolls the text goes from
+      right to left and is rubbed out, from 2 to 4 px before the place where it rolls, as if it went into something and ended there"). The
+      hexagon rolls to the left in its place, half a turn, and stays where it is; the words slide left with the patch's right end. Their last
+      4 px before it they fade, and they are gone just before its corner: no letter ever touches it or lies on it. As the last ones go, the
+      page opens out of the round patch that is left. (3.306.0 wound them round it.)
+    - **Ultra smooth, short, nothing heavy** (3.306.1, the owner: "it feels a little laggy; it must be ultra smooth, and take no more time than it
+      needs"). Only `transform` and `opacity` move, so the phone's compositor plays all of it by itself: no `clip-path`, no `filter`, no size,
+      nothing painted anew on the way, and a busy app cannot hold it up. The round window is four discs and two bars in the page's own ground
+      with the page on them, and a veil in the same ground takes the You tab away (3.306.0 cut the window with `clip-path`, and the whole page
+      was painted again in every picture: that was the lag). The page is measured at the tap and drawn one picture after the motion has
+      begun, as it is not seen before a third of the way. Any later motion of a whole page keeps to this.
     - Back (the arrow, the phone's Back) takes the page into the same mark, wherever it then stands; the mark is there, whole, as the page
-      arrives. Back while it still opens turns it round from where it is; Back while the words roll puts them back and opens nothing.
+      arrives. Back while it still opens takes everything back the way it came, from the very place it had come to, the words too. No tap
+      counts until the page stands.
     - A page that did not come out of its mark (the text link "Edit profile" under the name) comes and goes by the one fade.
-    - Reduce animations or the phone's reduce-motion: nothing grows, rolls or opens; the page just changes. On a phone whose browser is
+    - Reduce animations or the phone's reduce-motion: nothing grows, rolls, slides or opens; the page just changes. On a phone whose browser is
       from before mid-2020 (no `KeyframeEffect`) both pages come and go by the one fade.
   - Opacity only, on the compositor. The page left keeps its scroll and its size, takes no taps, and is gone at
     the end. It needs no View Transitions, so old phones get the same.
@@ -898,7 +908,7 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     clear band is what shows over the sheet at rest, the ring is where the picture stands. "Move and zoom" opens it again.
   - One place, two marks (top right, on `--surface` so they read on any photo): the gear (Settings), and on the open cover "Edit
     profile" with a small gear, written out so the two are never mistaken. They fade and blur into each other. Each page opens out of
-    its mark and closes into it (3.306.0, §7).
+    its mark and closes into it (3.306.0, 3.306.1, §7).
   - Edit profile holds the profile and its account: Name, DP name, IOPET ID, Bio, Cover photo, then Account & backup, 24 px apart.
   - The cover is private and kept on this phone only (IndexedDB `iopet.photo`, `cover:` and the profile's id, at most 1440 px,
     JPEG), never sent; it goes with Remove cover, a sign-out that clears the phone, and the profile. A guest's comes along into the account.
