@@ -535,6 +535,30 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: 'the DP editor: the DP stands still, one place and one size, on every step (row 42; measured in the step "the DP editor")', since: '3.303.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["box.style.top = t + 'px'; box.style.width = box.style.height = z + 'px';", "pg.classList.toggle('kb', kb); if (kb) return;"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: 'the DP editor: a swipe turns the step and never saves or leaves (row 43; measured in the step "the DP editor")', since: '3.304.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["if (n < (CROP ? 1 : D.first) || n > 5 || (D.n === 2 && dir > 0 && !K.name) || (D.n === 1 && !cutNow())) return null;", "e = x ? swTo(x < 0 ? 1 : -1) : null; if (!e) x *= 0.2;", "if (hit) step(D.n + dir, true);"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: 'the DP editor: the name is moved by touch on every step (row 44; measured in the step "the DP editor")', since: '3.304.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["if (mv || !K.name || (ev.pointerType === 'mouse' && ev.button !== 0) || (D.n === 1 && box.classList.contains('moving') && !ev.isPrimary)) return;", "dpMove(Q, mv.ox + x - mv.jx, mv.oy + y - mv.jy); K.ox = Q.ox; K.oy = Q.oy;", "text(); segs(); pg.classList.add('pp');"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: 'the DP editor: a tap on a part of the DP brings its own settings at once, and Back returns (row 45; measured in the step "the DP editor")', since: '3.307.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["if (K.name && onName(x, y)) return 4;", "? 5 : CROP ? 1 : 0;", "lock(180); step(n); D.was = w; }", "if (t.c && t.n > 1) { CROP.ix = t.c[0]; CROP.iy = t.c[1]; CROP.redraw(); }"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
