@@ -21,6 +21,9 @@ if (!scripts.length) bad('no <script> in index.html');
 scripts.forEach((src, i) => { try { acorn.parse(src, { ecmaVersion: 5 }); ok('index.html script ' + (i + 1) + ' is ES5'); } catch (e) { bad('index.html script ' + (i + 1) + ' is not ES5: ' + e.message); } });
 try { acorn.parse(sw, { ecmaVersion: 5 }); ok('sw.js is ES5'); } catch (e) { bad('sw.js is not ES5: ' + e.message); }
 
+// 3.310.0 (the owner) a finished set's Next set and Start look as the Continue before them, in every course
+if (html.includes('class="btn btn-neutral" data-act="again">Next set<') && html.includes(`class="btn btn-neutral" data-act="start" data-topic="' + nx.id + '">Start<`)) ok("a finished set's Next set and Start look as Continue"); else bad("a finished set's Next set or Start does not look as Continue (.btn-neutral)");
+
 // 2. versions and cached files
 const vApp = (html.match(/VERSION:\s*'([^']+)'/) || [])[1], vSw = (sw.match(/var VERSION = '([^']+)'/) || [])[1];
 if (vApp && vApp === vSw) ok('version ' + vApp + ' in index.html and sw.js'); else bad('version: index.html ' + vApp + ', sw.js ' + vSw + ' (installed apps update only when sw.js changes)');

@@ -417,7 +417,7 @@ Dark and light are the same design. Neither is made from the other by turning co
 
 | Kind | Look | Examples |
 |---|---|---|
-| Primary | orange, 48 px, round ends (3.40.1), dark text, a 4 px edge, full width where it is the screen's one action | Start, Next set, Create account (3.32.0: Check is the neutral ink, §12.15) |
+| Primary | orange, 48 px, round ends (3.40.1), dark text, a 4 px edge, full width where it is the screen's one action | Start, Create account (a finished set's Next set and Start are the neutral Continue, 3.310.0; 3.32.0: Check is the neutral ink, §12.15) |
 | Result / acknowledge | green button after right; neutral button (light grey in dark, near-black in light) after wrong and on reward moments | Continue, Finish |
 | Secondary | a line on what it stands on (`.btn-sec`, `.btn-line`: `--outline`, 48 px (3.40.1), ink words (Skip: `--ink-skip`, the ink at 75 %, §0), semibold; 3.22.0: on every page, it was a filled white button with a shadow in some places), or a quiet text link under the primary | Continue with email, Skip, Cancel, Quit, Change exam and date, Sign out |
 | Not ready (§1c, §12.7) | one look for every primary button that cannot go on yet (3.24.0): a flat grey block (`--surface-3`), a faint `--line-2` line, `--ink-off` words, no edge. A sign-in button in that state still answers a tap (it says what is missing). A second button that cannot be pressed: dimmed to 50 % | Sign in before valid input; Check before a choice; Back up now while it runs |
@@ -1775,7 +1775,7 @@ One page, one job; nothing on it that does not serve that job, and what the app 
   2. Streak, only when it grew today: a glowing orb and pastel rays (`--hl1..4`), a ring as it bursts, the flame springs in; the old count turns
      the flame's colour and gives way to the new one with "Streak started!" / "Streak extended!"; the last five days fade in, today lights last.
   3. What was won, only if anything (a Mark passed, new chapters, an achievement).
-  4. Next: the next card; Start (or Next set) where Continue stood, Practice this again a line button over it.
+  4. Next: the next card; Start (or Next set) where Continue stood and in its look (`.btn-neutral`, 3.310.0, the owner: every button after a set alike), Practice this again a line button over it.
 - 3.264.2 (the owner): Review answers is a line button over Continue on the XP page; the XP rolls up with a thin click (`sfx('tick')`).
 - No other words, no instructions. The flame keeps IOPET's orange (`--primary`), XP is `--win`. Styles under `.spark-page` (by hand).
 
