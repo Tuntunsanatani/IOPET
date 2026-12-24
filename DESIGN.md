@@ -617,7 +617,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
       page opens out of the round patch that is left. (3.306.0 wound them round it.)
     - **Ultra smooth, short, nothing heavy** (3.306.1, the owner: "it feels a little laggy; it must be ultra smooth, and take no more time than it
       needs"). Only `transform` and `opacity` move, so the phone's compositor plays all of it by itself: no `clip-path`, no `filter`, no size,
-      nothing painted anew on the way, and a busy app cannot hold it up. The round window is four discs and two bars in the page's own ground
+      nothing painted anew on the way (nor the bottom bar, 3.306.2), and a busy app cannot hold it up. The round window is four discs and two bars in the page's own ground
       with the page on them, and a veil in the same ground takes the You tab away (3.306.0 cut the window with `clip-path`, and the whole page
       was painted again in every picture: that was the lag). The page is measured at the tap and drawn one picture after the motion has
       begun, as it is not seen before a third of the way. Any later motion of a whole page keeps to this.
@@ -629,7 +629,8 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
       from before mid-2020 (no `KeyframeEffect`) both pages come and go by the one fade.
   - Opacity only, on the compositor. The page left keeps its scroll and its size, takes no taps, and is gone at
     the end. It needs no View Transitions, so old phones get the same.
-  - The bottom bar stays as it is between two tabs; it fades (`--t-fade`) when it comes or goes. The mark at the top left
+  - The bottom bar stays as it is between two tabs; it fades (`--t-fade`) when it comes or goes. With a page out of its mark it has no fade
+    of its own: it lies under the veil as it is, its tab marked, and goes and comes with the You tab (3.306.2). The mark at the top left
     carries over as before (§12.18). One question to the next keeps its own way (3.160.0).
   - Each tab keeps its place (per profile): coming back to Topics opens it where it was left; a second tap on the tab goes
     to the top. Taps wait 300 ms, as on every screen.
