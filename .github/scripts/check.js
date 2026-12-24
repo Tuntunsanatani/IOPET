@@ -647,6 +647,17 @@ function designDebt() {
 }
 
 // 3. in a browser
+/* 3.306.1 the motion of the You tab's two hexagons, measured without a clock: right after the tap it is stopped, set to parts of its way (0 to 1), read, and let go from its start.
+   win: the round window, all its pieces together; hex and turn: the hexagon's middle and how far it has rolled; tx: the words' start and end; edge: where they are cut off */
+const MARK_SEE = () => { window.__mkSee = at => {
+  const one = q => document.querySelector(q), bk = one('.mk-bk'), pg = one('.mk-pg'), P = one('.phone').getBoundingClientRect(); if (!bk || !pg) return null;
+  const an = bk.getAnimations({ subtree: true }).concat(pg.getAnimations()), T = an[0].effect.getTiming().duration, not = ['offset', 'computedOffset', 'easing', 'composite'];
+  const way = at.map(p => { an.forEach(a => { a.pause(); a.currentTime = p * T; }); let u = null; bk.querySelectorAll('.mk-d, .mk-b').forEach(e => { const r = e.getBoundingClientRect(); if (r.width > .01 && r.height > .01) u = u ? [Math.min(u[0], r.left), Math.min(u[1], r.top), Math.max(u[2], r.right), Math.max(u[3], r.bottom)] : [r.left, r.top, r.right, r.bottom]; });
+    const i = one('.mk-gh .mi'), r = i.getBoundingClientRect(), t = getComputedStyle(i).transform, m = t === 'none' ? null : new DOMMatrix(t), w = one('.mk-tx'), x = w && w.getBoundingClientRect();
+    return { win: u && [u[0] - P.left, u[1] - P.top, u[2] - u[0], u[3] - u[1]], hex: [r.left + r.width / 2, r.top + r.height / 2], turn: m ? Math.atan2(m.b, m.a) * 180 / Math.PI : 0, tx: x && [x.left, x.right], edge: w && one('.mk-tw').getBoundingClientRect().left }; });
+  an.forEach(a => { a.currentTime = 0; a.play(); });
+  return { T: T, moves: [...new Set(an.flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))))].filter(k => !not.includes(k)).sort().join(), way: way }; }; };
+const MARK_LEFT = () => document.querySelectorAll('.mk-pg, .mk-un, .mk-bk, .mk-no, .mk-hd, .scr-out, .scr-in').length;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain' };
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
@@ -769,17 +780,15 @@ const server = http.createServer((req, res) => {
           if (r.left) throw new Error(to + ': the page left is still there after the fade');
         };
         // 3.306.0 (the owner) the one exception: Settings opens out of its hexagon's patch, and Back closes it into the patch again
+        // 3.306.1 (the owner: "ultra smooth") ... by transform and opacity alone, so the phone's compositor plays it by itself and nothing is drawn anew on the way
         const mark = async (sel, to, out) => {
-          await page.evaluate(([sel, out]) => { const p = document.querySelector('.phone').getBoundingClientRect(), home = () => { const e = document.querySelector('.prof-gear'), r = e.getBoundingClientRect(), i = parseFloat(getComputedStyle(e).paddingTop); return [r.left - p.left + i, r.top - p.top + i, r.width - 2 * i]; }, was = document.querySelector('#screens > .screen'), h0 = out ? null : home();
-            document.querySelector(sel).click(); const wait = document.querySelector('#screens > .screen') === was, m = document.querySelector('.mk-pg'), k = m ? m.getAnimations().map(a => a.effect.getKeyframes()).find(k => k[0].clipPath) : null;
-            const at = t => { const n = t.match(/-?[\d.]+/g).map(Number); return [n[0], n[1], n[2] * p.width]; };       // where the page stands at the first and the last picture of its motion: its corner and its width
-            window.__mk = { wait: wait, W: p.width, home: h0 || home(), way: k ? [at(k[0].transform), at(k[k.length - 1].transform)] : null, f: [], done: false };
-            const t0 = performance.now(), frame = () => { const g = document.querySelector('.mk-pg'); if (g) window.__mk.f.push(g.getBoundingClientRect().width); if (performance.now() - t0 < 900) requestAnimationFrame(frame); else window.__mk.done = true; }; requestAnimationFrame(frame); }, [sel, out]);
-          await page.waitForFunction(() => window.__mk.done, null, { timeout: 5000 });
-          const r = await page.evaluate(() => Object.assign({ s: window.__iopetProf.screen(), left: document.querySelectorAll('.mk-pg, .mk-un, .mk-gh, .scr-out, .scr-in').length }, window.__mk)), same = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 1);
-          if (r.s !== to) throw new Error(sel + ' opened ' + r.s + ', not ' + to); if (r.wait) throw new Error(to + ': the page waits after the tap'); if (r.left) throw new Error(to + ': something of the motion is left');
-          if (!r.way || !same(r.way[out ? 1 : 0], r.home) || !same(r.way[out ? 0 : 1], [0, 0, r.W])) throw new Error(to + ': the page does not ' + (out ? 'close into' : 'open out of') + ' its hexagon: ' + JSON.stringify([r.way, r.home]));
-          if (r.f.length < 3 || r.f.some((w, i) => i && (out ? w > r.f[i - 1] + .1 : w < r.f[i - 1] - .1))) throw new Error(to + ': the page does not go one way: ' + r.f.map(w => w.toFixed(0)).join(' '));
+          await page.evaluate(MARK_SEE); const r = await page.evaluate(([sel, out]) => { const p = document.querySelector('.phone').getBoundingClientRect(), home = () => { const e = document.querySelector('.prof-gear'), r = e.getBoundingClientRect(), i = parseFloat(getComputedStyle(e).paddingTop); return [r.left - p.left + i, r.top - p.top + i, r.width - 2 * i, r.height - 2 * i]; }, was = document.querySelector('#screens > .screen'), h0 = out ? null : home();
+            document.querySelector(sel).click(); const wait = document.querySelector('#screens > .screen') === was; return { wait: wait, all: [0, 0, p.width, p.height], home: h0 || home(), m: window.__mkSee([0, .05, .1, .2, .3, .4, .5, .6, .7, .8, .9, .95, 1]) }; }, [sel, out]);
+          await page.waitForTimeout(900); const z = await page.evaluate(MARK_LEFT), s = await page.evaluate(() => window.__iopetProf.screen()), same = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 1), m = r.m, w = m && m.way.map(x => x.win);
+          if (s !== to) throw new Error(sel + ' opened ' + s + ', not ' + to); if (r.wait) throw new Error(to + ': the page waits after the tap'); if (z) throw new Error(to + ': something of the motion is left');
+          if (!m || !same(w[out ? w.length - 1 : 0], r.home) || !same(w[out ? 0 : w.length - 1], r.all)) throw new Error(to + ': the page does not ' + (out ? 'close into' : 'open out of') + ' its hexagon: ' + JSON.stringify([w && w[0], w && w[w.length - 1], r.home]));
+          if (m.moves !== 'opacity,transform') throw new Error(to + ': more than transform and opacity moves, so the page is painted anew in every picture: ' + m.moves); if (m.T !== (out ? 260 : 300)) throw new Error(to + ': its motion takes ' + m.T + ' ms');
+          if (w.some((x, i) => i && [2, 3].some(k => out ? x[k] > w[i - 1][k] + .1 : x[k] < w[i - 1][k] - .1))) throw new Error(to + ': the page does not go one way: ' + JSON.stringify(w.map(x => [Math.round(x[2]), Math.round(x[3])])));
         };
         await mark('.screen [data-act=go][data-to=settings]', 'settings', false); await mark('.screen [data-act=back]', 'profile', true);
         // ... and on a phone whose browser is from before mid-2020 it opens by the fade: it cannot say how far a motion has come, and the page must open all the same
@@ -1186,19 +1195,23 @@ const server = http.createServer((req, res) => {
         if (L.length < 1) o.push('no Back found'); for (const e of L) { const p = e.querySelector('path'), c = getComputedStyle(p), b = p.getBBox(); if (c.strokeWidth !== '2px' || c.strokeLinecap !== 'butt' || c.strokeLinejoin !== 'miter' || Math.abs(b.height - 8.58) > .02 || Math.abs(b.width - 11.99) > .02) o.push('the arrow is not as drawn'); if (e.closest('[data-act=back]') && (c.stroke !== x || Math.round(e.getBoundingClientRect().width) !== 30)) o.push('its grey or size'); } return o; });
       const ar = await arw(); await page.goBack(); await page.waitForTimeout(900); ar.push(...await arw());   // Settings' Back, then the open cover's on You
       if (ar.length) throw new Error('the Back: ' + ar.join('; '));
-      // 0. 3.306.0 (the owner) the You tab's two hexagons grow under the finger and go back if it slides off; their page opens out of them and closes into them; "Edit profile" rolls into its own first (with motion reduced nothing grows, rolls or opens)
-      const one = fn => page.evaluate(fn), left = () => one(() => document.querySelectorAll('.mk-pg, .mk-un, .mk-gh, .pm-l, .sw, .scr-out, .scr-in').length), scr = () => one(() => document.querySelector('#screens > .screen').getAttribute('data-screen'));
-      const hexagon = async (q, to, letters) => {
+      // 0. 3.306.0 (the owner) the You tab's two hexagons grow under the finger and go back if it slides off; their page opens out of them and closes into them; 3.306.1 "Edit profile" first: its words slide left and are gone just before the rolling hexagon (with motion reduced nothing grows, rolls or opens)
+      const one = fn => page.evaluate(fn), left = () => one(() => document.querySelectorAll('.mk-pg, .mk-un, .mk-bk, .mk-no, .mk-hd, .sw, .scr-out, .scr-in').length), scr = () => one(() => document.querySelector('#screens > .screen').getAttribute('data-screen'));
+      const hexagon = async (q, to, words) => {
         const box = () => page.evaluate(q => { const r = document.querySelector(q).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, r: r.right }; }, q), b0 = await box(), no = m => { throw new Error(q + ', its motion: ' + m); };
         await page.mouse.move(b0.x, b0.y); await page.mouse.down(); await page.waitForTimeout(250); const up = await box(); await page.mouse.move(b0.x - 90, b0.y + 130, { steps: 3 }); await page.waitForTimeout(700); const dn = await box(); await page.mouse.up(); await page.waitForTimeout(150);
         if (Math.abs(up.w / b0.w - (reduce ? 1 : 1.15)) > .01 || up.r > 360) no('under the finger it is ' + (up.w / b0.w).toFixed(3) + ' of its size, its right edge at ' + up.r.toFixed(0)); if (Math.abs(dn.w - b0.w) > .2 || await scr() !== 'profile') no('the finger slid off, and it did not go back, or its page opened');
-        const l = await page.evaluate(q => { document.querySelector(q).click(); return document.querySelectorAll('.pm-l').length; }, q); if (l !== (reduce ? 0 : letters)) no(l + ' letters roll in');
-        if (!reduce) await page.waitForFunction(() => document.querySelector('.mk-pg'), null, { timeout: 3000, polling: 'raf' }).catch(() => no('its page does not open out of it'));
+        await page.evaluate(MARK_SEE); const m = await page.evaluate(q => { document.querySelector(q).click(); return window.__mkSee([0, .1, .2, .25, .3, .33, .4, .5, 1]); }, q); if (!m !== reduce) no(reduce ? 'motion is reduced, and its page still moves' : 'its page does not open out of it');
+        if (m) { if (m.moves !== 'opacity,transform') no('more than transform and opacity moves: ' + m.moves); if (m.T !== (words ? 450 : 300)) no('it takes ' + m.T + ' ms'); if (!!m.way[0].tx !== words) no('its words'); }
+        if (m && words) { const a = m.way.slice(0, 8), w0 = a[0], gap = w0.edge - w0.hex[0] - 8.6;   // (the hexagon's corner is 8.6 px from its middle)
+          if (gap < .5 || gap > 3) no('its words do not end just before the hexagon: ' + gap.toFixed(1) + ' px'); if (Math.abs(w0.turn) > 1 || Math.abs(Math.abs(a[7].turn) - 180) > 1) no('it does not roll as the words come: ' + a.map(x => Math.round(x.turn)));
+          if (a.some((x, i) => i && x.tx[1] > a[i - 1].tx[1] + .1) || a[7].tx[1] > w0.edge + .5) no('its words do not slide left and end before it: ' + a.map(x => Math.round(x.tx[1] - w0.edge))); if (a.slice(0, 5).some(x => Math.hypot(x.hex[0] - w0.hex[0], x.hex[1] - w0.hex[1]) > .5)) no('the hexagon moves while the words go in'); }
         await page.waitForTimeout(900); if (await scr() !== to || await left()) no('its page is ' + await scr() + ', left over: ' + await left());
-        const shut = await one(() => new Promise(r => { addEventListener('popstate', () => setTimeout(() => r(document.querySelectorAll('.mk-pg').length), 0), { once: true }); history.back(); })); if (shut !== (reduce ? 0 : 1)) no('Back does not close the page into it');
-        await page.waitForTimeout(900); const b1 = await box(); if (await scr() !== 'profile' || await left() || Math.abs(b1.w - b0.w) > .2 || Math.abs(b1.x - b0.x) > .2 || (letters && await page.locator(q).textContent() !== 'Edit profile')) no('after Back it is not as it was: ' + JSON.stringify([b0, b1]));
+        const shut = await one(() => new Promise(r => { addEventListener('popstate', () => setTimeout(() => { const m = window.__mkSee([0, .5, 1]); r(m && { moves: m.moves, T: m.T, win: m.way[2].win }); }, 0), { once: true }); history.back(); })); if (!shut !== reduce) no(reduce ? 'motion is reduced, and Back still moves the page' : 'Back does not close the page into it');
+        if (shut && (shut.moves !== 'opacity,transform' || shut.T !== 260 || Math.abs(shut.win[2] - (words ? b0.w : 36)) > 1)) no('Back: ' + JSON.stringify(shut));
+        await page.waitForTimeout(900); const b1 = await box(); if (await scr() !== 'profile' || await left() || Math.abs(b1.w - b0.w) > .2 || Math.abs(b1.x - b0.x) > .2 || (words && await page.locator(q).textContent() !== 'Edit profile')) no('after Back it is not as it was: ' + JSON.stringify([b0, b1]));
       };
-      await hexagon('.prof-gear', 'settings', 0); await page.mouse.click(60, 60); await page.waitForTimeout(1200); await hexagon('.pf-me', 'profile-edit', 11);
+      await hexagon('.prof-gear', 'settings', false); await page.mouse.click(60, 60); await page.waitForTimeout(1200); await hexagon('.pf-me', 'profile-edit', true);
       await one(() => document.querySelector('.prof-edit').click()); if (await one(() => document.querySelectorAll('.mk-pg').length)) throw new Error('the text link Edit profile must open its page by the fade'); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(900);
       // 0. 3.303.0 the DP editor: the picture travels to its place (with motion reduced it is just there), then stands still while the steps change
       await page.locator('.prof-edit').click(); await page.waitForTimeout(700);

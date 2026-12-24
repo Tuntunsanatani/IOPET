@@ -1080,9 +1080,10 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pf .icon-btn.pf-bk:active,.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--surface-2);--mi-in:var(--surface-2)}
 .pf .icon-btn.prof-gear,.pf .icon-btn.prof-gear:active{padding:4px;background-clip:content-box}   /* 3.305.4 (the owner) the patch behind Settings a little smaller, 36 px; the place to tap stays 44 */
 .prof-gear,.pf-me{transition:transform calc(.22 * var(--t-rp-tap)) var(--ease-std)}.prof-gear.sw,.pf-me.sw{transform:scale(1.15)}   /* 3.306.0 (the owner, 24 Dec 2026) under the finger the two hexagons grow just as the Training's replay button does (tr-rp-go) */
-.mk-pg{z-index:41;overflow:hidden;background:var(--bg);will-change:transform;-webkit-transform-origin:0 0;transform-origin:0 0}.mk-un{z-index:0}.mk-off{pointer-events:none}   /* 3.306.0 (the owner) a page that opens out of its hexagon and closes into it (markMove): the moving page over all, the bar too; the other lies still under it and fades; the page left takes no taps */
-.mk-gh{position:absolute;top:0;left:0;z-index:1;display:flex;align-items:center;justify-content:center;color:var(--ink);pointer-events:none}.mk-fc{flex:none;display:flex;align-items:center}
-.pf-me.wd{color:transparent}.pm-l{position:absolute;color:var(--ink);font-style:normal;white-space:pre;pointer-events:none}   /* 3.306.0 (the owner) Edit profile's letters, each on its way round the hexagon (meWind) */
+.mk-pg{z-index:41;overflow:hidden;border-radius:calc(2 * var(--r-lg));will-change:transform,opacity;-webkit-transform-origin:0 0;transform-origin:0 0}.mk-un{z-index:0}.mk-un .pf:not(.open) .pf-cover{-webkit-clip-path:inset(-8px -8px calc(100% - var(--cv) - 8px));clip-path:inset(-8px -8px calc(100% - var(--cv) - 8px))}.mk-off{pointer-events:none}.mk-no,.mk-hd{visibility:hidden !important}   /* 3.306.0 (the owner) a page that opens out of its hexagon and closes into it (markMove): the moving page over all, the bar too; the other lies still under it; the page left takes no taps */
+.mk-bk{position:absolute;top:0;right:0;bottom:0;left:0;z-index:41;overflow:hidden;pointer-events:none}.mk-bk i,.mk-gh{position:absolute;top:0;left:0;-webkit-transform-origin:0 0;transform-origin:0 0}.mk-v,.mk-b{width:100%;height:100%}.mk-v,.mk-d,.mk-b{background:var(--bg)}.mk-d{border-radius:50%}   /* 3.306.1 under the moving page: the veil, then its ground, four discs and two bars that together are the round window, all in the page's colour */
+.mk-fc{display:flex;align-items:center;height:var(--tap);color:var(--ink);-webkit-transform-origin:0 0;transform-origin:0 0}
+.mk-tw{position:absolute;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4px);mask-image:linear-gradient(90deg,transparent,#000 4px)}.mk-tx{position:absolute;top:0;left:0;display:flex;align-items:center;height:var(--tap);color:var(--ink);font-size:var(--fs-sm);font-weight:600;letter-spacing:var(--ls-sm);white-space:nowrap;-webkit-transform-origin:0 0;transform-origin:0 0}   /* 3.306.1 (the owner) Edit profile's words go into the rolling hexagon: their last 4 px before it they fade, as if they went into something */
 .prof-handle{font-size:var(--fs-sm);color:var(--ink2);margin-top:2px;letter-spacing:var(--ls-sm);overflow-wrap:break-word}
 .pe-head{display:flex;flex-direction:column;align-items:center;padding:8px 0 16px}.pe-pic{display:block;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-pic .dpv{--dv:92px;width:92px;height:92px}.pe-head .link{margin-top:8px}
 .lo-sp+.pe-head,.pe-head+.lo-sp{margin-top:0}   /* 3.302.0 an empty spacer adds no gap of its own: 16 under the header on a short phone too, and one more row fits with no scroll */
@@ -6439,7 +6440,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.306.0',
+  VERSION: '3.306.1',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -8461,72 +8462,104 @@ function pageOut() {
 }
 
 /* 3.306.0 (the owner, 24 Dec 2026: "the Settings icon grows, and the page opens from right there and closes right there") A PAGE OUT OF ITS
-   MARK, as a phone opens an app out of its icon. The hexagon's patch has the page's own ground, so the patch itself grows into the page: round
-   at first, its hexagon growing with it, then the page's words come as the hexagon goes. Back takes the page into the mark again, wherever that
-   then stands. Only the two hexagons of the You tab do this (MARK); every other way to a page is the one fade, and so is Back from a page
-   that did not come out of its mark. q is how far open it is: 0 the patch, 1 the page. The page, its patch's hexagon and the round edge are one
-   moving thing, so nothing in it can lag behind the rest */
-var MARK = { settings: '.prof-gear', 'profile-edit': '.pf-me' }, MARK_IN = 400, MARK_OUT = 340, markFrom = null, markNow = null, markOpen = '';
-function markOk() {
-  return !motionOff() && !(user && user.settings.calm) && !document.hidden && !!window.KeyframeEffect && !!(window.CSS && CSS.supports && CSS.supports('clip-path', 'inset(0 0 1px 0 round 1px)'));   // (KeyframeEffect: a phone from before mid-2020 cannot say how far a motion has come; there, the fade)
+   MARK, as a phone opens an app out of its icon. The hexagon's patch has the page's own ground, so the patch itself grows into the page: its
+   hexagon grows with it, then the page's words come as the hexagon goes. Back takes the page into the mark again, wherever that then
+   stands. Only the two hexagons of the You tab do this (MARK); every other way to a page is the one fade, and so is Back from a page that
+   did not come out of its mark.
+   3.306.1 (the owner: "it feels a little laggy; ultra smooth, short, nothing heavy") only transform and opacity move, so the phone's
+   compositor plays all of it by itself: nothing is drawn again on the way, and a busy app cannot hold it up. (3.306.0 cut the page's round
+   window with clip-path: the whole page was painted anew in every picture.) The round window is six plain pieces in the page's ground,
+   four discs and two bars, the page lies on them, and a veil in the same ground takes the page behind away.
+   Edit profile first: its words slide left with the patch's end and are gone just before the hexagon, which rolls as they come: as if they
+   went into it. e is how far they are in, q how far the page is open: 0 the patch, 1 the page */
+var MARK = { settings: '.prof-gear', 'profile-edit': '.pf-me' }, MARK_IN = 300, MARK_OUT = 260, ME_IN = 220, ME_GO = 150, ME_TURN = -180, markFrom = null, markNow = null, markOpen = '';
+function markOk() { return !motionOff() && !(user && user.settings.calm) && !document.hidden && !!window.KeyframeEffect; }   // (a phone from before mid-2020 cannot be asked how far a motion has come: there, the fade)
+function markPace(x) {                                             // up to speed in the first fifth, then even, a soft stop at the end: no jump, and nothing crawls
+  var A = 0.2, D = 0.45, V = 1 / (1 - (A + D) / 2), y = 1 - x;
+  return x <= 0 ? 0 : x >= 1 ? 1 : x < A ? V * x * x / (2 * A) : y > D ? V * (x - A / 2) : 1 - V * (y / 2 - D / (2 * Math.PI) * Math.sin(Math.PI * y / D));
 }
-function markPatch(el) {                                           // the patch as it is seen now, from the phone's own corner, and the phone's size (read before the new page is drawn: nothing is measured twice)
-  var p = zR(elPhone), r = zR(el), c = window.getComputedStyle(el), i = c.backgroundClip === 'content-box' ? parseFloat(c.paddingTop) * r.width / el.offsetWidth : 0;
-  return { x: r.left - p.left + i, y: r.top - p.top + i, w: r.width - 2 * i, h: r.height - 2 * i, W: elPhone.clientWidth, H: elPhone.clientHeight };
+function markTake(el) {                                            // the mark as it is seen now, in the phone's own px (read before the new page is drawn): its middle, how large it is drawn (k), and at size 1 its patch, its hexagon's middle and its words' start
+  var p = zR(elPhone), b = zR(el), k = b.height / el.offsetHeight, i = zR(el.querySelector('.mi')), c = window.getComputedStyle(el), pad = c.backgroundClip === 'content-box' ? 2 * parseFloat(c.paddingTop) : 0,
+    x = b.left + b.width / 2, n = el.lastChild, g, m = { el: el, k: k, x: x - p.left, y: b.top + b.height / 2 - p.top, w: b.width / k - pad, h: b.height / k - pad, W: elPhone.clientWidth, H: elPhone.clientHeight, hx: (i.left + i.width / 2 - x) / k, tx: '', tl: 0 };
+  if (n.nodeType === 3) { g = document.createRange(); g.selectNodeContents(n); m.tx = n.nodeValue; m.tl = (zR(g).left - x) / k; }
+  return m;
 }
-function markFace(el) { var f = document.createElement('div'); f.className = 'mk-fc'; f.appendChild(el.querySelector('.mi').cloneNode(true)); return f; }   // its hexagon alone
 function markStop() {
   var m = markNow;
   if (!m) return;
   markNow = null; clearTimeout(m.t);
   m.all.forEach(function (a) { a.onfinish = null; a.cancel(); });
-  if (m.gh.parentNode) m.gh.parentNode.removeChild(m.gh);
+  if (m.bk.parentNode) m.bk.parentNode.removeChild(m.bk);
+  m.el.classList.remove('mk-no');
   if (elScreens) elScreens.className = '';
   if (!m.out) elPhone.classList.toggle('bar-top', m.bar);
 }
-/* out: Back, the page goes into the mark. m = { el: the mark on the You tab, r: its patch, face: what is drawn on it, k: how large that is
-   drawn, turn: how far it still has to roll } */
-function markMove(out, m, q0) {
-  var pg = out ? outEl : elScreens, un = out ? elScreens : outEl, r = m.r, W = r.W, H = r.H, a = r.h / r.w, N = 30, i, q, w, h, pk = [], ck = [], gk = [], uk = [],
-    t = { duration: out ? MARK_OUT : MARK_IN, easing: EASE.sheet, fill: 'both' }, gh = document.createElement('div'), sc = pg.firstChild;
-  function part(v, a, b) { return Math.max(0, Math.min(1, (v - a) / (b - a))); }
+/* out: Back, the page goes into the mark m. s: where it sets out from (markAt): all open, or, Back pressed while it still opened, the very
+   place it had come to; then it goes back the way it came, its words too */
+function markMove(out, m, s) {
+  var pg = out ? outEl : elScreens, un = out ? elScreens : outEl, W = m.W, H = m.H, half = out && s.q < 1, a = half ? s.m : m, go = m.tx && !out ? ME_GO : 0,
+    T = out ? MARK_OUT * (half ? 0.5 + s.q / 2 : 1) : go + MARK_IN, N = Math.ceil(T * 0.12), wide = out && !half && !!m.tx, words = !!m.tx && !wide, bk = document.createElement('div'), kf = [], el = [], all = [], st = [], i, j, D = 0, K, ic, fc, tw, tx = 0, ty = 0, g, o = { duration: T, fill: 'both' };
+  function part(v, x, y) { return Math.max(0, Math.min(1, (v - x) / (y - x))); }
+  function mix(x, y, v) { return x + (y - x) * v; }
+  function px(x, y) { return 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)'; }
+  function at(t) { var p = markPace(t / T); return out ? { q: s.q * (1 - p), e: half ? s.e * (1 - p) : 0, p: p, m: m } : { q: markPace((t - go) / MARK_IN), e: words ? markPace(t / ME_IN) : 0, p: 1, m: m }; }
+  function add(cls, n) { n = n || document.createElement('i'); if (cls) n.className = cls; bk.appendChild(n); el.push(n); kf.push([]); return n; }
   clearTimeout(inT);
-  for (i = 0; i <= N; i++) {
-    q = out ? q0 * (1 - i / N) : i / N; w = r.w + (W - r.w) * q; h = w * (a + (H / W - a) * q * q * (3 - 2 * q));
-    pk.push({ transform: 'translate(' + (r.x * (1 - q)).toFixed(2) + 'px,' + (r.y * (1 - q)).toFixed(2) + 'px) scale(' + (w / W).toFixed(4) + ')',
-      clipPath: 'inset(0 0 ' + Math.max(0, H - h * W / w).toFixed(2) + 'px 0 round ' + (Math.min(w, h) / 2 * (1 - q) * (1 - q) * W / w).toFixed(2) + 'px)' });
-    ck.push({ opacity: part(q, 0.36, 0.66) }); gk.push({ opacity: 1 - part(q, 0.2, 0.42) }); uk.push({ opacity: 1 - part(q, 0.15, 0.9) });
+  for (i = 0; i <= N; i++) {                                       // the round window at each step (120 a second)
+    j = at(T * i / N); j.k = mix(a.k, m.k, j.p); j.X = mix(a.x, m.x, j.p); j.Y = mix(a.y, m.y, j.p);
+    j.x = mix(j.X + j.k * mix(-m.w / 2, m.hx - m.h / 2, j.e), 0, j.q); j.w = mix(j.X + j.k * mix(m.w / 2, m.hx + m.h / 2, j.e), W, j.q) - j.x;
+    j.y = mix(j.Y - j.k * m.h / 2, 0, j.q); j.h = mix(j.Y + j.k * m.h / 2, H, j.q) - j.y; j.r = Math.min(j.w, j.h) / 2 * (1 - j.q) * (1 - j.q);
+    D = Math.max(D, 2 * j.r); st.push(j);
   }
-  gh.className = 'mk-gh'; gh.setAttribute('aria-hidden', 'true'); gh.style.width = W + 'px'; gh.style.height = (W * a) + 'px';   // (the page's own px: as wide as the page, which is as wide as the patch)
-  m.face.style.transform = 'scale(' + (m.k * W / r.w) + ')'; gh.appendChild(m.face); pg.appendChild(gh);
-  markNow = { out: out, gh: gh, bar: elPhone.classList.contains('bar-top') };
-  pg.className = 'mk-pg'; un.className = 'mk-un'; outEl.className += ' mk-off';
+  bk.className = 'mk-bk'; bk.setAttribute('aria-hidden', 'true');
+  add('mk-v'); for (i = 0; i < 4; i++) { ic = add('mk-d'); ic.style.width = ic.style.height = D.toFixed(2) + 'px'; } add('mk-b'); add('mk-b');
+  if (words) {                                                     // the words behind an edge just before the hexagon (its corner reaches 8.6 px from its middle)
+    tw = document.createElement('div'); tw.className = 'mk-tw'; bk.appendChild(tw);
+    el.push(tw.appendChild(document.createElement('span'))); kf.push([]); j = el[7]; j.className = 'mk-tx'; j.textContent = m.tx;
+    tx = a.x + (m.hx + 10) * a.k; ty = a.y - m.h / 2 * a.k; tw.style.left = tx.toFixed(2) + 'px'; tw.style.top = ty.toFixed(2) + 'px'; tw.style.width = (a.x + m.w / 2 * a.k - tx).toFixed(2) + 'px'; tw.style.height = (m.h * a.k).toFixed(2) + 'px';
+  }
+  fc = document.createElement('div'); fc.className = 'mk-fc' + (wide ? ' wide' : ''); ic = fc.appendChild(m.el.querySelector('.mi').cloneNode(true)); if (wide) fc.appendChild(document.createTextNode(m.tx));
+  function big(q) { return 1 + (W / (wide ? m.w : m.h) - 1) * Math.min(q, 0.42); }   // the mark grows with its patch; past .42 it is not seen
+  K = big(1); fc.style.transform = 'scale(' + K.toFixed(4) + ')'; add('mk-gh', document.createElement('div')).appendChild(fc);
+  st.forEach(function (j) {
+    var r = j.r, z = j.h / H, b = big(j.q) * j.k, c = kf[kf.length - 1], hx = wide ? 0 : m.hx, sc = ' scale(' + (2 * r / (D || 1)).toFixed(5) + ')';
+    kf[0].push({ opacity: part(j.q, 0.1, 0.7) });
+    kf[1].push({ transform: px(j.x, j.y) + sc }); kf[2].push({ transform: px(j.x + j.w - 2 * r, j.y) + sc }); kf[3].push({ transform: px(j.x, j.y + j.h - 2 * r) + sc }); kf[4].push({ transform: px(j.x + j.w - 2 * r, j.y + j.h - 2 * r) + sc });
+    kf[5].push({ transform: px(j.x, j.y + r) + ' scale(' + (j.w / W).toFixed(5) + ',' + ((j.h - 2 * r) / H).toFixed(5) + ')' }); kf[6].push({ transform: px(j.x + r, j.y) + ' scale(' + ((j.w - 2 * r) / W).toFixed(5) + ',' + z.toFixed(5) + ')' });
+    if (words) kf[7].push({ transform: px(j.X + (m.tl - (m.w / 2 - m.hx - m.h / 2) * j.e) * j.k - tx, j.Y - m.h / 2 * j.k - ty) + ' scale(' + j.k.toFixed(4) + ')' });   // (as far as the patch's end comes in)
+    c.push({ transform: px(mix(j.X + hx * j.k, W / 2, j.q) - (wide ? m.w / 2 : 11) * b, mix(j.Y, H / 2, j.q) - 22 * b) + ' scale(' + (b / K).toFixed(5) + ')', opacity: 1 - part(j.q, 0.2, 0.42) });
+    j.c = { transform: px(j.x + (j.w - W * z) / 2, j.y) + ' scale(' + z.toFixed(5) + ')', opacity: part(j.q, 0.36, 0.66) }; j.i = { transform: 'rotate(' + (ME_TURN * j.e).toFixed(2) + 'deg)' };
+  });
+  el.push(pg); kf.push(st.map(function (j) { return j.c; }));
+  if (words) { el.push(ic); kf.push(st.map(function (j) { return j.i; })); }
+  markNow = g = { out: out, el: m.el, bk: bk, all: all, at: at, bar: elPhone.classList.contains('bar-top') };
+  elPhone.insertBefore(bk, pg); pg.className = out ? 'mk-pg' : 'mk-pg mk-hd'; un.className = 'mk-un'; outEl.className += ' mk-off'; m.el.classList.add('mk-no');   // (the mark itself is the moving one meanwhile: never two)
   if (!out) elPhone.classList.add('bar-top');                      // the top fade is the new page's: it comes when the page is there
-  markNow.all = [pg.animate(pk, t), sc.animate(ck, t), gh.animate(gk, t), un.animate(uk, t), m.el.animate([{ opacity: 0 }, { opacity: 0 }], t)];   // (the mark itself is the moving one meanwhile: never two)
-  if (m.turn) markNow.all.push(m.face.firstChild.animate([{ transform: 'rotate(' + m.turn + 'deg)' }, { transform: 'none' }], t));
-  m = markNow; m.all[0].onfinish = function () { if (markNow === m) outStop(); };
-  m.t = setTimeout(m.all[0].onfinish, t.duration + 400);           // (should the phone never say that it ended)
+  el.forEach(function (n, i) { all.push(n.animate(kf[i], o)); });
+  all[0].onfinish = function () { if (markNow === g) outStop(); };
+  if (!out) requestAnimationFrame(function () { requestAnimationFrame(function () { if (markNow === g) pg.className = 'mk-pg'; }); });   // (the new page shows later on the way: the first picture does not wait until it is drawn)
+  g.t = setTimeout(all[0].onfinish, T + 400);                      // (should the phone never say that it ended)
+  if (T > CONFIG.NAV_LOCK_MS) lock(T);                             // (no tap lands on a page that still moves)
 }
 /* which way this page change goes: out of the hexagon just tapped, back into the one now on the You tab, or neither (the fade) */
-function markPlan(to, from, mk, q0) {
-  var el, f;
+function markPlan(to, from, mk, s) {
+  var el;
   if (from === 'profile' && has(MARK, to)) markOpen = mk ? to : '';
   if (!markOk()) return;
-  if (mk && has(MARK, to)) { markMove(false, mk, 1); return; }
+  if (mk && has(MARK, to)) { markMove(false, mk, s); return; }
   if (to !== 'profile' || !has(MARK, from) || markOpen !== from) return;
   el = elScreens.querySelector(MARK[from]);
   if (!el || window.getComputedStyle(el).visibility === 'hidden' || zR(el).bottom < zR(elPhone).top + 20) return;
-  f = markFace(el); if (from !== 'settings') { f.className += ' wide'; f.appendChild(document.createTextNode(el.textContent)); }   // (its words are there again)
-  markMove(true, { el: el, r: markPatch(el), face: f, k: 1 }, q0);
+  markMove(true, markTake(el), s);
 }
-function markQ() { var p = markNow ? markNow.all[0].effect.getComputedTiming().progress : 1; return markNow && !markNow.out ? Math.max(0.05, p || 0) : 1; }   // (Back pressed while it still opens: it goes back from where it is)
+function markAt() { var m = markNow; return m && !m.out ? m.at(m.all[0].currentTime || 0) : { q: 1, e: 0 }; }   // (Back pressed while it still opens: it goes back from where it is)
 
 /* CHANGE #5: one screen in the DOM at a time. The old screen is replaced in the same
    tick, so screens can never stack up, however fast the user taps. */
 function paint(quiet) {
   var nav = quiet ? null : navCapture();            // 3.36.0 the mark at the top left, carried over to the next screen (§12.18)
   navStop();                                        // 3.35.0 (a morph still going ends with any new drawing)
-  var keep = quiet ? curScroll() : 0, was = stack.length ? top() : null, e, html, sc, old = elScreens.firstChild, off, offMs = 0, wide, mq = 1, mk = quiet ? null : markFrom;
+  var keep = quiet ? curScroll() : 0, was = stack.length ? top() : null, e, html, sc, old = elScreens.firstChild, off, offMs = 0, wide, mq, mk = quiet ? null : markFrom;
   refreshDue = false;                               // this paint shows everything as it is now
   calmClass(); coverLoad();
   stopTimer();
@@ -8546,7 +8579,7 @@ function paint(quiet) {
            '<div class="sm-dock"><button type="button" class="btn btn-neutral" data-act="recover">Go to start</button></div></div>';   // 3.295.4 (the owner) where and as a question's Continue
   }
   if (!quiet) {
-    mq = markQ(); outStop();
+    mq = markAt(); outStop();
     if (old && !off && !qTurnIn && !motionOff() && !(user && user.settings.calm) && !document.hidden) pageOut();   // (one question to the next has its own way)
     if (off && !motionOff() && !(user && user.settings.calm)) { elScreens.className = 'scr-in from-sp'; inFor(900); }   // 3.301.0 out of the opening: what matters first
   } else inStop();                                  // (a redraw shows all of it at once: nothing comes in twice)
@@ -8785,7 +8818,6 @@ function appBack() {
     askQuit(); return true;
   }
   if (e.s === 'dp-edit') { if (!DE || !DE.back || !DE.back()) dpLeave(); return true; }   // 3.303.0 a step back; from the first, out, nothing kept
-  if (meNow) { meStop(); return true; }             // 3.306.0
   if (e.s === 'profile' && PF && PF.shut()) return true;   // 3.299.0 the open cover shuts first
   if (stack.length > 1) { stack.pop(); paint(); return true; }
   if (e.s === 'course' && e.p && e.p.must && user && user.guest) { reset('hi'); return true; }   // 3.297.0 the exam question leads back to Welcome
@@ -13724,63 +13756,6 @@ function swell(el) {
   el.addEventListener('pointermove', function (ev) { var r = t0 ? el.getBoundingClientRect() : null; if (r && (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom)) off(); });   // the finger has gone off it: no tap comes
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { el.addEventListener(n, off); });
 }
-/* 3.306.0 (the owner, 24 Dec 2026: "the words Edit profile roll up and wrap into the icon, and the icon rolls") the words are a tape and the
-   hexagon its reel: it turns, the tape runs into it letter by letter, over its top and round it, closer and smaller, and the patch
-   draws in to the hexagon's round. As the last letters go in, the page opens out of it. Every letter goes the same way, WIND: from the
-   bend on (22 px from the hexagon's middle) for 45 px, at the tape's own speed */
-var ME_MS = 360, ME_GO = 270, ME_TURN = -300, WIND = null, meNow = null;
-function windWay() {
-  var S0 = 22, S1 = 7, U = 45, a = [], u, v, w, r, dr, th = 0, x, y, n = 10;
-  for (u = 0; u <= U; u++) {
-    w = u / U; r = S1 + (S0 - S1) * Math.pow(1 - w, 3); dr = Math.pow(1 - w, 2); v = Math.sqrt(Math.max(0, 1 - dr * dr));   // v: how much of the way is round, dr: how much is in
-    x = -dr * Math.cos(th) - v * Math.sin(th); y = dr * Math.sin(th) - v * Math.cos(th);                               // where it is heading
-    a.push([r * Math.cos(th), -r * Math.sin(th), Math.atan2(-y, -x) * 180 / Math.PI, 1 - 0.65 * w, Math.min(1, (1 - w) / 0.25)]);
-    for (v = 0; v < n; v++) { w = (u + (v + 0.5) / n) / U; dr = Math.pow(1 - w, 2); th += Math.sqrt(Math.max(0, 1 - dr * dr)) / (S1 + (S0 - S1) * Math.pow(1 - w, 3)) / n; }
-  }
-  for (u = 1; u <= U; u++) while (a[u][2] - a[u - 1][2] > 180) a[u][2] -= 360;   // (one turn after another, never back through zero)
-  return a;
-}
-function meWind(el, to) {
-  var ic = el.querySelector('.mi'), tn = el.lastChild, er = zR(el), k = er.width / el.offsetWidth, r = zR(ic), cx = (r.left + r.width / 2 - er.left) / k, cy = (r.top + r.height / 2 - er.top) / k,
-    rg = document.createRange(), t = tn.nodeValue, i, j, N = 32, D = 0, L = [], b, x, u, p, f, kf, o = { duration: ME_MS, easing: 'cubic-bezier(.33,.1,.6,1)', fill: 'both' }, R = el.offsetHeight / 2, all = [];
-  WIND = WIND || windWay();
-  for (i = 0; i < t.length; i++) {
-    if (t.charAt(i) === ' ') continue;
-    rg.setStart(tn, i); rg.setEnd(tn, i + 1); r = zR(rg);
-    b = document.createElement('i'); b.className = 'pm-l'; b.textContent = t.charAt(i); b.setAttribute('aria-hidden', 'true');
-    b.style.left = ((r.left - er.left) / k) + 'px'; b.style.top = ((r.top - er.top) / k) + 'px'; b.style.lineHeight = (r.height / k) + 'px';
-    x = (r.left + r.width / 2 - er.left) / k - cx; L.push({ b: b, x: x }); D = Math.max(D, x - 22 + 45);
-  }
-  L.forEach(function (l) {
-    for (kf = [], j = 0; j <= N; j++) {
-      u = D * j / N - (l.x - 22);                                  // how far past the bend
-      if (u <= 0) { kf.push({ transform: 'translate(' + (-D * j / N).toFixed(2) + 'px,0px) rotate(0deg) scale(1)', opacity: 1 }); continue; }
-      i = Math.min(44, Math.floor(u)); f = Math.min(1, u - i); p = [0, 1, 2, 3, 4].map(function (n) { return WIND[i][n] + (WIND[i + 1][n] - WIND[i][n]) * f; });
-      kf.push({ transform: 'translate(' + (p[0] - l.x).toFixed(2) + 'px,' + p[1].toFixed(2) + 'px) rotate(' + p[2].toFixed(1) + 'deg) scale(' + p[3].toFixed(3) + ')', opacity: +p[4].toFixed(3) });
-    }
-    el.appendChild(l.b); all.push(l.b.animate(kf, o));
-  });
-  el.classList.add('wd');
-  all.push(ic.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(' + ME_TURN + 'deg)' }], o));
-  all.push(el.animate([{ clipPath: 'inset(0 0 0 0 round ' + R + 'px)' }, { clipPath: 'inset(0 ' + (el.offsetWidth - cx - R).toFixed(2) + 'px 0 ' + (cx - R).toFixed(2) + 'px round ' + R + 'px)' }], o));
-  lock(ME_GO + 60);
-  meNow = { el: el, all: all, t: setTimeout(function () {
-    var e, g, q;
-    if (top().s !== 'profile' || modalOpen || busyOn) { meStop(); return; }
-    if (el.isConnected) {                                          // (the You tab drawn anew meanwhile: its page opens by the fade)
-      e = markPatch(el); g = e.w / el.offsetWidth; q = all[all.length - 2].effect.getComputedTiming().progress || 0;
-      e.x += (cx - R) * g; e.w = e.h;                             // (the round it has drawn in to)
-      markFrom = { el: el, r: e, face: markFace(el), k: g, turn: ME_TURN * q + 360 };
-    }
-    meNow = null; go(to); markFrom = null;
-  }, ME_GO) };
-}
-function meStop() {                                                // the phone's Back while the words still run in: they are there again and nothing opens
-  var m = meNow, l;
-  if (!m) return;
-  meNow = null; clearTimeout(m.t); m.all.forEach(function (a) { a.cancel(); }); m.el.classList.remove('wd');
-  while ((l = m.el.querySelector('.pm-l'))) m.el.removeChild(l);
-}
 ACTIONS['cover-tap'] = function () { if (PF) PF.tap(); };
 ACTIONS['cover-shut'] = function () { if (PF) PF.shut(); };
 
@@ -14636,8 +14611,7 @@ function revealEnd() {
 ACTIONS.go = function (el) {
   var to = el.getAttribute('data-to');
   if (!has(SCREENS, to) || to === 'splash') return;
-  if (el.classList.contains('pf-me') && markOk()) { meWind(el, to); return; }
-  if (el.classList.contains('prof-gear') && markOk()) markFrom = { el: el, r: markPatch(el), face: markFace(el), k: zR(el).width / el.offsetWidth };
+  if ((el.classList.contains('prof-gear') || el.classList.contains('pf-me')) && markOk()) markFrom = markTake(el);   // 3.306.0
   go(to); markFrom = null;
 };
 ACTIONS.back = function () { appBack(); };
