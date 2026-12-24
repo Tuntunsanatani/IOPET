@@ -71,7 +71,7 @@ in the pull request. `CLAUDE.md` (read by every Claude chat on this repo) points
 | 43 | The DP editor: a swipe turns the step and never saves (the owner) | A finger moved left goes to the next step, right to the last one, the settings following the finger. At the ends, and past the name step with no name written, it only gives a little: a swipe never saves and never leaves; only the button does (Use it). A slider, the font wheel, the photo on Move and zoom and the name keep their own sideways move | 3.304.0 | **FINAL** (the owner, 24 Dec 2026) |
 | 44 | The DP editor: the name is moved by touch on every step (the owner) | On all five steps the name follows the finger from the moment it moves, and stays inside the DP's foot, off the face; let go, Size, Bold and Curved or Straight come | 3.304.0 | **FINAL** (the owner, 24 Dec 2026) |
 | 45 | The DP editor: a tap on a part of the DP brings that part's settings at once (the owner) | From any step, in one move, none of the steps between seen: the name its Text, the dark foot its DP shadow, the photo its Move and zoom. On Text a tap on the name brings Size, Bold and Curved. A tap moves nothing, not by a pixel; Back returns to the step the student was on | 3.307.0 | **FINAL** (the owner, 24 Dec 2026) |
-| 46 | A page of panels has two contrasts, no third (the owner, 24 Dec 2026: "Course and its icon one contrast; NMMS Bihar, the ›, the border, all of these one contrast; only two levels") | In a panel's rows: the name and its icon in `--ink`; the value, the ›, the panel's border and the rules inside it in one quiet grey, `--pg-line` = `--fld-note` (#4A4A4A dark, #D0D0D0 light). On You, Settings and every page behind them, Progress and a paper's first page, every course | 3.310.0 | **FINAL** (the owner, 24 Dec 2026) |
+| 46 | A page of panels has two contrasts, no third (the owner, 24 Dec 2026: "Course and its icon one contrast; NMMS Bihar, the ›, the border, all of these one contrast; only two levels") | In a panel's rows: the name and its icon in `--ink` (the Course mark's back card, which the owner wants grey, in the quiet grey: 3.311.0); the value, the ›, the panel's border and the rules inside it in one quiet grey, `--pg-line` = `--fld-note` (#4A4A4A dark, #D0D0D0 light). On You, Settings and every page behind them, Progress and a paper's first page, every course | 3.310.0 | **FINAL** (the owner, 24 Dec 2026) |
 
 - **3.152.0 (the owner, 7 Dec 2026), every course:** in a set the question starts at the top, 40 px under the dots, and grows down; the answers (options or a game) stand at the bottom, over Skip and Check, so answers of one kind are in the same place in every question. The dock keeps Skip and Check's height in every state and a result sheet of any height comes over it, so nothing moves when Check is pressed or Try again goes (a question too long for the screen still scrolls to show its answers). 3.154.0: the answers stand 24 px above the tallest sheet, so no sheet touches an option or a key. This replaces 3.39.0's block in the middle (§12.19).
 
@@ -1158,7 +1158,7 @@ lines kept faint, on every page.
 
 **Line icons** (`li()`, the bottom bar): 24 grid, 2 units of stroke, round ends and joins, at 24 / 20 / 16 px. Fixed:
 Settings showed rays round a ring (it read as the sun, the Light look), now a six-tooth cog; the book read as a tablet,
-now a closed book with its pages (Course, Terms, the Topics tab); the Progress tab's bars were 2.4, now 2; the ticket's
+now a closed book with its pages (since 3.311.0 only the Learning step's: the Course and the Topics tab have the owner's two cards, below); the Progress tab's bars were 2.4, now 2; the ticket's
 dotted line was noise at 16 px. Letters used as icons are line icons now: the stepper's − and +, the week's ▲ ▼, the
 serif italic "i" on Topics.
 
@@ -1176,6 +1176,19 @@ with a hexagon hole half its size (radius 25 and 12.5 in the 64 box; the hole wa
 The round patch behind it on the cover is 36 px (3.305.4, the owner: a little smaller; it was 44), the place to tap still 44.
 Under a finger it grows to 1.15 with its patch, and its page opens out of it and closes into it (3.306.0, the owner, §7).
 A row's name keeps its longest word whole and its value gives way, so they never lie over each other, from 320 px (3.304.1).
+
+**Sharp edges** (3.311.0, the owner, 24 Dec 2026: "all the edges sharp, not curved, made of line segments, as Settings'"): an icon the owner has drawn
+anew is solid and made of straight edges only: no curve, no round corner, no line of its own. So far three: Settings' hexagon and the two marks below.
+The others are changed one by one, each when the owner gives its drawing; until then they stay as they are.
+**The Course, which is also Topics** (the owner's drawing on a board; the idea from Brilliant's Topics icon): two cards of one size, fanned as two bank cards in
+the hand. A card is a square with its upper left corner cut at the hexagon's 60°, a third of the side down; the back one is the same card turned 30° about
+its lower left corner, so its cut stands upright. The front one in ink, the back one grey: on a page of panels the quiet grey of the value, the › and the border
+(`--pg-line`, §0 row 46: no third contrast), elsewhere the front one's own colour at 40 % (`.li-q`), so it is grey on any ground. The same in the
+row Course on You (22 px), on the exam page (22 px, black and grey on its tile; the book there was orange) and in the bar's Topics tab (35 px).
+**The pencil, Edit** (the owner, from a picture): at 45°, a sharp point of 60°, one cut line, a square end with both its corners cut. In the row Name (22 px),
+on the picture's Edit button (18 px) and in the box of a name (20 px).
+Both are worked out in `tools/icon-kit/settings/marks.js` (check.js compares the app with it); the straight edges lie on whole pixels at 2x and 3x. The achievement
+"pencil" is a coloured picture, not this icon. Learning keeps the book: one drawing, one meaning.
 
 **Status marks are solid, things to tap are lines.** Passed: a green disc with a dark tick, the same mark as a right
 answer in a set and on Progress (the toothed seal was the one decorated mark). Locked: one solid lock, the same on a
@@ -1821,3 +1834,4 @@ One page, one job; nothing on it that does not serve that job, and what the app 
 - 3.264.18 (the owner, option A): taps wait 100 ms (not 300) after one question gives way to the next, and the dock's second tap the same (`CONFIG.Q_LOCK_MS`); other screens keep 300 ms.
 - 3.309.0 (the owner, 24 Dec 2026: "the border is thick and the lines inside thin, it breaks the consistency"): on a page of panels the border and the rules inside it are one 1.6 px line (§2, A1). A row's value is short (`courseBrief`: NMMS Bihar, Class 11, BSEB; Notifications On / 1 on / Off; Admin none; a long bio on one line) and in a quiet grey (`--fld-note`), one step clearer than the border. Also mended: Achievements could not be shown (the medal's gold, `IC_GOLD`, had no rim and no deep side since 3.176.0).
 - 3.310.0 (the owner, 24 Dec 2026) A page of panels has two contrasts only (§0 row 46): the ›, the border and the rules came up to the value's grey. The Achievements tile on You is thin (8 px over and under the 40 px star, about 59 px tall; it was 78) and says only its name, in the middle of its height; the count stands on its own page.
+- 3.311.0 (the owner's own drawings, 24 Dec 2026) Two icons of straight edges only, as Settings' hexagon (§12.13, "Sharp edges"): the Course, which is also Topics, is two fanned cards with a cut corner, the back one grey, the front one in ink; Edit is a sharp pencil with one cut line and a square end whose corners are cut. In every place the old book (but Learning) and the old pencil stood.
