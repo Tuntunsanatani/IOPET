@@ -882,6 +882,11 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
       never saves ("Use it" does) and never leaves. With motion reduced the step changes when the finger lets go.
     - 3.304.0 (the owner) The name can be touched and moved on every step, at any time (Text says so); let go, Size, Bold and Curved or Straight come and the rest blurs.
       On Move and zoom a finger on the name moves the name, elsewhere the photo; two fingers always zoom the photo.
+    - 3.307.0 (the owner, 24 Dec 2026) A tap on a part of the DP brings that part's settings at once, from any step, in one move (28 px and a fade, as Continue)
+      with none of the steps between seen: the name its Text, the dark foot its DP shadow, the photo its Move and zoom. A tap on the part whose settings
+      are there already does nothing; on Text a tap on the name brings Size, Bold and Curved or Straight (on every step a drag or a hold does). Back then
+      returns to where the student was. A swipe, a drag or two fingers are no tap; with Size and Bold open a tap only shuts them. Opened from the
+      DP name's row, Move and zoom is there too, with the photo where it was cut; not moved, the photo kept is the same.
     - Font: small DPs on the top of a ring of 250 px, 22° apart, turned by the thumb; it runs on and stops with one in the middle.
     - Text: the name is dragged by touch, never onto the face (below 106 of 162) or outside the round; let go, Size and Bold come under the DP
       and the rest blurs. Two sliders: Text (its strength) and Text shadow.
