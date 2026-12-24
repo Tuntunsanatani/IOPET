@@ -1078,6 +1078,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pf-me{display:flex;align-items:center;min-height:var(--tap);padding:0 16px 0 12px;border:0;border-radius:var(--r-pill);color:var(--ink);font-size:var(--fs-sm);font-weight:600;letter-spacing:var(--ls-sm);white-space:nowrap;visibility:hidden;opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.pf-me .mi{margin-right:8px}
 .pf .prof-top{left:12px;pointer-events:none}.pf .icon-btn.pf-bk{position:absolute;top:0;left:0;background:var(--surface);visibility:hidden;opacity:0}   /* 3.302.0 (the owner) the whole cover is a page of its own: its Back, on its left */
 .pf .icon-btn.pf-bk:active,.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--surface-2);--mi-in:var(--surface-2)}
+.pf .icon-btn.prof-gear,.pf .icon-btn.prof-gear:active{padding:4px;background-clip:content-box}   /* 3.305.4 (the owner) the patch behind Settings a little smaller, 36 px; the place to tap stays 44 */
 .prof-handle{font-size:var(--fs-sm);color:var(--ink2);margin-top:2px;letter-spacing:var(--ls-sm);overflow-wrap:break-word}
 .pe-head{display:flex;flex-direction:column;align-items:center;padding:8px 0 16px}.pe-pic{display:block;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-pic .dpv{--dv:92px;width:92px;height:92px}.pe-head .link{margin-top:8px}
 .lo-sp+.pe-head,.pe-head+.lo-sp{margin-top:0}   /* 3.302.0 an empty spacer adds no gap of its own: 16 under the header on a short phone too, and one more row fits with no scroll */
@@ -6434,7 +6435,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.305.3',
+  VERSION: '3.305.4',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)

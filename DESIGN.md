@@ -1128,6 +1128,7 @@ password, a wrench Admin, a padlock cloud security, a page the Terms, an ID card
 `tools/icon-kit/settings`. Every other line icon stays `li()`.
 **Settings' own mark** (3.305.0, the owner's drawing, his pick 1 of 3, 23 Dec 2026) is no cog: a true hexagon, solid `--ink`, flat side up,
 with a hexagon hole half its size (radius 25 and 12.5 in the 64 box; the hole was 9.4 until 3.305.2, the owner), no line and no shadow; the ground shows through the hole. The same in `.pf-me`.
+The round patch behind it on the cover is 36 px (3.305.4, the owner: a little smaller; it was 44), the place to tap still 44.
 A row's name keeps its longest word whole and its value gives way, so they never lie over each other, from 320 px (3.304.1).
 
 **Status marks are solid, things to tap are lines.** Passed: a green disc with a dark tick, the same mark as a right
