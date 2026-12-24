@@ -364,7 +364,7 @@ sub,sup{font-size:.72em;line-height:0}
 .icon-btn svg{width:22px;height:22px}
 .icon-btn[data-act=back]{border:0;background:none;color:var(--ink-x);position:relative;top:-22px;left:-12px}   /* 3.37.0 the owner: every Back is an arrow (←) in the X's place (§12.18): no circle, its grey, 12 px up and left */
 .icon-btn[data-act=back]:active{background:var(--fill)}
-.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li{width:30px;height:30px}   /* 3.306.2 (the owner) the X and the arrow in one box, whole pixels: a 23 px X stood half a pixel to the right and down */
+.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li{width:30px;height:30px}   /* 3.306.3 (the owner) the X and the arrow in one box, whole pixels: a 23 px X stood half a pixel to the right and down */
 .nav-morph{position:absolute;z-index:59;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}   /* 3.35.0 the X ↔ ← morph (§12.18) */
 .nav-morph .nm-s{position:absolute;top:0;left:0;width:100%;height:100%;will-change:transform,opacity}.nav-morph .nm-c{overflow:hidden}.nav-morph .li{display:block;width:100%;height:100%}
 /* 3.36.0 one mark everywhere (§12.18): every X is the practice X (no circle, --ink-x, 30 px, 12 px up and left of its place);
@@ -1333,9 +1333,9 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 
 @media (max-width:340px){
   .page,.page.auth.au.hi{padding-left:16px;padding-right:16px}
-  .hi .au-top{left:16px}.page.auth.au:not(.hi)>.au-top{margin-left:-8px}   /* 3.306.2 (the owner) the Back of Sign up, Forgot and the mail pages where every other one stands (those pages keep their 24 px sides) */
+  .hi .au-top{left:16px}.page.auth.au:not(.hi)>.au-top{margin-left:-8px}   /* 3.306.3 (the owner) the Back of Sign up, Forgot and the mail pages where every other one stands (those pages keep their 24 px sides) */
   .page.qz>.q-header{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
-  .page.tr>.tr-top{padding-left:4px;padding-right:4px}   /* 3.306.2 Training's X with the others here too */
+  .page.tr>.tr-top{padding-left:4px;padding-right:4px}   /* 3.306.3 Training's X with the others here too */
   .sm-dock{margin-left:-16px !important;margin-right:-16px !important;padding-left:16px;padding-right:16px}.qz>.q-dock{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}.qz>.q-dock.res{padding:0}.qz .q-ghost{left:16px;right:16px}   /* 3.27.0 the dock keeps the page's sides */
   .stat-grid{grid-template-columns:1fr 1fr}
   }
@@ -1536,7 +1536,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
    (a question box) but under the messages and the "please wait" card; the celebration brings its own. On a tablet or a computer
    (the page's column, 3.58.0) there is no such edge, so nothing changes there. */
 @media not all and (min-width:500px) and (min-height:560px){
-  .phone::after{content:'';position:absolute;top:0;left:0;right:0;height:16px;background:linear-gradient(var(--bar),var(--bar) 2px,transparent);pointer-events:none;z-index:65}   /* 3.306.2 16 px (24 before): it lay over the upper half of the X, of the ← and of a page's title, and dimmed it */
+  .phone::after{content:'';position:absolute;top:0;left:0;right:0;height:16px;background:linear-gradient(var(--bar),var(--bar) 2px,transparent);pointer-events:none;z-index:65}   /* 3.306.3 16 px (24 before): it lay over the upper half of the X, of the ← and of a page's title, and dimmed it */
   .cele{background:linear-gradient(var(--bar),transparent 24px),radial-gradient(90% 55% at 50% 38%,var(--glow-a),transparent 75%),var(--bg)}
 }
 .cele canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
@@ -2219,7 +2219,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .doc-mk .hm-tick{left:2.183em;top:-.366em;width:.845em;height:.588em}   /* where his tick sat on the loop's corner */
 /* 3.209.0 TRAINING (the owner, 12 Dec 2026): a chapter's playful step between Mark 1 and Mark 2, with no words (DESIGN.md §12.26) */
 .page.tr{position:relative;display:flex;flex-direction:column;padding:0}
-.tr-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:56px;padding:0 12px 8px;margin-top:env(safe-area-inset-top)}   /* 3.306.2 (the owner) its X where every X and every ← stands, its dots on that line (it stood 4 px to the left and down) */
+.tr-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:56px;padding:0 12px 8px;margin-top:env(safe-area-inset-top)}   /* 3.306.3 (the owner) its X where every X and every ← stands, its dots on that line (it stood 4 px to the left and down) */
 .tr-top{position:sticky;top:0;z-index:5;background:var(--bg)}   /* 3.214.0 (the owner) the X and the dots stay at the top while the page scrolls, as in the quiz (3.198.0) */
 .tr-x{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink-x)}.tr-x:active{background:var(--fill)}
 .tr-dots{display:flex;justify-content:center;align-items:center;gap:8px}
@@ -6438,7 +6438,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.306.2',
+  VERSION: '3.306.3',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -9706,12 +9706,12 @@ var LI_PATHS = {
   play: '<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>',
   chev: '<path d="M9.5 6l6 6-6 6"/>',
   back: '<path d="M14.5 6l-6 6 6 6"/>',
-  arrow: '<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M11 7.71L6.71 12L11 16.29"/><path d="M6.71 12H18.7"/></g>',   /* the Back. 3.305.3 (the owner) short arms, a bolder line, square ends and a sharp point: held in the drawing, so it is the same everywhere (§12.18). 3.306.2 its strokes apart, as they move (navMorph) */
+  arrow: '<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M11 7.71L6.71 12L11 16.29"/><path d="M6.71 12H18.7"/></g>',   /* the Back. 3.305.3 (the owner) short arms, a bolder line, square ends and a sharp point: held in the drawing, so it is the same everywhere (§12.18). 3.306.3 its strokes apart, as they move (navMorph) */
   check: '<path d="M4.15 11.65L9.5 17L19.85 6.65" stroke-linecap="butt" stroke-linejoin="miter"/>',   /* 3.142.0 (the owner) every tick as Brilliant's: flat-cut ends, a sharp elbow (the ends reach as far as the round ones did) */
   wrong: '<path d="M5.15 5.15L18.85 18.85M18.85 5.15L5.15 18.85" stroke-linecap="butt" stroke-linejoin="miter"/>',   /* 3.142.0 (the owner) a wrong answer's cross, cut as sharp as the tick */
   del: '<path d="M8 5.5h9.25a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8L2 12z" stroke-linejoin="miter"/><path d="M9.75 9.75l4.5 4.5M14.25 9.75l-4.5 4.5"/>',   /* 3.263.4 (the owner) the cross itself in the key's middle */   /* 3.263.1 (the owner, as Brilliant's): its corners rounded, the whole in the key's middle, the cross in the middle of its body */   /* 3.33.0 delete a digit (the number game); 3.61.0 the cross in the key's optical middle (the owner: it sat to the right) */
   grip: '<path d="M9 6.5v.01M15 6.5v.01M9 12v.01M15 12v.01M9 17.5v.01M15 17.5v.01"/>',   /* 3.33.0 a card that can be moved */
-  close: '<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M16.29 7.71L12 12L16.29 16.29"/><path d="M7.71 7.71L12 12"/><path d="M7.71 16.29L12 12"/></g>',   /* the X. 3.306.2 (the owner): built as the Back's arrow: its line, its square ends, and each of its four arms is one of the arrow's (4.29 units), so the two are as tall to the pixel (§12.18) */
+  close: '<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M16.29 7.71L12 12L16.29 16.29"/><path d="M7.71 7.71L12 12"/><path d="M7.71 16.29L12 12"/></g>',   /* the X. 3.306.3 (the owner): built as the Back's arrow: its line, its square ends, and each of its four arms is one of the arrow's (4.29 units), so the two are as tall to the pixel (§12.18) */
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
   unlock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.8-1.2"/>',
   star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
@@ -14471,7 +14471,7 @@ function confetti(cv, hue) {
    slide onto the head's arms (and are let go there), and the shaft slides out of the point as the point moves; the other way, the
    same backwards. Nothing else moves: no circle, no glide, no colour. Between two of the same state it simply stays while the page
    comes in under it: the next question's X, the summary's X, the next page's ← never flicker.
-   3.306.2 (the owner: the X and the arrow one line, one height, one place to the pixel, the change ultra smooth) the two are drawn of
+   3.306.3 (the owner: the X and the arrow one line, one height, one place to the pixel, the change ultra smooth) the two are drawn of
    the same strokes (LI_PATHS.close and .arrow), so no stroke changes its shape: each is drawn once and only slides. Only transform and
    opacity move, so the phone's compositor plays it by itself and a busy app cannot hold it up (until then every frame drew the strokes
    anew). 300 ms, and it is over with the page it belongs to; it was 420 on --ease-std (3.38.1). Its pace is that of a page out of its mark
@@ -14479,7 +14479,7 @@ function confetti(cv, hue) {
    the next is smaller (8.9 % of the way; 10.8 before). At its end the real mark, the same strokes on the same screen pixels, takes its
    place in the same frame: not one pixel changes. With Reduce animations: none, on the way into a question too (its own motion plays
    there: calmMotion). */
-var NAV_MS = 300, NAV_EASE = 'cubic-bezier(.35,.1,.55,1)';   // 3.306.2 (the owner, 24 Dec 2026: ultra smooth, and no more time than it needs)
+var NAV_MS = 300, NAV_EASE = 'cubic-bezier(.35,.1,.55,1)';   // 3.306.3 (the owner, 24 Dec 2026: ultra smooth, and no more time than it needs)
 var NAV_SEL = '.icon-btn[data-act=back], .icon-btn[data-act=quit], .tr-x, .sm-top .icon-btn[data-act=home]';
 /* the mark's strokes as they lie in the X, and how far each slides to its place in the arrow (24-unit drawing): the right half, a <, is
    the arrow's head; the two left half-strokes come to lie on its arms. The shaft, as it lies in the arrow: where it begins (the point),

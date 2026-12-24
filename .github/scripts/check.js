@@ -150,13 +150,13 @@ try {
         if (/class="q-counter/.test(js.slice(js.indexOf('SCREENS.practice = function'), js.indexOf('function qStage(')))) e.push('the practice bar must not show a count again');
         return e;
       } },
-    { what: 'the practice X: the Back arrow\'s twin (its line, its square ends, its height: 12.5 px, as small as Brilliant\'s), faint (--ink-x), on the dots\' line, 12 px further left', since: '3.34.2, 3.51.0, 3.306.2', status: 'FINAL, the owner, 18 Nov 2026; size and line changed at the owner\'s request 25 Nov and 24 Dec 2026',
+    { what: 'the practice X: the Back arrow\'s twin (its line, its square ends, its height: 12.5 px, as small as Brilliant\'s), faint (--ink-x), on the dots\' line, 12 px further left', since: '3.34.2, 3.51.0, 3.306.3', status: 'FINAL, the owner, 18 Nov 2026; size and line changed at the owner\'s request 25 Nov and 24 Dec 2026',
       test: () => {
         const e = [];
         if (!rule('.qz .q-header .icon-btn').includes('border:0;background:none;color:var(--ink-x);position:relative;top:0;left:-12px')) e.push('.qz .q-header .icon-btn must be color:var(--ink-x);position:relative;top:0;left:-12px');
-        if (rule('.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li') !== 'width:30px;height:30px') e.push('the X and the Back must be drawn 30 px, by one rule (.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li; 3.306.2)');
+        if (rule('.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li') !== 'width:30px;height:30px') e.push('the X and the Back must be drawn 30 px, by one rule (.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li; 3.306.3)');
         const G = '<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter">', js = scripts.join('\n');
-        if (!js.includes("close: '" + G + '<path d="M16.29 7.71L12 12L16.29 16.29"/><path d="M7.71 7.71L12 12"/><path d="M7.71 16.29L12 12"/></g>\'')) e.push('the X must be drawn of the arrow\'s own arms (LI_PATHS.close, 3.306.2)');
+        if (!js.includes("close: '" + G + '<path d="M16.29 7.71L12 12L16.29 16.29"/><path d="M7.71 7.71L12 12"/><path d="M7.71 16.29L12 12"/></g>\'')) e.push('the X must be drawn of the arrow\'s own arms (LI_PATHS.close, 3.306.3)');
         if (!js.includes("arrow: '" + G + '<path d="M11 7.71L6.71 12L11 16.29"/><path d="M6.71 12H18.7"/></g>\'')) e.push('the Back must be drawn as in 3.305.3 (LI_PATHS.arrow)');
         if (!/(^|;)--ink-x:#5C5C5C(;|$)/.test(root) || !/(^|;)--ink-x:#A3A3A3(;|$)/.test(light)) e.push('--ink-x must be #5C5C5C (dark) and #A3A3A3 (light)');
         return e;
@@ -349,8 +349,8 @@ try {
     { what: 'the practice X, its dots and every Back on one line: their centres 40 px down', since: '3.71.0', status: 'FINAL, the owner, 27 Nov 2026',
       test: () => {
         const e = [], has = (sel, body) => { if (rule(sel) !== body) e.push(sel + ' must be exactly ' + body); };
-        has('.qz:not(.paper)>.q-header', 'padding-top:2px');   // 3.198.0 (the owner): the bar is pinned. 3.306.2 padding, not a line: a line is cut to whole screen pixels, and the X stood one pixel off the arrow on many phones
-        has('.page.tr>.tr-top', 'padding-left:4px;padding-right:4px'); if (!rule('.tr-top').includes('height:56px;padding:012px8px')) e.push('.tr-top must hold height:56px;padding:0 12px 8px: Training\'s X with the others (3.306.2)');
+        has('.qz:not(.paper)>.q-header', 'padding-top:2px');   // 3.198.0 (the owner): the bar is pinned. 3.306.3 padding, not a line: a line is cut to whole screen pixels, and the X stood one pixel off the arrow on many phones
+        has('.page.tr>.tr-top', 'padding-left:4px;padding-right:4px'); if (!rule('.tr-top').includes('height:56px;padding:012px8px')) e.push('.tr-top must hold height:56px;padding:0 12px 8px: Training\'s X with the others (3.306.3)');
         if (!rule('.icon-btn[data-act=back]').includes('position:relative;top:-22px;left:-12px')) e.push('.icon-btn[data-act=back] must stand top:-22px;left:-12px (3.217.0: on the quiz X\'s line)');
         has('.sub-header.titled', 'margin-top:-6px');
         return e;
@@ -1194,7 +1194,7 @@ const server = http.createServer((req, res) => {
         return o; });
       let mb = await mis(); const vp = page.viewportSize(); await page.setViewportSize({ width: 320, height: vp.height }); await page.waitForTimeout(300); mb = mb.concat(await mis()); await page.setViewportSize(vp); await page.waitForTimeout(300); await page.locator('.prof-gear').first().click(); await page.waitForTimeout(900); mb = mb.concat(await mis());
       if (mb.length) throw new Error("the menu's icons: " + mb.slice(0, 4).join('; '));
-      // 0. 3.305.3, 3.306.2 (the owner: "100 % consistent") the X and the Back are twins, everywhere: one line, square ends, a sharp point, one grey, as tall as each other, in one place to the pixel
+      // 0. 3.305.3, 3.306.3 (the owner: "100 % consistent") the X and the Back are twins, everywhere: one line, square ends, a sharp point, one grey, as tall as each other, in one place to the pixel
       const twin = (arrow, at) => page.evaluate(([arrow, at]) => { const o = [], t = document.createElement('i'), P = document.querySelector('.phone').getBoundingClientRect(); t.style.color = 'var(--ink-x)'; document.body.appendChild(t); const x = getComputedStyle(t).color; t.remove();
         const L = [...document.querySelectorAll(at)].filter(e => e.offsetWidth); if (L.length !== 1) o.push(L.length + ' marks'); for (const e of L) { const v = e.querySelector('.li'), b = v.querySelector('g').getBBox(), r = v.getBoundingClientRect(), cover = e.matches('.pf-bk');
           for (const p of v.querySelectorAll('path')) { const c = getComputedStyle(p); if (c.strokeWidth !== '2px' || c.strokeLinecap !== 'butt' || c.strokeLinejoin !== 'miter' || (!cover && c.stroke !== x)) o.push('its line, ends or grey: ' + [c.strokeWidth, c.strokeLinecap, c.strokeLinejoin, c.stroke]); }
