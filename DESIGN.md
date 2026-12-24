@@ -1397,6 +1397,12 @@ X and ← is smooth.
 - **Every Back** is this one: the 19 page headers (`subHead`), the sign-in pages (`backBtn`), the chapter page, Review.
 - **A page header with a title** (Settings, Account, Review answers and the rest): the title stays on the arrow's line,
   beside it (the header 12 px higher, the title 12 px from the button), and the page under it keeps its 16 px (§12.5).
+- **A row's ›** (`rowGo()`, 3.308.0, the owner, 24 Dec 2026: "its edges as clean as the arrow's and the X's, the same size, length and
+  boldness; its contrast exactly its panel's border"): the arrow's own head turned round (4.29-unit fins, the 2-unit line, square ends,
+  a sharp point), as large as there (1.25 px a unit), in the 20 px place it had, so no word moves. Its colour is its own panel's border: `--edge`, and
+  `--line-2` on a course's row (an orange line round the current course does not colour it). Every row that opens something has this one:
+  the menu's rows, Achievements, the courses, a Help question (turned down, and up when open), the nudges, a paper not begun. On a page all
+  stand in one column and in the middle of their row. It was a round 1.7 px line in `--ink3`. Under 3:1 on purpose: the whole row is the button, its words name it.
 - **Not the Back** (left as they are): the review pager's ‹ › and the paper's "‹ Previous / Next ›" are a pair that step
   through questions; they stay chevrons, 30 px with their own thinner line (1.4 units).
 
