@@ -1130,18 +1130,20 @@ const server = http.createServer((req, res) => {
     try {
       await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 });
       await enter(page, path3);
-      // 0. 3.296.0 (the owner) the menu's icons: one drawing kind, 40 px, ink, no shadow (3.304.1), no circle behind, no other colour
+      // 0. 3.296.0 (the owner) the menu's icons: one drawing kind, 22 px (3.305.2, as the icons before them), ink, no shadow (3.304.1), no circle behind, no other colour
       await page.locator('[data-act=tab][data-tab=profile]').first().click(); await page.waitForTimeout(900);
       const mis = async () => page.evaluate(() => { const o = [], ink = getComputedStyle(document.body).getPropertyValue('--ink').trim(), t = document.createElement('i'); t.style.color = ink; document.body.appendChild(t);
         const want = getComputedStyle(t).color; t.remove();
         for (const e of document.querySelectorAll('.menu-item, .prof-gear')) { const m = e.querySelector('svg.mi'), n = e.textContent.trim().slice(0, 20) || 'the gear'; if (!m) { o.push(n + ': no menu icon'); continue; }
-          if (Math.round(m.getBoundingClientRect().width) !== 40) o.push(n + ': not 40 px'); if (m.children.length !== 1) o.push(n + ': a shadow under it'); if (getComputedStyle(m.querySelector('.mi-f')).stroke !== want) o.push(n + ': not in ink');
+          if (Math.round(m.getBoundingClientRect().width) !== 22) o.push(n + ': not 22 px'); if (m.children.length !== 1) o.push(n + ': a shadow under it'); if (getComputedStyle(m.querySelector('.mi-f')).stroke !== want) o.push(n + ': not in ink');
           const b = e.querySelector('.menu-ico'); if (b && getComputedStyle(b).backgroundColor !== 'rgba(0, 0, 0, 0)') o.push(n + ': a circle behind'); }
         // 3.304.1 a row's name and its value never lie over each other; the letter of a picture not set is big and in the middle
         for (const e of document.querySelectorAll('.menu-item')) { const l = e.querySelector('.menu-lbl'), m = e.querySelector('.menu-meta'), r = document.createRange(); r.selectNodeContents(l); if (m && r.getBoundingClientRect().right > m.getBoundingClientRect().left) o.push(l.textContent + ': its value lies over it'); }
         const f = document.querySelector('.pf-face .prof-avatar:not(.prof-photo)'); if (f) { const c = getComputedStyle(f); if (parseFloat(c.fontSize) < 50 || Math.abs(parseFloat(c.lineHeight) - f.offsetHeight) > 1) o.push('the letter in the picture is small or not in the middle: ' + c.fontSize + ', ' + c.lineHeight); }
         // 3.305.0 (the owner's drawing) Settings is a solid hexagon with a hexagon hole, everywhere it stands
-        for (const q of ['.prof-gear', '.pf-me']) { const e = document.querySelector(q); if (!e) continue; const n = e.querySelector('.mi-n'), c = n && getComputedStyle(n); if (!n || c.fill !== want || c.fillRule !== 'evenodd' || n.getAttribute('d').split('L').length !== 11) o.push(q + ': not the solid hexagon'); }
+        for (const q of ['.prof-gear', '.pf-me']) { const e = document.querySelector(q); if (!e) continue; const n = e.querySelector('.mi-n'), c = n && getComputedStyle(n); if (!n || c.fill !== want || c.fillRule !== 'evenodd' || n.getAttribute('d').split('L').length !== 11) o.push(q + ': not the solid hexagon');
+          else { const x = n.getAttribute('d').split('z').slice(0, 2).map(s => Math.abs(parseFloat(s.slice(1)) - 32)); if (Math.abs(x[1] / x[0] - .5) > .01) o.push(q + ': the hole is not half the hexagon'); if (Math.round(e.querySelector('.mi').getBoundingClientRect().width) !== 22) o.push(q + ': not 22 px'); } }
+        const so = document.querySelector('.sign-out .mi'); if (so && Math.round(so.getBoundingClientRect().width) !== 20) o.push('Sign out: not 20 px');
         return o; });
       let mb = await mis(); const vp = page.viewportSize(); await page.setViewportSize({ width: 320, height: vp.height }); await page.waitForTimeout(300); mb = mb.concat(await mis()); await page.setViewportSize(vp); await page.waitForTimeout(300); await page.locator('.prof-gear').first().click(); await page.waitForTimeout(900); mb = mb.concat(await mis());
       if (mb.length) throw new Error("the menu's icons: " + mb.slice(0, 4).join('; '));

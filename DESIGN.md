@@ -1117,12 +1117,14 @@ serif italic "i" on Topics.
 **The menu's icons** (`mi()`, 3.296.0, the owner, 22 Dec 2026: "all one colour, black and white, a grey shade; actual icons,
 not emoji-like; no circle behind; the thickness felt, as Continue's"): the rows of You, Edit profile, Settings, Account and
 Help, the gear and Sign out. A 64 box, a 4.8 line in `--ink`, the page's colour inside, and no shadow under it
-(3.304.1, the owner, 23 Dec 2026: "take the shadow off every icon completely"; it had one in grey). 40 px in a row and the gear, 32 px in Sign out; no circle behind, no other colour
+(3.304.1, the owner, 23 Dec 2026: "take the shadow off every icon completely"; it had one in grey). 22 px in a row, the gear and
+Edit profile on the open cover, 20 px in Sign out: the size of the icons before them (3.305.2, the owner, 23 Dec 2026: 40 and 32 px
+were too big). In a row it stands in the middle of a 40 px place, so the words begin where Achievements' do; no circle behind, no other colour
 (Reset and Delete keep their red in the words). They do not press; the row greys. One drawing, one meaning: a key is the
 password, a wrench Admin, a padlock cloud security, a page the Terms, an ID card the bio, one turning arrow Reset. Drawn in
 `tools/icon-kit/settings`. Every other line icon stays `li()`.
 **Settings' own mark** (3.305.0, the owner's drawing, his pick 1 of 3, 23 Dec 2026) is no cog: a true hexagon, solid `--ink`, flat side up,
-with a hexagon hole (radius 25 and 9.4 in the 64 box), no line and no shadow; the ground shows through the hole. The same in `.pf-me`.
+with a hexagon hole half its size (radius 25 and 12.5 in the 64 box; the hole was 9.4 until 3.305.2, the owner), no line and no shadow; the ground shows through the hole. The same in `.pf-me`.
 A row's name keeps its longest word whole and its value gives way, so they never lie over each other, from 320 px (3.304.1).
 
 **Status marks are solid, things to tap are lines.** Passed: a green disc with a dark tick, the same mark as a right
