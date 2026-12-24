@@ -508,6 +508,14 @@ try {
         if (!/\n\.sh-b\{[^}]*color:var\(--ink2\);/.test(html)) e.push('an option is as loud as the heading');
         if (!/\n\.m-actions \.btn-sec\{[^}]*color:var\(--ink2\);/.test(html)) e.push('a plain button is as loud as the heading');
         return e; } }
+    ,{ what: 'Settings and Edit profile open out of their hexagon and close into it, the words go into it (row 40; measured in "every course alike")', since: '3.306.2', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["var MARK = { settings: '.prof-gear', 'profile-edit': '.pf-me' }, MARK_IN = 300, MARK_OUT = 260, ME_IN = 220, ME_GO = 150, ME_TURN = -180,", 'var A = 0.2, D = 0.45, V = 1 / (1 - (A + D) / 2), y = 1 - x;', 'tx = a.x + (m.hx + 10) * a.k;',
+                            '.prof-gear.sw,.pf-me.sw{transform:scale(1.15)}', '.prof-gear,.pf-me{transition:transform calc(.22 * var(--t-rp-tap)) var(--ease-std)}', 'mask-image:linear-gradient(90deg,transparent,#000 4px)}.mk-tx{',
+                            '.mk-bk~.bottom-nav{visibility:visible;opacity:1}.mk-bk~.bottom-nav,.mk-bk~.bottom-nav .nav-ic,.bottom-nav.mk-nt{transition:none}', "classList.contains('pf-me')) && markOk()) markFrom = markTake(el);"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
@@ -1222,6 +1230,10 @@ const server = http.createServer((req, res) => {
         if (d !== '0 0') throw new Error(n + ', where the real mark takes over: ' + d + ' (pixels that change, drawings left)');
       };
       await same("Settings' Back", true, '#screens .icon-btn[data-act=back]'); await page.goBack(); await page.waitForTimeout(900); await same("the open cover's Back", true, '.pf-bk');
+      // 3.307.2 (the owner) on the open cover the arrow (13.40 of its 24, point and line) is as wide as the hexagon across from it (50 of 64), in the middle of its 44 px round, no line round that
+      const cb = await page.evaluate(() => { const o = [], k = document.querySelector('.pf-bk .li').getBoundingClientRect(), y = document.querySelector('.pf-bk'), z = y.getBoundingClientRect(), g = k.width * 13.404 / 24 - document.querySelector('.pf-me .mi').getBoundingClientRect().width * 50 / 64;
+        if (Math.abs(g) > .1) o.push('not as wide as the hexagon: ' + g.toFixed(2) + ' px'); if (Math.abs(k.left + k.width / 2 - z.left - z.width / 2) > .1 || Math.abs(k.top + k.height / 2 - z.top - z.height / 2) > .1) o.push('not in the middle'); if (getComputedStyle(y).borderTopWidth !== '0px' || Math.abs(z.width - 44) > .1 || Math.abs(z.height - 44) > .1) o.push('a line round it, or not 44 px'); return o.join('; '); });
+      if (cb) throw new Error("the open cover's Back: " + cb);
       // 0. 3.306.0 (the owner) the You tab's two hexagons grow under the finger and go back if it slides off; their page opens out of them and closes into them; 3.306.1 "Edit profile" first: its words slide left and are gone just before the rolling hexagon (with motion reduced nothing grows, rolls or opens)
       const one = fn => page.evaluate(fn), left = () => one(() => document.querySelectorAll('.mk-pg, .mk-un, .mk-bk, .mk-no, .mk-hd, .sw, .scr-out, .scr-in').length), scr = () => one(() => document.querySelector('#screens > .screen').getAttribute('data-screen'));
       const hexagon = async (q, to, words) => {
