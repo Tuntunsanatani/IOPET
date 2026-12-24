@@ -525,7 +525,7 @@ try {
       test: () => { const e = [];
         for (const line of ["var MARK = { settings: '.prof-gear', 'profile-edit': '.pf-me' }, MARK_IN = 300, MARK_OUT = 260, ME_IN = 220, ME_GO = 150, ME_TURN = -180,", 'var A = 0.2, D = 0.45, V = 1 / (1 - (A + D) / 2), y = 1 - x;', 'tx = a.x + (m.hx + 10) * a.k;',
                             '.prof-gear.sw,.pf-me.sw{transform:scale(1.15)}', '.prof-gear,.pf-me{transition:transform calc(.22 * var(--t-rp-tap)) var(--ease-std)}', 'mask-image:linear-gradient(90deg,transparent,#000 4px)}.mk-tx{',
-                            '.mk-bk~.bottom-nav{visibility:visible;opacity:1}.mk-bk~.bottom-nav,.mk-bk~.bottom-nav .nav-ic,.bottom-nav.mk-nt{transition:none}', "classList.contains('pf-me')) && markOk()) markFrom = markTake(el);"])
+                            '.mk-bk~.bottom-nav{visibility:visible;opacity:1}.mk-bk~.bottom-nav,.mk-bk~.bottom-nav .nav-ic,.bottom-nav.mk-nt{transition:none}', "classList.contains('pf-me')) && markOk()) { markTap(el, to); return; }", 'markPic(due); w.t = setTimeout(due, 150);'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
@@ -548,9 +548,9 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: 'Every Training teaches its answer step by step, with the result panel and the replay (row 30)', since: '3.243.0-3.244.0', status: 'FINAL, the owner, 14 Dec 2026; the replay\'s tap at once, its own roll, the answer right after it, at the owner\'s request 19 Dec 2026 (3.284.5); the tap 500 ms with the fade and the panel together, the answer 75 ms later, each piece chosen (pop 1.12, 120 ms), carried, set (90 ms), at the owner\'s request 20 Dec 2026 (3.287.0)',
+    ,{ what: 'Every Training teaches its answer step by step, with the result panel and the replay (row 30)', since: '3.243.0-3.244.0', status: 'FINAL, the owner, 14 Dec 2026; the replay\'s tap at once, its own roll, the answer right after it, at the owner\'s request 19 Dec 2026 (3.284.5); the tap 500 ms with the fade and the panel together, the answer 75 ms later, each piece chosen (pop 1.12, 120 ms), carried, set (90 ms), at the owner\'s request 20 Dec 2026 (3.287.0); its whole round seen before the panel and the answer, as in 3.284.5, at the owner\'s request 24 Dec 2026 (3.311.0; measured in the browser: "the replay is seen")',
       test: () => { const e = [];
-        for (const line of ["rb.classList.add('rp-go');", ".qz .qr-why.tr-replay.rp-go{animation:tr-rp-go var(--t-rp-tap) var(--ease-std) both}", "@keyframes tr-rp-go{0%{transform:scale(var(--rp0,1))}22%,78%{transform:scale(1.15)}100%{transform:none}}", "@keyframes tr-rp-go-q{0%{transform:rotate(var(--rq0,0deg))}100%{transform:rotate(calc(var(--rq0,0deg) - 360deg))}}", "--t-rp-tap:500ms;", "var TR_RP_MS = 500, TR_RP_GAP = 75;", ".trm-el.turn.ccw svg{animation-name:trm-turn-b}", ".qz .q-result.tr-away{transform:translateY(var(--away,100vh));transition:transform var(--t-away) var(--ease-std)}", "function trXfade(el, rebuild, find, done, calm) {", "trXfade($stage, build, function () { return $stage; }, function () { setTimeout(go, calm ? 0 : TR_RP_GAP); }, calm);", "(it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '')", "r.classList.remove('tr-away'); r.classList.add('tr-back');", "'qr-why hint tr-replay'", 'data-act="tr-replay"', "ACTIONS['tr-replay'] = function () {", 'var FIT_SHOW = 640, FIT_GAP = 360;', "TURN = calm ? 0 : 520;",
+        for (const line of ["rb.classList.add('rp-go');", "--t-rp-tap:500ms;", "var TR_RP_MS = 500, TR_FADE_MS = 500, TR_RP_GAP = 75, RP_K = 1.15, RP_UP = 0.22;", "way = 360 - a + (a > 90 ? 360 : 0);", "trAway(r, at);", "elPhone.addEventListener('pointerdown', rpDown, true);", ".trm-el.turn.ccw svg{animation-name:trm-turn-b}", ".qz .q-result.tr-away{transform:translateY(var(--away,100vh));transition:transform var(--t-away) var(--ease-std)}", "function trReplay(rb, r, fig, build, here, play, left) {", "function trCopy(el) {", "(it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '')", "r.classList.remove('tr-away'); r.classList.add('tr-back');", "'qr-why hint tr-replay'", 'data-act="tr-replay"', "ACTIONS['tr-replay'] = function () {", 'var FIT_SHOW = 640, FIT_GAP = 360;', "TURN = calm ? 0 : 520;",
                             'var PICK_POP = 1.12, PICK_POP_MS = 120, PICK_SET_MS = 90,', '.trm-el.turn.slow svg{animation-duration:var(--t-dot)}', "again ? 'Well done!' : 'Nice!'", "it.retry || S.trAll0 ? 'Well done!' : 'Nice!'", 't = setTimeout(take, 160);', 'function trTry(h) {', 'function trRpIcon() {', 'M6.79 16.37A6.8 6.8 0 1 0 8.81 6.00', 'M4.75 8.16L7.21 2.99L10.40 9.00Z', '--t-rp:1600ms;', '@keyframes tr-rp{0%{transform:none}18%,62%{transform:scale(1.15)}80%,100%{transform:none}}', '@keyframes tr-rp-q{0%,18%{transform:none}62%,100%{transform:rotate(-360deg)}}', '.busy .spin{width:26px', '.qz .qr-why.tr-replay,.qz .qr-why.tr-replay:focus,.qz .qr-why.tr-replay:focus-visible{outline:none}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         if (/[}\n]\.spin\{/.test(html) || /classList\.add\('spin'\)/.test(html)) e.push('the replay tap must not wear the busy spinner (3.259.0, FINAL)');
@@ -679,16 +679,20 @@ function designDebt() {
 
 // 3. in a browser
 /* 3.306.1 the motion of the You tab's two hexagons, measured without a clock: right after the tap it is stopped, set to parts of its way (0 to 1), read, and let go from its start.
+   3.311.0 (the owner: "0 % lag") first: it has set out within the tap itself, and its page is not built in the tap (that was the wait) but just after the first picture; read when the page is there.
    win: the round window, all its pieces together; hex and turn: the hexagon's middle and how far it has rolled; tx: the words' start and end; edge: where they are cut off; bar: the bottom bar, which stays as it is under the veil (3.306.2) */
-const MARK_SEE = () => { window.__mkSee = at => {
-  const one = q => document.querySelector(q), bk = one('.mk-bk'), pg = one('.mk-pg'), P = one('.phone').getBoundingClientRect(); if (!bk || !pg) return null;
+const MARK_SEE = () => { window.__mkSee = async (at, was) => {
+  const one = q => document.querySelector(q), bk = one('.mk-bk'); if (!bk) return null;
+  const held = bk.getAnimations({ subtree: true }), first = held.length > 5 && held.every(a => a.playState === 'running') && (!was || one('#screens > .screen') === was); held.forEach(a => a.pause());
+  for (let i = 0; i < 900 && !one('.mk-un'); i++) await new Promise(r => setTimeout(r, 10));
+  const pg = one('.mk-pg'), P = one('.phone').getBoundingClientRect(); if (!pg || !one('.mk-un') || one('.mk-bk') !== bk) return null;
   const an = bk.getAnimations({ subtree: true }).concat(pg.getAnimations()), T = an[0].effect.getTiming().duration, not = ['offset', 'computedOffset', 'easing', 'composite'];
   const way = at.map(p => { an.forEach(a => { a.pause(); a.currentTime = p * T; }); let u = null; bk.querySelectorAll('.mk-d, .mk-b').forEach(e => { const r = e.getBoundingClientRect(); if (r.width > .01 && r.height > .01) u = u ? [Math.min(u[0], r.left), Math.min(u[1], r.top), Math.max(u[2], r.right), Math.max(u[3], r.bottom)] : [r.left, r.top, r.right, r.bottom]; });
     const i = one('.mk-gh .mi'), r = i.getBoundingClientRect(), t = getComputedStyle(i).transform, m = t === 'none' ? null : new DOMMatrix(t), w = one('.mk-tx'), x = w && w.getBoundingClientRect();
     return { win: u && [u[0] - P.left, u[1] - P.top, u[2] - u[0], u[3] - u[1]], hex: [r.left + r.width / 2, r.top + r.height / 2], turn: m ? Math.atan2(m.b, m.a) * 180 / Math.PI : 0, tx: x && [x.left, x.right], edge: w && one('.mk-tw').getBoundingClientRect().left }; });
   an.forEach(a => { a.currentTime = 0; a.play(); }); const nav = one('#nav'), nc = getComputedStyle(nav), you = nav.querySelector('[data-tab=profile] .nav-lbl');
-  return { bar: [nc.visibility, nc.opacity, getComputedStyle(you).fontWeight, nav.getAnimations({ subtree: true }).length].join(), T: T, moves: [...new Set(an.flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))))].filter(k => !not.includes(k)).sort().join(), way: way }; }; };
-const MARK_LEFT = () => document.querySelectorAll('.mk-pg, .mk-un, .mk-bk, .mk-no, .mk-hd, .scr-out, .scr-in').length;
+  return { first: first, bar: [nc.visibility, nc.opacity, getComputedStyle(you).fontWeight, nav.getAnimations({ subtree: true }).length].join(), T: T, moves: [...new Set(an.flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))))].filter(k => !not.includes(k)).sort().join(), way: way }; }; };
+const MARK_LEFT = () => document.querySelectorAll('.mk-pg, .mk-un, .mk-bk, .mk-rd, .mk-no, .mk-hd, .scr-out, .scr-in').length;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain' };
 const server = http.createServer((req, res) => {
   const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html'));
@@ -812,18 +816,23 @@ const server = http.createServer((req, res) => {
         };
         // 3.306.0 (the owner) the one exception: Settings opens out of its hexagon's patch, and Back closes it into the patch again
         // 3.306.1 (the owner: "ultra smooth") ... by transform and opacity alone, so the phone's compositor plays it by itself and nothing is drawn anew on the way
-        const mark = async (sel, to, out) => {
-          await page.evaluate(MARK_SEE); const r = await page.evaluate(([sel, out]) => { const p = document.querySelector('.phone').getBoundingClientRect(), home = () => { const e = document.querySelector('.prof-gear'), r = e.getBoundingClientRect(), i = parseFloat(getComputedStyle(e).paddingTop); return [r.left - p.left + i, r.top - p.top + i, r.width - 2 * i, r.height - 2 * i]; }, was = document.querySelector('#screens > .screen'), h0 = out ? null : home();
-            document.querySelector(sel).click(); const wait = document.querySelector('#screens > .screen') === was; return { wait: wait, all: [0, 0, p.width, p.height], home: h0 || home(), m: window.__mkSee([0, .05, .1, .2, .3, .4, .5, .6, .7, .8, .9, .95, 1]) }; }, [sel, out]);
+        const mark = async (sel, to, out, press) => {   // press: by a real press, its pieces made ready while it is held (3.311.0); else a tap too short for that
+          await page.evaluate(MARK_SEE); const run = page.evaluate(async ([sel, out, press]) => { const p = document.querySelector('.phone').getBoundingClientRect(), home = () => { const e = document.querySelector('.prof-gear'), r = e.getBoundingClientRect(), i = parseFloat(getComputedStyle(e).paddingTop); return [r.left - p.left + i, r.top - p.top + i, r.width - 2 * i, r.height - 2 * i]; }, was = document.querySelector('#screens > .screen'), h0 = out ? null : home();
+            const at = [0, .05, .1, .2, .3, .4, .5, .6, .7, .8, .9, .95, 1], got = press && new Promise(r => addEventListener('click', () => r(window.__mkSee(at, was)), { once: true })); let ready = null;
+            if (press) addEventListener('pointerup', () => { ready = document.querySelectorAll('.mk-rd').length; }, { once: true, capture: true }); else document.querySelector(sel).click();
+            const m = await (got || window.__mkSee(at, was)); return { ready: ready, all: [0, 0, p.width, p.height], home: h0 || home(), m: m }; }, [sel, out, press]);
+          if (press) { const b = await page.locator(sel).first().boundingBox(); await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await page.mouse.down(); await page.waitForTimeout(400); await page.mouse.up(); }
+          const r = await run; if (press && !out) { const h = r.home, k = .075; r.home = [h[0] - h[2] * k, h[1] - h[3] * k, h[2] * (1 + 2 * k), h[3] * (1 + 2 * k)]; }   // (out of the patch as it is under the finger, grown to 1.15)
           await page.waitForTimeout(900); const z = await page.evaluate(MARK_LEFT), s = await page.evaluate(() => window.__iopetProf.screen()), same = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 1), m = r.m, w = m && m.way.map(x => x.win);
-          if (s !== to) throw new Error(sel + ' opened ' + s + ', not ' + to); if (r.wait) throw new Error(to + ': the page waits after the tap'); if (z) throw new Error(to + ': something of the motion is left');
+          if (s !== to) throw new Error(sel + ' opened ' + s + ', not ' + to); if (!m || !m.first) throw new Error(to + ': its motion does not set out in the tap itself'); if (press && r.ready !== 1) throw new Error(to + ': its pieces are not made ready under the finger (' + r.ready + ')'); if (z) throw new Error(to + ': something of the motion is left');
           if (!m || !same(w[out ? w.length - 1 : 0], r.home) || !same(w[out ? 0 : w.length - 1], r.all)) throw new Error(to + ': the page does not ' + (out ? 'close into' : 'open out of') + ' its hexagon: ' + JSON.stringify([w && w[0], w && w[w.length - 1], r.home]));
           if (m.moves !== 'opacity,transform' || m.bar !== 'visible,1,700,0') throw new Error(to + ': more than transform and opacity moves, or the bottom bar by itself, so something is painted anew in every picture: ' + m.moves + ' | ' + m.bar); if (m.T !== (out ? 260 : 300)) throw new Error(to + ': its motion takes ' + m.T + ' ms');
           if (w.some((x, i) => i && [2, 3].some(k => out ? x[k] > w[i - 1][k] + .1 : x[k] < w[i - 1][k] - .1))) throw new Error(to + ': the page does not go one way: ' + JSON.stringify(w.map(x => [Math.round(x[2]), Math.round(x[3])])));
         };
         await mark('.screen [data-act=go][data-to=settings]', 'settings', false); await mark('.screen [data-act=back]', 'profile', true);
+        await mark('.screen [data-act=go][data-to=settings]', 'settings', false, true); await mark('.screen [data-act=back]', 'profile', true, true);
         // ... and on a phone whose browser is from before mid-2020 it opens by the fade: it cannot say how far a motion has come, and the page must open all the same
-        const aged = await page.evaluate(() => { const K = window.KeyframeEffect; window.KeyframeEffect = undefined; document.querySelector('.prof-gear').click(); const r = [document.querySelectorAll('.mk-pg').length, document.querySelectorAll('.scr-out').length, window.__iopetProf.screen()].join(); window.KeyframeEffect = K; return r; });
+        const aged = await page.evaluate(() => { const K = window.KeyframeEffect; window.KeyframeEffect = undefined; document.querySelector('.prof-gear').click(); const r = [document.querySelectorAll('.mk-pg, .mk-bk').length, document.querySelectorAll('.scr-out').length, window.__iopetProf.screen()].join(); window.KeyframeEffect = K; return r; });
         if (aged !== '0,1,settings') throw new Error("an old phone's browser: Settings must open by the fade: " + aged); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(700);
         await see('.screen [data-act=go][data-to=profile-edit]', 'profile-edit'); await see('.screen [data-act=go][data-to=account]', 'account');
         await see('.screen [data-act=back]', 'profile-edit'); await see('.screen [data-act=back]', 'profile'); await see('[data-act=tab][data-tab=home]', 'home'); await see('[data-act=tab][data-tab=profile]', 'profile');
@@ -843,6 +852,13 @@ const server = http.createServer((req, res) => {
         if (g.sent) no('the cover is in the profile that is backed up: it must stay on this phone', g);
         const cov = async () => { await page.mouse.click(60, 60); await page.waitForTimeout(1100); return at(); };
         let s = await cov(); if (!near(s.y, s.half) || s.u !== 0) no('a tap on the cover did not open it part of the way, blurred toward the foot', s);
+        // 3.311.0 (the owner: Edit profile with "0 % lag") at rest the sheet's blur lies ready drawn (the live fogs are computed anew in every picture, which held Edit profile's motion up): three steps, lying on its rows, out of a screen reader's way. A finger on the sheet brings the fogs back, and it looks the same
+        const fogs = () => page.evaluate(() => { const b = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(); }, L = [...document.querySelectorAll('.pf-still[aria-hidden=true] .pf-in')], i = document.querySelector('.pf-in'); return [document.querySelectorAll('.pf-fog.on').length, L.length, L.every(e => b(e) === b(i)), document.querySelectorAll('.pf-still').length].join(); });
+        const f0 = await fogs(), p0 = (await page.screenshot()).toString('base64'); await page.mouse.move(195, 640); await page.mouse.down(); await page.waitForTimeout(200); const f1 = await fogs(), p1 = (await page.screenshot()).toString('base64'); await page.mouse.up(); await page.waitForTimeout(1100);
+        if (f0 !== '0,3,true,1' || f1 !== '3,0,true,0') no("3.311.0 the resting sheet's blur is not drawn once, or the finger does not bring the live one back", [f0, f1]);
+        const df = await page.evaluate(async L => { const D = []; for (const u of L) { const i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); D.push(x.getImageData(0, 0, i.width, i.height).data); } let most = 0, n = 0; D[0].forEach((v, i) => { const d = Math.abs(v - D[1][i]); if (d > most) most = d; if (d > 6) n++; }); return { most: most, over6: n, of: D[0].length }; }, [p0, p1]);
+        if (df.most > 24 || df.over6 > df.of / 2000) no("3.311.0 the resting sheet's blur does not look as the live one", df);
+        s = await at(); if (s.y !== 0 || (await fogs()) !== '0,0,true,0') no('a tap on the sheet does not shut it, or a blur is left', [s, await fogs()]); s = await cov(); if (!near(s.y, s.half)) no('the cover does not open again', s);
         const m = await page.evaluate(() => ['.prof-gear', '.pf-me'].map(q => getComputedStyle(document.querySelector(q)).visibility).join()); if (m !== 'hidden,visible') no("Edit profile is not in the gear's place on the open cover", m);
         await click('.pf-me', 1200); const e = await page.evaluate(() => [window.__iopetProf.screen(), getComputedStyle(document.querySelector('.bottom-nav')).visibility]); if (e.join() !== 'profile-edit,hidden') no('the mark on the cover did not open Edit profile, or the bar shows on it', e);
         await geo('Edit profile'); await click('[data-act=back]'); s = await at(); if (!near(s.y, s.half)) no('coming back, the cover is not as it was left', s);
@@ -1266,24 +1282,25 @@ const server = http.createServer((req, res) => {
         if (Math.abs(g) > .05) o.push('not as large as every other Back: ' + g.toFixed(2) + ' px'); if (Math.abs(k.left + k.width / 2 - z.left - z.width / 2) > .1 || Math.abs(k.top + k.height / 2 - z.top - z.height / 2) > .1) o.push('not in the middle'); if (getComputedStyle(y).borderTopWidth !== '0px' || Math.abs(z.width - 44) > .1 || Math.abs(z.height - 44) > .1) o.push('a line round it, or not 44 px'); return o.join('; '); });
       if (cb) throw new Error("the open cover's Back: " + cb);
       // 0. 3.306.0 (the owner) the You tab's two hexagons grow under the finger and go back if it slides off; their page opens out of them and closes into them; 3.306.1 "Edit profile" first: its words slide left and are gone just before the rolling hexagon (with motion reduced nothing grows, rolls or opens)
-      const one = fn => page.evaluate(fn), left = () => one(() => document.querySelectorAll('.mk-pg, .mk-un, .mk-bk, .mk-no, .mk-hd, .sw, .scr-out, .scr-in').length), scr = () => one(() => document.querySelector('#screens > .screen').getAttribute('data-screen'));
+      const one = fn => page.evaluate(fn), left = () => one(() => document.querySelectorAll('.mk-pg, .mk-un, .mk-bk, .mk-rd, .mk-no, .mk-hd, .sw, .scr-out, .scr-in').length), scr = () => one(() => document.querySelector('#screens > .screen').getAttribute('data-screen'));
       const hexagon = async (q, to, words) => {
         const box = () => page.evaluate(q => { const r = document.querySelector(q).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, r: r.right }; }, q), b0 = await box(), no = m => { throw new Error(q + ', its motion: ' + m); };
-        await page.mouse.move(b0.x, b0.y); await page.mouse.down(); await page.waitForTimeout(250); const up = await box(); await page.mouse.move(b0.x - 90, b0.y + 130, { steps: 3 }); await page.waitForTimeout(700); const dn = await box(); await page.mouse.up(); await page.waitForTimeout(150);
+        await page.mouse.move(b0.x, b0.y); await page.mouse.down(); await page.waitForTimeout(250); const up = await box(), rd = await one(() => [...document.querySelectorAll('.mk-rd')].map(e => getComputedStyle(e).visibility).join()); await page.mouse.move(b0.x - 90, b0.y + 130, { steps: 3 }); await page.waitForTimeout(700); const dn = await box(); await page.mouse.up(); await page.waitForTimeout(700);
+        if (rd !== (reduce ? '' : 'hidden')) no('3.311.0 under the finger its pieces must be ready and not yet seen (with motion reduced: none): "' + rd + '"'); if (await left()) no('the finger slid off, and its pieces are left');
         if (Math.abs(up.w / b0.w - (reduce ? 1 : 1.15)) > .01 || up.r > 360) no('under the finger it is ' + (up.w / b0.w).toFixed(3) + ' of its size, its right edge at ' + up.r.toFixed(0)); if (Math.abs(dn.w - b0.w) > .2 || await scr() !== 'profile') no('the finger slid off, and it did not go back, or its page opened');
-        await page.evaluate(MARK_SEE); const m = await page.evaluate(q => { document.querySelector(q).click(); return window.__mkSee([0, .1, .2, .25, .3, .33, .4, .5, 1]); }, q); if (!m !== reduce) no(reduce ? 'motion is reduced, and its page still moves' : 'its page does not open out of it');
+        await page.evaluate(MARK_SEE); const m = await page.evaluate(q => { const was = document.querySelector('#screens > .screen'); document.querySelector(q).click(); return window.__mkSee([0, .1, .2, .25, .3, .33, .4, .5, 1], was); }, q); if (m && !m.first) no('it does not set out in the tap itself'); if (!m !== reduce) no(reduce ? 'motion is reduced, and its page still moves' : 'its page does not open out of it');
         if (m) { if (m.moves !== 'opacity,transform' || m.bar !== 'visible,1,700,0') no('more than transform and opacity moves, or the bottom bar by itself: ' + m.moves + ' | ' + m.bar); if (m.T !== (words ? 450 : 300)) no('it takes ' + m.T + ' ms'); if (!!m.way[0].tx !== words) no('its words'); }
         if (m && words) { const a = m.way.slice(0, 8), w0 = a[0], gap = w0.edge - w0.hex[0] - 8.6;   // (the hexagon's corner is 8.6 px from its middle)
           if (gap < .5 || gap > 3) no('its words do not end just before the hexagon: ' + gap.toFixed(1) + ' px'); if (Math.abs(w0.turn) > 1 || Math.abs(Math.abs(a[7].turn) - 180) > 1) no('it does not roll as the words come: ' + a.map(x => Math.round(x.turn)));
           if (a.some((x, i) => i && x.tx[1] > a[i - 1].tx[1] + .1) || a[7].tx[1] > w0.edge + .5) no('its words do not slide left and end before it: ' + a.map(x => Math.round(x.tx[1] - w0.edge))); if (a.slice(0, 5).some(x => Math.hypot(x.hex[0] - w0.hex[0], x.hex[1] - w0.hex[1]) > .5)) no('the hexagon moves while the words go in'); }
         const over = m && await page.evaluate(() => new Promise(r => { const f = () => (document.querySelector('.mk-bk') ? requestAnimationFrame(f) : r(getComputedStyle(document.querySelector('#nav')).visibility)); f(); })); if (m && over !== 'hidden') no('the bottom bar fades once more over its page');
         await page.waitForTimeout(900); if (await scr() !== to || await left()) no('its page is ' + await scr() + ', left over: ' + await left());
-        const shut = await one(() => new Promise(r => { addEventListener('popstate', () => setTimeout(() => { const m = window.__mkSee([0, .5, 1]); r(m && { moves: m.moves, bar: m.bar, T: m.T, win: m.way[2].win }); }, 0), { once: true }); history.back(); })); if (!shut !== reduce) no(reduce ? 'motion is reduced, and Back still moves the page' : 'Back does not close the page into it');
-        if (shut && (shut.moves !== 'opacity,transform' || shut.bar !== 'visible,1,700,0' || shut.T !== 260 || Math.abs(shut.win[2] - (words ? b0.w : 36)) > 1)) no('Back: ' + JSON.stringify(shut));
+        const shut = await one(() => new Promise(r => { addEventListener('popstate', () => setTimeout(async () => { const m = await window.__mkSee([0, .5, 1]); r(m && { first: m.first, moves: m.moves, bar: m.bar, T: m.T, win: m.way[2].win }); }, 0), { once: true }); history.back(); })); if (!shut !== reduce) no(reduce ? 'motion is reduced, and Back still moves the page' : 'Back does not close the page into it');
+        if (shut && (!shut.first || shut.moves !== 'opacity,transform' || shut.bar !== 'visible,1,700,0' || shut.T !== 260 || Math.abs(shut.win[2] - (words ? b0.w : 36)) > 1)) no('Back: ' + JSON.stringify(shut));
         await page.waitForTimeout(900); const b1 = await box(); if (await scr() !== 'profile' || await left() || Math.abs(b1.w - b0.w) > .2 || Math.abs(b1.x - b0.x) > .2 || (words && await page.locator(q).textContent() !== 'Edit profile')) no('after Back it is not as it was: ' + JSON.stringify([b0, b1]));
       };
       await hexagon('.prof-gear', 'settings', false); await page.mouse.click(60, 60); await page.waitForTimeout(1200); await hexagon('.pf-me', 'profile-edit', true);
-      await one(() => document.querySelector('.prof-edit').click()); if (await one(() => document.querySelectorAll('.mk-pg').length)) throw new Error('the text link Edit profile must open its page by the fade'); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(900);
+      await one(() => document.querySelector('.prof-edit').click()); if (await one(() => document.querySelectorAll('.mk-pg, .mk-bk').length)) throw new Error('the text link Edit profile must open its page by the fade'); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(900);
       // 0. 3.303.0 the DP editor: the picture travels to its place (with motion reduced it is just there), then stands still while the steps change
       await page.locator('.prof-edit').click(); await page.waitForTimeout(700);
       const de = await page.evaluate(() => { document.querySelector('[data-act=dpn-edit]').click(); const f = document.querySelectorAll('.dp-fly').length, b = document.querySelector('.de-box').getBoundingClientRect(); return { f: f, w: b.width, t: getComputedStyle(document.querySelector('.de-st:not(.on)')).transform }; });
@@ -1496,6 +1513,45 @@ const server = http.createServer((req, res) => {
       ok(label);
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
+  }
+  /* 3.311.0 (the owner, 24 Dec 2026: "its patch grew once, its arrow went once round, and then the solution came; now the solution comes at once")
+     A TRAINING'S REPLAY, AS IT IS SEEN. Row 30 was FINAL, but only its code was read here: in 3.287.0 the panel was made to go down in the very
+     moment the roll began, and nothing said that the roll could no longer be seen. So a finger taps the button in every Training, and every
+     picture after it is looked at: first the patch grows and the arrow goes once round, all else standing still; then the panel goes down, the
+     figure goes back to its start in its own place, and the panel comes back with the button. Reduce animations leaves the roll on (3.223.0);
+     with the phone's reduced motion nothing rolls and the answer comes at once */
+  {
+    const label = "the replay is seen: in every Training the patch grows and the arrow goes once round, then the solution comes", errs = [], T0 = Date.now(); let n = 0, all = '';
+    const SEE = () => { window.__rpSee = () => new Promise(done => {
+      const P = document.querySelector('.phone').getBoundingClientRect(), o = { up: 1, round: 0, early: 0, at: [], ms: -1 }, m = e => { const t = getComputedStyle(e).transform; return new DOMMatrix(t === 'none' ? '' : t); };
+      let tap = 0, was = null, top = null, moved = false, gone = false; const t0 = performance.now(); addEventListener('pointerdown', () => { tap = performance.now(); }, { once: true, capture: true });
+      const f = () => { const now = performance.now(), rb = document.querySelector('.tr-replay'), r = document.querySelector('.q-result'), y = r && r.getBoundingClientRect().top, x = document.querySelector('.tr-xin'),
+          g = [...document.querySelectorAll('.qz .gm-vn, .qz .gm-fit, .tr-stage .trm-figwrap')].find(e => !e.closest('.tr-ghost, .scr-out'));
+        if (g) { const b = g.getBoundingClientRect(), k = [b.left - P.left, b.top - P.top, b.width, b.height].map(Math.round).join(); if (!o.at.includes(k)) o.at.push(k); }
+        if (top === null) top = y; if (tap && (!r || Math.abs(y - top) > 2)) moved = true;
+        if (rb && !moved) { const q = m(rb.querySelector('.qr-q')), a = (360 - Math.atan2(q.b, q.a) * 180 / Math.PI) % 360; if (tap && was !== null) { const d = (a - was + 360) % 360; o.round += d > 350 ? d - 360 : d; o.up = Math.max(o.up, m(rb).a); if (x) o.early = Math.max(o.early, +getComputedStyle(x).opacity); } was = a; }
+        if (r && r.classList.contains('tr-away')) gone = true; else if (tap && gone && r && rb && Math.abs(y - top) < 2) { o.ms = Math.round(now - tap); done(o); return; }
+        if (now - (tap || t0) > 20000) done(o); else requestAnimationFrame(f); }; f(); }); };
+    await Promise.all([[320, 'dark', ''], [412, 'light', 'Reduce animations'], [360, 'dark', "the phone's reduced motion"]].map(async ([w, scheme, less]) => {
+      const still = less[0] === 't', ctx = await browser.newContext({ viewport: { width: w, height: 780 }, hasTouch: true, colorScheme: scheme, reducedMotion: still ? 'reduce' : 'no-preference', serviceWorkers: 'block' }), page = await ctx.newPage(); let ch = '';
+      const no = m => { errs.push([ch, w + ' px', scheme, less].filter(Boolean).join(', ') + ': ' + m); };
+      try {
+        const open = async () => { await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 }); await page.waitForTimeout(300); };
+        await page.goto(base + 'index.html'); await open(); await enter(page, 'x-nmms');
+        if (less && !still) { await page.evaluate(() => { const k = Object.keys(localStorage).find(k => { try { return JSON.parse(localStorage[k]).users; } catch (e) { return false; } }), o = JSON.parse(localStorage[k]); o.users.guest.settings.calm = true; localStorage[k] = JSON.stringify(o); }); await page.reload(); await open(); if (!(await page.evaluate(() => window.__iopetProf.user().settings.calm))) throw new Error('Reduce animations could not be put on'); }
+        const L = await page.evaluate(() => window.__iopetOpenTrain()); if (!L || L.length < 6) throw new Error('the Trainings are not listed: ' + L); all = L.length;
+        for (ch of L) {
+          await page.evaluate(ch => window.__iopetOpenTrain(ch), ch); await page.waitForTimeout(900); await page.locator('.trm-skip:visible, button.q-skip:visible').first().tap(); await page.locator('.tr-replay').waitFor({ timeout: 40000 }); await page.waitForTimeout(1500); await page.evaluate(SEE);
+          let o; for (let k = 0; k < 3; k++) {   // (a busy machine can miss pictures of the round: it may try three times, but one of them must show all of it)
+            const run = page.evaluate(() => window.__rpSee()), b = await page.locator('.tr-replay').boundingBox(); await page.waitForTimeout(100); await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); o = await run;
+            if (o.at.length !== 1) no('the figure does not keep its place: ' + o.at.join(' / ')); if (o.ms < 0) no('the panel does not come back with the button'); if (o.early > .05) no('the figure at its start shows before the round has ended (' + o.early.toFixed(2) + ')');
+            if (still || o.ms < 0 || (o.up >= 1.12 && o.round >= 265 && o.round <= 640)) break; await page.waitForTimeout(700); }
+          if (still ? o.up > 1.01 || Math.abs(o.round) > 1 : !(o.up >= 1.12 && o.round >= 265 && o.round <= 640)) no((still ? 'nothing may move on the button, but' : 'before the panel goes down') + ' its patch is seen at ' + o.up.toFixed(2) + ' of its size and its arrow has gone ' + Math.round(o.round) + '° round'); n++;
+        }
+      } catch (e) { no(String(e.message).split('\n')[0]); }
+      await ctx.close();
+    }));
+    if (errs.length) bad(label + ' — ' + errs.slice(0, 6).join('; ') + (errs.length > 6 ? ' and ' + (errs.length - 6) + ' more' : '')); else ok(label + ': ' + n + ' replays, ' + all + ' Trainings with motion, with Reduce animations, with the phone\'s reduced motion (' + Math.round((Date.now() - T0) / 1000) + ' s)');
   }
   await browser.close(); server.close();
   console.log(failed ? '\n' + failed + ' check(s) failed' : '\nall checks passed');

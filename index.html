@@ -1073,6 +1073,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pf-f1{-webkit-mask-image:linear-gradient(transparent,#000 25%);mask-image:linear-gradient(transparent,#000 25%)}
 .pf-f2{-webkit-mask-image:linear-gradient(transparent 18%,#000 48%);mask-image:linear-gradient(transparent 18%,#000 48%)}
 .pf-f3{-webkit-mask-image:linear-gradient(transparent 40%,#000 75%);mask-image:linear-gradient(transparent 40%,#000 75%)}
+.pf-still{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}.pf-still .pf-in{position:absolute;top:0;right:0;left:0;mix-blend-mode:plus-lighter}.pf-paper.st{isolation:isolate}   /* 3.311.0 the fogs' three steps, drawn once, while the sheet rests (still()) */
 .pf-shut{position:absolute;top:calc(var(--dp) / -2);right:0;bottom:0;left:0;width:100%;display:none;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.pf.open .pf-shut{display:block}
 .pf .icon-btn.prof-gear,.pf-me{position:absolute;top:0;right:0;background:var(--surface);--mi-in:var(--surface)}
 .pf-me,.mk-fc.wide{display:flex;align-items:center;padding:0 16px 0 12px;font-size:var(--fs-sm);font-weight:600;letter-spacing:var(--ls-sm);white-space:nowrap}.pf-me .mi,.mk-fc.wide .mi{margin-right:8px}.pf-me{min-height:var(--tap);border:0;border-radius:var(--r-pill);color:var(--ink);visibility:hidden;opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -10314,7 +10315,7 @@ function trFit(ch) { return TRAIN[ch].levels.every(function (l) { return l.kind 
 function trGo(ch, lv) { if (trFit(ch)) trStart(ch); else go('train', { ch: ch, lv: lv }); }
 ACTIONS.train = function (el) { var ch = el.getAttribute('data-ch') || ''; if (has(TRAIN, ch) && trOpen(user, topicsOf(user), ch)) trGo(ch, trFirst(user, ch)); };
 /* the checks open a training directly (a browser run by a test only: navigator.webdriver) */
-if (navigator.webdriver) window.__iopetOpenTrain = function (ch) { if (has(TRAIN, ch)) trGo(ch, 0); };
+if (navigator.webdriver) window.__iopetOpenTrain = function (ch) { if (!ch) return Object.keys(TRAIN); if (has(TRAIN, ch)) trGo(ch, 0); };
 if (navigator.webdriver) window.__iopetProf = { crop: function () { return CROP; }, dp: function () { return DE; }, screen: function () { return top().s; }, user: function () { return user; }, repaint: function () { repaint(); }, pf: function () { return PF && PF.at(); }, cover: function () { return { id: COVER.id, on: !!COVER.im, none: COVER.none }; } };   // 3.295.0 the checks move a picture
 if (navigator.webdriver) window.__iopetQz = { s: function () { return S; }, repaint: function () { repaint(); }, bank: function () { return BANK; } };   // 3.247.0 the checks open any question in a set
 ACTIONS['train-locked'] = function () { sense('refuse'); toast('Training opens when you pass Mark 1.', li('lock', 18)); };
@@ -10460,7 +10461,7 @@ function trMount(root, ch, p) {
   function demoEnd() {
     demo = false; var rb = $dock.querySelector('.tr-replay'), r = $dock.querySelector('.tr-res > .q-result');
     if (rb) rb.classList.remove('rp-go');
-    if (r) { r.classList.remove('tr-away'); r.style.transitionDelay = ''; r.classList.add('tr-back'); }   // 3.254.0 the panel comes back once the answer is in
+    if (r) { r.style.transitionDelay = ''; r.classList.remove('tr-away'); r.classList.add('tr-back'); }   // 3.254.0 the panel comes back once the answer is in
   }
   function finish() {
     clear(); dots(-1); view = null;
@@ -13768,9 +13769,9 @@ SCREENS.profile = function () {
    sheet scrolled up); u is how it blurs: 0 by a tap on the cover (more toward its foot), 1 by the thumb (all of it alike). A tap opens the
    cover part of the way, a second tap all of it; the thumb pulls it as far as it likes, and it comes to rest open or shut. A tap on the
    sheet, a pull up or the phone's Back shuts it. Where it rests is kept with the page, so coming back from Edit profile finds it so. */
-var PF = null, PF_BLUR = 12;
+var PF = null, PF_BLUR = 12, PF_FOG = [0.45, 0.7, 1], PF_ADD = !!(window.CSS && CSS.supports && CSS.supports('mix-blend-mode', 'plus-lighter') && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)')));
 AFTER.profile = function (sc) {
-  var pg = sc.querySelector('.pf'), pic, add, oth, pap, inn, face, fog, gear, me, topb, y = 0, u = 0, H = 0, cv = 0, half = 1, full = 1, min = 0, raf = 0, due = false, g = 0, gt = 0, gr = 0, going = 0, bk, d = null, ent = top(), self;
+  var pg = sc.querySelector('.pf'), pic, add, oth, pap, inn, face, fog, gear, me, topb, y = 0, u = 0, H = 0, cv = 0, half = 1, full = 1, min = 0, raf = 0, due = false, g = 0, gt = 0, gr = 0, going = 0, bk, d = null, ent = top(), self, sl = null, slT = 0;
   if (!pg) { PF = null; return; }
   function q(c) { return pg.querySelector(c); }
   function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -13806,16 +13807,38 @@ AFTER.profile = function (sc) {
       gr = requestAnimationFrame(f);
     })(g, 0);
   }
+  /* 3.311.0 (the owner, 24 Dec 2026: Edit profile with "0 % lag") WHILE THE SHEET RESTS, ITS BLUR IS DRAWN ONCE. The three fogs blur what lies under them anew in every
+     picture the phone shows: as Edit profile opened over the sheet, that was nine tenths of what each picture cost, and pictures were missed. Where a tap has taken the
+     sheet, the same three steps now lie ready drawn: its rows once sharp and three times blurred, each as much as the fogs together blur it (a blur over a blur: their
+     squares add up), each with the share the fogs' masks leave it at that height, added up. It looks the same; with the sheet's first move the fogs are back */
+  function still(on) {
+    var P = [0, 18, 20, 22, 25, 40, 42, 44, 46, 48, 75, 100], i, b = 0, n;
+    function share(k) {                                            // step k's part at each height, in %: the masks of .pf-f1, .pf-f2 and .pf-f3
+      return 'linear-gradient(' + P.map(function (v) { var a = cl(v / 25, 0, 1), f = cl((v - 18) / 30, 0, 1), c = cl((v - 40) / 35, 0, 1); return 'rgba(0,0,0,' + [(1 - a) * (1 - f) * (1 - c), a * (1 - f) * (1 - c), f * (1 - c), c][k].toFixed(4) + ') ' + v + '%'; }).join() + ')';
+    }
+    function mask(e, v) { e.style.webkitMaskImage = v; e.style.maskImage = v; }
+    clearTimeout(slT);
+    if (sl) { pap.removeChild(sl); sl = null; pap.classList.remove('st'); mask(inn, ''); }
+    if (!on || PF !== self || d || raf || y !== half || u || g !== 1 || calmMotion() || !PF_ADD) return;
+    sl = document.createElement('div'); sl.className = 'pf-still'; sl.setAttribute('aria-hidden', 'true');
+    for (i = 0; i < 3; i++) {
+      b += Math.pow(PF_BLUR * PF_FOG[i], 2);
+      n = sl.appendChild(inn.cloneNode(true)); n.style.filter = 'blur(' + Math.sqrt(b).toFixed(2) + 'px)'; mask(n, share(i + 1));
+    }
+    [].forEach.call(sl.querySelectorAll('button'), function (x) { x.tabIndex = -1; });
+    mask(inn, share(0)); pap.classList.add('st'); pap.insertBefore(sl, fog[0]);
+  }
+  function soon(ms) { clearTimeout(slT); slT = setTimeout(function () { still(true); if (sl) draw(); }, ms); }
   function draw() {
     var p = cl(y / full, 0, 1), h = cl(y / half, 0, 1), bl, even, foot, mid = -(H - cl(cv + y, 0, H)) / 2 * (1 - p), i, b;
-    quick(); bl = PF_BLUR * (0.25 * g + 0.75 * h * g); even = bl * u; foot = bl * (1 - u);
+    quick(); if (sl && (y !== half || u || g !== 1)) still(false); bl = PF_BLUR * (0.25 * g + 0.75 * h * g); even = bl * u; foot = bl * (1 - u);
     oth.style.visibility = y >= full - 0.5 ? 'hidden' : 'visible';
     oth.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
     inn.style.filter = even > 0.05 ? 'blur(' + even.toFixed(2) + 'px)' : 'none';
     b = even + foot * 0.5;                                         // the picture blurs inside its round, a little larger so that the blur has no pale rim
     face.style.filter = b > 0.05 ? 'blur(' + b.toFixed(2) + 'px)' : 'none'; face.style.transform = b > 0.05 ? 'scale(' + (1 + b * 0.018).toFixed(4) + ')' : 'none';
     for (i = 0; i < 3; i++) {
-      b = foot * [0.45, 0.7, 1][i]; fog[i].classList.toggle('on', b > 0.05);
+      b = sl ? 0 : foot * PF_FOG[i]; fog[i].classList.toggle('on', b > 0.05);
       if (b > 0.05) fog[i].style.webkitBackdropFilter = fog[i].style.backdropFilter = 'blur(' + b.toFixed(2) + 'px)';
     }
     pic.style.transform = 'translate3d(0,' + mid.toFixed(2) + 'px,0) scale(' + (1.06 - 0.06 * p).toFixed(4) + ')';   // its middle stays in the middle of what is seen of it
@@ -13836,7 +13859,7 @@ AFTER.profile = function (sc) {
       if (PF !== self) return;
       if (!t0) t0 = t - 16;
       s = (t - t0) / 1000; e = Math.exp(-w * s); y = ty + (x0 + k * s) * e; u = u0 + (tu - u0) * (1 - (1 + w * s) * e);
-      if (s > 0.12 && Math.abs(y - ty) < 0.3 && Math.abs(k * e) < 4) { y = ty; u = ty <= 0 ? 0 : tu; raf = 0; going = 0; draw(); return; }
+      if (s > 0.12 && Math.abs(y - ty) < 0.3 && Math.abs(k * e) < 4) { y = ty; u = ty <= 0 ? 0 : tu; raf = 0; going = 0; draw(); if (y === half && !u) soon(80); return; }
       draw(); raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);
@@ -13849,14 +13872,16 @@ AFTER.profile = function (sc) {
   }
   function rest() {                                                // where it rested before (a new drawing, a turned phone)
     var o = ent.pf;
-    size(); going = 0;
+    still(false); size(); going = 0;
     y = o ? (o.at === 2 ? full : o.at === 1 ? half : cl(o.y, min, 0)) : 0; u = o && o.at ? o.u : 0; g = gt = y > 1 ? 1 : 0;
+    if (y === half && !u) { if (markFrom) still(true); else soon(500); }   // (Edit profile closes over it: at once; else when the page has come in)
     draw();
   }
   pg.addEventListener('pointerdown', function (ev) {
     if ((d && !ev.isPrimary) || (ev.pointerType === 'mouse' && ev.button !== 0) || topb.contains(ev.target)) return;
     if (ent.pf && ent.pf.at === 2) return;                         // 3.302.0 (the owner) on the whole cover no pull brings the sheet back: only Back does
     d = { id: ev.pointerId, x: zP(ev.clientX), y: zP(ev.clientY), y0: 0, u0: 0, on: false, h: [] };
+    if (sl) { still(false); draw(); }                              // 3.311.0 the finger is on the sheet: its fogs are back before it moves
   });
   pg.addEventListener('pointermove', function (ev) {
     var dy, t, cy, v;
@@ -13876,7 +13901,7 @@ AFTER.profile = function (sc) {
   function up(ev) {
     var k = d, a, b, dt;
     if (!d || ev.pointerId !== d.id) return;
-    d = null; if (!k.on) return;                                   // a tap: its click says what to do
+    d = null; if (!k.on) { soon(300); return; }                    // a tap: its click says what to do
     swEnd = Date.now();                                            // the end of a pull is not a tap
     a = k.h[0]; b = k.h[k.h.length - 1]; dt = (b[0] - a[0]) / 1000;
     if (k.y0 < -1 && y >= 0) { to(0, 0, 0); return; }
