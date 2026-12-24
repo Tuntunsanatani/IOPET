@@ -1833,11 +1833,11 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .opts .opt-btn,.gm .gm-field,.gm .gm-card,.gm .gm-tile,.gm .gm-key,.gm .gm-slot{border-radius:var(--r-sm)}
 .qz .opts:not(.grid) .opt-btn{min-height:52px}
 /* 3.172.0 (the owner, 9 Dec 2026, Brilliant's Continue beside ours): the words on every quiz button with a lip (Continue, Check, See results, Back, Submit) are 16 px (were 17; the .03em spacing is FINAL and stays), with a soft shadow under them so they stand off the colour */
-.qz .qr-go,.qz .btn-check,.qz .btn-neutral{font-size:var(--fs-in);text-shadow:var(--word-shadow)}
+.qz .qr-go,.qz .btn-check,.qz .btn-neutral{font-size:var(--fs-in)}   /* 3.310.0 (the owner, 24 Dec 2026) no shadow under the words of any button */
 .qz .qr-go.qr-try{text-shadow:none}
 /* 3.173.0 (the owner, 9 Dec 2026): every button in the app reads as the quiz's Continue (3.172.0, FINAL): 16 px words, and the soft word shadow where the words are light on a lipped button (orange keeps its dark words clean, a shadow under dark words only blurs them); and the light falls from above: each lipped button is a little darker at its top edge, fading out by its middle. A button that cannot be pressed keeps neither */
 .btn,.au-go{font-size:var(--fs-in)}
-.btn.btn.btn-neutral,.btn.btn.qr-go.ok,.btn.btn.qr-go.plain{text-shadow:var(--word-shadow)}
+.btn.btn,.au-go.au-go{text-shadow:none}
 .btn.btn.btn-primary,.btn.btn.btn-neutral,.btn.btn.qr-go.ok,.btn.btn.qr-go.plain,.au-go.au-go.on,.pack-hero-price.pack-hero-price,.qz .q-dock .btn.btn-check:not([disabled]){background-image:var(--btn-light)}
 .qz .q-dock .q-ghost .btn.btn.btn,.btn.btn.btn.btn[disabled]{background-image:none;text-shadow:none}   /* 3.283.1 (the owner, 18 Dec 2026) the light from above only on a button that can be pressed: a grey (silent) Check, waiting or stepped back, is flat; 3.284.1 (the owner) its word has no shadow either
 .qz .btn-check[disabled],.btn.btn.btn[disabled],.btn.btn.btn[aria-disabled="true"],.au-go.au-go:not(.on){text-shadow:none;background-image:none}

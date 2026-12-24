@@ -439,18 +439,19 @@ try {
         if (!html.includes('.qz .q-result.try{padding-top:8px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.qz .q-dock .q-result.try .qr-go.qr-try{margin-top:4px !important;min-height:40px}')) e.push('the Try again sheet must keep 8 px above, 4 px gap, 40 px Try again, 12 px below');
         return e;
       } },
-    { what: 'the words on a quiz button with a lip: 16 px with a soft shadow, as Brilliant\'s Continue (row 25)', since: '3.172.0', status: 'FINAL (9 Dec 2026)',
+    { what: 'the words on a quiz button with a lip: 16 px, no shadow since 3.310.0, the owner\'s request (row 25)', since: '3.172.0', status: 'FINAL (9 Dec 2026)',
       test: () => { const e = [];
         if (!html.includes('--word-shadow:0 1px 2px rgba(0,0,0,.2);')) e.push('--word-shadow must stay 0 1px 2px rgba(0,0,0,.2)');
-        if (!html.includes('.qz .qr-go,.qz .btn-check,.qz .btn-neutral{font-size:var(--fs-in);text-shadow:var(--word-shadow)}')) e.push('quiz button words must be 16 px with the word shadow');
+        if (!html.includes('.qz .qr-go,.qz .btn-check,.qz .btn-neutral{font-size:var(--fs-in)}')) e.push('quiz button words must be 16 px');
         if (!html.includes('.qz .qr-go.qr-try{text-shadow:none}')) e.push('Try again (not a button) has no shadow');
         return e;
       } },
-    { what: 'every button as the quiz\'s Continue: 16 px words, the word shadow on light words, light from above on each lipped button, none on a disabled one (row 26)', since: '3.173.0', status: 'FINAL (9 Dec 2026)',
+    { what: 'every button as the quiz\'s Continue: 16 px words with no shadow (3.310.0), light from above on each lipped button, none on a disabled one (row 26)', since: '3.173.0', status: 'FINAL (9 Dec 2026)',
       test: () => { const e = [];
         if (!html.includes('--btn-light:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,0) 50%);')) e.push('--btn-light must stay');
         if (!html.includes('.btn,.au-go{font-size:var(--fs-in)}')) e.push('every button\'s words 16 px');
-        if (!html.includes('.btn.btn.btn-neutral,.btn.btn.qr-go.ok,.btn.btn.qr-go.plain{text-shadow:var(--word-shadow)}')) e.push('the word shadow on light words');
+        if (!html.includes('.btn.btn,.au-go.au-go{text-shadow:none}')) e.push('no shadow under the words of a button');
+        for (const m of html.matchAll(/([^{}\n]*)\{[^{}]*text-shadow:(?!none)[^{}]*\}/g)) if (/\.btn|\.qr-go|\.au-go|\.sign-out|\.pack-hero-price/.test(m[1])) e.push('a button has a word shadow again: ' + m[1]);
         if (!html.includes('.btn.btn.btn-primary,.btn.btn.btn-neutral,.btn.btn.qr-go.ok,.btn.btn.qr-go.plain,.au-go.au-go.on,.pack-hero-price.pack-hero-price,.qz .q-dock .btn.btn-check:not([disabled]){background-image:var(--btn-light)}')) e.push('light from above on each lipped button (not Skip)');
         if (!html.includes('.qz .btn-check[disabled],.btn.btn.btn[disabled],.btn.btn.btn[aria-disabled="true"],.au-go.au-go:not(.on){text-shadow:none;background-image:none}')) e.push('a disabled button plain');
         return e;
