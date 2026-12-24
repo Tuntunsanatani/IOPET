@@ -150,11 +150,14 @@ try {
         if (/class="q-counter/.test(js.slice(js.indexOf('SCREENS.practice = function'), js.indexOf('function qStage(')))) e.push('the practice bar must not show a count again');
         return e;
       } },
-    { what: 'the practice X: as small as Brilliant\'s (23 px), faint (--ink-x), on the dots\' line, 12 px further left', since: '3.34.2, 3.51.0', status: 'FINAL, the owner, 18 Nov 2026; size and line changed at the owner\'s request 25 Nov 2026',
+    { what: 'the practice X: the Back arrow\'s twin (its line, its square ends, its height: 12.5 px, as small as Brilliant\'s), faint (--ink-x), on the dots\' line, 12 px further left', since: '3.34.2, 3.51.0, 3.306.2', status: 'FINAL, the owner, 18 Nov 2026; size and line changed at the owner\'s request 25 Nov and 24 Dec 2026',
       test: () => {
         const e = [];
         if (!rule('.qz .q-header .icon-btn').includes('border:0;background:none;color:var(--ink-x);position:relative;top:0;left:-12px')) e.push('.qz .q-header .icon-btn must be color:var(--ink-x);position:relative;top:0;left:-12px');
-        if (!rule('.qz .q-header .icon-btn .li').includes('width:23px;height:23px;stroke-width:1.8')) e.push('.qz .q-header .icon-btn .li must be width:23px;height:23px;stroke-width:1.8');
+        if (rule('.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li') !== 'width:30px;height:30px') e.push('the X and the Back must be drawn 30 px, by one rule (.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li; 3.306.2)');
+        const G = '<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter">', js = scripts.join('\n');
+        if (!js.includes("close: '" + G + '<path d="M16.29 7.71L12 12L16.29 16.29"/><path d="M7.71 7.71L12 12"/><path d="M7.71 16.29L12 12"/></g>\'')) e.push('the X must be drawn of the arrow\'s own arms (LI_PATHS.close, 3.306.2)');
+        if (!js.includes("arrow: '" + G + '<path d="M11 7.71L6.71 12L11 16.29"/><path d="M6.71 12H18.7"/></g>\'')) e.push('the Back must be drawn as in 3.305.3 (LI_PATHS.arrow)');
         if (!/(^|;)--ink-x:#5C5C5C(;|$)/.test(root) || !/(^|;)--ink-x:#A3A3A3(;|$)/.test(light)) e.push('--ink-x must be #5C5C5C (dark) and #A3A3A3 (light)');
         return e;
       } },
@@ -346,7 +349,8 @@ try {
     { what: 'the practice X, its dots and every Back on one line: their centres 40 px down', since: '3.71.0', status: 'FINAL, the owner, 27 Nov 2026',
       test: () => {
         const e = [], has = (sel, body) => { if (rule(sel) !== body) e.push(sel + ' must be exactly ' + body); };
-        has('.qz:not(.paper)>.q-header', 'padding-top:0;border-top:2pxsolidtransparent');   // 3.198.0 (the owner): the bar is pinned; the centre stays 40 px down
+        has('.qz:not(.paper)>.q-header', 'padding-top:2px');   // 3.198.0 (the owner): the bar is pinned. 3.306.2 padding, not a line: a line is cut to whole screen pixels, and the X stood one pixel off the arrow on many phones
+        has('.page.tr>.tr-top', 'padding-left:4px;padding-right:4px'); if (!rule('.tr-top').includes('height:56px;padding:012px8px')) e.push('.tr-top must hold height:56px;padding:0 12px 8px: Training\'s X with the others (3.306.2)');
         if (!rule('.icon-btn[data-act=back]').includes('position:relative;top:-22px;left:-12px')) e.push('.icon-btn[data-act=back] must stand top:-22px;left:-12px (3.217.0: on the quiz X\'s line)');
         has('.sub-header.titled', 'margin-top:-6px');
         return e;
@@ -1181,11 +1185,26 @@ const server = http.createServer((req, res) => {
         return o; });
       let mb = await mis(); const vp = page.viewportSize(); await page.setViewportSize({ width: 320, height: vp.height }); await page.waitForTimeout(300); mb = mb.concat(await mis()); await page.setViewportSize(vp); await page.waitForTimeout(300); await page.locator('.prof-gear').first().click(); await page.waitForTimeout(900); mb = mb.concat(await mis());
       if (mb.length) throw new Error("the menu's icons: " + mb.slice(0, 4).join('; '));
-      // 0. 3.305.3 (the owner) every Back is one arrow: short arms, a bolder line, square ends, a sharp point, the X's grey
-      const arw = () => page.evaluate(() => { const o = [], t = document.createElement('i'); t.style.color = 'var(--ink-x)'; document.body.appendChild(t); const x = getComputedStyle(t).color; t.remove(); const L = document.querySelectorAll('[data-act=back] .li, .pf-bk .li');
-        if (L.length < 1) o.push('no Back found'); for (const e of L) { const p = e.querySelector('path'), c = getComputedStyle(p), b = p.getBBox(); if (c.strokeWidth !== '2px' || c.strokeLinecap !== 'butt' || c.strokeLinejoin !== 'miter' || Math.abs(b.height - 8.58) > .02 || Math.abs(b.width - 11.99) > .02) o.push('the arrow is not as drawn'); if (e.closest('[data-act=back]') && (c.stroke !== x || Math.round(e.getBoundingClientRect().width) !== 30)) o.push('its grey or size'); } return o; });
-      const ar = await arw(); await page.goBack(); await page.waitForTimeout(900); ar.push(...await arw());   // Settings' Back, then the open cover's on You
-      if (ar.length) throw new Error('the Back: ' + ar.join('; '));
+      // 0. 3.305.3, 3.306.2 (the owner: "100 % consistent") the X and the Back are twins, everywhere: one line, square ends, a sharp point, one grey, as tall as each other, in one place to the pixel
+      const twin = (arrow, at) => page.evaluate(([arrow, at]) => { const o = [], t = document.createElement('i'), P = document.querySelector('.phone').getBoundingClientRect(); t.style.color = 'var(--ink-x)'; document.body.appendChild(t); const x = getComputedStyle(t).color; t.remove();
+        const L = [...document.querySelectorAll(at)].filter(e => e.offsetWidth); if (L.length !== 1) o.push(L.length + ' marks'); for (const e of L) { const v = e.querySelector('.li'), b = v.querySelector('g').getBBox(), r = v.getBoundingClientRect(), cover = e.matches('.pf-bk');
+          for (const p of v.querySelectorAll('path')) { const c = getComputedStyle(p); if (c.strokeWidth !== '2px' || c.strokeLinecap !== 'butt' || c.strokeLinejoin !== 'miter' || (!cover && c.stroke !== x)) o.push('its line, ends or grey: ' + [c.strokeWidth, c.strokeLinecap, c.strokeLinejoin, c.stroke]); }
+          if (Math.abs(b.height - 8.58) > .02 || Math.abs(b.width - (arrow ? 11.99 : 8.58)) > .02) o.push('its size: ' + b.width + ' x ' + b.height);
+          if (!cover && [r.left - P.left, r.top - P.top, r.width, r.height].join() !== '19,9,30,30') o.push('its place: ' + [r.left - P.left, r.top - P.top, r.width, r.height]); } return o.join('; '); }, [arrow, at]);
+      const same = async (n, arrow, at) => { const e = await twin(arrow, at); if (e) throw new Error(n + ': ' + e); };
+      /* the change from the one to the other: only slides and fades (the graphics chip's own work: it goes on while the page is busy), and when the real mark takes over not one pixel changes */
+      const carry = async (n, q) => {
+        const m = await page.evaluate(q => { [...document.querySelectorAll(q)].find(e => e.offsetWidth).click(); const A = window.__nav = document.getAnimations().filter(x => { const g = x.effect.target; return g && (g.closest('.nav-morph') || g.matches('.icon-btn, .tr-x')); }), k = new Set();
+          A.forEach(x => { x.effect.getKeyframes().forEach(f => Object.keys(f).forEach(y => k.add(y))); x.pause(); x.currentTime = 419.99; }); document.getAnimations().forEach(x => { if (!A.includes(x) && x.effect.getComputedTiming().endTime < 1e5) x.finish(); });
+          return document.querySelectorAll('.nav-morph svg').length + ' ' + [...k].filter(y => !/^(offset|easing|composite|computedOffset)$/.test(y)).sort(); }, q);
+        if (m !== (reduce ? '0 ' : '4 opacity,transform')) throw new Error(n + ', its motion: ' + m);
+        await page.waitForTimeout(200); const clip = { x: 12, y: 2, width: 44, height: 44 }, a = (await page.screenshot({ clip })).toString('base64');
+        await page.evaluate(() => window.__nav.forEach(x => x.finish())); await page.waitForTimeout(500); const b = (await page.screenshot({ clip })).toString('base64');
+        const d = await page.evaluate(async L => { const D = []; for (const u of L) { const i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); D.push(x.getImageData(0, 0, i.width, i.height).data); }
+          return D[0].filter((v, i) => Math.abs(v - D[1][i]) > 3).length + ' ' + document.querySelectorAll('.nav-morph').length; }, [a, b]);
+        if (d !== '0 0') throw new Error(n + ', where the real mark takes over: ' + d + ' (pixels that change, drawings left)');
+      };
+      await same("Settings' Back", true, '#screens .icon-btn[data-act=back]'); await page.goBack(); await page.waitForTimeout(900); await same("the open cover's Back", true, '.pf-bk');
       // 0. 3.306.0 (the owner) the You tab's two hexagons grow under the finger and go back if it slides off; their page opens out of them and closes into them; "Edit profile" rolls into its own first (with motion reduced nothing grows, rolls or opens)
       const one = fn => page.evaluate(fn), left = () => one(() => document.querySelectorAll('.mk-pg, .mk-un, .mk-gh, .pm-l, .sw, .scr-out, .scr-in').length), scr = () => one(() => document.querySelector('#screens > .screen').getAttribute('data-screen'));
       const hexagon = async (q, to, letters) => {
@@ -1228,12 +1247,16 @@ const server = http.createServer((req, res) => {
       if (reduce && lk.anim !== 'none') throw new Error('with motion reduced the lock must stand still, it runs ' + lk.anim);
       // 2. the ? by a result: skip the first question and watch it
       await page.locator(cname === 'neet' ? '[data-act=start]' : '[data-act=chapter]').first().click(); await page.waitForTimeout(1500);
+      const ch = !!(await page.locator('#screens .icon-btn[data-act=back]').count()); if (ch) { await same("a chapter's Back", true, '#screens .icon-btn[data-act=back]'); await carry('the arrow into the X', '#screens [data-act=start-smart], #screens [data-act=start]'); await page.waitForTimeout(700); }
       for (let g = 0; g < 3 && !(await page.locator('[data-act=skip]').count()); g++) { await page.locator('[data-act=start-smart], [data-act=start]').first().click(); await page.waitForTimeout(1500); }
+      await same("the set's X", false, '#screens .icon-btn[data-act=quit]');
       await page.locator('[data-act=skip]').first().click(); await page.waitForTimeout(1500);
       const seen = new Set(); for (let i = 0; i < 16; i++) { seen.add(await page.evaluate(() => { const w = document.querySelector('.qr-why.hint'); return w ? getComputedStyle(w).transform : 'none-element'; })); await page.waitForTimeout(150); }
       if (seen.has('none-element')) throw new Error('the ? by the result is missing or not calling (no .hint)');
       if (!reduce && seen.size < 3) throw new Error('the ? by the result does not swing (' + seen.size + ' look(s) in 2.4 s)');
       if (reduce && seen.size > 1) throw new Error('with motion reduced the ? must stand still, it moved');
+      if (ch) { await carry('the X into the arrow', '#screens .icon-btn[data-act=quit]'); await same("a chapter's Back, back from a set", true, '#screens .icon-btn[data-act=back]');
+        await page.waitForTimeout(500); await page.evaluate(() => window.__iopetOpenTrain('mi')); await page.waitForTimeout(1200); await same("Training's X", false, '#screens .tr-x'); await carry("Training's X into the arrow", '#screens .tr-x'); }
       ok(label);
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
