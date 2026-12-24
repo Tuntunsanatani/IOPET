@@ -652,15 +652,15 @@ function designDebt() {
 
 // 3. in a browser
 /* 3.306.1 the motion of the You tab's two hexagons, measured without a clock: right after the tap it is stopped, set to parts of its way (0 to 1), read, and let go from its start.
-   win: the round window, all its pieces together; hex and turn: the hexagon's middle and how far it has rolled; tx: the words' start and end; edge: where they are cut off */
+   win: the round window, all its pieces together; hex and turn: the hexagon's middle and how far it has rolled; tx: the words' start and end; edge: where they are cut off; bar: the bottom bar, which stays as it is under the veil (3.306.2) */
 const MARK_SEE = () => { window.__mkSee = at => {
   const one = q => document.querySelector(q), bk = one('.mk-bk'), pg = one('.mk-pg'), P = one('.phone').getBoundingClientRect(); if (!bk || !pg) return null;
   const an = bk.getAnimations({ subtree: true }).concat(pg.getAnimations()), T = an[0].effect.getTiming().duration, not = ['offset', 'computedOffset', 'easing', 'composite'];
   const way = at.map(p => { an.forEach(a => { a.pause(); a.currentTime = p * T; }); let u = null; bk.querySelectorAll('.mk-d, .mk-b').forEach(e => { const r = e.getBoundingClientRect(); if (r.width > .01 && r.height > .01) u = u ? [Math.min(u[0], r.left), Math.min(u[1], r.top), Math.max(u[2], r.right), Math.max(u[3], r.bottom)] : [r.left, r.top, r.right, r.bottom]; });
     const i = one('.mk-gh .mi'), r = i.getBoundingClientRect(), t = getComputedStyle(i).transform, m = t === 'none' ? null : new DOMMatrix(t), w = one('.mk-tx'), x = w && w.getBoundingClientRect();
     return { win: u && [u[0] - P.left, u[1] - P.top, u[2] - u[0], u[3] - u[1]], hex: [r.left + r.width / 2, r.top + r.height / 2], turn: m ? Math.atan2(m.b, m.a) * 180 / Math.PI : 0, tx: x && [x.left, x.right], edge: w && one('.mk-tw').getBoundingClientRect().left }; });
-  an.forEach(a => { a.currentTime = 0; a.play(); });
-  return { T: T, moves: [...new Set(an.flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))))].filter(k => !not.includes(k)).sort().join(), way: way }; }; };
+  an.forEach(a => { a.currentTime = 0; a.play(); }); const nav = one('#nav'), nc = getComputedStyle(nav), you = nav.querySelector('[data-tab=profile] .nav-lbl');
+  return { bar: [nc.visibility, nc.opacity, getComputedStyle(you).fontWeight, nav.getAnimations({ subtree: true }).length].join(), T: T, moves: [...new Set(an.flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))))].filter(k => !not.includes(k)).sort().join(), way: way }; }; };
 const MARK_LEFT = () => document.querySelectorAll('.mk-pg, .mk-un, .mk-bk, .mk-no, .mk-hd, .scr-out, .scr-in').length;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain' };
 const server = http.createServer((req, res) => {
@@ -791,7 +791,7 @@ const server = http.createServer((req, res) => {
           await page.waitForTimeout(900); const z = await page.evaluate(MARK_LEFT), s = await page.evaluate(() => window.__iopetProf.screen()), same = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 1), m = r.m, w = m && m.way.map(x => x.win);
           if (s !== to) throw new Error(sel + ' opened ' + s + ', not ' + to); if (r.wait) throw new Error(to + ': the page waits after the tap'); if (z) throw new Error(to + ': something of the motion is left');
           if (!m || !same(w[out ? w.length - 1 : 0], r.home) || !same(w[out ? 0 : w.length - 1], r.all)) throw new Error(to + ': the page does not ' + (out ? 'close into' : 'open out of') + ' its hexagon: ' + JSON.stringify([w && w[0], w && w[w.length - 1], r.home]));
-          if (m.moves !== 'opacity,transform') throw new Error(to + ': more than transform and opacity moves, so the page is painted anew in every picture: ' + m.moves); if (m.T !== (out ? 260 : 300)) throw new Error(to + ': its motion takes ' + m.T + ' ms');
+          if (m.moves !== 'opacity,transform' || m.bar !== 'visible,1,700,0') throw new Error(to + ': more than transform and opacity moves, or the bottom bar by itself, so something is painted anew in every picture: ' + m.moves + ' | ' + m.bar); if (m.T !== (out ? 260 : 300)) throw new Error(to + ': its motion takes ' + m.T + ' ms');
           if (w.some((x, i) => i && [2, 3].some(k => out ? x[k] > w[i - 1][k] + .1 : x[k] < w[i - 1][k] - .1))) throw new Error(to + ': the page does not go one way: ' + JSON.stringify(w.map(x => [Math.round(x[2]), Math.round(x[3])])));
         };
         await mark('.screen [data-act=go][data-to=settings]', 'settings', false); await mark('.screen [data-act=back]', 'profile', true);
@@ -1221,13 +1221,14 @@ const server = http.createServer((req, res) => {
         await page.mouse.move(b0.x, b0.y); await page.mouse.down(); await page.waitForTimeout(250); const up = await box(); await page.mouse.move(b0.x - 90, b0.y + 130, { steps: 3 }); await page.waitForTimeout(700); const dn = await box(); await page.mouse.up(); await page.waitForTimeout(150);
         if (Math.abs(up.w / b0.w - (reduce ? 1 : 1.15)) > .01 || up.r > 360) no('under the finger it is ' + (up.w / b0.w).toFixed(3) + ' of its size, its right edge at ' + up.r.toFixed(0)); if (Math.abs(dn.w - b0.w) > .2 || await scr() !== 'profile') no('the finger slid off, and it did not go back, or its page opened');
         await page.evaluate(MARK_SEE); const m = await page.evaluate(q => { document.querySelector(q).click(); return window.__mkSee([0, .1, .2, .25, .3, .33, .4, .5, 1]); }, q); if (!m !== reduce) no(reduce ? 'motion is reduced, and its page still moves' : 'its page does not open out of it');
-        if (m) { if (m.moves !== 'opacity,transform') no('more than transform and opacity moves: ' + m.moves); if (m.T !== (words ? 450 : 300)) no('it takes ' + m.T + ' ms'); if (!!m.way[0].tx !== words) no('its words'); }
+        if (m) { if (m.moves !== 'opacity,transform' || m.bar !== 'visible,1,700,0') no('more than transform and opacity moves, or the bottom bar by itself: ' + m.moves + ' | ' + m.bar); if (m.T !== (words ? 450 : 300)) no('it takes ' + m.T + ' ms'); if (!!m.way[0].tx !== words) no('its words'); }
         if (m && words) { const a = m.way.slice(0, 8), w0 = a[0], gap = w0.edge - w0.hex[0] - 8.6;   // (the hexagon's corner is 8.6 px from its middle)
           if (gap < .5 || gap > 3) no('its words do not end just before the hexagon: ' + gap.toFixed(1) + ' px'); if (Math.abs(w0.turn) > 1 || Math.abs(Math.abs(a[7].turn) - 180) > 1) no('it does not roll as the words come: ' + a.map(x => Math.round(x.turn)));
           if (a.some((x, i) => i && x.tx[1] > a[i - 1].tx[1] + .1) || a[7].tx[1] > w0.edge + .5) no('its words do not slide left and end before it: ' + a.map(x => Math.round(x.tx[1] - w0.edge))); if (a.slice(0, 5).some(x => Math.hypot(x.hex[0] - w0.hex[0], x.hex[1] - w0.hex[1]) > .5)) no('the hexagon moves while the words go in'); }
+        const over = m && await page.evaluate(() => new Promise(r => { const f = () => (document.querySelector('.mk-bk') ? requestAnimationFrame(f) : r(getComputedStyle(document.querySelector('#nav')).visibility)); f(); })); if (m && over !== 'hidden') no('the bottom bar fades once more over its page');
         await page.waitForTimeout(900); if (await scr() !== to || await left()) no('its page is ' + await scr() + ', left over: ' + await left());
-        const shut = await one(() => new Promise(r => { addEventListener('popstate', () => setTimeout(() => { const m = window.__mkSee([0, .5, 1]); r(m && { moves: m.moves, T: m.T, win: m.way[2].win }); }, 0), { once: true }); history.back(); })); if (!shut !== reduce) no(reduce ? 'motion is reduced, and Back still moves the page' : 'Back does not close the page into it');
-        if (shut && (shut.moves !== 'opacity,transform' || shut.T !== 260 || Math.abs(shut.win[2] - (words ? b0.w : 36)) > 1)) no('Back: ' + JSON.stringify(shut));
+        const shut = await one(() => new Promise(r => { addEventListener('popstate', () => setTimeout(() => { const m = window.__mkSee([0, .5, 1]); r(m && { moves: m.moves, bar: m.bar, T: m.T, win: m.way[2].win }); }, 0), { once: true }); history.back(); })); if (!shut !== reduce) no(reduce ? 'motion is reduced, and Back still moves the page' : 'Back does not close the page into it');
+        if (shut && (shut.moves !== 'opacity,transform' || shut.bar !== 'visible,1,700,0' || shut.T !== 260 || Math.abs(shut.win[2] - (words ? b0.w : 36)) > 1)) no('Back: ' + JSON.stringify(shut));
         await page.waitForTimeout(900); const b1 = await box(); if (await scr() !== 'profile' || await left() || Math.abs(b1.w - b0.w) > .2 || Math.abs(b1.x - b0.x) > .2 || (words && await page.locator(q).textContent() !== 'Edit profile')) no('after Back it is not as it was: ' + JSON.stringify([b0, b1]));
       };
       await hexagon('.prof-gear', 'settings', false); await page.mouse.click(60, 60); await page.waitForTimeout(1200); await hexagon('.pf-me', 'profile-edit', true);
