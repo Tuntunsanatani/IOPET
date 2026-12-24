@@ -546,6 +546,12 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: 'Achievements opens, with a card for every achievement (row 46; opened in "every course alike")', since: '3.309.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [], g = (html.match(/var IC_GOLD = \{([^}]*)\}/) || [])[1] || '';
+        for (const k of ['f', 's', 'l', 'd']) if (!new RegExp("(^|[ ,])" + k + ": '#[0-9A-F]{6}'").test(g)) e.push("the medal's gold (IC_GOLD) has no tone " + k + ': the page cannot be drawn');
+        for (const line of ['data-act="go" data-to="achievements"', "ACH.forEach(function (a) {\n    var earned = !!u.ach[a.id]"]) if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
