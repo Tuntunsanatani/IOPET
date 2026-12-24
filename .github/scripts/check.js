@@ -504,6 +504,14 @@ try {
         if (!/\n\.sh-b\{[^}]*color:var\(--ink2\);/.test(html)) e.push('an option is as loud as the heading');
         if (!/\n\.m-actions \.btn-sec\{[^}]*color:var\(--ink2\);/.test(html)) e.push('a plain button is as loud as the heading');
         return e; } }
+    ,{ what: 'Settings and Edit profile open out of their hexagon and close into it, the words go into it (row 40; measured in "every course alike")', since: '3.306.2', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["var MARK = { settings: '.prof-gear', 'profile-edit': '.pf-me' }, MARK_IN = 300, MARK_OUT = 260, ME_IN = 220, ME_GO = 150, ME_TURN = -180,", 'var A = 0.2, D = 0.45, V = 1 / (1 - (A + D) / 2), y = 1 - x;', 'tx = a.x + (m.hx + 10) * a.k;',
+                            '.prof-gear.sw,.pf-me.sw{transform:scale(1.15)}', '.prof-gear,.pf-me{transition:transform calc(.22 * var(--t-rp-tap)) var(--ease-std)}', 'mask-image:linear-gradient(90deg,transparent,#000 4px)}.mk-tx{',
+                            '.mk-bk~.bottom-nav{visibility:visible;opacity:1}.mk-bk~.bottom-nav,.mk-bk~.bottom-nav .nav-ic,.bottom-nav.mk-nt{transition:none}', "classList.contains('pf-me')) && markOk()) markFrom = markTake(el);"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
