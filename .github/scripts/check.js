@@ -585,6 +585,25 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: 'a page of panels: its border and the rules inside are one 1.6 px line, a row\'s value is short (row 50; measured in "every course alike")', since: '3.309.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["--bw-edge:var(--bw-opt);--bw-in:var(--bw-opt);--edge-in:inset 0 0 0 0 transparent}", "function courseBrief(id) { var c = courseInfo(id); return !c ? '' : c.exam ? c.exam.name : 'Class ' + c.cls + ', ' + (c.board.short || c.board.name); }", "'cards', 'Course', esc(courseBrief(courseOf(u)))", ".menu-meta{flex:0 1 auto;max-width:52%;white-space:nowrap;"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        if (!/(^|;)--bw-opt:1\.6px(;|$)/.test(root)) e.push('--bw-opt must be 1.6px');
+        return e;
+      } }
+    ,{ what: 'the marks of the Course (also Topics) and of Edit, straight edges only, and the thin Achievements tile (row 51; the shapes in step 2e, the rest measured in "every course alike")', since: '3.310.0-3.311.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["cards: ['M1.6667 11.4944V6.4907L10.7583 1.2417L12.9282 5H7.9245L5 10.0654V17.2679z', 'M6 19V10.3333L8.5019 6H19V19z']", "pen: 'M2 20L3.8627 13.0483L11.7303 5.1806L16.8194 10.2697L8.9517 18.1373zM12.6973 4.2137L14.911 2H17.4555L20 4.5445V7.089L17.7863 9.3027z'", ".li-q{fill-opacity:.4}", "border-radius:var(--r-lg);padding:8px 16px;text-align:left}"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: 'the panels of a short page stand 24 px apart, a card and a notice too (row 52; measured in "the pages behind the You tab")', since: '3.312.1', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        for (const line of [".lo-in>.menu-group+.menu-group,.lo-in>.card+*,.lo-in>.alert+*{margin-top:24px}"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
