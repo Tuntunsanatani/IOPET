@@ -1204,7 +1204,7 @@ const server = http.createServer((req, res) => {
       /* the change from the one to the other: only slides and fades (the graphics chip's own work: it goes on while the page is busy), and when the real mark takes over not one pixel changes */
       const carry = async (n, q) => {
         const m = await page.evaluate(q => { [...document.querySelectorAll(q)].find(e => e.offsetWidth).click(); const A = window.__nav = document.getAnimations().filter(x => { const g = x.effect.target; return g && (g.closest('.nav-morph') || g.matches('.icon-btn, .tr-x')); }), k = new Set();
-          A.forEach(x => { x.effect.getKeyframes().forEach(f => Object.keys(f).forEach(y => k.add(y))); x.pause(); x.currentTime = 419.99; }); document.getAnimations().forEach(x => { if (!A.includes(x) && x.effect.getComputedTiming().endTime < 1e5) x.finish(); });
+          A.forEach(x => { x.effect.getKeyframes().forEach(f => Object.keys(f).forEach(y => k.add(y))); x.pause(); x.currentTime = x.effect.getComputedTiming().endTime - .01; }); document.getAnimations().forEach(x => { if (!A.includes(x) && x.effect.getComputedTiming().endTime < 1e5) x.finish(); });
           return document.querySelectorAll('.nav-morph svg').length + ' ' + [...k].filter(y => !/^(offset|easing|composite|computedOffset)$/.test(y)).sort(); }, q);
         if (m !== (reduce ? '0 ' : '4 opacity,transform')) throw new Error(n + ', its motion: ' + m);
         await page.waitForTimeout(200); const clip = { x: 12, y: 2, width: 44, height: 44 }, a = (await page.screenshot({ clip })).toString('base64');

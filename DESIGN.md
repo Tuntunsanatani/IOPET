@@ -1413,9 +1413,11 @@ X and ← is smooth.
   together). A crossfade of two copies was measured to lighten the mark for about 60 ms, so it is not used. The real marks are drawn
   of the same strokes as the moving one, so no pixel changes (at most 2/255; 3.306.2, eight changes on four screens). `check.js`
   ("every course alike") fails if one does.
-- **Timing (3.38.1)**: 420 ms on the app's own `--ease-std` (`cubic-bezier(.4,0,.2,1)`). It starts gently, makes most
-  of its change across the middle 150 to 200 ms, and settles. Measured frame by frame at real speed on a CPU slowed 1x,
-  4x and 6x (like a phone): 17 frames in between at 60 Hz, and no frame moves it more than 11 % of the way.
+- **Timing** (3.306.2, the owner's rule of 24 Dec 2026: an animation is ultra smooth, and takes no more time than it needs): 300 ms on
+  `cubic-bezier(.35,.1,.55,1)`, the pace of a page out of its mark (§7) as one curve: soon up to speed, then even, a soft stop. It is
+  over with the page it belongs to (its dock is in at 240 ms, the mark is 94 % of the way there by then). It takes less time than
+  before, and yet its largest step from one picture to the next is smaller: 8.9 % of the way at 60 Hz, under 2 screen pixels.
+  - **Before (3.38.1 to 3.306.1)**: 420 ms on `--ease-std`; its largest step 10.8 %, and it was still moving 100 ms after the page stood.
   - **Before (3.35 to 3.38.0)**: 380 ms on `cubic-bezier(.2,0,0,1)`. 60 % of the change came in its first 100 ms and
     the rest in a tail too small to see. On the owner's screen recording (30 frames a second) that was two frames: a
     jump, not a morph.
