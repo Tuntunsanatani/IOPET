@@ -195,6 +195,7 @@ Every part that can be touched has these, in both looks, from tokens only:
   - a thing on an edge sinks onto it: the orange, green and neutral buttons, a chapter panel, a review card;
   - a flat control or card gets 2 % smaller: second buttons, options, topic rows, course rows, badges;
   - a row inside a list, and a small round button, change their ground (`--surface-2`): nothing moves in a list;
+  - the two hexagons of the You tab (`.prof-gear`, `.pf-me`) also grow under the finger (3.306.0, §7), the only round buttons that do;
   - words alone dim to 55 %.
   (The directive asked for "scale down" on every button; the orange one keeps its sink because it is the one thing
   with an edge, and shrinking it would shrink the edge too. Rows and options used to sink 2 px with no edge to
@@ -578,6 +579,9 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
 | pop (`--t-pop`, `--ease-pop`) | 250 ms | spring k 400, c 28, m 0.8: 1.9 % overshoot | a tapped chip or field (out 3 % and back); a quiz option and the right answer no longer (3.56.0, colours only) |
 | sheet (`--t-sheet`, `--ease-sheet`) | 280 ms | spring k 400, c 35.8, m 0.8: critically damped, no bounce | sheets (from 100 % below), the brand above the sign-in sheet, the progress bar |
 | page change (`pageOut()`; `--t-out`, `--t-in`, `--t-late`) | 130 ms, the quiet parts 240 ms | the page left: 80 ms `linear` (`--ease-leave`); the new one: 110 ms swift, from 20 ms on; its quiet parts: 120 ms swift, from 120 ms on (3.301.0) | every page to every page, the four tabs too (below) |
+| a page out of its mark (`markMove()`; `MARK_IN`, `MARK_OUT`) | 400 ms open, 340 ms shut | the sheet's spring, no bounce | Settings and Edit profile, out of their hexagon on the You tab and into it again (3.306.0, below) |
+| a mark grows (`swell()`; 22 % of `--t-rp-tap`) | 110 ms | standard | the You tab's two hexagons under a finger: to 1.15, as the Training's replay button (3.306.0) |
+| words into a mark (`meWind()`; `ME_MS`, `ME_GO`) | 360 ms, the page starts at 270 | `cubic-bezier(.33,.1,.6,1)` | "Edit profile" rolls up into its hexagon (3.306.0) |
 | look change | 200 ms | `linear` | light ↔ dark on a screen that is showing: the whole page dissolves (see §2b) |
 | celebrate | 600–1000 ms, once | | reward moments, count-up numbers; they never block the next tap |
 
@@ -599,6 +603,20 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
     charts (Progress), Achievements and Add cover (You), Skip and Check as a set opens (nothing is chosen yet), notes, small print and
     second ways in. One list in the CSS under `.scr-in`, the same in every course; what is not on it comes first. Back, the X and the
     dots, the subjects and the bottom bar never wait: they stand in the same place on the next page and would blink.
+  - **The one exception: a page out of its mark** (3.306.0, the owner, 24 Dec 2026: "the Settings icon grows and the page opens from right there
+    and closes right there"). Only the You tab's two hexagons, in every course: Settings out of `.prof-gear`, Edit profile out of `.pf-me`.
+    - Under the finger the hexagon and its patch grow to 1.15 as the replay button does, and stay so while the finger rests; a finger that
+      slides off lets them go back and nothing opens.
+    - Settings opens at the tap, with no wait: the patch, which has the page's own ground, grows from where it stands into the page. It is
+      round at first and its hexagon grows with it; the hexagon goes as the page's words come (never both loud); the You tab lies still
+      under it and fades. No shadow, no dimming, no colour.
+    - Edit profile: first its words roll up. The hexagon turns left like a reel and the letters run into it one after another, over its top and
+      round it, smaller and closer, while the patch draws in to the hexagon's round; as the last ones go in, the page opens out of that round.
+    - Back (the arrow, the phone's Back) takes the page into the same mark, wherever it then stands; the mark is there, whole, as the page
+      arrives. Back while it still opens turns it round from where it is; Back while the words roll puts them back and opens nothing.
+    - A page that did not come out of its mark (the text link "Edit profile" under the name) comes and goes by the one fade.
+    - Reduce animations or the phone's reduce-motion: nothing grows, rolls or opens; the page just changes. On a phone whose browser is
+      from before mid-2020 (no `KeyframeEffect`) both pages come and go by the one fade.
   - Opacity only, on the compositor. The page left keeps its scroll and its size, takes no taps, and is gone at
     the end. It needs no View Transitions, so old phones get the same.
   - The bottom bar stays as it is between two tabs; it fades (`--t-fade`) when it comes or goes. The mark at the top left
@@ -874,7 +892,8 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   - 3.302.0 (the owner) A cover is moved and zoomed as the profile picture is (the same page): the window is the phone's shape, the
     clear band is what shows over the sheet at rest, the ring is where the picture stands. "Move and zoom" opens it again.
   - One place, two marks (top right, on `--surface` so they read on any photo): the gear (Settings), and on the open cover "Edit
-    profile" with a small gear, written out so the two are never mistaken. They fade and blur into each other.
+    profile" with a small gear, written out so the two are never mistaken. They fade and blur into each other. Each page opens out of
+    its mark and closes into it (3.306.0, §7).
   - Edit profile holds the profile and its account: Name, DP name, IOPET ID, Bio, Cover photo, then Account & backup, 24 px apart.
   - The cover is private and kept on this phone only (IndexedDB `iopet.photo`, `cover:` and the profile's id, at most 1440 px,
     JPEG), never sent; it goes with Remove cover, a sign-out that clears the phone, and the profile. A guest's comes along into the account.
@@ -1129,6 +1148,7 @@ password, a wrench Admin, a padlock cloud security, a page the Terms, an ID card
 **Settings' own mark** (3.305.0, the owner's drawing, his pick 1 of 3, 23 Dec 2026) is no cog: a true hexagon, solid `--ink`, flat side up,
 with a hexagon hole half its size (radius 25 and 12.5 in the 64 box; the hole was 9.4 until 3.305.2, the owner), no line and no shadow; the ground shows through the hole. The same in `.pf-me`.
 The round patch behind it on the cover is 36 px (3.305.4, the owner: a little smaller; it was 44), the place to tap still 44.
+Under a finger it grows to 1.15 with its patch, and its page opens out of it and closes into it (3.306.0, the owner, §7).
 A row's name keeps its longest word whole and its value gives way, so they never lie over each other, from 320 px (3.304.1).
 
 **Status marks are solid, things to tap are lines.** Passed: a green disc with a dark tick, the same mark as a right

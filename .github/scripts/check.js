@@ -768,7 +768,24 @@ const server = http.createServer((req, res) => {
           if (new Set(r.f.filter(x => x.old).map(x => x.old)).size > 1) throw new Error(to + ': the page left moves as it goes');
           if (r.left) throw new Error(to + ': the page left is still there after the fade');
         };
-        await see('.screen [data-act=go][data-to=settings]', 'settings'); await see('.screen [data-act=back]', 'profile'); await see('.screen [data-act=go][data-to=profile-edit]', 'profile-edit'); await see('.screen [data-act=go][data-to=account]', 'account');
+        // 3.306.0 (the owner) the one exception: Settings opens out of its hexagon's patch, and Back closes it into the patch again
+        const mark = async (sel, to, out) => {
+          await page.evaluate(([sel, out]) => { const p = document.querySelector('.phone').getBoundingClientRect(), home = () => { const e = document.querySelector('.prof-gear'), r = e.getBoundingClientRect(), i = parseFloat(getComputedStyle(e).paddingTop); return [r.left - p.left + i, r.top - p.top + i, r.width - 2 * i]; }, was = document.querySelector('#screens > .screen'), h0 = out ? null : home();
+            document.querySelector(sel).click(); const wait = document.querySelector('#screens > .screen') === was, m = document.querySelector('.mk-pg'), k = m ? m.getAnimations().map(a => a.effect.getKeyframes()).find(k => k[0].clipPath) : null;
+            const at = t => { const n = t.match(/-?[\d.]+/g).map(Number); return [n[0], n[1], n[2] * p.width]; };       // where the page stands at the first and the last picture of its motion: its corner and its width
+            window.__mk = { wait: wait, W: p.width, home: h0 || home(), way: k ? [at(k[0].transform), at(k[k.length - 1].transform)] : null, f: [], done: false };
+            const t0 = performance.now(), frame = () => { const g = document.querySelector('.mk-pg'); if (g) window.__mk.f.push(g.getBoundingClientRect().width); if (performance.now() - t0 < 900) requestAnimationFrame(frame); else window.__mk.done = true; }; requestAnimationFrame(frame); }, [sel, out]);
+          await page.waitForFunction(() => window.__mk.done, null, { timeout: 5000 });
+          const r = await page.evaluate(() => Object.assign({ s: window.__iopetProf.screen(), left: document.querySelectorAll('.mk-pg, .mk-un, .mk-gh, .scr-out, .scr-in').length }, window.__mk)), same = (a, b) => a.every((v, i) => Math.abs(v - b[i]) < 1);
+          if (r.s !== to) throw new Error(sel + ' opened ' + r.s + ', not ' + to); if (r.wait) throw new Error(to + ': the page waits after the tap'); if (r.left) throw new Error(to + ': something of the motion is left');
+          if (!r.way || !same(r.way[out ? 1 : 0], r.home) || !same(r.way[out ? 0 : 1], [0, 0, r.W])) throw new Error(to + ': the page does not ' + (out ? 'close into' : 'open out of') + ' its hexagon: ' + JSON.stringify([r.way, r.home]));
+          if (r.f.length < 3 || r.f.some((w, i) => i && (out ? w > r.f[i - 1] + .1 : w < r.f[i - 1] - .1))) throw new Error(to + ': the page does not go one way: ' + r.f.map(w => w.toFixed(0)).join(' '));
+        };
+        await mark('.screen [data-act=go][data-to=settings]', 'settings', false); await mark('.screen [data-act=back]', 'profile', true);
+        // ... and on a phone whose browser is from before mid-2020 it opens by the fade: it cannot say how far a motion has come, and the page must open all the same
+        const aged = await page.evaluate(() => { const K = window.KeyframeEffect; window.KeyframeEffect = undefined; document.querySelector('.prof-gear').click(); const r = [document.querySelectorAll('.mk-pg').length, document.querySelectorAll('.scr-out').length, window.__iopetProf.screen()].join(); window.KeyframeEffect = K; return r; });
+        if (aged !== '0,1,settings') throw new Error("an old phone's browser: Settings must open by the fade: " + aged); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(700);
+        await see('.screen [data-act=go][data-to=profile-edit]', 'profile-edit'); await see('.screen [data-act=go][data-to=account]', 'account');
         await see('.screen [data-act=back]', 'profile-edit'); await see('.screen [data-act=back]', 'profile'); await see('[data-act=tab][data-tab=home]', 'home'); await see('[data-act=tab][data-tab=profile]', 'profile');
       })
       && await step('3.299.0 the You tab: the cover behind, the sheet over it; a tap, a pull, Back, and the cover kept on this phone only', async () => {
@@ -787,7 +804,7 @@ const server = http.createServer((req, res) => {
         const cov = async () => { await page.mouse.click(60, 60); await page.waitForTimeout(1100); return at(); };
         let s = await cov(); if (!near(s.y, s.half) || s.u !== 0) no('a tap on the cover did not open it part of the way, blurred toward the foot', s);
         const m = await page.evaluate(() => ['.prof-gear', '.pf-me'].map(q => getComputedStyle(document.querySelector(q)).visibility).join()); if (m !== 'hidden,visible') no("Edit profile is not in the gear's place on the open cover", m);
-        await click('.pf-me'); const e = await page.evaluate(() => [window.__iopetProf.screen(), getComputedStyle(document.querySelector('.bottom-nav')).visibility]); if (e.join() !== 'profile-edit,hidden') no('the mark on the cover did not open Edit profile, or the bar shows on it', e);
+        await click('.pf-me', 1200); const e = await page.evaluate(() => [window.__iopetProf.screen(), getComputedStyle(document.querySelector('.bottom-nav')).visibility]); if (e.join() !== 'profile-edit,hidden') no('the mark on the cover did not open Edit profile, or the bar shows on it', e);
         await geo('Edit profile'); await click('[data-act=back]'); s = await at(); if (!near(s.y, s.half)) no('coming back, the cover is not as it was left', s);
         s = await cov(); if (!near(s.y, s.full)) no('a second tap did not open the whole cover', s);
         const gone = async w => { const v = await page.evaluate(() => { const c = q => getComputedStyle(document.querySelector(q)).visibility; return [c('.pf-other'), c('.pf-bk'), document.querySelector('.pf-dp').getBoundingClientRect().top - document.querySelector('.bottom-nav').getBoundingClientRect().top]; }); if (v[0] !== 'hidden' || v[1] !== 'visible' || v[2] < 10) no('3.302.0 on the whole cover (' + w + ') something of the sheet is left, or its Back is missing', v); };
@@ -1169,6 +1186,20 @@ const server = http.createServer((req, res) => {
         if (L.length < 1) o.push('no Back found'); for (const e of L) { const p = e.querySelector('path'), c = getComputedStyle(p), b = p.getBBox(); if (c.strokeWidth !== '2px' || c.strokeLinecap !== 'butt' || c.strokeLinejoin !== 'miter' || Math.abs(b.height - 8.58) > .02 || Math.abs(b.width - 11.99) > .02) o.push('the arrow is not as drawn'); if (e.closest('[data-act=back]') && (c.stroke !== x || Math.round(e.getBoundingClientRect().width) !== 30)) o.push('its grey or size'); } return o; });
       const ar = await arw(); await page.goBack(); await page.waitForTimeout(900); ar.push(...await arw());   // Settings' Back, then the open cover's on You
       if (ar.length) throw new Error('the Back: ' + ar.join('; '));
+      // 0. 3.306.0 (the owner) the You tab's two hexagons grow under the finger and go back if it slides off; their page opens out of them and closes into them; "Edit profile" rolls into its own first (with motion reduced nothing grows, rolls or opens)
+      const one = fn => page.evaluate(fn), left = () => one(() => document.querySelectorAll('.mk-pg, .mk-un, .mk-gh, .pm-l, .sw, .scr-out, .scr-in').length), scr = () => one(() => document.querySelector('#screens > .screen').getAttribute('data-screen'));
+      const hexagon = async (q, to, letters) => {
+        const box = () => page.evaluate(q => { const r = document.querySelector(q).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, r: r.right }; }, q), b0 = await box(), no = m => { throw new Error(q + ', its motion: ' + m); };
+        await page.mouse.move(b0.x, b0.y); await page.mouse.down(); await page.waitForTimeout(250); const up = await box(); await page.mouse.move(b0.x - 90, b0.y + 130, { steps: 3 }); await page.waitForTimeout(700); const dn = await box(); await page.mouse.up(); await page.waitForTimeout(150);
+        if (Math.abs(up.w / b0.w - (reduce ? 1 : 1.15)) > .01 || up.r > 360) no('under the finger it is ' + (up.w / b0.w).toFixed(3) + ' of its size, its right edge at ' + up.r.toFixed(0)); if (Math.abs(dn.w - b0.w) > .2 || await scr() !== 'profile') no('the finger slid off, and it did not go back, or its page opened');
+        const l = await page.evaluate(q => { document.querySelector(q).click(); return document.querySelectorAll('.pm-l').length; }, q); if (l !== (reduce ? 0 : letters)) no(l + ' letters roll in');
+        if (!reduce) await page.waitForFunction(() => document.querySelector('.mk-pg'), null, { timeout: 3000, polling: 'raf' }).catch(() => no('its page does not open out of it'));
+        await page.waitForTimeout(900); if (await scr() !== to || await left()) no('its page is ' + await scr() + ', left over: ' + await left());
+        const shut = await one(() => new Promise(r => { addEventListener('popstate', () => setTimeout(() => r(document.querySelectorAll('.mk-pg').length), 0), { once: true }); history.back(); })); if (shut !== (reduce ? 0 : 1)) no('Back does not close the page into it');
+        await page.waitForTimeout(900); const b1 = await box(); if (await scr() !== 'profile' || await left() || Math.abs(b1.w - b0.w) > .2 || Math.abs(b1.x - b0.x) > .2 || (letters && await page.locator(q).textContent() !== 'Edit profile')) no('after Back it is not as it was: ' + JSON.stringify([b0, b1]));
+      };
+      await hexagon('.prof-gear', 'settings', 0); await page.mouse.click(60, 60); await page.waitForTimeout(1200); await hexagon('.pf-me', 'profile-edit', 11);
+      await one(() => document.querySelector('.prof-edit').click()); if (await one(() => document.querySelectorAll('.mk-pg').length)) throw new Error('the text link Edit profile must open its page by the fade'); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(900);
       // 0. 3.303.0 the DP editor: the picture travels to its place (with motion reduced it is just there), then stands still while the steps change
       await page.locator('.prof-edit').click(); await page.waitForTimeout(700);
       const de = await page.evaluate(() => { document.querySelector('[data-act=dpn-edit]').click(); const f = document.querySelectorAll('.dp-fly').length, b = document.querySelector('.de-box').getBoundingClientRect(); return { f: f, w: b.width, t: getComputedStyle(document.querySelector('.de-st:not(.on)')).transform }; });
