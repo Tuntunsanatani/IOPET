@@ -516,6 +516,12 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: 'the open cover\'s Back: its arrow as wide as the hexagon across from it, in the middle, no line round it (row 41; measured in "every course alike")', since: '3.307.2', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ['.pf .icon-btn.pf-bk{position:absolute;top:0;left:0;border:0;background:var(--surface);', '.pf .icon-btn.pf-bk .li{-webkit-transform:scale(1.3987);transform:scale(1.3987)}'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
