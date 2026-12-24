@@ -525,14 +525,14 @@ try {
     ,{ what: 'Settings and Edit profile open out of their hexagon and close into it, the words go into it (row 40; measured in "every course alike")', since: '3.306.2', status: 'FINAL, the owner, 24 Dec 2026',
       test: () => { const e = [];
         for (const line of ["var MARK = { settings: '.prof-gear', 'profile-edit': '.pf-me' }, MARK_IN = 300, MARK_OUT = 260, ME_IN = 220, ME_GO = 150, ME_TURN = -180,", 'var A = 0.2, D = 0.45, V = 1 / (1 - (A + D) / 2), y = 1 - x;', 'tx = a.x + (m.hx + 10) * a.k;',
-                            '.prof-gear.sw,.pf-me.sw{transform:scale(1.15)}', '.prof-gear,.pf-me{transition:transform calc(.22 * var(--t-rp-tap)) var(--ease-std)}', 'mask-image:linear-gradient(90deg,transparent,#000 4px)}.mk-tx{',
+                            '.prof-gear.sw,.pf-me.sw,.pf-bk.sw{transform:scale(1.15)}', '.prof-gear,.pf-me,.pf-bk{transition:transform calc(.22 * var(--t-rp-tap)) var(--ease-std)}', 'mask-image:linear-gradient(90deg,transparent,#000 4px)}.mk-tx{',
                             '.mk-bk~.bottom-nav{visibility:visible;opacity:1}.mk-bk~.bottom-nav,.mk-bk~.bottom-nav .nav-ic,.bottom-nav.mk-nt{transition:none}', "classList.contains('pf-me')) && markOk()) { markTap(el, to); return; }", 'markPic(due); w.t = setTimeout(due, 150);'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
     ,{ what: 'the open cover\'s Back: its arrow as large as every other Back, in the middle, no line round it (row 41; measured in "every course alike")', since: '3.307.2, 3.307.3', status: 'FINAL, the owner, 24 Dec 2026',
       test: () => { const e = [];
-        for (const line of ['.pf .icon-btn.pf-bk{position:absolute;top:0;left:0;border:0;background:var(--surface);', '.pf .icon-btn.pf-bk .li{width:30px;height:30px}'])
+        for (const line of ['.pf .icon-btn.pf-bk{position:absolute;top:0;left:0;border:0;background:var(--surface);', '.pf .icon-btn.pf-bk .li{width:30px;height:30px}', '.pf .icon-btn.pf-bk,.pf .icon-btn.prof-gear,.pf-me{background:var(--cv-gl);', '@keyframes pf-fly-a{to{transform:translate3d(-40px,0,0)}}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
@@ -565,6 +565,24 @@ try {
         for (const line of ['.bg-profile,.bg-progress,.paper-intro{--pg-line:var(--fld-note);', '.li.li-go{display:block;width:20px;height:20px;color:var(--pg-line,var(--edge))}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         if (!/(^|;)--fld-note:#4A4A4A(;|$)/.test(root) || !/(^|;)--fld-note:#D0D0D0(;|$)/.test(light)) e.push('--fld-note must be #4A4A4A (dark) and #D0D0D0 (light)');
+        return e;
+      } }
+    ,{ what: 'Achievements opens, with a card for every achievement (row 47; opened in "every course alike")', since: '3.309.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [], g = (html.match(/var IC_GOLD = \{([^}]*)\}/) || [])[1] || '';
+        for (const k of ['f', 's', 'l', 'd']) if (!new RegExp("(^|[ ,])" + k + ": '#[0-9A-F]{6}'").test(g)) e.push("the medal's gold (IC_GOLD) has no tone " + k + ': the page cannot be drawn');
+        for (const line of ['data-act="go" data-to="achievements"', "ACH.forEach(function (a) {\n    var earned = !!u.ach[a.id]"]) if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: "the marks on the open cover are glass: Back, Edit profile and Settings (row 48; measured in \"every course alike\")", since: '3.312.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["--cv-gl:rgba(40,40,40,.68);--cv-gl-on:rgba(54,54,54,.76);", "--cv-gl:rgba(255,255,255,.52);--cv-gl-on:rgba(255,255,255,.76);", ".pf .icon-btn.pf-bk,.pf .icon-btn.prof-gear,.pf-me{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}}", ".pf .icon-btn.pf-bk:active,.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--cv-gl-on)}"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: "the open cover's Back: one tap is enough, it grows, its arrow flies off as the sheet comes (row 49; measured in \"every course alike\")", since: '3.312.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        for (const line of [".pf-bk.sw{transform:scale(1.15)}", ".pf-bk.fly{animation:pf-fly calc(.44 * var(--t-rp-tap)) linear both}.pf-bk.fly .li{animation:pf-fly-a calc(.44 * var(--t-rp-tap)) var(--ease-q-out) both}", "@keyframes pf-fly{0%,45%{opacity:1}100%{opacity:0}}", "@keyframes pf-fly-a{to{transform:translate3d(-40px,0,0)}}", "if (el && el.classList.contains('pf-bk')) PF.fly(); PF.shut(); };", "var TAP1_SEL = NAV_SEL + ', .pf-bk, .prof-gear, .pf-me'", "if (el) swEnd = 0;"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
@@ -887,7 +905,7 @@ const server = http.createServer((req, res) => {
         const z1 = await page.evaluate(() => window.__iopetProf.crop().z); await click('[data-act=crop-use]', 1000); await page.locator('.pf-img').first().waitFor({ state: 'attached', timeout: 6000 }); await page.waitForTimeout(500);
         const g = await page.evaluate(() => { const b = q => document.querySelector(q).getBoundingClientRect(), d = b('.pf-dp'), p = b('.pf-paper'); return { w: d.width, mid: d.top + d.height / 2 - p.top, line: p.top, gear: b('.prof-gear').top, sent: JSON.stringify(window.__iopetProf.user()).includes('cover') }; });
         if (g.w !== 170 || Math.abs(g.mid) > 1) no("the picture is not 170 px with the cover's line through its middle", g);
-        if (g.line !== 152 || g.gear !== 12) no('the cover is not 152 px high with the gear 12 px from the top', g);
+        if (g.line !== 152 || g.gear !== 16) no('the cover is not 152 px high with the gear 16 px from the top (its place to tap 12)', g);
         if (g.sent) no('the cover is in the profile that is backed up: it must stay on this phone', g);
         const cov = async () => { await page.mouse.click(60, 60); await page.waitForTimeout(1100); return at(); };
         let s = await cov(); if (!near(s.y, s.half) || s.u !== 0) no('a tap on the cover did not open it part of the way, blurred toward the foot', s);
@@ -1278,7 +1296,7 @@ const server = http.createServer((req, res) => {
         for (const e of document.querySelectorAll('.menu-item')) { const l = e.querySelector('.menu-lbl'), m = e.querySelector('.menu-meta'), r = document.createRange(); r.selectNodeContents(l); if (m && r.getBoundingClientRect().right > m.getBoundingClientRect().left) o.push(l.textContent + ': its value lies over it'); }
         const f = document.querySelector('.pf-face .prof-avatar:not(.prof-photo)'); if (f) { const c = getComputedStyle(f); if (parseFloat(c.fontSize) < 50 || Math.abs(parseFloat(c.lineHeight) - f.offsetHeight) > 1) o.push('the letter in the picture is small or not in the middle: ' + c.fontSize + ', ' + c.lineHeight); }
         // 3.305.0 (the owner's drawing) Settings is a solid hexagon with a hexagon hole, everywhere it stands
-        const gp = document.querySelector('.pf .prof-gear'); if (gp) { const c = getComputedStyle(gp); if (gp.offsetWidth !== 44 || c.padding !== '4px' || c.backgroundClip !== 'content-box') o.push('the patch behind Settings is not 36 px in a 44 px place to tap'); }   // 3.305.4 (the owner)
+        const gp = document.querySelector('.pf .prof-gear'); if (gp) { const c = getComputedStyle(gp, ':after'); if (gp.offsetWidth !== 36 || gp.offsetHeight !== 36 || c.width !== '44px' || c.height !== '44px') o.push('the patch behind Settings is not 36 px in a 44 px place to tap'); }   // 3.305.4 (the owner)
         for (const q of ['.prof-gear', '.pf-me']) { const e = document.querySelector(q); if (!e) continue; const n = e.querySelector('.mi-n'), c = n && getComputedStyle(n); if (!n || c.fill !== want || c.fillRule !== 'evenodd' || n.getAttribute('d').split('L').length !== 11) o.push(q + ': not the solid hexagon');
           else { const x = n.getAttribute('d').split('z').slice(0, 2).map(s => Math.abs(parseFloat(s.slice(1)) - 32)); if (Math.abs(x[1] / x[0] - .5) > .01) o.push(q + ': the hole is not half the hexagon'); if (Math.round(e.querySelector('.mi').getBoundingClientRect().width) !== 22) o.push(q + ': not 22 px'); } }
         // 3.311.0 (the owner's drawing) the Course: a card in ink before one in the page's quiet grey, the grey of its border; in the bar the same two in the tab's own colour, the back one fainter
@@ -1323,11 +1341,26 @@ const server = http.createServer((req, res) => {
           return D[0].filter((v, i) => Math.abs(v - D[1][i]) > 3).length + ' ' + document.querySelectorAll('.nav-morph').length; }, [a, b]);
         if (d !== '0 0') throw new Error(n + ', where the real mark takes over: ' + d + ' (pixels that change, drawings left)');
       };
-      await same("Settings' Back", true, '#screens .icon-btn[data-act=back]'); await page.goBack(); await page.waitForTimeout(900); await same("the open cover's Back", true, '.pf-bk');
+      // 3.312.0 (the owner: "one tap does nothing, it takes two") on every Back and X a tap is a tap though the finger slides 16 px meanwhile, and once only; gone off the mark it is none
+      const cdp = await ctx.newCDPSession(page), th = (t, x, y) => cdp.send('Input.dispatchTouchEvent', { type: t, touchPoints: t === 'touchEnd' ? [] : [{ x, y }] });
+      const slidTap = async (n, q) => { for (const [dx, dy, want] of [[0, 70, 0], [0, 16, 1]]) {
+        const b = await page.evaluate(q => { const e = [...document.querySelectorAll(q)].find(e => e.offsetWidth), r = e.getBoundingClientRect(); window.__tap1 = 0; if (!e.__tap1) { e.__tap1 = true; e.addEventListener('click', () => window.__tap1++); } return [r.left + r.width / 2, r.top + r.height / 2]; }, q);
+        await th('touchStart', b[0], b[1]); for (let i = 1; i <= 4; i++) await th('touchMove', b[0] + dx * i / 4, b[1] + dy * i / 4); await th('touchEnd'); await page.waitForTimeout(want ? 900 : 300);
+        const got = await page.evaluate(() => window.__tap1); if (got !== want) throw new Error(n + ', the finger slid ' + dy + ' px: tapped ' + got + ' times, not ' + want); } };
+      await same("Settings' Back", true, '#screens .icon-btn[data-act=back]'); await slidTap("Settings' Back", '#screens .icon-btn[data-act=back]'); await same("the open cover's Back", true, '.pf-bk');
       // 3.307.3 (the owner) on the open cover the arrow is as large as every other Back (30 px drawn, see same() above), in the middle of its 44 px round, no line round that
       const cb = await page.evaluate(() => { const o = [], k = document.querySelector('.pf-bk .li').getBoundingClientRect(), y = document.querySelector('.pf-bk'), z = y.getBoundingClientRect(), g = k.width - 30;
         if (Math.abs(g) > .05) o.push('not as large as every other Back: ' + g.toFixed(2) + ' px'); if (Math.abs(k.left + k.width / 2 - z.left - z.width / 2) > .1 || Math.abs(k.top + k.height / 2 - z.top - z.height / 2) > .1) o.push('not in the middle'); if (getComputedStyle(y).borderTopWidth !== '0px' || Math.abs(z.width - 44) > .1 || Math.abs(z.height - 44) > .1) o.push('a line round it, or not 44 px'); return o.join('; '); });
       if (cb) throw new Error("the open cover's Back: " + cb);
+      // 3.312.0 (the owner) the three marks on the cover are glass; one tap on the Back is enough though the finger slid 12 px or a pull has just ended; its arrow flies only with motion on
+      const gl = await page.evaluate(() => ['.prof-gear', '.pf-me', '.pf-bk'].filter(q => { const c = getComputedStyle(document.querySelector(q)); return !/blur\(14px\)/.test(c.backdropFilter) || !/^rgba\(.*0\.\d+\)$/.test(c.backgroundColor); })); if (gl.length) throw new Error('not glass: ' + gl);
+      const pull = async () => { await th('touchStart', 180, 180); for (let i = 1; i <= 8; i++) { await th('touchMove', 180, 180 + i * 45); await page.waitForTimeout(12); } await th('touchEnd'); };
+      for (const slid of [12, 0]) {
+        await pull(); await page.waitForTimeout(slid ? 900 : 230); if (await page.evaluate(() => window.__iopetProf.pf().y) < 100) throw new Error('a pull did not open the cover');
+        await page.evaluate(() => { window.__flew = 0; document.querySelector('.pf-bk').addEventListener('animationstart', e => { if (e.animationName === 'pf-fly') window.__flew++; }); });
+        const b = await page.locator('.pf-bk').boundingBox(), x = b.x + 22, y = b.y + 22; await th('touchStart', x, y); if (slid) { await th('touchMove', x + 6, y + 6); await th('touchMove', x + slid, y + slid); } await th('touchEnd');
+        await page.waitForTimeout(1100); const flew = await page.evaluate(() => window.__flew > 0); const r = await page.evaluate(() => [window.__iopetProf.pf().y, document.querySelectorAll('.pf-bk.fly').length].join());
+        if (r !== '0,0' || flew === reduce) throw new Error("the open cover's Back, one tap" + (slid ? ', the finger slid' : ' right after a pull') + ': ' + [r, flew]); }
       // 0. 3.306.0 (the owner) the You tab's two hexagons grow under the finger and go back if it slides off; their page opens out of them and closes into them; 3.306.1 "Edit profile" first: its words slide left and are gone just before the rolling hexagon (with motion reduced nothing grows, rolls or opens)
       const one = fn => page.evaluate(fn), left = () => one(() => document.querySelectorAll('.mk-pg, .mk-un, .mk-bk, .mk-rd, .mk-no, .mk-hd, .sw, .scr-out, .scr-in').length), scr = () => one(() => document.querySelector('#screens > .screen').getAttribute('data-screen'));
       const hexagon = async (q, to, words) => {
@@ -1385,7 +1418,14 @@ const server = http.createServer((req, res) => {
       if (!reduce && seen.size < 3) throw new Error('the ? by the result does not swing (' + seen.size + ' look(s) in 2.4 s)');
       if (reduce && seen.size > 1) throw new Error('with motion reduced the ? must stand still, it moved');
       if (ch) { await carry('the X into the arrow', '#screens .icon-btn[data-act=quit]'); await same("a chapter's Back, back from a set", true, '#screens .icon-btn[data-act=back]');
-        await page.waitForTimeout(500); await page.evaluate(() => window.__iopetOpenTrain('mi')); await page.waitForTimeout(1200); await same("Training's X", false, '#screens .tr-x'); await carry("Training's X into the arrow", '#screens .tr-x'); }
+        await page.waitForTimeout(500); await page.evaluate(() => window.__iopetOpenTrain('mi')); await page.waitForTimeout(1200); await same("Training's X", false, '#screens .tr-x'); await carry("Training's X into the arrow", '#screens .tr-x');
+        // on a slow phone (the next page takes 0.7 s to build) the phone's own click comes after ours, when that page's arrow already stands under the finger: one tap is still one page back
+        await page.waitForTimeout(600); await page.locator('#screens [data-act=start-smart], #screens [data-act=start]').first().click(); await page.waitForTimeout(1500);
+        await page.evaluate(() => { const busy = ms => { const t = performance.now(); while (performance.now() - t < ms); }; document.addEventListener('pointerup', window.__slowUp = () => busy(90)); document.addEventListener('click', window.__slowPg = e => { if (!e.isTrusted) busy(700); }); });
+        const qx = await page.locator('#screens .icon-btn[data-act=quit]').boundingBox(); await th('touchStart', qx.x + 22, qx.y + 22); await th('touchEnd'); await page.waitForTimeout(2200); await page.evaluate(() => { document.removeEventListener('pointerup', window.__slowUp); document.removeEventListener('click', window.__slowPg); });
+        if (await scr() !== 'chapter') throw new Error("on a slow phone one tap on the set's X does not go one page back: " + await scr());
+        await slidTap("a chapter's Back", '#screens .icon-btn[data-act=back]'); }
+      else await slidTap("the set's X", '#screens .icon-btn[data-act=quit]');
       ok(label);
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
