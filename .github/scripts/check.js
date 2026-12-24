@@ -546,6 +546,13 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: 'a page of panels has two contrasts: the name and its icon in ink; the value, the ›, the border and the rules in one quiet grey (row 46; measured in "every course alike")', since: '3.310.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ['.bg-profile,.bg-progress,.paper-intro{--pg-line:var(--fld-note);', '.li.li-go{display:block;width:20px;height:20px;color:var(--pg-line,var(--edge))}'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        if (!/(^|;)--fld-note:#4A4A4A(;|$)/.test(root) || !/(^|;)--fld-note:#D0D0D0(;|$)/.test(light)) e.push('--fld-note must be #4A4A4A (dark) and #D0D0D0 (light)');
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
@@ -1242,9 +1249,13 @@ const server = http.createServer((req, res) => {
           if (Math.abs(g.top + g.height / 2 - q.top - q.height / 2 - bt / 2) > .1) o.push(n + 'not in the middle of its row'); col.add(Math.round((g.left + g.width / 2) * 10)); } if (col.size !== 1) o.push("the rows' › do not stand in one column: " + [...col]);
         const so = document.querySelector('.sign-out .mi'); if (so && Math.round(so.getBoundingClientRect().width) !== 20) o.push('Sign out: not 20 px');
         return o; });
-      // 0. 3.309.0 (the owner) one line on a page of panels: the border and the rules inside are as thick as each other; a row's value is in the quiet grey, one step clearer than the border, on one line; Achievements opens
+      // 0. 3.309.0 (the owner) one line on a page of panels: the border and the rules inside are as thick as each other; a row's value is in the quiet grey, on one line; 3.310.0 the border, the rules and the › are in that same grey, the name in ink; the Achievements tile is thin, its star and name in its middle, no count; Achievements opens
       const lines = async at => { const e = await page.evaluate(() => { const o = [], cs = getComputedStyle, w = getComputedStyle(document.querySelector('.menu-group')), seen = e => e.offsetWidth;
         for (const g of [...document.querySelectorAll('.menu-group, .ach-strip')].filter(seen)) { if (cs(g).borderTopWidth !== w.borderTopWidth || /(^|[^.\d])0?\.34px/.test(cs(g).boxShadow)) o.push('a panel has another border'); for (const r of [...g.children].slice(1)) if (g.matches('.menu-group') && (cs(r).borderTopWidth !== cs(g).borderTopWidth || cs(r).borderTopColor !== cs(g).borderTopColor)) o.push('a rule of ' + cs(r).borderTopWidth + ' in a border of ' + cs(g).borderTopWidth); }
+        const two = v => { const t = document.createElement('i'); t.style.color = v; document.querySelector('.menu-group').appendChild(t); const q = cs(t).color; t.remove(); return q; }, quiet = two('var(--fld-note)'), ink = two('var(--ink)');
+        for (const g of [...document.querySelectorAll('.menu-group, .ach-strip')].filter(seen)) if (cs(g).borderLeftColor !== quiet) o.push('a border not in the quiet grey'); for (const g of [...document.querySelectorAll('.menu-arrow svg')].filter(x => x.getBoundingClientRect().width)) if (cs(g).color !== quiet) o.push('a › not in the quiet grey');
+        for (const g of [...document.querySelectorAll('.menu-item:not(.danger) .menu-lbl, .ach-strip-t')].filter(seen)) if (cs(g).color !== ink) o.push(g.textContent + ': not in ink');
+        const st = document.querySelector('.ach-strip'); if (st && seen(st)) { const b = st.getBoundingClientRect(), mid = q => { const z = st.querySelector(q).getBoundingClientRect(); return Math.abs(z.top + z.height / 2 - b.top - b.height / 2); }; if (st.textContent.trim() !== 'Achievements' || b.height > 60 || mid('.chi') > .6 || mid('.ach-strip-t') > .6) o.push('the Achievements tile: ' + st.textContent + ', ' + b.height + ' px'); }
         for (const m of [...document.querySelectorAll('.menu-meta')].filter(seen)) { const t = document.createElement('i'); t.style.color = 'var(--fld-note)'; m.parentNode.appendChild(t); const q = cs(t).color; t.remove(); if (cs(m).color !== q) o.push(m.textContent + ': not in the quiet grey (--fld-note)'); if (m.offsetHeight > 24) o.push(m.textContent + ': on two lines'); }
         if (cs(document.querySelector('.menu-group')).getPropertyValue('--bw-in').trim() !== cs(document.querySelector('.menu-group')).getPropertyValue('--bw-edge').trim()) o.push('--bw-in is not --bw-edge'); return o; }); if (e.length) throw new Error(at + ': ' + e.slice(0, 4).join('; ')); };
       await lines('the You tab'); await page.locator('.ach-strip').first().click(); await page.waitForTimeout(900);
