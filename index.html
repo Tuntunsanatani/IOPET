@@ -2295,7 +2295,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 @keyframes tr-rp-q{0%,18%{transform:none}62%,100%{transform:rotate(-360deg)}}
 .qz .qr-why.tr-replay,.qz .qr-why.tr-replay:focus,.qz .qr-why.tr-replay:focus-visible{outline:none}   /* 3.257.0 (the owner) no ring round it after a tap */   /* 3.254.0 (the owner, 14 Dec 2026) tapped, the button plays its roll once, then the panel goes */
 .qz .q-result.tr-away{transform:translateY(var(--away,100vh));transition:transform var(--t-away) var(--ease-std)}
-.tr-ghost{position:absolute;margin:0 !important;pointer-events:none;z-index:4;will-change:opacity;transition:opacity var(--t-xfade) var(--ease-std)}.tr-ghost,.tr-ghost *{animation:none !important}   /* 3.256.0 the solved figure, fading out over the fresh one */
+.tr-ghost{position:absolute !important;margin:0 !important;pointer-events:none;z-index:4;will-change:opacity;transition:opacity var(--t-xfade) var(--ease-std)}.tr-ghost,.tr-ghost *{animation:none !important}   /* 3.256.0 the solved figure, fading out over the fresh one */
 .gm-fit.over,.gm-vn.over,.tr-stage.tr-lay{will-change:opacity}.q-result.tr-lay{will-change:transform}   /* 3.311.0 while the replay is offered, the solved figure and its panel lie on layers of their own: at the tap not one pixel of them is drawn anew */
 .tr-xin{will-change:opacity;pointer-events:none;transition:opacity var(--t-xfade) var(--ease-std)}   /* 3.254.0 while the answer is shown again, the panel is away, out of the figure's way */
 .qz .q-result.tr-back{animation:qr-in var(--t-sheet) var(--ease-sheet) backwards}   /* and it comes back when the answer is in */
@@ -10863,7 +10863,7 @@ function trAway(r, at) {                                           // at: in how
    under a still copy of the solved one) is done while the arrow rolls, and the panel and the fade are handed over then too, timed to set out
    as the roll ends: a busy phone cannot hold them up */
 var TR_RP_MS = 500, TR_FADE_MS = 500, TR_RP_GAP = 75, RP_K = 1.15, RP_UP = 0.22;   // (the patch is up in the first 22 % and back in the last)
-function rpMoves(rb) { return !!(rb && rb.animate) && !motionOff() && !(user && user.settings.calm) && !qMotionOff(); }
+function rpMoves(rb) { return !!(rb && rb.animate) && !motionOff() && !qMotionOff(); }   // (Reduce animations leaves a question's own motion on: calmClass)
 function rpAn(el, kf, o) { var m = el.animate(kf, o); if (document.timeline) m.startTime = document.timeline.currentTime; return m; }   // it sets out in this very picture (left to itself, the browser waits one more)
 function rpNow(rb) { var m = /matrix\(([^,]+)/.exec(window.getComputedStyle(rb).transform || ''); return m ? +m[1] : 1; }   // how large the patch is seen
 function rpGrow(rb) {                                               // from the size it is seen at (its own repeat may have it half way)
