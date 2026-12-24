@@ -150,13 +150,13 @@ try {
         if (/class="q-counter/.test(js.slice(js.indexOf('SCREENS.practice = function'), js.indexOf('function qStage(')))) e.push('the practice bar must not show a count again');
         return e;
       } },
-    { what: 'the practice X: the Back arrow\'s twin (its line, its square ends, its height: 12.5 px, as small as Brilliant\'s), faint (--ink-x), on the dots\' line, 12 px further left', since: '3.34.2, 3.51.0, 3.306.3', status: 'FINAL, the owner, 18 Nov 2026; size and line changed at the owner\'s request 25 Nov and 24 Dec 2026',
+    { what: 'the practice X: the Back arrow\'s twin (its line, its square ends, its height: 12.5 px, as small as Brilliant\'s), faint (--ink-x), on the dots\' line, 12 px further left', since: '3.34.2, 3.51.0, 3.307.1', status: 'FINAL, the owner, 18 Nov 2026; size and line changed at the owner\'s request 25 Nov and 24 Dec 2026',
       test: () => {
         const e = [];
         if (!rule('.qz .q-header .icon-btn').includes('border:0;background:none;color:var(--ink-x);position:relative;top:0;left:-12px')) e.push('.qz .q-header .icon-btn must be color:var(--ink-x);position:relative;top:0;left:-12px');
-        if (rule('.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li') !== 'width:30px;height:30px') e.push('the X and the Back must be drawn 30 px, by one rule (.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li; 3.306.3)');
+        if (rule('.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li') !== 'width:30px;height:30px') e.push('the X and the Back must be drawn 30 px, by one rule (.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li; 3.307.1)');
         const G = '<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter">', js = scripts.join('\n');
-        if (!js.includes("close: '" + G + '<path d="M16.29 7.71L12 12L16.29 16.29"/><path d="M7.71 7.71L12 12"/><path d="M7.71 16.29L12 12"/></g>\'')) e.push('the X must be drawn of the arrow\'s own arms (LI_PATHS.close, 3.306.3)');
+        if (!js.includes("close: '" + G + '<path d="M16.29 7.71L12 12L16.29 16.29"/><path d="M7.71 7.71L12 12"/><path d="M7.71 16.29L12 12"/></g>\'')) e.push('the X must be drawn of the arrow\'s own arms (LI_PATHS.close, 3.307.1)');
         if (!js.includes("arrow: '" + G + '<path d="M11 7.71L6.71 12L11 16.29"/><path d="M6.71 12H18.7"/></g>\'')) e.push('the Back must be drawn as in 3.305.3 (LI_PATHS.arrow)');
         if (!/(^|;)--ink-x:#5C5C5C(;|$)/.test(root) || !/(^|;)--ink-x:#A3A3A3(;|$)/.test(light)) e.push('--ink-x must be #5C5C5C (dark) and #A3A3A3 (light)');
         return e;
@@ -349,8 +349,8 @@ try {
     { what: 'the practice X, its dots and every Back on one line: their centres 40 px down', since: '3.71.0', status: 'FINAL, the owner, 27 Nov 2026',
       test: () => {
         const e = [], has = (sel, body) => { if (rule(sel) !== body) e.push(sel + ' must be exactly ' + body); };
-        has('.qz:not(.paper)>.q-header', 'padding-top:2px');   // 3.198.0 (the owner): the bar is pinned. 3.306.3 padding, not a line: a line is cut to whole screen pixels, and the X stood one pixel off the arrow on many phones
-        has('.page.tr>.tr-top', 'padding-left:4px;padding-right:4px'); if (!rule('.tr-top').includes('height:56px;padding:012px8px')) e.push('.tr-top must hold height:56px;padding:0 12px 8px: Training\'s X with the others (3.306.3)');
+        has('.qz:not(.paper)>.q-header', 'padding-top:2px');   // 3.198.0 (the owner): the bar is pinned. 3.307.1 padding, not a line: a line is cut to whole screen pixels, and the X stood one pixel off the arrow on many phones
+        has('.page.tr>.tr-top', 'padding-left:4px;padding-right:4px'); if (!rule('.tr-top').includes('height:56px;padding:012px8px')) e.push('.tr-top must hold height:56px;padding:0 12px 8px: Training\'s X with the others (3.307.1)');
         if (!rule('.icon-btn[data-act=back]').includes('position:relative;top:-22px;left:-12px')) e.push('.icon-btn[data-act=back] must stand top:-22px;left:-12px (3.217.0: on the quiz X\'s line)');
         has('.sub-header.titled', 'margin-top:-6px');
         return e;
@@ -889,6 +889,14 @@ const server = http.createServer((req, res) => {
         const swipe = async d => { const b = await page.locator('.de-box').boundingBox(), y = b.y + b.height + 8; await page.mouse.move(195 - d / 2, y); await page.mouse.down(); await page.mouse.move(195 + d / 2, y, { steps: 8 }); if (Math.abs(d) < 50) await page.waitForTimeout(150); await page.mouse.up(); await page.waitForTimeout(500); return (await dp()).n; };   // 3.304.0
         const sq = []; for (const d of [-200, 200, 200, 200, 200, 200, -200, -200, -40, -200, -200]) sq.push(await swipe(d));
         if (sq.join() !== '5,4,3,2,1,1,2,3,3,4,5' || (await place()) !== at1) throw new Error('a swipe does not lead from step to step with the DP standing still: ' + sq);
+        // 3.307.0 (the owner) a tap on a part of the DP: its settings at once, no step between seen, the DP still; Back returns
+        await page.evaluate(() => { window.__sv = new Set(); const f = () => { if (!window.__sv) return; document.querySelectorAll('.de-st').forEach(e => { const s = getComputedStyle(e); if (s.visibility === 'visible' && +s.opacity > 0.02) window.__sv.add(+e.getAttribute('data-s')); }); requestAnimationFrame(f); }; f(); });
+        const part = async w => { const b = await page.locator('.de-box').boundingBox(), q = await page.locator('.de-dp .dp-t').boundingBox(); await page.evaluate(() => window.__sv.clear()); if (w === 'name') await page.mouse.click(q.x + q.width / 2, q.y + q.height / 2); else if (w === 'photo') await page.mouse.click(b.x + b.width / 2, b.y + b.height * 0.3); else { const c = b.x + b.width / 2, h = b.width * 0.39, l = q.x - (c - h), r = c + h - q.x - q.width; await page.mouse.click(l > r ? q.x - l / 2 : q.x + q.width + r / 2, b.y + b.height * 0.83); }   // the foot, beside the name
+          await page.waitForTimeout(500); return page.evaluate(() => window.__iopetProf.dp().n + ':' + [...window.__sv].sort().join('')); };
+        const nameAt = await dp(), tapsDone = []; for (const w of ['photo', 'name', 'photo', 'foot', 'foot', 'name']) tapsDone.push(await part(w));
+        await page.goBack(); await page.waitForTimeout(450); tapsDone.push((await dp()).n); const nameNow = await dp();
+        if (tapsDone.join() !== '1:15,4:14,1:14,5:15,5:5,4:45,5' || (await place()) !== at1 || nameNow.ox !== nameAt.ox || nameNow.oy !== nameAt.oy || await page.locator('.de-pop').isVisible()) throw new Error('3.307.0 a tap on a part of the DP does not bring its settings at once: ' + tapsDone);
+        await page.evaluate(() => { window.__sv = null; });
         await put('#de-ht', 80); await page.waitForTimeout(100); await click('[data-act=de-col][data-v="1"]', 200); await click('[data-act=de-next]', 1000);
         const lk = await page.evaluate(() => window.__iopetProf.user().dps); if (!lk || lk.en !== 'dancing' || lk.sz !== 30 || lk.ht !== 80 || lk.col !== 1) throw new Error('Use it did not keep the look of the name: ' + JSON.stringify(lk));
         const u = await page.evaluate(() => { const u = window.__iopetProf.user(); return { s: window.__iopetProf.screen(), photo: u.photo.length }; });
@@ -1194,7 +1202,7 @@ const server = http.createServer((req, res) => {
         return o; });
       let mb = await mis(); const vp = page.viewportSize(); await page.setViewportSize({ width: 320, height: vp.height }); await page.waitForTimeout(300); mb = mb.concat(await mis()); await page.setViewportSize(vp); await page.waitForTimeout(300); await page.locator('.prof-gear').first().click(); await page.waitForTimeout(900); mb = mb.concat(await mis());
       if (mb.length) throw new Error("the menu's icons: " + mb.slice(0, 4).join('; '));
-      // 0. 3.305.3, 3.306.3 (the owner: "100 % consistent") the X and the Back are twins, everywhere: one line, square ends, a sharp point, one grey, as tall as each other, in one place to the pixel
+      // 0. 3.305.3, 3.307.1 (the owner: "100 % consistent") the X and the Back are twins, everywhere: one line, square ends, a sharp point, one grey, as tall as each other, in one place to the pixel
       const twin = (arrow, at) => page.evaluate(([arrow, at]) => { const o = [], t = document.createElement('i'), P = document.querySelector('.phone').getBoundingClientRect(); t.style.color = 'var(--ink-x)'; document.body.appendChild(t); const x = getComputedStyle(t).color; t.remove();
         const L = [...document.querySelectorAll(at)].filter(e => e.offsetWidth); if (L.length !== 1) o.push(L.length + ' marks'); for (const e of L) { const v = e.querySelector('.li'), b = v.querySelector('g').getBBox(), r = v.getBoundingClientRect(), cover = e.matches('.pf-bk');
           for (const p of v.querySelectorAll('path')) { const c = getComputedStyle(p); if (c.strokeWidth !== '2px' || c.strokeLinecap !== 'butt' || c.strokeLinejoin !== 'miter' || (!cover && c.stroke !== x)) o.push('its line, ends or grey: ' + [c.strokeWidth, c.strokeLinecap, c.strokeLinejoin, c.stroke]); }

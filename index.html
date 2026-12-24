@@ -364,7 +364,7 @@ sub,sup{font-size:.72em;line-height:0}
 .icon-btn svg{width:22px;height:22px}
 .icon-btn[data-act=back]{border:0;background:none;color:var(--ink-x);position:relative;top:-22px;left:-12px}   /* 3.37.0 the owner: every Back is an arrow (←) in the X's place (§12.18): no circle, its grey, 12 px up and left */
 .icon-btn[data-act=back]:active{background:var(--fill)}
-.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li{width:30px;height:30px}   /* 3.306.3 (the owner) the X and the arrow in one box, whole pixels: a 23 px X stood half a pixel to the right and down */
+.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li{width:30px;height:30px}   /* 3.307.1 (the owner) the X and the arrow in one box, whole pixels: a 23 px X stood half a pixel to the right and down */
 .nav-morph{position:absolute;z-index:59;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}   /* 3.35.0 the X ↔ ← morph (§12.18) */
 .nav-morph .nm-s{position:absolute;top:0;left:0;width:100%;height:100%;will-change:transform,opacity}.nav-morph .nm-c{overflow:hidden}.nav-morph .li{display:block;width:100%;height:100%}
 /* 3.36.0 one mark everywhere (§12.18): every X is the practice X (no circle, --ink-x, 30 px, 12 px up and left of its place);
@@ -1334,9 +1334,9 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 
 @media (max-width:340px){
   .page,.page.auth.au.hi{padding-left:16px;padding-right:16px}
-  .hi .au-top{left:16px}.page.auth.au:not(.hi)>.au-top{margin-left:-8px}   /* 3.306.3 (the owner) the Back of Sign up, Forgot and the mail pages where every other one stands (those pages keep their 24 px sides) */
+  .hi .au-top{left:16px}.page.auth.au:not(.hi)>.au-top{margin-left:-8px}   /* 3.307.1 (the owner) the Back of Sign up, Forgot and the mail pages where every other one stands (those pages keep their 24 px sides) */
   .page.qz>.q-header{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}
-  .page.tr>.tr-top{padding-left:4px;padding-right:4px}   /* 3.306.3 Training's X with the others here too */
+  .page.tr>.tr-top{padding-left:4px;padding-right:4px}   /* 3.307.1 Training's X with the others here too */
   .sm-dock{margin-left:-16px !important;margin-right:-16px !important;padding-left:16px;padding-right:16px}.qz>.q-dock{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}.qz>.q-dock.res{padding:0}.qz .q-ghost{left:16px;right:16px}   /* 3.27.0 the dock keeps the page's sides */
   .stat-grid{grid-template-columns:1fr 1fr}
   }
@@ -1537,7 +1537,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
    (a question box) but under the messages and the "please wait" card; the celebration brings its own. On a tablet or a computer
    (the page's column, 3.58.0) there is no such edge, so nothing changes there. */
 @media not all and (min-width:500px) and (min-height:560px){
-  .phone::after{content:'';position:absolute;top:0;left:0;right:0;height:16px;background:linear-gradient(var(--bar),var(--bar) 2px,transparent);pointer-events:none;z-index:65}   /* 3.306.3 16 px (24 before): it lay over the upper half of the X, of the ← and of a page's title, and dimmed it */
+  .phone::after{content:'';position:absolute;top:0;left:0;right:0;height:16px;background:linear-gradient(var(--bar),var(--bar) 2px,transparent);pointer-events:none;z-index:65}   /* 3.307.1 16 px (24 before): it lay over the upper half of the X, of the ← and of a page's title, and dimmed it */
   .cele{background:linear-gradient(var(--bar),transparent 24px),radial-gradient(90% 55% at 50% 38%,var(--glow-a),transparent 75%),var(--bg)}
 }
 .cele canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
@@ -2220,7 +2220,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .doc-mk .hm-tick{left:2.183em;top:-.366em;width:.845em;height:.588em}   /* where his tick sat on the loop's corner */
 /* 3.209.0 TRAINING (the owner, 12 Dec 2026): a chapter's playful step between Mark 1 and Mark 2, with no words (DESIGN.md §12.26) */
 .page.tr{position:relative;display:flex;flex-direction:column;padding:0}
-.tr-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:56px;padding:0 12px 8px;margin-top:env(safe-area-inset-top)}   /* 3.306.3 (the owner) its X where every X and every ← stands, its dots on that line (it stood 4 px to the left and down) */
+.tr-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:56px;padding:0 12px 8px;margin-top:env(safe-area-inset-top)}   /* 3.307.1 (the owner) its X where every X and every ← stands, its dots on that line (it stood 4 px to the left and down) */
 .tr-top{position:sticky;top:0;z-index:5;background:var(--bg)}   /* 3.214.0 (the owner) the X and the dots stay at the top while the page scrolls, as in the quiz (3.198.0) */
 .tr-x{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink-x)}.tr-x:active{background:var(--fill)}
 .tr-dots{display:flex;justify-content:center;align-items:center;gap:8px}
@@ -6439,7 +6439,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.306.3',
+  VERSION: '3.307.1',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -9708,12 +9708,12 @@ var LI_PATHS = {
   play: '<path d="M8 5.5v13l10-6.5z" fill="currentColor"/>',
   chev: '<path d="M9.5 6l6 6-6 6"/>',
   back: '<path d="M14.5 6l-6 6 6 6"/>',
-  arrow: '<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M11 7.71L6.71 12L11 16.29"/><path d="M6.71 12H18.7"/></g>',   /* the Back. 3.305.3 (the owner) short arms, a bolder line, square ends and a sharp point: held in the drawing, so it is the same everywhere (§12.18). 3.306.3 its strokes apart, as they move (navMorph) */
+  arrow: '<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M11 7.71L6.71 12L11 16.29"/><path d="M6.71 12H18.7"/></g>',   /* the Back. 3.305.3 (the owner) short arms, a bolder line, square ends and a sharp point: held in the drawing, so it is the same everywhere (§12.18). 3.307.1 its strokes apart, as they move (navMorph) */
   check: '<path d="M4.15 11.65L9.5 17L19.85 6.65" stroke-linecap="butt" stroke-linejoin="miter"/>',   /* 3.142.0 (the owner) every tick as Brilliant's: flat-cut ends, a sharp elbow (the ends reach as far as the round ones did) */
   wrong: '<path d="M5.15 5.15L18.85 18.85M18.85 5.15L5.15 18.85" stroke-linecap="butt" stroke-linejoin="miter"/>',   /* 3.142.0 (the owner) a wrong answer's cross, cut as sharp as the tick */
   del: '<path d="M8 5.5h9.25a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8L2 12z" stroke-linejoin="miter"/><path d="M9.75 9.75l4.5 4.5M14.25 9.75l-4.5 4.5"/>',   /* 3.263.4 (the owner) the cross itself in the key's middle */   /* 3.263.1 (the owner, as Brilliant's): its corners rounded, the whole in the key's middle, the cross in the middle of its body */   /* 3.33.0 delete a digit (the number game); 3.61.0 the cross in the key's optical middle (the owner: it sat to the right) */
   grip: '<path d="M9 6.5v.01M15 6.5v.01M9 12v.01M15 12v.01M9 17.5v.01M15 17.5v.01"/>',   /* 3.33.0 a card that can be moved */
-  close: '<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M16.29 7.71L12 12L16.29 16.29"/><path d="M7.71 7.71L12 12"/><path d="M7.71 16.29L12 12"/></g>',   /* the X. 3.306.3 (the owner): built as the Back's arrow: its line, its square ends, and each of its four arms is one of the arrow's (4.29 units), so the two are as tall to the pixel (§12.18) */
+  close: '<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M16.29 7.71L12 12L16.29 16.29"/><path d="M7.71 7.71L12 12"/><path d="M7.71 16.29L12 12"/></g>',   /* the X. 3.307.1 (the owner): built as the Back's arrow: its line, its square ends, and each of its four arms is one of the arrow's (4.29 units), so the two are as tall to the pixel (§12.18) */
   lock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
   unlock: '<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 6.8-1.2"/>',
   star: '<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/>',
@@ -13892,7 +13892,7 @@ ACTIONS['crop-use'] = function () {
    the pencil, 2 by the DP name's row), K the look being chosen, cut the picture as it will be kept */
 var DE = null, DE_T = ['', 'Move and zoom', 'DP name', 'Font', 'Text', 'DP shadow'], DE_R = 250, DE_ST = 22 * Math.PI / 180;
 function dpAtRect() { var e = elScreens.querySelector('.de-box,.pe-pic .dpv,.pf-face'); return e ? e.getBoundingClientRect() : null; }
-function dpOpen(n) { DE = { n: n, first: n, id: user.id, K: dpOf(user), cut: user.photo, from: dpAtRect() }; go('dp-edit'); }
+function dpOpen(n) { DE = { n: n, first: n, pic: n === 1, id: user.id, K: dpOf(user), cut: user.photo, from: dpAtRect() }; go('dp-edit'); }
 function dpLeave() {
   var a = dpAtRect(), e;
   DE = null; CROP = null;
@@ -13920,26 +13920,29 @@ function dpFly(a, to) {
 }
 function deRow(id, k, name, lo) { return '<div class="de-rw"><span>' + name + '</span><input type="range" step="any" id="de-' + id + '" data-k="' + k + '" min="' + (lo || 0) + '" max="100" aria-label="' + name + '"></div>'; }
 function deSeg() { return '<div class="seg"><button type="button" class="seg-btn" data-act="de-cv" data-v="1">Curved</button><button type="button" class="seg-btn" data-act="de-cv" data-v="0">Straight</button></div>'; }   // on DP name, and with Size and Bold (3.304.0, the owner)
+function deZoom() { return '<div class="crop-zoom">' + li('minus', 20) + '<input type="range" id="crop-z" min="0" max="1000" step="any" value="0" aria-label="Zoom">' + li('plus', 20) + '</div><button type="button" class="link" data-act="photo-pick">Choose another photo</button>'; }
+function deGrid(k) { return '<div class="crop-grid' + k + '" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'; }
+function deImg() { return '<img class="crop-img" alt="" draggable="false" decoding="sync" src="' + CROP.src + '">'; }
+function deWin() { return '<div class="crop-win">' + deImg() + '<div class="crop-ring"></div>' + deGrid('') + '</div>'; }
 SCREENS['dp-edit'] = function () {
-  var c = CROP && DE, im = c ? '<img class="crop-img" alt="" draggable="false" decoding="sync" src="' + CROP.src + '">' : '';
+  var c = CROP && DE;
   if (!DE) return '<div class="page bg-profile">' + subHead(DE_T[1]) + '</div>';
   return '<div class="page bg-profile de" data-n="' + DE.n + '">' + subHead(DE_T[DE.n]) + '<div class="de-room">' +
-    '<div class="de-st mid" data-s="1">' + (c ? '<div class="crop-zoom">' + li('minus', 20) + '<input type="range" id="crop-z" min="0" max="1000" step="any" value="0" aria-label="Zoom">' + li('plus', 20) + '</div>' +
-      '<button type="button" class="link" data-act="photo-pick">Choose another photo</button>' : '') + '</div>' +
+    '<div class="de-st mid" data-s="1">' + (c ? deZoom() : '') + '</div>' +
     '<div class="de-st up" data-s="2"><div class="input-wrap de-in"><input id="de-nm" type="text" maxlength="' + DPN_MAX + '" autocomplete="off" aria-label="DP name" placeholder="Short name"></div>' +
       deSeg() + '<div class="de-nt" id="de-nt"></div></div>' +
     '<div class="de-st" data-s="3"><div class="de-wh"><div class="de-rg"></div><div class="de-fn"></div></div></div>' +
     '<div class="de-st" data-s="4"><div class="de-nt de-hint">Touch the name to move it</div><div class="de-ls">' + deRow('tx', 'tx', 'Text', 20) + deRow('ts', 'ts', 'Text shadow') + '</div></div>' +
     '<div class="de-st" data-s="5"><div class="de-ls"><div class="de-cs">' + DP_COL.map(function (x, i) { return '<button type="button" data-act="de-col" data-v="' + i + '"><span class="dpv"></span>' + x[0] + '</button>'; }).join('') + '</div>' +
       deRow('ht', 'ht', 'Height') + deRow('eb', 'eb', 'Edge blur') + deRow('dk', 'dk', 'Darkness') + '</div></div>' +
-    '<div class="de-sc"></div><div class="de-box">' + (c ? '<div class="crop-win">' + im + '<div class="crop-ring"></div><div class="crop-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>' : '') +
-      '<div class="dpv de-dp">' + (c ? im : dpFace({ photo: DE.cut, name: user.name }, true)) + '</div>' + (c ? '<div class="crop-grid de-gr" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' : '') + '</div>' +
+    '<div class="de-sc"></div><div class="de-box">' + (c ? deWin() : '') +
+      '<div class="dpv de-dp">' + (c ? deImg() : dpFace({ photo: DE.cut, name: user.name }, true)) + '</div>' + (c ? deGrid(' de-gr') : '') + '</div>' +
     '<div class="de-pop">' + deRow('sz', 'sz', 'Size') + deRow('bd', 'bd', 'Bold') + deSeg() + '</div></div>' +
     '<div class="sm-dock"><button type="button" class="btn btn-neutral" data-act="de-next">Continue</button></div></div>';
 };
 AFTER['dp-edit'] = function (sc) {
-  var pg = sc.querySelector('.de'), D = DE, K, Q, room, box, wh, its = [], a = 0, raf = 0, due = 0, dr = null, shown = -1, mv = null, HH = 0, WW = 0, nm;
-  if (!D || !pg || D.id !== user.id || (D.first === 1 && !CROP)) { setTimeout(appBack, 0); return; }
+  var pg = sc.querySelector('.de'), D = DE, K, Q, room, box, wh, its = [], a = 0, raf = 0, due = 0, dr = null, shown = -1, mv = null, tp = null, HH = 0, WW = 0, nm;
+  if (!D || !pg || D.id !== user.id || (D.pic && !CROP)) { setTimeout(appBack, 0); return; }
   function q(c) { return pg.querySelector(c); }
   K = D.K; room = q('.de-room'); box = q('.de-box'); wh = q('.de-wh'); nm = q('#de-nm');
   Q = dpMake(q('.de-dp'));
@@ -14040,6 +14043,39 @@ AFTER['dp-edit'] = function (sc) {
   /* 3.304.0 (the owner) on every step: the name can be touched and moved at any time, and Size and Bold come after it.
      The name is under the finger, moved the moment the finger moves. A phone tells of a move only after the first few px: that first jump is
      given back over the next moves, not all at once */
+  /* 3.307.0 (the owner, 24 Dec 2026) a tap on a part of the DP brings that part's own settings at once, in one move from wherever the student is, none of the
+     steps between seen: the name its Text, the dark foot its DP shadow, the photo its Move and zoom. On Text a tap on the name brings Size, Bold and
+     Curved, as its drag does on every step. A finger that moved, stayed long or had a second one with it was no tap */
+  function onName(x, y) {                          // on a letter or close to one: a curved name leaves the foot free above its middle
+    var f = Q.fs / Q.b, n = Q.t.getNumberOfChars(), h = Q.fs, i, a, b, l, u, v;
+    for (i = 0; i < n; i++) {
+      try { a = Q.t.getStartPositionOfChar(i); b = Q.t.getEndPositionOfChar(i); } catch (e) { continue; }
+      l = 81 + f * (Math.min(a.x, b.x) - 81) + Q.ox; u = Q.ay + f * (Math.min(a.y, b.y) - Q.ay) + Q.oy - h * 0.72; v = Q.ay + f * (Math.max(a.y, b.y) - Q.ay) + Q.oy + h * 0.16;
+      if (x > l - 5 && x < l + f * Math.abs(b.x - a.x) + 5 && y > u - 4 && y < v + 8) return true;
+    }
+    return false;
+  }
+  function part(x, y) {
+    if (K.name && onName(x, y)) return 4;
+    if ((x - 81) * (x - 81) + (y - 81) * (y - 81) > 7225) return 0;
+    return K.name && y > 162 * Math.min(0.82, 0.916 - 0.42 * K.ht / 100 - Math.min(0.08, 0.16 * K.eb / 100)) ? 5 : CROP ? 1 : 0;       // (dpShade: from where the dark is seen to begin)
+  }
+  function jump(n) { var w = D.n; if (!n || n === w || (w === 1 && !cutNow())) return; lock(180); step(n); D.was = w; }
+  box.addEventListener('pointerdown', function (ev) {
+    var b = box.getBoundingClientRect(), k = 162 / b.width;
+    tp = null; if (!ev.isPrimary) return;
+    if (pg.classList.contains('pp') || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+    tp = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, t: Date.now(), n: part((ev.clientX - b.left) * k, (ev.clientY - b.top) * k), c: D.n === 1 && [CROP.ix, CROP.iy] };
+  });
+  box.addEventListener('pointermove', function (ev) { if (tp && ev.pointerId === tp.id && Math.abs(ev.clientX - tp.x) + Math.abs(ev.clientY - tp.y) >= 8) tp = null; });
+  box.addEventListener('pointercancel', function () { tp = null; });
+  function tapped(ev) {                            // the finger's end: was it a tap, and on what
+    var t = tp;
+    if (!t || ev.pointerId !== t.id) return 0;
+    tp = null; if (ev.type !== 'pointerup' || Date.now() - t.t > 350) return 0;
+    if (t.c && t.n > 1) { CROP.ix = t.c[0]; CROP.iy = t.c[1]; CROP.redraw(); }       // a tap moves nothing, not even by a pixel
+    return t.n;
+  }
   box.addEventListener('pointerdown', function (ev) {
     var b, k, x, y, s, w, h;
     if (mv && D.n === 1) {                        // a second finger on Move and zoom: a pinch, though the first one lay on the name
@@ -14061,7 +14097,14 @@ AFTER['dp-edit'] = function (sc) {
     if (!mv.n++) { mv.jx = x; mv.jy = y; } else { mv.jx *= 0.8; mv.jy *= 0.8; }
     dpMove(Q, mv.ox + x - mv.jx, mv.oy + y - mv.jy); K.ox = Q.ox; K.oy = Q.oy;
   });
-  function mu(ev) { if (!mv || ev.pointerId !== mv.id) return; mv = null; box.classList.remove('mv'); pg.classList.remove('dr'); text(); segs(); pg.classList.add('pp'); }
+  function mu(ev) {
+    var n = tapped(ev), m = mv;
+    if (!m) { jump(n); return; }
+    if (ev.pointerId !== m.id) return;
+    mv = null; box.classList.remove('mv'); pg.classList.remove('dr');
+    if (n && (n !== 4 || D.n !== 4)) { dpMove(Q, m.ox, m.oy); K.ox = m.kx; K.oy = m.ky; jump(n); return; }
+    text(); segs(); pg.classList.add('pp');
+  }
   box.addEventListener('pointerup', mu); box.addEventListener('pointercancel', mu);
   q('.de-sc').addEventListener('click', shut);
   /* 5 the shadow under the name: its colour is seen on four small DPs */
@@ -14072,18 +14115,18 @@ AFTER['dp-edit'] = function (sc) {
   ['ht', 'eb', 'dk'].forEach(function (k) { sl(k, function () { dpShade(Q, K); four(true); }); });
   D.col = function (i) { K.col = i; dpShade(Q, K); look(); four(true); };
   function foot() { q('.sm-dock .btn').textContent = D.n === 5 ? 'Use it' : D.n === 2 && !K.name ? 'Use it without a name' : 'Continue'; }
-  function prep(n) { if (n === 1 && CROP.redraw) CROP.redraw(); if (n === 2) name(); if (n === 3) wheel(); if (n === 4) text(); if (n === 5) { vals(['ht', 'eb', 'dk']); four(); } }
+  function prep(n) { if (n === 1) { take(); CROP.redraw(); } if (n === 2) name(); if (n === 3) wheel(); if (n === 4) text(); if (n === 5) { vals(['ht', 'eb', 'dk']); four(); } }
   function step(n, ready) {
     var st = pg.querySelectorAll('.de-st'), i, s, t = q('.sub-title');
     if (!ready) swEnd();
     shut(); nm.blur(); cancelAnimationFrame(raf); raf = 0; dr = null;
     if (!ready) prep(n);
     if (t.textContent !== DE_T[n]) { t.textContent = DE_T[n]; t.classList.remove('de-tt'); t.offsetWidth; t.classList.add('de-tt'); }
-    D.n = n; pg.setAttribute('data-n', n); foot();
+    D.n = n; D.was = 0; pg.setAttribute('data-n', n); foot();
     for (i = 0; i < st.length; i++) { s = +st[i].getAttribute('data-s'); st[i].classList.toggle('on', s === n); st[i].classList.toggle('l', s < n); }
   }
-  D.back = function () { if (pg.classList.contains('pp')) { shut(); return true; } if (D.n > D.first) { lock(180); step(D.n - 1); return true; } return false; };
-  function cutNow() { var d = photoCut(CROP.im, CROP.cx, CROP.cy, Math.min(CROP.w, CROP.h) / CROP.z); if (d) D.cut = d; else toast('Could not use this picture.'); return !!d; }
+  D.back = function () { if (pg.classList.contains('pp')) { shut(); return true; } if (D.was || D.n !== D.first) { if (D.n === 1) cutNow(); lock(180); step(D.was || (D.n < D.first ? D.first : D.n - 1)); return true; } return false; };   // after a tap on a part: back where the student was
+  function cutNow() { var d, o = CROP.o; if (o && o[0] === CROP.cx && o[1] === CROP.cy && o[2] === CROP.z) return true; d = photoCut(CROP.im, CROP.cx, CROP.cy, Math.min(CROP.w, CROP.h) / CROP.z); if (d) D.cut = d; else toast('Could not use this picture.'); return !!d; }
   /* 3.304.0 (the owner, 24 Dec 2026) every step alike: a finger moved left or right goes to the next or the last one. The DP stands still; the
      settings follow the finger, the neighbour's beside them. What has a sideways move of its own keeps it: a slider, the font wheel, the photo on
      Move and zoom, the name on Text. At the ends (and with no name written) it only gives a little: a swipe never saves and never leaves */
@@ -14096,7 +14139,7 @@ AFTER['dp-edit'] = function (sc) {
     var n = D.n + dir, k = dir > 0 ? 'nx' : 'pv';
     if (sw[k] !== undefined) return sw[k];
     sw[k] = null;
-    if (n < D.first || n > 5 || (D.n === 2 && dir > 0 && !K.name) || (D.n === 1 && !cutNow())) return null;
+    if (n < (CROP ? 1 : D.first) || n > 5 || (D.n === 2 && dir > 0 && !K.name) || (D.n === 1 && !cutNow())) return null;
     prep(n); sw[k] = pg.querySelector('.de-st[data-s="' + n + '"]');
     if (!sw.calm) { swOn(sw[k]); swAt(sw[k], dir * sw.w); }
     return sw[k];
@@ -14148,13 +14191,22 @@ AFTER['dp-edit'] = function (sc) {
   };
   D.size = size;
   D.fresh = function () { if (D.n === 4) text(); };
-  if (CROP) cropMove(box, pg.querySelectorAll('.crop-img'), q('#crop-z'), function () { return D.n === 1 && !mv; });
+  function live() { cropMove(box, pg.querySelectorAll('.crop-img'), q('#crop-z'), function () { return D.n === 1 && !mv; }); }
+  function take() { var e = q('.de-dp>.prof-photo'); D.pic = true; if (e) e.parentNode.removeChild(e); }     // from here on the round shows the photo that is moved
+  /* opened from the DP name's row: the photo comes to Move and zoom behind the DP, unseen, so a tap on it finds it ready */
+  D.photo = function (C) {
+    var e = q('.de-dp>.prof-photo');
+    if (CROP || !e) return;
+    CROP = C; e.style.position = 'relative'; e.insertAdjacentHTML('beforebegin', deImg()); q('.de-st[data-s="1"]').innerHTML = deZoom();
+    q('.de-dp').insertAdjacentHTML('beforebegin', deWin()); box.insertAdjacentHTML('beforeend', deGrid(' de-gr')); live(); CROP.redraw(); CROP.o = [CROP.cx, CROP.cy, CROP.z];
+  };
+  if (CROP) live();
   size(); dpPut(Q, K); step(D.n);
   if (D.from) { sc.offsetWidth; dpFly(D.from, q('.de-dp')); D.from = null; }
 };
 /* the end: only now the picture, the name and its look are kept. All three private: this phone and the owner's own backup, as before */
 function dpUse() {
-  var D = DE, K = D.K, own = dpName({ name: user.name }), pic = D.first === 1;
+  var D = DE, K = D.K, own = dpName({ name: user.name }), pic = D.pic;
   if (pic) { PSRC.put(user.id, { src: CROP.src, w: CROP.w, h: CROP.h, ix: CROP.ix, iy: CROP.iy, z: CROP.z, out: D.cut }); user.photo = D.cut; }   // 3.295.5 for Edit picture: this phone only
   user.dpn = K.name === own ? '' : K.name; K.off = !K.name && own ? 1 : 0; user.dps = dpClean(K);
   touchPrefs(); save(); dpLeave(); toast(pic ? 'Picture saved.' : 'DP name saved.');
@@ -14473,7 +14525,7 @@ function confetti(cv, hue) {
    slide onto the head's arms (and are let go there), and the shaft slides out of the point as the point moves; the other way, the
    same backwards. Nothing else moves: no circle, no glide, no colour. Between two of the same state it simply stays while the page
    comes in under it: the next question's X, the summary's X, the next page's ← never flicker.
-   3.306.3 (the owner: the X and the arrow one line, one height, one place to the pixel, the change ultra smooth) the two are drawn of
+   3.307.1 (the owner: the X and the arrow one line, one height, one place to the pixel, the change ultra smooth) the two are drawn of
    the same strokes (LI_PATHS.close and .arrow), so no stroke changes its shape: each is drawn once and only slides. Only transform and
    opacity move, so the phone's compositor plays it by itself and a busy app cannot hold it up (until then every frame drew the strokes
    anew). 300 ms, and it is over with the page it belongs to; it was 420 on --ease-std (3.38.1). Its pace is that of a page out of its mark
@@ -14481,7 +14533,7 @@ function confetti(cv, hue) {
    the next is smaller (8.9 % of the way; 10.8 before). At its end the real mark, the same strokes on the same screen pixels, takes its
    place in the same frame: not one pixel changes. With Reduce animations: none, on the way into a question too (its own motion plays
    there: calmMotion). */
-var NAV_MS = 300, NAV_EASE = 'cubic-bezier(.35,.1,.55,1)';   // 3.306.3 (the owner, 24 Dec 2026: ultra smooth, and no more time than it needs)
+var NAV_MS = 300, NAV_EASE = 'cubic-bezier(.35,.1,.55,1)';   // 3.307.1 (the owner, 24 Dec 2026: ultra smooth, and no more time than it needs)
 var NAV_SEL = '.icon-btn[data-act=back], .icon-btn[data-act=quit], .tr-x, .sm-top .icon-btn[data-act=home]';
 /* the mark's strokes as they lie in the X, and how far each slides to its place in the arrow (24-unit drawing): the right half, a <, is
    the arrow's head; the two left half-strokes come to lie on its arms. The shaft, as it lies in the arrow: where it begins (the point),
@@ -15386,17 +15438,23 @@ function photoCrop(im, cover) {
 }
 /* the picture d opened on the crop page: at the middle and the whole short side, or where it was cut before (at, 3.295.5) */
 function photoOpen(d, at, cover) {
+  photoLoad(d, at, cover, function (C) {
+    CROP = C;
+    if (!cover) { if (DE && top() && top().s === 'dp-edit') { DE.n = DE.first = 1; DE.pic = true; repaint(); } else dpOpen(1); return; }   // 3.303.0 the profile picture: the DP editor
+    if (top() && top().s === 'photo-crop') repaint(); else go('photo-crop');
+  });
+}
+function photoLoad(d, at, cover, then) {
   var im = new Image();
   im.onerror = function () { toast('Could not read this picture.'); };
   im.onload = function () {
-    var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+    var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, C;
     if (!w || !h) { toast('Could not read this picture.'); return; }
-    CROP = { src: d, im: im, w: w, h: h, cx: w / 2, cy: h / 2, ix: w / 2, iy: h / 2, z: 1, cover: !!cover, a: cover ? elPhone.clientWidth / elPhone.clientHeight : 1 };   // the middle, the whole short side: as before
+    C = { src: d, im: im, w: w, h: h, cx: w / 2, cy: h / 2, ix: w / 2, iy: h / 2, z: 1, cover: !!cover, a: cover ? elPhone.clientWidth / elPhone.clientHeight : 1 };   // the middle, the whole short side: as before
     if (at && at.w === w && at.h === h && at.z >= 1 && at.z <= CROP_ZMAX && isFinite(at.ix) && isFinite(at.iy)) {
-      CROP.z = at.z; CROP.ix = CROP.cx = at.ix; CROP.iy = CROP.cy = at.iy;
+      C.z = at.z; C.ix = C.cx = at.ix; C.iy = C.cy = at.iy;
     }
-    if (!cover) { if (DE && top() && top().s === 'dp-edit') { DE.n = DE.first = 1; repaint(); } else dpOpen(1); return; }   // 3.303.0 the profile picture: the DP editor
-    if (top() && top().s === 'photo-crop') repaint(); else go('photo-crop');
+    then(C);
   };
   im.src = d;
 }
@@ -15505,13 +15563,16 @@ ACTIONS['photo-edit'] = function () {
   var u = user, ph = u && u.photo;
   if (!ph || photoEditing) return;
   photoEditing = true;
-  PSRC.get(u.id, function (o) {
+  photoSrc(u, function (d, at) {
     photoEditing = false;
     if (user !== u || u.photo !== ph || !top() || top().s !== 'profile-edit') return;   // meanwhile changed or left
-    if (o && o.out === ph && typeof o.src === 'string' && /^data:image\/jpeg;base64,/.test(o.src)) photoOpen(o.src, o);
-    else photoOpen(ph, null);
+    photoOpen(d, at);
   });
 };
+function photoSrc(u, then) {                       // the picture it was cut from, and where; or the picture itself
+  var ph = u.photo;
+  PSRC.get(u.id, function (o) { if (o && o.out === ph && typeof o.src === 'string' && /^data:image\/jpeg;base64,/.test(o.src)) then(o.src, o); else then(ph, null); });
+}
 /* the square of the picture with its middle at (cx, cy) and the given side, PHOTO_PX wide, as a JPEG small enough to keep */
 function photoCut(im, cx, cy, sd) {
   var c, x, q = 0.85, d;
@@ -15599,7 +15660,11 @@ ACTIONS['name-save'] = function () {
   if (name.length < 2) return modalErr('Enter at least 2 characters.');
   user.name = name.slice(0, 40); touchPrefs(); save(); repaint(); toast('Name updated.');
 };
-ACTIONS['dpn-edit'] = function () { CROP = null; dpOpen(2); };   // 3.303.0 the DP editor from its second step
+ACTIONS['dpn-edit'] = function () {                 // 3.303.0 the DP editor from its second step
+  var u = user, D;
+  CROP = null; dpOpen(2); D = DE;
+  if (u.photo) photoSrc(u, function (d, at) { if (DE === D) photoLoad(d, at, false, function (C) { if (DE === D && user === u && D.photo) D.photo(C); }); });
+};
 ACTIONS['pass-edit'] = function () {
   if (user.guest || !db.auth) return;
   showModal('<div class="m-title">Change password</div>' + passField('m-old', 'Current password', 'current-password', false) + passField('m-new', 'New password', 'new-password', false) +
