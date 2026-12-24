@@ -70,7 +70,7 @@
   --fs-end:56px;--orb-a:#FFFFFF;--orb-b:#F4F4F4;--orb-c:#E6E6E6;--fs-doc:36px;--fs-cap:12px;--fs-xs:13px;--fs-sm:14px;--fs-md:15px;--fs-lg:17px;--fs-xl:20px;--fs-2xl:24px;--fs-3xl:28px;--fs-in:16px;   /* --fs-in: what is typed */
   /* 3.33.1 THE WORDS ON AN ACTION BUTTON (the owner; DESIGN.md §0, FINAL register): one weight lighter than they were (they drew
      in the 800 face) and a little space between the letters, so a word on a button is read at a glance. Every action button. */
-  --fw-btn:600;--ls-btn:.01em;--btn-ink:88%;   /* 3.310.0 (the owner's pick no. 4, 24 Dec 2026, beside Brilliant's Keep learning) a button's words 600 and .01em; were 700 and .03em */   /* 3.33.3 the owner's pick: a flat button's words at 88 % of their colour; 3.310.0 whole on a button that stands on an edge (§0 3) */
+  --fw-btn:600;--ls-btn:.01em;--btn-ink:88%;   /* 3.313.0 (the owner's pick no. 4, 24 Dec 2026, beside Brilliant's Keep learning) a button's words 600 and .01em; were 700 and .03em */   /* 3.33.3 the owner's pick: a flat button's words at 88 % of their colour; 3.313.0 whole on a button that stands on an edge (§0 3) */
   /* 3.44.0 TYPE v2 (the owner chose T3, 20 Nov 2026; DESIGN.md §3): one letter-spacing for each size, the smaller the text the
      more room between its letters (measured against Brilliant's text and Material's type scale). Every rule that sets a size
      sets its spacing with it; not the words on buttons (--ls-btn, FINAL 1) and not the practice pages. CAPS labels: --ls-cap. */
@@ -125,12 +125,12 @@
   --flame:var(--gold);--flame-soft:var(--gold-soft);--flame-ink:var(--gold);--warn:var(--ink2);
   --good:#2FD39A;--good-soft:#16302A;--good-ink:#2FD39A;--good-lip:#1F8C66;
   --knob:#FFFFFF;--knob-shadow:0 2px 4px rgba(0,0,0,.3);--on-toast:#FFFFFF;--toast-line:rgba(255,255,255,.12);--toast-star:#FFD84D;   /* 3.23.1 a switch's knob and a message look the same in both looks */
-  --neutral:#E5E5E5;--on-neutral:#000000;--neutral-lip:#B3B3B3;   /* 3.310.0 (the owner's pick no. 4) as Brilliant's Keep learning, measured: a flat face, black words, an edge one soft step darker (1.7 : 1; it was 2.6 : 1) */   /* 3.22.0 the button after a wrong answer and on a reward: light grey on dark, near-black on light (they were written into the rules) */
+  --neutral:#E5E5E5;--on-neutral:#000000;--neutral-lip:#B3B3B3;   /* 3.313.0 (the owner's pick no. 4) as Brilliant's Keep learning, measured: a flat face, black words, an edge one soft step darker (1.7 : 1; it was 2.6 : 1) */   /* 3.22.0 the button after a wrong answer and on a reward: light grey on dark, near-black on light (they were written into the rules) */
   --haze:rgba(0,0,0,0);--haze-2:rgba(0,0,0,0);--hero-1:var(--surface);--hero-2:var(--surface);--hero-3:var(--surface);
   --chart:#303030;--track:rgba(255,255,255,.10);--glow:rgba(255,255,255,.06);
   --t-violet:#303030;--t-blue:#303030;--t-teal:#303030;--t-green:#303030;--t-pink:#303030;--t-yellow:#303030;--t-orange:#303030;   /* every icon sits on one neutral plate */
   --shadow-1:none;--shadow-2:none;   /* a card is lifted by its lighter grey: a shadow only darkens the page round it */
-  --shadow-cta:0 4px 0 #CC6A0C;     /* 3.310.0 the light look's edge, 1.6 : 1 (was #A3520A, 2.4 : 1): every edge one soft step under its face */   /* the button stands on its own darker edge, like the drawings and the chapter panels; a press sinks it */
+  --shadow-cta:0 4px 0 #CC6A0C;     /* 3.313.0 the light look's edge, 1.6 : 1 (was #A3520A, 2.4 : 1): every edge one soft step under its face */   /* the button stands on its own darker edge, like the drawings and the chapter panels; a press sinks it */
   --shadow-nav:0 14px 34px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.3);
   --shadow-sheet:0 -10px 40px rgba(0,0,0,.5);
   --purple:var(--primary);--purple-dark:#CC6A0C;--brand:var(--primary);--brand-lip:transparent;--brand-ink:#141414;
@@ -1073,7 +1073,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pf-f1{-webkit-mask-image:linear-gradient(transparent,#000 25%);mask-image:linear-gradient(transparent,#000 25%)}
 .pf-f2{-webkit-mask-image:linear-gradient(transparent 18%,#000 48%);mask-image:linear-gradient(transparent 18%,#000 48%)}
 .pf-f3{-webkit-mask-image:linear-gradient(transparent 40%,#000 75%);mask-image:linear-gradient(transparent 40%,#000 75%)}
-.pf-still{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}.pf-still .pf-in{position:absolute;top:0;right:0;left:0;mix-blend-mode:plus-lighter}.pf-paper.st{isolation:isolate}   /* 3.311.0 the fogs' three steps, drawn once, while the sheet rests (still()) */
+.pf-still{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}.pf-still .pf-in{position:absolute;top:0;right:0;left:0;mix-blend-mode:plus-lighter}.pf-paper.st{isolation:isolate}   /* 3.313.0 the fogs' three steps, drawn once, while the sheet rests (still()) */
 .pf-shut{position:absolute;top:calc(var(--dp) / -2);right:0;bottom:0;left:0;width:100%;display:none;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.pf.open .pf-shut{display:block}
 .pf .icon-btn.prof-gear,.pf-me{position:absolute;top:0;right:0;background:var(--surface);--mi-in:var(--surface)}
 .pf-me,.mk-fc.wide{display:flex;align-items:center;padding:0 16px 0 12px;font-size:var(--fs-sm);font-weight:600;letter-spacing:var(--ls-sm);white-space:nowrap}.pf-me .mi,.mk-fc.wide .mi{margin-right:8px}.pf-me{min-height:var(--tap);border:0;border-radius:var(--r-pill);color:var(--ink);visibility:hidden;opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1834,13 +1834,13 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .opts .opt-btn,.gm .gm-field,.gm .gm-card,.gm .gm-tile,.gm .gm-key,.gm .gm-slot{border-radius:var(--r-sm)}
 .qz .opts:not(.grid) .opt-btn{min-height:52px}
 /* 3.172.0 (the owner, 9 Dec 2026, Brilliant's Continue beside ours): the words on every quiz button with a lip (Continue, Check, See results, Back, Submit) are 16 px (were 17; the .03em spacing is FINAL and stays), with a soft shadow under them so they stand off the colour */
-.qz .qr-go,.qz .btn-check,.qz .btn-neutral{font-size:var(--fs-in)}   /* 3.310.0 (the owner, 24 Dec 2026) no shadow under the words of any button */
+.qz .qr-go,.qz .btn-check,.qz .btn-neutral{font-size:var(--fs-in)}   /* 3.313.0 (the owner, 24 Dec 2026) no shadow under the words of any button */
 .qz .qr-go.qr-try{text-shadow:none}
-/* 3.173.0 (the owner, 9 Dec 2026): every button in the app reads as the quiz's Continue (3.172.0, FINAL): 16 px words. Its light from above and its word shadow are gone since 3.310.0 (below) */
-.btn,.au-go,.sign-out{font-size:var(--fs-in)}   /* 3.310.0 (the owner, 24 Dec 2026) the one place that says how large a button's word is: 16 px on every button, whatever the word's length; one that does not fit takes a second line and the button grows (DESIGN.md §5). Sign out was 17, Open WhatsApp 13 */
+/* 3.173.0 (the owner, 9 Dec 2026): every button in the app reads as the quiz's Continue (3.172.0, FINAL): 16 px words. Its light from above and its word shadow are gone since 3.313.0 (below) */
+.btn,.au-go,.sign-out{font-size:var(--fs-in)}   /* 3.313.0 (the owner, 24 Dec 2026) the one place that says how large a button's word is: 16 px on every button, whatever the word's length; one that does not fit takes a second line and the button grows (DESIGN.md §5). Sign out was 17, Open WhatsApp 13 */
 .btn.btn,.au-go.au-go{text-shadow:none}
-.btn-primary,.btn-neutral,.qr-go.ok,.qr-go.plain,.tr-check,.au-go,.sh-b.on,.trm-skip{--btn-ink:100%}   /* 3.310.0 (the owner's pick no. 4) every button on an edge: one flat colour, its word whole, black on a light face, white on a dark or a green one; the light from above (3.173.0) is gone. Training's Skip has its own 75 % (it was dimmed twice, to 66 %) */
-.btn.btn.qr-go.ok{text-shadow:var(--word-halo)}   /* 3.310.0 (the owner) only here: white on our bright green is 1.6 : 1, so a little shade, as Brilliant's on its green and blue (fitted to the owner's zoom: even on all sides, nothing falls down) */
+.btn-primary,.btn-neutral,.qr-go.ok,.qr-go.plain,.tr-check,.au-go,.sh-b.on,.trm-skip{--btn-ink:100%}   /* 3.313.0 (the owner's pick no. 4) every button on an edge: one flat colour, its word whole, black on a light face, white on a dark or a green one; the light from above (3.173.0) is gone. Training's Skip has its own 75 % (it was dimmed twice, to 66 %) */
+.btn.btn.qr-go.ok{text-shadow:var(--word-halo)}   /* 3.313.0 (the owner) only here: white on our bright green is 1.6 : 1, so a little shade, as Brilliant's on its green and blue (fitted to the owner's zoom: even on all sides, nothing falls down) */
 .qz .q-dock .q-ghost .btn.btn.btn,.btn.btn.btn.btn[disabled]{background-image:none;text-shadow:none}   /* 3.283.1 (the owner, 18 Dec 2026) the light from above only on a button that can be pressed: a grey (silent) Check, waiting or stepped back, is flat; 3.284.1 (the owner) its word has no shadow either
 .qz .btn-check[disabled],.btn.btn.btn[disabled],.btn.btn.btn[aria-disabled="true"],.au-go.au-go:not(.on){text-shadow:none;background-image:none}
 /* 3.174.0 (the owner, 9 Dec 2026, Brilliant's panels beside ours, measured): depth by shades of one colour. In the dark the page stays #141414 while the panels, the subjects' bar and the bottom bar stand a step lighter (#1C1C1C) with #333 edges; a done or chosen panel, the chosen subject and the head's glow share the colour's deepest shade (#2A1A02); in the light a clear tint (#FEF6EB); Skip keeps its plain white (no light from above) */
@@ -2297,7 +2297,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .qz .qr-why.tr-replay,.qz .qr-why.tr-replay:focus,.qz .qr-why.tr-replay:focus-visible{outline:none}   /* 3.257.0 (the owner) no ring round it after a tap */   /* 3.254.0 (the owner, 14 Dec 2026) tapped, the button plays its roll once, then the panel goes */
 .qz .q-result.tr-away{transform:translateY(var(--away,100vh));transition:transform var(--t-away) var(--ease-std)}
 .tr-ghost{position:absolute !important;margin:0 !important;pointer-events:none;z-index:4;will-change:opacity;transition:opacity var(--t-xfade) var(--ease-std)}.tr-ghost,.tr-ghost *{animation:none !important}   /* 3.256.0 the solved figure, fading out over the fresh one */
-.gm-fit.over,.gm-vn.over,.tr-stage.tr-lay{will-change:opacity}.q-result.tr-lay{will-change:transform}   /* 3.311.0 while the replay is offered, the solved figure and its panel lie on layers of their own: at the tap not one pixel of them is drawn anew */
+.gm-fit.over,.gm-vn.over,.tr-stage.tr-lay{will-change:opacity}.q-result.tr-lay{will-change:transform}   /* 3.313.0 while the replay is offered, the solved figure and its panel lie on layers of their own: at the tap not one pixel of them is drawn anew */
 .tr-xin{will-change:opacity;pointer-events:none;transition:opacity var(--t-xfade) var(--ease-std)}   /* 3.254.0 while the answer is shown again, the panel is away, out of the figure's way */
 .qz .q-result.tr-back{animation:qr-in var(--t-sheet) var(--ease-sheet) backwards}   /* and it comes back when the answer is in */
 .calm .qz .q-result.tr-back{animation:none}.calm .qz .q-result.tr-away{transition:none}
@@ -6442,7 +6442,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.311.0',
+  VERSION: '3.313.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -8472,7 +8472,7 @@ function pageOut() {
    Edit profile first: its words slide left with the patch's end and are gone just before the hexagon, which rolls as they come: as if they
    went into it. e is how far they are in, q how far the page is open: 0 the patch, 1 the page */
 var MARK = { settings: '.prof-gear', 'profile-edit': '.pf-me' }, MARK_IN = 300, MARK_OUT = 260, ME_IN = 220, ME_GO = 150, ME_TURN = -180, markFrom = null, markNow = null, markOpen = '';
-/* 3.311.0 (the owner, 24 Dec 2026: "as soon as I tap Edit profile, its animation, with 0 % lag") IT SETS OUT AT ONCE. How it looks and how long it takes is as before;
+/* 3.313.0 (the owner, 24 Dec 2026: "as soon as I tap Edit profile, its animation, with 0 % lag") IT SETS OUT AT ONCE. How it looks and how long it takes is as before;
    only the wait is gone. Until now the finger lifted, the whole new page was built, and then came the first picture. Now its pieces are made ready while the finger is
    still down (markReady), at the tap they only start (markGo), and the page is built while the phone's compositor already moves them (markDue): the page opening shows
    its words only a third of the way on, and going back the veil covers the page beneath just as long.
@@ -8639,7 +8639,7 @@ function markAt() { var m = markNow; return m && !m.out ? m.at(m.all[0].currentT
 /* CHANGE #5: one screen in the DOM at a time. The old screen is replaced in the same
    tick, so screens can never stack up, however fast the user taps. */
 function paint(quiet) {
-  if (markWait) { if (quiet) markDue(); else { markDrop(markWait.g); clearTimeout(markWait.t); markWait = null; } }   // 3.311.0 (something else is drawn while a page is on its way)
+  if (markWait) { if (quiet) markDue(); else { markDrop(markWait.g); clearTimeout(markWait.t); markWait = null; } }   // 3.313.0 (something else is drawn while a page is on its way)
   markUnset();
   var nav = quiet ? null : navCapture();            // 3.36.0 the mark at the top left, carried over to the next screen (§12.18)
   navStop();                                        // 3.35.0 (a morph still going ends with any new drawing)
@@ -8892,7 +8892,7 @@ function toLogin(p) { stack = [{ s: 'hi' }, { s: 'login', p: p || {} }]; paint()
    Returns false when there is nowhere left to go. */
 function appBack() {
   if (busyOn) return true;                          // a network step is finishing: stay put
-  markDue();                                        // 3.311.0 (a page just on its way: it is there first, then it goes back)
+  markDue();                                        // 3.313.0 (a page just on its way: it is there first, then it goes back)
   if (celeEl) { closeCelebration(); afterCele(); return true; }
   if (modalOpen) { hideModal(); return true; }
   var e = top();
@@ -8905,7 +8905,7 @@ function appBack() {
   }
   if (e.s === 'dp-edit') { if (!DE || !DE.back || !DE.back()) dpLeave(); return true; }   // 3.303.0 a step back; from the first, out, nothing kept
   if (e.s === 'profile' && PF && PF.shut()) return true;   // 3.299.0 the open cover shuts first
-  if (markBack()) return true;                      // 3.311.0 into the hexagon it came out of
+  if (markBack()) return true;                      // 3.313.0 into the hexagon it came out of
   if (stack.length > 1) { stack.pop(); paint(); return true; }
   if (e.s === 'course' && e.p && e.p.must && user && user.guest) { reset('hi'); return true; }   // 3.297.0 the exam question leads back to Welcome
   if (TABS[e.s] && e.s !== 'home') { reset('home'); return true; }
@@ -10285,7 +10285,7 @@ function lnCard(k, go, act) {
   var it = S.items[k];
   return '<div class="page bg-practice practice qz ln"><div class="q-header"><button class="icon-btn" data-act="quit" aria-label="Quit session">' + li('close') + '</button>' + qDots(false, k) + '<span class="q-hd-sp" aria-hidden="true"></span></div>' +
     '<div class="q-body"><div class="ln-fig" aria-hidden="true">' + it.card.fig + '</div><div class="q-text ln-t" lang="hi" role="heading" aria-level="2">' + esc(it.card.t) + '</div><div class="q-text ln-b" lang="hi">' + it.card.b + '</div></div>' +
-    '<div class="q-dock"><button type="button" class="btn btn-neutral ln-go" data-act="' + act + '">' + go + '</button></div></div>';   // 3.310.0 (the owner) every Continue alike; it was orange
+    '<div class="q-dock"><button type="button" class="btn btn-neutral ln-go" data-act="' + act + '">' + go + '</button></div></div>';   // 3.313.0 (the owner) every Continue alike; it was orange
 }
 /* the open step's name for "Back to …": a card is not a question, and only the questions are counted (3.213.0) */
 function qBackTo() {
@@ -10451,7 +10451,7 @@ function trMount(root, ch, p) {
     if (demo) return;
     demo = true; w.firstChild.classList.remove('fresh'); w.firstChild.classList.remove('tr-back');   // 3.255.0 its coming-back animation would play again when the panel is put back during the replay
     var g = ++gen;
-    /* 3.311.0 the figure at its start; the level's own bar (Skip, Check) it draws too is not needed. The panel is not touched: its button still rolls */
+    /* 3.313.0 the figure at its start; the level's own bar (Skip, Check) it draws too is not needed. The panel is not touched: its button still rolls */
     trReplay(rb, w.firstChild, function () { return $stage; }, function () {
       var i;
       $stage.innerHTML = ''; demoFn = null; level(LV[cur]);
@@ -10468,7 +10468,7 @@ function trMount(root, ch, p) {
     var hero = h('div', 'tr-end'), m = h('div', 'tr-medal', li('check', 48)), k;
     if (!calm) for (k = 0; k < 12; k++) { var sp = h('i', 'tr-spark'); sp.style.cssText = '--a:' + (k * 30) + 'deg;--sc:' + TR_COL[k % 4]; m.appendChild(sp); }
     hero.appendChild(m); $stage.appendChild(hero);
-    $dock.appendChild(button('btn-neutral', 'Continue', function () { appBack(); }));   // 3.310.0 (the owner) every Continue alike; it was orange
+    $dock.appendChild(button('btn-neutral', 'Continue', function () { appBack(); }));   // 3.313.0 (the owner) every Continue alike; it was orange
     sense('milestone');
   }
   /* a figure drawn as the exam draws it: thin lines between the cells, the outline heavier */
@@ -10853,7 +10853,7 @@ function trAway(r, at) {                                           // at: in how
   r.style.transitionDelay = at ? at + 'ms' : '';
   r.classList.add('tr-away');
 }
-/* 3.311.0 (the owner, 24 Dec 2026: "its patch grew once, the arrow went once round, and then the solution came; now the solution comes at once.
+/* 3.313.0 (the owner, 24 Dec 2026: "its patch grew once, the arrow went once round, and then the solution came; now the solution comes at once.
    Bring it back, smoother, with 0 % lag") THE REPLAY'S TAP, one and the same in every Training. Since 3.287.0 the panel had gone down in the
    very moment the roll began, so the roll played where no one could see it.
    1. The patch grows under the finger, at the touch, as the You tab's hexagons do. At the tap its arrow goes once round and the patch settles
@@ -10968,7 +10968,7 @@ function trQzReplay(it, sel, start, steps) {
     t.innerHTML = start(); el.parentNode.replaceChild(t.firstChild, el);
   }, function () { return !!S && !S.done && S.items[S.i] === it && it.demo && typeof S.peek !== 'number' && top().s === 'practice' && !elScreens.querySelector('.qn-out'); }, steps, function () { trLeft(it); });
 }
-function trLeft(it) { if (it.demo) { it.demo = false; gSolve(it); } }   // 3.311.0 the student went on in the middle of a replay: looked at again, the level is solved, as it was
+function trLeft(it) { if (it.demo) { it.demo = false; gSolve(it); } }   // 3.313.0 the student went on in the middle of a replay: looked at again, the level is solved, as it was
 /* 3.267.0 THE VENN TRAINING (the owner, 17 Dec 2026): three circles of red, green and blue light on a black card, each of its
    seven parts dim until tapped, then lit in its own colour (the parts where circles meet mix as light: yellow, cyan, magenta,
    white). The student taps every part the question asks for, then Check. The parts are numbered as [[venn3]]'s numbers: 0 A only,
@@ -12685,7 +12685,7 @@ function swDown(ev) {
   var t = ev.target, pg = elScreens && elScreens.querySelector('.page.qz');
   if (!pg || !S || S.done || dScrub || (ev.pointerType === 'mouse' && ev.button !== 0) || !t || !t.closest || !pg.contains(t)) return;
   if (t.closest('.q-header, .p-dots, .q-dots, .q-dock, input, textarea') || pg.classList.contains('why')) return;   // 3.105.0 (the owner) a game too: sideways is the question's, up and down a card's
-  if (pg.querySelector('.tr-ghost')) return;         // 3.311.0 not while a replay's roll and fade play (under a second)
+  if (pg.querySelector('.tr-ghost')) return;         // 3.313.0 not while a replay's roll and fade play (under a second)
   if (t.closest('.gm-pad')) return;                  // 3.264.9 the keypad is only typed on: two thumbs at once are two keys, never a swipe
   if (t.closest('.gm-fit .gf-pc')) return;           // 3.260.0 (the owner) only a piece is dragged; off the pieces a swipe turns the level, as everywhere. 3.211.0 a Training figure: its pieces are dragged every way, so no swipe there
   sw = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: Date.now(), dx: 0, on: false, parts: null };
@@ -13222,7 +13222,7 @@ SCREENS.summary = function () {
     html += '<div class="end-mid"><div class="next-card">' + (nx.ch && chHasArt(nx.ch) ? chTile(nx.ch, 40) : '') +
       '<div class="grow"><div class="next-t"' + (nx.ch ? ' lang="hi"' : '') + '>' + esc(nx.ch ? (chapterOf(nx).hi || chapterOf(nx).name) : nx.name) + (nx.mark ? '<span class="mk">M' + nx.mark + '</span>' : '') + '</div></div></div></div>' +
       '<div class="sm-dock end-two">' + (same ? '' : '<button type="button" class="btn btn-line" data-act="again">Practice this again</button>') +
-      (same ? '<button type="button" class="btn btn-neutral" data-act="again">Next set</button>'   /* 3.310.0 (the owner) as the Continue before it, not orange */
+      (same ? '<button type="button" class="btn btn-neutral" data-act="again">Next set</button>'   /* 3.313.0 (the owner) as the Continue before it, not orange */
           : '<button type="button" class="btn btn-neutral" data-act="start" data-topic="' + nx.id + '">Start</button>') + '</div></div>';
     return html;
   }
@@ -13807,7 +13807,7 @@ AFTER.profile = function (sc) {
       gr = requestAnimationFrame(f);
     })(g, 0);
   }
-  /* 3.311.0 (the owner, 24 Dec 2026: Edit profile with "0 % lag") WHILE THE SHEET RESTS, ITS BLUR IS DRAWN ONCE. The three fogs blur what lies under them anew in every
+  /* 3.313.0 (the owner, 24 Dec 2026: Edit profile with "0 % lag") WHILE THE SHEET RESTS, ITS BLUR IS DRAWN ONCE. The three fogs blur what lies under them anew in every
      picture the phone shows: as Edit profile opened over the sheet, that was nine tenths of what each picture cost, and pictures were missed. Where a tap has taken the
      sheet, the same three steps now lie ready drawn: its rows once sharp and three times blurred, each as much as the fogs together blur it (a blur over a blur: their
      squares add up), each with the share the fogs' masks leave it at that height, added up. It looks the same; with the sheet's first move the fogs are back */
@@ -13881,7 +13881,7 @@ AFTER.profile = function (sc) {
     if ((d && !ev.isPrimary) || (ev.pointerType === 'mouse' && ev.button !== 0) || topb.contains(ev.target)) return;
     if (ent.pf && ent.pf.at === 2) return;                         // 3.302.0 (the owner) on the whole cover no pull brings the sheet back: only Back does
     d = { id: ev.pointerId, x: zP(ev.clientX), y: zP(ev.clientY), y0: 0, u0: 0, on: false, h: [] };
-    if (sl) { still(false); draw(); }                              // 3.311.0 the finger is on the sheet: its fogs are back before it moves
+    if (sl) { still(false); draw(); }                              // 3.313.0 the finger is on the sheet: its fogs are back before it moves
   });
   pg.addEventListener('pointermove', function (ev) {
     var dy, t, cy, v;
@@ -17103,7 +17103,7 @@ function boot() {
   elPhone.addEventListener('pointerdown', dDown);                    // 3.52.0 the dots follow a finger slid along them
   elPhone.addEventListener('pointerdown', swDown);
   elPhone.addEventListener('pointerdown', pressDown, true);
-  elPhone.addEventListener('pointerdown', rpDown, true); elPhone.addEventListener('pointerdown', markDown, true); window.addEventListener('pointerup', markUp, true); window.addEventListener('pointercancel', markUp, true);             // 3.311.0 the replay's patch grows under the finger
+  elPhone.addEventListener('pointerdown', rpDown, true); elPhone.addEventListener('pointerdown', markDown, true); window.addEventListener('pointerup', markUp, true); window.addEventListener('pointercancel', markUp, true);             // 3.313.0 the replay's patch grows under the finger
   elPhone.addEventListener('click', pressClick, true);
   window.addEventListener('pointerup', padUp, true); window.addEventListener('pointercancel', padUp, true);         // 3.251.0 a button fully down before its work
   elPhone.addEventListener('pointercancel', pressOff, true); elPhone.addEventListener('pointerup', pressOff, true);

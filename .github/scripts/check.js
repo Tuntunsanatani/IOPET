@@ -21,7 +21,7 @@ if (!scripts.length) bad('no <script> in index.html');
 scripts.forEach((src, i) => { try { acorn.parse(src, { ecmaVersion: 5 }); ok('index.html script ' + (i + 1) + ' is ES5'); } catch (e) { bad('index.html script ' + (i + 1) + ' is not ES5: ' + e.message); } });
 try { acorn.parse(sw, { ecmaVersion: 5 }); ok('sw.js is ES5'); } catch (e) { bad('sw.js is not ES5: ' + e.message); }
 
-// 3.310.0 (the owner) a finished set's Next set and Start look as the Continue before them, in every course
+// 3.313.0 (the owner) a finished set's Next set and Start look as the Continue before them, in every course
 if (html.includes('class="btn btn-neutral" data-act="again">Next set<') && html.includes(`class="btn btn-neutral" data-act="start" data-topic="' + nx.id + '">Start<`)) ok("a finished set's Next set and Start look as Continue"); else bad("a finished set's Next set or Start does not look as Continue (.btn-neutral)");
 
 // 2. versions and cached files
@@ -85,7 +85,7 @@ try {
     return (r - l) / w;
   };
   const FINAL = [
-    { what: 'action buttons: the words 600, .01em between the letters, 16 px whatever the word\'s length (3.310.0, the owner\'s pick no. 4 beside Brilliant\'s Keep learning; 700 and .03em from 3.295.7)', since: '3.33.1, 3.295.7, 3.310.0', status: 'FINAL, the owner, 18 Nov 2026; weight, spacing and the one size changed at the owner\'s request, 24 Dec 2026',
+    { what: 'action buttons: the words 600, .01em between the letters, 16 px whatever the word\'s length (3.313.0, the owner\'s pick no. 4 beside Brilliant\'s Keep learning; 700 and .03em from 3.295.7)', since: '3.33.1, 3.295.7, 3.313.0', status: 'FINAL, the owner, 18 Nov 2026; weight, spacing and the one size changed at the owner\'s request, 24 Dec 2026',
       test: () => {
         const e = [];
         if (!/(^|;)--fw-btn:600(;|$)/.test(root) || !/(^|;)--ls-btn:\.01em(;|$)/.test(root)) e.push(':root must hold --fw-btn:600 and --ls-btn:.01em');
@@ -115,7 +115,7 @@ try {
         }
         return e;
       } },
-    { what: 'action buttons: a flat one\'s words at 88 % of their colour (--btn-ink), Skip apart; whole on a button that stands on an edge, black on a light face, white on a dark or a green one', since: '3.33.3, 3.310.0', status: 'FINAL, the owner, 18 Nov 2026; whole on an edge at the owner\'s request (his pick no. 4), 24 Dec 2026',
+    { what: 'action buttons: a flat one\'s words at 88 % of their colour (--btn-ink), Skip apart; whole on a button that stands on an edge, black on a light face, white on a dark or a green one', since: '3.33.3, 3.313.0', status: 'FINAL, the owner, 18 Nov 2026; whole on an edge at the owner\'s request (his pick no. 4), 24 Dec 2026',
       test: () => {
         const e = [], SEL = '.btn:not([disabled]):not(.q-skip),.au-go:not(.off),.sign-out';
         if (!/(^|;)--btn-ink:88%(;|$)/.test(root)) e.push(':root must hold --btn-ink:88%');
@@ -448,7 +448,7 @@ try {
         if (!html.includes('.qz .q-result.try{padding-top:8px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.qz .q-dock .q-result.try .qr-go.qr-try{margin-top:4px !important;min-height:40px}')) e.push('the Try again sheet must keep 8 px above, 4 px gap, 40 px Try again, 12 px below');
         return e;
       } },
-    { what: 'the words on a quiz button with a lip: 16 px, no shadow since 3.310.0 but a faint even shade round the white ones on the green, both the owner\'s request (row 25)', since: '3.172.0', status: 'FINAL (9 Dec 2026)',
+    { what: 'the words on a quiz button with a lip: 16 px, no shadow since 3.313.0 but a faint even shade round the white ones on the green, both the owner\'s request (row 25)', since: '3.172.0', status: 'FINAL (9 Dec 2026)',
       test: () => { const e = [];
         if (!html.includes('--word-shadow:0 1px 2px rgba(0,0,0,.2);')) e.push('--word-shadow must stay 0 1px 2px rgba(0,0,0,.2)');
         if (!html.includes('.qz .qr-go,.qz .btn-check,.qz .btn-neutral{font-size:var(--fs-in)}')) e.push('quiz button words must be 16 px');
@@ -456,7 +456,7 @@ try {
         if (!html.includes('.qz .qr-go.qr-try{text-shadow:none}')) e.push('Try again (not a button) has no shadow');
         return e;
       } },
-    { what: 'every button as the quiz\'s Continue: 16 px words with no shadow, the green one\'s faint shade apart, and a face of one flat colour (row 26; its light from above is gone since 3.310.0, the owner\'s pick no. 4)', since: '3.173.0, 3.310.0', status: 'FINAL (9 Dec 2026); flat at the owner\'s request, 24 Dec 2026',
+    { what: 'every button as the quiz\'s Continue: 16 px words with no shadow, the green one\'s faint shade apart, and a face of one flat colour (row 26; its light from above is gone since 3.313.0, the owner\'s pick no. 4)', since: '3.173.0, 3.313.0', status: 'FINAL (9 Dec 2026); flat at the owner\'s request, 24 Dec 2026',
       test: () => { const e = [];
         if (html.includes('--btn-light')) e.push('a button\'s face is one flat colour: --btn-light is gone');
         for (const r of rules) if (/\.btn|\.qr-go|\.au-go|\.sign-out|\.pack-hero-price|\.tr-check/.test(r.sel) && !/\.(icon|opt|seg)-btn/.test(r.sel) && /gradient\(/.test(r.body)) e.push('a button\'s face is one flat colour: ' + r.sel);
@@ -572,7 +572,7 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: 'Every Training teaches its answer step by step, with the result panel and the replay (row 30)', since: '3.243.0-3.244.0', status: 'FINAL, the owner, 14 Dec 2026; the replay\'s tap at once, its own roll, the answer right after it, at the owner\'s request 19 Dec 2026 (3.284.5); the tap 500 ms with the fade and the panel together, the answer 75 ms later, each piece chosen (pop 1.12, 120 ms), carried, set (90 ms), at the owner\'s request 20 Dec 2026 (3.287.0); its whole round seen before the panel and the answer, as in 3.284.5, at the owner\'s request 24 Dec 2026 (3.311.0; measured in the browser: "the replay is seen")',
+    ,{ what: 'Every Training teaches its answer step by step, with the result panel and the replay (row 30)', since: '3.243.0-3.244.0', status: 'FINAL, the owner, 14 Dec 2026; the replay\'s tap at once, its own roll, the answer right after it, at the owner\'s request 19 Dec 2026 (3.284.5); the tap 500 ms with the fade and the panel together, the answer 75 ms later, each piece chosen (pop 1.12, 120 ms), carried, set (90 ms), at the owner\'s request 20 Dec 2026 (3.287.0); its whole round seen before the panel and the answer, as in 3.284.5, at the owner\'s request 24 Dec 2026 (3.313.0; measured in the browser: "the replay is seen")',
       test: () => { const e = [];
         for (const line of ["rb.classList.add('rp-go');", "--t-rp-tap:500ms;", "var TR_RP_MS = 500, TR_FADE_MS = 500, TR_RP_GAP = 75, RP_K = 1.15, RP_UP = 0.22;", "way = 360 - a + (a > 90 ? 360 : 0);", "trAway(r, at);", "elPhone.addEventListener('pointerdown', rpDown, true);", ".trm-el.turn.ccw svg{animation-name:trm-turn-b}", ".qz .q-result.tr-away{transform:translateY(var(--away,100vh));transition:transform var(--t-away) var(--ease-std)}", "function trReplay(rb, r, fig, build, here, play, left) {", "function trCopy(el) {", "(it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '')", "r.classList.remove('tr-away'); r.classList.add('tr-back');", "'qr-why hint tr-replay'", 'data-act="tr-replay"', "ACTIONS['tr-replay'] = function () {", 'var FIT_SHOW = 640, FIT_GAP = 360;', "TURN = calm ? 0 : 520;",
                             'var PICK_POP = 1.12, PICK_POP_MS = 120, PICK_SET_MS = 90,', '.trm-el.turn.slow svg{animation-duration:var(--t-dot)}', "again ? 'Well done!' : 'Nice!'", "it.retry || S.trAll0 ? 'Well done!' : 'Nice!'", 't = setTimeout(take, 160);', 'function trTry(h) {', 'function trRpIcon() {', 'M6.79 16.37A6.8 6.8 0 1 0 8.81 6.00', 'M4.75 8.16L7.21 2.99L10.40 9.00Z', '--t-rp:1600ms;', '@keyframes tr-rp{0%{transform:none}18%,62%{transform:scale(1.15)}80%,100%{transform:none}}', '@keyframes tr-rp-q{0%,18%{transform:none}62%,100%{transform:rotate(-360deg)}}', '.busy .spin{width:26px', '.qz .qr-why.tr-replay,.qz .qr-why.tr-replay:focus,.qz .qr-why.tr-replay:focus-visible{outline:none}'])
@@ -703,7 +703,7 @@ function designDebt() {
 
 // 3. in a browser
 /* 3.306.1 the motion of the You tab's two hexagons, measured without a clock: right after the tap it is stopped, set to parts of its way (0 to 1), read, and let go from its start.
-   3.311.0 (the owner: "0 % lag") first: it has set out within the tap itself, and its page is not built in the tap (that was the wait) but just after the first picture; read when the page is there.
+   3.313.0 (the owner: "0 % lag") first: it has set out within the tap itself, and its page is not built in the tap (that was the wait) but just after the first picture; read when the page is there.
    win: the round window, all its pieces together; hex and turn: the hexagon's middle and how far it has rolled; tx: the words' start and end; edge: where they are cut off; bar: the bottom bar, which stays as it is under the veil (3.306.2) */
 const MARK_SEE = () => { window.__mkSee = async (at, was) => {
   const one = q => document.querySelector(q), bk = one('.mk-bk'); if (!bk) return null;
@@ -840,7 +840,7 @@ const server = http.createServer((req, res) => {
         };
         // 3.306.0 (the owner) the one exception: Settings opens out of its hexagon's patch, and Back closes it into the patch again
         // 3.306.1 (the owner: "ultra smooth") ... by transform and opacity alone, so the phone's compositor plays it by itself and nothing is drawn anew on the way
-        const mark = async (sel, to, out, press) => {   // press: by a real press, its pieces made ready while it is held (3.311.0); else a tap too short for that
+        const mark = async (sel, to, out, press) => {   // press: by a real press, its pieces made ready while it is held (3.313.0); else a tap too short for that
           await page.evaluate(MARK_SEE); const run = page.evaluate(async ([sel, out, press]) => { const p = document.querySelector('.phone').getBoundingClientRect(), home = () => { const e = document.querySelector('.prof-gear'), r = e.getBoundingClientRect(), i = parseFloat(getComputedStyle(e).paddingTop); return [r.left - p.left + i, r.top - p.top + i, r.width - 2 * i, r.height - 2 * i]; }, was = document.querySelector('#screens > .screen'), h0 = out ? null : home();
             const at = [0, .05, .1, .2, .3, .4, .5, .6, .7, .8, .9, .95, 1], got = press && new Promise(r => addEventListener('click', () => r(window.__mkSee(at, was)), { once: true })); let ready = null;
             if (press) addEventListener('pointerup', () => { ready = document.querySelectorAll('.mk-rd').length; }, { once: true, capture: true }); else document.querySelector(sel).click();
@@ -876,13 +876,13 @@ const server = http.createServer((req, res) => {
         if (g.sent) no('the cover is in the profile that is backed up: it must stay on this phone', g);
         const cov = async () => { await page.mouse.click(60, 60); await page.waitForTimeout(1100); return at(); };
         let s = await cov(); if (!near(s.y, s.half) || s.u !== 0) no('a tap on the cover did not open it part of the way, blurred toward the foot', s);
-        // 3.311.0 (the owner: Edit profile with "0 % lag") at rest the sheet's blur lies ready drawn (the live fogs are computed anew in every picture, which held Edit profile's motion up): three steps, lying on its rows, out of a screen reader's way. A finger on the sheet brings the fogs back, and it looks the same
+        // 3.313.0 (the owner: Edit profile with "0 % lag") at rest the sheet's blur lies ready drawn (the live fogs are computed anew in every picture, which held Edit profile's motion up): three steps, lying on its rows, out of a screen reader's way. A finger on the sheet brings the fogs back, and it looks the same
         const fogs = () => page.evaluate(() => { const b = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(); }, L = [...document.querySelectorAll('.pf-still[aria-hidden=true] .pf-in')], i = document.querySelector('.pf-in'); return [document.querySelectorAll('.pf-fog.on').length, L.length, L.every(e => b(e) === b(i)), document.querySelectorAll('.pf-still').length].join(); });
         await page.waitForFunction(() => { const t = document.querySelector('.toast'); return !t || (!t.classList.contains('show') && +getComputedStyle(t).opacity < .01); }, null, { timeout: 6000 });   // ("Cover saved." has gone)
         const f0 = await fogs(), p0 = (await page.screenshot()).toString('base64'); await page.mouse.move(195, 640); await page.mouse.down(); await page.waitForTimeout(200); const f1 = await fogs(), p1 = (await page.screenshot()).toString('base64'); await page.mouse.up(); await page.waitForTimeout(1100);
-        if (f0 !== '0,3,true,1' || f1 !== '3,0,true,0') no("3.311.0 the resting sheet's blur is not drawn once, or the finger does not bring the live one back", [f0, f1]);
+        if (f0 !== '0,3,true,1' || f1 !== '3,0,true,0') no("3.313.0 the resting sheet's blur is not drawn once, or the finger does not bring the live one back", [f0, f1]);
         const df = await page.evaluate(async L => { const D = []; for (const u of L) { const i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); D.push(x.getImageData(0, 0, i.width, i.height).data); } let most = 0, n = 0; D[0].forEach((v, i) => { const d = Math.abs(v - D[1][i]); if (d > most) most = d; if (d > 6) n++; }); return { most: most, over6: n, of: D[0].length }; }, [p0, p1]);
-        if (df.most > 24 || df.over6 > df.of / 2000) no("3.311.0 the resting sheet's blur does not look as the live one", df);
+        if (df.most > 24 || df.over6 > df.of / 2000) no("3.313.0 the resting sheet's blur does not look as the live one", df);
         s = await at(); if (s.y !== 0 || (await fogs()) !== '0,0,true,0') no('a tap on the sheet does not shut it, or a blur is left', [s, await fogs()]); s = await cov(); if (!near(s.y, s.half)) no('the cover does not open again', s);
         const m = await page.evaluate(() => ['.prof-gear', '.pf-me'].map(q => getComputedStyle(document.querySelector(q)).visibility).join()); if (m !== 'hidden,visible') no("Edit profile is not in the gear's place on the open cover", m);
         await click('.pf-me', 1200); const e = await page.evaluate(() => [window.__iopetProf.screen(), getComputedStyle(document.querySelector('.bottom-nav')).visibility]); if (e.join() !== 'profile-edit,hidden') no('the mark on the cover did not open Edit profile, or the bar shows on it', e);
@@ -1311,7 +1311,7 @@ const server = http.createServer((req, res) => {
       const hexagon = async (q, to, words) => {
         const box = () => page.evaluate(q => { const r = document.querySelector(q).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, w: r.width, r: r.right }; }, q), b0 = await box(), no = m => { throw new Error(q + ', its motion: ' + m); };
         await page.mouse.move(b0.x, b0.y); await page.mouse.down(); await page.waitForTimeout(250); const up = await box(), rd = await one(() => [...document.querySelectorAll('.mk-rd')].map(e => getComputedStyle(e).visibility).join()); await page.mouse.move(b0.x - 90, b0.y + 130, { steps: 3 }); await page.waitForTimeout(700); const dn = await box(); await page.mouse.up(); await page.waitForTimeout(700);
-        if (rd !== (reduce ? '' : 'hidden')) no('3.311.0 under the finger its pieces must be ready and not yet seen (with motion reduced: none): "' + rd + '"'); if (await left()) no('the finger slid off, and its pieces are left');
+        if (rd !== (reduce ? '' : 'hidden')) no('3.313.0 under the finger its pieces must be ready and not yet seen (with motion reduced: none): "' + rd + '"'); if (await left()) no('the finger slid off, and its pieces are left');
         if (Math.abs(up.w / b0.w - (reduce ? 1 : 1.15)) > .01 || up.r > 360) no('under the finger it is ' + (up.w / b0.w).toFixed(3) + ' of its size, its right edge at ' + up.r.toFixed(0)); if (Math.abs(dn.w - b0.w) > .2 || await scr() !== 'profile') no('the finger slid off, and it did not go back, or its page opened');
         await page.evaluate(MARK_SEE); const m = await page.evaluate(q => { const was = document.querySelector('#screens > .screen'); document.querySelector(q).click(); return window.__mkSee([0, .1, .2, .25, .3, .33, .4, .5, 1], was); }, q); if (m && !m.first) no('it does not set out in the tap itself'); if (!m !== reduce) no(reduce ? 'motion is reduced, and its page still moves' : 'its page does not open out of it');
         if (m) { if (m.moves !== 'opacity,transform' || m.bar !== 'visible,1,700,0') no('more than transform and opacity moves, or the bottom bar by itself: ' + m.moves + ' | ' + m.bar); if (m.T !== (words ? 450 : 300)) no('it takes ' + m.T + ' ms'); if (!!m.way[0].tx !== words) no('its words'); }
@@ -1442,7 +1442,7 @@ const server = http.createServer((req, res) => {
     }
     await ctx.close();
   }
-  /* 3.310.0 (the owner, 24 Dec 2026: "measure everything and make it a rule") the word on a button has one size whatever its length, on every
+  /* 3.313.0 (the owner, 24 Dec 2026: "measure everything and make it a rule") the word on a button has one size whatever its length, on every
      button of every page met here, in each course, on the narrowest phone by night and a wide one by day: 16 px, 600, .01em; the face one flat
      colour; no shadow under a word but the faint even one on the green; whole black or white on a button that stands on an edge. A word too long
      for its button goes to a second line and the button grows: it is never made smaller and never cut. */
@@ -1539,7 +1539,7 @@ const server = http.createServer((req, res) => {
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
   }
-  /* 3.311.0 (the owner, 24 Dec 2026: "its patch grew once, its arrow went once round, and then the solution came; now the solution comes at once")
+  /* 3.313.0 (the owner, 24 Dec 2026: "its patch grew once, its arrow went once round, and then the solution came; now the solution comes at once")
      A TRAINING'S REPLAY, AS IT IS SEEN. Row 30 was FINAL, but only its code was read here: in 3.287.0 the panel was made to go down in the very
      moment the roll began, and nothing said that the roll could no longer be seen. So a finger taps the button in every Training, and every
      picture after it is looked at: first the patch grows and the arrow goes once round, all else standing still; then the panel goes down, the
