@@ -6,7 +6,8 @@
    checked — with no script error on the way;
    2b. the design system keeps itself: tokens exist, and nothing new is written into a rule that should come from a token;
    2c. every question that becomes a game (3.33.0) gives, played right, its own right option;
-   2d. what the owner has locked as FINAL (DESIGN.md §0) is still exactly as locked. */
+   2d. what the owner has locked as FINAL (DESIGN.md §0) is still exactly as locked;
+   2e. the two marks of straight edges (the Course, the pencil) are drawn exactly as worked out in tools/icon-kit/settings/marks.js. */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.resolve(__dirname, '..', '..'), SHOTS = path.join(ROOT, 'ci-shots');
@@ -546,6 +547,13 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: 'a page of panels has two contrasts: the name and its icon in ink; the value, the ›, the border and the rules in one quiet grey (row 46; measured in "every course alike")', since: '3.310.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ['.bg-profile,.bg-progress,.paper-intro{--pg-line:var(--fld-note);', '.li.li-go{display:block;width:20px;height:20px;color:var(--pg-line,var(--edge))}'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        if (!/(^|;)--fld-note:#4A4A4A(;|$)/.test(root) || !/(^|;)--fld-note:#D0D0D0(;|$)/.test(light)) e.push('--fld-note must be #4A4A4A (dark) and #D0D0D0 (light)');
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
@@ -621,6 +629,13 @@ try {
     if (!html.includes(P + '>.q-dock.res{margin-top:-100vh;padding:calc(100vh + 88px) 0 calc(20px + env(safe-area-inset-bottom));overflow:hidden;pointer-events:none}') || !html.includes(P + '>.q-dock.res>.q-result{position:absolute;left:0;right:0;bottom:0}') || !html.includes(P + '>.q-body{margin-bottom:auto}' + P + '>.opts,' + P + '>.gm{margin-bottom:24px}')) bad('a set: the dock must keep one height and the answers stand at the bottom (3.152.0)'); else ok('a set: one dock height, the answers at the bottom (3.152.0)'); }
   for (const f of FINAL) { const e = f.test(); if (e.length) bad('FINAL (' + f.since + ', ' + f.status + ') ' + f.what + ': ' + e.join('; ')); else ok('FINAL holds: ' + f.what + ' (' + f.since + ', ' + f.status + ')'); }
 })();
+
+// 2e. THE TWO MARKS OF STRAIGHT EDGES (3.311.0, the owner's own drawings, DESIGN.md §12.13 "Sharp edges"): the Course, which is also Topics, and the pencil
+{ const M = require(path.join(ROOT, 'tools', 'icon-kit', 'settings', 'marks.js')), e = [], one = (n, d) => { if (html.split(d).length !== 2) e.push(n + ': not in index.html exactly once as in marks.js'); if (/[^MLHVz\d. ]/.test(d)) e.push(n + ': not straight edges only'); };
+  one("a row's back card", M.row[0]); one("a row's front card", M.row[1]); one("the bar's back card", M.bar[0]); one("the bar's front card", M.bar[1]); one('the pencil', M.pen);
+  for (const line of ["cards: { q: SHARP.cards[0], n: SHARP.cards[1], t: SHARP_T }", "pencil: { n: SHARP.pen, t: SHARP_T }", "'cards', 'Course',", ": 'cards', 22)", '.co-ico .li{color:var(--ink)}', '.li-q{fill-opacity:.4}']) if (!html.includes(line)) e.push('the app must keep: ' + line);
+  if ((html.match(/li\('book'/g) || []).length !== 1 || (html.match(/M5 18\.5V6a2\.5/g) || []).length !== 1) e.push("the book is Learning's only; the Course and the Topics tab are the two cards");
+  if (e.length) bad('the two marks of straight edges: ' + e.join('; ')); else ok('the two marks of straight edges, the Course and the pencil, are as worked out in marks.js'); }
 
 // 2b. THE DESIGN SYSTEM KEEPS ITSELF (3.21.0, DESIGN.md §10). The style sheet is read rule by rule:
 //   - a token that is used must exist (a mistyped var(--name) draws nothing and says nothing), and a token of the light
@@ -1236,15 +1251,22 @@ const server = http.createServer((req, res) => {
         const gp = document.querySelector('.pf .prof-gear'); if (gp) { const c = getComputedStyle(gp); if (gp.offsetWidth !== 44 || c.padding !== '4px' || c.backgroundClip !== 'content-box') o.push('the patch behind Settings is not 36 px in a 44 px place to tap'); }   // 3.305.4 (the owner)
         for (const q of ['.prof-gear', '.pf-me']) { const e = document.querySelector(q); if (!e) continue; const n = e.querySelector('.mi-n'), c = n && getComputedStyle(n); if (!n || c.fill !== want || c.fillRule !== 'evenodd' || n.getAttribute('d').split('L').length !== 11) o.push(q + ': not the solid hexagon');
           else { const x = n.getAttribute('d').split('z').slice(0, 2).map(s => Math.abs(parseFloat(s.slice(1)) - 32)); if (Math.abs(x[1] / x[0] - .5) > .01) o.push(q + ': the hole is not half the hexagon'); if (Math.round(e.querySelector('.mi').getBoundingClientRect().width) !== 22) o.push(q + ': not 22 px'); } }
+        // 3.311.0 (the owner's drawing) the Course: a card in ink before one in the page's quiet grey, the grey of its border; in the bar the same two in the tab's own colour, the back one fainter
+        const cq = document.querySelector('.menu-item[data-to=course]'); if (cq) { const f = e => getComputedStyle(e).fill, p = cq.querySelectorAll('.mi path'), t = document.querySelectorAll('.nav-item[data-tab=topics] svg path'), tc = getComputedStyle(document.querySelector('.nav-item[data-tab=topics]')).color;
+          if (p.length !== 2 || f(p[0]) !== getComputedStyle(cq.closest('.menu-group')).borderLeftColor || f(p[1]) !== want) o.push('Course: not a card in ink before a grey one'); if (t.length !== 2 || f(t[0]) !== tc || f(t[1]) !== tc || [...t].map(e => getComputedStyle(e).fillOpacity).join() !== '0.4,1') o.push("the bar's Topics tab: not the two cards in its own colour"); }
         // 3.308.0 (the owner) a row's › is the Back arrow's head turned round, as faint as its panel's border, all in one column and in the middle of their rows
         const col = new Set(); for (const v of document.querySelectorAll('.menu-arrow svg')) { const h = v.querySelector('path'), g = h.getBoundingClientRect(), w = v.closest('button'), q = w.getBoundingClientRect(), c = getComputedStyle(h), bt = parseFloat(getComputedStyle(w).borderTopWidth) - parseFloat(getComputedStyle(w).borderBottomWidth), n = "a row's ›, " + w.textContent.trim().slice(0, 16) + ': ';
           if (h.getAttribute('d') !== 'M9.86 7.71L14.15 12L9.86 16.29' || v.getAttribute('viewBox') !== '4 4 16 16' || v.getBoundingClientRect().width !== 20 || [c.strokeWidth, c.strokeLinecap, c.strokeLinejoin].join() !== '2px,butt,miter') o.push(n + "not the arrow's head"); if (c.stroke !== getComputedStyle(v.closest('.menu-group, .ach-strip')).borderLeftColor) o.push(n + "not its panel's border colour");
           if (Math.abs(g.top + g.height / 2 - q.top - q.height / 2 - bt / 2) > .1) o.push(n + 'not in the middle of its row'); col.add(Math.round((g.left + g.width / 2) * 10)); } if (col.size !== 1) o.push("the rows' › do not stand in one column: " + [...col]);
         const so = document.querySelector('.sign-out .mi'); if (so && Math.round(so.getBoundingClientRect().width) !== 20) o.push('Sign out: not 20 px');
         return o; });
-      // 0. 3.309.0 (the owner) one line on a page of panels: the border and the rules inside are as thick as each other; a row's value is in the quiet grey, one step clearer than the border, on one line; Achievements opens
+      // 0. 3.309.0 (the owner) one line on a page of panels: the border and the rules inside are as thick as each other; a row's value is in the quiet grey, on one line; 3.310.0 the border, the rules and the › are in that same grey, the name in ink; the Achievements tile is thin, its star and name in its middle, no count; Achievements opens
       const lines = async at => { const e = await page.evaluate(() => { const o = [], cs = getComputedStyle, w = getComputedStyle(document.querySelector('.menu-group')), seen = e => e.offsetWidth;
         for (const g of [...document.querySelectorAll('.menu-group, .ach-strip')].filter(seen)) { if (cs(g).borderTopWidth !== w.borderTopWidth || /(^|[^.\d])0?\.34px/.test(cs(g).boxShadow)) o.push('a panel has another border'); for (const r of [...g.children].slice(1)) if (g.matches('.menu-group') && (cs(r).borderTopWidth !== cs(g).borderTopWidth || cs(r).borderTopColor !== cs(g).borderTopColor)) o.push('a rule of ' + cs(r).borderTopWidth + ' in a border of ' + cs(g).borderTopWidth); }
+        const two = v => { const t = document.createElement('i'); t.style.color = v; document.querySelector('.menu-group').appendChild(t); const q = cs(t).color; t.remove(); return q; }, quiet = two('var(--fld-note)'), ink = two('var(--ink)');
+        for (const g of [...document.querySelectorAll('.menu-group, .ach-strip')].filter(seen)) if (cs(g).borderLeftColor !== quiet) o.push('a border not in the quiet grey'); for (const g of [...document.querySelectorAll('.menu-arrow svg')].filter(x => x.getBoundingClientRect().width)) if (cs(g).color !== quiet) o.push('a › not in the quiet grey');
+        for (const g of [...document.querySelectorAll('.menu-item:not(.danger) .menu-lbl, .ach-strip-t')].filter(seen)) if (cs(g).color !== ink) o.push(g.textContent + ': not in ink');
+        const st = document.querySelector('.ach-strip'); if (st && seen(st)) { const b = st.getBoundingClientRect(), mid = q => { const z = st.querySelector(q).getBoundingClientRect(); return Math.abs(z.top + z.height / 2 - b.top - b.height / 2); }; if (st.textContent.trim() !== 'Achievements' || b.height > 60 || mid('.chi') > .6 || mid('.ach-strip-t') > .6) o.push('the Achievements tile: ' + st.textContent + ', ' + b.height + ' px'); }
         for (const m of [...document.querySelectorAll('.menu-meta')].filter(seen)) { const t = document.createElement('i'); t.style.color = 'var(--fld-note)'; m.parentNode.appendChild(t); const q = cs(t).color; t.remove(); if (cs(m).color !== q) o.push(m.textContent + ': not in the quiet grey (--fld-note)'); if (m.offsetHeight > 24) o.push(m.textContent + ': on two lines'); }
         if (cs(document.querySelector('.menu-group')).getPropertyValue('--bw-in').trim() !== cs(document.querySelector('.menu-group')).getPropertyValue('--bw-edge').trim()) o.push('--bw-in is not --bw-edge'); return o; }); if (e.length) throw new Error(at + ': ' + e.slice(0, 4).join('; ')); };
       await lines('the You tab'); await page.locator('.ach-strip').first().click(); await page.waitForTimeout(900);
