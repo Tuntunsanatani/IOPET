@@ -817,6 +817,11 @@ const server = http.createServer((req, res) => {
         for (const way of [['settings'], ['profile-edit', 'account'], ['profile-edit', 'account', 'privacy'], ['profile-edit', 'account', 'terms'], ['settings', 'notifications'], ['settings', 'help'], ['profile-edit']]) {   // 3.294.0 every setting behind the gear; 3.295.0 Edit profile
           for (const to of way) await click('[data-act=go][data-to=' + to + ']');
           await geo('the ' + way[way.length - 1] + ' page');
+          // 3.312.0 (the owner) no two panels of a short page touch: 24 px between them; a second card, as a signed-in student sees on Account, too
+          const near = await page.evaluate(() => { const o = [], b = [...document.querySelectorAll('.lo-in')].filter(e => e.offsetWidth).pop(); if (!b) return o; const c = b.querySelector('.card'), k = c && c.cloneNode(true); if (k) c.after(k);
+            for (const e of b.querySelectorAll(':scope > .card, :scope > .alert, :scope > .menu-group')) { const n = e.nextElementSibling; if (n && n.matches('.card, .alert, .menu-group')) { const g = n.getBoundingClientRect().top - e.getBoundingClientRect().bottom; if (Math.abs(g - 24) > .6) o.push(e.className + ' to ' + n.className + ': ' + g.toFixed(1) + ' px'); } }
+            const L = new Set([...b.querySelectorAll(':scope > .card, :scope > .alert, :scope > .menu-group')].map(e => getComputedStyle(e).borderLeftColor)); if (L.size > 1) o.push('their borders differ: ' + [...L]); if (k) k.remove(); return o; });
+          if (near.length) throw new Error('the ' + way[way.length - 1] + ' page, between its panels: ' + near.join('; '));
           for (let i = 0; i < way.length; i++) await click('[data-act=back]');
         }
       })
