@@ -70,7 +70,7 @@
   --fs-end:56px;--orb-a:#FFFFFF;--orb-b:#F4F4F4;--orb-c:#E6E6E6;--fs-doc:36px;--fs-cap:12px;--fs-xs:13px;--fs-sm:14px;--fs-md:15px;--fs-lg:17px;--fs-xl:20px;--fs-2xl:24px;--fs-3xl:28px;--fs-in:16px;   /* --fs-in: what is typed */
   /* 3.33.1 THE WORDS ON AN ACTION BUTTON (the owner; DESIGN.md §0, FINAL register): one weight lighter than they were (they drew
      in the 800 face) and a little space between the letters, so a word on a button is read at a glance. Every action button. */
-  --fw-btn:700;--ls-btn:.03em;--btn-ink:88%;   /* 3.295.7 (the owner, 22 Dec 2026, Brilliant's Continue measured on his phone: the same size and place, its words heavier) a button's words 700 (Figtree's own 700); was 600, FINAL 3.33.1 */   /* 3.33.3 the owner's pick: a button's words at 88 % of their colour (§0) */
+  --fw-btn:600;--ls-btn:.01em;--btn-ink:88%;   /* 3.313.0 (the owner's pick no. 4, 24 Dec 2026, beside Brilliant's Keep learning) a button's words 600 and .01em; were 700 and .03em */   /* 3.33.3 the owner's pick: a flat button's words at 88 % of their colour; 3.313.0 whole on a button that stands on an edge (§0 3) */
   /* 3.44.0 TYPE v2 (the owner chose T3, 20 Nov 2026; DESIGN.md §3): one letter-spacing for each size, the smaller the text the
      more room between its letters (measured against Brilliant's text and Material's type scale). Every rule that sets a size
      sets its spacing with it; not the words on buttons (--ls-btn, FINAL 1) and not the practice pages. CAPS labels: --ls-cap. */
@@ -98,7 +98,7 @@
   --bg:#1C1C1C;--bg-deep:#1C1C1C;--surface:#1C1C1C;--surface-2:#303030;--surface-3:#3A3A3A;
   --done-bg:#261E15;--path-on:#261E15;--new-ink:#FFFFFF;--path-done:#261E15;--veil:rgba(28,28,28,.5);--fld-note:#4A4A4A;--veil-c:28,28,28;--done-line:#FF8D23;--lip:6px;
   --win:#2DCC5A;--miss-sheet:#2E2E2E;--off:#222222;   /* 3.32.0 a right answer, as vivid as Brilliant's (measured: sheet #00350D, button #22B14C); a miss is neutral; not ready lies faint */
-  --right:#2FEB64;--right-opt:var(--right);--right-opt-ink:var(--right);--right-lip:#1C9E42;--right-sheet:#0E4520;--right-opt-bg:#0A2914;--right-ink:#6CF294;--on-right:#FFFFFF;   /* 3.42.0 a right answer: Brilliant's green one step brighter (the owner, back from the leaf of 3.41.0, which looked dull on the phone). Same hue (137°) and saturation as 3.40's #2DCC5A, more light: brighter colours are felt as more pleasant, saturated ones as more exciting (Valdez & Mehrabian 1994), so it keeps both. White words (1.6:1 dark, 1.8:1 light, the owner's choice); the ✓ white on the deeper green (FINAL 7). --win stays for the set's dots (FINAL 4) */
+  --right:#2FEB64;--right-opt:var(--right);--right-opt-ink:var(--right);--right-lip:#25B84E;--right-sheet:#0E4520;--right-opt-bg:#0A2914;--right-ink:#6CF294;--on-right:#FFFFFF;   /* 3.42.0 a right answer: Brilliant's green one step brighter (the owner, back from the leaf of 3.41.0, which looked dull on the phone). Same hue (137°) and saturation as 3.40's #2DCC5A, more light: brighter colours are felt as more pleasant, saturated ones as more exciting (Valdez & Mehrabian 1994), so it keeps both. White words (1.6:1 dark, 1.8:1 light, the owner's choice); the ✓ white on the deeper green (FINAL 7). --win stays for the set's dots (FINAL 4) */
   --edge:#363636;--bw-edge:2px;--edge-in:inset 0 0 0 .34px var(--edge);   /* 3.30.0 Brilliant's rule, measured on the owner's phone: the panel IS the ground and its border
      shows it (#2C2C2C on #141414; #E5E5E5 on white), 7 px at 3x = 2.33 px. A browser floors a border to whole px, so the border is
      2 px and --edge-in, the same colour inside it, adds the last .34 px (7 px exactly at 3x) */
@@ -110,7 +110,7 @@
   --mark-off:#707070;               /* a mark that is not text and is off: chart bars of other days, the off switch, an empty ring (3.4:1) */
   --cream:var(--ink);--cream60:var(--ink2);--cream40:var(--ink3);--border:var(--line);
   --primary:#FF8D23;--primary-2:#FFAA5C;--primary-soft:#303030;--primary-ink:#FFAA5C;   /* 8.1:1; its text tone 9.4:1. A chosen thing: orange ring + ink on a neutral fill */
-  --cta:#FF8D23;--on-cta:#141414;--on-mark:#141414;                    /* the button to press: dark letters on the flame, 9:1 */
+  --cta:#FF8D23;--on-cta:#000000;--on-mark:#141414;                    /* the button to press: black letters on the flame, 9:1 */
   --gold:#FFD84D;--gold-ink:#FFD84D;--gold-fill:#FFD84D;--gold-soft:#2E2A16;
   --wrong:#FF453A;--wrong-soft:#2C1A1A;--wrong-ink:#FF6961;--on-wrong:#141414;   /* 3.13.0 the wrong-answer panel: burgundy (white text 14.8:1) */
   /* 3.20.0 SIGN-IN, both looks (DESIGN.md §2b): the colours that were written into its rules are tokens now.
@@ -125,15 +125,15 @@
   --flame:var(--gold);--flame-soft:var(--gold-soft);--flame-ink:var(--gold);--warn:var(--ink2);
   --good:#2FD39A;--good-soft:#16302A;--good-ink:#2FD39A;--good-lip:#1F8C66;
   --knob:#FFFFFF;--knob-shadow:0 2px 4px rgba(0,0,0,.3);--on-toast:#FFFFFF;--toast-line:rgba(255,255,255,.12);--toast-star:#FFD84D;   /* 3.23.1 a switch's knob and a message look the same in both looks */
-  --neutral:#E6E6E6;--on-neutral:#141414;--neutral-lip:#8F8F8F;   /* 3.22.0 the button after a wrong answer and on a reward: light grey on dark, near-black on light (they were written into the rules) */
+  --neutral:#E5E5E5;--on-neutral:#000000;--neutral-lip:#B3B3B3;   /* 3.313.0 (the owner's pick no. 4) as Brilliant's Keep learning, measured: a flat face, black words, an edge one soft step darker (1.7 : 1; it was 2.6 : 1) */   /* 3.22.0 the button after a wrong answer and on a reward: light grey on dark, near-black on light (they were written into the rules) */
   --haze:rgba(0,0,0,0);--haze-2:rgba(0,0,0,0);--hero-1:var(--surface);--hero-2:var(--surface);--hero-3:var(--surface);
   --chart:#303030;--track:rgba(255,255,255,.10);--glow:rgba(255,255,255,.06);
   --t-violet:#303030;--t-blue:#303030;--t-teal:#303030;--t-green:#303030;--t-pink:#303030;--t-yellow:#303030;--t-orange:#303030;   /* every icon sits on one neutral plate */
   --shadow-1:none;--shadow-2:none;   /* a card is lifted by its lighter grey: a shadow only darkens the page round it */
-  --shadow-cta:0 4px 0 #A3520A;     /* the button stands on its own darker edge, like the drawings and the chapter panels; a press sinks it */
+  --shadow-cta:0 4px 0 #CC6A0C;     /* 3.313.0 the light look's edge, 1.6 : 1 (was #A3520A, 2.4 : 1): every edge one soft step under its face */   /* the button stands on its own darker edge, like the drawings and the chapter panels; a press sinks it */
   --shadow-nav:0 14px 34px rgba(0,0,0,.5),0 2px 6px rgba(0,0,0,.3);
   --shadow-sheet:0 -10px 40px rgba(0,0,0,.5);
-  --purple:var(--primary);--purple-dark:#A3520A;--brand:var(--primary);--brand-lip:transparent;--brand-ink:#141414;
+  --purple:var(--primary);--purple-dark:#CC6A0C;--brand:var(--primary);--brand-lip:transparent;--brand-ink:#141414;
   --go:var(--cta);--go-ink:var(--on-cta);--go-lip:transparent;
   --green:var(--good);--amber:var(--ink2);--red:var(--wrong-ink);--blue:#8CC4FF;--orange:var(--primary);
   --ok-bg:var(--good-soft);--ok-line:#1F5A47;--ok-ink:var(--good-ink);--ok-lip:transparent;
@@ -149,7 +149,7 @@
   --glow-a:rgba(255,159,10,.20);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.12);   /* only the celebration glows (--glow-a) */
   --bar:#1C1C1C;                    /* the phone's top bar (BAR in app.js, the same value) = the page colour */
   --ic-p:#FFF8E7;--ic-ps:#CFC8B6;--ic-pes:#A39C8C;--ic-pef:#E6DFCC;--ic-pedge:transparent;   /* the drawings' paper: the cream of the diya's bowl */
-  --r-sm:12px;--word-shadow:0 1px 2px rgba(0,0,0,.2);--bar-shade:0 6px 10px -4px var(--shadow);--opt-shade:inset 0 1px 2px var(--bw-opt) rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.2);--btn-light:linear-gradient(rgba(0,0,0,.1),rgba(0,0,0,0) 50%);--r-md:18px;--r-lg:24px;--r-xl:32px;--r-pill:999px;--r-btn:16px;
+  --r-sm:12px;--word-shadow:0 1px 2px rgba(0,0,0,.2);--word-halo:0 0 4px rgba(0,0,0,.25);--bar-shade:0 6px 10px -4px var(--shadow);--opt-shade:inset 0 1px 2px var(--bw-opt) rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.2);--r-md:18px;--r-lg:24px;--r-xl:32px;--r-pill:999px;--r-btn:16px;
   --key-drop:drop-shadow(0 1.15px 2.3px rgba(0,0,0,.26));   /* 3.285.0 (the owner, 20 Dec 2026) a control (a key, a tool's button) keeps the dark shadow in both looks; the grey one below is for figures */
   --tr-drop:drop-shadow(0 1px 3px rgba(92,92,92,.9));   /* 3.209.0 Training: a piece touched and a figure done; 3.285.0 (the owner, 20 Dec 2026: "on dark a shadow is grey, charcoal, so it is seen") on dark the charcoal of --ink-deco, as on light the black */
   /* 3.49.0 the NMMS card (the owner): light mint in both looks; the name in the dark of the boy's bag; WIN in green; the
@@ -205,7 +205,7 @@
   --kp-pad:#EDEDED;--kp-key:#FFFFFF;--kp-lip:#CFCFCF;--kp-key2:#DCDCDC;--kp-key2-lip:#BDBDBD;--kp-blue:#141414;--kp-bkey:#2E2E2E;--kp-bkey-lip:#0A0A0A;--kp-line:rgba(255,255,255,.7);--kp-on:#FFFFFF;
   --mark-off:#858585;
   --primary:#FF8D23;--primary-2:#FF8D23;--primary-soft:#F7F7F7;--primary-ink:#A3520A;
-  --cta:#FF8D23;--on-cta:#141414;--on-mark:#141414;
+  --cta:#FF8D23;--on-cta:#000000;--on-mark:#141414;
   --gold:#8A5A00;--gold-ink:#8A5A00;--gold-fill:#FFC400;--gold-soft:#FFF6D6;
   --wrong:#D92D20;--wrong-soft:#FDECEA;--wrong-ink:#B42318;--on-wrong:#FFFFFF;--skel-hi:rgba(255,255,255,.8);   /* 3.13.0 the wrong-answer panel: a soft pink (ink 16:1) */
   --g-line:var(--outline);--scrim-soft:rgba(20,20,20,.40);--logo-flame:#F29A0B;--outline-on:#5E5E5E;--ctl-on:#FFFFFF;
@@ -217,7 +217,7 @@
   --shadow-cta:0 4px 0 #CC6A0C;
   --shadow-nav:0 14px 34px rgba(20,20,20,.13),0 2px 6px rgba(20,20,20,.05);
   --shadow-sheet:0 -10px 40px rgba(20,20,20,.10);
-  --purple-dark:#A35200;
+  --purple-dark:#CC6A0C;
   --green:var(--good-ink);--red:var(--wrong-ink);--blue:#1F58CC;--orange:var(--primary-ink);
   --ok-line:#B4E6D3;--bad-line:#F5C2BD;--warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);--info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);--pur-line:var(--line-2);
   --nav:#FFFFFF;--nav-0:rgba(255,255,255,0);--flash:#141414;--flash-glow:rgba(20,20,20,.16);--lock:#141414;--lock-hi:#FF8D23;--navsel:#E3E3E3;--pn:var(--surface);--bar-track:var(--fill-2);--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;--pn-en:#B1B1B1;--press-hi:rgba(0,0,0,0);--press-lo:rgba(0,0,0,.025);--pn-on-line:#F5D3A3;
@@ -342,7 +342,7 @@ sub,sup{font-size:.72em;line-height:0}
    53.5, 56 and 58 px. The one to press is orange on its 4 px edge and sinks onto it. The second button of a page is a
    line on what it stands on (.btn-sec, .btn-line: --outline; it was a filled white button with a shadow in some places
    and a fainter line in others) and gets 2 % smaller under the finger, like every flat control. */
-.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--h-btn);padding:8px 24px;border-radius:var(--r-pill);font-size:var(--fs-lg);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);line-height:1.3;text-align:center;transition:transform var(--t-press) var(--ease-swift),box-shadow var(--t-press) var(--ease-swift);margin-bottom:4px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--h-btn);padding:8px 24px;border-radius:var(--r-pill);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);line-height:1.3;text-align:center;transition:transform var(--t-press) var(--ease-swift),box-shadow var(--t-press) var(--ease-swift);margin-bottom:4px}
 .btn:not([disabled]):not(.q-skip),.au-go:not(.off),.sign-out{-webkit-text-fill-color:color-mix(in srgb,currentColor var(--btn-ink),transparent)}   /* 3.33.3 the words of every action button at 88 % of their colour (the owner's pick, §0); a browser without color-mix keeps them whole. Skip has its own 75 %; a button that cannot be pressed keeps the not-ready look */
 .btn:active,.btn.prs{transform:scale(.98)}
 .btn:not([disabled]):active,.btn.prs{transition-duration:var(--t-press-dn)}   /* 3.250.0 (the owner, 14 Dec 2026): every tap, light or firm, presses the button fully (it is down in 90 ms, quick from the start) and works at once; 3.248.0's rule that a light tap does nothing is gone (a tired or gentle finger is a real press) */
@@ -502,7 +502,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 /* 3.20.0 the ways to sign in are one column: each mark sits in the same 24 px box and each line of words starts at the
    same place (the words' box is as wide as the longest of them: its other label is in it, unseen), so the Google "G" and
    the envelope stand exactly under each other. The block of mark and words is in the middle of the button. */
-.au-g,.au-e{gap:var(--sp-icon);font-weight:600;border:var(--bw-ctl) solid}
+.au-g,.au-e{gap:var(--sp-icon);font-weight:var(--fw-btn);border:var(--bw-ctl) solid}
 .au-g{background:var(--g-bg);color:var(--g-ink);border-color:var(--g-line);box-shadow:none}
 .au-e{background:var(--g-bg);color:var(--g-ink);border-color:var(--g-line);box-shadow:none}   /* 3.47.0 (the owner): the email way dressed like the Google one, its envelope beside the words */   /* (the same look as .btn-line, the second button of a page) */
 .au-ic{flex:none;width:var(--ic);height:var(--ic);display:grid;place-items:center}
@@ -610,7 +610,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .au-fgt{display:flex;justify-content:flex-end}
 .au-fgt button{position:relative;font-size:var(--fs-md);font-weight:600;color:var(--ink2);min-height:40px;padding:0 4px;letter-spacing:var(--ls-md)}
 .au-fgt button:after,.au-alt button:after{content:'';position:absolute;top:-4px;right:0;bottom:-4px;left:0}   /* 40 px drawn, 48 px to touch */
-.au-go{margin-top:var(--sp-rel);min-height:var(--h-btn);font-size:var(--fs-lg);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);border-radius:var(--r-pill);transition:background-color var(--t-state) var(--ease-swift),color var(--t-state) var(--ease-swift),box-shadow var(--t-state) var(--ease-swift),transform var(--t-press) var(--ease-swift)}
+.au-go{margin-top:var(--sp-rel);min-height:var(--h-btn);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);border-radius:var(--r-pill);transition:background-color var(--t-state) var(--ease-swift),color var(--t-state) var(--ease-swift),box-shadow var(--t-state) var(--ease-swift),transform var(--t-press) var(--ease-swift)}
 .au-go.off{background:var(--off);color:var(--ink-off);box-shadow:none}   /* 3.24.0 not ready: the one not-ready look (see .btn-primary[disabled]); the outline it wore (3.19.0) was the second button's look */
 .au-go.on{background:var(--cta);color:var(--on-cta);box-shadow:var(--shadow-cta);animation:au-ready var(--t-pop) var(--ease-swift)}
 .au-go.on:active{transform:translateY(4px);box-shadow:0 0 0 var(--purple-dark)}
@@ -642,7 +642,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .au-body>.btn+.btn{margin-top:12px}                 /* 8 px seen: the orange button's edge takes 4 */
 .au-body>.btn+.au-ghost{margin-top:var(--sp-rel)}
 /* "You're all set": the sign-in page's own shape, the tick where the brand is, the button where its buttons are */
-.success-circle{width:88px;height:88px;border-radius:50%;background:var(--good);color:var(--on-cta);display:flex;align-items:center;justify-content:center}   /* 3.10.0 the tick is dark: white on green was 2.3:1 */
+.success-circle{width:88px;height:88px;border-radius:50%;background:var(--good);color:var(--on-mark);display:flex;align-items:center;justify-content:center}   /* 3.10.0 the tick is dark: white on green was 2.3:1 */
 .au-hero .au-title{margin-top:var(--sp-sec);text-align:center}
 .au-hero .au-note{margin-top:8px;text-align:center}
 @media (max-height:640px){.au-mark{display:none}}   /* a short phone: the mark gives its room to the words and the buttons */
@@ -858,7 +858,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .paper-res .btn-sec{display:flex;align-items:center;justify-content:center}
 .paper-res .btn-sec .li,.sh-btn .li{margin-right:8px}
 .share-card{display:flex;align-items:center}
-.sh-btn{flex:none;width:auto;min-height:var(--tap);padding:8px 16px;margin:0 0 0 12px;font-size:var(--fs-md)}
+.sh-btn{flex:none;width:auto;min-height:var(--tap);padding:8px 16px;margin:0 0 0 12px}
 
 /* ── SET COMPLETE / REVIEW ── */
 .summary>*+*{margin-top:20px}
@@ -1075,6 +1075,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pf-f1{-webkit-mask-image:linear-gradient(transparent,#000 25%);mask-image:linear-gradient(transparent,#000 25%)}
 .pf-f2{-webkit-mask-image:linear-gradient(transparent 18%,#000 48%);mask-image:linear-gradient(transparent 18%,#000 48%)}
 .pf-f3{-webkit-mask-image:linear-gradient(transparent 40%,#000 75%);mask-image:linear-gradient(transparent 40%,#000 75%)}
+.pf-still{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}.pf-still .pf-in{position:absolute;top:0;right:0;left:0;mix-blend-mode:plus-lighter}.pf-paper.st{isolation:isolate}   /* 3.313.0 the fogs' three steps, drawn once, while the sheet rests (still()) */
 .pf-shut{position:absolute;top:calc(var(--dp) / -2);right:0;bottom:0;left:0;width:100%;display:none;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.pf.open .pf-shut{display:block}
 .pf .icon-btn.prof-gear,.pf-me{position:absolute;top:0;right:0;background:var(--surface)}
 .pf-me,.mk-fc.wide{display:flex;align-items:center;padding:0 16px 0 12px;font-size:var(--fs-sm);font-weight:600;letter-spacing:var(--ls-sm);white-space:nowrap}.pf-me .mi,.mk-fc.wide .mi{margin-right:8px}.pf-me{min-height:var(--tap);border:0;border-radius:var(--r-pill);color:var(--ink);visibility:hidden;opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1083,12 +1084,12 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.pf .icon-btn.pf-bk,.pf .icon-btn.prof-gear,.pf-me{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}}   /* 3.312.0 (the owner, 24 Dec 2026) the patches on the cover are glass, as the result's ? and replay: see-through, the photo behind them blurred; just enough colour in them that the words read (4.5 : 1) on any photo, a white one too */
 .pf .icon-btn.pf-bk:active,.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--cv-gl-on)}
 .pf .icon-btn.prof-gear{top:4px;right:4px;width:36px;height:36px;min-width:0;min-height:0;padding:0}.pf .prof-gear:after{content:'';position:absolute;top:-4px;right:-4px;bottom:-4px;left:-4px}   /* 3.305.4 (the owner) the patch behind Settings a little smaller, 36 px; the place to tap stays 44 */
-.prof-gear,.pf-me,.pf-bk{transition:transform calc(.22 * var(--t-rp-tap)) var(--ease-std)}.prof-gear.sw,.pf-me.sw,.pf-bk.sw{transform:scale(1.15)}   /* 3.306.0 (the owner, 24 Dec 2026) under the finger the two hexagons grow just as the Training's replay button does (tr-rp-go) */
+.prof-gear,.pf-me,.pf-bk{transition:transform calc(.22 * var(--t-rp-tap)) var(--ease-std)}.prof-gear.sw,.pf-me.sw,.pf-bk.sw{transform:scale(1.15)}   /* 3.306.0 (the owner, 24 Dec 2026) under the finger the two hexagons grow just as the Training's replay button does (rpGrow) */
 .pf-bk.fly{animation:pf-fly calc(.44 * var(--t-rp-tap)) linear both}.pf-bk.fly .li{animation:pf-fly-a calc(.44 * var(--t-rp-tap)) var(--ease-q-out) both}   /* 3.312.0 (the owner) tapped, the arrow flies on, out of its patch, and the patch goes with it, while the sheet already comes: 220 ms, nothing waits for it */
 @keyframes pf-fly{0%,45%{opacity:1}100%{opacity:0}}
 @keyframes pf-fly-a{to{transform:translate3d(-40px,0,0)}}
-.mk-pg{z-index:41;overflow:hidden;border-radius:calc(2 * var(--r-lg));will-change:transform,opacity;-webkit-transform-origin:0 0;transform-origin:0 0}.mk-un{z-index:0}.mk-un .pf:not(.open) .pf-cover{-webkit-clip-path:inset(-8px -8px calc(100% - var(--cv) - 8px));clip-path:inset(-8px -8px calc(100% - var(--cv) - 8px))}.mk-off{pointer-events:none}.mk-no,.mk-hd{visibility:hidden !important}.pf .mk-no{visibility:visible !important;color:transparent;pointer-events:none}.pf .mk-no .mi{visibility:hidden}   /* 3.306.0 (the owner) a page that opens out of its hexagon and closes into it (markMove): the moving page over all, the bar too; the other lies still under it; the page left takes no taps */
-.mk-bk{position:absolute;top:0;right:0;bottom:0;left:0;z-index:41;overflow:hidden;pointer-events:none}.mk-bk i,.mk-gh{position:absolute;top:0;left:0;-webkit-transform-origin:0 0;transform-origin:0 0}.mk-v,.mk-b{width:100%;height:100%}.mk-v,.mk-d,.mk-b{background:var(--bg)}.mk-d{border-radius:50%}   /* 3.306.1 under the moving page: the veil, then its ground, four discs and two bars that together are the round window, all in the page's colour */
+.mk-pg{z-index:41;overflow:hidden;border-radius:calc(2 * var(--r-lg));will-change:transform,opacity;-webkit-transform-origin:0 0;transform-origin:0 0}.mk-un{z-index:0}.mk-un .pf:not(.open) .pf-cover{-webkit-clip-path:inset(-8px -8px calc(100% - var(--cv) - 8px));clip-path:inset(-8px -8px calc(100% - var(--cv) - 8px))}.mk-off{pointer-events:none}.mk-no{visibility:hidden !important}.pf .mk-no{visibility:visible !important;color:transparent;pointer-events:none}.pf .mk-no .mi{visibility:hidden}   /* 3.306.0 (the owner) a page that opens out of its hexagon and closes into it (markMove): the moving page over all, the bar too; the other lies still under it; the page left takes no taps */
+.mk-bk,.mk-rd,.mk-w{position:absolute;top:0;right:0;bottom:0;left:0}.mk-bk,.mk-rd{z-index:41;overflow:hidden;pointer-events:none}.mk-rd{visibility:hidden}.mk-w i,.mk-v,.mk-gh{position:absolute;top:0;left:0;-webkit-transform-origin:0 0;transform-origin:0 0}.mk-v,.mk-b{width:100%;height:100%}.mk-v,.mk-d,.mk-b{background:var(--bg)}.mk-d{border-radius:50%}   /* 3.306.1 under the moving page: the veil, then its ground, four discs and two bars that together are the round window, all in the page's colour */
 .mk-fc{display:flex;align-items:center;height:var(--tap);color:var(--ink);-webkit-transform-origin:0 0;transform-origin:0 0}
 .mk-tw{position:absolute;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4px);mask-image:linear-gradient(90deg,transparent,#000 4px)}.mk-tx{position:absolute;top:0;left:0;display:flex;align-items:center;height:var(--tap);color:var(--ink);font-size:var(--fs-sm);font-weight:600;letter-spacing:var(--ls-sm);white-space:nowrap;-webkit-transform-origin:0 0;transform-origin:0 0}   /* 3.306.1 (the owner) Edit profile's words go into the rolling hexagon: their last 4 px before it they fade, as if they went into something */
 .prof-handle{font-size:var(--fs-sm);color:var(--ink2);margin-top:2px;letter-spacing:var(--ls-sm);overflow-wrap:break-word}
@@ -1138,7 +1139,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .li.li-go{display:block;width:20px;height:20px;color:var(--pg-line,var(--edge))}.co-row .li-go{color:var(--line-2)}   /* 3.308.0 (the owner) a row's ›: as large as the Back's head, in the 20 px place it had, so no word moves (rowGo); as faint as its own panel's border */
 .menu-item.wrap .menu-meta{white-space:normal;text-align:right;line-height:1.35}
 .menu-item.danger .menu-lbl{color:var(--wrong-ink)}
-.sign-out{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--h-btn);padding:8px 16px;background:transparent;border:var(--bw-ctl) solid var(--outline);border-radius:var(--r-pill);font-size:var(--fs-lg);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);color:var(--ink2);margin-top:24px !important;transition:transform var(--t-press) var(--ease-swift)}
+.sign-out{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--h-btn);padding:8px 16px;background:transparent;border:var(--bw-ctl) solid var(--outline);border-radius:var(--r-pill);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);color:var(--ink2);margin-top:24px !important;transition:transform var(--t-press) var(--ease-swift)}
 .sign-out .mi{margin-right:8px}
 .sign-out:active{transform:scale(.98)}
 .sub-header{display:flex;align-items:center}
@@ -1839,12 +1840,13 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .opts .opt-btn,.gm .gm-field,.gm .gm-card,.gm .gm-tile,.gm .gm-key,.gm .gm-slot{border-radius:var(--r-sm)}
 .qz .opts:not(.grid) .opt-btn{min-height:52px}
 /* 3.172.0 (the owner, 9 Dec 2026, Brilliant's Continue beside ours): the words on every quiz button with a lip (Continue, Check, See results, Back, Submit) are 16 px (were 17; the .03em spacing is FINAL and stays), with a soft shadow under them so they stand off the colour */
-.qz .qr-go,.qz .btn-check,.qz .btn-neutral{font-size:var(--fs-in);text-shadow:var(--word-shadow)}
+.qz .qr-go,.qz .btn-check,.qz .btn-neutral{font-size:var(--fs-in)}   /* 3.313.0 (the owner, 24 Dec 2026) no shadow under the words of any button */
 .qz .qr-go.qr-try{text-shadow:none}
-/* 3.173.0 (the owner, 9 Dec 2026): every button in the app reads as the quiz's Continue (3.172.0, FINAL): 16 px words, and the soft word shadow where the words are light on a lipped button (orange keeps its dark words clean, a shadow under dark words only blurs them); and the light falls from above: each lipped button is a little darker at its top edge, fading out by its middle. A button that cannot be pressed keeps neither */
-.btn,.au-go{font-size:var(--fs-in)}
-.btn.btn.btn-neutral,.btn.btn.qr-go.ok,.btn.btn.qr-go.plain{text-shadow:var(--word-shadow)}
-.btn.btn.btn-primary,.btn.btn.btn-neutral,.btn.btn.qr-go.ok,.btn.btn.qr-go.plain,.au-go.au-go.on,.pack-hero-price.pack-hero-price,.qz .q-dock .btn.btn-check:not([disabled]){background-image:var(--btn-light)}
+/* 3.173.0 (the owner, 9 Dec 2026): every button in the app reads as the quiz's Continue (3.172.0, FINAL): 16 px words. Its light from above and its word shadow are gone since 3.313.0 (below) */
+.btn,.au-go,.sign-out{font-size:var(--fs-in)}   /* 3.313.0 (the owner, 24 Dec 2026) the one place that says how large a button's word is: 16 px on every button, whatever the word's length; one that does not fit takes a second line and the button grows (DESIGN.md §5). Sign out was 17, Open WhatsApp 13 */
+.btn.btn,.au-go.au-go{text-shadow:none}
+.btn-primary,.btn-neutral,.qr-go.ok,.qr-go.plain,.tr-check,.au-go,.sh-b.on,.trm-skip{--btn-ink:100%}   /* 3.313.0 (the owner's pick no. 4) every button on an edge: one flat colour, its word whole, black on a light face, white on a dark or a green one; the light from above (3.173.0) is gone. Training's Skip has its own 75 % (it was dimmed twice, to 66 %) */
+.btn.btn.qr-go.ok{text-shadow:var(--word-halo)}   /* 3.313.0 (the owner) only here: white on our bright green is 1.6 : 1, so a little shade, as Brilliant's on its green and blue (fitted to the owner's zoom: even on all sides, nothing falls down) */
 .qz .q-dock .q-ghost .btn.btn.btn,.btn.btn.btn.btn[disabled]{background-image:none;text-shadow:none}   /* 3.283.1 (the owner, 18 Dec 2026) the light from above only on a button that can be pressed: a grey (silent) Check, waiting or stepped back, is flat; 3.284.1 (the owner) its word has no shadow either
 .qz .btn-check[disabled],.btn.btn.btn[disabled],.btn.btn.btn[aria-disabled="true"],.au-go.au-go:not(.on){text-shadow:none;background-image:none}
 /* 3.174.0 (the owner, 9 Dec 2026, Brilliant's panels beside ours, measured): depth by shades of one colour. In the dark the page stays #141414 while the panels, the subjects' bar and the bottom bar stand a step lighter (#1C1C1C) with #333 edges; a done or chosen panel, the chosen subject and the head's glow share the colour's deepest shade (#2A1A02); in the light a clear tint (#FEF6EB); Skip keeps its plain white (no light from above) */
@@ -2011,7 +2013,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pay-step{display:flex;font-size:var(--fs-xs);line-height:1.5;letter-spacing:var(--ls-xs)}
 .pay-n{flex:none;margin-right:8px;width:24px;height:24px;border-radius:50%;background:var(--pur-bg);color:var(--primary-ink);font-size:var(--fs-xs);font-weight:900;display:flex;align-items:center;justify-content:center;letter-spacing:var(--ls-xs)}
 .pay-row{display:flex;flex-wrap:wrap;margin:8px -4px 0}
-.pay-btn{width:auto;flex:1 1 130px;min-height:var(--tap);margin:4px;padding:8px 12px;font-size:var(--fs-xs);text-decoration:none}
+.pay-btn{width:auto;flex:1 1 130px;min-height:var(--tap);margin:4px;padding:8px 12px;text-decoration:none}
 .code-form>*+*{margin-top:12px}
 .code-form input{letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
 .sel{-webkit-user-select:all;user-select:all}
@@ -2298,16 +2300,14 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .qz .qr-why.tr-replay.hint .qr-q{animation:tr-rp-q var(--t-rp) var(--ease-std) var(--t-sheet) infinite both}
 @keyframes tr-rp{0%{transform:none}18%,62%{transform:scale(1.15)}80%,100%{transform:none}}
 @keyframes tr-rp-q{0%,18%{transform:none}62%,100%{transform:rotate(-360deg)}}
-.qz .qr-why.tr-replay.rp-go{animation:tr-rp-go var(--t-rp-tap) var(--ease-std) both}.qz .qr-why.tr-replay.rp-go .qr-q{animation:tr-rp-go-q var(--t-rp-tap) var(--ease-std) both}   /* 3.284.5 (the owner, 19 Dec 2026: the tap was late) a tap grows the button and rolls its arrow at once, together, over 800 ms; its own keyframes, for the browser does not start again a running animation of the same name (tr-rp), and the button only snapped to rest */
-@keyframes tr-rp-go{0%{transform:scale(var(--rp0,1))}22%,78%{transform:scale(1.15)}100%{transform:none}}
-@keyframes tr-rp-go-q{0%{transform:rotate(var(--rq0,0deg))}100%{transform:rotate(calc(var(--rq0,0deg) - 360deg))}}   /* 3.287.0 (the owner, 20 Dec 2026: no jerk) a tap starts the roll from where the button and its arrow stood in their own repeat (--rp0, --rq0, rpFrom), not from rest */
 .qz .qr-why.tr-replay,.qz .qr-why.tr-replay:focus,.qz .qr-why.tr-replay:focus-visible{outline:none}   /* 3.257.0 (the owner) no ring round it after a tap */   /* 3.254.0 (the owner, 14 Dec 2026) tapped, the button plays its roll once, then the panel goes */
 .qz .q-result.tr-away{transform:translateY(var(--away,100vh));transition:transform var(--t-away) var(--ease-std)}
-.tr-ghost{position:absolute;margin:0 !important;pointer-events:none;z-index:4;transition:opacity var(--t-xfade) var(--ease-std)}   /* 3.256.0 the solved figure, fading out over the fresh one */
-.tr-xin{transition:opacity var(--t-xfade) var(--ease-std)}   /* 3.254.0 while the answer is shown again, the panel is away, out of the figure's way */
+.tr-ghost{position:absolute !important;margin:0 !important;pointer-events:none;z-index:4;will-change:opacity;transition:opacity var(--t-xfade) var(--ease-std)}.tr-ghost,.tr-ghost *{animation:none !important}   /* 3.256.0 the solved figure, fading out over the fresh one */
+.gm-fit.over,.gm-vn.over,.tr-stage.tr-lay{will-change:opacity}.q-result.tr-lay{will-change:transform}   /* 3.313.0 while the replay is offered, the solved figure and its panel lie on layers of their own: at the tap not one pixel of them is drawn anew */
+.tr-xin{will-change:opacity;pointer-events:none;transition:opacity var(--t-xfade) var(--ease-std)}   /* 3.254.0 while the answer is shown again, the panel is away, out of the figure's way */
 .qz .q-result.tr-back{animation:qr-in var(--t-sheet) var(--ease-sheet) backwards}   /* and it comes back when the answer is in */
-.calm .qz .qr-why.tr-replay.rp-go,.calm .qz .qr-why.tr-replay.rp-go .qr-q,.calm .qz .q-result.tr-back{animation:none}.calm .qz .q-result.tr-away{transition:none}
-@media (prefers-reduced-motion:reduce){.qz .qr-why.tr-replay.rp-go,.qz .qr-why.tr-replay.rp-go .qr-q,.qz .q-result.tr-back{animation:none}.qz .q-result.tr-away{transition:none}}
+.calm .qz .q-result.tr-back{animation:none}.calm .qz .q-result.tr-away{transition:none}
+@media (prefers-reduced-motion:reduce){.qz .q-result.tr-back{animation:none}.qz .q-result.tr-away{transition:none}}
 .calm .qz .qr-why.tr-replay.hint,.calm .qz .qr-why.tr-replay.hint .qr-q{animation:none}
 @media (prefers-reduced-motion:reduce){.qz .qr-why.tr-replay.hint,.qz .qr-why.tr-replay.hint .qr-q{animation:none}}   /* a touch on the figure goes through, as before */
 .tr-sheet.try{background:var(--try-sheet);padding:24px 16px;padding-bottom:calc(24px + env(safe-area-inset-bottom));pointer-events:none}
@@ -6448,7 +6448,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.312.1',
+  VERSION: '3.313.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -8478,6 +8478,12 @@ function pageOut() {
    Edit profile first: its words slide left with the patch's end and are gone just before the hexagon, which rolls as they come: as if they
    went into it. e is how far they are in, q how far the page is open: 0 the patch, 1 the page */
 var MARK = { settings: '.prof-gear', 'profile-edit': '.pf-me' }, MARK_IN = 300, MARK_OUT = 260, ME_IN = 220, ME_GO = 150, ME_TURN = -180, markFrom = null, markNow = null, markOpen = '';
+/* 3.313.0 (the owner, 24 Dec 2026: "as soon as I tap Edit profile, its animation, with 0 % lag") IT SETS OUT AT ONCE. How it looks and how long it takes is as before;
+   only the wait is gone. Until now the finger lifted, the whole new page was built, and then came the first picture. Now its pieces are made ready while the finger is
+   still down (markReady), at the tap they only start (markGo), and the page is built while the phone's compositor already moves them (markDue): the page opening shows
+   its words only a third of the way on, and going back the veil covers the page beneath just as long.
+   markSet: ready under the finger. markWait: on its way, its page not built yet. markHome: the hexagon a page came out of, as it stood: where Back goes */
+var MARK_K = 1.15, markSet = null, markWait = null, markHome = null, markDn = 0;
 function markOk() { return !motionOff() && !(user && user.settings.calm) && !document.hidden && !!window.KeyframeEffect; }   // (a phone from before mid-2020 cannot be asked how far a motion has come: there, the fade)
 function markPace(x) {                                             // up to speed in the first fifth, then even, a soft stop at the end: no jump, and nothing crawls
   var A = 0.2, D = 0.45, V = 1 / (1 - (A + D) / 2), y = 1 - x;
@@ -8485,45 +8491,48 @@ function markPace(x) {                                             // up to spee
 }
 function markTake(el) {                                            // the mark as it is seen now, in the phone's own px (read before the new page is drawn): its middle, how large it is drawn (k), and at size 1 its patch, its hexagon's middle and its words' start
   var p = zR(elPhone), b = zR(el), k = b.height / el.offsetHeight, i = zR(el.querySelector('.mi')), c = window.getComputedStyle(el), pad = c.backgroundClip === 'content-box' ? 2 * parseFloat(c.paddingTop) : 0,
-    x = b.left + b.width / 2, n = el.lastChild, g, m = { el: el, k: k, x: x - p.left, y: b.top + b.height / 2 - p.top, w: b.width / k - pad, h: b.height / k - pad, W: elPhone.clientWidth, H: elPhone.clientHeight, hx: (i.left + i.width / 2 - x) / k, tx: '', tl: 0 };
+    x = b.left + b.width / 2, n = el.lastChild, g, m = { ic: el.querySelector('.mi').cloneNode(true), k: k, x: x - p.left, y: b.top + b.height / 2 - p.top, w: b.width / k - pad, h: b.height / k - pad, W: elPhone.clientWidth, H: elPhone.clientHeight, hx: (i.left + i.width / 2 - x) / k, tx: '', tl: 0 };
   if (n.nodeType === 3) { g = document.createRange(); g.selectNodeContents(n); m.tx = n.nodeValue; m.tl = (zR(g).left - x) / k; }
   return m;
+}
+function markDrop(g) {                                            // its pieces are gone and the mark itself is seen again
+  clearTimeout(g.t);
+  g.all.forEach(function (a) { a.onfinish = null; a.cancel(); });
+  if (g.bk.parentNode) g.bk.parentNode.removeChild(g.bk);
+  if (g.el) g.el.classList.remove('mk-no');
 }
 function markStop() {
   var m = markNow;
   if (!m) return;
-  markNow = null; clearTimeout(m.t);
-  m.all.forEach(function (a) { a.onfinish = null; a.cancel(); });
-  if (m.bk.parentNode) m.bk.parentNode.removeChild(m.bk);
-  m.el.classList.remove('mk-no');
+  markNow = null; markDrop(m);
   if (elScreens) elScreens.className = '';
   if (!m.out) { elPhone.classList.toggle('bar-top', m.bar); elNav.classList.add('mk-nt'); }   // (the bottom bar went with the veil: it does not fade once more over the new page)
 }
 /* out: Back, the page goes into the mark m. s: where it sets out from (markAt): all open, or, Back pressed while it still opened, the very
    place it had come to; then it goes back the way it came, its words too */
-function markMove(out, m, s) {
-  var pg = out ? outEl : elScreens, un = out ? elScreens : outEl, W = m.W, H = m.H, half = out && s.q < 1, a = half ? s.m : m, go = m.tx && !out ? ME_GO : 0,
-    T = out ? MARK_OUT * (half ? 0.5 + s.q / 2 : 1) : go + MARK_IN, N = Math.ceil(T * 0.12), wide = out && !half && !!m.tx, words = !!m.tx && !wide, bk = document.createElement('div'), gp = document.createElement('div'), kf = [], el = [], all = [], st = [], i, j, D = 0, K, ic, fc, tw, tx = 0, ty = 0, g, o = { duration: T, fill: 'both' };
+function markMove(out, m, s) {                                     // its pieces, all in their place, not yet seen and not yet moving (markLet)
+  s = s || { q: 1, e: 0 };
+  var W = m.W, H = m.H, half = out && s.q < 1, a = half ? s.m : m, go = m.tx && !out ? ME_GO : 0,
+    T = out ? MARK_OUT * (half ? 0.5 + s.q / 2 : 1) : go + MARK_IN, N = Math.ceil(T * 0.12), wide = out && !half && !!m.tx, words = !!m.tx && !wide, bk = document.createElement('div'), w = document.createElement('div'), gp = document.createElement('div'), box = bk, kf = [], el = [], all = [], st = [], i, j, D = 0, K, ic, fc, tw, tx = 0, ty = 0, g, o = { duration: T, fill: 'both' };
   function part(v, x, y) { return Math.max(0, Math.min(1, (v - x) / (y - x))); }
   function mix(x, y, v) { return x + (y - x) * v; }
   function px(x, y) { return 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px)'; }
   function at(t) { var p = markPace(t / T); return out ? { q: s.q * (1 - p), e: half ? s.e * (1 - p) : 0, p: p, m: m } : { q: markPace((t - go) / MARK_IN), e: words ? markPace(t / ME_IN) : 0, p: 1, m: m }; }
-  function add(cls, n) { n = n || document.createElement('i'); if (cls) n.className = cls; (/^mk-[db]$/.test(cls) ? gp : bk).appendChild(n); el.push(n); kf.push([]); return n; }
-  clearTimeout(inT);
+  function add(cls, n) { n = n || document.createElement('i'); if (cls) n.className = cls; box.appendChild(n); el.push(n); kf.push([]); return n; }
   for (i = 0; i <= N; i++) {                                       // the round window at each step (120 a second)
     j = at(T * i / N); j.k = mix(a.k, m.k, j.p); j.X = mix(a.x, m.x, j.p); j.Y = mix(a.y, m.y, j.p);
     j.x = mix(j.X + j.k * mix(-m.w / 2, m.hx - m.h / 2, j.e), 0, j.q); j.w = mix(j.X + j.k * mix(m.w / 2, m.hx + m.h / 2, j.e), W, j.q) - j.x;
     j.y = mix(j.Y - j.k * m.h / 2, 0, j.q); j.h = mix(j.Y + j.k * m.h / 2, H, j.q) - j.y; j.r = Math.min(j.w, j.h) / 2 * (1 - j.q) * (1 - j.q);
     D = Math.max(D, 2 * j.r); st.push(j);
   }
-  bk.className = 'mk-bk'; bk.setAttribute('aria-hidden', 'true');
-  add('mk-v'); bk.appendChild(gp); for (i = 0; i < 4; i++) { ic = add('mk-d'); ic.style.width = ic.style.height = D.toFixed(2) + 'px'; } add('mk-b'); add('mk-b');
+  bk.className = 'mk-rd'; bk.setAttribute('aria-hidden', 'true'); w.className = 'mk-w'; w.style.transformOrigin = m.x + 'px ' + m.y + 'px';
+  add('mk-v'); box = bk.appendChild(w).appendChild(gp); for (i = 0; i < 4; i++) { ic = add('mk-d'); ic.style.width = ic.style.height = D.toFixed(2) + 'px'; } add('mk-b'); add('mk-b'); box = w;
   if (words) {                                                     // the words behind an edge just before the hexagon (its corner reaches 8.6 px from its middle)
-    tw = document.createElement('div'); tw.className = 'mk-tw'; bk.appendChild(tw);
+    tw = document.createElement('div'); tw.className = 'mk-tw'; w.appendChild(tw);
     el.push(tw.appendChild(document.createElement('span'))); kf.push([]); j = el[7]; j.className = 'mk-tx'; j.textContent = m.tx;
     tx = a.x + (m.hx + 10) * a.k; ty = a.y - m.h / 2 * a.k; tw.style.left = tx.toFixed(2) + 'px'; tw.style.top = ty.toFixed(2) + 'px'; tw.style.width = (a.x + m.w / 2 * a.k - tx).toFixed(2) + 'px'; tw.style.height = (m.h * a.k).toFixed(2) + 'px';
   }
-  fc = document.createElement('div'); fc.className = 'mk-fc' + (wide ? ' wide' : ''); ic = fc.appendChild(m.el.querySelector('.mi').cloneNode(true)); if (wide) fc.appendChild(document.createTextNode(m.tx));
+  fc = document.createElement('div'); fc.className = 'mk-fc' + (wide ? ' wide' : ''); ic = fc.appendChild(m.ic.cloneNode(true)); if (wide) fc.appendChild(document.createTextNode(m.tx));
   function big(q) { return 1 + (W / (wide ? m.w : m.h) - 1) * Math.min(q, 0.42); }   // the mark grows with its patch; past .42 it is not seen
   K = big(1); fc.style.transform = 'scale(' + K.toFixed(4) + ')'; add('mk-gh', document.createElement('div')).appendChild(fc);
   st.forEach(function (j) {
@@ -8535,36 +8544,114 @@ function markMove(out, m, s) {
     c.push({ transform: px(mix(j.X + hx * j.k, W / 2, j.q) - (wide ? m.w / 2 : 11) * b, mix(j.Y, H / 2, j.q) - 22 * b) + ' scale(' + (b / K).toFixed(5) + ')', opacity: 1 - part(j.q, 0.2, 0.42) });
     j.c = { transform: px(j.x + (j.w - W * z) / 2, j.y) + ' scale(' + z.toFixed(5) + ')', opacity: part(j.q, 0.36, 0.66) }; j.i = { transform: 'rotate(' + (ME_TURN * j.e).toFixed(2) + 'deg)' };
   });
-  el.push(pg); kf.push(st.map(function (j) { return j.c; }));
   if (words) { el.push(ic); kf.push(st.map(function (j) { return j.i; })); }
   /* 3.312.0 the mark's patch is glass, the window solid: one fades into the other in the first (on the way back the last) 40 ms, so nothing jumps */
   g = st.map(function (j, i) { return out ? part(T * (1 - i / N), 0, 40) : part(T * i / N, 0, 40); });
-  el.push(gp, m.el); kf.push(g.map(function (v) { return { opacity: v }; }), g.map(function (v) { return { opacity: 1 - v }; }));
-  markNow = g = { out: out, el: m.el, bk: bk, all: all, at: at, bar: elPhone.classList.contains('bar-top') };
-  elPhone.insertBefore(bk, pg); pg.className = out ? 'mk-pg' : 'mk-pg mk-hd'; un.className = 'mk-un'; outEl.className += ' mk-off'; m.el.classList.add('mk-no');   // (the mark itself is the moving one meanwhile: never two)
+  el.push(gp); kf.push(g.map(function (v) { return { opacity: v }; }));
+  elPhone.insertBefore(bk, out && outEl ? outEl : elScreens);
+  el.forEach(function (n, i) { var a = n.animate(kf[i], o); a.pause(); all.push(a); });
+  return { out: out, el: null, bk: bk, w: w, all: all, pg: null, at: at, T: T, o: o, kf: st.map(function (j) { return j.c; }), gl: g.map(function (v) { return { opacity: 1 - v }; }) };
+}
+function markOver(g, pg) { g.all.push(g.pg = pg.animate(g.kf, g.o)); return g.pg; }   // the moving page, over its pieces
+function markGlass(g, el) { g.el = el; g.all.push(g.fd = el.animate(g.gl, g.o)); return g.fd; }   // the mark's glass fades as the window comes
+function markLet(g, now) {                                         // now: they were ready, so they are on their way in this very picture (left to itself, the browser waits one more)
+  var t = document.timeline.currentTime, u = g.up;
+  g.bk.className = 'mk-bk'; if (g.el) g.el.classList.add('mk-no');   // (the mark itself is the moving one meanwhile: only its glass is still seen, as it fades)
+  if (u && u.playState === 'running') g.w.animate([{ transform: 'scale(' + 1 / MARK_K + ')' }, { transform: 'none' }], u.effect.getTiming()).startTime = u.startTime;
+  g.all.forEach(function (a) { if (now) a.startTime = t; else a.play(); });
+}
+/* under the finger: ready for the hexagon grown whole (g.up: its growing, which goes on in its pieces if the finger is lifted sooner) */
+function markReady(el) {
+  var open = el.getAttribute('data-act') !== 'back', m = open ? null : markTo(), g;
+  markUnset();
+  if (!markOk() || markWait || markNow || outEl || !el.isConnected || !(open || m)) return;
+  if (open) {
+    m = markTake(el); m.k = MARK_K; g = markMove(false, m); markGlass(g, el).pause();
+    g.up = el.getAnimations().filter(function (x) { return x.transitionProperty === 'transform'; })[0];
+  } else { g = markMove(true, m); markOver(g, elScreens).pause(); }
+  markSet = { m: m, g: g, el: el, r: zR(el) };
+}
+function markUnset() { if (markSet) markDrop(markSet.g); markSet = null; }
+function markPic(fn) {                                             // just after the next picture is handed over: by a timer, or with the picture after it (Chrome holds timers back while a finger is down)
+  function f() { var g = fn; fn = null; if (g) g(); }
+  requestAnimationFrame(function () { setTimeout(f, 0); requestAnimationFrame(f); });
+}
+function markDown(ev) {
+  var el = ev.target.closest ? ev.target.closest('.prof-gear,.pf-me,[data-act="back"]') : null, id;
+  if (!el || !ev.isPrimary || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
+  id = ++markDn; markPic(function () { if (markDn === id) markReady(el); });   // (after the first picture of its growing, which is not held up)
+}
+function markUp() { var id = ++markDn; if (markSet) setTimeout(function () { if (markDn === id) markUnset(); }, 500); }   // (no tap came of it)
+/* the tap: off they go, and the page is built just after their first picture */
+function markGo(w, now) {
+  var due = function () { if (markWait === w) markDue(); };
+  markSet = null; markWait = w; w.g.go = true;
+  if (w.g.out) elScreens.className = 'mk-pg mk-off';
+  markLet(w.g, now); lock(400);
+  markPic(due); w.t = setTimeout(due, 150);                        // (should the phone draw nothing just now)
+}
+function markTap(el, to) {                                         // one of the two hexagons is tapped
+  var w = markSet, r = zR(el);
+  if (!w || w.el !== el || Math.abs(w.r.left + w.r.right - r.left - r.right) > 1 || Math.abs(w.r.top + w.r.bottom - r.top - r.bottom) > 1) { markUnset(); w = null; }   // (a tap too short to make it ready, or it stands elsewhere now)
+  w = w || { m: markTake(el) }; w.to = to;
+  if (w.g) markGo(w, true); else { w.g = markMove(false, w.m); markGlass(w.g, el).pause(); markGo(w); }
+}
+function markTo() {                                                // where Back closes this page into: the hexagon it came out of, if nothing changed its place meanwhile
+  var h = markHome, n = stack.length;
+  return h && n > 1 && markOpen === stack[n - 1].s && stack[n - 2].s === 'profile' && h.W === elPhone.clientWidth && h.H === elPhone.clientHeight ? h : null;
+}
+function markBack() {                                              // Back: true if the page closes into its hexagon at once
+  var m = markTo(), w = markSet, g;
+  if (!m || !markOk() || markNow || outEl) return false;
+  if (w && w.m !== m) { markUnset(); w = null; }
+  stack.pop();
+  if (w) markGo(w, true); else { g = markMove(true, m); markOver(g, elScreens); markGo({ m: m, g: g }); }
+  return true;
+}
+function markDue() {
+  var w = markWait;
+  if (!w) return;
+  markWait = null; clearTimeout(w.t);
+  markFrom = w; if (w.g.out) paint(); else go(w.to); markFrom = null;
+  if (markNow !== w.g) markDrop(w.g);                              // (another page came instead)
+}
+/* its page is there: from now to the end */
+function markPage(g) {
+  var out = g.out, pg = out ? outEl : elScreens, z = g.all[0], a, on = function () { a.startTime = z.startTime; };
+  clearTimeout(inT);
+  markNow = g; g.bar = elPhone.classList.contains('bar-top');
+  pg.className = 'mk-pg'; (out ? elScreens : outEl).className = 'mk-un'; outEl.className += ' mk-off';
   if (!out) elPhone.classList.add('bar-top');                      // the top fade is the new page's: it comes when the page is there
-  el.forEach(function (n, i) { all.push(n.animate(kf[i], o)); });
-  all[0].onfinish = function () { if (markNow === g) outStop(); };
-  if (!out) requestAnimationFrame(function () { requestAnimationFrame(function () { if (markNow === g) pg.className = 'mk-pg'; }); });   // (the new page shows later on the way: the first picture does not wait until it is drawn)
-  g.t = setTimeout(all[0].onfinish, T + 400);                      // (should the phone never say that it ended)
-  if (T > CONFIG.NAV_LOCK_MS) lock(T);                             // (no tap lands on a page that still moves)
+  if (!g.pg) { a = markOver(g, pg); if (g.go) { if (z.startTime === null) z.ready.then(on, function () { /* stopped before it began */ }); else on(); } }   // (on its pieces' clock)
+  if (out) { a = markGlass(g, g.el); if (!g.go) a.pause(); else { g.el.classList.add('mk-no'); if (z.startTime === null) z.ready.then(on, function () { /* stopped before it began */ }); else on(); } }
+  if (!g.go) markLet(g);
+  z.onfinish = function () { if (markNow === g) outStop(); };
+  g.t = setTimeout(z.onfinish, z.playState === 'finished' ? 0 : g.T + 400);   // (should the phone never say that it ended)
+  if (g.T > CONFIG.NAV_LOCK_MS) lock(g.T);                         // (no tap lands on a page that still moves)
 }
 /* which way this page change goes: out of the hexagon just tapped, back into the one now on the You tab, or neither (the fade) */
-function markPlan(to, from, mk, s) {
-  var el;
-  if (from === 'profile' && has(MARK, to)) markOpen = mk ? to : '';
+function markPlan(to, from, w, s) {
+  var el, m, g = w && w.g;
+  if (from === 'profile' && has(MARK, to)) markOpen = w ? to : '';
   if (!markOk()) return;
-  if (mk && has(MARK, to)) { markMove(false, mk, s); return; }
+  if (w && has(MARK, to)) {
+    m = markHome = {}; for (el in w.m) m[el] = w.m[el]; m.k = 1;   // (at rest: the finger is long gone when it comes back)
+    markPage(g); return;
+  }
   if (to !== 'profile' || !has(MARK, from) || markOpen !== from) return;
   el = elScreens.querySelector(MARK[from]);
   if (!el || window.getComputedStyle(el).visibility === 'hidden' || zR(el).bottom < zR(elPhone).top + 20) return;
-  markMove(true, markTake(el), s);
+  m = markTake(el);
+  if (g && !(m.tx === w.m.tx && ['x', 'y', 'w', 'h', 'hx', 'tl'].every(function (k) { return Math.abs(m[k] - w.m[k]) < 0.5; }))) { s = g.at(g.all[0].currentTime || 0); markDrop(g); g = null; }   // (its hexagon stands elsewhere now: it goes there from where it is)
+  g = g || markMove(true, m, s); g.el = el; markPage(g);
 }
 function markAt() { var m = markNow; return m && !m.out ? m.at(m.all[0].currentTime || 0) : { q: 1, e: 0 }; }   // (Back pressed while it still opens: it goes back from where it is)
 
 /* CHANGE #5: one screen in the DOM at a time. The old screen is replaced in the same
    tick, so screens can never stack up, however fast the user taps. */
 function paint(quiet) {
+  if (markWait) { if (quiet) markDue(); else { markDrop(markWait.g); clearTimeout(markWait.t); markWait = null; } }   // 3.313.0 (something else is drawn while a page is on its way)
+  markUnset();
   var nav = quiet ? null : navCapture();            // 3.36.0 the mark at the top left, carried over to the next screen (§12.18)
   navStop();                                        // 3.35.0 (a morph still going ends with any new drawing)
   var keep = quiet ? curScroll() : 0, was = stack.length ? top() : null, e, html, sc, old = elScreens.firstChild, off, offMs = 0, wide, mq, mk = quiet ? null : markFrom;
@@ -8816,6 +8903,7 @@ function toLogin(p) { stack = [{ s: 'hi' }, { s: 'login', p: p || {} }]; paint()
    Returns false when there is nowhere left to go. */
 function appBack() {
   if (busyOn) return true;                          // a network step is finishing: stay put
+  markDue();                                        // 3.313.0 (a page just on its way: it is there first, then it goes back)
   if (celeEl) { closeCelebration(); afterCele(); return true; }
   if (modalOpen) { hideModal(); return true; }
   var e = top();
@@ -8828,6 +8916,7 @@ function appBack() {
   }
   if (e.s === 'dp-edit') { if (!DE || !DE.back || !DE.back()) dpLeave(); return true; }   // 3.303.0 a step back; from the first, out, nothing kept
   if (e.s === 'profile' && PF && PF.shut()) return true;   // 3.299.0 the open cover shuts first
+  if (markBack()) return true;                      // 3.313.0 into the hexagon it came out of
   if (stack.length > 1) { stack.pop(); paint(); return true; }
   if (e.s === 'course' && e.p && e.p.must && user && user.guest) { reset('hi'); return true; }   // 3.297.0 the exam question leads back to Welcome
   if (TABS[e.s] && e.s !== 'home') { reset('home'); return true; }
@@ -10218,7 +10307,7 @@ function lnCard(k, go, act) {
   var it = S.items[k];
   return '<div class="page bg-practice practice qz ln"><div class="q-header"><button class="icon-btn" data-act="quit" aria-label="Quit session">' + li('close') + '</button>' + qDots(false, k) + '<span class="q-hd-sp" aria-hidden="true"></span></div>' +
     '<div class="q-body"><div class="ln-fig" aria-hidden="true">' + it.card.fig + '</div><div class="q-text ln-t" lang="hi" role="heading" aria-level="2">' + esc(it.card.t) + '</div><div class="q-text ln-b" lang="hi">' + it.card.b + '</div></div>' +
-    '<div class="q-dock"><button type="button" class="btn btn-primary ln-go" data-act="' + act + '">' + go + '</button></div></div>';
+    '<div class="q-dock"><button type="button" class="btn btn-neutral ln-go" data-act="' + act + '">' + go + '</button></div></div>';   // 3.313.0 (the owner) every Continue alike; it was orange
 }
 /* the open step's name for "Back to …": a card is not a question, and only the questions are counted (3.213.0) */
 function qBackTo() {
@@ -10248,7 +10337,7 @@ function trFit(ch) { return TRAIN[ch].levels.every(function (l) { return l.kind 
 function trGo(ch, lv) { if (trFit(ch)) trStart(ch); else go('train', { ch: ch, lv: lv }); }
 ACTIONS.train = function (el) { var ch = el.getAttribute('data-ch') || ''; if (has(TRAIN, ch) && trOpen(user, topicsOf(user), ch)) trGo(ch, trFirst(user, ch)); };
 /* the checks open a training directly (a browser run by a test only: navigator.webdriver) */
-if (navigator.webdriver) window.__iopetOpenTrain = function (ch) { if (has(TRAIN, ch)) trGo(ch, 0); };
+if (navigator.webdriver) window.__iopetOpenTrain = function (ch) { if (!ch) return Object.keys(TRAIN); if (has(TRAIN, ch)) trGo(ch, 0); };
 if (navigator.webdriver) window.__iopetProf = { crop: function () { return CROP; }, dp: function () { return DE; }, screen: function () { return top().s; }, user: function () { return user; }, repaint: function () { repaint(); }, pf: function () { return PF && PF.at(); }, cover: function () { return { id: COVER.id, on: !!COVER.im, none: COVER.none }; } };   // 3.295.0 the checks move a picture
 if (navigator.webdriver) window.__iopetQz = { s: function () { return S; }, repaint: function () { repaint(); }, bank: function () { return BANK; } };   // 3.247.0 the checks open any question in a set
 ACTIONS['train-locked'] = function () { sense('refuse'); toast('Training opens when you pass Mark 1.', li('lock', 18)); };
@@ -10298,7 +10387,7 @@ function trMount(root, ch, p) {
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function sv(tag, at) { var e = document.createElementNS(NS, tag), k; for (k in at) if (has(at, k)) e.setAttribute(k, at[k]); return e; }
   function button(cls, label, fn) { var b = h('button', 'btn ' + cls, label); b.type = 'button'; b.onclick = fn; return b; }
-  function clear() { $stage.innerHTML = ''; $dock.innerHTML = ''; $stage.scrollTop = 0; }
+  function clear() { var gh = root.querySelector('.tr-ghost'); if (gh) gh.parentNode.removeChild(gh); $stage.classList.remove('tr-xin', 'tr-lay'); $stage.style.transitionDelay = ''; $stage.innerHTML = ''; $dock.innerHTML = ''; $stage.scrollTop = 0; }   // (left in the middle of a replay: nothing of it stays)
   $stage.addEventListener('click', function () { var t = $dock.querySelector('.tr-try'); if (t && t._fold) t._fold(); });   // 3.284.4 a tap on the page above Try again is Try again
   function contentW() { return Math.min(root.clientWidth || window.innerWidth, 412) - 48; }
   var seen = {};
@@ -10374,39 +10463,34 @@ function trMount(root, ch, p) {
     pass(own !== false);
     $dock.innerHTML = '';
     /* 3.243.0 (the owner) every Training alike: shown by itself, the panel says Not quite, as in a figure's Training */
-    var w = h('div', 'qz tr-res'), r = h('div', 'q-result ' + (own ? 'ok' : 'bad') + ' fresh'), hd = h('div', 'qr-head'), rb = h('button', 'qr-why hint tr-replay', '<span class="qr-q">' + trRpIcon() + '</span>');
+    var w = h('div', 'qz tr-res'), r = h('div', 'q-result tr-lay ' + (own ? 'ok' : 'bad') + ' fresh'), hd = h('div', 'qr-head'), rb = h('button', 'qr-why hint tr-replay', '<span class="qr-q">' + trRpIcon() + '</span>');
     rb.type = 'button'; rb.setAttribute('aria-label', 'See the answer again, step by step');
-    rb.onclick = function () { if (!demo) rpFrom(rb); rb.classList.remove('hint'); replay(w, rb); };
+    rb.onclick = function () { replay(w, rb); };
     hd.appendChild(h('span', 'fb-title', !own ? (sk ? 'Skipped' : 'Not quite') : again ? 'Well done!' : 'Nice!')); hd.appendChild(rb); hd.appendChild(h('span', 'qr-sp'));
-    r.appendChild(hd); r.appendChild(button('qr-go ' + (own ? 'ok' : 'plain'), 'Continue', next)); w.appendChild(r); $dock.appendChild(w);
+    r.appendChild(hd); r.appendChild(button('qr-go ' + (own ? 'ok' : 'plain'), 'Continue', next)); w.appendChild(r); $dock.appendChild(w); $stage.classList.add('tr-lay');
   }
   function replay(w, rb) {
     if (demo) return;
-    demo = true; rb.blur(); w.firstChild.classList.remove('fresh'); w.firstChild.classList.remove('tr-back');   // 3.255.0 its coming-back animation would play again when the panel is put back during the replay
-    rb.classList.add('rp-go');                                         // 3.259.0 not 'spin': that is the busy spinner (a ring with a coloured arc); 3.254.0 (the owner) the roll once, then the panel goes down while the answer plays
+    demo = true; w.firstChild.classList.remove('fresh'); w.firstChild.classList.remove('tr-back');   // 3.255.0 its coming-back animation would play again when the panel is put back during the replay
     var g = ++gen;
-    /* 3.287.0 (the owner, 20 Dec 2026): at the tap, all at once, in TR_RP_MS (500 ms): the button grows and its arrow rolls round, the
-       answer in the figure fades out as the figure at the start fades in, and the panel goes down; TR_RP_GAP (75 ms) later the answer
-       starts to show itself. The panel is put back (build) before it is sent down, so it slides from where it stood */
-    function build() {
-      $stage.innerHTML = ''; $dock.innerHTML = ''; demoFn = null; level(LV[cur]);
-      $dock.innerHTML = ''; $dock.appendChild(w); void w.offsetWidth; trAway(w.firstChild);
-    }
-    function go() { if (g === gen && demoFn) demoFn(); }
-    setTimeout(function () { rb.classList.remove('rp-go'); }, calm ? 0 : TR_RP_MS);   // its roll is over: it must not roll again when the panel is put back
-    trXfade($stage, build, function () { return $stage; }, function () { setTimeout(go, calm ? 0 : TR_RP_GAP); }, calm);
+    /* 3.313.0 the figure at its start; the level's own bar (Skip, Check) it draws too is not needed. The panel is not touched: its button still rolls */
+    trReplay(rb, w.firstChild, function () { return $stage; }, function () {
+      var i;
+      $stage.innerHTML = ''; demoFn = null; level(LV[cur]);
+      for (i = $dock.children.length - 1; i >= 0; i--) if ($dock.children[i] !== w) $dock.removeChild($dock.children[i]);
+    }, function () { return g === gen && document.body.contains(root); }, function () { if (demoFn) demoFn(); }, function () { /* (another level is on the page) */ });
   }
   function demoEnd() {
     demo = false; var rb = $dock.querySelector('.tr-replay'), r = $dock.querySelector('.tr-res > .q-result');
     if (rb) rb.classList.remove('rp-go');
-    if (r) { r.classList.remove('tr-away'); r.classList.add('tr-back'); }   // 3.254.0 the panel comes back once the answer is in
+    if (r) { r.style.transitionDelay = ''; r.classList.remove('tr-away'); r.classList.add('tr-back'); }   // 3.254.0 the panel comes back once the answer is in
   }
   function finish() {
     clear(); dots(-1); view = null;
     var hero = h('div', 'tr-end'), m = h('div', 'tr-medal', li('check', 48)), k;
     if (!calm) for (k = 0; k < 12; k++) { var sp = h('i', 'tr-spark'); sp.style.cssText = '--a:' + (k * 30) + 'deg;--sc:' + TR_COL[k % 4]; m.appendChild(sp); }
     hero.appendChild(m); $stage.appendChild(hero);
-    $dock.appendChild(button('btn-primary', 'Continue', function () { appBack(); }));
+    $dock.appendChild(button('btn-neutral', 'Continue', function () { appBack(); }));   // 3.313.0 (the owner) every Continue alike; it was orange
     sense('milestone');
   }
   /* a figure drawn as the exam draws it: thin lines between the cells, the outline heavier */
@@ -10784,61 +10868,129 @@ function fitRetry(it) {
 /* 3.243.0 (the owner, 14 Dec 2026) a Training level done: the figure goes back to the start and the answer is shown again, step by step */
 /* 3.256.0 (the owner, 14 Dec 2026): the replay, gently. The panel slides down just out of sight; the solved figure fades out while
    the figure as it was at the start fades in where it stood (one crossfade: what does not change does not seem to move) */
-function trAway(r) {
+function trAway(r, at) {                                           // at: in how many ms it sets out (the phone's compositor keeps the time)
   if (!r) return;
   r.classList.remove('tr-back');
   var b = r.getBoundingClientRect(); r.style.setProperty('--away', Math.max(0, Math.ceil(window.innerHeight - b.top + b.height)) + 'px');   // past the screen's foot even if the page below it moves
+  r.style.transitionDelay = at ? at + 'ms' : '';
   r.classList.add('tr-away');
 }
-/* 3.287.0 (the owner, 20 Dec 2026: "reverse dabate hi ... 500 ms ... uske 75 ms baad sahi answer uthe"): the replay's roll, the crossfade
-   and the panel going down all start at the tap and take TR_RP_MS (--t-rp-tap, --t-xfade); the answer starts TR_RP_GAP after them */
-var TR_RP_MS = 500, TR_RP_GAP = 75;
-/* where the button and its arrow stand now (the repeat may be half way): the tap's roll starts there */
-function rpFrom(rb, from) {
-  var m, q, a, k;
-  if (!rb || !window.getComputedStyle) return;
-  if (from) { rb.style.setProperty('--rp0', from.style.getPropertyValue('--rp0')); rb.style.setProperty('--rq0', from.style.getPropertyValue('--rq0')); return; }
-  q = rb.querySelector('.qr-q');
-  m = /matrix\(([^,]+),\s*([^,]+)/.exec(getComputedStyle(rb).transform || ''); k = m ? Math.sqrt(m[1] * m[1] + m[2] * m[2]) : 1;
-  m = q && /matrix\(([^,]+),\s*([^,]+)/.exec(getComputedStyle(q).transform || ''); a = m ? Math.atan2(+m[2], +m[1]) * 180 / Math.PI : 0;
-  rb.style.setProperty('--rp0', (Math.round(k * 1000) / 1000) + ''); rb.style.setProperty('--rq0', (Math.round(a * 10) / 10) + 'deg');
+/* 3.313.0 (the owner, 24 Dec 2026: "its patch grew once, the arrow went once round, and then the solution came; now the solution comes at once.
+   Bring it back, smoother, with 0 % lag") THE REPLAY'S TAP, one and the same in every Training. Since 3.287.0 the panel had gone down in the
+   very moment the roll began, so the roll played where no one could see it.
+   1. The patch grows under the finger, at the touch, as the You tab's hexagons do. At the tap its arrow goes once round and the patch settles
+      with it: TR_RP_MS. All else stands still.
+   2. Then the panel goes down (--t-away) and the figure goes back to its start in one crossfade (TR_FADE_MS, --t-xfade).
+   3. TR_RP_GAP later the answer plays.
+   No lag: only transform and opacity move, so the phone's compositor plays it all by itself. What takes work (the figure at its start, drawn
+   under a still copy of the solved one) is done while the arrow rolls, and the panel and the fade are handed over then too, timed to set out
+   as the roll ends: a busy phone cannot hold them up */
+var TR_RP_MS = 500, TR_FADE_MS = 500, TR_RP_GAP = 75, RP_K = 1.15, RP_UP = 0.22;   // (the patch is up in the first 22 % and back in the last)
+function rpMoves(rb) { return !!(rb && rb.animate) && !motionOff() && !qMotionOff(); }   // (Reduce animations leaves a question's own motion on: calmClass)
+function rpAn(el, kf, o) { var m = el.animate(kf, o); if (document.timeline) m.startTime = document.timeline.currentTime; return m; }   // it sets out in this very picture (left to itself, the browser waits one more)
+function rpNow(rb) { var m = /matrix\(([^,]+)/.exec(window.getComputedStyle(rb).transform || ''); return m ? +m[1] : 1; }   // how large the patch is seen
+function rpGrow(rb) {                                               // from the size it is seen at (its own repeat may have it half way)
+  rb._up = rpAn(rb, [{ transform: 'scale(' + rpNow(rb) + ')' }, { transform: 'scale(' + RP_K + ')' }], { duration: TR_RP_MS * RP_UP, easing: EASE_STD, fill: 'forwards' });
 }
-function trXfade(el, rebuild, find, done, calm) {
-  if (calm || !el || !elPhone) { rebuild(); done(); return; }
-  var pr = elPhone.getBoundingClientRect(), r = el.getBoundingClientRect(), gh = el.cloneNode(true), ne;
-  gh.removeAttribute('id'); gh.setAttribute('aria-hidden', 'true'); gh.classList.add('tr-ghost');
-  /* 3.287.0 a piece still moving (its animation is not copied) is held in the copy where it is seen, so it does not jump home */
-  (function (a, b) { var i, cs; for (i = 0; i < a.length && b[i]; i++) if (a[i].getAnimations && a[i].getAnimations().length) { cs = getComputedStyle(a[i]); b[i].style.transform = cs.transform; b[i].style.transformOrigin = cs.transformOrigin; b[i].style.opacity = cs.opacity; } })(el.querySelectorAll('*'), gh.querySelectorAll('*'));
-  gh.style.left = (r.left - pr.left) + 'px'; gh.style.top = (r.top - pr.top) + 'px'; gh.style.width = r.width + 'px'; gh.style.height = r.height + 'px';
-  elPhone.appendChild(gh);
-  rebuild(); ne = find();
-  if (ne) { ne.style.opacity = '0'; ne.classList.add('tr-xin'); void ne.offsetWidth; ne.style.opacity = ''; }
-  void gh.offsetWidth; gh.style.opacity = '0';
-  setTimeout(function () { if (gh.parentNode) gh.parentNode.removeChild(gh); if (ne) ne.classList.remove('tr-xin'); done(); }, TR_RP_MS);
+function rpDown(ev) {
+  var rb = ev.target && ev.target.closest ? ev.target.closest('.tr-replay') : null, EV = ['pointermove', 'pointerup', 'pointercancel'];
+  if (!rb || rb._up || !ev.isPrimary || (ev.pointerType === 'mouse' && ev.button !== 0) || !rpMoves(rb)) return;
+  rpGrow(rb);
+  function off(e) {                                                // no tap came (the finger slid off, or the page took it): back to where its repeat has it
+    var r = rb.getBoundingClientRect(), k;
+    if (e.pointerId !== ev.pointerId || (e.type === 'pointermove' && e.clientX > r.left - 8 && e.clientX < r.right + 8 && e.clientY > r.top - 8 && e.clientY < r.bottom + 8)) return;
+    EV.forEach(function (n) { window.removeEventListener(n, off, true); });
+    setTimeout(function () {
+      if (!rb._up || rb.classList.contains('rp-go')) return;
+      k = rpNow(rb); rb._up.cancel(); rb._up = null;
+      rpAn(rb, [{ transform: 'scale(' + k + ')' }, { transform: 'scale(' + rpNow(rb) + ')' }], { duration: TR_RP_MS * RP_UP, easing: EASE_STD });
+    }, e.type === 'pointerup' ? 100 : 0);
+  }
+  EV.forEach(function (n) { window.addEventListener(n, off, true); });
+}
+/* the arrow's way round at the hexagons' pace (markPace: up to speed in the first fifth, then even, a soft stop), but from the speed u it already
+   has (against the whole way's mean; 0 from rest): a tap in the middle of its own repeat goes on from there, with no stop and no jerk */
+function rpPace(x, u) {
+  var A = 0.2, D = 0.45, V = (1 - A * u / 2) / (1 - (A + D) / 2), y = 1 - x;
+  return x <= 0 ? 0 : x >= 1 ? 1 : x < A ? u * x + (V - u) * x * x / (2 * A) : y > D ? A * (u + V) / 2 + V * (x - A) : 1 - V * (y / 2 - D / (2 * Math.PI) * Math.sin(Math.PI * y / D));
+}
+/* the tap's roll: once round from where the arrow stands, to its rest (what its repeat has begun is gone first; hardly begun, that round is the
+   tap's). Gives the running animation, whose end is when the solution comes */
+function rpRoll(rb) {
+  var q = rb.querySelector('.qr-q'), an = q.getAnimations ? q.getAnimations()[0] : null, a, v = 0, way, T, i, n, t, kf = [], roll, back;
+  function turned() { var m = /matrix\(([^,]+),\s*([^,]+)/.exec(window.getComputedStyle(q).transform || ''); return m ? (360 - Math.atan2(+m[2], +m[1]) * 180 / Math.PI) % 360 : 0; }
+  a = turned();
+  if (an && a) { t = an.currentTime; an.currentTime = t + 4; v = turned() - a; v = Math.max(0, v < -180 ? v + 360 : v) / 4; an.currentTime = t; }   // degrees a ms
+  way = 360 - a + (a > 90 ? 360 : 0); T = Math.max(TR_RP_MS, Math.min(1.28 * TR_RP_MS, TR_RP_MS * way / 360)); n = Math.ceil(T * 0.12);   // (120 steps a second)
+  for (i = 0; i <= n; i++) kf.push({ transform: 'rotate(' + -(a + way * rpPace(i / n, v * T / way)).toFixed(2) + 'deg)' });
+  rb.classList.remove('hint'); rb.classList.add('rp-go');          // 3.259.0 not 'spin': that is the busy spinner (a ring with a coloured arc)
+  if (!rb._up) rpGrow(rb);
+  roll = rpAn(q, kf, { duration: T });
+  back = rpAn(rb, [{ transform: 'scale(' + RP_K + ')' }, { transform: 'scale(1)' }], { delay: T * (1 - RP_UP), duration: T * RP_UP, easing: EASE_STD, fill: 'forwards' });
+  back.onfinish = function () { if (rb._up) rb._up.cancel(); rb._up = null; back.cancel(); rb.classList.remove('rp-go'); };
+  return roll;
+}
+/* rb: the button, r: its panel; fig() the figure now on the page; build() draws it at its start; here() is it still this level's replay;
+   play() the answer, step by step; left() the student went on meanwhile */
+function trReplay(rb, r, fig, build, here, play, left) {
+  var roll = rpMoves(rb) ? rpRoll(rb) : null;
+  function go() {
+    var end = roll ? roll.effect.getComputedTiming().endTime : 0, at = roll ? Math.max(0, end - (roll.currentTime || 0)) : 0, el = fig(), gh, ne;
+    if (!here() || !el) { left(); return; }
+    if (qMotionOff()) { build(); trAway(r); play(); return; }
+    gh = trCopy(el); build(); ne = fig();
+    ne.style.transition = 'none'; ne.style.opacity = '0'; ne.classList.add('tr-xin'); trAway(r, at);   // (unseen at once, not faded out)
+    ne.style.transition = ''; ne.style.transitionDelay = gh.style.transitionDelay = at + 'ms'; ne.style.opacity = ''; gh.style.opacity = '0';
+    if (roll && roll.startTime !== null) [gh, ne, r].forEach(function (e) {   // on the roll's own clock, however long this work took
+      e.getAnimations().forEach(function (m) { if (m.transitionProperty) m.startTime = roll.startTime + end - at; });
+    });
+    setTimeout(function () {
+      if (gh.parentNode) gh.parentNode.removeChild(gh);
+      ne.classList.remove('tr-xin'); ne.style.transitionDelay = '';
+      setTimeout(function () { if (here()) play(); else left(); }, TR_RP_GAP);
+    }, at + TR_FADE_MS);
+  }
+  if (rb) { rb.blur(); rb.classList.remove('hint'); }
+  if (roll) requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(go, 30); }); });   // the roll is on its way first
+  else go();
+}
+/* a still copy of the figure, lying exactly on it. A piece still moving (its animation is not copied) is held where it is seen */
+function trCopy(el) {
+  var gh = el.cloneNode(true), r = zR(el), b, A, B, L = el.getAnimations ? el.getAnimations({ subtree: true }) : [];
+  gh.removeAttribute('id'); gh.setAttribute('aria-hidden', 'true'); gh.classList.add('tr-ghost'); gh.style.transition = '';
+  if (L.length) {
+    A = [].slice.call(el.querySelectorAll('*')); B = gh.querySelectorAll('*');
+    L.forEach(function (m) { var i = m.effect ? A.indexOf(m.effect.target) : -1, cs; if (i < 0) return; cs = window.getComputedStyle(A[i]); B[i].style.transform = cs.transform; B[i].style.transformOrigin = cs.transformOrigin; B[i].style.opacity = cs.opacity; });
+  }
+  gh.style.left = gh.style.top = '0px'; gh.style.width = r.width + 'px'; gh.style.height = r.height + 'px';
+  el.parentNode.appendChild(gh); b = zR(gh);                       // (in the figure's own page: it scrolls with it, and goes with it)
+  gh.style.left = (r.left - b.left) + 'px'; gh.style.top = (r.top - b.top) + 'px';
+  return gh;
+}
+/* Continue tapped while the arrow rolls: the solved figure leaves with its page, it does not wait for the roll's end */
+function trHurry(pg) {
+  var gh = pg.querySelector('.tr-ghost'), o;
+  if (!gh) return;
+  o = window.getComputedStyle(gh).opacity; gh.style.transition = 'none'; gh.style.opacity = o; void gh.offsetWidth;
+  gh.style.transition = gh.style.transitionDelay = ''; gh.style.opacity = '0';
 }
 ACTIONS['tr-replay'] = function () {
   var it = S && !S.done ? S.items[S.i] : null, g;
   if (!it || !it.g || (it.g.t !== 'fit' && it.g.t !== 'vn') || it.demo || qStage(it) !== 'done') return;
-  g = it.g; it.demo = true; it.replaySeen = true; it.fixed = false; it.touch = '';
+  g = it.g; it.demo = true; it.replaySeen = true; it.fixed = false; it.touch = ''; it.run = (it.run || 0) + 1;
   if (g.t === 'vn') { vnReplay(it); return; }
   /* 3.254.0 (the owner, 14 Dec 2026): the button rolls once, the panel goes down out of the way, the answer is shown, the panel comes back */
-  trQzReplay(it, '.qz .gm-fit', function () { g.pcs.forEach(function (p) { it.P[p.id] = { k: 0, z: -1, r: 0, c: 0, out: false, lock: false }; }); }, function () { fitSteps(it); });
+  trQzReplay(it, '.qz .gm-fit', function () { g.pcs.forEach(function (p) { it.P[p.id] = { k: 0, z: -1, r: 0, c: 0, out: false, lock: false }; }); return fitHtml(it, 'done'); }, function () { fitSteps(it); });
 };
-/* 3.287.0 (the owner, 20 Dec 2026) a question's replay, every kind alike (as a Training's, trMount): at the tap, together, in TR_RP_MS,
-   the button grows and rolls, the answer fades out as the start fades in, and the panel slides down; the answer TR_RP_GAP later. The
-   page drawn anew (repaint) gets the button's roll and the panel's slide back, from where they stood, so neither jumps */
-function trQzReplay(it, sel, reset, steps) {
-  var off = qMotionOff(), rb = document.querySelector('.qz .tr-replay'), t0 = Date.now();
-  if (rb) { rpFrom(rb); rb.classList.remove('hint'); rb.classList.add('rp-go'); rb.blur(); }
-  trXfade(document.querySelector(sel), function () {
-    reset(); repaint();
-    var nb = document.querySelector('.qz .tr-replay'), nf = document.getElementById('fb');
-    if (nb && !off) { rpFrom(nb, rb); nb.classList.add('rp-go'); setTimeout(function () { nb.classList.remove('rp-go'); }, Math.max(0, TR_RP_MS - (Date.now() - t0))); }
-    if (nf) { nf.classList.remove('tr-away'); void nf.offsetWidth; trAway(nf); }
-  }, function () { return document.querySelector(sel); }, function () {
-    setTimeout(function () { if (S && !S.done && S.items[S.i] === it && it.demo) steps(); }, off ? 0 : TR_RP_GAP);
-  }, off);
+/* a question's replay: only the figure is drawn anew, so the button's roll and the panel are not touched by it */
+function trQzReplay(it, sel, start, steps) {
+  function fig() { return elScreens.querySelector(sel); }
+  trReplay(elScreens.querySelector('.qz .tr-replay'), document.getElementById('fb'), fig, function () {
+    var el = fig(), t = document.createElement('div');
+    t.innerHTML = start(); el.parentNode.replaceChild(t.firstChild, el);
+  }, function () { return !!S && !S.done && S.items[S.i] === it && it.demo && typeof S.peek !== 'number' && top().s === 'practice' && !elScreens.querySelector('.qn-out'); }, steps, function () { trLeft(it); });
 }
+function trLeft(it) { if (it.demo) { it.demo = false; gSolve(it); } }   // 3.313.0 the student went on in the middle of a replay: looked at again, the level is solved, as it was
 /* 3.267.0 THE VENN TRAINING (the owner, 17 Dec 2026): three circles of red, green and blue light on a black card, each of its
    seven parts dim until tapped, then lit in its own colour (the parts where circles meet mix as light: yellow, cyan, magenta,
    white). The student taps every part the question asks for, then Check. The parts are numbered as [[venn3]]'s numbers: 0 A only,
@@ -10991,11 +11143,12 @@ ACTIONS.vr = function (el) {
 /* the answer shown, one part at a time (DESIGN §0 row 30): each part wrongly lit goes dim, then each part of the answer lights up,
    VN_GAP (520 ms, as --t-dot) apart; the card's edge turns green only after the last */
 function vnSteps(it, now) {   // now: the replay, its first part lit at once (3.284.5)
-  var g = it.g, list = [], k;
+  var g = it.g, list = [], k, run = it.run = (it.run || 0) + 1;
   for (k = 0; k < 7; k++) if (it.on[k] && g.ans.indexOf(k) < 0) list.push([k, 0]);
   g.ans.forEach(function (k) { if (!it.on[k]) list.push([k, 1]); });
   function one() {
-    if (!S || S.done || S.items[S.i] !== it || it.fixed || top().s !== 'practice') { it.demo = false; return; }
+    if (it.run !== run) return;
+    if (!S || S.done || S.items[S.i] !== it || it.fixed || top().s !== 'practice') { trLeft(it); return; }
     if (!list.length || qMotionOff()) { gSolve(it); it.trBack = it.demo; it.demo = false; repaint(); it.trBack = false; sfx('shown'); return; }
     var m = list.shift();
     if (m[1]) it.on[m[0]] = 1; else delete it.on[m[0]];
@@ -11005,7 +11158,7 @@ function vnSteps(it, now) {   // now: the replay, its first part lit at once (3.
   setTimeout(one, list.length && !qMotionOff() && !now ? VN_GAP : 0);
 }
 /* the replay: the panel steps aside, every part goes dim, then the answer lights up again one part at a time */
-function vnReplay(it) { trQzReplay(it, '.qz .gm-vn', function () { it.on = {}; }, function () { vnSteps(it, true); }); }
+function vnReplay(it) { trQzReplay(it, '.qz .gm-vn', function () { it.on = {}; return vnHtml(it, 'done'); }, function () { vnSteps(it, true); }); }
 function fitSolve(it) {
   var g = it.g, good = fitGood(it), fixed = {}, sol;
   it.fixed = true; it.touch = '';
@@ -11100,10 +11253,11 @@ function fitFly(id, a, turns, ms) {
 /* the steps: the first now, each next one when the last has landed; stops if the question is left */
 var FIT_SHOW = 640, FIT_GAP = 360;   /* 3.243.0 (the owner, 14 Dec 2026) the answer shown, as in every Training: each piece glides 640 ms, 360 ms apart */
 function fitSteps(it) {
-  var g = it.g, list = fitPlan(it), i = 0;
+  var g = it.g, list = fitPlan(it), i = 0, run = it.run = (it.run || 0) + 1;   // run: a newer showing (the replay) ends this one
   it.touch = '';
   function one() {
-    if (!S || S.done || S.items[S.i] !== it || it.fixed || top().s !== 'practice') { it.demo = false; return; }
+    if (it.run !== run) return;
+    if (!S || S.done || S.items[S.i] !== it || it.fixed || top().s !== 'practice') { trLeft(it); return; }
     if (i >= list.length) { fitSolve(it); it.trBack = it.demo; it.demo = false; repaint(); it.trBack = false; sfx('shown'); return; }   // 3.254.0 the panel comes back
     var m = list[i++], P = it.P[m.id], el = elScreens.querySelector('.gm [data-tk="p' + m.id + '"]'), a = el ? zR(el) : null, k0 = P.k;
     if (m.s) { P.k = m.s.k; P.r = m.s.r; P.c = m.s.c; P.z = g.ans; } else { P.z = -1; P.k = 0; P.out = true; }
@@ -12351,7 +12505,7 @@ SCREENS.practice = function () {
     ok = latest === q.a;
     /* the result sheet (3.12.0; 3.32.0 one height in every state, so nothing on the page moves when it comes; the way to the
        answer is one tap away, "Why?", once the answer is shown) */
-    html += '<div class="q-dock res' + (stage === 'done' && it.why ? ' why' : '') + '">' + (fresh ? '<div class="q-ghost' + (latest === -1 && S.ghUp ? ' up' : '') + '" aria-hidden="true"><span class="btn q-skip">Skip</span><span class="btn btn-check">Check</span></div>' : '') + '<div class="q-result ' + (ok ? 'ok' : 'bad') + (stage === 'miss' ? ' try' : '') + (it.why ? ' open' : '') + (fresh ? ' fresh' : '') + (it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '') +
+    html += '<div class="q-dock res' + (stage === 'done' && it.why ? ' why' : '') + '">' + (fresh ? '<div class="q-ghost' + (latest === -1 && S.ghUp ? ' up' : '') + '" aria-hidden="true"><span class="btn q-skip">Skip</span><span class="btn btn-check">Check</span></div>' : '') + '<div class="q-result ' + (ok ? 'ok' : 'bad') + (stage === 'miss' ? ' try' : '') + (it.why ? ' open' : '') + (fresh ? ' fresh' : '') + (it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '') + (S.train ? ' tr-lay' : '') +
       '" id="fb" role="status"><div class="qr-head"><span class="fb-title">' + (ok ? (S.train ? (it.retry || S.trAll0 ? 'Well done!' : 'Nice!') : 'Correct!') : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
       (stage === 'done' && S.train && it.g && (it.g.t === 'fit' || it.g.t === 'vn') ? '<button type="button" class="qr-why tr-replay' + (it.replaySeen ? '' : ' hint') + '" data-act="tr-replay" aria-label="See the answer again, step by step"' + (it.demo ? ' aria-disabled="true"' : '') + '><span class="qr-q">' + trRpIcon() + '</span></button>' : '') +   // 3.243.0 (the owner) every Training
       (stage === 'done' && !S.train ? '<button type="button" class="qr-why' + (it.why || it.whySeen ? '' : ' hint') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (it.why ? 'true' : 'false') + '"><span class="qr-q">?</span></button>' : '') +   // 3.62.0 (the owner) a ? right by the result's word
@@ -12553,6 +12707,7 @@ function swDown(ev) {
   var t = ev.target, pg = elScreens && elScreens.querySelector('.page.qz');
   if (!pg || !S || S.done || dScrub || (ev.pointerType === 'mouse' && ev.button !== 0) || !t || !t.closest || !pg.contains(t)) return;
   if (t.closest('.q-header, .p-dots, .q-dots, .q-dock, input, textarea') || pg.classList.contains('why')) return;   // 3.105.0 (the owner) a game too: sideways is the question's, up and down a card's
+  if (pg.querySelector('.tr-ghost')) return;         // 3.313.0 not while a replay's roll and fade play (under a second)
   if (t.closest('.gm-pad')) return;                  // 3.264.9 the keypad is only typed on: two thumbs at once are two keys, never a swipe
   if (t.closest('.gm-fit .gf-pc')) return;           // 3.260.0 (the owner) only a piece is dragged; off the pieces a swipe turns the level, as everywhere. 3.211.0 a Training figure: its pieces are dragged every way, so no swipe there
   sw = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: Date.now(), dx: 0, on: false, parts: null };
@@ -13089,8 +13244,8 @@ SCREENS.summary = function () {
     html += '<div class="end-mid"><div class="next-card">' + (nx.ch && chHasArt(nx.ch) ? chTile(nx.ch, 40) : '') +
       '<div class="grow"><div class="next-t"' + (nx.ch ? ' lang="hi"' : '') + '>' + esc(nx.ch ? (chapterOf(nx).hi || chapterOf(nx).name) : nx.name) + (nx.mark ? '<span class="mk">M' + nx.mark + '</span>' : '') + '</div></div></div></div>' +
       '<div class="sm-dock end-two">' + (same ? '' : '<button type="button" class="btn btn-line" data-act="again">Practice this again</button>') +
-      (same ? '<button type="button" class="btn btn-primary" data-act="again">Next set</button>'
-          : '<button type="button" class="btn btn-primary" data-act="start" data-topic="' + nx.id + '">Start</button>') + '</div></div>';
+      (same ? '<button type="button" class="btn btn-neutral" data-act="again">Next set</button>'   /* 3.313.0 (the owner) as the Continue before it, not orange */
+          : '<button type="button" class="btn btn-neutral" data-act="start" data-topic="' + nx.id + '">Start</button>') + '</div></div>';
     return html;
   }
   return html + '<div class="sm-dock' + (k === 'xp' ? ' end-two' : '') + '">' + (k === 'xp' ? '<button type="button" class="btn btn-line" data-act="review">Review answers</button>' : '') + '<button type="button" class="btn btn-neutral end-go" data-act="end-go"' + (calm || S.endReady ? '' : ' disabled') + '>Continue</button></div></div>';
@@ -13635,9 +13790,9 @@ SCREENS.profile = function () {
    sheet scrolled up); u is how it blurs: 0 by a tap on the cover (more toward its foot), 1 by the thumb (all of it alike). A tap opens the
    cover part of the way, a second tap all of it; the thumb pulls it as far as it likes, and it comes to rest open or shut. A tap on the
    sheet, a pull up or the phone's Back shuts it. Where it rests is kept with the page, so coming back from Edit profile finds it so. */
-var PF = null, PF_BLUR = 12;
+var PF = null, PF_BLUR = 12, PF_FOG = [0.45, 0.7, 1], PF_ADD = !!(window.CSS && CSS.supports && CSS.supports('mix-blend-mode', 'plus-lighter') && (CSS.supports('backdrop-filter', 'blur(1px)') || CSS.supports('-webkit-backdrop-filter', 'blur(1px)')));
 AFTER.profile = function (sc) {
-  var pg = sc.querySelector('.pf'), pic, add, oth, pap, inn, face, fog, gear, me, topb, y = 0, u = 0, H = 0, cv = 0, half = 1, full = 1, min = 0, raf = 0, due = false, g = 0, gt = 0, gr = 0, going = 0, bk, d = null, ent = top(), self;
+  var pg = sc.querySelector('.pf'), pic, add, oth, pap, inn, face, fog, gear, me, topb, y = 0, u = 0, H = 0, cv = 0, half = 1, full = 1, min = 0, raf = 0, due = false, g = 0, gt = 0, gr = 0, going = 0, bk, d = null, ent = top(), self, sl = null, slT = 0;
   if (!pg) { PF = null; return; }
   function q(c) { return pg.querySelector(c); }
   function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -13673,16 +13828,38 @@ AFTER.profile = function (sc) {
       gr = requestAnimationFrame(f);
     })(g, 0);
   }
+  /* 3.313.0 (the owner, 24 Dec 2026: Edit profile with "0 % lag") WHILE THE SHEET RESTS, ITS BLUR IS DRAWN ONCE. The three fogs blur what lies under them anew in every
+     picture the phone shows: as Edit profile opened over the sheet, that was nine tenths of what each picture cost, and pictures were missed. Where a tap has taken the
+     sheet, the same three steps now lie ready drawn: its rows once sharp and three times blurred, each as much as the fogs together blur it (a blur over a blur: their
+     squares add up), each with the share the fogs' masks leave it at that height, added up. It looks the same; with the sheet's first move the fogs are back */
+  function still(on) {
+    var P = [0, 18, 20, 22, 25, 40, 42, 44, 46, 48, 75, 100], i, b = 0, n;
+    function share(k) {                                            // step k's part at each height, in %: the masks of .pf-f1, .pf-f2 and .pf-f3
+      return 'linear-gradient(' + P.map(function (v) { var a = cl(v / 25, 0, 1), f = cl((v - 18) / 30, 0, 1), c = cl((v - 40) / 35, 0, 1); return 'rgba(0,0,0,' + [(1 - a) * (1 - f) * (1 - c), a * (1 - f) * (1 - c), f * (1 - c), c][k].toFixed(4) + ') ' + v + '%'; }).join() + ')';
+    }
+    function mask(e, v) { e.style.webkitMaskImage = v; e.style.maskImage = v; }
+    clearTimeout(slT);
+    if (sl) { pap.removeChild(sl); sl = null; pap.classList.remove('st'); mask(inn, ''); }
+    if (!on || PF !== self || d || raf || y !== half || u || g !== 1 || calmMotion() || !PF_ADD) return;
+    sl = document.createElement('div'); sl.className = 'pf-still'; sl.setAttribute('aria-hidden', 'true');
+    for (i = 0; i < 3; i++) {
+      b += Math.pow(PF_BLUR * PF_FOG[i], 2);
+      n = sl.appendChild(inn.cloneNode(true)); n.style.filter = 'blur(' + Math.sqrt(b).toFixed(2) + 'px)'; mask(n, share(i + 1));
+    }
+    [].forEach.call(sl.querySelectorAll('button'), function (x) { x.tabIndex = -1; });
+    mask(inn, share(0)); pap.classList.add('st'); pap.insertBefore(sl, fog[0]);
+  }
+  function soon(ms) { clearTimeout(slT); slT = setTimeout(function () { still(true); if (sl) draw(); }, ms); }
   function draw() {
     var p = cl(y / full, 0, 1), h = cl(y / half, 0, 1), bl, even, foot, mid = -(H - cl(cv + y, 0, H)) / 2 * (1 - p), i, b;
-    quick(); bl = PF_BLUR * (0.25 * g + 0.75 * h * g); even = bl * u; foot = bl * (1 - u);
+    quick(); if (sl && (y !== half || u || g !== 1)) still(false); bl = PF_BLUR * (0.25 * g + 0.75 * h * g); even = bl * u; foot = bl * (1 - u);
     oth.style.visibility = y >= full - 0.5 ? 'hidden' : 'visible';
     oth.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
     inn.style.filter = even > 0.05 ? 'blur(' + even.toFixed(2) + 'px)' : 'none';
     b = even + foot * 0.5;                                         // the picture blurs inside its round, a little larger so that the blur has no pale rim
     face.style.filter = b > 0.05 ? 'blur(' + b.toFixed(2) + 'px)' : 'none'; face.style.transform = b > 0.05 ? 'scale(' + (1 + b * 0.018).toFixed(4) + ')' : 'none';
     for (i = 0; i < 3; i++) {
-      b = foot * [0.45, 0.7, 1][i]; fog[i].classList.toggle('on', b > 0.05);
+      b = sl ? 0 : foot * PF_FOG[i]; fog[i].classList.toggle('on', b > 0.05);
       if (b > 0.05) fog[i].style.webkitBackdropFilter = fog[i].style.backdropFilter = 'blur(' + b.toFixed(2) + 'px)';
     }
     pic.style.transform = 'translate3d(0,' + mid.toFixed(2) + 'px,0) scale(' + (1.06 - 0.06 * p).toFixed(4) + ')';   // its middle stays in the middle of what is seen of it
@@ -13703,7 +13880,7 @@ AFTER.profile = function (sc) {
       if (PF !== self) return;
       if (!t0) t0 = t - 16;
       s = (t - t0) / 1000; e = Math.exp(-w * s); y = ty + (x0 + k * s) * e; u = u0 + (tu - u0) * (1 - (1 + w * s) * e);
-      if (s > 0.12 && Math.abs(y - ty) < 0.3 && Math.abs(k * e) < 4) { y = ty; u = ty <= 0 ? 0 : tu; raf = 0; going = 0; draw(); return; }
+      if (s > 0.12 && Math.abs(y - ty) < 0.3 && Math.abs(k * e) < 4) { y = ty; u = ty <= 0 ? 0 : tu; raf = 0; going = 0; draw(); if (y === half && !u) soon(80); return; }
       draw(); raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);
@@ -13716,14 +13893,16 @@ AFTER.profile = function (sc) {
   }
   function rest() {                                                // where it rested before (a new drawing, a turned phone)
     var o = ent.pf;
-    size(); going = 0;
+    still(false); size(); going = 0;
     y = o ? (o.at === 2 ? full : o.at === 1 ? half : cl(o.y, min, 0)) : 0; u = o && o.at ? o.u : 0; g = gt = y > 1 ? 1 : 0;
+    if (y === half && !u) { if (markFrom) still(true); else soon(500); }   // (Edit profile closes over it: at once; else when the page has come in)
     draw();
   }
   pg.addEventListener('pointerdown', function (ev) {
     if ((d && !ev.isPrimary) || (ev.pointerType === 'mouse' && ev.button !== 0) || topb.contains(ev.target)) return;
     if (ent.pf && ent.pf.at === 2) return;                         // 3.302.0 (the owner) on the whole cover no pull brings the sheet back: only Back does
     d = { id: ev.pointerId, x: zP(ev.clientX), y: zP(ev.clientY), y0: 0, u0: 0, on: false, h: [] };
+    if (sl) { still(false); draw(); }                              // 3.313.0 the finger is on the sheet: its fogs are back before it moves
   });
   pg.addEventListener('pointermove', function (ev) {
     var dy, t, cy, v;
@@ -13743,7 +13922,7 @@ AFTER.profile = function (sc) {
   function up(ev) {
     var k = d, a, b, dt;
     if (!d || ev.pointerId !== d.id) return;
-    d = null; if (!k.on) return;                                   // a tap: its click says what to do
+    d = null; if (!k.on) { soon(300); return; }                    // a tap: its click says what to do
     swEnd = Date.now();                                            // the end of a pull is not a tap
     a = k.h[0]; b = k.h[k.h.length - 1]; dt = (b[0] - a[0]) / 1000;
     if (k.y0 < -1 && y >= 0) { to(0, 0, 0); return; }
@@ -14715,8 +14894,8 @@ function revealEnd() {
 ACTIONS.go = function (el) {
   var to = el.getAttribute('data-to');
   if (!has(SCREENS, to) || to === 'splash') return;
-  if ((el.classList.contains('prof-gear') || el.classList.contains('pf-me')) && markOk()) markFrom = markTake(el);   // 3.306.0
-  go(to); markFrom = null;
+  if ((el.classList.contains('prof-gear') || el.classList.contains('pf-me')) && markOk()) { markTap(el, to); return; }   // 3.306.0
+  go(to);
 };
 ACTIONS.back = function () { appBack(); };
 ACTIONS['modal-close'] = function (el) { if (!grabClickAfterDrag(el)) closeModal(); };
@@ -15269,7 +15448,7 @@ var qTurnIn = false;
 function qTurn(go) {
   var pg = elScreens.querySelector('.page.qz');
   if (!pg || motionOff() || (user && user.settings.calm)) { go(); return; }
-  lock(350);
+  lock(350); trHurry(pg);
   pg.classList.add('qn-out');
   setTimeout(go, 350);   // 3.161.0 200 ms out, then 150 ms of white: the pause before the next question (Brilliant's, measured frame by frame)
 }
@@ -16974,6 +17153,7 @@ function boot() {
   elPhone.addEventListener('pointerdown', dDown);                    // 3.52.0 the dots follow a finger slid along them
   elPhone.addEventListener('pointerdown', swDown);
   elPhone.addEventListener('pointerdown', pressDown, true);
+  elPhone.addEventListener('pointerdown', rpDown, true); elPhone.addEventListener('pointerdown', markDown, true); window.addEventListener('pointerup', markUp, true); window.addEventListener('pointercancel', markUp, true);             // 3.313.0 the replay's patch grows under the finger
   elPhone.addEventListener('click', tap1Click, true);
   elPhone.addEventListener('click', pressClick, true);
   elPhone.addEventListener('pointerdown', tap1Down, true); document.addEventListener('pointerup', tap1Up, true); document.addEventListener('pointercancel', tap1Up, true);   // 3.312.0 one tap on a mark at the top is enough
