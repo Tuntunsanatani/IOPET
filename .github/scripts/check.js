@@ -488,6 +488,22 @@ try {
           if (!(Math.abs(w - want) < .01)) e.push(i.src + ': its lamp is ' + (w * 100).toFixed(1) + ' % of the file\'s width, it must be ' + (want * 100).toFixed(1) + ' %'); }
         return e;
       } }
+    ,{ what: 'the You tab: however far the sheet is pulled up, the cover never shows under it (row 37)', since: '3.305.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        if (!/\n\.pf-shape\{[^}]*bottom:-100%;[^}]*background:var\(--bg\)/.test(html)) e.push('the sheet does not go on a page below its rows');
+        return e; } }
+    ,{ what: 'the You tab: the profile above, Achievements, Course and My goal low, over the bar (row 38)', since: '3.305.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        if (!/\n\.pf-in\{display:flex;flex-direction:column;/.test(html)) e.push('the sheet is not a column');
+        if (!/\.pf-in \.ach-strip\{[^}]*margin-top:auto\}/.test(html)) e.push('the panels are not pushed low');
+        if (!/\.pf-in \.prof-header\{flex:none;margin-bottom:24px\}/.test(html)) e.push('the 24 px under the profile are gone');
+        if (!/inn\.style\.minHeight = \(H - cv\) \+ 'px'/.test(html)) e.push('the column is not as tall as the sheet\'s room');
+        return e; } }
+    ,{ what: 'on every sheet the heading is the loudest: options and plain buttons in --ink2 (row 39)', since: '3.305.0', status: 'FINAL, the owner, 24 Dec 2026',
+      test: () => { const e = [];
+        if (!/\n\.sh-b\{[^}]*color:var\(--ink2\);/.test(html)) e.push('an option is as loud as the heading');
+        if (!/\n\.m-actions \.btn-sec\{[^}]*color:var\(--ink2\);/.test(html)) e.push('a plain button is as loud as the heading');
+        return e; } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
