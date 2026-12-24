@@ -852,6 +852,11 @@ const server = http.createServer((req, res) => {
         for (const way of [['settings'], ['profile-edit', 'account'], ['profile-edit', 'account', 'privacy'], ['profile-edit', 'account', 'terms'], ['settings', 'notifications'], ['settings', 'help'], ['profile-edit']]) {   // 3.294.0 every setting behind the gear; 3.295.0 Edit profile
           for (const to of way) await click('[data-act=go][data-to=' + to + ']');
           await geo('the ' + way[way.length - 1] + ' page');
+          // 3.312.1 (the owner) no two panels of a short page touch: 24 px between them; a second card, as a signed-in student sees on Account, too
+          const near = await page.evaluate(() => { const o = [], b = [...document.querySelectorAll('.lo-in')].filter(e => e.offsetWidth).pop(); if (!b) return o; const c = b.querySelector('.card'), k = c && c.cloneNode(true); if (k) c.after(k);
+            for (const e of b.querySelectorAll(':scope > .card, :scope > .alert, :scope > .menu-group')) { const n = e.nextElementSibling; if (n && n.matches('.card, .alert, .menu-group')) { const g = n.getBoundingClientRect().top - e.getBoundingClientRect().bottom; if (Math.abs(g - 24) > .6) o.push(e.className + ' to ' + n.className + ': ' + g.toFixed(1) + ' px'); } }
+            const L = new Set([...b.querySelectorAll(':scope > .card, :scope > .alert, :scope > .menu-group')].map(e => getComputedStyle(e).borderLeftColor)); if (L.size > 1) o.push('their borders differ: ' + [...L]); if (k) k.remove(); return o; });
+          if (near.length) throw new Error('the ' + way[way.length - 1] + ' page, between its panels: ' + near.join('; '));
           for (let i = 0; i < way.length; i++) await click('[data-act=back]');
         }
       })
@@ -1639,6 +1644,89 @@ const server = http.createServer((req, res) => {
       await ctx.close();
     }));
     if (errs.length) bad(label + ' — ' + errs.slice(0, 6).join('; ') + (errs.length > 6 ? ' and ' + (errs.length - 6) + ' more' : '')); else ok(label + ': ' + n + ' replays, ' + all + ' Trainings with motion, with Reduce animations, with the phone\'s reduced motion (' + Math.round((Date.now() - T0) / 1000) + ' s)');
+  }
+  /* 3.313.0 (the owner, 24 Dec 2026: "if a motion can vanish like this while the app is made, I shall lose much that I made with hard work"; this check is his yes to it)
+     THE OTHER LOCKED MOTIONS OF A SET AND A TRAINING, AS THEY ARE SEEN. Row 30 has shown that a motion's code can stand and the motion be gone from sight, so for these too
+     a finger plays: two questions of a set, the dots, a swipe, and a Training's pieces taken in the hand; and every picture after each touch is looked at.
+     In a question Reduce animations leaves them all on (3.223.0); with the phone's reduced motion each answer is there at once, and only what the thumb itself moves still
+     moves. (The hexagons' opening, the cover's Back and the swing of the ? are looked at in "every course alike", row 30 just above.) A motion locked later gets its look here */
+  {
+    const label = 'the locked motions are seen under a finger', T0 = Date.now(), errs = [], done = new Set();
+    const EYES = () => {
+      const one = (q, r) => (r || document).querySelector(q), all = q => [...document.querySelectorAll(q)], cs = getComputedStyle, R = e => e.getBoundingClientRect(), T = (e, ps) => { const t = cs(e, ps).transform; return new DOMMatrix(t === 'none' ? '' : t); }, S = () => window.__iopetQz.s();
+      const bare = e => { const r = R(e), s = one('.q-result'), y = r.top + r.height / 2; if (!r.width || y < 0 || y > innerHeight || (s && !s.contains(e) && y > R(s).top)) return false;   // in sight: on the screen, as good as solid, not under the result's sheet
+        for (let p = e; p && p.nodeType === 1; p = p.parentElement) if (cs(p).visibility === 'hidden' || +cs(p).opacity < .9) return false; return true; };
+      const ring = e => ['::before', '::after'].some(p => { const c = cs(e, p); return c.content !== 'none' && c.animationName !== 'none' && c.borderTopLeftRadius !== '0px'; }), up = s => (s ? innerHeight - R(s).top : 0), line = e => { const s = /rgba?\([^)]*\)/.exec(cs(e).boxShadow); return s ? s[0] : cs(e).borderTopColor; };
+      const LOOK = {
+        pick: () => { const c = one('.btn-check'); return { at: all('.qz .opt-btn').map(e => [e, one('.opt-txt', e)].map(x => { const r = R(x); return [r.left, r.top, r.width, r.height].map(v => v.toFixed(1)); }).join()).join(' | '), op: all('.qz .opt-btn').map(e => +(+cs(e).opacity).toFixed(2)), y: T(c).f, off: c.disabled }; },
+        miss: q => { const c = one('.btn-check'), s = one('.q-result'), o = one(q), t = one('.qr-try'); return { y: c ? T(c).f : 4, ring: !!c && ring(c), h: s ? Math.round(R(s).height) : 0, up: up(s), card: s ? cs(s).backgroundColor : '', ink: t ? cs(t).color : '', line: line(o), op: +(+cs(o).opacity).toFixed(2), bare: bare(o) }; },
+        again: q => { const s = one('.q-result'), c = one('.btn-check'); return { sel: one(q).classList.contains('sel'), up: up(s), on: !!c && !c.disabled }; },
+        right: q => { const m = one(q + ' .opt-mk'); if (!m) return null; const a = cs(m).backgroundColor.match(/[\d.]+/g); return { a: a.length > 3 ? +a[3] : 1, d: Math.abs(parseFloat(cs(one('path', m)).strokeDashoffset) || 0), bare: bare(m) }; },
+        veil: () => { const c = cs(one('.qz>.q-dock'), '::before'), m = /blur\(([\d.]+)px/.exec(c.backdropFilter); return { b: m ? +m[1] : 0, open: one('.q-result').classList.contains('open') }; },
+        go: () => { const e = one('.qr-go'); return { y: e ? T(e).f : null, i: S().i }; },
+        dot: () => { const d = one('.q-dots .ok-in'); return d && { s: T(d, '::after').a, bare: bare(d) }; },
+        dots: () => { const l = one('.dot-lbl.show'), r = l && R(l); return { s: Math.max(...all('.q-dots .qd-b .qd').map(e => T(e).a)), n: r && r.left >= 0 && r.right <= innerWidth && r.top >= 0 && +cs(l).opacity > .9 ? l.textContent : '', x: r ? r.left + r.width / 2 : 0 }; },
+        swipe: () => { const e = all('#screens .q-text').pop(); return { x: R(e).left, k: S().i + '/' + S().peek }; },
+        hand: g => { const e = all('.gf-float, .trm-float, .trm-fly').pop(), r = e && R(e); return r && { x: r.left + r.width / 2 - window.__at[0], y: window.__at[1] - r.top - r.height / 2 }; },
+      };
+      const at = e => { window.__at = [e.clientX, e.clientY]; }; for (const n of ['pointerdown', 'pointermove']) addEventListener(n, at, true);
+      // each picture is read just after it is drawn (by a message sent from its frame), not before the app has put its things in their places
+      window.__look = (k, ms, arg) => new Promise(end => { const P = [], t0 = performance.now(), after = new MessageChannel(); let down = 0, up = 0; addEventListener('pointerdown', () => { down = performance.now(); }, { capture: true, once: true }); for (const n of ['pointerup', 'popstate']) addEventListener(n, () => { up = up || performance.now(); }, { capture: true, once: true });
+        const next = () => requestAnimationFrame(() => after.port2.postMessage(0)); after.port1.onmessage = () => { const t = performance.now(); P.push([t, LOOK[k](arg)]); if ((up && t - up > ms) || t - t0 > 8000) end({ under: P.filter(p => down && p[0] > down && (!up || p[0] < up)).map(p => p[1]), after: P.filter(p => up && p[0] >= up).map(p => Object.assign({ t: p[0] - up }, p[1], p[1] ? null : { none: 1 })), first: P[0][1] }); else next(); }; next(); });
+    };
+    const play = async (cname, id, w, scheme, less) => {
+      const still = /phone/.test(less), miss = [], ctx = await browser.newContext({ viewport: { width: w, height: 780 }, hasTouch: true, colorScheme: scheme, reducedMotion: still ? 'reduce' : 'no-preference', serviceWorkers: 'block' }), page = await ctx.newPage(); page.setDefaultTimeout(9000);
+      const see = (row, what, ok, v) => { done.add(row); if (!ok) miss.push(['row ' + row + ': ' + what, JSON.stringify(v)]); }, on = (L, a, b) => L.filter(v => v > a && v < b).length, soft = (n, k) => (still ? n === 0 : n >= k), Z = L => L[L.length - 1] || {};   // on: the pictures on the way from a to b; soft: enough of them, or with the phone's reduced motion none
+      try {
+        await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 15000 }); await page.waitForTimeout(400); await page.locator('[data-act=guest]').first().click(); await page.waitForTimeout(500);
+        await page.locator('[data-act=course-open][data-id=' + id + ']').first().click(); await page.locator('.screen[data-screen=practice]').waitFor(); await page.waitForTimeout(700); await page.evaluate(EYES);
+        const has = await page.evaluate(calm => { if (calm) window.__iopetProf.user().settings.calm = true; const S = window.__iopetQz.s(), len = x => (x.q.q + x.q.o.join('')).length + (/\[\[|</.test(x.q.q + x.q.o.join('')) ? 1e4 : 0), a = S.items.filter(x => !x.card && !x.g && (x.order || []).length === 4).sort((x, y) => len(x) - len(y)).slice(0, 2); S.items = a.concat(S.items.filter(x => a.indexOf(x) < 0));   // the two shortest questions with four options come first
+          window.__iopetQz.repaint(); return a.length; }, !!less && !still); if (has < 2) throw new Error('its first set has ' + has + ' question(s) with four options'); await page.waitForTimeout(600);
+        const cdp = await ctx.newCDPSession(page), th = (t, x, y) => cdp.send('Input.dispatchTouchEvent', { type: t, touchPoints: t === 'touchEnd' ? [] : [{ x, y }] }), wait = ms => page.waitForTimeout(ms), mid = async q => { const r = await page.locator(q).first().boundingBox(); return [r.x + r.width / 2, r.y + r.height / 2]; };
+        const tap = async (q, ms) => { await th('touchStart', ...(await mid(q))); await wait(ms || 60); await th('touchEnd'); }, look = async (k, ms, arg, act) => { const run = page.evaluate(([k, ms, arg]) => window.__look(k, ms, arg), [k, ms, arg]); await wait(60); await act(); return run; };
+        const O = i => '.qz .opt-btn[data-i="' + i + '"]', it = () => page.evaluate(() => { const S = window.__iopetQz.s(), i = S.items[S.i]; return i.order.indexOf(i.q.a); });
+        let ok = await it(), bad = (ok + 1) % 4, r = await look('pick', 500, 0, () => tap(O(bad))), a = r.after, z = Z(a), n;
+        n = on(a.map(v => v.op[ok]), .66, .99); see(11, 'an option chosen: its colour alone answers, nothing moves', a.every(v => v.at === r.first.at), [r.first.at, z.at]);
+        see(11, 'an option chosen: the others step back to 65 %', z.op.every((v, i) => Math.abs(v - (i === bad ? 1 : .65)) < .01) && soft(n, 2), [z.op, n]);
+        n = on(a.map(v => v.y), .1, 3.9); see(29, 'an option chosen: Check gets ready and rises 4 px', r.first.y === 4 && z.y === 0 && !z.off && soft(n, 1), [r.first.y, z.y, z.off, n]);
+        {   // its first Check, wrong: One more try
+          r = await look('miss', 1700, O(bad), () => tap('.btn-check', 300)); a = r.after; const w0 = a.filter(v => !v.h), s = a.filter(v => v.h), inks = [...new Set(s.map(v => v.ink))], held = s.filter(v => v.line === v.card), t = held.length ? Z(held).t - held[0].t : 0; z = Z(s);
+          see(31, 'Check stays up as long as the finger is on it', r.under.length && r.under.every(v => v.y === 0 && !v.ring), r.under.map(v => v.y));
+          see(31, 'let go, Check slides down its 4 px edge with a ring in it, and only then its answer comes', Math.max(...w0.map(v => v.y)) > 3.9 && w0.filter(v => v.ring).length > 1 && soft(on(w0.map(v => v.y), .1, 3.9), 1), w0.map(v => [v.y, v.ring]));
+          see(21, 'One more try comes up as its own sheet, 108 px', z.h === 108 && Math.abs(z.up - 108) < 1 && soft(on(s.map(v => v.up), 1, 107), 3), s.slice(0, 20).map(v => Math.round(v.up)));
+          see(21, 'Try again comes in bright and settles into its colour', still ? inks.length === 1 : inks[0] === 'rgb(255, 255, 255)' && inks.length > 3, inks);
+          see(23, 'an option missed once keeps the sheet\'s colour for about a second, then fades to grey', z.op === .4 && z.line !== z.card && soft(on(s.map(v => v.op), .41, .99), 2) && (still ? !held.length : t > 800 && t < 1300 && held.filter(v => v.op > .99).every(v => v.bare)), [t, z.op, z.line, z.card, held.length]);
+        }
+        r = await look('again', 600, O(ok), () => tap(O(ok))); a = r.after; z = Z(a); n = on(a.map(v => v.up), 2, 106);
+        see(21, 'an option tapped on the Try again sheet is chosen at once as the sheet goes down', a.some(v => v.sel && (still || v.up > 0) && v.t < 150) && soft(n, 2) && z.sel && !z.up && z.on, [a.findIndex(v => v.sel), n, z]);
+        await wait(300); r = await look('right', 900, O(ok), () => tap('.btn-check', 90)); a = r.after.filter(v => !v.none); z = Z(a); const disc = a.filter(v => v.a > .02 && v.a < .98), tick = a.filter(v => v.a >= .98 && v.d > .5 && v.d < 22.5);
+        see(7, 'the right option: its disc fades in, then its tick writes itself', a.length && a.every(v => v.bare) && z.a > .99 && z.d < .1 && soft(disc.length, 2) && disc.every(v => v.d > 22.5) && soft(tick.length, 2), [disc.length, tick.length, z]);
+        await wait(700); for (const open of [true, false]) { r = await look('veil', 500, 0, () => (open ? tap('.qr-why') : page.goBack())); z = Z(r.after); n = on(r.after.map(v => v.b), .1, 5.1);
+          see(14, 'the reason ' + (open ? 'opens: the page goes out of' : 'folds: the page comes back into') + ' focus step by step', z.open === open && Math.abs(z.b - (open ? 5.2 : 0)) < .05 && soft(n, 3), [z, n]); await wait(300); }
+        const go = async () => { r = await look('go', 300, 0, () => tap('.qr-go', 260)); const y = r.under.map(v => v.y); see(31, 'Continue goes down its whole 4 px edge under the finger', Z(y) === 4 && soft(on(y, .1, 3.9), 1), y); await wait(900); };
+        await go(); ok = await it(); await tap(O(ok)); await wait(600); r = await look('dot', 1100, 0, () => tap('.btn-check', 90)); a = r.after.filter(v => !v.none); const s = a.map(v => v.s);
+        see(4, 'right at the first go: the green grows out of the dot, a little past it, and settles', a.length && a.every(v => v.bare) && Math.abs(Z(s) - 1) < .01 && (still ? s.every(v => v === 1) : Math.min(...s) < .5 && Math.max(...s) > 1.05), s.map(v => +v.toFixed(2)));
+        await wait(700); const d1 = await mid('.q-dots .qd-b >> nth=0'), d2 = await mid('.q-dots .qd-b >> nth=1');
+        r = await look('dots', 60, 0, async () => { await th('touchStart', ...d2); await wait(300); for (let i = 1; i <= 6; i++) { await th('touchMove', d2[0] + (d1[0] - d2[0]) * i / 6, d2[1]); await wait(16); } await wait(250); await th('touchEnd'); }); a = r.under; const x = a.filter(v => v.n).map(v => v.x);
+        see(18, 'the dot under a finger grows by 45 %, its number beside it, gliding from dot to dot', Math.max(...a.map(v => v.s)) > 1.44 && [...new Set(a.map(v => v.n).filter(Boolean))].join() === '2,1' && soft(on(a.map(v => v.s), 1.05, 1.4), 2) && (still || on(x, Math.min(...x) + 1, Math.max(...x) - 1) > 0), [Math.max(...a.map(v => v.s)), [...new Set(a.map(v => v.n))], x.map(Math.round)]);
+        await wait(900); const t = await mid('.q-text'); r = await look('swipe', 500, 0, async () => { await th('touchStart', w - 50, t[1]); for (let i = 1; i <= 8; i++) { await th('touchMove', w - 50 - i * 20, t[1]); await wait(18); } await th('touchEnd'); }); a = r.after; z = Z(a); n = on(a.map(v => v.x), r.first.x + 2, w);
+        see(19, 'a swipe: the question follows the thumb, and the next one comes in from its side', r.first.k === '1/0' && z.k !== r.first.k && r.first.x - Math.min(...r.under.map(v => v.x)) > 100 && new Set(r.under.map(v => Math.round(v.x))).size > 4 && n > 2 && Math.abs(z.x - r.first.x) < 1, [r.first, z, r.under.map(v => Math.round(v.x)), n]);
+        // a Training's piece in the hand: it follows the thumb and rises 16 px over it (what the thumb moves moves with the phone's reduced motion too)
+        for (const ch of cname === 'nmms' ? await page.evaluate(() => window.__iopetOpenTrain()) : []) {
+          await page.evaluate(ch => window.__iopetOpenTrain(ch), ch); await wait(1000);
+          const g = await page.evaluate(() => { const e = [...document.querySelectorAll('.gf-tray .gf-pc, .trm-tray .trm-slot > *, .trm-pool .trm-home > *')].filter(e => e.getAttribute('aria-disabled') !== 'true' && e.getBoundingClientRect().width > 0).pop(), r = e && e.getBoundingClientRect(); return r && [r.left + r.width / 2, r.top + r.height / 2]; }); if (!g) continue;
+          let rest; r = await look('hand', 0, 0, async () => { await th('touchStart', ...g); for (let i = 1; i <= 4; i++) { await wait(16); await th('touchMove', g[0], g[1] - i * 4); } await wait(700); for (let i = 1; i <= 5; i++) { await th('touchMove', g[0] + i * 8, g[1] - 16 - i * 8); await wait(16); } await wait(120); await th('touchEnd'); });
+          a = r.under.filter(Boolean); z = Z(a); n = on(a.map(v => v.y), 2, 15); rest = Math.max(...a.map(v => v.y));
+          see(29, ch + ': a piece in the hand follows the thumb and rises softly to 16 px over it', Math.abs(z.y - 16) < .6 && Math.abs(z.x) < .6 && n > 5 && rest < 17, [z, n, rest]);
+        }
+      } catch (e) { await ctx.close(); return String(e.message).split('\n')[0]; }
+      await ctx.close(); return miss;
+    };
+    await Promise.all([['nmms', 'x-nmms', 360, 'dark', ''], ['neet', 'x-neet', 412, 'light', 'Reduce animations'], ['nmms', 'x-nmms', 320, 'light', "the phone's reduced motion"]].map(async a => {
+      const looks = [], stops = []; for (let k = 0; k < 3; k++) { const m = await play(...a); if (typeof m === 'string') stops.push(m); else { looks.push(m); if (!m.length) return; } }   // (a busy machine can miss the pictures of a motion: three looks, and what is gone is missing in every one)
+      const who = [a[0], a[2] + ' px', a[3], a[4]].filter(Boolean).join(', ') + ': '; if (!looks.length) errs.push(who + stops[0]); else for (const m of looks[0]) if (looks.every(L => L.some(x => x[0] === m[0]))) errs.push(who + m[0] + ' ' + m[1].slice(0, 260));
+    }));
+    if (errs.length) bad(label + ' — ' + errs.slice(0, 6).join('; ') + (errs.length > 6 ? ' and ' + (errs.length - 6) + ' more' : '')); else ok(label + ': rows ' + [...done].sort((a, b) => a - b).join(', ') + ' in both courses, with motion, with Reduce animations, with the phone\'s reduced motion (' + Math.round((Date.now() - T0) / 1000) + ' s)');
   }
   await browser.close(); server.close();
   console.log(failed ? '\n' + failed + ' check(s) failed' : '\nall checks passed');
