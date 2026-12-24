@@ -175,7 +175,7 @@
        motion    --t-press a finger down · --t-state one thing changes colour (focus, right, wrong, ready) · --t-fade a
                  thing appears or goes in place; --ease-swift what answers a touch, --ease-std a fade or a two-way move */
   --outline-on:#A0A0A0;--ctl-on:#303030;
-  --bw:1px;--bw-ctl:1.5px;--ring:1px;--bw-opt:1.6px;   /* 3.169.0 (the owner): an option's and a typed answer's line, 20 % under the 2 px edge, the same in every state */
+  --bw:1px;--bw-in:var(--bw);--bw-ctl:1.5px;--ring:1px;--bw-opt:1.6px;   /* 3.169.0 (the owner): an option's and a typed answer's line, 20 % under the 2 px edge, the same in every state */
   --h-ctl:56px;--h-btn:48px;--h-row:48px;--tap:44px;--ic:24px;--ic-sm:20px;--ic-xs:16px;
   --sp-icon:8px;--sp-rel:8px;--sp-in:16px;--sp-grp:16px;--sp-sec:24px;
   --t-press:120ms;--t-state:180ms;--t-fade:200ms;--t-q-out:200ms;--t-q-in:220ms;--t-q-in-o:130ms;--ease-q-out:cubic-bezier(.4,0,1,1);--q-out-x:-8%;--q-in-x:50%;--ease-std:cubic-bezier(.4,0,.2,1);--t-show:640ms;--t-rp:1600ms;--t-rp-tap:500ms;--t-tick:140ms;--t-away:360ms;--t-xfade:500ms;--t-snap:1ms;--ease-show:cubic-bezier(.45,0,.2,1);
@@ -843,7 +843,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pi-rule{display:flex;align-items:flex-start;font-size:var(--fs-md);line-height:1.5;letter-spacing:var(--ls-md)}
 .pi-rule+.pi-rule{margin-top:8px}
 .pi-rule .li{flex:none;margin:2px 8px 0 0;color:var(--green);stroke-width:3}
-.pi-pass{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.pi-pass{margin-top:16px;padding-top:12px;border-top:var(--bw-in) solid var(--line)}
 .paper-intro .btn-primary{margin-top:24px}
 .pr-score{text-align:center;margin-top:8px !important}
 .pr-big{font-size:64px;font-weight:700;line-height:1}
@@ -1001,11 +1001,11 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .card-sub{font-size:var(--fs-xs);color:var(--ink3);margin-top:4px !important;letter-spacing:var(--ls-xs)}
 .mk{font-size:var(--fs-xs);font-weight:600;color:var(--ink3);margin-left:8px;letter-spacing:var(--ls-xs)}   /* a chapter's Mark: a quiet tag after its name, never joined with a dot */
 .mt-sep{margin-left:16px;color:var(--ink3)}   /* a second fact on the same line: space apart, quieter */
-.trow{display:grid;grid-template-columns:1fr 80px 64px;align-items:center;padding:12px 0;border-top:var(--bw) solid var(--line);font-size:var(--fs-sm);letter-spacing:var(--ls-sm)}
+.trow{display:grid;grid-template-columns:1fr 80px 64px;align-items:center;padding:12px 0;border-top:var(--bw-in) solid var(--line);font-size:var(--fs-sm);letter-spacing:var(--ls-sm)}
 .trow b{text-align:right;font-weight:600;font-size:var(--fs-md);letter-spacing:var(--ls-md)}
 .trow.thead{border-top:0;padding:4px 0 0;font-size:var(--fs-xs);color:var(--ink3);letter-spacing:var(--ls-xs)}
 .trow.thead span{text-align:right}
-.sess{display:flex;align-items:center;padding:12px 0;border-top:var(--bw) solid var(--line)}
+.sess{display:flex;align-items:center;padding:12px 0;border-top:var(--bw-in) solid var(--line)}
 .sess-t{font-size:var(--fs-md);font-weight:600;letter-spacing:var(--ls-md)}
 .sess-s{font-size:var(--fs-xs);color:var(--ink3);margin-top:4px;letter-spacing:var(--ls-xs)}
 .sess-r{text-align:right;margin-left:12px}
@@ -1116,9 +1116,10 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .ach-strip-t{display:block;font-size:var(--fs-lg);font-weight:600;letter-spacing:var(--ls-lg)}
 .ach-strip-l{display:block;font-size:var(--fs-xs);font-weight:600;color:var(--ink2);letter-spacing:var(--ls-xs)}
 .ach-strip .menu-arrow{margin-left:8px}
+.bg-profile,.bg-progress,.paper-intro{--bw-edge:var(--bw-opt);--bw-in:var(--bw-opt);--edge-in:inset 0 0 0 0 transparent}   /* 3.309.0 (the owner, 24 Dec 2026) one line on a page of panels: a panel's border and the rules inside it are as thick as each other (an option's 1.6 px; they were 2.33 and 1). The Topics path and the quiz keep their FINAL lines */
 .menu-group{background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-lg);overflow:hidden}
 .menu-group>*{margin:0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important}
-.menu-group>*+*{border-top:var(--bw) solid var(--line) !important}
+.menu-group>*+*{border-top:var(--bw-in) solid var(--line) !important}
 .menu-group>.card{padding:12px 16px}   /* 3.24.0 a control in a group keeps the rows' edges */
 .menu-item{display:flex;align-items:center;width:100%;min-height:64px;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-md);padding:12px 16px;margin-top:8px !important;text-align:left}
 .menu-group>.menu-item,.menu-group>.toggle-row{margin-top:0 !important;min-height:72px;padding-top:16px;padding-bottom:16px}.menu-group>.faq-item{margin-top:0 !important;padding:4px 0}   /* 3.145.3 a row in a group has no gap above it (the 8 px gap showed the group's edge as a step, the owner); the 8 px goes inside the row, half above and half below, so the rows stay where they were */
@@ -1127,7 +1128,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .mi{display:block;flex:none;overflow:visible;fill:none;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round}.mi-f{stroke:var(--ink)}.mi-f .mi-b{fill:var(--mi-in,var(--surface))}.mi-f .mi-d,.mi-f .mi-n{fill:var(--ink);stroke:none}.mi-n{fill-rule:evenodd}   /* 3.296.0 (the owner) the menu's icons: ink, the page's colour inside; 3.304.1 no shadow; 3.305.2 (the owner) as large as the icons before them: 22 px, 20 in Sign out */
 .menu-item:active,.menu-item.press,.prof-gear:active{--mi-in:var(--surface-2)}
 .menu-lbl{flex:1;min-width:0;min-width:min-content;font-size:var(--fs-md);font-weight:600;letter-spacing:var(--ls-md)}
-.menu-meta{flex:0 1 auto;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-sm);color:var(--ink2);margin-right:4px;letter-spacing:var(--ls-sm)}
+.menu-meta{flex:0 1 auto;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-sm);color:var(--fld-note);margin-right:4px;letter-spacing:var(--ls-sm)}   /* 3.309.0 (the owner) a row's value is quiet: one step clearer than its panel's border, under 2:1, the colour of the note under a box */
 .menu-arrow{flex:none;display:flex}
 .li.li-go{display:block;width:20px;height:20px;color:var(--edge)}.co-row .li-go{color:var(--line-2)}   /* 3.308.0 (the owner) a row's ›: as large as the Back's head, in the 20 px place it had, so no word moves (rowGo); as faint as its own panel's border */
 .menu-item.wrap .menu-meta{white-space:normal;text-align:right;line-height:1.35}
@@ -2011,8 +2012,8 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .seg.wrap{flex-wrap:wrap}
 .seg.wrap .seg-btn{flex:1 1 100%;margin:2px 0}
 .adm-lbl{margin-top:12px !important;margin-bottom:8px}
-.adm-made{margin-top:12px !important;border-top:1px solid var(--line)}
-.adm-row{display:flex;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.adm-made{margin-top:12px !important;border-top:var(--bw-in) solid var(--line)}
+.adm-row{display:flex;align-items:center;padding:8px 0;border-bottom:var(--bw-in) solid var(--line)}
 .adm-row:last-child{border-bottom:0}
 .adm-row>*+*{margin-left:8px}
 .pack-card .chip{margin-left:8px}
@@ -6320,7 +6321,7 @@ var IC_INK = '#141414';
 /* STAT ICONS — the drawings for the numbers about the student and for the achievements. 3.29.0 redrawn to the drawing rules
    (see FLAT above): the theme's grey body and one accent, one depth, no shine and no ground. Gold = earned (XP, achievements),
    the flame = the streak, green = right / safe; the clock is grey. Each achievement has a drawing of its own (ACH_ICON). */
-var IC_GOLD = { f: '#FFD84D', s: '#D99E0B' };   /* 3.29.0 the gold's side: a clear deeper gold (the old #C9A12B / #9C7A12 read olive) */
+var IC_GOLD = { f: '#FFD84D', s: '#D99E0B', l: '#FFE99A', d: '#A77A08' };   /* 3.29.0 the gold's side: a clear deeper gold (the old #C9A12B / #9C7A12 read olive) */
 var IC_FLAME_D = 'M32 5c3 9 12 15 16 24 6 13-2 30-16 30S10 46 15 32c2-6 6-9 8-14 1 6 3 9 6 10-1-8 0-16 3-23z';
 var IC_STAR_D = 'M32 7l7.6 15.4 17 2.5-12.3 12 2.9 16.9L32 45.8l-15.2 8 2.9-16.9-12.3-12 17-2.5z';
 /* a shape with soft corners: its own colour drawn round it (the star and the bolt, which would be needle-sharp) */
@@ -6441,7 +6442,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.308.0',
+  VERSION: '3.309.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -7189,6 +7190,8 @@ function courseName(id, brief) {
 }
 /* the same in fewer letters, for narrow places: "Class 11 · Science · BSEB" */
 function courseShort(id) { return courseName(id, true); }
+/* 3.309.0 (the owner) a row's value in the fewest words: "NMMS Bihar", "Class 11, BSEB"; the language and the stream are on the Course page */
+function courseBrief(id) { var c = courseInfo(id); return !c ? '' : c.exam ? c.exam.name : 'Class ' + c.cls + ', ' + (c.board.short || c.board.name); }
 /* What has content: every course with at least one question, and each step that leads to it ("c-7" for "c-7-cbse").
    This is the only thing that opens a course — nothing is switched on by hand. */
 var COURSE_OPEN = (function () {
@@ -13599,7 +13602,7 @@ SCREENS.profile = function () {
     '<button class="ach-strip" data-act="go" data-to="achievements">' + statIcon('star', 40) + '<span class="grow"><span class="ach-strip-t">Achievements</span><span class="ach-strip-l num">' + got + '/' + ACH.length + '</span>' +
     '<span class="pbar thin"><i style="width:' + pct(got, ACH.length) + '%"></i></span></span><span class="menu-arrow">' + rowGo() + '</span></button>' +
     '<div class="menu-group">' +
-    menuRow('data-act="go" data-to="course"', 'book', 'Course', esc(courseName(courseOf(u))), ' wrap') +
+    menuRow('data-act="go" data-to="course"', 'book', 'Course', esc(courseBrief(courseOf(u))), ' wrap') +
     menuRow('data-act="go" data-to="goals"', 'target', 'My goal', left > 0 ? plural(left, 'day') + ' left' : u.goal.daily + ' a day') + '</div></div>' +
     '<div class="pf-fog pf-f1"></div><div class="pf-fog pf-f2"></div><div class="pf-fog pf-f3"></div>' +
     '<button type="button" class="pf-dp" data-act="photo-ask" aria-label="' + (u.photo ? 'Change' : 'Add') + ' profile picture"><span class="pf-clip"><span class="pf-face dpv">' +
@@ -13768,7 +13771,7 @@ SCREENS['profile-edit'] = function () {
     grp(menuRow('data-act="edit-name"', 'pencil', 'Name', esc(u.name), ' wrap') +
       menuRow('data-act="dpn-edit"', 'face', 'DP name', esc(dpName(u)) || 'Add', ' wrap') +
       menuRow('data-act="handle-edit"', 'at', 'IOPET ID', u.handle ? '@' + esc(u.handle) : 'Not set', ' wrap') +
-      menuRow('data-act="bio-edit"', 'idcard', 'Bio', u.bio ? esc(u.bio.split('\n')[0].slice(0, 40)) + (u.bio.length > 40 || u.bio.indexOf('\n') >= 0 ? '…' : '') : 'Add', ' wrap') +
+      menuRow('data-act="bio-edit"', 'idcard', 'Bio', u.bio ? esc(u.bio.split('\n')[0].slice(0, 40)) + (u.bio.length > 40 || u.bio.indexOf('\n') >= 0 ? '…' : '') : 'Add') +
       menuRow('data-act="cover-ask"', 'image', 'Cover photo', COVER.im ? 'Change' : 'Add')) +
     grp(menuRow('data-act="go" data-to="account"', 'cloud', 'Account & backup', u.guest ? 'Not backed up' : !(db.auth && db.auth.verified) ? 'Confirm email' : sync.err ? 'Check' : 'On')) +   // 3.299.0 (the owner) the account is the profile's
     '<div class="small pe-note">Only you can see your pictures, DP name, IOPET ID and bio for now.</div></div><div class="lo-sp"></div></div>';
@@ -14291,7 +14294,7 @@ SCREENS.settings = function () {
   CONFIG.SESSION_SIZES.forEach(function (n) { seg += '<button class="seg-btn' + (s.size === n ? ' on' : '') + '" data-act="size" data-n="' + n + '">' + n + '</button>'; });
   return '<div class="page bg-profile">' + subHead('Settings') +   /* 3.294.0 (the owner, 21 Dec 2026) the one page of every setting, opened by the gear on the You tab */
     '<div class="tier-label">Notifications</div>' +   /* 3.299.0 (the owner) Account & backup is behind Edit profile */
-    grp(menuRow('data-act="go" data-to="notifications"', 'bell', 'Notifications', on + ' of 2 on')) +
+    grp(menuRow('data-act="go" data-to="notifications"', 'bell', 'Notifications', on === 2 ? 'On' : on ? '1 on' : 'Off')) +
     '<div class="tier-label">Practice</div>' +
     grp('<div class="card"><div class="toggle-label">Questions per session</div><div class="seg">' + seg + '</div></div>' +
     toggleRow('settings', 'shuffle', s.shuffle, 'Shuffle options', '')) +   /* 3.32.0 no "Show timer": practice has no clock now (a full paper keeps its own) */
@@ -14306,7 +14309,7 @@ SCREENS.settings = function () {
     }).join('') + '</div></div></div>' +
     '<div class="tier-label">More</div>' +
     grp((PLAY ? '' : menuRow('data-act="go" data-to="redeem"', 'ticket', 'Redeem a code', '')) +       /* 3.9.7 nothing is sold in the Play app */
-    (isAdminUser() ? menuRow('data-act="go" data-to="admin"', 'wrench', 'Admin', 'codes · content') : '') +
+    (isAdminUser() ? menuRow('data-act="go" data-to="admin"', 'wrench', 'Admin', '') : '') +
     menuRow('data-act="go" data-to="help"', 'help', 'Help & Support', '')) +
     '<div class="tier-label">Data</div>' +
     grp(menuRow('data-act="reset-ask"', 'reset', 'Reset progress', '', ' danger')) +

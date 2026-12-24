@@ -100,9 +100,10 @@ ground on the way to full ink (in L*, the eye's scale): 0 % is the ground, 100 %
 | Primary | `--ink` | 14.9 : 1 | 18.4 : 1 | 100 % | what the screen is about: titles, values, answers, button words |
 | Secondary | `--ink2` | 8.0 : 1 | 8.4 : 1 | 72–74 % | what explains it: one line under a title, labels, quiet links |
 | Tertiary | `--ink3` | 5.2 : 1 | 5.4 : 1 | 57–59 % | hints, placeholders, small print, locked things |
+| A row's value | `--fld-note` | 1.9 : 1 | 1.5 : 1 | ~20 % | only the value at the right of a menu row (`.menu-meta`: NMMS Bihar, 24 days left): one step clearer than its panel's border, never over 2 : 1, the colour of the note under a box (3.309.0, the owner's pick B of two, 24 Dec 2026; far under the 4.5 : 1 of §3, so nothing a student must read may stand there alone) |
 | Marks only | `--ink-deco` | 2.5 : 1 | 2.5 : 1 | ~35 % | a sheet's handle, a divider dot. Never words |
 
-- Tertiary cannot go lower: under 4.5 : 1 small words fail on a cheap screen in the sun. Hierarchy
+- Tertiary cannot go lower (a row's value is the owner's one exception): under 4.5 : 1 small words fail on a cheap screen in the sun. Hierarchy
   below that is made with size and weight, not with a fainter grey.
 - The steps are the same in both looks (3.22.0): light's secondary was `#5E5E5E`, 6.5 : 1, one small
   step above tertiary (5.4), so the two levels read as one. It is `#4D4D4D` now: 18.4 / 8.4 / 5.4 beside
@@ -115,6 +116,7 @@ ground on the way to full ink (in L*, the eye's scale): 0 % is the ground, 100 %
 | Kind | For | Token | Width | Dark | Light | Share |
 |---|---|---|---|---|---|---|
 | A0, a panel's own edge (3.30.0, Brilliant's) | every card, panel, notice, chip, stat block | `--edge` + `--edge-in` | 2.33 px (7 px at 3x) | `#363636` on `#1C1C1C` | `#E5E5E5` on white | the panel is the page's colour, day and night (§0 row 34) |
+| A1, a page of panels (3.309.0, the owner) | You, Settings and every page behind them, Progress, a paper's first page: the panel's border and the rules inside it alike | `--edge`, `--line` (one colour) | 1.6 px both (`--bw-opt`; were 2.33 and 1) | `#363636` | `#E5E5E5` | the border and its rules are one line. The Topics path and the quiz keep their FINAL lines |
 | A, a line inside or between | the rules of a list or table, the path joining chapters or Marks | `--line` | 1 px (`--bw`), 2 px for a path | 1.2 : 1 | 1.3 : 1 | ~10 % |
 | B, a control with its own fill | pills that act, steppers, round icon buttons (1 px); what can be chosen: options, course rows, subject tiles (1.5 px) | `--line-2` | 1 or 1.5 px | 1.5 : 1 | 1.7 : 1 | ~20 % |
 | B, a control that is only a line | every text field, every second button, a button not ready, a checkbox | `--outline` | 1.5 px (`--bw-ctl`) | 3.1 : 1 | 3.5 : 1 | ~40 % |
@@ -1001,8 +1003,8 @@ never covers it.
 | Button, every kind | 48 (3.40.1) | round ends | none, or 1.5 px `--outline` for a second button | 8 24 | the small button inside a card: 44 |
 | Field | 56 | 16 | 1.5 px `--outline` | 0 16 | |
 | Option of a question | 72 and up | 18 | 1.5 px `--line-2` | 12 8 (grid) / 12 16 | |
-| Row (menu, switch, FAQ) | 64 (FAQ 48 and up) | the group's 24 | a hairline between rows | 12 16 | the rows of a section sit in ONE box (3.24.0) |
-| Card | its content | 24 | 2.33 px `--edge` | 20 | |
+| Row (menu, switch, FAQ) | 64 (FAQ 48 and up) | the group's 24 | a rule as thick as the border (1.6 px, 3.309.0) | 12 16 | the rows of a section sit in ONE box (3.24.0) |
+| Card | its content | 24 | 2.33 px `--edge`; 1.6 px on a page of panels (3.309.0) | 20 | |
 | Topic row | 136 | 24 | 1 px, a 2 px foot | 24 | |
 | Page header | 44 | | | | the Back (←) at 12,12, the X's place (3.37.0) |
 
@@ -1812,3 +1814,4 @@ One page, one job; nothing on it that does not serve that job, and what the app 
 - 3.268.0 (the owner, 17 Dec 2026: "premium, not a cheap AI look"): the Venn's light softened, with a brighter heart and a glow; hairlines in place of the coloured edges; the solved card a green hairline and a soft glow, not a thick border; a question's Venn drawn by the training's own builder (§0 row 33).
 - 3.267.0 (the owner, 17 Dec 2026): the Venn chapter's Training, 25 levels in three stages (8 one part, 8 several parts, 9 as in Mark 3). The question is written above; the figure is row 33's card, its seven parts dim (the part's own light at 28 %) until tapped, then lit in their own light (red + green yellow, green + blue cyan, blue + red magenta, all three white); Check, Try again (the right parts stay lit), the answer shown and the replay one part at a time, 520 ms apart, the card's edge green after the last (row 30). Each part is drawn over the one before (circles, pairs cut by a clip, the three cut by two), so a tap lands on the part seen. Every level's answer is worked out from its rule, not written by hand.
 - 3.264.18 (the owner, option A): taps wait 100 ms (not 300) after one question gives way to the next, and the dock's second tap the same (`CONFIG.Q_LOCK_MS`); other screens keep 300 ms.
+- 3.309.0 (the owner, 24 Dec 2026: "the border is thick and the lines inside thin, it breaks the consistency"): on a page of panels the border and the rules inside it are one 1.6 px line (§2, A1). A row's value is short (`courseBrief`: NMMS Bihar, Class 11, BSEB; Notifications On / 1 on / Off; Admin none; a long bio on one line) and in a quiet grey (`--fld-note`), one step clearer than the border. Also mended: Achievements could not be shown (the medal's gold, `IC_GOLD`, had no rim and no deep side since 3.176.0).
