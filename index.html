@@ -296,7 +296,7 @@ sub,sup{font-size:.72em;line-height:0}
 .scr-in .progress>.card:not(.empty),.scr-in .page>.alert.info,.scr-in.from-sp~.bottom-nav{animation:scr-in var(--t-late) var(--ease-swift) var(--t-late-at) both}
 @keyframes scr-out{to{opacity:0}}
 @keyframes scr-in{from{opacity:0}}
-.screen.qn{animation:none}.screen.qn .qz>:not(.q-header){animation:qn-o var(--t-q-in-o) var(--ease-std) both}.screen.qn .qz>.q-body,.screen.qn .qz>.opts,.screen.qn .qz>.gm{animation:qn-o var(--t-q-in-o) var(--ease-std) both,qn-x var(--t-q-in) var(--ease-std) both}.qz.qn-out>:not(.q-header){opacity:0;transition:opacity var(--t-q-out) var(--ease-std),transform var(--t-q-out) var(--ease-q-out)}.qz.qn-out>.q-body,.qz.qn-out>.opts,.qz.qn-out>.gm{transform:translateX(var(--q-out-x))}@keyframes qn-o{from{opacity:0}}@keyframes qn-x{from{transform:translateX(var(--q-in-x))}}   /* 3.160.0 (the owner, on Brilliant's) one question to the next: a calm fade out and in, in place; the X and the dots stay */
+.screen.qn{animation:none}.screen.qn .qz>:not(.q-header){animation:qn-o var(--t-q-in-o) var(--ease-std) both}.screen.qn .qz>.q-body,.screen.qn .qz>.opts,.screen.qn .qz>.gm{animation:qn-o var(--t-q-in-o) var(--ease-std) both,qn-x var(--t-q-in) var(--ease-std) both}.qz.qn-out>:not(.q-header){opacity:0;transition:opacity var(--t-q-out) var(--ease-std),transform var(--t-q-out) var(--ease-q-out)}.qz.qn-out>.q-body,.qz.qn-out>.opts,.qz.qn-out>.gm{transform:translateX(var(--q-out-x))}.page.tr.qn-out>:not(.tr-top){opacity:0;transition:opacity var(--t-q-out) var(--ease-std),transform var(--t-q-out) var(--ease-q-out)}.page.tr.qn-out>.tr-stage{transform:translateX(var(--q-out-x))}.page.tr.qn-in>:not(.tr-top){animation:qn-o var(--t-q-in-o) var(--ease-std) both}.page.tr.qn-in>.tr-stage{animation:qn-o var(--t-q-in-o) var(--ease-std) both,qn-x var(--t-q-in) var(--ease-std) both}@keyframes qn-o{from{opacity:0}}@keyframes qn-x{from{transform:translateX(var(--q-in-x))}}   /* 3.160.0 (the owner, on Brilliant's) one question to the next: a calm fade out and in, in place; the X and the dots stay */
 ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}
 ::view-transition-old(*){opacity:0}                 /* no still copy of what does not move: only the live one shows */
 /* 3.20.0 THE LOOK CHANGES (light ↔ dark; themeSet, themeFade). Some parts fade their own colours (a field's border in
@@ -1631,13 +1631,14 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .q-dots .qd.ok{background:var(--win)}
 .q-dots .qd.miss{background:var(--ink3)}   /* wrong or skipped: at once, with no motion (the owner) */
 .q-dots .qd.at{box-shadow:0 0 0 var(--qr) var(--bg),0 0 0 var(--qs) var(--dot-ring)}
-.q-dots .qd.at-in{animation:qd-at var(--t-state) var(--ease-swift) backwards}
+.q-dots .qd.at-in,.tr-dot.at-in{animation:qd-at var(--t-state) var(--ease-swift) backwards}
 @keyframes qd-at{from{background:var(--fill);box-shadow:0 0 0 0 var(--bg),0 0 0 0 var(--dot-ring)}}
 .q-dots .qd.ok-in{background:var(--line-2)}   /* 3.34.2 right: the green grows out of the dot's middle, a little past its edge, and settles */
 .q-dots .qd.ok-in::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;border-radius:inherit;background:var(--win);will-change:transform,opacity;
   animation:qd-fill var(--t-dot) var(--ease-dot) var(--q-ans) backwards,qd-show var(--t-dot-in) linear var(--q-ans) backwards}   /* transform and opacity only: drawn by the graphics chip at the screen's own rate (60 to 144 Hz), whatever the page does meanwhile */
 @keyframes qd-fill{from{transform:scale(.15)}}
 @keyframes qd-show{from{opacity:0}}
+.tr-dot.ok-in::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;border-radius:inherit;background:var(--win);will-change:transform,opacity;animation:qd-fill var(--t-dot) var(--ease-dot) var(--q-ans) backwards,qd-show var(--t-dot-in) linear var(--q-ans) backwards}   /* 3.316.0 a Training level's dot, the same */
 .q-dots .qd-b{position:relative;flex:none;display:block;padding:0;border:0;background:none;border-radius:50%}
 .q-dots .qd-b::before{content:'';position:absolute;top:-16px;right:-4px;bottom:-16px;left:-4px}   /* a 44 px tall place to tap; half the gap on each side */
 .q-dots.scroll{justify-content:flex-start;padding:0 12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%)}
@@ -1658,7 +1659,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .dot-lbl.on{color:var(--primary)}
 .calm .dot-lbl,.calm .q-dots .qd-b .qd,.calm .pd i{transition:none}
 @media (prefers-reduced-motion:reduce){.dot-lbl,.q-dots .qd-b .qd,.pd i{transition:none}}
-@media (prefers-reduced-motion:reduce){.q-dots .qd,.q-dots .qd::after{animation:none !important}}
+@media (prefers-reduced-motion:reduce){.q-dots .qd,.q-dots .qd::after,.tr-dot,.tr-dot::after{animation:none !important}}
 .qz>.opts{margin-top:48px}   /* 3.39.0 the answers right under their question (§12.19); 3.39.1 the owner's pick, 48 px */
 .qz .q-text .figs{margin-top:24px;--fig-k:.8}   /* 3.60.0 (the owner) a question's figure at 80 % of its drawing: with the question, not over it */
 .qz .q-text .fig-tri,.qz .q-text .fig-circ,.qz .q-text .fig-cross,.qz .q-text .fig-venn3{--fig-k:.9}   /* a figure of numbers at 90 %: its numbers stay readable (13.5 px; 11.7 in a ring) */   /* 3.39.1 a figure 24 px under its question: with it, yet its own part (§12.19) */
@@ -1789,12 +1790,12 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .q-dock .q-ghost .btn-check{transform:translateY(4px);-webkit-text-fill-color:currentColor}.qz .q-dock .q-ghost.up .btn-check{transform:none}   /* 3.284.2 (the owner's bug, 19 Dec 2026: the buttons jumped as a sheet came or went) the grey Check behind a sheet lies where a grey Check lies (sunk, 4 px down), so it does not hop up as the sheet comes over a pressed Check, nor down as Try again goes; Skip pressed while Check was up: it stays up. Its word whole, as a grey Check's (the 88 % is for a button that can be pressed) */
 .qz .q-dock .q-ghost.back .q-skip{background:transparent;color:var(--ink-skip);border-color:var(--edge);box-shadow:0 2px 0 var(--edge),var(--edge-in);transition:none}   /* 3.284.2 Try again tapped: under the going sheet Skip is already the Skip that comes back, so nothing changes as the sheet leaves */
 /* 3.316.0 (the owner: every small glitch) they turn grey out of what they showed, in --t-state: after Check (.ck) Skip from its 35 % and the ring into the word; after Skip (.sk) Skip from under the finger, and a Check that was up from its charcoal. It was one picture */
-.qz .q-dock .q-ghost.ck .q-skip{animation:gh-skip var(--t-state) var(--ease-std)}@keyframes gh-skip{from{opacity:.35;background:transparent;color:var(--ink-skip);border-color:var(--edge);box-shadow:0 2px 0 var(--edge),var(--edge-in)}}
+.qz .q-dock .q-ghost.ck .q-skip,.trm-bar.ck .trm-skip{animation:gh-skip var(--t-state) var(--ease-std)}@keyframes gh-skip{from{opacity:.35;background:transparent;color:var(--ink-skip);border-color:var(--edge);box-shadow:0 2px 0 var(--edge),var(--edge-in)}}
 .qz .q-dock .q-ghost.sk .q-skip{animation:gh-skip-p var(--t-state) var(--ease-std)}@keyframes gh-skip-p{from{background:transparent;color:var(--ink-skip);border-color:var(--edge);box-shadow:var(--edge-in);transform:translateY(2px)}}
 .qz .q-dock .q-ghost.up .btn-check{animation:gh-up var(--t-state) var(--ease-std)}@keyframes gh-up{from{background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}}
-.qz .q-dock .q-ghost.ck .btn-check{position:relative;animation:gh-word var(--t-state) var(--ease-std)}@keyframes gh-word{from{color:transparent}}
-.qz .q-dock .q-ghost.ck .btn-check::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink3);border-top-color:var(--neutral);opacity:0;animation:gh-ring var(--t-state) var(--ease-std)}@keyframes gh-ring{from{opacity:1}}
-.calm .qz .q-ghost *,.calm .qz .q-ghost *::after{animation:none !important}@media (prefers-reduced-motion:reduce){.qz .q-ghost *,.qz .q-ghost *::after{animation:none !important}}
+.qz .q-dock .q-ghost.ck .btn-check,.trm-bar.ck .btn-check{position:relative;animation:gh-word var(--t-state) var(--ease-std)}@keyframes gh-word{from{color:transparent}}
+.qz .q-dock .q-ghost.ck .btn-check::after,.trm-bar.ck .btn-check::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink3);border-top-color:var(--neutral);opacity:0;animation:gh-ring var(--t-state) var(--ease-std)}@keyframes gh-ring{from{opacity:1}}
+.calm .qz .q-ghost *,.calm .qz .q-ghost *::after{animation:none !important}@media (prefers-reduced-motion:reduce){.qz .q-ghost *,.qz .q-ghost *::after,.trm-bar.ck .btn,.trm-bar.ck .btn::after{animation:none !important}}
 .calm .qz .opt-btn,.calm .qz .opt-btn::before,.calm .qz .opt-btn::after,.calm .qz .opt-mk,.calm .qz .q-result,.calm .qz .qr-go,.calm .qz .fb-xp,.calm .qz .fb-title,.calm .qz .btn-check{animation:none !important;transition:none !important}
 @media (prefers-reduced-motion:reduce){.qz .opt-btn,.qz .opt-btn::before,.qz .opt-btn::after,.qz .opt-mk,.qz .q-result,.qz .qr-go,.qz .fb-xp,.qz .fb-title,.qz .btn-check{animation:none !important;transition:none !important}}
 /* 3.33.0 PRACTICE AS A GAME (DESIGN.md §12.16). The pieces are the quiz's own: a card is an option's panel, a tile and a key are
@@ -2264,7 +2265,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .tr-dot::before{content:'';position:absolute;top:-16px;bottom:-16px;left:-4px;right:-4px}
 .tr-dot.done{background:var(--win)}
 .tr-dot.on{background:var(--line-2);box-shadow:0 0 0 3px var(--bg),0 0 0 4.75px var(--dot-ring)}
-.tr-dot.done.on{background:var(--win)}
+.tr-dot.done.on{background:var(--win)}.tr-dot.done.on.ok-in{background:var(--line-2)}   /* 3.316.0 the green grows out of it, as a set's dot (.q-dots .qd.ok-in) */
 .tr-dot.miss{background:var(--ink3)}   /* 3.230.0 a level missed or skipped in this play: as a set's dot (.q-dots .qd.miss) */
 .tr-stage{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:40px;padding:24px 24px 24px}
 .tr-zones{display:flex;justify-content:center}
@@ -2345,10 +2346,8 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 
 .trm-float{position:absolute;left:0;top:0;z-index:50;pointer-events:none;margin:0;will-change:transform}
 .trm-float.trm-float{position:absolute}   /* 3.284.3 (the owner's bug, 19 Dec 2026: a letter in the hand was not seen, and the page jumped up as it was held) a mirror or water letter is a .trm-lt, whose position:relative came later and won: the letter in the hand (and a letter gliding to its place when the answer is shown) fell into the page below the screen and lifted everything by its height. In the hand, it floats over the page */
-.trm-pc.back{animation:tr-back var(--t-q-in) var(--ease-std)}
 .trm-lt{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
 .trm-ch{display:block;line-height:1;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-weight:600;pointer-events:none}   /* the exam's letters, as [[word:]] draws them */
-.trm-lt.fliph .trm-ch,.trm-lt.flipv .trm-ch{animation:tr-back var(--t-state) var(--ease-std)}
 .trm-word{display:flex;padding:8px}
 .trm-word.given,.trm-zone>.trm-word{padding:0}
 .trm-mfig{display:flex;align-items:center;gap:8px;padding:12px 8px;border-radius:var(--r-btn);color:var(--ink)}
@@ -2405,20 +2404,21 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-big .trm-box.sel .trm-bx{fill:var(--off);stroke:var(--neutral)}
 .trm-big .trm-box.sel{color:var(--neutral);background:none;box-shadow:none}
 .trm-big .trm-box.bad{color:var(--hl1-e)}
-.trm-bad{color:var(--hl1-e)}
+.trm-bad{color:var(--hl1-e)}.trm-bad.in{animation:trm-bad var(--t-state) var(--ease-std)}@keyframes trm-bad{from{color:var(--ink)}}@media (prefers-reduced-motion:reduce){.trm-bad.in{animation:none}}   /* 3.316.0 a wrong part goes over into its yellow */
+.trm-under{position:absolute;left:0;top:0;z-index:-1}.trm-big{isolation:isolate}   /* 3.316.0 the empty box under an option that is landing in it */
 .trm-big.won .trm-box{color:var(--right-opt);background:none;box-shadow:none}
 .trm-big.won .trm-bx{fill:var(--right-opt-bg);stroke:var(--right-opt)}
 .trm-big.won svg{filter:var(--tr-drop)}
 .trm-el{display:inline-flex;align-items:center;justify-content:center;line-height:0;padding:4px}
 .trm-el.turn svg{animation:trm-turn var(--t-fade) var(--ease-std)}
 .trm-ar.turn{animation:trm-turn var(--t-fade) var(--ease-std);transform-origin:50px 50px}   /* 3.231.0 an arrow turned in the figure */
-@keyframes trm-turn{from{transform:rotate(-45deg)}}
+@keyframes trm-turn{from{transform:rotate(var(--tn,-45deg))}}   /* --tn: tapped again on its way round, from there (3.316.0) */
 .tr-stage>*{transition:opacity var(--t-state) var(--ease-std)}   /* 3.239.0 (the owner, 14 Dec 2026) a piece in hand: the other pieces 35 % fainter, the rest (the figure, the row) 15 % */
 .tr-stage.trm-hold>*:not(.trm-tray):not(.trm-pool){opacity:.85}
 .tr-stage.trm-hold .trm-pc:not(.sel):not(.in){opacity:.65}
 .trm-el.turn.ccw svg{animation-name:trm-turn-b}   /* 3.257.0 (was .back, which is also a piece coming home and faded every turn the other way in: the owner saw it blink) */
 .trm-el.turn.slow svg{animation-duration:var(--t-dot)}   /* 3.241.0 (the owner) the answer shown: each 45° turn as slow as a mark filling, one even pace */   /* 3.238.0 the answer shown: an arrow turns the shorter way */
-@keyframes trm-turn-b{from{transform:rotate(45deg)}}
+@keyframes trm-turn-b{from{transform:rotate(var(--tn,45deg))}}
 .trm-el.fill .trm-mk.on,.trm-mk.tog.on{animation:trm-fin var(--t-dot) var(--ease-std)}   /* 3.236.0 (the owner) a mark filled or emptied by a tap shows the change */
 .trm-el.fill .trm-mk.off,.trm-mk.tog.off{animation:trm-fout var(--t-dot) var(--ease-std)}
 @keyframes trm-fin{from{fill-opacity:0}}
@@ -2426,6 +2426,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-box.trm-pc{padding:8px}
 .trm-big .trm-box.trm-pc{padding:0}   /* 3.245.0 (the owner, 14 Dec 2026) filled, the big box stays exactly where and as big as it was: no 8 px of touch room round it there */
 .trm-bar{display:flex;gap:12px}
+.trm-bar.ghost{pointer-events:none}.trm-bar.ghost .trm-skip{background:var(--off);color:var(--ink-off);border-color:transparent;box-shadow:none;transform:none}.trm-bar.out{opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--t-state) var(--ease-std),visibility 0s linear var(--t-state)}@media (prefers-reduced-motion:reduce){.trm-bar.out{transition:none}}   /* 3.316.0 (the owner: every small glitch) under the result's sheet they lie grey, as in a set (.q-ghost); as the answer shows itself they fade out (both were gone in one picture) */
 .trm-bar .btn{margin:0}
 .trm-bar .trm-skip{flex:0 0 86px;padding-left:12px;padding-right:12px;border:var(--bw-edge) solid var(--edge);color:var(--ink-skip);font-weight:var(--fw-btn);box-shadow:0 2px 0 var(--edge),var(--edge-in);background:transparent}   /* the quiz's own Skip and Check */
 .trm-bar .trm-skip:active,.trm-bar .trm-skip.prs{transform:translateY(2px);box-shadow:var(--edge-in)}
@@ -10519,21 +10520,37 @@ function trMount(root, ch, p) {
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function sv(tag, at) { var e = document.createElementNS(NS, tag), k; for (k in at) if (has(at, k)) e.setAttribute(k, at[k]); return e; }
   function button(cls, label, fn) { var b = h('button', 'btn ' + cls, label); b.type = 'button'; b.onclick = fn; return b; }
-  function clear() { var gh = root.querySelector('.tr-ghost'); if (gh) gh.parentNode.removeChild(gh); $stage.classList.remove('tr-xin', 'tr-lay'); $stage.style.transitionDelay = ''; $stage.innerHTML = ''; $dock.innerHTML = ''; $stage.scrollTop = 0; }   // (left in the middle of a replay: nothing of it stays)
+  function clear() { var gh = root.querySelector('.tr-ghost'); if (gh) gh.parentNode.removeChild(gh); $stage.classList.remove('tr-xin', 'tr-lay'); $stage.style.transitionDelay = ''; $stage.innerHTML = ''; $dock.innerHTML = ''; $stage.scrollTop = 0; root.classList.remove('qn-out'); }   // (left in the middle of a replay: nothing of it stays)
   $stage.addEventListener('click', function () { var t = $dock.querySelector('.tr-try'); if (t && t._fold) t._fold(); });   // 3.284.4 a tap on the page above Try again is Try again
   function contentW() { return Math.min(root.clientWidth || window.innerWidth, 412) - 48; }
-  var seen = {};
-  function dots(on) {
+  var seen = {}, dotAt = -1;
+  function dots(on, right) {   // 3.316.0 as a set's: the ring comes in when a level opens, the green (right: solved by hand, just now) grows out of the dot
     $dots.innerHTML = '';
     LV.forEach(function (l, i) {
-      var reach = i === 0 || trDone(user, ch, i - 1) || trDone(user, ch, i), d = h('button', 'tr-dot' + (seen[i] === 1 ? ' done' : seen[i] === 0 ? ' miss' : '') + (i === on ? ' on' : ''));   // 3.230.0 (the owner) this play's levels only: a set played again starts with every dot open
+      var reach = i === 0 || trDone(user, ch, i - 1) || trDone(user, ch, i), d = h('button', 'tr-dot' + (seen[i] === 1 ? ' done' : seen[i] === 0 ? ' miss' : '') + (i === on ? ' on' : '') + (i !== on ? '' : right ? ' ok-in' : on !== dotAt ? ' at-in' : ''));   // 3.230.0 (the owner) this play's levels only: a set played again starts with every dot open
       d.type = 'button'; d.setAttribute('aria-label', 'Level ' + (i + 1));
-      if (reach && i !== on) d.onclick = function () { play(i); }; else if (!reach) d.disabled = true;
+      if (reach && i !== on) d.onclick = function () { if (!turning()) play(i); }; else if (!reach) d.disabled = true;
       $dots.appendChild(d);
     });
+    dotAt = on;
   }
-  function pass(own) { seen[cur] = own === false ? 0 : 1; if (!user.flags[trKey(ch, cur)]) { user.flags[trKey(ch, cur)] = 1; save(); } dots(cur); }
-  function next() { if (cur + 1 >= LV.length) finish(); else play(cur + 1); }
+  function pass(own) { var was = seen[cur]; seen[cur] = own === false ? 0 : 1; if (!user.flags[trKey(ch, cur)]) { user.flags[trKey(ch, cur)] = 1; save(); } dots(cur, own !== false && was !== 1); }
+  function next() { turn(function () { if (cur + 1 >= LV.length) finish(); else play(cur + 1); }); }
+  /* 3.316.0 (the owner: every small glitch) Continue: one level goes and the next one comes as a set's questions do (qTurn): out in 200 ms, 150 ms of rest, in; the X and
+     the dots stay. The whole page changed in one picture. A dot or a swipe takes you there as before */
+  function turning() { return root.classList.contains('qn-out'); }
+  function turn(go) {
+    var g;
+    if (turning()) return;
+    if (motionOff() || user.settings.calm) { go(); return; }
+    g = ++gen; lock(350); trHurry(root); $stage.style.transition = $stage.style.transform = $stage.style.opacity = '';
+    root.classList.remove('qn-in'); root.classList.add('qn-out');
+    setTimeout(function () {
+      if (g !== gen || !document.body.contains(root)) return;
+      root.classList.add('qn-in'); go();
+      setTimeout(function () { root.classList.remove('qn-in'); }, 240);
+    }, 350);
+  }
   function play(i) { cur = i; p.lv = i; gen++; demo = false; demoFn = null; clear(); dots(i); view = null; level(LV[i]); }
   /* 3.260.0 (the owner, 14 Dec 2026): as in a set, a sideways swipe takes you to the level before or after (those its dots reach);
      a press on a piece is the piece's (it drags), so the swipe starts only off the pieces. The same give and the same entry as a set's */
@@ -10542,7 +10559,7 @@ function trMount(root, ch, p) {
   $stage.style.touchAction = 'pan-y';
   root.addEventListener('pointerdown', function (ev) {
     var t = ev.target;
-    if (ev.defaultPrevented || demo || (ev.pointerType === 'mouse' && ev.button !== 0) || !t || !t.closest || !$stage.contains(t)) return;
+    if (ev.defaultPrevented || demo || turning() || (ev.pointerType === 'mouse' && ev.button !== 0) || !t || !t.closest || !$stage.contains(t)) return;
     tswOff(); tsw = { id: ev.pointerId, x0: ev.clientX, y0: ev.clientY, t0: Date.now(), dx: 0, on: false, g: gen };
     window.addEventListener('pointermove', tswMove, { capture: true, passive: false }); window.addEventListener('pointerup', tswUp, true); window.addEventListener('pointercancel', tswUp, true);
   });
@@ -10591,9 +10608,11 @@ function trMount(root, ch, p) {
      does. A tap on it takes the figure back to the start and shows the answer again, step by step. Shown by itself: Continue only */
   var gen = 0, demo = false, demoFn = null;
   function endDock(own, tried, sk) {
-    var again = tried || !!user.flags[trKey(ch, cur)];
+    var again = tried || !!user.flags[trKey(ch, cur)], bar = $dock.querySelector('.trm-bar.ghost');
     pass(own !== false);
-    $dock.innerHTML = '';
+    /* 3.316.0 (the owner: every small glitch) solved by hand: the sheet comes over Skip and Check, grey and out of reach as in a set (they were gone before it came) */
+    [].slice.call($dock.children).forEach(function (e) { if (e !== bar) $dock.removeChild(e); });
+    if (bar) setTimeout(function () { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 400);
     /* 3.243.0 (the owner) every Training alike: shown by itself, the panel says Not quite, as in a figure's Training */
     var w = h('div', 'qz tr-res'), r = h('div', 'q-result tr-lay ' + (own ? 'ok' : 'bad') + ' fresh'), hd = h('div', 'qr-head'), rb = h('button', 'qr-why hint tr-replay', '<span class="qr-q">' + trRpIcon() + '</span>');
     rb.type = 'button'; rb.setAttribute('aria-label', 'See the answer again, step by step');
@@ -11278,10 +11297,10 @@ function vnKeep(a, b) {
   for (i = 0; i < x.length; i++) AT.forEach(function (k) { var v = y[i].getAttribute(k); if (v === null) x[i].removeAttribute(k); else if (x[i].getAttribute(k) !== v) x[i].setAttribute(k, v); });
 }
 /* a set's Training figure as it is seen before the page is drawn anew (trSeen), and the new one going on from there (trOn): repaint() */
-function trPiece(el, was) {   // a figure's piece: its look; with was, it goes over from that one
-  var c = el.querySelector('.gf-c'), o = el.querySelector('.gf-o');
-  if (!was) return { b: lookOf(el, LK_PC), c: lookOf(c, LK_LN), o: lookOf(o, LK_LN) };
-  lookGo(el, was.b); lookGo(o, was.o); [].forEach.call(el.querySelectorAll('.gf-c'), function (e) { lookGo(e, was.c); });
+function trPiece(el, was, ms) {   // a Training's piece: its look, its lines' and its letters'; with was, it goes over from that one
+  if (!was) return { b: lookOf(el, LK_PC), l: LK_IN.map(function (q) { var e = el.querySelector(q[0]); return e && lookOf(e, q[1]); }) };
+  lookGo(el, was.b, ms);
+  LK_IN.forEach(function (q, i) { if (was.l && was.l[i]) [].forEach.call(el.querySelectorAll(q[0]), function (e) { lookGo(e, was.l[i], ms); }); });
 }
 function trSeen() {
   var g = elScreens && elScreens.querySelector('.qz .gm-fit,.qz .gm-vn'), m;
@@ -11376,24 +11395,28 @@ function boxOf(el) {
   var r = el.getBoundingClientRect(), p = padOf(el), k = el.offsetWidth ? r.width / el.offsetWidth : 1;
   return { left: r.left + p[0] * k, top: r.top + p[1] * k, width: r.width - (p[0] + p[2]) * k, height: r.height - (p[1] + p[3]) * k };
 }
-/* the same set down, from where and as big as it was let go (fr, its drawing; fr.look, its look) to where it is drawn now */
-function popSet(el, fr, ms, ease) {
-  var b;
-  if (!el || !fr || !el.animate || qMotionOff()) return;
-  lookGo(el, fr.look, ms || PICK_SET_MS);
-  if (!(b = boxOf(el)).width) return;
-  try { el.animate([{ transform: 'translate(' + (fr.left + fr.width / 2 - b.left - b.width / 2) + 'px,' + (fr.top + fr.height / 2 - b.top - b.height / 2) + 'px) scale(' + fr.width / b.width + ')', transformOrigin: '50% 50%' },
-    { transform: 'none', transformOrigin: '50% 50%' }], { duration: ms || PICK_SET_MS, easing: ease || EASE_STD }); } catch (e) { /* */ }
+/* the same set down, from where and as big as it was let go (fr, its drawing; fr.look, its look; fr.turn, how far round it was, in degrees) to where it is
+   drawn now. draw(k): its drawing k times as big, for one whose lines another size makes thicker or thinner (sizeTwin). Gives the running animation */
+function popSet(el, fr, ms, ease, draw) {
+  var b, an = null, t = { ms: ms || PICK_SET_MS, ease: ease || EASE_STD };
+  if (!el || !fr || !el.animate || qMotionOff() || !(b = boxOf(el)).width) return null;
+  if (draw) sizeTwin(el, draw, fr.width / b.width, true, t);
+  if (fr.look) trPiece(el, fr.look, Math.min(t.ms, T_STATE));
+  try { an = el.animate([{ transform: 'translate(' + (fr.left + fr.width / 2 - b.left - b.width / 2) + 'px,' + (fr.top + fr.height / 2 - b.top - b.height / 2) + 'px) rotate(' + (fr.turn || 0) + 'deg) scale(' + fr.width / b.width + ')', transformOrigin: '50% 50%' },
+    { transform: 'none', transformOrigin: '50% 50%' }], { duration: t.ms, easing: t.ease }); } catch (e) { /* */ }
+  return an;
 }
 /* 3.316.0 (the owner: every small glitch) A FIGURE DRAWN ANEW GOES ON FROM WHAT WAS SEEN. Each change draws it anew, so its colours, its shadow, the way it
    was turned and the thickness of its lines changed in one picture. For every Training:
-   lookOf, lookGo: one piece goes over from the look it had to its new one, in --t-state.
+   lookOf, lookGo: one piece goes over from the look it had to its new one, in --t-state (trPiece: with its lines and letters; looks: all that a box holds,
+     taken before it changes, and the function it gives called after).
    lookOver: a whole figure turning green or yellow. Its old drawing (was) lies over the new one (now) and goes out as that comes in, the two added up, so nothing is
      lighter, darker or doubled on the way (the green alone, coming in, let the page shine through for a moment).
    sizeTwin: a line is as thick as its drawing's scale makes it: an arrow on its way from the tray to the figure (2.5 times as big) set out hair-thin or landed thick, and
      changed there in one picture. On a long way in size a piece carries the drawing of its other end too, the smaller one over the bigger one, seen near its own size only
    turnOf: how far round something is seen (degrees), so a turn tapped again on its way goes on from there */
-var T_STATE = 180, LK_PC = ['opacity', 'filter', 'color'], LK_LN = ['fill', 'stroke', 'strokeOpacity'],   // T_STATE: --t-state
+var T_STATE = 180, T_TURN = 200, T_DOT = 460,   // --t-state, --t-fade (a turn), --t-dot (a mark fills)
+  LK_PC = ['opacity', 'filter', 'color'], LK_LN = ['fill', 'stroke', 'strokeOpacity'], LK_IN = [['.gf-c', LK_LN], ['.gf-o', LK_LN], ['.trm-bx', LK_LN], ['.trm-ch', ['color']]],   // LK_IN: a piece's parts with a colour of their own
   LOOK_ADD = !!(window.CSS && window.CSS.supports && window.CSS.supports('mix-blend-mode', 'plus-lighter'));
 function lookOf(el, ps) { var c = window.getComputedStyle(el), v = {}, i; for (i = 0; i < ps.length; i++) v[ps[i]] = c[ps[i]]; return v; }
 function lookGo(el, was, ms) {
@@ -11401,7 +11424,17 @@ function lookGo(el, was, ms) {
   if (!el || !was || !el.animate || qStill()) return;
   now = window.getComputedStyle(el);
   for (p in was) if (was[p] !== now[p]) { from = from || {}; from[p] = was[p]; to[p] = now[p]; }
+  if (from) ['fill', 'stroke'].forEach(function (k) {   // no colour at all before, or after: the one there is comes in, or goes out, by its opacity
+    var o = k + 'Opacity', a = from[k] === 'none';
+    if (!has(from, k) || a === (to[k] === 'none')) return;
+    if (a) { from[k] = to[k]; from[o] = 0; to[o] = now[o]; } else { to[k] = from[k]; from[o] = was[o] || 1; to[o] = 0; }
+  });
   if (from) try { el.animate([from, to], { duration: ms || T_STATE, easing: EASE_STD }); } catch (e) { /* an older phone: at once, as before */ }
+}
+function looks(box, q, ps) {
+  function all() { return [].slice.call(box.querySelectorAll(q || '.trm-box,.trm-pc,.trm-ch,.trm-bx,svg')); }
+  var was = all().map(function (e) { return lookOf(e, ps || LK_PC.concat(LK_LN)); });
+  return function () { var now = all(); if (now.length === was.length) now.forEach(function (e, i) { lookGo(e, was[i]); }); };
 }
 function lookOver(was, now) {
   var p = now && now.parentNode, a, b, an, o = { duration: T_STATE, easing: EASE_STD, fill: 'forwards' };
@@ -11863,6 +11896,7 @@ function trmLevel(c, l) {
   function check() {
     if (done || chk.disabled) return;
     var r = G.judge();
+    if (chk.classList.contains('sink')) { bar.classList.add('ck'); setTimeout(function () { bar.classList.remove('ck'); }, T_STATE); }   // 3.316.0 as a set's buttons under the sheet: the ring goes over into the word, Skip comes back from its 35 %
     if (r === true) { done = true; chk.disabled = true; setTimeout(function () { if (c.gen() === myGen) finish(true); }, calm ? 0 : CHECK_OK_WAIT); return; }   /* 3.260.0 (the owner) a moment's suspense after Check */
     misses++; c.sense('wrong'); chk.disabled = true;
     G.wrong(r, function () {
@@ -11871,7 +11905,7 @@ function trmLevel(c, l) {
     });
   }
   function finish(own) {
-    done = true; chk.disabled = true; bar.style.visibility = 'hidden';
+    done = true; chk.disabled = true; bar.classList.add(own ? 'ghost' : 'out'); bar.setAttribute('aria-hidden', 'true');
     function end() {
       if (c.gen() !== myGen) return;
       G.green();
@@ -11894,10 +11928,12 @@ function trmLevel(c, l) {
       foldTry(); choose(el);                           // 3.234.0 (the owner) no knock on a touch: it felt harsh
       d.tp = Date.now(); if (!mid) d.pop = popOn(el);  // 3.287.0 (the owner, 20 Dec 2026) touched, it grows a little at once (it pops up), chosen
       c.stage.classList.add('trm-hold');               // 3.239.0 (the owner) the piece in hand stands out: the rest steps back
-      function start() {
-        d.moved = true; d.fl = o.make(d.sc); d.fl.classList.add('trm-float'); d.fl.classList.add('sel'); d.fl.style.transformOrigin = '50% 50%'; c.root.appendChild(d.fl); el.style.visibility = 'hidden';
+      function start(m) {
+        d.moved = true; d.fl = o.make(d.sc); d.fl.classList.add('trm-float'); d.fl.classList.add('sel'); d.fl.style.transformOrigin = '50% 50%'; c.root.appendChild(d.fl);
+        trPiece(d.fl, mid ? el._look : trPiece(el)); el.style.visibility = 'hidden';   // 3.316.0 its colour and shadow go on from what was seen: in the tray, or in the figure
         if (d.pop) { d.pop.cancel(); d.pop = null; }   // the float carries the pop on (popK), from the same moment
         d.w = d.fl.offsetWidth; d.hh = d.fl.offsetHeight;
+        if (m) { d.sx = m.clientX - d.x0; d.sy = m.clientY - d.y0; }   // 3.316.0 it sets out where it lay and is under the thumb in PICK_POP_MS (takeK): the 7 px the thumb had gone were one jump
         /* 3.235.0 (the owner) from the figure: drawn as big as it stood there (not stretched), and held where the thumb took it, so it
            does not jump sideways to the thumb */
         if (mid && el._from) { d.ox = ev.clientX - el._from.cx + d.w / 2; d.oy = ev.clientY - el._from.cy + d.hh / 2; }
@@ -11905,7 +11941,7 @@ function trmLevel(c, l) {
       function move(m) {
         var dx = m.clientX - d.x0, dy = m.clientY - d.y0;
         if (dx * dx + dy * dy >= 49) d.far = true;
-        if (!d.moved) { if (!d.far) return; start(); }
+        if (!d.moved) { if (!d.far) return; start(m); }
         if (m.preventDefault) m.preventDefault();
         d.mx = m.clientX; d.my = m.clientY; if (!d.t0) d.t0 = Date.now();
         d.l = m.clientX - d.ox; d.t = m.clientY - d.oy - d.lift;
@@ -11915,28 +11951,28 @@ function trmLevel(c, l) {
       }
       function paint() {
         /* 3.232.0 (the owner): the piece rises the 28 px above the thumb over 180 ms, not at once */
-        var y = d.my - d.oy - d.lift * liftAt(d.t0), k = liftAt(d.t0), q = popK(d.tp);
+        var k = liftAt(d.t0), q = popK(d.tp), g = 1 - (d.sx === undefined ? 1 : takeK(d.t0)), y = d.my - d.oy - d.lift * k - g * (d.sy || 0);
         d.raf = 0; if (!d.fl) return;
-        d.fl.style.transform = 'translate3d(' + (d.l - rr.left) + 'px,' + (y - rr.top) + 'px,0) scale(' + (1 + (PICK_POP - 1) * q) + ')';
+        d.fl.style.transform = 'translate3d(' + (d.l - g * (d.sx || 0) - rr.left) + 'px,' + (y - rr.top) + 'px,0) scale(' + (1 + (PICK_POP - 1) * q) + ')';
         if ((k < 1 || q < 1) && window.requestAnimationFrame) d.raf = window.requestAnimationFrame(paint);
       }
       function up() {
         c.stage.classList.remove('trm-hold');
         off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0;
-        if (!d.moved) {                                 // 3.287.0 let go where it was: it comes back to its size (the tap's piece drawn anew does too)
-          var box = el.parentNode;
-          if (o.tap && !d.mid) { o.tap(); popOff(box && box.querySelector('.trm-pc'), d.tp); } else popOff(el, d.tp, d.pop);
+        if (!d.moved) {                                 // 3.287.0 let go where it was: it comes back to its size (the tap's piece drawn anew does too; 3.316.0 not one the tap sends home: it glides from as big as it was)
+          if (o.tap && !d.mid) { if (!o.tap()) popOff(o.now(), d.tp); } else popOff(el, d.tp, d.pop);
           d.pop = null; return;
         }
-        if (d.mid && !d.far) {                          // 3.235.0 a touch on the figure that did not move: the piece goes back, and the tap is a tap
-          if (d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = ''; choose(null);
-          if (el._back) el._back(true); return;
+        var fr = hand();                                // 3.287.0 its drawing, as big as it is carried (popped)
+        if (d.mid && !d.far && !done) {                 // 3.235.0 a touch on the figure that did not move: the piece goes back, and the tap is a tap
+          choose(null);
+          if (el._back) el._back(fr); return;           // 3.316.0 from where it was held: it had risen, and was down again in one picture
         }
-        var fr = boxOf(d.fl);                           // 3.287.0 its drawing, as big as it is carried (popped)
-        if (d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = '';
+        if (done) return;                               // 3.316.0 Skip under another finger: the answer has the pieces now
         o.drop(d.l + d.w / 2, d.t + d.hh / 2, fr);
       }
-      function cancel() { c.stage.classList.remove('trm-hold'); if (d.pop) { d.pop.cancel(); d.pop = null; } off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0; if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = ''; }
+      function hand() { var fr = boxOf(d.fl); fr.look = trPiece(d.fl); if (d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = ''; return fr; }   // let go: the drawing in the hand as it is seen
+      function cancel() { c.stage.classList.remove('trm-hold'); if (d.pop) { d.pop.cancel(); d.pop = null; } off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0; if (d.fl) popSet(el, hand(), 120); }
       function off() { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', cancel); }
       window.addEventListener('pointermove', move, { passive: false }); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', cancel);
       /* 3.234.0 (the owner) a piece taken out of the figure is in the hand at once: its place in the tray never shows it; 3.235.0 from
@@ -11979,17 +12015,16 @@ function trmLevel(c, l) {
   /* a piece that moves by itself (the answer shown) */
   /* 3.287.0 (the owner, 20 Dec 2026) as a thumb would do it: chosen where it lies (it pops up by PICK_POP in PICK_POP_MS, dark with its
      shadow, as a piece touched), carried to its place (--t-show 640 ms, --ease-show; growing on the way to the size it lands at, to.grow),
-     then set: its shadow goes and it shrinks to its own size (PICK_SET_MS). One animation on its own layer, so nothing steps */
+     then set: its shadow goes and it shrinks to its own size (PICK_SET_MS). One animation on its own layer, so nothing steps.
+     3.316.0 drawing to drawing: from (boxOf) the one that lay there to one to.w wide about its place (to.cx, to.cy), so it neither jumps nor changes its size as it sets
+     out (an option was 9 % too big there); to.draw: its drawing at another size, for its lines (sizeTwin) */
   function glide(make, from, to, after) {
     if (calm || !from) { after(); return; }
-    var rr = c.root.getBoundingClientRect(), f = make(), fw, fh, s0 = 1, s1 = 1, a, b, an, all, pd, P = PICK_POP;
-    f.classList.add('trm-float'); f.style.transformOrigin = '50% 50%'; f.style.transform = 'translate(' + (from.left - rr.left) + 'px,' + (from.top - rr.top) + 'px)'; c.root.appendChild(f);
-    fw = f.offsetWidth; fh = f.offsetHeight;
-    /* 3.241.0 (the owner) to.grow: the piece is drawn at the size it lands at and starts at the size it left, so it is sharp when it lands */
-    if (to.grow && from.width) s0 = from.width / fw;
-    if (to.cx !== undefined) { pd = padOf(f); s1 = to.w ? to.w / (fw - pd[0] - pd[2]) : to.s || 1; b = [to.cx - rr.left - fw / 2, to.cy - rr.top - fh / 2]; }   // 3.287.0 to.w: the drawing's width there (a word's padding is not drawn)
-    else b = [to.left - rr.left, to.top - rr.top];
-    a = to.grow && from.width ? [from.left + from.width / 2 - rr.left - fw / 2, from.top + from.height / 2 - rr.top - fh / 2] : [from.left - rr.left, from.top - rr.top];
+    var rr = c.root.getBoundingClientRect(), f = make(), fw, fh, s0, s1, a, b, an, all, pd, P = PICK_POP;
+    f.classList.add('trm-float'); f.style.transformOrigin = '50% 50%'; c.root.appendChild(f);
+    fw = f.offsetWidth; fh = f.offsetHeight; pd = padOf(f);
+    s0 = from.width / (fw - pd[0] - pd[2]); s1 = to.w / (fw - pd[0] - pd[2]);
+    a = [from.left + from.width / 2 - rr.left - fw / 2, from.top + from.height / 2 - rr.top - fh / 2]; b = [to.cx - rr.left - fw / 2, to.cy - rr.top - fh / 2];
     function at(p, k) { return { transform: 'translate(' + p[0] + 'px,' + p[1] + 'px) scale(' + k + ')' }; }
     if (!f.animate) { f.style.transform = at(b, s1).transform; setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); after(); }, 0); return; }
     all = PICK_POP_MS + TR_SHOW + PICK_SET_MS;
@@ -11997,6 +12032,7 @@ function trmLevel(c, l) {
     k0.offset = 0; k0.easing = EASE_STD; k1.offset = PICK_POP_MS / all; k1.easing = EASE_SHOW; k2.offset = (PICK_POP_MS + TR_SHOW) / all; k2.easing = EASE_STD; k3.offset = 1;
     f.style.transform = k0.transform; f.style.transition = 'color ' + PICK_POP_MS + 'ms ' + EASE_STD + ',filter ' + PICK_POP_MS + 'ms ' + EASE_STD;
     f.offsetWidth; f.classList.add('sel');                               // chosen: dark, with its shadow, as a touched piece
+    if (to.draw) { pd = Math.abs(s1 - 1) < 0.02; sizeTwin(f, to.draw, pd ? s0 : s1, pd, { at: PICK_POP_MS, ms: TR_SHOW, ease: EASE_SHOW }); }
     an = f.animate([k0, k1, k2, k3], { duration: all, fill: 'forwards' });
     setTimeout(function () { f.style.transition = 'color ' + PICK_SET_MS + 'ms ' + EASE_STD + ',filter ' + PICK_SET_MS + 'ms ' + EASE_STD; f.classList.remove('sel'); }, PICK_POP_MS + TR_SHOW);   // set: its shadow goes as it shrinks, both done together
     an.onfinish = function () { if (f.parentNode) f.parentNode.removeChild(f); after(); };
@@ -12004,8 +12040,12 @@ function trmLevel(c, l) {
   function later(fn) { setTimeout(fn, calm ? 0 : 420); }
 
   /* ---------- the pieces to choose from: four, no cards; the one carried onto the figure is the answer ---------- */
-  function pick(fig, make, show, target, os) {
+  function pick(fig, make, show, target, os, twin) {   // twin(k, s): option k's drawing s times as big as in the figure (home false) or at home (true)
     var homes = [], grid = h('div', 'trm-pool'), at = -1, tried = {};
+    /* 3.316.0 the option in the figure as it is seen (its drawing, its look), and one that glides home from there */
+    function inFig() { var e = fig.querySelector('.trm-pc.in'), b = e && boxOf(e); if (b) b.look = trPiece(e); return b; }
+    function drawn(k, home) { return twin && function (z) { return twin(k, z, home); }; }
+    function goHome(k, was, ms) { popSet(homes[k].querySelector('.trm-pc'), was, ms || FIT_STEP, ms ? '' : EASE.sheet, drawn(k, true)); }
     l.opts.forEach(function (o, k) { var cell = h('div', 'trm-home'); cell.style.minHeight = Math.round(os) + 12 + 'px'; homes.push(cell); grid.appendChild(cell); draw(k); });
     $stage.appendChild(grid);
     function draw(k) {
@@ -12017,48 +12057,47 @@ function trmLevel(c, l) {
           if (inside(fig.getBoundingClientRect(), x, y, 24)) { put(k, fr); return; }
           draw(k); choose(null); ready(at >= 0);
           /* 3.237.0 (the owner) put down in its place, it settles to its own size from the size it was carried at (120 ms) */
-          popSet(homes[k].querySelector('.trm-pc'), fr, 120);
+          goHome(k, fr, 120);
         } });
     }
     function put(k, fr) {
-      var old = at; at = k; if (old >= 0) draw(old); homes[k].innerHTML = ''; show(k, fr ? 'sel set' : 'sel'); choose(null); ready(true); c.buzz(8);
-      if (fr) popSet(fig.querySelector('.trm-pc.in'), fr);   // 3.287.0 (the owner) put down in the figure, it fits there and only then comes back to its size
+      var old = at, was = old >= 0 && old !== k ? inFig() : null;
+      at = k; if (old >= 0) draw(old); homes[k].innerHTML = ''; show(k, fr ? 'sel set' : 'sel'); choose(null); ready(true); c.buzz(8);
+      if (fr) popSet(fig.querySelector('.trm-pc.in'), fr, 0, '', drawn(k));   // 3.287.0 (the owner) put down in the figure, it fits there and only then comes back to its size
+      if (was) goHome(old, was);                             // 3.316.0 the one that was there glides home (it was there in one picture)
     }
     G = {
       judge: function () { return at === l.ans ? true : [at]; },
       wrong: function (r, after) {
-        var k = at; show(k, 'bad');
+        var k = at, go = looks(fig); show(k, 'bad'); go();   // 3.316.0 yellow in --t-state
         later(function () {
           /* 3.233.0 (the owner) the option glides back to its place from where it stood in the figure, as a figure's parts do */
-          var was = fig.querySelector('.trm-pc.in svg') || fig.querySelector('.trm-pc.in'), a = was ? was.getBoundingClientRect() : null, el, b;   // 3.245.0 drawing to drawing, so the size is the same at the start
-          tried[k] = 1; at = -1; show(-1); draw(k);
-          el = homes[k].querySelector('.trm-pc');
-          if (a && el && el.animate && !calm && (b = el.getBoundingClientRect()).width) {
-            var bs = el.querySelector('svg') ? el.querySelector('svg').getBoundingClientRect().width : b.width;
-            el.animate([{ transform: 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) scale(' + a.width / bs + ')', transformOrigin: '50% 50%' },
-              { transform: 'none', transformOrigin: '50% 50%' }], { duration: FIT_STEP, easing: EASE.sheet });
-          }
+          var was = inFig();                                  // 3.245.0 drawing to drawing, so the size is the same at the start
+          tried[k] = 1; at = -1; show(-1); draw(k); goHome(k, was);
           after();
         });
       },
       show: function (after) {
-        var pc = homes[l.ans].querySelector('.trm-pc'), from = (pc || homes[l.ans]).getBoundingClientRect(), to = target();   // 3.241.0 from the piece itself
-        if (at >= 0 && at !== l.ans) { var k = at; at = -1; draw(k); }
-        show(-1); homes[l.ans].innerHTML = ''; at = l.ans;
+        var pc = homes[l.ans].querySelector('.trm-pc'), from = pc && boxOf(pc), to = target(), k = at, was;   // 3.241.0 from the piece itself
+        if (at === l.ans) { after(); return; }                // 3.316.0 Skip with the right one in the figure already: it stays (it was gone, and came again from its empty place)
+        if (at >= 0) { was = inFig(); at = -1; draw(k); }
+        show(-1); if (was) goHome(k, was);                    // 3.316.0 the wrong one glides home as the right one sets out
+        homes[l.ans].innerHTML = ''; at = l.ans;
         glide(function () { return make(l.ans, 'trm-pc', to.sc); }, from, to, function () { show(l.ans, ''); after(); });
       },
-      green: function () { show(l.ans, 'won'); fig.classList.add('won'); }
+      green: function () { var go = looks(fig); show(l.ans, 'won'); fig.classList.add('won'); go(); }
     };
     dragOut(fig, function () { return at >= 0 ? { k: at } : null; },
       function (o) {
-        var was = fig.querySelector('.trm-pc.in'), a = was ? was.getBoundingClientRect() : null, wd = was && (was.querySelector('svg') || was.querySelector('.trm-lt')), sw = wd ? wd.getBoundingClientRect().width : 0, el;
+        var was = fig.querySelector('.trm-pc.in'), a = was ? was.getBoundingClientRect() : null, wd = was && (was.querySelector('svg') || was.querySelector('.trm-lt')), sw = wd ? wd.getBoundingClientRect().width : 0, lk = was && trPiece(was), el;
         at = -1; show(-1); draw(o.k); el = homes[o.k].querySelector('.trm-pc');
         if (el) {
+          el._look = lk;
           if (a) el._from = { cx: a.left + a.width / 2, cy: a.top + a.height / 2 };
           /* 3.237.0 (the owner) carried out at the size it stood in the figure, as a figure's parts are */
           var sb = el.querySelector('svg') || el.querySelector('.trm-lt');   // 3.287.0 (the owner's bug, 20 Dec 2026: a water image taken out shrank at the touch) a word too: its letters as big as they stood
           if (sw && sb && sb.getBoundingClientRect().width) el._sc = sw / sb.getBoundingClientRect().width;
-          el._back = function () { put(o.k); };
+          el._back = function (fr) { put(o.k, fr); };
         }   // 3.235.0 held where it stood; let go unmoved, it goes back
         return el;
       });
@@ -12091,23 +12130,39 @@ function trmLevel(c, l) {
     tiles.forEach(function (t) { var sl = h('div', 'trm-slot'); sl.setAttribute('data-id', t.id); sl.style.width = s + 'px'; sl.style.height = Math.round(s * 1.3) + 'px'; tray.appendChild(sl); });
     function home(t) { return tray.querySelector('.trm-slot[data-id="' + t.id + '"]'); }
     function inSpot(i) { for (var k = 0; k < tiles.length; k++) if (tiles[k].at === i) return tiles[k]; return null; }
-    function mine(t) { return (t.at != null ? M.zone : home(t)).querySelector('.trm-pc[data-id="' + t.id + '"]'); }
-    function render(anim) {
-      M.zone.innerHTML = '';
+    function mine(t) { return $stage.querySelector('.trm-pc[data-id="' + t.id + '"]'); }
+    /* 3.316.0 (the owner: every small glitch) a letter that does not change stays as it is drawn. One that does goes on from what was seen: its colour, the way it is
+       turned (it turns over; it went out and came in again), and its place: it glides there from where it stood, as a wrong option does. One in the hand comes from there (drop).
+       tap: the letter tapped (it turns even if it looks the same turned) */
+    function render(tap) {
+      var moved = [];
       tiles.forEach(function (t) {
-        var e = letter(t.ch, t.f, s, 'trm-pc' + (t.st ? ' ' + t.st : '') + (anim && anim.id === t.id && !calm ? ' ' + anim.c : ''));
-        e.setAttribute('data-id', t.id); home(t).innerHTML = '';
+        var old = mine(t), key = [t.f, t.at, t.st].join(), a, e;
+        if (t.fly || (old && old._k === key)) return;
+        e = letter(t.ch, t.f, s, 'trm-pc' + (t.st ? ' ' + t.st : '')); e.setAttribute('data-id', t.id); e._k = key; e._f = t.f; e._at = t.at;
+        if (old) { if (old.style.visibility !== 'hidden') { a = boxOf(old); a.look = trPiece(old); a.f = old._f; a.ch = flipOf(old); a.go = old._at !== t.at; moved.push([t, e, a]); } old.parentNode.removeChild(old); }
         if (t.at != null) { e.style.left = t.at * s + 'px'; e.classList.add('in'); M.zone.appendChild(e); } else home(t).appendChild(e);
-        if (!done) grab(e, { locked: function () { return false; }, make: function () { return letter(t.ch, t.f, s, 'trm-pc'); },
-          tap: function () { if (t.at != null) { t.at = null; render({ id: t.id, c: 'back' }); } else { t.f = t.f === 'n' ? FL : 'n'; render({ id: t.id, c: water ? 'flipv' : 'fliph' }); } c.buzz(6); after(); },
+        if (!done) grab(e, { locked: function () { return false; }, make: function () { return letter(t.ch, t.f, s, 'trm-pc'); }, now: function () { return mine(t); },
+          tap: function () { var out = t.at != null; if (out) t.at = null; else t.f = t.f === 'n' ? FL : 'n'; render(t); c.buzz(6); after(); return out; },
           drop: function (x, y, fr) {
             var r = M.zone.getBoundingClientRect();
-            if (!inside(r, x, y, s * 0.8)) { t.at = null; render(); after(); popSet(mine(t), fr, 120); return; }   // 3.287.0 home in 120 ms, as a piece put down in the tray
+            if (!inside(r, x, y, s * 0.8)) { t.at = null; e.style.visibility = 'hidden'; render(); after(); set(120); return; }   // 3.287.0 home in 120 ms, as a piece put down in the tray
             var to = Math.max(0, Math.min(n - 1, Math.floor((x - r.left) / s))), other = inSpot(to);
             if (other && other !== t) other.at = t.at;   /* a swap: the other letter takes this one's place, or goes home */
-            t.at = to; t.st = ''; c.buzz(8); render(); after(); popSet(mine(t), fr);   // 3.287.0 it fits its place, then comes back to its size
+            t.at = to; t.st = ''; c.buzz(8); e.style.visibility = 'hidden'; render(); after(); set();   // 3.287.0 it fits its place, then comes back to its size
+            function set(ms) { var n = mine(t); n.style.visibility = ''; popSet(n, fr, ms); }
           } });
       });
+      moved.forEach(function (m) {
+        if (m[2].go) popSet(m[1], m[2], FIT_STEP, EASE.sheet); else trPiece(m[1], m[2].look);
+        if (m[2].f !== m[0].f && (m[0] === tap || TRM_MIE.look(m[0].ch, m[2].f) !== TRM_MIE.look(m[0].ch, m[0].f))) turnOver(m[1], m[2].ch, 0);
+      });
+    }
+    /* a letter turns over from the way it is seen turned (flipOf) to the way it is drawn: in --t-fade, as an arrow turns */
+    function flipOf(e) { var m = /matrix\(([^,]+),[^,]+,[^,]+,([^,]+)/.exec(window.getComputedStyle(e.querySelector('.trm-ch')).transform || ''); return m ? 'scale(' + +m[1] + ',' + +m[2] + ')' : 'scale(1,1)'; }
+    function turnOver(e, was, at) {
+      var g = e.querySelector('.trm-ch');
+      if (!calm && g.animate) g.animate([{ transform: was }, { transform: g.style.transform }], { duration: T_TURN, delay: at, easing: EASE_STD, fill: 'backwards' });
     }
     function after() { choose(null); ready(tiles.every(function (t) { return t.at != null; })); }
     function right(t) { return t.at != null && img.t.charAt(t.at) === t.ch && TRM_MIE.look(t.ch, t.f) === TRM_MIE.look(t.ch, FL); }
@@ -12118,15 +12173,16 @@ function trmLevel(c, l) {
         later(function () { bad.forEach(function (t) { t.at = null; t.f = 'n'; t.st = 'tried'; }); render(); ready(false); cb(); });
       },
       show: function (cb) {   /* every letter turns itself and moves to its own place */
-        var wrongs = tiles.filter(function (t) { return !right(t); }), zr = M.zone.getBoundingClientRect(), left = wrongs.length;
-        wrongs.forEach(function (t) { t.at = null; }); render();
+        var wrongs = tiles.filter(function (t) { return !right(t); }), zr = M.zone.getBoundingClientRect(), left = wrongs.length, from;
         if (!left) { cb(); return; }
-        wrongs.forEach(function (t) {
-          var from = home(t).getBoundingClientRect(), to = img.t.indexOf(t.ch); t.f = FL; t.st = ''; home(t).innerHTML = '';
-          glide(function () { return letter(t.ch, FL, s, 'trm-pc'); }, from, { left: zr.left + to * s, top: zr.top }, function () { t.at = to; if (--left === 0) { render(); cb(); } });
+        /* 3.316.0 each from where it stands, turning over as it sets out (one in a wrong place was back in the tray in one picture, and every one was turned at once) */
+        from = wrongs.map(function (t) { var e = mine(t), b = boxOf(e); b.ch = flipOf(e); return b; });
+        wrongs.forEach(function (t, i) {
+          var to = img.t.indexOf(t.ch), e = mine(t); t.f = FL; t.st = ''; t.at = null; t.fly = true; e.parentNode.removeChild(e);
+          glide(function () { var f = letter(t.ch, FL, s, 'trm-pc'); turnOver(f, from[i].ch, PICK_POP_MS); return f; }, from[i], { cx: zr.left + (to + 0.5) * s, cy: zr.top + zr.height / 2, w: s }, function () { t.at = to; t.fly = false; render(); if (--left === 0) cb(); });
         });
       },
-      green: function () { render(); M.fig.classList.add('won'); }
+      green: function () { var go = looks(M.zone); M.fig.classList.add('won'); go(); }
     };
     render();
     c.view({ tiles: tiles, img: img, zone: M.zone, s: s, fig: M.fig, done: function () { return done; }, check: check, skip: function () { skip.onclick(); },
@@ -12136,7 +12192,7 @@ function trmLevel(c, l) {
     var water = !!l.water, n = l.word.length, s = letterSize(n, water), os = Math.min(s, Math.floor((cw - 24) / (2 * n))), M = mirrorFig(s);
     pick(M.fig, function (k, cls, sc) { var o = l.opts[k]; return word(o.t, o.f, sc ? Math.round(os * sc) : os, cls); },
       function (k, cls) { M.zone.innerHTML = ''; if (k >= 0) M.zone.appendChild(word(l.opts[k].t, l.opts[k].f, s, 'trm-pc in' + (cls ? ' ' + cls : ''))); },
-      function () { var r = M.zone.getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width, grow: true }; }, os * 1.3);
+      function () { var r = M.zone.getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: r.width, sc: s / os }; }, os * 1.3);
   }
 
   /* =================== आकृतियों की गिनती =================== */
@@ -12173,12 +12229,12 @@ function trmLevel(c, l) {
     var room = ($stage.clientHeight || (window.innerHeight || 700) - 200) - 48 - 40 - CF_BAR,
       sc = Math.min((cw - 2 * CF_PAD) / (X1 - X0), (room - 2 * CF_PAD) / (Y1 - Y0)), pd = CF_PAD / sc, BX = [X0 - pd, Y0 - pd, X1 - X0 + 2 * pd, Y1 - Y0 + 2 * pd];
     var FC = TRM_CFG.faces(F), ALL = TRM_CFG.shapes(F, l.shape).map(function (x) { return TRM_CFG.partsOf(F, FC, x); });
-    var wrap = h('div', 'trm-figwrap trm-cmid'), box = h('div', 'trm-cbox'), fw = h('div', 'trm-cfw'), s = cfFig(F, l.W, l.H, sc, null, BX), gShow = sv('g', { 'class': 'trm-cpart' }), gSel = sv('g', { 'class': 'trm-cpart' });
+    var wrap = h('div', 'trm-figwrap trm-cmid'), box = h('div', 'trm-cbox'), fw = h('div', 'trm-cfw'), s = cfFig(F, l.W, l.H, sc, null, BX), gShow = sv('g', { style: 'isolation:isolate' }), gSel = sv('g', { 'class': 'trm-cpart' });   // (3.316.0 each shape in gShow has its own shadow; the group's second one made it darker the moment it was added)
     s.appendChild(gShow); s.appendChild(gSel); s.setAttribute('class', 'trm-cfig trm-board');
     var add = h('button', 'trm-add', li('plus', 17));
     add.type = 'button'; add.setAttribute('aria-label', 'Add this shape');
     fw.appendChild(s); fw.appendChild(add); box.appendChild(fw); wrap.appendChild(box); $stage.appendChild(wrap); $stage.appendChild(cnt);
-    var on = {}, found = {}, nfound = 0, busy = false, MID = mid(FC.map(function (f, i) { return i; }));   // the figure's middle: the centre of all its parts
+    var on = {}, found = {}, nfound = 0, busy = false, drawn = '', MID = mid(FC.map(function (f, i) { return i; }));   // the figure's middle: the centre of all its parts
     function colour() { return TR_COL[nfound % TR_COL.length]; }
     function parts(g, fs, col) {
       /* the parts as one shape in one colour: one fill (no seam where two parts meet), and a line in that colour only round its
@@ -12240,7 +12296,26 @@ function trmLevel(c, l) {
       if (now) { void add.offsetWidth; add.style.transition = ''; }
     }
     function sel() { var k = [], i; for (i = 0; i < FC.length; i++) if (on[i]) k.push(i); return k; }
-    function paint(col) { gSel.innerHTML = ''; var fs = sel(), was = add.classList.contains('on'), go = !!fs.length && !done; parts(gSel, fs, col || colour()); if (go && !col) place(fs, !was); add.classList.toggle('on', go); }
+    /* 3.316.0 (the owner: every small glitch) the parts chosen, and the shapes the answer shows, come and go in --t-state, as the Venn's parts (they were there, or gone, in one
+       picture). swap: a drawing (e, or none) comes into g and what is there goes out as it comes, the two added up, so a part both have stays as it is; changed again on the
+       way, all that is still seen goes out from there. now, or an older phone: at once. Painted picture by picture: on a layer of its own, as an animation puts it, a part of
+       an SVG is drawn a hair off its place, and its outline would twitch as it sets out and lands */
+    function swap(g, e, now, ms) {
+      var was = [].filter.call(g.childNodes, function (x) { return !x.classList.contains('gone'); }).map(function (x) { return [x, x.style.opacity === '' ? 1 : +x.style.opacity]; }), t0 = Date.now(), my = g._sw = {};
+      if (e) { e.style.mixBlendMode = 'plus-lighter'; g.appendChild(e); }
+      (function step() {
+        if (g._sw !== my) return;
+        var k = now || !LOOK_ADD || qStill() ? 1 : (Date.now() - t0) / (ms || T_STATE), q = k >= 1 ? 1 : bez(.4, 0, .2, 1, k);
+        was.forEach(function (w) { if (q < 1) w[0].style.opacity = w[1] * (1 - q); else if (w[0].parentNode) w[0].parentNode.removeChild(w[0]); });
+        if (e) e.style.opacity = q < 1 ? q : '';
+        if (q < 1) window.requestAnimationFrame(step);
+      })();
+    }
+    function paint(col, now) {   // now: the shape just added takes over in this very picture
+      var fs = sel(), was = add.classList.contains('on'), go = !!fs.length && !done, c1 = col || colour(), key = fs.length ? fs.join('-') + c1 : '', e = null;
+      if (key !== drawn) { drawn = key; if (key) { e = sv('g', {}); parts(e, fs, c1); } swap(gSel, e, now); }
+      if (go && !col) place(fs, !was); add.classList.toggle('on', go);
+    }
     function count(n) { nfound = n; num.textContent = String(n); }
     function where(ev) { var b = s.getBoundingClientRect(); return TRM_CFG.at(FC, (ev.clientX - b.left) / sc + BX[0], (ev.clientY - b.top) / sc + BX[1]); }
     s.addEventListener('pointerdown', function (ev) {
@@ -12270,7 +12345,7 @@ function trmLevel(c, l) {
       }
       var g = sv('g', { 'class': 'trm-cpart' + (calm ? '' : ' gone') });
       parts(g, fs, colour()); gShow.appendChild(g); setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); }, calm ? 0 : 400);
-      found[k] = 1; count(nfound + 1); c.buzz(8); on = {}; paint(); ready(true);
+      found[k] = 1; count(nfound + 1); c.buzz(8); on = {}; paint('', true); ready(true);
     };
     var GAP = calm ? 0 : 650;
     G = {
@@ -12281,14 +12356,16 @@ function trmLevel(c, l) {
           gap = GAP && Math.max(200, Math.min(GAP, Math.round(8000 / miss.length)));   /* 3.285.1 (the owner, 20 Dec 2026: faster on level 10) the whole answer in about 8 s: 650 ms apart up to 12 shapes, closer for more, never under 200 ms */
         on = {}; paint(); add.classList.remove('on');
         (function step() {
-          gShow.innerHTML = '';
           if (i >= miss.length || !gap) { miss.slice(i).forEach(function (a) { found[a.k] = 1; }); count(ALL.length); cb(); return; }
           var a = miss[i++], g = sv('g', { 'class': 'trm-cpart' });
-          parts(g, a.fs, colour()); gShow.appendChild(g); found[a.k] = 1; count(nfound + 1);
+          parts(g, a.fs, colour()); swap(gShow, g, false, Math.min(T_STATE, gap * 0.45)); found[a.k] = 1; count(nfound + 1);
           setTimeout(step, gap);
         })();
       },
-      green: function () { gShow.innerHTML = ''; on = {}; paint(); add.classList.remove('on'); box.classList.add('won'); fld.classList.add('ok'); cbx.classList.add('ok'); }
+      green: function () {
+        var go = looks(box, '.trm-cin,.trm-ln,.trm-board'), go2 = looks(cnt, '.gm-field', ['boxShadow']);   // 3.316.0 green in --t-state
+        swap(gShow, null); on = {}; paint(); add.classList.remove('on'); box.classList.add('won'); fld.classList.add('ok'); cbx.classList.add('ok'); go(); go2();
+      }
     };
     c.view({ F: F, faces: FC, all: ALL, sc: sc, ox: BX[0], oy: BX[1], board: s, add: add, found: function () { return nfound; }, sel: function () { return sel().join('-'); }, choose: function (fs) { on = {}; fs.forEach(function (i) { on[i] = 1; }); paint(); },
       done: function () { return done; }, check: check, skip: function () { skip.onclick(); } });
@@ -12318,67 +12395,81 @@ function trmLevel(c, l) {
     $stage.appendChild(tray);
     pieces.forEach(function (p) { var sl = h('div', 'trm-slot'); sl.setAttribute('data-id', p.id); sl.style.width = sl.style.height = ps + 8 + 'px'; tray.appendChild(sl); });
     function home(p) { return tray.querySelector('.trm-slot[data-id="' + p.id + '"]'); }
-    function inBox(cls) {
+    /* 3.316.0 the lines of an arrow are as thick in the tray as in the figure, 2.5 times as big there: its drawing z times as big as at the size it has (sizeTwin) */
+    function drawing(e, size) { return e.k === 'arrow' && function (z) { return elEl(e, Math.round(size * z)).firstChild; }; }
+    /* 3.316.0 a part in the figure as it is seen: where it stands, how big, its colour, how it is turned or filled */
+    function seenAt(p) { var a = spot(p.at); a.look = { b: lookOf(Q.big.querySelector(p.st === 'bad' ? '.trm-bad' : '.trm-box'), LK_PC) }; a.e = p.at; return a; }
+    /* 3.316.0 a mark that fills or empties sets out from as much of it as is seen */
+    function fillFrom(mk, was, ms) { if (mk && !calm && mk.animate && was !== +mk.getAttribute('fill-opacity')) mk.animate([{ fillOpacity: was }, { fillOpacity: mk.getAttribute('fill-opacity') }], { duration: ms, easing: EASE_STD }); }
+    function filled(mk) { return mk ? +window.getComputedStyle(mk).fillOpacity : 0; }
+    function inBox(cls, bad) {   // bad: the wrong ones turn yellow now
       var parts = { ok: [], bad: [] };
       pieces.forEach(function (p) { if (p.at && !p.hide) (p.st === 'bad' ? parts.bad : parts.ok).push(p.at); });
-      Q.put(parts.ok, cls || '', parts.bad.length ? '<g class="trm-bad">' + TRM_FFE.draw(parts.bad) + '</g>' : '');
+      Q.put(parts.ok, cls || '', parts.bad.length ? '<g class="trm-bad' + (bad ? ' in' : '') + '">' + TRM_FFE.draw(parts.bad) + '</g>' : '');
     }
     function render(anim) {
       pieces.forEach(function (p) {
-        var sl = home(p); sl.innerHTML = '';
+        var sl = home(p), old = sl.querySelector('.trm-pc'), key = [p.cur.a, p.cur.f, p.st].join(), mine = anim && anim.id === p.id, lk, tn, fl;
+        if (old && !p.at && old._k === key && !mine) return;   // 3.316.0 a part that does not change stays as it is drawn: drawn anew, it stepped out of its 65 % (another one in the hand) in one picture
+        if (old && !p.at) { lk = trPiece(old); tn = turnOf(old.querySelector('svg')); fl = filled(old.querySelector('.trm-mk')); }
+        sl.innerHTML = '';
         if (p.at) return;
-        var e = elEl(p.cur, ps, 'trm-pc' + (p.st ? ' ' + p.st : '') + (anim && anim.id === p.id && !calm ? ' ' + anim.c : '')); e.setAttribute('data-id', p.id); sl.appendChild(e);
-        if (!done) grab(e, { locked: function () { return false; }, make: function (sc) { return elEl(p.cur, Math.round(ps * (sc || 1)), 'trm-pc'); },
+        var e = elEl(p.cur, ps, 'trm-pc' + (p.st ? ' ' + p.st : '') + (mine && !calm ? ' ' + anim.c : '')); e.setAttribute('data-id', p.id); e._k = key; sl.appendChild(e);
+        if (tn && mine) e.style.setProperty('--tn', tn + (/ccw/.test(anim.c) ? 45 : -45) + 'deg');   // 3.316.0 tapped again on its way round, or half filled: it goes on from there
+        if (fl > 0 && fl < 1 && mine) fillFrom(e.querySelector('.trm-mk'), fl, T_DOT);
+        if (lk) trPiece(e, lk);
+        if (!done) grab(e, { locked: function () { return false; }, make: function (sc) { return elEl(p.cur, Math.round(ps * (sc || 1)), 'trm-pc'); }, now: function () { return home(p).querySelector('.trm-pc'); },
           tap: function () { if (p.cur.k === 'arrow') p.cur.a = TRM_FFE.mod(p.cur.a + 45, 360); else p.cur.f = p.cur.f ? 0 : 1; c.buzz(6); render({ id: p.id, c: p.cur.k === 'arrow' ? 'turn' : 'fill' }); choose(null); },
           drop: function (x, y, fr) {
             var r = Q.big.getBoundingClientRect(), px, py, best = 0, bd = 1e9;
             if (!inside(r, x, y, 12)) { render(); after(); settle(p, fr); return; }
             px = (x - r.left) / Q.T * 104 - 2; py = (y - r.top) / Q.T * 104 - 2;
             TRM_FFE.POS.forEach(function (q, i) { var d = (q[0] - px) * (q[0] - px) + (q[1] - py) * (q[1] - py); if (d < bd) { bd = d; best = i; } });
-            pieces.forEach(function (o) { if (o !== p && o.at && o.at.k !== 'arrow' && p.cur.k !== 'arrow' && o.at.p === best) o.at = null; });   /* one mark a place */
+            var gone = pieces.filter(function (o) { return o !== p && o.at && o.at.k !== 'arrow' && p.cur.k !== 'arrow' && o.at.p === best; }), was = gone.map(seenAt);   /* one mark a place */
+            gone.forEach(function (o) { o.cur.f = o.at.f; o.at = null; });
             p.at = p.cur.k === 'arrow' ? { k: 'arrow', a: p.cur.a } : { k: p.cur.k, f: p.cur.f, p: best }; p.st = '';
-            c.buzz(8); render(); after(); boxSet(p, fr);
+            c.buzz(8); render(); after(); boxSet(p, fr); gone.forEach(function (o, i) { flyHome(o, was[i]); });   // 3.316.0 the mark that was there glides home, as it stood
           } });
       });
     }
     function after() { choose(null); ready(pieces.every(function (p) { return p.at; })); }
     /* 3.234.0 (the owner) a piece put down in the tray settles into its place and its own size from where it was let go (120 ms) */
-    function settle(p, a) { popSet(home(p) && home(p).querySelector('.trm-pc'), a, 120); }
+    function settle(p, a) { popSet(home(p) && home(p).querySelector('.trm-pc'), a, 120, '', drawing(p.cur, ps)); }
     /* 3.287.0 (the owner, 20 Dec 2026) a part put down in the figure fits its place and only then comes back to its size (PICK_SET_MS):
-       drawn by itself over the figure for that moment, then in it */
-    function boxSet(p, fr) {
-      var sp, g, rr, w, hh, an, me = myGen;
+       drawn by itself over the figure for that moment, then in it. 3.316.0 drawn as big as it stands there, so its lines are the figure's own as it lands; was: held, not
+       moved and let go, it was a tap: it turns, or fills, from there (was) as it settles */
+    function boxSet(p, fr, was) {
+      var sp, g, rr, size, an, me = myGen;
       if (calm || !fr || !p.at || !document.body.animate) { inBox(); return; }
-      sp = spot(p.at); g = elEl(p.at, ps, 'trm-pc trm-float'); rr = c.root.getBoundingClientRect();
-      p.hide = true; inBox(); c.root.appendChild(g); w = g.offsetWidth; hh = g.offsetHeight; g.style.transformOrigin = '50% 50%';
-      var pd = padOf(g), dw = w - pd[0] - pd[2];   // drawing to drawing
-      try {
-        an = g.animate([{ transform: 'translate(' + (fr.left + fr.width / 2 - rr.left - w / 2) + 'px,' + (fr.top + fr.height / 2 - rr.top - hh / 2) + 'px) scale(' + fr.width / dw + ')' },
-          { transform: 'translate(' + (sp.cx - rr.left - w / 2) + 'px,' + (sp.cy - rr.top - hh / 2) + 'px) scale(' + sp.s + ')' }], { duration: PICK_SET_MS, easing: EASE_STD, fill: 'forwards' });
-      } catch (e) { an = null; }
-      function end() { if (g.parentNode) g.parentNode.removeChild(g); p.hide = false; if (c.gen() === me) inBox(); }
-      if (an) an.onfinish = an.oncancel = end; else end();
+      sp = spot(p.at); size = ps * sp.s; g = elEl(p.at, size, 'trm-pc trm-float'); rr = c.root.getBoundingClientRect();
+      p.hide = true; p.end = end; inBox(); c.root.appendChild(g); g.style.left = sp.cx - rr.left - g.offsetWidth / 2 + 'px'; g.style.top = sp.cy - rr.top - g.offsetHeight / 2 + 'px';
+      if (was && was.k === 'arrow') fr.turn = -45;
+      an = popSet(g, fr, was ? T_TURN : 0, '', drawing(p.at, size));
+      function end() { if (g.parentNode) g.parentNode.removeChild(g); if (p.end !== end) return; p.end = null; p.hide = false; if (c.gen() === me) inBox(); }
+      if (was && was.k !== 'arrow') { fillFrom(g.querySelector('.trm-mk'), was.f ? 1 : 0, T_DOT); setTimeout(end, T_DOT); }
+      else if (an) an.onfinish = an.oncancel = end; else end();
     }
     /* 3.232.0 where a part stands in the figure: its centre, and its size against the piece in the tray */
     function spot(e) {
       var sv = Q.big.querySelector('svg'), sr = sv.getBoundingClientRect(), u = sr.width / 104, q = e.k === 'arrow' ? [50, 50] : TRM_FFE.POS[e.p];
-      return { cx: sr.left + (q[0] + 2) * u, cy: sr.top + (q[1] + 2) * u, s: u / (ps / (e.k === 'arrow' ? 76 : 28)) };
+      return { cx: sr.left + (q[0] + 2) * u, cy: sr.top + (q[1] + 2) * u, s: u / (ps / (e.k === 'arrow' ? 76 : 28)), w: u * (e.k === 'arrow' ? 76 : 28) };   // (w: how wide its drawing is there)
     }
     /* a part sent back to the tray glides there from where it stood (transform only) */
     function flyHome(p, a) {
-      var el = home(p).querySelector('.trm-pc'), b;
+      var el = home(p).querySelector('.trm-pc');
       if (calm || !el || !el.animate) return;
-      b = el.getBoundingClientRect();
-      el.animate([{ transform: 'translate(' + (a.cx - b.left - b.width / 2) + 'px,' + (a.cy - b.top - b.height / 2) + 'px) scale(' + a.s + ')', transformOrigin: '50% 50%' },
-        { transform: 'none', transformOrigin: '50% 50%' }], { duration: FIT_STEP, easing: EASE.sheet });
+      /* 3.316.0 as it was seen there (seenAt): its colour, its lines, an arrow turned there turning back the shorter way round, a mark filling or emptying */
+      popSet(el, { left: a.cx - a.w / 2, top: a.cy - a.w / 2, width: a.w, height: a.w, look: a.look, turn: p.cur.k === 'arrow' ? TRM_FFE.mod(a.e.a - p.cur.a + 180, 360) - 180 : 0 }, FIT_STEP, EASE.sheet, drawing(p.cur, ps));
+      if (p.cur.k !== 'arrow') fillFrom(el.querySelector('.trm-mk'), a.e.f ? 1 : 0, FIT_STEP);
     }
     function right(p) { return p.at && TRM_FFE.key(p.at) === TRM_FFE.key(p.goal); }
+    function landed() { pieces.forEach(function (p) { if (p.end) p.end(); }); }   // 3.316.0 Check or Skip while a part is still on its way into the figure: it is in
     G = {
-      judge: function () { var bad = pieces.filter(function (p) { return !right(p); }); return bad.length ? bad : true; },
+      judge: function () { landed(); var bad = pieces.filter(function (p) { return !right(p); }); return bad.length ? bad : true; },
       wrong: function (bad, cb) {
-        bad.forEach(function (p) { p.st = 'bad'; }); inBox();
+        bad.forEach(function (p) { p.st = 'bad'; }); inBox('', true);
         later(function () {
-          var was = bad.map(function (p) { return spot(p.at); });
+          var was = bad.map(seenAt);
           bad.forEach(function (p) { p.at = null; p.cur = JSON.parse(JSON.stringify(p.start)); p.st = 'tried'; }); render(); inBox(); ready(false);
           bad.forEach(function (p, i) { flyHome(p, was[i]); }); cb();
         });
@@ -12387,9 +12478,12 @@ function trmLevel(c, l) {
         /* 3.238.0 (the owner, 14 Dec 2026): the answer is shown step by step, with a pause between steps, so it can be followed.
            First each wrong part changes where it lies, one at a time: a mark fills or empties, an arrow turns 45° at a time.
            Then the parts go to their places one at a time, and only then is the figure green */
+        landed();
         var wrongs = pieces.filter(function (p) { return !right(p); }), steps = [], i = 0, GAP = calm ? 0 : 650, TURN = calm ? 0 : 520;
-        wrongs.forEach(function (p) { p.at = null; p.st = ''; }); render(); inBox();
+        var flew = false, was = wrongs.map(function (p) { return p.at ? seenAt(p) : null; });
+        wrongs.forEach(function (p) { if (p.at) { if (p.at.k === 'arrow') p.cur.a = p.at.a; else p.cur.f = p.at.f; } p.at = null; p.st = ''; }); render(); inBox();
         if (!wrongs.length) { cb(); return; }
+        wrongs.forEach(function (p, k) { if (was[k]) { flew = true; flyHome(p, was[k]); } });   // 3.316.0 a part put in a wrong place glides home first, as it stood there; then the steps
         wrongs.forEach(function (p) {
           if (p.goal.k === 'arrow') {
             var n = TRM_FFE.mod(p.goal.a - p.cur.a, 360) / 45, back = n > 4, k;
@@ -12400,19 +12494,19 @@ function trmLevel(c, l) {
         wrongs.forEach(function (p) { steps.push({ p: p, go: true }); });
         function next() {
           if (i >= steps.length) { cb(); return; }
-          var st = steps[i++], p = st.p, from;
+          var st = steps[i++], p = st.p, from, to;
           if (st.turn) {
             p.cur.a = TRM_FFE.mod(p.cur.a + st.turn, 360); render({ id: p.id, c: st.turn > 0 ? 'turn slow' : 'turn ccw slow' });
             setTimeout(next, steps[i] && steps[i].p === p && steps[i].turn ? TURN : GAP); return;
           }
           if (st.fill) { p.cur.f = p.goal.f; render({ id: p.id, c: 'fill' }); setTimeout(next, GAP); return; }
-          from = home(p).getBoundingClientRect(); p.cur = JSON.parse(JSON.stringify(p.goal)); home(p).innerHTML = '';
-          glide(function () { return elEl(p.goal, ps, 'trm-pc'); }, from, spot(p.goal),
+          from = boxOf(home(p).querySelector('.trm-pc')); to = spot(p.goal); to.draw = drawing(p.goal, ps); p.cur = JSON.parse(JSON.stringify(p.goal)); home(p).innerHTML = '';
+          glide(function () { return elEl(p.goal, ps, 'trm-pc'); }, from, to,
             function () { p.at = JSON.parse(JSON.stringify(p.goal)); inBox(); setTimeout(next, calm ? 0 : 360); });
         }
-        next();
+        if (flew && !calm) setTimeout(next, FIT_STEP); else next();
       },
-      green: function () { inBox('won'); Q.big.classList.add('won'); }
+      green: function () { var go = looks(Q.big); inBox('won'); Q.big.classList.add('won'); go(); }
     };
     /* 3.215.0 (the owner) a piece put in the figure can be taken out again; 3.222.0 (the owner) only by dragging it out. A tap on
        it turns it where it stands, as a tap does below */
@@ -12426,20 +12520,26 @@ function trmLevel(c, l) {
       });
       return best;
     }, function (best) {
-      var sp = spot(best.at), was = JSON.parse(JSON.stringify(best.at)), el;
+      var sp = seenAt(best), was = JSON.parse(JSON.stringify(best.at)), el;
       if (best.at.k === 'arrow') best.cur.a = best.at.a; else { best.cur.f = best.at.f; }
       best.at = null; best.st = '';
       render(); inBox();                               // 3.236.0 (the owner) Check is left alone until the piece is put down elsewhere
       el = home(best).querySelector('.trm-pc');
-      if (el) { el._sc = sp.s; el._from = sp; el._back = function () { best.at = was; best.st = ''; render(); inBox(); turnIn(best); }; }
+      if (el) { el._sc = sp.s; el._from = sp; el._look = sp.look; el._back = function (fr) { best.at = JSON.parse(JSON.stringify(was)); render(); turnIn(best, fr, was); }; }
       return el;
     }, turnIn);
-    function turnIn(p) {
+    function turnIn(p, fr, was) {   // fr, was: from the hand (boxSet)
+      function at() { return Q.big.querySelector(p.at.k === 'arrow' ? '.trm-ar' : '.trm-mk[data-p="' + p.at.p + '"]'); }
+      var old = fr ? null : at(), tn = p.at.k === 'arrow' ? turnOf(old) : 0, fl = p.at.k === 'arrow' ? 0 : filled(old), e;
       if (p.at.k === 'arrow') p.at.a = TRM_FFE.mod(p.at.a + 45, 360); else p.at.f = p.at.f ? 0 : 1;
-      p.st = ''; c.buzz(6); inBox();
-      /* 3.231.0 (the owner) the placed arrow turns smoothly, as it does in the tray */
-      var ar = p.at.k === 'arrow' && !calm ? Q.big.querySelector('.trm-ar') : null; if (ar) ar.setAttribute('class', 'trm-ar turn');
-      var mk = p.at.k !== 'arrow' && !calm ? Q.big.querySelector('.trm-mk[data-p="' + p.at.p + '"]') : null; if (mk) mk.setAttribute('class', mk.getAttribute('class') + ' tog');   // 3.236.0
+      p.st = ''; c.buzz(6);
+      if (fr) { boxSet(p, fr, was); return; }
+      inBox(); e = calm ? null : at();
+      if (!e) return;
+      /* 3.231.0 (the owner) the placed arrow turns smoothly, as it does in the tray; 3.236.0 a mark fills. 3.316.0 tapped again on its way, it goes on from there */
+      e.setAttribute('class', p.at.k === 'arrow' ? 'trm-ar turn' : e.getAttribute('class') + ' tog');
+      if (tn) e.style.setProperty('--tn', tn - 45 + 'deg');
+      if (fl > 0 && fl < 1) fillFrom(e, fl, T_DOT);
     }
     render();
     c.view({ pieces: pieces, big: Q.big, T: Q.T, fig: Q.big, done: function () { return done; }, check: check, skip: function () { skip.onclick(); },
@@ -12448,12 +12548,16 @@ function trmLevel(c, l) {
   }
   function fopts() {
     var Q = boxRow(), os = Math.min(92, Math.floor((cw - 36) / 2) - 24);
-    pick(Q.big, function (k, cls, sc) { return boxEl(l.opts[k], Math.round(os * (sc || 1)), cls); }, function (k, cls) {
+    /* 3.316.0 an option: its box's line as thick as the figure's (2 px) at the figure's size, as the tray's (1.6) at the tray's */
+    function opt(k, size, cls) { var e = boxEl(l.opts[k], size, cls); e.querySelector('.trm-bx').style.strokeWidth = size > (os + Q.T) / 2 ? 2 : 1.6; return e; }
+    function twin(k, z, home) { return opt(k, Math.round((home ? os : Q.T) * z)).firstChild; }
+    pick(Q.big, function (k, cls, sc) { return opt(k, Math.round(os * (sc || 1)), cls); }, function (k, cls) {
       Q.put(k >= 0 ? l.opts[k] : [], k >= 0 ? 'trm-pc in ' + (cls || '') : '');
+      if (/ set/.test(cls) && !calm) { var u = boxEl([], Q.T, 'trm-under'); Q.big.appendChild(u); setTimeout(function () { if (u.parentNode) u.parentNode.removeChild(u); }, PICK_SET_MS); }   // 3.316.0 the empty box stays under the option until it has landed on it
       /* 3.237.0 (the owner) an option put in the figure fills it softly, not at once */
       var b = Q.big.firstChild; if (k >= 0 && cls === 'sel' && !calm && b && b.animate) b.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.4,0,.2,1)' });
     },
-      function () { var r = Q.big.getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, sc: Q.T / os, grow: true }; }, os);   // 3.241.0 (the owner) it grows to the figure's size as it goes, not at once on landing
+      function () { var r = Q.big.getBoundingClientRect(); return { cx: r.left + r.width / 2, cy: r.top + r.height / 2, w: Q.T, sc: Q.T / os, draw: function (z) { return twin(l.ans, z); } }; }, os, twin);   // 3.241.0 (the owner) it grows to the figure's size as it goes, not at once on landing
   }
 
   ({ mtiles: mtiles, mopts: mopts, cnum: cnum, fbuild: fbuild, fopts: fopts })[l.kind]();
