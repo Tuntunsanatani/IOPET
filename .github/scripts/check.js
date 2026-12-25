@@ -1454,7 +1454,7 @@ const server = http.createServer((req, res) => {
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
   }
-  /* 3.314.0 (the owner, 24 Dec 2026: "take the delay off all four tabs") THE TWO LONG TABS STAND READY, in every course, with motion on and off. Topics and Progress are
+  /* 3.315.0 (the owner, 24 Dec 2026: "take the delay off all four tabs") THE TWO LONG TABS STAND READY, in every course, with motion on and off. Topics and Progress are
      built beforehand, and a tap on their tab only shows them: in the tap none of their parts is made (the bottom bar waited for all 2,900 of them). Until then nobody sees,
      touches or hears them, nothing in them moves, and at rest the app does nothing at all. Never an old page: what changed just before the tap is in the page that comes.
      (With Progress open, Topics stands ready before it in the document: a check looks for things in #screens.) */

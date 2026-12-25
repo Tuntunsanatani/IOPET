@@ -633,7 +633,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
     two pages' words are never both loud.
   - It starts at the tap: a row (`.menu-item`, the Achievements strip) opens its page or sheet at once (it waited 110 ms,
     3.295.8). Its grey is still seen: on the page that fades out, or under the sheet.
-  - **No wait at a tab** (3.314.0, the owner, 24 Dec 2026, who had filmed it beside Brilliant's: "take the delay off all four tabs"). The change is
+  - **No wait at a tab** (3.315.0, the owner, 24 Dec 2026, who had filmed it beside Brilliant's: "take the delay off all four tabs"). The change is
     as it was, picture for picture; only the wait before it is gone. The tap wrote and laid out the whole next page (Topics has some 2,900 parts)
     before the bottom bar could answer. From the finger up to the bar, in NMMS on a processor slowed four times (medians): Topics 175 → 57 ms,
     Progress 115 → 45, You 65 → 47, Home 55 → 45.
@@ -678,7 +678,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
     - Reduce animations or the phone's reduce-motion: nothing grows, rolls, slides or opens; the page just changes. On a phone whose browser is
       from before mid-2020 (no `KeyframeEffect`) both pages come and go by the one fade.
   - Opacity only, on the compositor. The page left keeps its scroll and its size, takes no taps, and is gone at
-    the end (Topics and Progress stay ready as they were left, 3.314.0). It needs no View Transitions, so old phones get the same.
+    the end (Topics and Progress stay ready as they were left, 3.315.0). It needs no View Transitions, so old phones get the same.
   - The bottom bar stays as it is between two tabs; it fades (`--t-fade`) when it comes or goes. With a page out of its mark it has no fade
     of its own: it lies under the veil as it is, its tab marked, and goes and comes with the You tab (3.306.2). The mark at the top left
     carries over as before (§12.18). One question to the next keeps its own way (3.160.0).
@@ -1471,7 +1471,7 @@ X and ← is smooth.
 - **One tap is enough** (3.312.0, the owner: "one tap does nothing, it takes two"): every Back and X, and the three marks on the You tab's
   cover, is tapped when the finger is let go on it (up to 8 px beside it), though it slid meanwhile, and also right after a swipe or a pull;
   never twice; gone off it, not at all (`tap1Down`, `tap1Up`, `tap1Click`; `touch-action:none` on them, so the phone does not take the slide for a
-  scroll). The end of a swipe is still not a tap (§0 19). 3.314.0: the four tabs of the bottom bar the same; there a tap was lost as well while the page still
+  scroll). The end of a swipe is still not a tap (§0 19). 3.315.0: the four tabs of the bottom bar the same; there a tap was lost as well while the page still
   glided, as the phone only stops the glide with it.
 
 **The morph (in place).**
@@ -1891,4 +1891,4 @@ One page, one job; nothing on it that does not serve that job, and what the app 
 - 3.312.1 (the owner, 24 Dec 2026) On a short page of panels every panel stands 24 px from the next, a card and a notice too: on Account & backup and on Notifications they touched (0 px). A notice's border on a page of panels is in the quiet grey as every panel's (§0 row 46; 3.310.0 had missed it).
 - 3.313.0 (the owner, 24 Dec 2026): every button as Brilliant's Keep learning, his pick no. 4 of five. The words have no shadow, are 600 with .01em (were 700, .03em) and whole black or white on a button that stands on an edge (§0 1, 3, 25); the face is one flat colour (the light from above is gone) and every edge one soft step under its face (§0 26, 8); only the green Continue's white word has a faint even shade. One size for every button's word, 16 px, made a rule (§5): Sign out was 17, Open WhatsApp 13. A finished set's Next set and Start, a card's Continue in Learn and Training's last Continue look as every Continue (they were orange). Training's Skip is at its 75 % (it was dimmed twice, to 66 %). Nothing has moved: the face 48 px, the edge 4 px, the word in the middle.
 - 3.313.0 (the owner, 24 Dec 2026: "the round has gone; bring this animation back, smoother, with 0 % lag, and Edit profile the same"): a Training's replay shows its whole round again, the patch up and the arrow once round, and only then the solution comes (§0 row 30; 3.287.0 had put the round, the fade and the panel's going down into one moment, so the round could not be seen). Settings, Edit profile and their Back set out within the tap (§0 row 40, §7), and the blur under Edit profile is drawn once while the sheet rests: the same look, no picture missed. What a tap on the replay shows is from now on measured in the browser, in every Training, not only read in the code.
-- 3.314.0 (the owner, 24 Dec 2026: "take the delay off all four tabs"): the bottom bar and the page answer at the tap, in every course. Topics and Progress stand ready, unseen, and a tap only shows them; an old page is never shown (§7, "No wait at a tab"). How a page changes is the same, picture for picture. Only the subjects' row no longer slides as Topics opens far down: it is there at once. One tap on a tab is always enough (§12.18): it was lost while the page still glided, right after a pull on the You tab, and when the finger slid a little.
+- 3.315.0 (the owner, 24 Dec 2026: "take the delay off all four tabs"): the bottom bar and the page answer at the tap, in every course. Topics and Progress stand ready, unseen, and a tap only shows them; an old page is never shown (§7, "No wait at a tab"). How a page changes is the same, picture for picture. Only the subjects' row no longer slides as Topics opens far down: it is there at once. One tap on a tab is enough (§12.18): it was lost while the page still glided, right after a pull on the You tab, and when the finger slid a little.
