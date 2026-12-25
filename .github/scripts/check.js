@@ -610,6 +610,12 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: 'the four tabs: no wait at a tap, and one tap is enough (row 54; measured in "the long tabs stand ready" and "one tap on a tab is enough")', since: '3.315.0', status: 'FINAL, the owner, 25 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["RDY_TABS = ['topics', 'progress'];", "if (o.words === html && o.key === rdyKey()) return o;", "var TAP1_SEL = NAV_SEL + ', .pf-bk, .prof-gear, .pf-me' + ', .nav-item'", "if (el) swEnd = 0;", ".sm-top .icon-btn[data-act=home],.nav-item{touch-action:none}"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
