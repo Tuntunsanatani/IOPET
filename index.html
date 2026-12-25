@@ -1164,7 +1164,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .toggle.on{background:var(--primary)}
 .toggle.on:after{transform:translateX(20px)}
 .seg{display:flex;background:var(--fill);border-radius:var(--r-md);padding:4px}
-.seg-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:var(--tap);padding:0 4px;border-radius:calc(var(--r-md) - 4px);font-size:var(--fs-xs);font-weight:600;text-align:center;color:var(--ink2);transition:background-color var(--t-state) var(--ease-swift);letter-spacing:var(--ls-xs)}   /* 3.22.0 44 px to touch (it was 37) */
+.seg-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:var(--tap);padding:0 4px;border-radius:calc(var(--r-md) - 4px);font-size:var(--fs-xs);font-weight:600;text-align:center;color:var(--ink2);transition:background-color var(--t-state) var(--ease-swift),box-shadow var(--t-state) var(--ease-swift),color var(--t-state) var(--ease-swift);letter-spacing:var(--ls-xs)}   /* 3.22.0 44 px to touch (it was 37) */
 .seg-btn.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}   /* 3.29.0 the chosen part: a panel's own line, not a shadow */
 .stepper{display:flex;align-items:center}
 .step-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);border-radius:50%;background:var(--surface);border:var(--bw) solid var(--line-2);color:var(--ink)}
@@ -1202,6 +1202,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .faq-item.open .faq-chev{transform:rotate(180deg)}
 .faq-a{display:none;padding:0 16px 16px;font-size:var(--fs-xs);color:var(--cream60);line-height:1.6;letter-spacing:var(--ls-xs)}
 .faq-item.open .faq-a{display:block}
+.faq-item.shut{position:relative;overflow:visible}.faq-item.shut .faq-a{display:block;position:absolute;left:0;right:0;top:100%}.menu-group.going>.faq-item{box-shadow:0 3px 0 var(--surface) !important}   /* 3.316.0 an answer that shuts lies still, without room, till the questions have come up over it */
 .foot-note{text-align:center;font-size:var(--fs-xs);color:var(--cream40);line-height:1.6;margin-top:16px !important;letter-spacing:var(--ls-xs)}
 .about{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:32px !important}
 .about-full{font-size:var(--fs-xs);font-weight:600;color:var(--cream60);letter-spacing:var(--ls-xs);margin-top:8px}
@@ -15079,6 +15080,7 @@ function navMorph(from) {
   try {
     dx = from.r.left - r.left; dy = from.r.top - r.top;            // the same place, unless the page it leaves was scrolled
     if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) box.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], t);
+    if (from.c !== to.c) box.animate([{ color: from.c }, { color: to.c }], { duration: 130 });   // 3.316.0 another colour there (the sign-in picture's black arrow): it changes with the page (--t-in-at and --t-in), it was the new one at once, unseen on the old page
     if (from.arrow === to.arrow) box.innerHTML = '<div class="nm-s"><svg class="li" viewBox="0 0 24 24">' + svg.innerHTML + '</svg></div>';   // the same state: the mark itself, held still
     else {
       /* each stroke is drawn once, where it will end, and only slides there from its place in the old mark: the graphics chip moves it by itself */
@@ -15885,17 +15887,21 @@ ACTIONS.toggle = function (el) {
     if (key === 'haptic' && box[key]) feel('ok');
   }
 };
+/* 3.316.0 (the owner: every small glitch) the chosen part of a row of choices changes in place, so its colour goes over in --t-state, as it was meant to: the page was drawn anew, and it jumped */
+function segPick(el) {
+  [].forEach.call(el.parentNode.children, function (b) { b.classList.toggle('on', b === el); if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', b === el ? 'true' : 'false'); });
+}
 ACTIONS.theme = function (el) {
   var v = el.getAttribute('data-v'), go;
   if (THEMES.indexOf(v) < 0 || user.settings.theme === v) return;
   user.settings.theme = v; touchPrefs(); save();
   go = function () { applyTheme(); repaint(); };
-  if (themeDue()) themeFade(go); else go();                           // 3.20.0 (System → Dark on a dark phone changes nothing to see)
+  if (themeDue()) themeFade(go); else { applyTheme(); segPick(el); }                           // 3.20.0 (System → Dark on a dark phone changes nothing to see)
 };
 ACTIONS.size = function (el) {
   var n = parseInt(el.getAttribute('data-n'), 10);
   if (CONFIG.SESSION_SIZES.indexOf(n) < 0) return;
-  user.settings.size = n; touchPrefs(); save(); repaint();
+  user.settings.size = n; touchPrefs(); save(); segPick(el);
 };
 /* 3.294.0 (the owner, 21 Dec 2026) the profile's picture and bio, as on Instagram: the student's own, chosen and saved here */
 ACTIONS['photo-ask'] = function () {
@@ -16307,11 +16313,27 @@ function dropMyGrants(tok, cb) {
 }
 
 /* ── help ── */
+/* 3.316.0 (the owner: every small glitch) an answer opens and shuts as a sheet moves: the questions under it glide down and uncover it, or
+   come back up over it, and the panel grows with them (all of it jumped in one picture). Tapped again on the way, they turn round from where they are */
 ACTIONS.faq = function (el) {
-  var item = el.parentNode, open;
+  var item = el.parentNode, grp, ans, rows, was, h0, h1, d, top0, t = { duration: MOTION.sheet.ms, easing: EASE.sheet };
   if (!item || !item.classList) return;
-  open = item.classList.toggle('open');
-  el.setAttribute('aria-expanded', open ? 'true' : 'false');
+  grp = item.parentNode; ans = item.querySelector('.faq-a');
+  rows = [].filter.call(grp.children, function (x) { return x !== item && (item.compareDocumentPosition(x) & 4); });
+  if (!qStill() && grp.animate) {
+    top0 = zR(grp).top; h0 = zR(grp).height;
+    was = rows.map(function (x) { return zR(x).top - top0; });                              // where each is seen now
+    [grp].concat(rows).forEach(function (x) { if (x.gone) { x.gone.cancel(); x.gone = null; } });
+    h1 = grp.offsetHeight; d = item.classList.contains('open') ? -ans.offsetHeight : 0;
+  }
+  el.setAttribute('aria-expanded', item.classList.toggle('open') ? 'true' : 'false');
+  if (!was) return;
+  item.classList.toggle('shut', d < 0); grp.classList.add('going');
+  if (!d) d = ans.offsetHeight;
+  grp.gone = grp.animate([{ height: h0 + 'px' }, { height: h1 + d + 'px' }], t);
+  top0 = zR(grp).top;
+  rows.forEach(function (x, k) { x.gone = x.animate([{ transform: 'translateY(' + (was[k] - (zR(x).top - top0)) + 'px)' }, { transform: 'none' }], t); });
+  grp.gone.onfinish = function () { grp.gone = null; grp.classList.remove('going'); [].forEach.call(grp.children, function (x) { x.gone = null; x.classList.remove('shut'); }); };
 };
 ACTIONS.feedback = function () {
   showModal('<div class="m-title">Send feedback</div><div class="m-text">Found a bug or want a feature? Write it here.</div>' +
