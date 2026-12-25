@@ -13711,7 +13711,8 @@ function endWins() {
 var SPARK4 = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 5.4 5.1 9.6 10.5 10.5-5.4.9-9.6 5.1-10.5 10.5C11.1 17.1 6.9 12.9 1.5 12 6.9 11.1 11.1 6.9 12 1.5z"/></svg>';
 SCREENS.summary = function () {
   var u = user, n = S.items.length, t = topicById(S.topic), steps = endSteps(), k = steps[Math.min(S.endAt || 0, steps.length - 1)],
-    calm = calmMotion(), html = '<div class="page bg-dash summary end spark-page end-' + k + (calm ? ' still' : '') + '">', st, d, i, wk = '', dk, lit, tk, nx, same;
+    calm = calmMotion() || S.endRan === (S.endAt || 0),   /* 3.316.0 its moment is played once: drawn again (back from Review answers) it stands there finished (it stayed empty) */
+    html = '<div class="page bg-dash summary end spark-page end-' + k + (calm ? ' still' : '') + '">', st, d, i, wk = '', dk, lit, tk, nx, same;
   if (k === 'xp') {
     html += '<div class="end-mid"><div class="end-t" role="heading" aria-level="1">' + (S.correct === n ? 'Perfect!' : S.correct * 10 >= n * 6 ? 'Well done!' : 'Set complete') + '</div>' +
       '<div class="end-cap">TOTAL XP</div><div class="end-xp"><span class="end-n num" data-to="' + S.xp + '">' + (calm ? S.xp : 0) + '</span><span class="end-x">' + SPARK4 + '</span>' +
@@ -13747,10 +13748,10 @@ ACTIONS['end-go'] = function () {
 };
 /* each page's moment, once: the XP counts up; the streak lights; Continue wakes when it is over */
 function endRun() {
-  var k, root = elScreens.querySelector('.end'), go, ms;
+  var k, root = elScreens.querySelector('.end'), go, ms, set = S, at = S && (S.endAt || 0);
   if (!S || !S.done || !root) return;
-  k = endSteps()[S.endAt || 0];
-  go = function () { S.endReady = true; var b = elScreens.querySelector('.end-go'); if (b) b.disabled = false; };
+  k = endSteps()[at]; S.endRan = at;
+  go = function () { if (S !== set || (S.endAt || 0) !== at) return; S.endReady = true; var b = elScreens.querySelector('.end-go'); if (b) b.disabled = false; };
   if (calmMotion()) { go(); if (k === 'streak' || k === 'xp') sense('complete'); return; }
   root.classList.add('run');
   if (k === 'xp') { setTimeout(endCount, END_COUNT_AT); ms = END_COUNT_AT + END_COUNT_MS; sense('complete'); }
@@ -13761,7 +13762,7 @@ function endRun() {
 var END_COUNT_AT = 700, END_COUNT_MS = 700, SK_LIGHT_AT = 1100, SK_SAID_AT = 1500;   // Brilliant measured (15 Dec 2026, 30 fps)
 function endCount() {
   var el = elScreens.querySelector('.end-xp .end-n'), to, t0 = 0, n, last = 0, lastT = -99;
-  if (!el) return;
+  if (!el || !el.closest('.run')) return;                          // (3.316.0 only the page whose moment plays)
   to = parseInt(el.getAttribute('data-to'), 10) || 0;
   function step(ts) {
     var p;
@@ -14877,7 +14878,7 @@ AFTER['dp-edit'] = function (sc) {
     var was = e.textContent;
     if (was === t) return;
     e.textContent = t; e.classList.remove('wd');
-    if (!calmMotion()) { e.setAttribute('data-was', was); e.offsetWidth; e.classList.add('wd'); }
+    if (D.seen && !calmMotion()) { e.setAttribute('data-was', was); e.offsetWidth; e.classList.add('wd'); }   // (not while the page is being drawn)
   }
   function foot() { words(q('.sm-dock .btn'), D.n === 5 ? 'Use it' : D.n === 2 && !K.name ? 'Use it without a name' : 'Continue'); }
   function prep(n) { if (n === 1) { take(); CROP.redraw(); } if (n === 2) name(); if (n === 3) wheel(); if (n === 4) text(); if (n === 5) { vals(['ht', 'eb', 'dk']); four(); } }
@@ -14966,7 +14967,7 @@ AFTER['dp-edit'] = function (sc) {
     q('.de-dp').insertAdjacentHTML('beforebegin', deWin()); box.insertAdjacentHTML('beforeend', deGrid(' de-gr')); live(); CROP.redraw(); CROP.o = [CROP.cx, CROP.cy, CROP.z];
   };
   if (CROP) live();
-  size(); dpPut(Q, K); step(D.n);
+  size(); dpPut(Q, K); D.seen = 0; step(D.n); D.seen = 1;
   if (D.from) { sc.offsetWidth; dpFly(D.from, q('.de-dp')); D.from = null; }
 };
 /* the end: only now the picture, the name and its look are kept. All three private: this phone and the owner's own backup, as before */
