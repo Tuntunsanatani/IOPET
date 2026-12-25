@@ -714,7 +714,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
     there. A page drawn anew looks first at what stood on it (`trSeen`, `gLooks`) and goes on from there; where it can, it is not drawn anew at all (`optsPick`, `segPick`).
     A second tap on the way turns round from that very place.
   - **What leaves goes out over what comes** (`--t-out`, `--ease-leave`), never before it: the words of an error line (`over()`), the heading and the button's words in the
-    DP editor, a sheet, the "please wait" card, the celebration.
+    DP editor, a sheet, the "please wait" card, the celebration, a message (toast) that another one follows.
   - **What makes room, glides** (`--t-sheet`, `--ease-sheet`): the questions of Help under an answer, a paper's question over its Submit sheet. A sheet that grows by its error line
     keeps its buttons where they are; what stands over the line goes up in `--t-state`.
   - **A moment plays once.** A page drawn again stands there finished, never empty (a set's last page was empty after Review answers).
@@ -724,6 +724,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
     what goes softly); Check's face as its answer comes (§0 row 31) and its colour as it gets ready, before it rises (§0 row 29); a number counting; Review's
     Correct / Wrong filter.
   - `check.js` looks at the most of it in the browser, in both courses, with motion on and reduced ("no small glitch", "a sheet closes without a glitch"). A glitch found later gets its look there.
+    Not filmed: what needs the real server (signing in, the lists of Admin), and a phone's own keyboard. All of it was filmed in a computer's browser, not on a phone.
 - One thing shakes, asked for by the owner: a sign-in field that turns wrong is nudged 4 px once (3.19.0). A wrong quiz
   option shook once from 3.32.0; since 3.56.0 (the owner, Brilliant's) it only fades, and a game's wrong piece only turns
   red: an answer is told by colour, the knock and the sound. Nothing else moves to show a mistake (3.14.0).

@@ -9193,8 +9193,11 @@ function formNote(msg) {
 /* 3.21.0 where the bottom of a page is its buttons (a quiz, every sign-in page), a message comes at the top: it never lies over a button */
 var TOAST_TOP = { practice: 1, login: 1, signup: 1, forgot: 1, verify: 1, sent: 1, welcome: 1 };
 function toast(msg, ico) {                                         // ico: a line icon (li()) before the words, or nothing
-  elToast.innerHTML = '<span>' + (ico || '') + esc(msg) + '</span>';
-  elToast.classList.toggle('at-top', !!(stack.length && TOAST_TOP[top().s]));
+  function put() {
+    elToast.innerHTML = '<span>' + (ico || '') + esc(msg) + '</span>';
+    elToast.classList.toggle('at-top', !!(stack.length && TOAST_TOP[top().s]));
+  }
+  if (elToast.classList.contains('show') && elToast.textContent !== msg) over(elToast, put); else put();   // 3.317.0 another message while one is shown: the old one goes out over it (its words and its width changed in one picture)
   elToast.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function () { elToast.classList.remove('show'); }, 2400);

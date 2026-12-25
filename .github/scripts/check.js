@@ -707,6 +707,8 @@ try {
     ['the "please wait" veil comes softly and late', '.busy.show{display:flex;animation:scr-in var(--t-fade) var(--ease-std) var(--t-state) backwards}', '.busy.show.out{opacity:0;'],
     ["a paper's Submit sheet comes over its buttons and goes down", "paperEnd('ck');", 'function paperShut(old, sc) {', 'paperShut('],
     ['the celebration fades out', "c.classList.add('off'); setTimeout(gone, 240);"],
+    ['another message goes over the one that is shown', "if (elToast.classList.contains('show') && elToast.textContent !== msg) over(elToast, put); else put();"],
+    ["Admin's rows of choices", "segAnew('adm-pack'); };", "segAnew('adm-n'); };"],
     ["the DP editor's words go over from step to step, not as it opens", 'if (D.seen && !calmMotion())'],
     ["a game's pieces go on from what was seen", 'gFly(before); gGoOn(looks);'],
     ["a Training's figure goes on from what was seen; what gives its place up glides home", 'var m = trSeen(); paint(true); trOn(m);', 'flyHome(p, was[k]);', 'goHome(old, was);'],
