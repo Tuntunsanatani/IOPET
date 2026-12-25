@@ -2498,7 +2498,11 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .de-box .crop-ring{border-radius:0;box-shadow:none;background:var(--scrim)}.de-box .dpv{position:absolute;top:0;right:0;bottom:0;left:0}.de[data-n="1"] .de-box.moving .crop-grid{opacity:1}.de-box .dp-t{will-change:transform;outline:0 dashed;outline-offset:-3px}.de-box.mv .dp-t{outline-width:1px}
 .de-st{position:absolute;right:0;bottom:0;left:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:4px;visibility:hidden;opacity:0;-webkit-transform:translate3d(28px,0,0);transform:translate3d(28px,0,0);transition:opacity var(--t-out) linear,visibility 0s var(--t-out),transform 0s var(--t-out)}.de-st.l{-webkit-transform:translate3d(-28px,0,0);transform:translate3d(-28px,0,0)}
 .de-st.on{visibility:visible;opacity:1;-webkit-transform:none;transform:none;transition:opacity var(--t-fade) linear var(--t-in-at),visibility 0s,transform var(--t-sheet) var(--ease-swift) var(--t-in-at),filter var(--t-state) linear}.calm .de-st{-webkit-transform:none;transform:none}@media (prefers-reduced-motion:reduce){.de-st,.de-st.l{-webkit-transform:none;transform:none}}
-.de .de-tt{animation:scr-in var(--t-fade) linear both}.de-gr{border-radius:50%;overflow:hidden}.dp-fly{position:absolute;z-index:45;border-radius:50% !important;pointer-events:none;will-change:transform;-webkit-transform-origin:0 0;transform-origin:0 0}
+/* 3.316.0 (the owner: every small glitch) words that change where they stand (the heading and Continue from step to step): the old ones go out over the new ones coming in, as a page's do (they were gone in one picture) */
+.de .wd{animation:wd-in var(--t-fade) linear}.de .wd::after{content:attr(data-was);position:absolute;top:0;left:0;color:var(--ink);white-space:nowrap;opacity:0;pointer-events:none;animation:wd-out var(--t-out) linear}.de .btn.wd{position:relative}.de .btn.wd::after{right:0;bottom:0;display:flex;align-items:center;justify-content:center;color:var(--on-neutral)}@keyframes wd-in{from{color:transparent}}@keyframes wd-out{from{opacity:1}}
+/* the colour chosen for the shadow comes over the DP in --t-state, its ring and its word with it */
+.de-dp.cg stop{transition:stop-color var(--t-state) var(--ease-std)}.de-dp.cg text{transition:fill var(--t-state) var(--ease-std),stroke var(--t-state) var(--ease-std)}.de-cs button{transition:color var(--t-state) var(--ease-std)}.de-cs .dpv{transition:box-shadow var(--t-state) var(--ease-std)}@media (prefers-reduced-motion:reduce){.de-dp.cg stop,.de-dp.cg text,.de-cs button,.de-cs .dpv{transition:none}}
+.de-gr{border-radius:50%;overflow:hidden}.pe-ed.dp-pen{right:auto;bottom:auto;z-index:46;pointer-events:none}.dp-fly{position:absolute;z-index:45;border-radius:50% !important;pointer-events:none;will-change:transform;-webkit-transform-origin:0 0;transform-origin:0 0}
 .de-st .de-hint{margin:auto 0}.de-ls{width:100%}
 .de-st.up{justify-content:flex-start;padding-top:24px}.de-st.mid{justify-content:center}.de-st .crop-zoom{margin-top:0}.de-st>*{flex:none}.de-in{width:100%;max-width:360px;margin:0 auto}.de-in input{text-align:center}.de-st .seg{width:100%;max-width:360px;margin:16px auto 0}.de-st .seg-btn:disabled{opacity:.4}.de-nt{margin-top:12px;color:var(--ink2);font-size:var(--fs-sm);line-height:20px;text-align:center}.de-st .link{align-self:center}
 .de-rw{display:flex;align-items:center;width:100%;max-width:360px;margin:0 auto;color:var(--ink2);font-size:var(--fs-sm);font-weight:600}.de-rw+.de-rw{margin-top:24px}.de-rw span{flex:none;width:92px}.de-rw input{margin:0}
@@ -14594,7 +14598,7 @@ function dpLeave() {
 /* the picture goes from its place on the page left to its place on the new one, over both */
 var dpFlyT = 0, dpFlyEnd = null;
 function dpFly(a, to) {
-  var b, c, f, p, st, i, l;
+  var b, c, f, p, st, i, l, ps = [];
   if (dpFlyEnd) dpFlyEnd();
   if (!a || !a.width || !to || calmMotion()) return;
   b = to.getBoundingClientRect(); p = elPhone.getBoundingClientRect(); if (!b.width) return;
@@ -14605,8 +14609,19 @@ function dpFly(a, to) {
   st.setProperty('--dv', to.offsetWidth + 'px'); st.setProperty('--dp', getComputedStyle(to).getPropertyValue('--dp') || '0px');
   st.transform = 'translate3d(' + (a.left - b.left) / f + 'px,' + (a.top - b.top) / f + 'px,0) scale(' + a.width / b.width + ')';
   elPhone.appendChild(c); to.style.visibility = 'hidden';
-  dpFlyEnd = function () { clearTimeout(dpFlyT); dpFlyEnd = null; to.style.visibility = ''; if (c.parentNode) c.parentNode.removeChild(c); };
+  /* 3.316.0 the pencil on the picture of Edit profile stays over it: it goes out as the picture sets out and comes in as it lands (it went behind it, and stood before it again, in one picture) */
+  function pen(e, on) {
+    var r, d;
+    if (!e) return;
+    r = e.getBoundingClientRect(); d = e.cloneNode(true); d.removeAttribute('data-act'); d.tabIndex = -1; d.setAttribute('aria-hidden', 'true'); d.classList.add('dp-pen');
+    d.style.left = (r.left - p.left) / f + 'px'; d.style.top = (r.top - p.top) / f + 'px'; d.style.opacity = on ? 0 : 1;
+    elPhone.appendChild(d); e.style.visibility = 'hidden'; ps.push({ e: e, d: d, on: on });
+  }
+  if (outEl) pen(outEl.querySelector('.pe-ed'), false);
+  pen(to.parentNode.parentNode.querySelector('.pe-pw>.pe-ed'), true);
+  dpFlyEnd = function () { clearTimeout(dpFlyT); dpFlyEnd = null; to.style.visibility = ''; [c].concat(ps.map(function (x) { x.e.style.visibility = ''; return x.d; })).forEach(function (x) { if (x.parentNode) x.parentNode.removeChild(x); }); };
   c.offsetWidth; st.transition = 'transform var(--t-away) var(--ease-swift)'; st.transform = 'none';
+  ps.forEach(function (x) { x.d.style.transition = x.on ? 'opacity var(--t-state) var(--ease-std) var(--t-state)' : 'opacity var(--t-out) var(--ease-leave)'; x.d.style.opacity = x.on ? 1 : 0; });
   dpFlyT = setTimeout(dpFlyEnd, 380);
 }
 function deRow(id, k, name, lo) { return '<div class="de-rw"><span>' + name + '</span><input type="range" step="any" id="de-' + id + '" data-k="' + k + '" min="' + (lo || 0) + '" max="100" aria-label="' + name + '"></div>'; }
@@ -14632,7 +14647,7 @@ SCREENS['dp-edit'] = function () {
     '<div class="sm-dock"><button type="button" class="btn btn-neutral" data-act="de-next">Continue</button></div></div>';
 };
 AFTER['dp-edit'] = function (sc) {
-  var pg = sc.querySelector('.de'), D = DE, K, Q, room, box, wh, its = [], a = 0, raf = 0, due = 0, dr = null, shown = -1, mv = null, tp = null, HH = 0, WW = 0, nm;
+  var pg = sc.querySelector('.de'), D = DE, K, Q, room, box, wh, its = [], a = 0, raf = 0, due = 0, dr = null, shown = -1, mv = null, tp = null, HH = 0, WW = 0, nm, cgT = 0;
   if (!D || !pg || D.id !== user.id || (D.pic && !CROP)) { setTimeout(appBack, 0); return; }
   function q(c) { return pg.querySelector(c); }
   K = D.K; room = q('.de-room'); box = q('.de-box'); wh = q('.de-wh'); nm = q('#de-nm');
@@ -14673,7 +14688,14 @@ AFTER['dp-edit'] = function (sc) {
   nm.addEventListener('input', function () { K.name = clean(nm.value); name(); });
   nm.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); nm.blur(); } });
   nm.addEventListener('blur', function () { nm.value = K.name; pg.scrollTop = 0; });
-  D.cv = function (v) { K.cv = v; name(); text(); };
+  D.cv = function (v) {
+    var was = K.cv === v || !K.name || calmMotion() || !Q.nl.animate ? null : Q.nl.cloneNode(true), t = { duration: T_STATE, easing: 'linear' }, a;
+    K.cv = v; name(); text();
+    if (!was) return;
+    /* 3.316.0 the name goes over from curved to straight, and back (it changed in one picture) */
+    Q.nl.parentNode.insertBefore(was, Q.nl); a = was.animate([{ opacity: was.style.opacity }, { opacity: 0 }], t); Q.nl.animate([{ opacity: 0 }, { opacity: Q.nl.style.opacity }], t);
+    a.onfinish = a.oncancel = function () { if (was.parentNode) was.parentNode.removeChild(was); };
+  };
   /* 3 the wheel: small DPs on the top of a big ring; the thumb turns it, it runs on and stops with one in the middle */
   function wheel() {
     var L = dpList(K), i, e;
@@ -14804,15 +14826,21 @@ AFTER['dp-edit'] = function (sc) {
     for (i = 0; i < b.length; i++) { o = copy(K); o.col = i; if (made) dpShade(b[i]._q, o); else b[i]._q = small(b[i].firstChild, o); b[i].classList.toggle('on', i === K.col); b[i].setAttribute('aria-pressed', i === K.col ? 'true' : 'false'); }
   }
   ['ht', 'eb', 'dk'].forEach(function (k) { sl(k, function () { dpShade(Q, K); four(true); }); });
-  D.col = function (i) { K.col = i; dpShade(Q, K); look(); four(true); };
-  function foot() { q('.sm-dock .btn').textContent = D.n === 5 ? 'Use it' : D.n === 2 && !K.name ? 'Use it without a name' : 'Continue'; }
+  D.col = function (i) { var e = q('.de-dp'); clearTimeout(cgT); e.classList.add('cg'); cgT = setTimeout(function () { e.classList.remove('cg'); }, 300); K.col = i; dpShade(Q, K); look(); four(true); };   // .cg: only then its colours take their time, not as the editor is drawn
+  function words(e, t) {                           // 3.316.0 new words in their place: they go over (.wd)
+    var was = e.textContent;
+    if (was === t) return;
+    e.textContent = t; e.classList.remove('wd');
+    if (!calmMotion()) { e.setAttribute('data-was', was); e.offsetWidth; e.classList.add('wd'); }
+  }
+  function foot() { words(q('.sm-dock .btn'), D.n === 5 ? 'Use it' : D.n === 2 && !K.name ? 'Use it without a name' : 'Continue'); }
   function prep(n) { if (n === 1) { take(); CROP.redraw(); } if (n === 2) name(); if (n === 3) wheel(); if (n === 4) text(); if (n === 5) { vals(['ht', 'eb', 'dk']); four(); } }
   function step(n, ready) {
     var st = pg.querySelectorAll('.de-st'), i, s, t = q('.sub-title');
     if (!ready) swEnd();
     shut(); nm.blur(); cancelAnimationFrame(raf); raf = 0; dr = null;
     if (!ready) prep(n);
-    if (t.textContent !== DE_T[n]) { t.textContent = DE_T[n]; t.classList.remove('de-tt'); t.offsetWidth; t.classList.add('de-tt'); }
+    words(t, DE_T[n]);
     D.n = n; D.was = 0; pg.setAttribute('data-n', n); foot();
     for (i = 0; i < st.length; i++) { s = +st[i].getAttribute('data-s'); st[i].classList.toggle('on', s === n); st[i].classList.toggle('l', s < n); }
   }
@@ -15914,7 +15942,8 @@ ACTIONS.retry = function (pos, key) {
     if (it.g) gRetry(it);                             // 3.33.0 the right places stay, locked; the wrong letters go back to the tray
     if (typeof pos === 'number') { it.sel = pos; S.ckRise = true; }   // 3.79.0 the option tapped on the sheet is already chosen
     keys = S.keyQ || []; S.keyQ = null;   // 3.282.0 the keys touched on the sheet, typed in their order (their sound was heard at the touch); 3.316.0 before the page is drawn, so it is drawn once
-    if (it.g && it.g.t === 'num') { keys.forEach(function (c) { it.typed = gTyped(it, it.typed, c); }); if (gReady(it)) S.ckRise = true; }
+    if (it.g && it.g.t === 'num') { keys.forEach(function (c) { it.typed = gTyped(it, it.typed, c); }); }
+    if (it.g && gReady(it)) S.ckRise = true;          // (3.316.0 a Venn's parts stay as they were: Check rises there too, as at a first choice)
     repaint(); gFly(before); gGoOn(looks); qSettle(); S.ckRise = false;
     if (typeof pos === 'number') showCheck();
   };
