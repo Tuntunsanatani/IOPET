@@ -1343,7 +1343,10 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 
 /* ── "PLEASE WAIT" (sign in, create account, delete account …) ── */
 .busy{position:absolute;top:0;right:0;bottom:0;left:0;display:none;align-items:center;justify-content:center;padding:20px;background:var(--scrim);z-index:80}
-.busy.show{display:flex}
+/* 3.316.0 (the owner: every small glitch) it comes softly, --t-state after the tap (taps are off from the tap on): a step that ends before then never shows it (without internet it covered the whole page for one picture); it goes as a page goes */
+.busy.show{display:flex;animation:scr-in var(--t-fade) var(--ease-std) var(--t-state) backwards}
+.busy.show.out{opacity:0;pointer-events:none;animation:none;transition:opacity var(--t-out) var(--ease-leave)}
+.calm .busy.show{animation-duration:var(--q-flat)}@media (prefers-reduced-motion:reduce){.busy.show{animation-duration:var(--q-flat)}.busy.show.out{transition:none}}
 .busy-card{min-width:150px;max-width:260px;background:var(--modal);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:20px 24px;text-align:center;box-shadow:0 20px 60px var(--shadow)}
 .busy .spin{width:26px;height:26px;margin:0 auto;border:2.5px solid var(--fill-2);border-top-color:var(--purple);border-radius:50%;animation:spin .8s linear infinite}
 .busy-t{font-size:var(--fs-xs);font-weight:600;line-height:1.4;margin-top:12px;letter-spacing:var(--ls-xs)}
@@ -8995,12 +8998,19 @@ function refreshAfter() {
 function busy(msg) {
   busyOn = true;
   $('busy-t').textContent = msg;
-  elBusy.classList.add('show');
+  busySee(true);
 }
 function idle() {
   busyOn = false;
-  if (elBusy) elBusy.classList.remove('show');
+  if (elBusy) busySee(false);
   refreshAfter();
+}
+var busyT = 0;
+function busySee(on) {                                             // 3.316.0 the veil itself: gone from the page once it has faded
+  var c = elBusy.classList;
+  clearTimeout(busyT);
+  if (on) { c.remove('out'); c.add('show'); }
+  else if (c.contains('show')) { c.add('out'); busyT = setTimeout(function () { c.remove('show'); c.remove('out'); }, 120); }
 }
 function paintNav(screen) {
   var was = elNav.classList.contains('show');
@@ -9107,7 +9117,37 @@ function confirmModal(o) {
     '<div class="m-actions"><button class="btn ' + (o.danger || o.stay ? 'btn-primary' : 'btn-sec') + '" data-act="modal-close">' + (o.no || 'Cancel') + '</button>' +
     '<button class="btn ' + (o.danger ? 'btn-danger' : o.stay ? 'btn-sec' : 'btn-primary') + '" data-act="' + o.act + '">' + o.yes + '</button></div>');   // 3.10.0 the safe choice is the white one
 }
-function modalErr(msg) { var el = $('m-err'); if (el) { el.textContent = msg; el.classList.add('show'); } else toast(msg); }
+/* 3.316.0 (the owner: every small glitch) what stands in el is changed by change(): the old goes out over the new coming in, as a page does (it changed in one picture) */
+function over(el, change) {
+  var still = calmMotion() || !el.animate, g = !still && el.offsetWidth && el.textContent ? el.cloneNode(true) : null, a, z;
+  if (g) {
+    a = g.style; g.removeAttribute('id'); g.removeAttribute('role'); g.removeAttribute('aria-live'); g.setAttribute('aria-hidden', 'true');
+    a.position = 'absolute'; a.margin = 0; a.left = el.offsetLeft + 'px'; a.top = el.offsetTop + 'px'; a.width = el.offsetWidth + 'px'; a.pointerEvents = 'none';
+  }
+  change();
+  if (still) return;
+  if (g) {
+    el.parentNode.appendChild(g);
+    z = g.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 80, fill: 'forwards' });   // --t-out
+    z.onfinish = z.oncancel = function () { if (g.parentNode) g.parentNode.removeChild(g); };
+  }
+  return el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T_STATE });
+}
+/* a sheet's line for what is wrong. A sheet that grows by it (Delete, Reset): what stands over the line goes up to its place, the line and the buttons stay where they are (all of it jumped) */
+function modalErr(msg) {
+  var el = $('m-err'), c = el && elModal.querySelector('.m-card'), l = [], h, d, e, t, a;
+  if (!el) { toast(msg); return; }
+  if (el.classList.contains('show') && el.textContent === msg) return;
+  for (e = el; e; e = e.nextElementSibling) l.push(e);
+  h = c ? c.offsetHeight : 0;
+  a = over(el, function () { el.textContent = msg; el.classList.add('show'); });
+  d = c ? c.offsetHeight - h : 0;
+  if (!d || !c.animate || calmMotion()) return;
+  t = { duration: T_STATE, easing: EASE_STD };
+  c.animate([{ transform: 'translateY(' + d + 'px)' }, { transform: 'none' }], t);
+  l.forEach(function (x) { x.animate([{ transform: 'translateY(' + -d + 'px)' }, { transform: 'none' }], t); });
+  if (a) { a.cancel(); el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T_STATE, delay: 100, fill: 'backwards' }); }   // (the words once the field over them has made room)
+}
 /* A message inside the form of the page. On a page that is redrawn when data arrives ("Confirm your email") it is also kept
    with the page, so that a redraw shows it again. */
 function formErr(msg) {
@@ -9391,7 +9431,7 @@ function fldGood(f) {
 /* the row says what the first wrong field needs (that field is described by it, for a screen reader); a well-known address
    typed wrong gets its fix as a button; with nothing wrong the row is the new password's hint, or empty */
 function auShowMsg(form) {
-  var row = form && form.querySelector('.au-m'), fs, i, f = null, inp, sug;
+  var row = form && form.querySelector('.au-m'), fs, i, f = null, inp, sug = '', cls = 'au-m', txt;
   if (!row) return;
   fs = form.querySelectorAll('.au-fld');
   for (i = 0; i < fs.length; i++) {
@@ -9399,12 +9439,18 @@ function auShowMsg(form) {
     if (inp && inp.getAttribute('data-in') !== 'pass-new') inp.removeAttribute('aria-describedby');
     if (!f && fs[i].classList.contains('bad')) f = fs[i];
   }
-  if (!f) { row.className = 'au-m hint'; row.textContent = row.getAttribute('data-hint') || ''; return; }
-  inp = f.querySelector('input'); sug = f.getAttribute('data-rule') === 'email' && inp ? emailSuggest(String(inp.value).trim()) : '';
-  row.className = 'au-m';
-  if (sug) row.innerHTML = '<button type="button" class="au-fix" data-act="au-fix" data-v="' + esc(sug) + '">Did you mean <b>' + esc(sug) + '</b>?</button>';
-  else row.textContent = f.getAttribute(inp && String(inp.value) ? 'data-bad' : 'data-empty');
-  if (inp) inp.setAttribute('aria-describedby', 'au-m');
+  if (!f) { cls = 'au-m hint'; txt = row.getAttribute('data-hint') || ''; }
+  else {
+    inp = f.querySelector('input'); sug = f.getAttribute('data-rule') === 'email' && inp ? emailSuggest(String(inp.value).trim()) : '';
+    txt = sug ? 'Did you mean ' + sug + '?' : f.getAttribute(inp && String(inp.value) ? 'data-bad' : 'data-empty');
+    if (inp) inp.setAttribute('aria-describedby', 'au-m');
+  }
+  if (row.className === cls && row.textContent === txt) return;
+  over(row, function () {                                          // 3.316.0
+    row.className = cls;
+    if (sug) row.innerHTML = '<button type="button" class="au-fix" data-act="au-fix" data-v="' + esc(sug) + '">Did you mean <b>' + esc(sug) + '</b>?</button>';
+    else row.textContent = txt;
+  });
 }
 ACTIONS['au-fix'] = function (el) {                                   // "Did you mean …?": one tap writes it
   var i = $('f-email'), fm;
@@ -15497,8 +15543,8 @@ function openAccount(fresh) {
   }
   if (!db.auth.verified) return show(false, '');
   if (!fresh) { show(false, ''); syncRun(true); return; }     // this phone already has a copy: open at once, catch up in the background
-  try { elBusy.classList.remove('show'); reset('restoring'); }   // 3.16.0 Home's shape while the backup comes (taps stay off: busyOn)
-  catch (x) { elBusy.classList.add('show'); $('busy-t').textContent = 'Loading your progress…'; }   // a new phone: fetch the backup first so Home does not look empty
+  try { busySee(false); reset('restoring'); }   // 3.16.0 Home's shape while the backup comes (taps stay off: busyOn)
+  catch (x) { busySee(true); $('busy-t').textContent = 'Loading your progress…'; }   // a new phone: fetch the backup first so Home does not look empty
   timer = setTimeout(function () { show(true, ''); }, CONFIG.RESTORE_WAIT_MS);
   syncRun(true, function (e2) { show(!!e2 && e2 !== 'off', e2); });
 }
@@ -17744,7 +17790,7 @@ function boot() {
   applyTheme(); watchTheme();                                       // light or dark before anything is drawn
   setTimeout(registerHelper, CONFIG.SPLASH_MS + 1000);              // (after the first screens: they come first)
   if (db.session && has(db.users, db.session) && db.users[db.session].settings.calm) elPhone.classList.add('calm');   // "Reduce animations": no screen fades (the logo itself still lights up)
-  if (splashSeen()) { enterApp(); return; }         // 3.9.2 a reload in the same session: straight in, no splash
+  if (splashSeen()) { enterApp(); elNav.classList.add('mk-nt'); return; }         // 3.9.2 a reload in the same session: straight in, no splash; 3.316.0 its bottom bar with it (it faded in after the page)
   stack = [{ s: 'splash' }];
   paint();
   splashWait();
