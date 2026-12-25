@@ -10608,7 +10608,7 @@ function trMount(root, ch, p) {
      does. A tap on it takes the figure back to the start and shows the answer again, step by step. Shown by itself: Continue only */
   var gen = 0, demo = false, demoFn = null;
   function endDock(own, tried, sk) {
-    var again = tried || !!user.flags[trKey(ch, cur)], bar = $dock.querySelector('.trm-bar.ghost');
+    var again = tried || !!user.flags[trKey(ch, cur)], bar = $dock.querySelector('.trm-bar.ghost,.trm-bar.out');
     pass(own !== false);
     /* 3.316.0 (the owner: every small glitch) solved by hand: the sheet comes over Skip and Check, grey and out of reach as in a set (they were gone before it came) */
     [].slice.call($dock.children).forEach(function (e) { if (e !== bar) $dock.removeChild(e); });
@@ -11905,7 +11905,8 @@ function trmLevel(c, l) {
     });
   }
   function finish(own) {
-    done = true; chk.disabled = true; bar.classList.add(own ? 'ghost' : 'out'); bar.setAttribute('aria-hidden', 'true');
+    done = true; if (own) chk.disabled = true;   // (3.316.0 Skip with an answer ready: Check goes out as it stands, not grey first)
+    bar.classList.add(own ? 'ghost' : 'out'); bar.setAttribute('aria-hidden', 'true');
     function end() {
       if (c.gen() !== myGen) return;
       G.green();
@@ -12064,7 +12065,7 @@ function trmLevel(c, l) {
       var old = at, was = old >= 0 && old !== k ? inFig() : null;
       at = k; if (old >= 0) draw(old); homes[k].innerHTML = ''; show(k, fr ? 'sel set' : 'sel'); choose(null); ready(true); c.buzz(8);
       if (fr) popSet(fig.querySelector('.trm-pc.in'), fr, 0, '', drawn(k));   // 3.287.0 (the owner) put down in the figure, it fits there and only then comes back to its size
-      if (was) goHome(old, was);                             // 3.316.0 the one that was there glides home (it was there in one picture)
+      if (was) { goHome(old, was); fig.style.zIndex = 1; setTimeout(function () { fig.style.zIndex = ''; }, FIT_STEP); }   // 3.316.0 the one that was there glides home, out from under the new one (it was there in one picture)
     }
     G = {
       judge: function () { return at === l.ans ? true : [at]; },
@@ -12395,17 +12396,36 @@ function trmLevel(c, l) {
     $stage.appendChild(tray);
     pieces.forEach(function (p) { var sl = h('div', 'trm-slot'); sl.setAttribute('data-id', p.id); sl.style.width = sl.style.height = ps + 8 + 'px'; tray.appendChild(sl); });
     function home(p) { return tray.querySelector('.trm-slot[data-id="' + p.id + '"]'); }
+    /* what a tap does to a part: an arrow turns 45°, a mark fills or empties. 3.316.0 (a bug) a dot does neither, and stays as it is: it counted as empty after one tap, with
+       nothing to be seen, and in its right place it was "Not quite" */
+    function tapped(e) { if (e.k === 'arrow') e.a = TRM_FFE.mod(e.a + 45, 360); else if (e.k !== 'dot') e.f = e.f ? 0 : 1; }
     /* 3.316.0 the lines of an arrow are as thick in the tray as in the figure, 2.5 times as big there: its drawing z times as big as at the size it has (sizeTwin) */
     function drawing(e, size) { return e.k === 'arrow' && function (z) { return elEl(e, Math.round(size * z)).firstChild; }; }
     /* 3.316.0 a part in the figure as it is seen: where it stands, how big, its colour, how it is turned or filled */
     function seenAt(p) { var a = spot(p.at); a.look = { b: lookOf(Q.big.querySelector(p.st === 'bad' ? '.trm-bad' : '.trm-box'), LK_PC) }; a.e = p.at; return a; }
     /* 3.316.0 a mark that fills or empties sets out from as much of it as is seen */
-    function fillFrom(mk, was, ms) { if (mk && !calm && mk.animate && was !== +mk.getAttribute('fill-opacity')) mk.animate([{ fillOpacity: was }, { fillOpacity: mk.getAttribute('fill-opacity') }], { duration: ms, easing: EASE_STD }); }
+    function fillFrom(mk, was, ms, at) {
+      var a = mk && !calm && mk.animate && was !== +mk.getAttribute('fill-opacity') ? mk.animate([{ fillOpacity: was }, { fillOpacity: mk.getAttribute('fill-opacity') }], { duration: ms, easing: EASE_STD }) : null;
+      if (a && at) a.currentTime = at;                         // at: that much of it has been seen already
+      return a;
+    }
+    function markAt(p) { return Q.big.querySelector('.trm-mk[data-p="' + p + '"]'); }
+    /* 3.316.0 the figure drawn anew while a mark in it still fills, or its arrow still turns: that goes on from what was seen (the function it gives is called after) */
+    function going() {
+      var ar = Q.big.querySelector('.trm-ar'), tn = ar ? turnOf(ar) : 0, how = ar && ar.innerHTML, ms = [];
+      if (!calm) [].forEach.call(Q.big.querySelectorAll('.trm-mk'), function (m) { var f = filled(m); if (f > 0 && f < 1) ms.push([m.getAttribute('data-p'), m.getAttribute('fill-opacity'), f]); });
+      return function () {
+        var a = tn && !calm ? Q.big.querySelector('.trm-ar') : null;
+        ms.forEach(function (m) { var e = markAt(m[0]); if (e && e.getAttribute('fill-opacity') === m[1]) fillFrom(e, m[2], T_TURN); });
+        if (a && a.innerHTML === how) { a.setAttribute('class', 'trm-ar turn'); a.style.setProperty('--tn', tn + 'deg'); }
+      };
+    }
     function filled(mk) { return mk ? +window.getComputedStyle(mk).fillOpacity : 0; }
     function inBox(cls, bad) {   // bad: the wrong ones turn yellow now
-      var parts = { ok: [], bad: [] };
+      var parts = { ok: [], bad: [] }, go = going();
       pieces.forEach(function (p) { if (p.at && !p.hide) (p.st === 'bad' ? parts.bad : parts.ok).push(p.at); });
       Q.put(parts.ok, cls || '', parts.bad.length ? '<g class="trm-bad' + (bad ? ' in' : '') + '">' + TRM_FFE.draw(parts.bad) + '</g>' : '');
+      go();
     }
     function render(anim) {
       pieces.forEach(function (p) {
@@ -12419,7 +12439,7 @@ function trmLevel(c, l) {
         if (fl > 0 && fl < 1 && mine) fillFrom(e.querySelector('.trm-mk'), fl, T_DOT);
         if (lk) trPiece(e, lk);
         if (!done) grab(e, { locked: function () { return false; }, make: function (sc) { return elEl(p.cur, Math.round(ps * (sc || 1)), 'trm-pc'); }, now: function () { return home(p).querySelector('.trm-pc'); },
-          tap: function () { if (p.cur.k === 'arrow') p.cur.a = TRM_FFE.mod(p.cur.a + 45, 360); else p.cur.f = p.cur.f ? 0 : 1; c.buzz(6); render({ id: p.id, c: p.cur.k === 'arrow' ? 'turn' : 'fill' }); choose(null); },
+          tap: function () { tapped(p.cur); c.buzz(6); render({ id: p.id, c: p.cur.k === 'arrow' ? 'turn' : 'fill' }); choose(null); },
           drop: function (x, y, fr) {
             var r = Q.big.getBoundingClientRect(), px, py, best = 0, bd = 1e9;
             if (!inside(r, x, y, 12)) { render(); after(); settle(p, fr); return; }
@@ -12439,15 +12459,22 @@ function trmLevel(c, l) {
        drawn by itself over the figure for that moment, then in it. 3.316.0 drawn as big as it stands there, so its lines are the figure's own as it lands; was: held, not
        moved and let go, it was a tap: it turns, or fills, from there (was) as it settles */
     function boxSet(p, fr, was) {
-      var sp, g, rr, size, an, me = myGen;
+      var sp, g, gr, rr, size, an, fl = null, me = myGen;
       if (calm || !fr || !p.at || !document.body.animate) { inBox(); return; }
       sp = spot(p.at); size = ps * sp.s; g = elEl(p.at, size, 'trm-pc trm-float'); rr = c.root.getBoundingClientRect();
-      p.hide = true; p.end = end; inBox(); c.root.appendChild(g); g.style.left = sp.cx - rr.left - g.offsetWidth / 2 + 'px'; g.style.top = sp.cy - rr.top - g.offsetHeight / 2 + 'px';
+      p.hide = true; p.end = end; inBox(); c.root.appendChild(g); gr = g.getBoundingClientRect(); g.style.left = sp.cx - rr.left - gr.width / 2 + 'px'; g.style.top = sp.cy - rr.top - gr.height / 2 + 'px';
       if (was && was.k === 'arrow') fr.turn = -45;
       an = popSet(g, fr, was ? T_TURN : 0, '', drawing(p.at, size));
-      function end() { if (g.parentNode) g.parentNode.removeChild(g); if (p.end !== end) return; p.end = null; p.hide = false; if (c.gen() === me) inBox(); }
-      if (was && was.k !== 'arrow') { fillFrom(g.querySelector('.trm-mk'), was.f ? 1 : 0, T_DOT); setTimeout(end, T_DOT); }
-      else if (an) an.onfinish = an.oncancel = end; else end();
+      function end() {
+        var t = fl ? fl.currentTime : 0;
+        if (g.parentNode) g.parentNode.removeChild(g);
+        if (p.end !== end) return;
+        p.end = null; p.hide = false;
+        if (c.gen() !== me) return;
+        inBox(); if (t && p.at) fillFrom(markAt(p.at.p), was.f ? 1 : 0, T_DOT, t);   // landed in the figure, it fills on there
+      }
+      if (was && was.k !== 'arrow') fl = fillFrom(g.querySelector('.trm-mk'), was.f ? 1 : 0, T_DOT);
+      if (an) an.onfinish = an.oncancel = end; else end();
     }
     /* 3.232.0 where a part stands in the figure: its centre, and its size against the piece in the tray */
     function spot(e) {
@@ -12520,6 +12547,7 @@ function trmLevel(c, l) {
       });
       return best;
     }, function (best) {
+      if (best.end) best.end();                        // 3.316.0 taken again before it has landed
       var sp = seenAt(best), was = JSON.parse(JSON.stringify(best.at)), el;
       if (best.at.k === 'arrow') best.cur.a = best.at.a; else { best.cur.f = best.at.f; }
       best.at = null; best.st = '';
@@ -12529,10 +12557,9 @@ function trmLevel(c, l) {
       return el;
     }, turnIn);
     function turnIn(p, fr, was) {   // fr, was: from the hand (boxSet)
-      function at() { return Q.big.querySelector(p.at.k === 'arrow' ? '.trm-ar' : '.trm-mk[data-p="' + p.at.p + '"]'); }
+      function at() { return p.at.k === 'arrow' ? Q.big.querySelector('.trm-ar') : markAt(p.at.p); }
       var old = fr ? null : at(), tn = p.at.k === 'arrow' ? turnOf(old) : 0, fl = p.at.k === 'arrow' ? 0 : filled(old), e;
-      if (p.at.k === 'arrow') p.at.a = TRM_FFE.mod(p.at.a + 45, 360); else p.at.f = p.at.f ? 0 : 1;
-      p.st = ''; c.buzz(6);
+      tapped(p.at); p.st = ''; c.buzz(6);
       if (fr) { boxSet(p, fr, was); return; }
       inBox(); e = calm ? null : at();
       if (!e) return;
@@ -12543,7 +12570,7 @@ function trmLevel(c, l) {
     }
     render();
     c.view({ pieces: pieces, big: Q.big, T: Q.T, fig: Q.big, done: function () { return done; }, check: check, skip: function () { skip.onclick(); },
-      tap: function (id) { var p = pieces[id]; if (p.cur.k === 'arrow') p.cur.a = TRM_FFE.mod(p.cur.a + 45, 360); else p.cur.f = p.cur.f ? 0 : 1; render(); },
+      tap: function (id) { tapped(pieces[id].cur); render(); },
       put: function (id, spot) { var p = pieces[id]; p.at = p.cur.k === 'arrow' ? { k: 'arrow', a: p.cur.a } : { k: p.cur.k, f: p.cur.f, p: spot }; p.st = ''; render(); inBox(); after(); } });
   }
   function fopts() {
