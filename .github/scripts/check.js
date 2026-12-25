@@ -1180,6 +1180,8 @@ const server = http.createServer((req, res) => {
         const checkOff = async n => { if (!(await page.locator('.trm-bar .btn-check[disabled]').count())) throw new Error(n + ': Check is not waiting (disabled) before an answer'); };
         const press = async () => { await page.locator('.trm-bar .btn-check:not([disabled])').first().waitFor({ state: 'visible', timeout: 3000 }); await click('.trm-bar .btn-check', 700); };
         const won = async (n, ms) => { try { await page.locator('.trm-mfig.won, .trm-cbox.won, .trm-big.won').first().waitFor({ state: 'attached', timeout: ms || 9000 }); } catch (e) { throw new Error(n + ': no green figure'); } };   // 3.243.0 the answer is shown step by step: it takes a few seconds
+        /* 3.317.0 Continue: the next level comes in as a set's questions do. Measured only once it stands: 600 ms after the tap it was still 14 px from its place, and every letter was put one place too far */
+        const next = async () => { await click('.tr-res .qr-go', 100); await page.waitForFunction(() => !document.querySelector('.page.tr.qn-out, .page.tr.qn-in'), null, { timeout: 5000 }); await page.waitForTimeout(100); };
         const v = () => page.evaluate(() => { const w = window.__iopetTrain.view(), l = window.__iopetTrain.data(); return { kind: l.kind, ans: l.ans }; });
         const pickDrag = async (k, touch) => { const g = await mid('.trm-pool .trm-home:nth-child(' + (k + 1) + ') .trm-pc'); const t = await page.evaluate(() => { const f = window.__iopetTrain.view().fig.getBoundingClientRect(); return { x: f.left + f.width / 2, y: f.top + f.height / 2 }; }); await drag(g, t, touch); };
         for (const ch of ['mi', 'cf', 'fs', 'fa']) {
@@ -1222,7 +1224,7 @@ const server = http.createServer((req, res) => {
                 if (!(await page.locator('.tr-try .qr-try').count())) throw new Error(n + ': no Try again when shapes are missing');
                 if (misses === 2) { await addK(order.shift()); await press(); await page.waitForTimeout(900); await won(n, 1000 * sh.length + 9000);   // the shapes not found, one at a time
                   if (await found() !== sh.length) throw new Error(n + ': the answer shown counts ' + (await found()) + ' of ' + sh.length);
-                  await click('.tr-res .qr-go', 600); continue; }
+                  await next(); continue; }
               }
               for (const j of order) await addK(j);
               const y1 = await page.evaluate(() => window.__iopetTrain.view().board.getBoundingClientRect().top);
@@ -1230,7 +1232,7 @@ const server = http.createServer((req, res) => {
               if (await found() !== sh.length) throw new Error(n + ': counted ' + (await found()) + ' of ' + sh.length + ' shapes');
               await press(); await won(n);
               if (i === 0) await geo('a ' + ch + ' level answered');
-              await click('.tr-res .qr-go', 600); continue;
+              await next(); continue;
             }
             if (k.kind === 'mopts' || k.kind === 'fopts') {
               for (let m = 0; m < misses; m++) {
@@ -1241,12 +1243,12 @@ const server = http.createServer((req, res) => {
                   if (!(await page.locator('.trm-pool .trm-home:nth-child(' + (w + 1) + ') .trm-pc.tried').count())) throw new Error(n + ': the wrong piece did not go home dimmed');
                 }
               }
-              if (misses === 2) { await page.waitForTimeout(900); await won(n); await click('.tr-res .qr-go', 600); continue; }
+              if (misses === 2) { await page.waitForTimeout(900); await won(n); await next(); continue; }
               await pickDrag(k.ans, i === 0); await press(); await won(n);
               if (i === 0) await geo('a ' + ch + ' level answered');
-              await click('.tr-res .qr-go', 600); continue;
+              await next(); continue;
             }
-            if (misses === 2) { await click('.trm-bar .trm-skip', 900); await won(n); await click('.tr-res .qr-go', 600); continue; }   // Skip shows the answer
+            if (misses === 2) { await click('.trm-bar .trm-skip', 900); await won(n); await next(); continue; }   // Skip shows the answer
             if (k.kind === 'mtiles') {
               const plan = await page.evaluate(() => { const w = window.__iopetTrain.view(), z = w.zone.getBoundingClientRect(); return w.img.t.split('').map((ch, i) => ({ id: w.tiles.filter(t => t.ch === ch)[0].id, x: z.left + i * w.s + w.s / 2, y: z.top + w.s * 0.6 })); });
               for (const st of plan) {
@@ -1264,7 +1266,7 @@ const server = http.createServer((req, res) => {
                 await drag(await mid(sel), st, i === 0 && st === plan[0]);
               }
             }
-            await press(); await won(n); await click('.tr-res .qr-go', 600);
+            await press(); await won(n); await next();
           }
           await page.locator('.tr-medal').first().waitFor({ state: 'visible', timeout: 3000 });
           await click('.tr-dock .btn', 900);
