@@ -183,7 +183,7 @@
      (CSS linear()); these cubic curves are what an old browser keeps. pop: small things, a little overshoot; sheet: no bounce. */
   --try-sheet:#3A3218;--try-ink:#FFDB70;--try-ink2:#D8C79A;--try-x:rgba(255,255,255,.4);--t-pop:250ms;--t-sheet:280ms;--t-nudge:1200ms;--t-hint:1510ms;--ease-pop:cubic-bezier(.34,1.3,.64,1);--ease-sheet:cubic-bezier(.05,.7,.1,1);--skel-hi:rgba(255,255,255,.07);
   /* 3.32.0 THE ANSWER'S TIMELINE, measured on Brilliant's recordings (DESIGN.md §12.15): what changes when, after Check */
-  --q-ans:60ms;--q-ready:30ms;--q-flat:0ms;--t-rise:100ms;--q-dim:80ms;--q-mark:60ms;--q-sheet:60ms;--q-title:200ms;--q-show:240ms;--q-xp:1000ms;--q-go:340ms;   /* 3.261.0 (the owner, 14 Dec 2026) the XP, its coin and its count come on their own, once the right answer's sound (heard to ~900 ms on a phone) and its tick are over: --q-xp 1000 ms. 3.43.0 the right answer's beats follow its sound (the owner): the first soft pulse heard at ~60 ms (green, ✓, the sheet), the second at 200 ("Correct!"), E5 at 270 (the XP), the top note, its chord and the third pulse at 340 (Continue; the sparks until 3.56.0); a phone plays a sound about 60 ms late, so the eye and the ear meet */
+  --q-ans:60ms;--q-ready:30ms;--q-flat:0ms;--t-rise:100ms;--q-dim:80ms;--q-mark:60ms;--q-sheet:60ms;--q-title:200ms;--q-show:240ms;--q-xp:1000ms;--q-try:1000ms;--q-go:340ms;   /* 3.261.0 (the owner, 14 Dec 2026) the XP, its coin and its count come on their own, once the right answer's sound (heard to ~900 ms on a phone) and its tick are over: --q-xp 1000 ms. 3.43.0 the right answer's beats follow its sound (the owner): the first soft pulse heard at ~60 ms (green, ✓, the sheet), the second at 200 ("Correct!"), E5 at 270 (the XP), the top note, its chord and the third pulse at 340 (Continue; the sparks until 3.56.0); a phone plays a sound about 60 ms late, so the eye and the ear meet */
   --t-xp:300ms;--ease-win:cubic-bezier(.34,1.7,.5,1);--q-step:40ms;--t-blink:1060ms;--t-dot:460ms;--t-dot-in:90ms;--ease-dot:cubic-bezier(.2,1.55,.36,1);   /* 3.33.0 a game's places light one after another; the caret blinks */
   /* what leaves goes evenly (--ease-leave), so it answers in its first frame and never jumps */
   --ease-swift:cubic-bezier(.25,1,.5,1);--t-press-dn:90ms;--t-spin:800ms;--ease-leave:linear;--t-out:80ms;--t-in:110ms;--t-in-at:20ms;--t-late:120ms;--t-late-at:120ms;
@@ -1277,10 +1277,10 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .btn.btn-primary[disabled]:active{box-shadow:none}
 
 /* ── BOTTOM NAV (CHANGE #6: solid background, no backdrop-filter) ── */
-.bottom-nav{position:absolute;left:0;right:0;bottom:0;visibility:hidden;opacity:0;z-index:40;pointer-events:none;transition:opacity var(--t-fade) var(--ease-leave),visibility var(--t-fade) var(--ease-leave)}
-.bottom-nav.show{visibility:visible;opacity:1}   /* 3.298.0 it comes and goes with the page, evenly */
+.bottom-nav{position:absolute;left:0;right:0;bottom:0;visibility:hidden;opacity:0;z-index:40;pointer-events:none;transition:opacity var(--t-out) var(--ease-leave),visibility var(--t-out) var(--ease-leave)}
+.bottom-nav.show{visibility:visible;opacity:1;transition:opacity var(--t-in) var(--ease-swift) var(--t-in-at),visibility 0s}   /* 3.298.0 it comes and goes with the page; 3.316.0 in the page's own times (it took 200 ms, and the page behind was seen through it) */
 .mk-bk~.bottom-nav{visibility:visible;opacity:1}.mk-bk~.bottom-nav,.mk-bk~.bottom-nav .nav-ic,.bottom-nav.mk-nt{transition:none}   /* 3.306.2 with a page out of its hexagon it lies under the veil as it is and goes and comes with the You tab: no fade of its own, which was painted in every picture */
-@media (prefers-reduced-motion:reduce){.bottom-nav{transition:none}}
+.phone.calm.calm::after,.scr-in.from-sp~.bottom-nav{transition:none}@media (prefers-reduced-motion:reduce){.bottom-nav.bottom-nav,.phone.phone.phone::after{transition:none}}
 /* 3.9.1 the bar sits on the bottom edge, full width. No hard line on top: what scrolls under it fades into the bar over 28px —
    soft, yet the bar still reads as its own strip. A fade, not a blur: a blur behind the bar would make cheap phones stutter while scrolling. */
 .bottom-nav:before{content:'';position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(var(--nav-0),var(--nav));pointer-events:none}
@@ -1443,7 +1443,8 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .subj.on .subj-ico{border-color:var(--done-line);background:var(--done-bg);box-shadow:inset 0 0 0 .34px var(--done-line)}
 .subj.soon .subj-ico{border-color:var(--off);box-shadow:inset 0 0 0 .34px var(--off)}   /* 3.130.0 (the owner, Brilliant's tiles) a tile not yet open has a very light line that melts into the bar */
 .subj-ico{border-radius:var(--r-btn)}.subj.on .subj-ico{border-color:var(--primary);background:var(--path-done);box-shadow:inset 0 0 0 .34px var(--primary)}   /* 3.131.0 (the owner, Brilliant measured on his phone) tiles with 16 px corners and 14 px names; the open subject as a passed panel: its colour and ground, its line as thick as the others' (3.132.0, the owner: a thinner line broke the sameness) */
-.phone.bar-top::after{display:none}   /* 3.131.0 under the pinned subject bar the top fade has nothing to blend, and it dimmed the tiles' top line */
+.phone.bar-top::after{display:none;opacity:0;transition:opacity var(--t-out) var(--ease-leave),display var(--t-out) allow-discrete}   /* 3.131.0 under the pinned subject bar the top fade has nothing to blend, and it dimmed the tiles' top line; 3.316.0 it goes and comes with the page (it was one picture) */
+@starting-style{.phone::after{opacity:0}}
 .subj-t{font-family:'IOPET Label',var(--font-display);font-size:var(--fs-sm);font-weight:700;margin-top:8px;line-height:1.2;white-space:nowrap;letter-spacing:var(--ls-2xl)}   /* 3.120.0 (the owner, Brilliant's bar) the subjects in English, bold and close-set, in Inter */
 .subj.on .subj-t{color:var(--ink);font-weight:700}
 .subj.soon .subj-ico .chi{opacity:.45;filter:grayscale(.85)}
@@ -1553,7 +1554,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
    (a question box) but under the messages and the "please wait" card; the celebration brings its own. On a tablet or a computer
    (the page's column, 3.58.0) there is no such edge, so nothing changes there. */
 @media not all and (min-width:500px) and (min-height:560px){
-  .phone::after{content:'';position:absolute;top:0;left:0;right:0;height:16px;background:linear-gradient(var(--bar),var(--bar) 2px,transparent);pointer-events:none;z-index:65}   /* 3.307.1 16 px (24 before): it lay over the upper half of the X, of the ← and of a page's title, and dimmed it */
+  .phone::after{content:'';position:absolute;top:0;left:0;right:0;height:16px;background:linear-gradient(var(--bar),var(--bar) 2px,transparent);pointer-events:none;z-index:65;transition:opacity var(--t-in) var(--ease-swift) var(--t-in-at)}   /* 3.307.1 16 px (24 before): it lay over the upper half of the X, of the ← and of a page's title, and dimmed it */
   .cele{background:linear-gradient(var(--bar),transparent 24px),radial-gradient(90% 55% at 50% 38%,var(--glow-a),transparent 75%),var(--bg)}
 }
 .cele canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
@@ -1688,7 +1689,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .opts.grid:not(.short) .opt-btn{min-height:128px}   /* 3.247.0 (the owner) drawn options: one tile size in every question, so they stand in one place */
 .qz.fp .opts.grid .opt-btn{min-height:96px;height:96px;padding:0}.qz.fp .figs .fig{zoom:1;--fig-k:1}.qz.fp .figs .fig svg{max-width:none}   /* 3.258.0 (the owner, B) a piece question: one 96 px tile, the piece at the square's own scale */
 .qz .opt-btn{border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);font-weight:400;min-height:60px;
-  transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift),color var(--t-state) var(--ease-swift),opacity var(--t-fade) var(--ease-std)}
+  transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift),color var(--t-state) var(--ease-swift),box-shadow var(--t-state) var(--ease-swift),text-shadow var(--t-state) var(--ease-swift),opacity var(--t-state) var(--ease-std)}   /* 3.316.0 each of an option's looks grows out of the one before, from what it shows at that moment (optsPick) */
 .qz .opt-btn:active{transform:none}   /* 3.56.0 Brilliant's (the owner): a touch on an option changes its colours only; nothing moves (felt by the knock and the sound) */
 .qz .opts.grid.short .opt-btn{min-height:64px;font-weight:400}
 .qz .opts .opt-btn{font-size:var(--fs-in)}.qz .opts.grid.short .opt-btn{min-height:60px;font-size:var(--fs-in)}   /* 3.158.0 (the owner, Brilliant measured on his phone) an option as Brilliant's: 60 px tall, its words 16 px (a capital 11.7 px, ours was 12.7) */
@@ -1696,9 +1697,12 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .opt-mk .li{width:14px;height:14px;stroke-width:3.2}
 .qz .opt-btn.sel{border-color:var(--neutral);background:var(--off);box-shadow:inset 0 0 0 .34px var(--neutral);color:var(--neutral)}   /* 3.168.0 (the owner, 9 Dec 2026: a student took the flame for "wrong"): the choice in Check's charcoal, its border and words alike, on a light grey */   /* the student's choice: the flame, its border and its words alike (3.56.0, Brilliant's, the owner) */
 .qz .opt-btn.sel-in{animation:q-sel var(--t-state) var(--ease-swift)}
-.qz .opts.held-o .opt-btn:not(.sel){opacity:.65}   /* 3.240.0 (the owner, 14 Dec 2026) the chosen option stands out: the others at 65 %, as in Training */
-.qz .opts.held-in .opt-btn:not(.sel){animation:q-dimo var(--t-state) var(--ease-std)}
+.qz .opts.held-o .opt-btn:not(.sel):not(.wrong):not(.out){opacity:.65}   /* 3.240.0 (the owner, 14 Dec 2026) the chosen option stands out: the others at 65 %, as in Training; the one already found wrong stays at its 40 % (3.316.0: it came back to 65) */
+.qz .opts.held-in .opt-btn:not(.sel):not(.out){animation:q-dimo var(--t-state) var(--ease-std)}
 @keyframes q-dimo{from{opacity:1}to{opacity:.65}}
+/* 3.316.0 (the owner: every small glitch) an answer sets out from what the options showed: the others from their 65 % (.from-h), an option chosen
+   and then skipped from its charcoal (.was-sel). They all jumped to full in one picture first */
+.qz .opts.from-h .opt-btn:not(.was-sel){--o0:.65}
 .qz .opt-btn .fv-l,.qz .opt-btn .fv-k,.qz .opt-btn .fv-f,.qz .opt-btn .fig-line,.qz .opt-btn .fig-hub{transition:stroke var(--t-state) var(--ease-swift),fill var(--t-state) var(--ease-swift)}
 .qz .opt-btn.sel .fv-l,.qz .opt-btn.sel .fv-k,.qz .opt-btn.sel .fig-line,.qz .opt-btn.correct .fv-l,.qz .opt-btn.correct .fv-k,.qz .opt-btn.correct .fig-line{stroke:currentColor}   /* 3.81.0 (the owner) a drawn option answers like a worded one: its lines take the option's colour, the flame chosen, the green right */
 .qz .opt-btn.sel .fv-f,.qz .opt-btn.sel .fig-hub,.qz .opt-btn.correct .fv-f,.qz .opt-btn.correct .fig-hub{stroke:currentColor}
@@ -1717,25 +1721,28 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .opts .opt-btn.ok-in{animation-name:q-ok-r}
 .qz .opts .opt-btn.ok-show{animation-name:q-show-r}
 .qz .opts .opt-btn.wrong.shake,.qz .opts .opt-btn.wrong.fade{animation-name:q-bad-r}
-.qz.q-try .opts .opt-btn.wrong.fade{animation-name:q-try-out-r}
+.qz.q-try .opts .opt-btn.wrong.fade{animation:q-try-out-r var(--t-fade) var(--ease-std) var(--q-try) backwards,q-try-in-r var(--t-fade) var(--ease-std) var(--q-ans) backwards}   /* 3.316.0 it comes out of the choice's charcoal as every answer does (it changed in one picture since 3.143.0) */
 @keyframes q-sel-r{from{background-color:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}}
 @keyframes q-ok-r{from{background-color:var(--off);color:var(--neutral);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral)}}
-@keyframes q-show-r{from{background-color:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}}
+@keyframes q-show-r{from{opacity:var(--o0,1);background-color:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}}
 @keyframes q-bad-r{from{opacity:1;background-color:var(--off);color:var(--neutral);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral)}}
 @keyframes q-try-out-r{from{opacity:1;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--try-sheet)}}
+@keyframes q-try-in-r{from{opacity:1;background:var(--off);color:var(--neutral);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral)}to{opacity:1;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--try-sheet)}}
+@keyframes q-try-in-g{from{opacity:1;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}to{opacity:1;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--try-sheet)}}
 @keyframes q-sel{from{border-color:var(--edge);background-color:var(--surface);color:var(--ink)}}
 .qz .opt-btn.correct{border-color:var(--right-opt);background:var(--right-opt-bg);box-shadow:inset 0 0 0 .34px var(--right-opt);opacity:1;color:var(--right-opt-ink)}   /* 3.41.0 the right option in the sheet's colours (the owner: one family); 3.56.0 its border, words and mark in one green (Brilliant's, the owner) */
 .qz .opt-btn.correct .opt-mk{background:var(--right-opt);color:var(--bg)}   /* FINAL 7, changed at the owner's request (26 Nov 2026, Brilliant's): the mark in the right border's own green, its ✓ black on the dark look and white on the light (--bg) */
 .qz .opt-btn.ok-in{animation:q-ok var(--t-fade) var(--ease-std) var(--q-ans) backwards}   /* 3.56.0 the student's own answer: from the flame to the green, its colours only, with the mark (Brilliant's, the owner: the spring, the ring of light and the sparks are gone) */
 @keyframes q-ok{from{border-color:var(--neutral);background-color:var(--off);box-shadow:inset 0 0 0 .34px var(--neutral);color:var(--neutral)}}
 .qz .opt-btn.ok-show{animation:q-show var(--t-state) var(--ease-std) var(--q-show) backwards}   /* the right one shown after a miss: it lights after the miss */
-@keyframes q-show{from{border-color:var(--edge);background-color:var(--surface);color:var(--ink)}}
+@keyframes q-show{from{opacity:var(--o0,1);border-color:var(--edge);background-color:var(--surface);color:var(--ink)}}
 .qz .opt-btn.ok-in .opt-mk,.qz .opt-btn.ok-show .opt-mk,.qz .opt-btn.shake .opt-mk,.qz .opt-btn.fade .opt-mk{animation:q-mk-in var(--t-fade) var(--ease-std) var(--q-mark) backwards}   /* 3.55.0 Brilliant's (the owner, his recording): the ✓ or ✗ is there at once, its disc fades in round it; nothing grows */
 @keyframes q-mk-in{from{background-color:transparent}}
 .qz .opt-btn.ok-in .opt-mk path{stroke-dasharray:23;animation:q-tick var(--t-tick) linear calc(var(--q-mark) + var(--t-fade)) both}@keyframes q-tick{from{stroke-dashoffset:23}to{stroke-dashoffset:0}}.calm .qz .opt-btn.ok-in .opt-mk path{animation:none}@media (prefers-reduced-motion:reduce){.qz .opt-btn.ok-in .opt-mk path{animation:none}}   /* 3.260.0 (the owner, 14 Dec 2026) the disc, the border and its shadow fade in together; then the ✓ writes itself, the short stroke down, then the long one up, in 140 ms */
 .qz .opt-btn.dim{opacity:.4}
 .qz .opt-btn.dim-in{animation:q-dim var(--t-fade) var(--ease-std) var(--q-dim) backwards}
-@keyframes q-dim{from{opacity:1}}
+@keyframes q-dim{from{opacity:var(--o0,1)}}
+.qz .opts .opt-btn.dim-in.was-sel{animation-name:q-bad-r}.qz .opts .opt-btn.ok-show.was-sel{animation-name:q-ok-r}
 .qz .opt-btn.wrong,.qz .opt-btn.out{opacity:.4;border-color:var(--edge);background:var(--surface);box-shadow:var(--edge-in)}   /* 3.56.0 a wrong answer fades, its border and its words (Brilliant's, the owner): no red, nothing shakes; the sheet says it */
 .qz .opt-btn.wrong .opt-mk,.qz .opt-btn.out .opt-mk{background:var(--edge);color:var(--bg)}   /* 3.57.0 its cross on a disc the colour of its own border (Brilliant's: merged, very little contrast); 3.59.0 the owner: the cross in the page's own colour (white on the light look) */
 .qz .opt-btn.wrong.shake,.qz .opt-btn.wrong.fade{animation:q-bad var(--t-fade) var(--ease-std) var(--q-ans) backwards}   /* (the class names are the old ones: the last wrong answer, a first miss) from the flame to faded, its colours only */
@@ -1779,6 +1786,13 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .q-dock .q-ghost .btn-check{animation:none}   /* 3.263.0 (the owner, 15 Dec 2026, Brilliant): Check pressed, Skip steps back with it, grey and out of reach */
 .qz .q-dock .q-ghost .btn-check{transform:translateY(4px);-webkit-text-fill-color:currentColor}.qz .q-dock .q-ghost.up .btn-check{transform:none}   /* 3.284.2 (the owner's bug, 19 Dec 2026: the buttons jumped as a sheet came or went) the grey Check behind a sheet lies where a grey Check lies (sunk, 4 px down), so it does not hop up as the sheet comes over a pressed Check, nor down as Try again goes; Skip pressed while Check was up: it stays up. Its word whole, as a grey Check's (the 88 % is for a button that can be pressed) */
 .qz .q-dock .q-ghost.back .q-skip{background:transparent;color:var(--ink-skip);border-color:var(--edge);box-shadow:0 2px 0 var(--edge),var(--edge-in);transition:none}   /* 3.284.2 Try again tapped: under the going sheet Skip is already the Skip that comes back, so nothing changes as the sheet leaves */
+/* 3.316.0 (the owner: every small glitch) they turn grey out of what they showed, in --t-state: after Check (.ck) Skip from its 35 % and the ring into the word; after Skip (.sk) Skip from under the finger, and a Check that was up from its charcoal. It was one picture */
+.qz .q-dock .q-ghost.ck .q-skip{animation:gh-skip var(--t-state) var(--ease-std)}@keyframes gh-skip{from{opacity:.35;background:transparent;color:var(--ink-skip);border-color:var(--edge);box-shadow:0 2px 0 var(--edge),var(--edge-in)}}
+.qz .q-dock .q-ghost.sk .q-skip{animation:gh-skip-p var(--t-state) var(--ease-std)}@keyframes gh-skip-p{from{background:transparent;color:var(--ink-skip);border-color:var(--edge);box-shadow:var(--edge-in);transform:translateY(2px)}}
+.qz .q-dock .q-ghost.up .btn-check{animation:gh-up var(--t-state) var(--ease-std)}@keyframes gh-up{from{background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}}
+.qz .q-dock .q-ghost.ck .btn-check{position:relative;animation:gh-word var(--t-state) var(--ease-std)}@keyframes gh-word{from{color:transparent}}
+.qz .q-dock .q-ghost.ck .btn-check::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink3);border-top-color:var(--neutral);opacity:0;animation:gh-ring var(--t-state) var(--ease-std)}@keyframes gh-ring{from{opacity:1}}
+.calm .qz .q-ghost *,.calm .qz .q-ghost *::after{animation:none !important}@media (prefers-reduced-motion:reduce){.qz .q-ghost *,.qz .q-ghost *::after{animation:none !important}}
 .calm .qz .opt-btn,.calm .qz .opt-btn::before,.calm .qz .opt-btn::after,.calm .qz .opt-mk,.calm .qz .q-result,.calm .qz .qr-go,.calm .qz .fb-xp,.calm .qz .fb-title,.calm .qz .btn-check{animation:none !important;transition:none !important}
 @media (prefers-reduced-motion:reduce){.qz .opt-btn,.qz .opt-btn::before,.qz .opt-btn::after,.qz .opt-mk,.qz .q-result,.qz .qr-go,.qz .fb-xp,.qz .fb-title,.qz .btn-check{animation:none !important;transition:none !important}}
 /* 3.33.0 PRACTICE AS A GAME (DESIGN.md §12.16). The pieces are the quiz's own: a card is an option's panel, a tile and a key are
@@ -1830,13 +1844,16 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .gm-key .li{stroke-width:2.2}
 .gm-key.del{color:var(--ink3)}
 .gm-key.del .li{width:22px;height:22px;stroke-width:1.6}   /* 3.61.0 (the owner) the delete key quiet: thin, a step darker than its edge only */
-.gm.over .gm-key,.gm.over .gm-bank .gm-tile{opacity:.4;transition:opacity var(--t-fade) var(--ease-std)}   /* answered: the tools step back */
+.gm.over .gm-key,.gm.over .gm-bank .gm-tile{opacity:.4}   /* answered: the tools step back */
+.gm.over-in .gm-key,.gm.over-in .gm-bank .gm-tile{animation:q-dim var(--t-fade) var(--ease-std) var(--q-dim) backwards}   /* 3.316.0 as the options do (in one picture before: the page is drawn anew, so their transition never ran) */
 @media (max-height:720px){.qz>.gm{margin-top:32px}.gm-keys{margin-top:8px}.gm-bank{margin-top:16px}}   /* a short screen: the game a little closer together */
 /* checked: as an option speaks (§12.15) */
 .gm .ok{border-color:var(--right);background:var(--right-opt-bg);box-shadow:inset 0 0 0 .34px var(--right)}   /* 3.41.0 a game's right answer: the same family */
 .gm .bad{opacity:.4;border-color:var(--edge);background:var(--surface);box-shadow:var(--edge-in)}   /* 3.102.0 (the owner: one rule) a game's wrong piece speaks as a wrong option: faded, no red; the sheet says it */
 .qz.q-try .opt-btn.wrong.fade,.qz.q-try .gm .bad.shake{animation:q-try-out var(--t-fade) var(--ease-std) 1s backwards}   /* 3.143.0 (the owner) a first miss wears the Try-again sheet's colour as it is checked, then after 1 s fades to the grey of any wrong answer, so the next choice is made over a quiet page; drawn again (Try again tapped) it is grey at once. Options and games alike */
 .qz.q-try .opt-btn.wrong.fade .opt-mk,.qz.q-try .gm .bad.shake .opt-mk{animation:q-try-mk var(--t-fade) var(--ease-std) 1s backwards}
+.qz.q-try .opts .opt-btn.wrong.fade .opt-mk,.qz.q-try .gm-order .bad.shake .opt-mk{animation:q-try-mk var(--t-fade) var(--ease-std) var(--q-try) backwards,q-try-mk-in var(--t-fade) var(--ease-std) var(--q-mark) backwards}
+@keyframes q-try-mk-in{from{opacity:0;background:var(--try-sheet);color:var(--bg)}to{opacity:1;background:var(--try-sheet);color:var(--bg)}}   /* (the whole mark: its light cross alone cut the corner out of the dark line) */
 @keyframes q-try-out{from{opacity:1;background:var(--surface);border-color:var(--try-sheet);box-shadow:inset 0 0 0 .34px var(--try-sheet);color:var(--ink)}}
 @keyframes q-try-mk{from{background:var(--try-sheet);color:var(--bg)}}
 .gm .ok-in{animation:gm-ok var(--t-fade) var(--ease-std) calc(var(--q-ans) + var(--i,0) * var(--q-step)) backwards}   /* the student's own answer: right, place by place */
@@ -1874,7 +1891,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .gm .gm-card.bad,.gm .gm-tile.bad{box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
 .gm .gm-card.sel-in{animation-name:q-sel-r}
 .qz .gm .ok-show{animation-name:q-show-r}
-.qz.q-try .gm .bad.shake{animation-name:q-try-out-r}
+.qz.q-try .gm .bad.shake{animation:q-try-out-r var(--t-fade) var(--ease-std) var(--q-try) backwards,q-try-in-g var(--t-fade) var(--ease-std) var(--q-ans) backwards}
 .gm-field.ok-in{animation:gm-ok-f var(--t-fade) var(--ease-std) var(--q-ans) backwards}
 @keyframes gm-ok-f{from{border-color:var(--neutral);background-color:var(--off);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral)}}   /* 3.56.0 the typed answer, from the flame to the green: colours only (the spring is gone) */
 .gm .ok-show{animation:q-show var(--t-state) var(--ease-std) var(--q-show) backwards}   /* the answer, shown after a miss */
@@ -2022,7 +2039,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pay-btn{width:auto;flex:1 1 130px;min-height:var(--tap);margin:4px;padding:8px 12px;text-decoration:none}
 .code-form>*+*{margin-top:12px}
 .code-form input{letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
-.sel{-webkit-user-select:all;user-select:all}
+b.sel,.adm-code.sel{-webkit-user-select:all;user-select:all}   /* 3.316.0 only what is to be copied: it took a chosen option too (.opt-btn.sel), whose letter turned blue under a second tap */
 .seg.wrap{flex-wrap:wrap}
 .seg.wrap .seg-btn{flex:1 1 100%;margin:2px 0}
 .adm-lbl{margin-top:12px !important;margin-bottom:8px}
@@ -8978,10 +8995,12 @@ function idle() {
   refreshAfter();
 }
 function paintNav(screen) {
+  var was = elNav.classList.contains('show');
   elNav.classList.toggle('show', !!TABS[screen]); elNav.classList.remove('mk-nt');
-  if (markFrom && !TABS[screen]) return;            // 3.306.2 a page out of its hexagon: the bar stays as it is, its tab marked, until the page is over it
+  if (!TABS[screen]) return;                        // 3.306.2 (a page out of its hexagon), 3.316.0 every page without the bar: the bar goes as it is, its tab marked (its word lost its bold as it faded)
   qsa('#nav .nav-item').forEach(function (b) {
-    var on = b.getAttribute('data-tab') === screen;
+    var on = b.getAttribute('data-tab') === screen, ic = b.querySelector('.nav-ic');
+    if (!was && ic && on !== b.classList.contains('active')) { ic.style.transition = 'none'; setTimeout(function () { ic.style.transition = ''; }, 60); }   // it comes with its tab marked: the mark of the tab it left from is not seen going
     b.classList.toggle('active', on);
     if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   });
@@ -9054,8 +9073,9 @@ function closeModal() {
   if (!c || sheetStill()) { hideModal(); return; }
   if (c.getAttribute('data-out')) return;
   c.setAttribute('data-out', '1');
-  modalGo(c, Math.round((c.offsetHeight || 1) * 1.05), MODAL_OUT);
+  modalGo(c, sheetFar(c.offsetHeight), MODAL_OUT);
 }
+function sheetFar(h) { return Math.round((h || 1) + 52); }           // 3.316.0 how far down a sheet is gone: its height and its shadow over it (--shadow-sheet, 50 px), which was cut off in the last picture
 function sheetStill() { return calmMotion() || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }   // as the sheet's rise (the style sheet stills it with either)
 function modalGo(c, ty, ms) {                                       // the sheet down to ty, the veil out, then closed
   var a = document.activeElement, y;
@@ -9599,10 +9619,10 @@ function onAuUp(ev) {
   auDragEnd = Date.now();
   go = ev.type === 'pointerup' && (d.dy > d.h / 3 || (d.v > 0.5 && d.dy > 20));
   if (go) {
-    ms = (d.modal ? sheetStill() : calmMotion()) ? 0 : Math.round(Math.max(140, Math.min(280, (d.h * 1.05 - d.dy) / Math.max(d.v, 1.1))));
+    ms = (d.modal ? sheetStill() : calmMotion()) ? 0 : Math.round(Math.max(140, Math.min(280, (sheetFar(d.h) - d.dy) / Math.max(d.v, 1.1))));
     if (d.modal) {                                                   // #modal closes at once, so it goes down first (the veil with it)
       d.sh.setAttribute('data-out', '1');
-      if (ms) modalGo(d.sh, Math.round(d.h * 1.05), ms); else hideModal();
+      if (ms) modalGo(d.sh, sheetFar(d.h), ms); else hideModal();
       return;
     }
     auDragSet(d, null, ms, ease);
@@ -12577,8 +12597,8 @@ SCREENS.practice = function () {
      option fades and stays out; only the first answer counts (XP, mastery, the pass). */
   var it = S.items[S.i], q = it.q, total = S.items.length, stage = qStage(it);
   if (it.card) { S.fresh = false; return lnCard(S.i, S.i === total - 1 ? 'Done' : 'Continue', 'next'); }   // 3.212.0 a Basics card
-  var ask = stage === 'ask' || stage === 'ask2', last = S.i === total - 1, fresh = !!S.fresh, html, ok, latest, sel, ready;
-  S.fresh = false;
+  var ask = stage === 'ask' || stage === 'ask2', last = S.i === total - 1, fresh = !!S.fresh, html, ok, latest, sel, ready, had;
+  S.fresh = false; had = fresh && !ask && typeof it.sel === 'number' ? it.sel : -1;   // 3.316.0 the option that was chosen as this answer came: the others stood at 65 %, so they set out from there
   latest = it.retry ? it.pick2 : it.pick;            // the answer shown now (the second try, once there is one)
   sel = ask && typeof it.sel === 'number' ? it.sel : -1;
   ready = it.g ? ask && gReady(it) : sel >= 0;
@@ -12593,6 +12613,7 @@ SCREENS.practice = function () {
     var cls = 'opt-btn', mk = '', out = it.retry && orig === it.pick, dis = !ask || out;
     if (stage === 'miss') {                           // the first wrong answer: it shakes and fades; the right one is not shown yet
       if (orig === it.pick) { cls += fresh ? ' wrong fade' : ' out'; mk = li('wrong', 14); }
+      else if (had >= 0) cls += ' dim-in';            // the others come back to full: they can be chosen again
     } else if (ask) {
       if (out) { cls += ' out'; mk = li('wrong', 14); }
       else if (pos === sel) cls += ' sel' + (S.selIn === pos ? ' sel-in' : '');
@@ -12600,12 +12621,14 @@ SCREENS.practice = function () {
     else if (out) { cls += ' out'; mk = li('wrong', 14); }
     else if (orig === latest) { cls += ' wrong' + (fresh ? ' shake' : ''); mk = li('wrong', 14); }
     else cls += ' dim' + (fresh ? ' dim-in' : '');
+    if (pos === had && latest === -1) cls += ' was-sel';   // chosen, then skipped
     html += '<button class="' + cls + '" data-act="pick" data-i="' + pos + '"' + (dis ? ' aria-disabled="true"' : ' aria-pressed="' + (pos === sel) + '"') +   // 3.40.2 not "disabled": a tap on a disabled button is never heard, and after "Not quite" a tap on an option is Try again (qTapAway)
       ' aria-label="Option ' + 'ABCD'.charAt(pos) + (out ? ', not this one' : '') + '">' + (mk ? '<span class="opt-mk" aria-hidden="true">' + mk + '</span>' : '') +
       '<span class="opt-txt">' + figHtml(q.o[orig]) + '</span></button>';
   });
   html += '</div>';
   if (sel >= 0) html = optsHeld(html, S.selIn === sel);   // 3.240.0 the chosen one stands out (the owner, 14 Dec 2026)
+  else if (had >= 0) html = optsIs(html, 'from-h');
   }
   if (ask) {                                          /* choose first, then check: a slip of the finger is not an answer yet */
     html += '<div class="q-dock"><button type="button" class="btn q-skip" data-act="skip">Skip</button>' +
@@ -12614,7 +12637,7 @@ SCREENS.practice = function () {
     ok = latest === q.a;
     /* the result sheet (3.12.0; 3.32.0 one height in every state, so nothing on the page moves when it comes; the way to the
        answer is one tap away, "Why?", once the answer is shown) */
-    html += '<div class="q-dock res' + (stage === 'done' && it.why ? ' why' : '') + '">' + (fresh ? '<div class="q-ghost' + (latest === -1 && S.ghUp ? ' up' : '') + '" aria-hidden="true"><span class="btn q-skip">Skip</span><span class="btn btn-check">Check</span></div>' : '') + '<div class="q-result ' + (ok ? 'ok' : 'bad') + (stage === 'miss' ? ' try' : '') + (it.why ? ' open' : '') + (fresh ? ' fresh' : '') + (it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '') + (S.train ? ' tr-lay' : '') +
+    html += '<div class="q-dock res' + (stage === 'done' && it.why ? ' why' : '') + '">' + (fresh ? '<div class="q-ghost' + (latest !== -1 ? ' ck' : S.ghUp ? ' sk up' : ' sk') + '" aria-hidden="true"><span class="btn q-skip">Skip</span><span class="btn btn-check">Check</span></div>' : '') + '<div class="q-result ' + (ok ? 'ok' : 'bad') + (stage === 'miss' ? ' try' : '') + (it.why ? ' open' : '') + (fresh ? ' fresh' : '') + (it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '') + (S.train ? ' tr-lay' : '') +
       '" id="fb" role="status"><div class="qr-head"><span class="fb-title">' + (ok ? (S.train ? (it.retry || S.trAll0 ? 'Well done!' : 'Nice!') : 'Correct!') : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
       (stage === 'done' && S.train && it.g && (it.g.t === 'fit' || it.g.t === 'vn') ? '<button type="button" class="qr-why tr-replay' + (it.replaySeen ? '' : ' hint') + '" data-act="tr-replay" aria-label="See the answer again, step by step"' + (it.demo ? ' aria-disabled="true"' : '') + '><span class="qr-q">' + trRpIcon() + '</span></button>' : '') +   // 3.243.0 (the owner) every Training
       (stage === 'done' && !S.train ? '<button type="button" class="qr-why' + (it.why || it.whySeen ? '' : ' hint') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (it.why ? 'true' : 'false') + '"><span class="qr-q">?</span></button>' : '') +   // 3.62.0 (the owner) a ? right by the result's word
@@ -13073,7 +13096,60 @@ function gFly(before) {
     } catch (e) { el.classList.remove('fly'); }
   });
 }
-function gPaint(it, fn) { var before = gRects(), was = gReady(it); fn(); S.ckRise = !was && gReady(it); repaint(); S.ckRise = false; gFly(before); }
+function gPaint(it, fn) { var before = it.g.t === 'num' ? null : gRects(), was = gReady(it); fn(); S.ckRise = !was && gReady(it); repaint(); S.ckRise = false; gFly(before); }   // (a number being typed never flies: 3.264.7)
+/* 3.316.0 (the owner: every small glitch) AN ANSWER'S LOOKS NEVER CHANGE IN ONE PICTURE. The page is drawn anew, so the pieces are looked at
+   before it (gLooks) and each goes on from there to its new look (gGoOn): its line, its strike, its fading, in --t-state; a mark or a number
+   that is gone fades out where it stood. wait: the answer's own beat (--q-ans). A tap on a piece while answering still answers at once */
+var G_SEE = ['.gm-card', '.gm-slot', '.gm-slot>.gm-tile', '.gm-bank .gm-tile', '.gm-key', '.gm-box', '.gm-val', '.gm-was'].map(function (q) { return '.qz .gm ' + q; }).join() + ',.qz .opt-btn.wrong,.qz .opt-btn.out', G_CLEAR = 'rgba(0, 0, 0, 0)';
+function gId(el) { return el.getAttribute('data-tk') || (el.getAttribute('data-act') || '') + (el.getAttribute('data-k') || el.getAttribute('data-i') || ''); }
+function gLook(el) {
+  var c = window.getComputedStyle(el), struck = /line-through/.test(c.textDecorationLine || c.textDecoration);
+  return { struck: struck, v: { opacity: c.opacity, color: c.color, backgroundColor: c.backgroundColor, boxShadow: c.boxShadow, textDecorationColor: struck ? c.textDecorationColor : G_CLEAR } };
+}
+function gLooks() {
+  var m = {};
+  if (qMotionOff() || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return null;
+  [].forEach.call(elScreens.querySelectorAll(G_SEE), function (el) {
+    var a = gLook(el);
+    a.el = el; a.mk = el.querySelector('.opt-mk'); a.mv = a.mk ? gLook(a.mk).v : null;
+    if (el.classList.contains('gm-was')) a.r = zR(el);
+    m[gId(el)] = a;
+  });
+  return m;
+}
+function gGoOn(m, wait) {
+  var seen = {}, f, r, a;
+  function go(el, from, to, end) {
+    var an;
+    try { an = el.animate([from, to || {}], { duration: 160, delay: wait || 0, fill: 'backwards', easing: 'ease' }); an.onfinish = an.oncancel = end || null; } catch (e) { if (end) end(); }   // (an older phone: at once, as before)
+  }
+  function turn(el, was, now, end) {                               // only what differs
+    var p, from = null;
+    for (p in now) if (was[p] !== now[p]) { from = from || {}; from[p] = was[p]; }
+    if (from) go(el, from, null, end); else if (end) end();
+  }
+  function out(el, v, into) {                                      // it is gone from the page: seen going
+    el.style.color = v.color; el.style.backgroundColor = v.backgroundColor; into.appendChild(el);
+    go(el, { opacity: v.opacity }, { opacity: 0 }, function () { if (el.parentNode === into) into.removeChild(el); });
+  }
+  if (!m) return;
+  [].forEach.call(elScreens.querySelectorAll(G_SEE), function (el) {
+    var k = gId(el), a = m[k] || (k === 'w' ? m.n : null), b, mk;
+    if (seen[k]) return;
+    seen[k] = 1; b = gLook(el);
+    if (!a) { if (k === 'a') go(el, { opacity: 0 }); return; }     // the answer, shown
+    if (/inset/.test(a.v.boxShadow) !== /inset/.test(b.v.boxShadow)) a.v.boxShadow = b.v.boxShadow.replace(/rgba?\([^)]*\)/g, G_CLEAR);   // a key's lip and a place's line are not the same thing: the new one fades in
+    if (a.struck && !b.struck) { el.style.textDecorationLine = 'line-through'; el.style.textDecorationColor = G_CLEAR; el.style.textDecorationThickness = '2px'; b.v.textDecorationColor = G_CLEAR; }
+    turn(el, a.v, b.v, a.struck && !b.struck ? function () { el.style.textDecorationLine = el.style.textDecorationColor = el.style.textDecorationThickness = ''; } : null);
+    mk = el.querySelector('.opt-mk');
+    if (a.mk && mk) turn(mk, a.mv, gLook(mk).v); else if (a.mk) out(a.mk, a.mv, el);
+  });
+  f = m.w && !seen.w ? elScreens.querySelector('.qz .gm-field') : null;
+  if (!f) return;
+  r = zR(f); a = m.w.el;
+  a.style.position = 'absolute'; a.style.margin = 0; a.style.left = m.w.r.left - r.left - f.clientLeft + 'px'; a.style.top = m.w.r.top - r.top - f.clientTop + 'px'; a.removeAttribute('data-tk'); a.setAttribute('aria-hidden', 'true');
+  out(a, m.w.v, f);
+}
 /* the question now being answered, if it is a game still open to a move */
 function gIt() {
   var it = S && !S.done && !S.exam ? S.items[S.i] : null, st;
@@ -13088,18 +13164,20 @@ function gFixSoon(it) {
     if (!S || S.done || S.items[S.i] !== it || qStage(it) !== 'done' || it.fixed || top().s !== 'practice') return;
     if (it.g.t === 'fit') { fitSteps(it); return; }   // 3.222.0 one piece at a time
     if (it.g.t === 'vn') { vnSteps(it); return; }     // 3.267.0 one part at a time
-    var before = gRects();
-    gSolve(it); S.fixIn = true; repaint(); S.fixIn = false; gFly(before); sfx('shown');
+    var before = gRects(), looks = gLooks(), k;
+    S.fixKeep = [];
+    if (it.g.t === 'order' || it.g.t === 'spell') for (k = 0; k < it.g.n; k++) S.fixKeep.push(gRight(it, k));
+    gSolve(it); S.fixIn = true; repaint(); S.fixIn = false; S.fixKeep = null; gFly(before); gGoOn(looks); sfx('shown');
   }, GAME_FIX_MS);
 }
 /* the drawing: the game in place of the options */
 function gameHtml(it, stage, fresh) {
   var g = it.g, ask = stage === 'ask' || stage === 'ask2', latest = it.retry ? it.pick2 : it.pick, ok = !ask && latest === it.q.a,
-    shown = !ask && !ok && it.fixed, glow = fresh || S.fixIn, h, k, x, cls, mk, nx, used = {}, lab;
+    shown = !ask && !ok && it.fixed, glow = fresh || S.fixIn, h, k, x, cls, mk, nx, used = {}, lab, over = ask ? '' : fresh ? ' over over-in' : ' over';
   /* how place k looks once checked: right (green), wrong (red, shaken once), or the answer shown */
   function look(k) {
     if (ask) return it.lock[k] ? ' ok lock' : '';
-    if (shown) return ' ok' + (glow ? ' ok-show' : '');
+    if (shown) return ' ok' + (glow && !it.lock[k] && !(S.fixKeep && S.fixKeep[k]) ? ' ok-show' : '');   // (3.316.0 a place already green stays green: it went plain and green again)
     if (ok) return ' ok' + (fresh && !it.lock[k] ? ' ok-in' : '');
     return gRight(it, k) ? ' ok' : ' bad' + (fresh ? ' shake' : '');
   }
@@ -13108,7 +13186,7 @@ function gameHtml(it, stage, fresh) {
   function mark(c) { return / bad/.test(c) ? '<span class="opt-mk" aria-hidden="true">' + li('wrong', 14) + '</span>' : ''; }
   if (g.t === 'num') return gNumHtml(it, stage, fresh, ask, ok, shown, glow);
   if (g.t === 'order') {
-    h = '<div class="gm gm-order' + (ask ? '' : ' over') + '">';
+    h = '<div class="gm gm-order' + over + '">';
     for (k = 0; k < g.n; k++) {
       x = it.at[k]; cls = 'gm-card' + look(k);
       if (ask && it.lift === k) cls += ' sel' + (S.liftIn === k ? ' sel-in' : '');
@@ -13120,7 +13198,7 @@ function gameHtml(it, stage, fresh) {
     return h + '</div>';
   }
   nx = ask ? gNext(it) : -1;
-  h = '<div class="gm gm-spell' + (ask ? '' : ' over') + '"><div class="gm-ans"><div class="gm-slots" style="--n:' + g.n + '">';
+  h = '<div class="gm gm-spell' + over + '"><div class="gm-ans"><div class="gm-slots" style="--n:' + g.n + '">';
   for (k = 0; k < g.n; k++) {
     x = it.slots[k];
     if (x >= 0) used[x] = 1;
@@ -13150,8 +13228,9 @@ function gNumHtml(it, stage, fresh, ask, ok, shown, glow) {
     keys += '<button type="button" class="gm-key' + (c === '-' ? ' tall neg' : c === '.' ? ' tall' : '') + '" data-act="gk" data-k="' + c + '"' + (ask ? '' : ' aria-disabled="true"') +
       (c === '6' && g.key ? ' style="grid-row:2;grid-column:1"' : '') + (c === '-' ? ' aria-label="Minus"' : '') + '>' + (c === '-' ? '(−)' : c) + '</button>';
   });
-  return '<div class="gm gm-num' + (ask ? '' : ' over') + '"><div class="gm-field" role="status" aria-label="' + (val ? 'Your answer: ' + esc(val) : was ? 'Struck out: ' + esc(was) : 'Type the answer') + say + '">' +
-    (was ? '<s class="gm-was num">' + esc(String(was).replace('-', '−')) + '</s>' : '') + '<span class="' + box + '"><span class="gm-val num">' + esc(String(val || '').replace('-', '−')) + '</span>' +
+  return '<div class="gm gm-num' + (ask ? '' : fresh ? ' over over-in' : ' over') + '"><div class="gm-field" role="status" aria-label="' + (val ? 'Your answer: ' + esc(val) : was ? 'Struck out: ' + esc(was) : 'Type the answer') + say + '">' +
+    (was ? '<s class="gm-was num" data-tk="' + (ask || ok || (shown && !(it.retry && it.pick2 !== -1)) ? 'w' : 'n') + '">' + esc(String(was).replace('-', '−')) + '</s>' : '') +
+    '<span class="' + box + '" data-tk="b"><span class="gm-val num" data-tk="' + (shown ? 'a' : 'n') + '">' + esc(String(val || '').replace('-', '−')) + '</span>' +
     '</span></div><div class="gm-pad"><div class="gm-pad-top"><button type="button" class="gm-key del" data-act="gk" data-k="del"' +
     (ask ? '' : ' aria-disabled="true"') + ' aria-label="Delete">' + li('del', 26) + '</button></div><div class="gm-keys' + (g.key ? ' six' : '') + '">' + keys + '</div></div></div>';
 }
@@ -13191,14 +13270,17 @@ ACTIONS.gsd = function () {
 };
 /* num: the app's own keys (a phone's keyboard would cover half the question and move the page) */
 ACTIONS.gk = function (el) { sfx('key'); gKey(el.getAttribute('data-k')); };   // 3.263.3 each key its tock
-function gKey(c) {
-  var it = gIt(), v;
-  if (!it || it.g.t !== 'num') return;
-  v = it.typed;
+function gTyped(it, v, c) {                                        // what is typed once the key c is touched
   if (c === 'del') v = v.slice(0, -1);
   else if (c === '-' && it.g.key === '-') v = v.charAt(0) === '-' ? v.slice(1) : '-' + v;
   else if (c === '.' && it.g.key === '.') { if (v.indexOf('.') < 0) v = (v === '' || v === '-' ? v + '0' : v) + '.'; }
   else if (/^\d$/.test(c) && v.replace(/[^0-9]/g, '').length < 9) v = v.replace(/^(-?)0$/, '$1') + c;
+  return v;
+}
+function gKey(c) {
+  var it = gIt(), v;
+  if (!it || it.g.t !== 'num') return;
+  v = gTyped(it, it.typed, c);
   if (v === it.typed) return;
   if (gTypeInPlace(it, v)) return;
   gPaint(it, function () { it.typed = v; });
@@ -13588,9 +13670,25 @@ function startPaper(id, resume) {
   if (paperLeft() <= 0) submitPaper(true);       // its time ran out while it was away
 }
 /* the options as drawn: four drawings or four short answers sit 2 x 2, anything longer one under the other */
-function optsHeld(html, fresh) {                  /* 3.240.0 (the owner, 14 Dec 2026): once an option is chosen, the others step back, as a piece in hand does in Training */
-  var k = html.lastIndexOf('<div class="opts');
-  return html.slice(0, k) + '<div class="opts held-o' + (fresh ? ' held-in' : '') + html.slice(k + 16);
+function optsHeld(html, fresh) { return optsIs(html, 'held-o' + (fresh ? ' held-in' : '')); }   /* 3.240.0 (the owner, 14 Dec 2026): once an option is chosen, the others step back, as a piece in hand does in Training */
+function optsIs(html, cls) { var k = html.lastIndexOf('<div class="opts'); return html.slice(0, k) + '<div class="opts ' + cls + html.slice(k + 16); }
+/* 3.316.0 (the owner: every small glitch) a tap on an option changes the options that stand there, as a key changes its box (3.277.0): the page is
+   not drawn anew. So each goes from what it shows at that moment to its new look, by its own transitions: when the choice is changed, the
+   others stay at their 65 % and the old one lets go gently (drawn anew, all of them flashed to full and back). Check alone turns ready and rises */
+function optsPick(el, pos, rise) {
+  var box = el.parentNode, pg = box && box.closest && elScreens.contains(box) ? box.closest('.page.qz') : null, ck = pg && pg.querySelector('.q-dock .btn-check'), b, i, on, dot;
+  if (!ck || !/(^| )opts( |$)/.test(box.className)) return false;
+  b = box.querySelectorAll('.opt-btn');
+  for (i = 0; i < b.length; i++) {
+    if (b[i].getAttribute('aria-disabled') === 'true') continue;       // the one already found wrong
+    on = b[i].getAttribute('data-i') === String(pos);
+    b[i].classList.toggle('sel', on); b[i].classList.remove('sel-in'); b[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  box.classList.add('held-o'); box.classList.remove('held-in');
+  if (rise) { ck.disabled = false; ck.classList.remove('fall'); ck.classList.remove('rise'); void ck.offsetWidth; ck.classList.add('rise'); }
+  dot = pg.querySelector('.p-dots .pd.at');                            // a paper: its dot is an answered one now
+  if (dot && !dot.classList.contains('on')) { dot.classList.add('on'); dot.setAttribute('aria-label', dot.getAttribute('aria-label').replace('not answered', 'answered')); }
+  return true;
 }
 function optsClass(q) {
   if (q.o.every(function (o) { return /^\[\[[a-z0-9]+:[^\[\]]*\]\]$/.test(o); })) return 'opts grid';
@@ -13665,7 +13763,8 @@ function paperPick(el) {
   S.ckRise = typeof it.sel !== 'number';                             // the first choice: Next rises (as Check in a set)
   it.sel = pos; S.selIn = pos;
   savePaper(); sense('select');
-  repaint(); S.selIn = -1; S.ckRise = false;   // 3.56.0 as a set: the colours only, no swell
+  if (S.pEnd || !optsPick(el, pos, S.ckRise)) repaint();
+  S.selIn = -1; S.ckRise = false;   // 3.56.0 as a set: the colours only, no swell
 }
 function paperMove(i) {
   if (!S || !S.exam || S.done) return;
@@ -14771,7 +14870,7 @@ function finishSession() {
    Everything moves on the graphics chip (transform, opacity, one small canvas), it stops by itself, and a tap ends it.
    With "Reduce animations" (or a phone set to reduce motion) the same screen simply appears, still.
    3.10.0 in the course violet (chHue: the same for every chapter) and the gold of a reward, nothing else. */
-var celeEl = null, confettiRaf = 0;
+var celeEl = null;
 function celebrateMark() {
   var t = S && topicById(S.topic), c, free, lines;
   if (!t || !user) return;
@@ -14797,11 +14896,11 @@ function celebrate(o) {
   if (!still) confetti(celeEl.firstChild, o.hue);
 }
 function closeCelebration() {
-  if (confettiRaf) { window.cancelAnimationFrame(confettiRaf); confettiRaf = 0; }
-  var c = celeEl, still = sheetStill(), gone = function () { if (c.parentNode) c.parentNode.removeChild(c); };
+  var c = celeEl, gone = function () { if (c.parentNode) c.parentNode.removeChild(c); };
   celeEl = null;
   if (!c) return;
-  if (still) gone(); else { c.classList.add('off'); setTimeout(gone, 240); }   // 3.316.0 it fades out over the page (it went in one picture)
+  if (sheetStill()) gone();
+  else { c.style.opacity = window.getComputedStyle(c).opacity; c.classList.add('off'); setTimeout(gone, 240); }   // 3.316.0 it fades out over the page, from what it shows, its confetti still falling (it went in one picture)
 }
 ACTIONS['cele-close'] = function () { closeCelebration(); afterCele(); };
 /* ninety paper bits shot up from below the icon; each one turns (its width follows a cosine: that is the 3D flip),
@@ -14833,10 +14932,10 @@ function confetti(cv, hue) {
       ctx.setTransform(cr, sr, -sr * sc, cr * sc, p.x * dpr, p.y * dpr);       // turn, flip and place in one step (no save / restore per bit)
       ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * 0.66);
     }
-    if (alive && celeEl) confettiRaf = window.requestAnimationFrame(step);
-    else { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); confettiRaf = 0; }
+    if (alive && cv.isConnected) window.requestAnimationFrame(step);
+    else { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); }
   }
-  confettiRaf = window.requestAnimationFrame(step);
+  window.requestAnimationFrame(step);
 }
 /* (3.13.0 the count-up is sumCount(): the XP, once, after any celebration over the summary) */
 /* 3.35.0 / 3.36.0 / 3.37.0 ONE NAVIGATION MARK, TWO STATES, EVERYWHERE (the owner; DESIGN.md §12.18). The mark at the top left
@@ -15396,7 +15495,8 @@ ACTIONS.pick = function (el) {
   if (it.retry && it.order[pos] === it.pick) return;                 // the option already found wrong stays out
   S.ckRise = typeof it.sel !== 'number';                             // 3.32.0 the first choice: Check rises (later choices: it is up)
   it.sel = pos; S.selIn = pos;
-  repaint(); S.selIn = -1; S.ckRise = false;
+  if (!optsPick(el, pos, S.ckRise)) repaint();
+  S.selIn = -1; S.ckRise = false;
   showCheck();   // 3.56.0 no swell (Brilliant's, the owner): only its colours answer the touch, with the knock (from onClick)
 };
 function showCheck() {
@@ -15436,7 +15536,7 @@ ACTIONS.check = function () {
   checkNow();
 };
 function checkNow() {
-  var it, orig, ok, stage, r;
+  var it, orig, ok, stage, r, before, looks;
   if (!S || S.done) return;
   it = S.items[S.i];
   if (!it) return;
@@ -15466,7 +15566,8 @@ function checkNow() {
   }
   if (S.train) trPass(it);
   S.fresh = true;                                // the next drawing shows the answer arriving (once, not on later redraws)
-  repaint(); revealEnd(); qSettle();             // show the result first, then sound and vibration
+  if (it.g) { before = gRects(); looks = gLooks(); }
+  repaint(); revealEnd(); if (it.g) { gFly(before); gGoOn(looks, 60); } qSettle();   // show the result first, then sound and vibration (60: --q-ans)
   sense(ok ? 'correct' : 'wrong');
   if (ok) xpCount();
   if (it.g && !ok && stage === 'ask2') gFixSoon(it);   // 3.33.0 a second miss: then the answer settles into place
@@ -15474,7 +15575,7 @@ function checkNow() {
 }
 var SHOWN_AFTER_MISS = 500;
 ACTIONS.skip = function () {
-  var it, stage, before, ck;
+  var it, stage, before, ck, looks;
   if (!S || S.done || S.chkWait) return;   // 3.263.0 Check pressed: Skip is no longer there to press
   it = S.items[S.i];
   if (!it) return;
@@ -15485,9 +15586,9 @@ ACTIONS.skip = function () {
   else return;
   S.fresh = true;
   var steps = it.g && (it.g.t === 'fit' || it.g.t === 'vn') && !qMotionOff();   // 3.222.0 a figure: its pieces go in one at a time, after the panel
-  if (it.g && !steps) { before = gRects(); gSolve(it); }        // 3.33.0 a game skipped: its answer glides into place
+  if (it.g && !steps) { before = gRects(); looks = gLooks(); gSolve(it); }        // 3.33.0 a game skipped: its answer glides into place
   if (S.train) trPass(it);
-  repaint(); revealEnd(); gFly(before); qSettle();
+  repaint(); revealEnd(); gFly(before); gGoOn(looks); qSettle();
   if (steps) { if (it.g.t === 'vn') vnSteps(it); else fitSteps(it); } else if (!S.exam) sfx('shown');   // 3.262.0 (the owner) the answer shown by itself: its bells
 };
 /* 3.43.0 the XP counts up on its note (E5, --q-xp), six steps in about a sixth of a second. Seen, not heard: a screen reader
@@ -15514,24 +15615,35 @@ var qDockAt = -1e9;
 function qSettle() { qDockAt = window.performance.now(); }
 function qSettling(el) { return window.performance.now() - qDockAt < CONFIG.Q_LOCK_MS && !!el.closest && !!el.closest('.qz>.q-dock'); }
 /* 3.32.0 one more try after a first wrong answer: the sheet goes down, the wrong option stays out (faded, with its cross) */
+/* 3.316.0 (the owner: every small glitch) as the sheet goes, what it lies over turns, out of what it shows, to how it will be drawn once the
+   sheet is gone: the keys and the wrong cards come back, the strikes go, an option just found wrong is out. It was one picture, 200 ms late */
+function qBack() {
+  var looks = gLooks(), g = elScreens.querySelector('.qz .gm-num,.qz .gm-order,.qz .gm-spell');
+  if (g) {
+    g.classList.remove('over'); g.classList.remove('over-in');
+    [].forEach.call(g.querySelectorAll('.gm-card.bad,.gm-tile.try'), function (el) { var mk = el.querySelector('.opt-mk'); el.classList.remove('bad'); el.classList.remove('shake'); el.classList.remove('try'); if (mk) el.removeChild(mk); });
+  }
+  [].forEach.call(elScreens.querySelectorAll('.qz .opt-btn.wrong'), function (el) { el.classList.add('out'); el.classList.remove('wrong'); el.classList.remove('fade'); });
+  gGoOn(looks);
+}
 ACTIONS.retry = function (pos, key) {
   var it, sh, on, keys;
   if (!S || S.done || S.leaving) return;
   it = S.items[S.i];
   if (!it || qStage(it) !== 'miss') return;
   on = function () {
-    var before = it.g ? gRects() : null;
+    var before = it.g ? gRects() : null, looks = gLooks();
     S.leaving = false; it.retry = true; it.sel = undefined; it.why = false;
     if (it.g) gRetry(it);                             // 3.33.0 the right places stay, locked; the wrong letters go back to the tray
     if (typeof pos === 'number') { it.sel = pos; S.ckRise = true; }   // 3.79.0 the option tapped on the sheet is already chosen
-    repaint(); gFly(before); qSettle(); S.ckRise = false;
+    keys = S.keyQ || []; S.keyQ = null;   // 3.282.0 the keys touched on the sheet, typed in their order (their sound was heard at the touch); 3.316.0 before the page is drawn, so it is drawn once
+    if (it.g && it.g.t === 'num') { keys.forEach(function (c) { it.typed = gTyped(it, it.typed, c); }); if (gReady(it)) S.ckRise = true; }
+    repaint(); gFly(before); gGoOn(looks); qSettle(); S.ckRise = false;
     if (typeof pos === 'number') showCheck();
-    keys = S.keyQ || []; S.keyQ = null;   // 3.282.0 the keys touched on the sheet, typed in their order (their sound was heard at the touch)
-    for (var i = 0; i < keys.length; i++) gKey(keys[i]);
   };
   sh = $('fb');
   if (typeof key === 'string') S.keyQ = [key];
-  if (sh && !calmMotion()) { S.leaving = true; if (sh.previousSibling && sh.previousSibling.classList && sh.previousSibling.classList.contains('q-ghost')) sh.previousSibling.classList.add('back'); sh.classList.add('leave'); setTimeout(on, typeof key === 'string' ? 100 : 200); } else on();
+  if (sh && !calmMotion()) { S.leaving = true; qBack(); if (sh.previousSibling && sh.previousSibling.classList && sh.previousSibling.classList.contains('q-ghost')) sh.previousSibling.classList.add('back'); sh.classList.add('leave'); setTimeout(on, typeof key === 'string' ? 100 : 200); } else on();
 };
 ACTIONS.next = function () {
   var it;
@@ -16276,6 +16388,7 @@ function qTapAway(t) {
     pos = pos === null ? null : parseInt(pos, 10);
     if (pos !== null && !(typeof it.order[pos] === 'number' && it.order[pos] !== it.pick)) pos = null;   // the option found wrong stays out
     if (pos !== null) { act.classList.add('sel', 'sel-in'); sense('select'); }
+    if (pos !== null) act.parentNode.classList.add('held-o');           // 3.316.0 the others step back in the same tap (they did in one picture, as the page was drawn again)
     key = act && act.getAttribute('data-act') === 'gk' && it.g && it.g.t === 'num' ? act.getAttribute('data-k') : null;   // 3.282.0 (the owner's pick A) a key touched on the Try again sheet is not lost: it starts the new try and types
     if (key !== null) sfx('key');
     ACTIONS.retry(pos, key);
