@@ -279,7 +279,7 @@ sub,sup{font-size:.72em;line-height:0}
 .screen{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
 /* 3.298.0 ONE PAGE TO THE NEXT (the owner, 22 Dec 2026: nothing may shift, no wait, as smooth as iOS). Every page, a tab's too,
-   changes the same way. 3.317.0 (the owner, 25 Dec 2026, his pick of three, "as Brilliant's"): the new page, whole and in its
+   changes the same way. 3.318.0 (the owner, 25 Dec 2026, his pick of three, "as Brilliant's"): the new page, whole and in its
    place, comes in one piece over the one that goes, both on the soft spring (300 ms, 90 % of it in the first 200). So no
    part of a page comes by itself, and no frame is empty. Opacity only, on the compositor: nothing slides, nothing is drawn again (pageOut). The bottom bar
    fades when it comes or goes, and stays as it is between two tabs.
@@ -965,7 +965,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .rv2>*+*{margin-top:16px}
 .rv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:12px;gap:12px}
 .rv-card[hidden]{display:none}
-/* 3.317.0 a card in two layers: the button is its place, .rvc-f all that is seen. Under a finger the face goes 2 px down behind the line where its foot ends, so the foot gets thinner and nothing round it moves (the cards below were pushed 2 px and back) */
+/* 3.318.0 a card in two layers: the button is its place, .rvc-f all that is seen. Under a finger the face goes 2 px down behind the line where its foot ends, so the foot gets thinner and nothing round it moves (the cards below were pushed 2 px and back) */
 .rv-card{--rl:var(--line-2);display:flex;align-items:stretch;min-height:116px;padding:0;text-align:left;transition:clip-path 0s linear var(--t-quick)}
 .rv-card.ok{--rl:var(--good)}
 .rv-card.bad{--rl:var(--wrong)}
@@ -1280,14 +1280,14 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .bottom-nav{position:absolute;left:0;right:0;bottom:0;visibility:hidden;opacity:0;z-index:40;pointer-events:none;transition:opacity var(--t-soft) var(--ease-soft),visibility var(--t-soft) var(--ease-leave)}
 .bottom-nav.show{visibility:visible;opacity:1}   /* 3.298.0 it comes and goes with the page, evenly */
 .mk-bk~.bottom-nav{visibility:visible;opacity:1}.mk-bk~.bottom-nav,.mk-bk~.bottom-nav .nav-ic,.bottom-nav.mk-nt{transition:none}   /* 3.306.2 with a page out of its hexagon it lies under the veil as it is and goes and comes with the You tab: no fade of its own, which was painted in every picture */
-.mk-bk~.bottom-nav .nav-item,.mk-bk~.bottom-nav .nav-ic:before,.bottom-nav.mk-nt .nav-item,.bottom-nav.mk-nt .nav-ic:before,.bottom-nav.mo-still .nav-item,.bottom-nav.mo-still .nav-ic:before{transition:none}   /* 3.317.0 nor its tab's; and a bar that comes has its tab marked already (.mo-still) */
+.mk-bk~.bottom-nav .nav-item,.mk-bk~.bottom-nav .nav-ic:before,.bottom-nav.mk-nt .nav-item,.bottom-nav.mk-nt .nav-ic:before,.bottom-nav.mo-still .nav-item,.bottom-nav.mo-still .nav-ic:before{transition:none}   /* 3.318.0 nor its tab's; and a bar that comes has its tab marked already (.mo-still) */
 .calm .bottom-nav{transition:none}
 @media (prefers-reduced-motion:reduce){.bottom-nav{transition:none}}
 /* 3.9.1 the bar sits on the bottom edge, full width. No hard line on top: what scrolls under it fades into the bar over 28px —
    soft, yet the bar still reads as its own strip. A fade, not a blur: a blur behind the bar would make cheap phones stutter while scrolling. */
 .bottom-nav:before{content:'';position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(var(--nav-0),var(--nav));pointer-events:none}
 .nav-pill{display:flex;align-items:stretch;width:100%;padding:12px 0 16px;padding-bottom:calc(16px + env(safe-area-inset-bottom));background:var(--nav);pointer-events:auto}
-.nav-item{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:2px 0 0;text-align:center;color:var(--ink3);border-radius:var(--r-btn);transition:color var(--t-quick) var(--ease-quick)}   /* 3.317.0 (the owner, as Brilliant's) a tab tapped: its colours change and the pill opens from its middle; no ring, no flash */
+.nav-item{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:2px 0 0;text-align:center;color:var(--ink3);border-radius:var(--r-btn);transition:color var(--t-quick) var(--ease-quick)}   /* 3.318.0 (the owner, as Brilliant's) a tab tapped: its colours change and the pill opens from its middle; no ring, no flash */
 .nav-ic{position:relative;display:flex;align-items:center;justify-content:center;width:70px;height:40px;border-radius:var(--r-pill)}
 .nav-ic:before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;border-radius:var(--r-pill);background:var(--navsel);opacity:0;transform:scaleX(.6);transition:opacity var(--t-quick) var(--ease-quick),transform var(--t-quick) var(--ease-quick)}
 .nav-item svg{position:relative;display:block;width:35px;height:35px}
@@ -1443,7 +1443,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .lvl-medal.on{transform:scale(1.2)}
 .calm .lvl-track>i,.calm .lvl-medal{transition:none}
 .subj-row{margin:0 -24px}
-.subj-sc{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}   /* 3.317.0 the bar stands; the tiles' row (.subj-tr) slides in it, under the line that stands still */
+.subj-sc{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}   /* 3.318.0 the bar stands; the tiles' row (.subj-tr) slides in it, under the line that stands still */
 .subj-sc::-webkit-scrollbar{display:none}
 .subj-sc:after{content:'';flex:none;width:calc(100% - 152px)}   /* room behind the last tile, so that it too can come to the first place */
 .subj-tr{flex:none;display:flex;padding:4px 24px 28px}
@@ -1863,7 +1863,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .q-dock .q-ghost .btn.btn.btn,.btn.btn.btn.btn[disabled]{background-image:none;text-shadow:none}   /* 3.283.1 (the owner, 18 Dec 2026) the light from above only on a button that can be pressed: a grey (silent) Check, waiting or stepped back, is flat; 3.284.1 (the owner) its word has no shadow either
 .qz .btn-check[disabled],.btn.btn.btn[disabled],.btn.btn.btn[aria-disabled="true"],.au-go.au-go:not(.on){text-shadow:none;background-image:none}
 /* 3.174.0 (the owner, 9 Dec 2026, Brilliant's panels beside ours, measured): depth by shades of one colour. In the dark the page stays #141414 while the panels, the subjects' bar and the bottom bar stand a step lighter (#1C1C1C) with #333 edges; a done or chosen panel, the chosen subject and the head's glow share the colour's deepest shade (#2A1A02); in the light a clear tint (#FEF6EB); Skip keeps its plain white (no light from above) */
-.subj-row.subj-row{background:var(--nav)}.subj .subj-ico{background:var(--pn);border-color:var(--pn-line)}   /* 3.317.0 what is chosen lies over the plain tile (.subj-ico:before) and only fades */
+.subj-row.subj-row{background:var(--nav)}.subj .subj-ico{background:var(--pn);border-color:var(--pn-line)}   /* 3.318.0 what is chosen lies over the plain tile (.subj-ico:before) and only fades */
 /* 3.175.0 (the owner, 9 Dec 2026): a passed chapter's mark is its tick alone, no disc, its centre where the disc's was, larger, in the panel's own border colour. And the orange is Brilliant's brick orange, measured (#FF8D23 lines and buttons, #FFAA5C words on dark, #A3520A words on light and the lip, #CC6A0C, #663300 and #FFCB9C the drawings' sides and lights, #2A1502 / #FEF4EA a chosen panel's ground); the logo's flame keeps its own */
 [data-theme="light"] .pi-kick{color:var(--primary-ink)}
 .path .ch-badge.done .seal circle{fill:none}.path .ch-panel .ch-badge.done .seal path{stroke:var(--primary)}.path .ch-panel .ch-badge.done,.path .ch-panel .ch-badge.done .seal{width:32px;height:32px}.path .ch-panel .ch-badge.done{right:0;top:0}
@@ -2102,7 +2102,7 @@ a.link{text-decoration:none}
 .subj-row{position:sticky;top:0;z-index:5;margin-top:-24px;background:var(--bg);box-shadow:var(--bar-shade)}   /* 3.115.0 (the owner, Brilliant's courses bar) pinned on top, a hairline under it. 3.116.0 (the owner) Brilliant's sizes, measured: tiles 92x60, 12 apart, corners 12, icon 30, names 16 px 12 under the tile; a soft edge under the hairline */
 .screen[data-screen="topics"]{background:linear-gradient(var(--done-bg) 196px,var(--bg) 266px) no-repeat,var(--bg)}   /* 3.126.0 (the owner, Brilliant measured) the glow full under the bar for about 55 px, gone about 100 px down, so it never spreads over the panels; 3.116.0 (the owner) the subject's colour glows under the bar and fades down; it stays put while the panels scroll over it */
 .screen[data-screen="topics"] .bg-topics{background:transparent}
-.subj-ind{position:absolute;left:33px;bottom:0;width:74px;height:3px;border-radius:var(--r-pill) var(--r-pill) 0 0;background:var(--primary);pointer-events:none}   /* the line under the subject you are in. 3.317.0 it never moves: the tile comes to it */
+.subj-ind{position:absolute;left:33px;bottom:0;width:74px;height:3px;border-radius:var(--r-pill) var(--r-pill) 0 0;background:var(--primary);pointer-events:none}   /* the line under the subject you are in. 3.318.0 it never moves: the tile comes to it */
 .subj:after{content:'';position:absolute;left:9px;bottom:-28px;width:74px;height:3px;border-radius:var(--r-pill) var(--r-pill) 0 0;background:var(--primary);opacity:0}   /* the row pushed by hand: the line goes with its tile */
 .subj-row.free .subj-ind{visibility:hidden}.subj-row.free .subj.on:after{opacity:1}
 .subj-row.mo-still .subj-ico:before{transition:none}
@@ -2164,7 +2164,7 @@ a.link{text-decoration:none}
 .path:before{width:3px;margin-left:-1.5px}   /* 3.86.0 (the owner, Brilliant's measured) the path's line a little bolder, 3 px; the same colour */
 .path .k-done .chp-ic,.path .k-done .ch-en{opacity:1}.path .k-done .ch-name{color:var(--ink)}   /* nothing passed is faded: its words stay slim (450), its picture whole */
 .path .k-locked .chp-ic .chi,.path .k-soon .chp-ic .chi{filter:grayscale(1)}   /* 3.106.0 a locked chapter's picture in black and white */
-/* 3.317.0 (the owner, 25 Dec 2026, "as Brilliant's") A PANEL IN TWO LAYERS, in every course: the button is the lip and lies still (:before), its face (.chp-f) lies 4 px higher on
+/* 3.318.0 (the owner, 25 Dec 2026, "as Brilliant's") A PANEL IN TWO LAYERS, in every course: the button is the lip and lies still (:before), its face (.chp-f) lies 4 px higher on
    it and goes down over it under a finger, on the quick spring, a locked one too. Nothing else answers: no light, no ring, no colour, and nothing below it moves.
    The look at rest is as it was: 112 px tall and 20 px apart (3.147.0), a 2 px line all round, a 6 px lip, 16 px corners (3.128.0); a chapter on the go is a plain panel
    (3.106.0); a passed one has its line and lip in --primary and a barely warmed ground (3.106.0, 3.107.0); a locked one is built as the others */
@@ -2177,7 +2177,7 @@ a.link{text-decoration:none}
 /* 3.113.0 (the owner, his drawing) a locked chapter: its own picture gives way to a lock as big as a picture (56 px), the keyhole and the
    ring's inside cut through to the panel; in the panel's line colour, almost lost in it. Two orange stripes run across it every second. */
 .lk-big{display:block;width:56px;height:56px;pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M8.5 11.5V8.5a5.5 5.5 0 0 1 11 0v3' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3Cpath fill-rule='evenodd' d='M6 11h16a1.5 1.5 0 0 1 1.5 1.5V22a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4v-9.5A1.5 1.5 0 0 1 6 11zM14 16.2a2 2 0 0 1 1 3.73V22.5h-2v-2.57A2 2 0 0 1 14 16.2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M8.5 11.5V8.5a5.5 5.5 0 0 1 11 0v3' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3Cpath fill-rule='evenodd' d='M6 11h16a1.5 1.5 0 0 1 1.5 1.5V22a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4v-9.5A1.5 1.5 0 0 1 6 11zM14 16.2a2 2 0 0 1 1 3.73V22.5h-2v-2.57A2 2 0 0 1 14 16.2z'/%3E%3C/svg%3E") center/contain no-repeat;position:relative;overflow:hidden;background:var(--pn-line)}
-/* 3.317.0 the same light, but moved by the phone's graphics alone (a background that moves is painted again in every picture, on every lock of the page: a third of the app's time on a slow phone), and only on the locks in view (lkRun), all in step */
+/* 3.318.0 the same light, but moved by the phone's graphics alone (a background that moves is painted again in every picture, on every lock of the page: a third of the app's time on a slow phone), and only on the locks in view (lkRun), all in step */
 .lk-big:before{content:'';position:absolute;top:0;bottom:0;left:0;width:300%;background:linear-gradient(110deg,var(--pn-line) 0 38%,var(--primary) 42%,var(--pn-line) 46%,var(--pn-line) 50%,var(--primary) 53%,var(--pn-line) 57%);transform:translate3d(-66.66667%,0,0)}
 .lk-big.run:before,.lk-all .lk-big:before{animation:lk-mv 1s linear infinite}
 @keyframes lk-mv{from{transform:translate3d(-66.66667%,0,0)}to{transform:none}}
@@ -6433,7 +6433,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.317.0',
+  VERSION: '3.318.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -7743,7 +7743,7 @@ function playSnd(b) {
    320/22/0.8 overshoots 5 % and needs 300 ms, so at 250 ms it would jump); sheet: critically damped, no bounce, 280 ms. Each is
    drawn once as a CSS linear() curve, so the compositor plays it and no script runs per frame. */
 var MOTION = { pop: { k: 400, c: 28, m: 0.8, ms: 250 }, sheet: { k: 400, c: 35.78, m: 0.8, ms: 280 },
-  /* 3.317.0 what the finger touches answers on quick, what comes because of it (a page) on soft; run is quick over a long way: a longer end, so that it comes to rest and does not stop */
+  /* 3.318.0 what the finger touches answers on quick, what comes because of it (a page) on soft; run is quick over a long way: a longer end, so that it comes to rest and does not stop */
   quick: { k: 1500, c: 77.46, m: 1, ms: 200, n: 40 }, soft: { k: 400, c: 40, m: 1, ms: 300, n: 40 }, run: { k: 1500, c: 77.46, m: 1, ms: 280, n: 56 } };
 var EASE = { pop: 'cubic-bezier(.34,1.3,.64,1)', sheet: 'cubic-bezier(.05,.7,.1,1)', quick: 'cubic-bezier(.33,.6,.2,1)', soft: 'cubic-bezier(.33,.6,.2,1)', run: 'cubic-bezier(.25,.6,.15,1)' };
 /* 3.291.5 (the owner: the Report sheet "jerked" at the top) the spring is not quite at rest when its time is up (the sheet's is at
@@ -8960,7 +8960,7 @@ function idle() {
 function paintNav(screen) {
   var was = elNav.classList.contains('show');
   elNav.classList.toggle('show', !!TABS[screen]); elNav.classList.remove('mk-nt');
-  if (!TABS[screen]) return;                        // 3.317.0 the bar goes and comes as one piece: its tab stays marked while it goes (3.306.2 did so under a page out of its hexagon),
+  if (!TABS[screen]) return;                        // 3.318.0 the bar goes and comes as one piece: its tab stays marked while it goes (3.306.2 did so under a page out of its hexagon),
   if (!was) { elNav.classList.add('mo-still'); setTimeout(function () { elNav.classList.remove('mo-still'); }, 60); }   // and is marked already when it comes
   qsa('#nav .nav-item').forEach(function (b) {
     var on = b.getAttribute('data-tab') === screen;
@@ -10117,7 +10117,7 @@ AFTER.topics = function (sc) {
    scroll under it. Each subject's part starts at its header (data-sec); the part whose header has reached the row is the one you
    are in: its tile lights up, the row slides it to the first place and the orange line stands still under it.
    A tap on a subject goes to its part. Only the subjects that have chapters have a part; the others keep their clock.
-   3.317.0 (the owner, 25 Dec 2026, "as Brilliant's") both the row and the page are put in their new place at once and are only seen
+   3.318.0 (the owner, 25 Dec 2026, "as Brilliant's") both the row and the page are put in their new place at once and are only seen
    to come there (moMv): their picture moves, on the phone's graphics alone, and nothing is laid out or painted on the way. */
 function moMv(el, sp, x, y) {                                       // seen x, y beside its place at first, then in it
   el.moA = el.animate([{ transform: 'translate3d(' + x + 'px,' + y + 'px,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: MOTION[sp].ms, easing: EASE[sp], fill: 'both' });
@@ -16234,7 +16234,7 @@ function run(name, el, ev) {
     toast('Something went wrong. Please try again.');
   }
 }
-/* 3.317.0 when the finger came down: a panel that rests under it is down already, and its tap then waits for nothing */
+/* 3.318.0 when the finger came down: a panel that rests under it is down already, and its tap then waits for nothing */
 var panT0 = 0, panUp = 0;
 function panDown(ev) { if (ev.type === 'touchstart' || Date.now() - panUp > 700) panT0 = Date.now(); }   // (a touch makes a mouse's press too, after it has lifted: that one is no new press)
 document.addEventListener('touchstart', panDown, { passive: true });
@@ -16297,7 +16297,7 @@ function onClick(ev) {
     if (!modalOpen) setTimeout(function () { el.classList.remove('press'); }, 230);   // nothing rose over it: the grey goes
     return;
   }
-  if (el.classList && el.classList.contains('ch-panel') && !calmMotion()) {   // 3.317.0 it goes down, then its work starts; a locked one goes down and comes back
+  if (el.classList && el.classList.contains('ch-panel') && !calmMotion()) {   // 3.318.0 it goes down, then its work starts; a locked one goes down and comes back
     var dn = Math.max(0, 210 - Math.max(100, Date.now() - panT0));   // (110 ms are enough to see it go down; the phone shows a press 100 ms after the finger came, so what it has rested longer is taken off)
     el.classList.add('press');
     if (/(^| )k-(locked|soon)( |$)/.test(el.className)) { run(el.getAttribute('data-act'), el, ev); setTimeout(function () { el.classList.remove('press'); }, dn); return; }
