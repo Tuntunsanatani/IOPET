@@ -4,4 +4,4 @@ Look 1: solid. Look 2: outline. (Round 1, in colour and in pixels, was turned do
 Since 3.305.2 they stand at 22 px (20 in Sign out), the owner's word; Settings' own mark is the hexagon in `MI.gear`, not the cog drawn here.
 - `icons.js`: every drawing (64 box, plain ES5), both looks, light and dark
 - `node page.js out.html`: the page that compares them; `node sheet.js out.png`: a contact sheet
-- `marks.js`: the two marks of straight edges (3.311.0, the owner's own drawings): the Course (= Topics) and the pencil. The app's numbers come from it and `check.js` compares them. The `book` and `pencil` of `icons.js` are no longer in the menu.
+- `marks.js`: the marks of straight edges (3.311.0 on, the owner's own drawings): the Course (= Topics), the pencil, the flag, the bar's Home; and the replay's arrow. The app's numbers come from it and `check.js` compares them. The `book` and `pencil` of `icons.js` are no longer in the menu.
