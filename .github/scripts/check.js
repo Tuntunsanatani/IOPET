@@ -40,6 +40,7 @@ try {
 // 2c. PRACTICE AS A GAME (3.33.0, DESIGN.md §12.16): a question becomes a game by itself, so every one of them is played here once,
 //   right: the order the cards end in, the word the letters make, the number typed must each BE the question's right option
 //   (and no first order may be the answer already). A question written later that would make a wrong game fails here.
+const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank brings (figures, figures and a point, a word of n places from so many letters), for the browser below
 (function games() {
   const vm = require('vm'), a = html.indexOf('var TOPICS = ['), b = html.indexOf('var BANK = {'), c = html.indexOf('\n};', b),
     g0 = html.indexOf('var GAME_NUM_CH'), g1 = html.indexOf('/* the tiles that changed place glide');
@@ -52,6 +53,7 @@ try {
     const g = box.gameOf(q, t), it = { q: q };
     if (!g) return;
     n[g.t]++; box.gStart(it, t);
+    if (g.t !== 'order') { const kind = g.t === 'num' ? 'figures' + (g.key ? ' and ' + g.key : '') : 'a word of ' + g.n + ' from ' + it.bank.length + ' letters'; KEYPADS[kind] = KEYPADS[kind] || { id: q.id, topic: t.id, it: JSON.stringify(Object.assign({}, it, { q: undefined })) }; }
     if (g.t === 'order' && it.at.join() === g.ans.join()) wrong.push(q.id + ' starts in its right order');
     if (g.t === 'num') it.typed = g.ans; else if (g.t === 'order') { it.at = g.ans.slice(); it.moved = true; } else box.gSolve(it);
     const r = box.gAnswer(it);
@@ -203,7 +205,7 @@ try {
         if (!html.includes('.qz .opt-btn.ok-in .opt-mk path{stroke-dasharray:23;animation:q-tick var(--t-tick) linear calc(var(--q-mark) + var(--t-fade)) both}@keyframes q-tick{from{stroke-dashoffset:23}to{stroke-dashoffset:0}}')) e.push('the chosen right option\'s tick writes itself once its disc is in (3.260.0, the owner)');
         if (/SND_DATA = \{ ok:/.test(html) || !html.includes("else if (kind === 'shown') {") || !html.includes("tone(262, 0.16, 0.65, 0.08, 'sine', 0.06); tone(131, 0.16, 0.6, 0.09, 'sine', 0.06);") || !html.includes('  ok: 10,')) e.push('the right sound is B2 with one light touch, an answer shown by itself rings A; the old dham-dham stays gone (3.262.0, the owner)');
         if (!html.includes('var CHECK_OK_WAIT = 0;') || !html.includes('var TR_SHOW_WAIT = 700;') || !html.includes('var GAME_FIX_MS = 980;')) e.push('a right Check rests no longer than a wrong one (3.282.1, the owner), and the answer shows 700 ms after a second miss (3.260.0, the owner)');
-        if (!html.includes("else if (kind === 'key') {") || !html.includes("ACTIONS.gk = function (el) { sfx('key');") || !html.includes('.gm-ans .gm-slot>.gm-tile.try{box-shadow:inset 0 0 0 2px var(--gold-fill)}')) e.push('a keypad key and letter: its tock, and a word\'s places speak as a number\'s box (3.263.3, the owner)');
+        if (!html.includes("else if (kind === 'key') playKey();") || !html.includes("ACTIONS.gk = function (el) { sfx('key');") || !html.includes('.gm-ans .gm-slot>.gm-tile.try{box-shadow:inset 0 0 0 2px var(--gold-fill)}')) e.push('a keypad key and letter: its tock, and a word\'s places speak as a number\'s box (3.263.3, the owner)');
         if (!html.includes('.qz .q-dock .q-ghost .q-skip,.qz .q-dock.off .q-skip,.qz .q-dock.off .btn-check{background:var(--off);color:var(--ink-off)') || !html.includes('function qDockOff()') || !html.includes('if (!S || S.done || S.chkWait) return;   // 3.263.0')) e.push('Check pressed: Skip steps back with it, grey and out of reach (3.263.0, the owner)');
         if (!html.includes("if (t.closest('.gm-fit .gf-pc')) return;") || !html.includes('function tswMove(ev) {')) e.push('a swipe turns a Training level, as a set\'s question (3.260.0, the owner)');
         if (!/@keyframes q-mk-in\{from\{background-color:transparent\}\}/.test(html)) e.push('@keyframes q-mk-in must be from{background-color:transparent}: the tick at once, the disc fading in, nothing growing');
@@ -301,17 +303,25 @@ try {
         if (/pop\(elScreens\.querySelector\('\[data-act=pick\]/.test(js)) e.push('a pick must not swell (pop) the option');
         return e;
       } },
-    { what: 'a question\'s keys, typed answer, short options and letter tiles as big as Brilliant\'s', since: '3.53.0', status: 'FINAL, the owner, 26 Nov 2026; options 60 px, 16 px (3.158.0), the owner, 7 Dec 2026; the keypad (3.263.0), the owner, 15 Dec 2026',
+    { what: 'a question\'s keys, typed answer, short options and letter tiles as big as Brilliant\'s', since: '3.53.0', status: 'FINAL, the owner, 26 Nov 2026; options 60 px, 16 px (3.158.0), the owner, 7 Dec 2026; the keypad (3.263.0), the owner, 15 Dec 2026; one keypad in every question, a key up as its finger lifts (3.317.0), the owner, 25 Dec 2026',
       test: () => {
         const e = [], inc = (sel, decl) => { if (!rule(sel).includes(decl)) e.push(sel + ' must hold ' + decl); };
-        inc('.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile', 'height:34px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:02px0var(--kp-lip);font-size:var(--fs-in);font-weight:600');   // 3.263.0 (the owner, 15 Dec 2026): Brilliant's keypad
+        /* 3.317.0 (the owner, 25 Dec 2026): the same keypad in every question, and a key that comes up as its finger lifts. How it looks and moves is measured in the browser ("the keypad under a finger") */
+        inc('.gm-pad .gm-keys', 'grid-template-columns:repeat(5,minmax(0,1fr));align-content:start;min-height:76px;margin-top:0');
+        inc('.gm-pad .gm-key', 'position:relative;width:auto;height:34px;border-radius:var(--r-key);background:none;box-shadow:none;font-size:var(--fs-in);font-weight:600');   // 3.263.0 (the owner, 15 Dec 2026): Brilliant's keypad
+        inc('.gm-pad .gm-key::before', 'top:2px;right:0;bottom:-2px;left:0;border-radius:inherit;background:var(--kp-lip);will-change:transform');
+        inc('.gm-pad .kf', 'background:var(--kp-key);will-change:transform;transition:transformvar(--t-key)var(--ease-swift)'); inc('.gm-pad .prs .kf', 'transform:translateY(2px);transition:none'); inc('.gm-pad .gm-pad-top .gm-key', 'width:42px;height:32px');
+        if (!root.includes('--r-key:4px;--t-key:40ms;')) e.push('a key\'s corners are 4 px and it comes up in 40 ms (3.317.0, the owner)');
+        for (const r of rules) if (/\.(gm-key|gm-pad|gm-bank|kf)\b[^,]*:active/.test(r.sel)) e.push(r.sel + ': a key is down by .prs alone; a phone keeps :active on for about 150 ms after the finger has gone, and the keys hung (3.317.0)');
+        const many = re => (scripts.join('\n').match(re) || []).length;
+        if (many(/class="gm-key(?!s)/g) !== 1 || many(/class="gm-pad(?!-)/g) !== 1 || /\.gm-bank|ACTIONS\.(gt|gsd)\b/.test(html)) e.push('every keypad is made by gPadHtml and every key by gKeyHtml, and every key goes to ACTIONS.gk: figures, letters and Delete alike (3.317.0, the owner)');
         inc('.gm-pad', 'padding:12px;border-radius:var(--r-sm);background:var(--kp-pad)');
         inc('.gm .gm-field', 'min-height:68px'); inc('.gm-box', 'height:38px'); inc('.gm-box', 'box-shadow:inset0002pxvar(--kp-blue)'); inc('.gm-box.ok', 'box-shadow:inset0002pxvar(--right)'); inc('.gm-box.try', 'box-shadow:inset0002pxvar(--gold-fill)');
         if (html.includes('<i class="gm-caret"')) e.push('the typed answer has no caret, only its box (3.264.5, the owner)'); inc('.gm-box', 'border-radius:var(--r-box)'); inc('.gm .gm-field', 'border-radius:var(--r-ans)');
         inc('.gm-ans .gm-slot', 'height:38px');
         inc('.opts.grid.short .opt-btn', 'font-size:var(--fs-lg)');
         if (!/--kp-pad:#262626/.test(root) || !/--kp-pad:#EDEDED/.test(light)) e.push('the keypad panel keeps its two greys (3.264.14, the owner: black and white)');
-        if (/'<button type="button" class="gm-key[^']*' \+ \(c === 'del'/.test(html) || /data-k="L"|data-k="R"/.test(html)) e.push('Delete stays alone on the keypad\'s top row, with no arrows (3.263.0)');
+        if (/data-k="L"|data-k="R"/.test(html) || !html.includes("'<div class=\"gm-pad\"><div class=\"gm-pad-top\">' + top + gKeyHtml('del',")) e.push('Delete stays on the keypad\'s top row, with no arrows (3.263.0); only . or − stands beside it, where a question needs one (3.317.0)');
         inc('.qz .opts.grid.short .opt-btn', 'min-height:60px;font-size:var(--fs-in)');   // 3.158.0 (the owner, Brilliant measured again): an option 60 px, its words 16 px
         return e;
       } },
@@ -642,7 +652,7 @@ try {
         for (const line of ['--t-press-dn:90ms;', '.btn:not([disabled]):active,.btn.prs{transition-duration:var(--t-press-dn)}', 'var PRESS_DN = 90, PRESS_WAIT = 0, pressEl = null, pressT0 = 0;',
                             "ev.target.closest('.btn') : null;", "elPhone.addEventListener('pointerdown', pressDown, true);", "elPhone.addEventListener('click', pressClick, true);",
                             'w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;', 'var pressPass = null, padT = 0, sinkOn = false, CHECK_SINK = 100;', "if (b.classList.contains('btn-check')) { checkSink(b, 0); return; }",
-                            '.btn-check.sink:after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;', "key = act && act.getAttribute('data-act') === 'gk' && it.g && it.g.t === 'num' ? act.getAttribute('data-k') : null;", 'ACTIONS.retry = function (pos, key) {', 'function checkSink(b, w) {', '.sinking>.btn:not(.sink){opacity:.35;pointer-events:none;',
+                            '.btn-check.sink:after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;', "key = act && act.getAttribute('data-act') === 'gk' ? act.getAttribute('data-k') : null;", 'ACTIONS.retry = function (pos, key) {', 'function checkSink(b, w) {', '.sinking>.btn:not(.sink){opacity:.35;pointer-events:none;',
                             '.btn-primary:active,.btn-primary.prs{transform:translateY(4px);box-shadow:0 0 0 var(--purple-dark)}',
                             '.qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{transform:none;box-shadow:0 4px 0 var(--neutral-lip)}', '@keyframes ck-sink{from{transform:none;box-shadow:0 4px 0 var(--neutral-lip)}}', '.qz .q-dock .q-ghost .btn.btn.btn,.btn.btn.btn.btn[disabled]{background-image:none;text-shadow:none}', "if (pressEl && !pressEl.classList.contains('btn-check')) pressEl.classList.add('prs');",
                             '.qr-go.ok:active,.qr-go.ok.prs{transform:translateY(4px);box-shadow:0 0 0 var(--good-lip)}',
@@ -651,18 +661,28 @@ try {
         if (html.includes('PRESS_MIN') || /translateY\(3px\);box-shadow:0 1px 0/.test(html)) e.push('a light tap must press, and a press must go its whole edge');
         return e;
       } }
-    ,{ what: 'The XP coin\'s and the keypad\'s sounds, and Continue that moves one step (row 32)', since: '3.264.12-3.264.19, key 3.278.0', status: 'FINAL, the owner, 16 Dec 2026; the key the owner\'s pick A (Tactile), 17 Dec 2026',
+    ,{ what: 'The XP coin\'s and the keypad\'s sounds, and Continue that moves one step (row 32)', since: '3.264.12-3.264.19, key 3.278.0, soft 3.317.0', status: 'FINAL, the owner, 16 Dec 2026; the key the owner\'s pick A (Tactile), 17 Dec 2026, made soft at the owner\'s request, 25 Dec 2026',
       test: () => { const e = [];
         for (const line of ["tone(988, 0, 0.11, 0.06, 'sine', 0.002); tone(1976, 0, 0.06, 0.012, 'sine', 0.002); tone(494, 0, 0.1, 0.03, 'sine', 0.003);",
                             "tone(1319, 0.075, 0.5, 0.065, 'sine', 0.002); tone(2638, 0.075, 0.22, 0.012, 'sine', 0.002); tone(3957, 0.075, 0.1, 0.004, 'sine', 0.002);",
                             "tone(659, 0.075, 0.42, 0.04, 'sine', 0.004); tone(330, 0.075, 0.34, 0.035, 'sine', 0.006);",
-                            "keyBurst('highpass', 2200 * kp, 0, 0.006, 0.35 * kv);", "keyBurst('lowpass', 900 * kp, 0.002, 0.03, 0.55 * kv);", 'thock(240 * kp, 130 * kp, 0.002, 0.05, 0.45 * kv);', 'q.Q.value = 0.5;',
+                            'var KEY_F = [225, 365, 540, 790, 1150, 1700], KEY_A = [0.88, 0.8, 0.72, 0.53, 0.34, 0.2], KEY_T = [0.013, 0.0105, 0.008, 0.0058, 0.004, 0.0026],', 'KEY_MS = 60, KEY_TOP = 0.66, KEY_N = 5,', 's.connect(g); g.connect(actx.destination); s.start(0);', "else if (kind === 'key') playKey();",
                             'Q_LOCK_MS: 100,', "lock(Math.max(e.s === 'practice' ? CONFIG.Q_LOCK_MS : CONFIG.NAV_LOCK_MS, offMs));"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         const coin = (html.match(/kind === 'coin'\) \{[\s\S]*?\n    \}/) || [''])[0];
         if (!coin || /hiss\(|5340/.test(coin)) e.push('the XP coin has no noise and no metal ring (3.264.19, the owner)');
-        const key = (html.match(/kind === 'key'\) \{[\s\S]*?\n    \}/) || [''])[0];
-        if (!key || /hiss\(|tone\(/.test(key)) e.push('a keypad key is the owner\'s Tactile: a gentle click and clack, no ringing hiss and no beep (3.278.0, the owner)');
+        /* 3.317.0 (the owner, 25 Dec 2026: "it was not this harsh; smooth, the ears free") the key's five sounds are drawn here by the app's own code and listened to: never at full
+           scale (3.278.0's was cut there at every press, which rasps), not even two at once; the sharp part, over 2 and over 5 kHz, far under the rest (3.278.0: -18 and -22 dB); over in
+           30 ms or so; in and out without a snap; and no two the same */
+        const a = html.indexOf('var KEY_F = ['), z = html.indexOf('function keyWarm()'), box = { Math, actx: { sampleRate: 48000, createBuffer: (c, n) => { const d = new Float32Array(n); return { d, getChannelData: () => d }; } } }, heard = [];
+        if (a < 0 || z < a) return e.concat('the key\'s sound was not found');
+        try { require('vm').runInNewContext(html.slice(a, z) + '\nthis.draw = keyDraw; this.n = KEY_N;', box); for (let i = 0; i < box.n; i++) heard.push(Array.from(box.draw(i).d)); } catch (x) { return e.concat('the key\'s sound cannot be drawn: ' + x.message); }
+        heard.forEach((d, i) => { const N = 4096, P = []; for (let k = 1; k < N / 2; k += 3) { const w = 2 * Math.PI * k / N, c = 2 * Math.cos(w); let u = 0, v = 0; for (const x of d) { const t = x + c * u - v; v = u; u = t; } P.push([k * 48000 / N, u * u + v * v - c * u * v]); }   // (its spectrum, a line every 35 Hz)
+          const over = f => 10 * Math.log10(P.reduce((t, x) => t + (x[0] >= f ? x[1] : 0), 0) / P.reduce((t, x) => t + x[1], 0)), top = Math.max(...d.map(Math.abs)); let last = 0; for (let t = 0; t + 96 < d.length; t += 24) if (Math.sqrt(d.slice(t, t + 96).reduce((q, x) => q + x * x, 0) / 96) > top * .07) last = t / 48;
+          const say = 'key sound ' + (i + 1) + ': peak ' + top.toFixed(3) + ', over 2 kHz ' + over(2000).toFixed(1) + ' dB, over 5 kHz ' + over(5000).toFixed(1) + ' dB, ' + last.toFixed(0) + ' ms';
+          if (!(top <= .661 && over(2000) < -30 && over(5000) < -40 && last > 15 && last < 35 && Math.abs(d[0]) < .001 && Math.abs(d[d.length - 1]) < .001)) e.push(say + '; it must stay soft (peak .66, under -30 and -40 dB, about 30 ms, no snap)'); });
+        if (heard.length !== 5 || new Set(heard.map(d => d.join())).size !== 5) e.push('the key has five sounds, a little apart');
+        if (/keyBurst|thock\(|hiss\(/.test(scripts.join('\n'))) e.push('the harsh key of 3.278.0 stays gone (keyBurst, thock, hiss)');
         return e;
       } }
     ,{ what: 'A Venn of three in red, green and blue on a space-grey card, matte, the lit parts with one short shadow together (row 33)', since: '3.266.0, premium 3.268.0, refined 3.273.0, zero glow 3.274.0, one shadow 3.281.0', status: 'FINAL, the owner, 17 Dec 2026; refined at the owner\'s request, 17 Dec 2026 (3.273.0); one shadow at the owner\'s request, 18 Dec 2026 (3.281.0); the Training\'s Venn as a counting figure (no card, thin grey circles, bigger, the lit parts one shape with the ink edge and one shadow outside) at the owner\'s request, 20 Dec 2026 (3.291.0); its edge drawn on the circles\' own path, so it meets the grey lines clean, at the owner\'s request, 21 Dec 2026 (3.291.1)',
@@ -1736,6 +1756,64 @@ const server = http.createServer((req, res) => {
       ok(label);
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
+  }
+  /* 3.317.0 (the owner, 25 Dec 2026: "in every question the keyboard's length, its keys' length, its working: 100 % the same"; "the typing was faster, how did it become slow?
+     this should have been locked") THE KEYPAD UNDER A FINGER (rows 12 and 32), in every course, with motion on and off. Its code had not changed since it was locked, and yet every
+     key hung: row 12 says "up as the finger lifts", but a phone keeps :active on for 150 ms more, and only the code was read here. So now a question of every kind of keypad in the
+     bank is drawn: pad, keys and Delete have one size and one place in all of them. A key goes down as it is touched, sounds once, and is home at once when its finger lifts; of two
+     fingers each lets its own key up; a key held long types once. A figure, a letter and Delete change their box alone, on the first try and on the second: the keypad on the page
+     stays the one that was touched, and the box reads as the whole question drawn anew does; and a key touched on the Try again sheet is typed too */
+  {
+    const label = 'the keypad under a finger: one size in every question, each key down and up with its finger, typed in place', errs = [], ups = [], T0 = Date.now(), minus = JSON.parse((KEYPADS.figures || { it: '{"g":{}}' }).it); minus.g.key = '-';
+    const all = Object.entries(KEYPADS).concat([['figures and −', Object.assign({}, KEYPADS.figures, { it: JSON.stringify(minus) })]]), word = all.filter(x => /^a word of [345] from ([789]|10)/.test(x[0]))[0];
+    if (!KEYPADS.figures || !KEYPADS['figures and .'] || !word) errs.push('the bank brings no keypad of some kind: ' + all.map(x => x[0]).join(', '));
+    else await Promise.all([['nmms', 'x-nmms', 360, 'dark', ''], ['neet', 'x-neet', 412, 'light', 'Reduce animations'], ['nmms', 'x-nmms', 320, 'light', "the phone's reduced motion"]].map(async ([cname, id, w, scheme, less]) => {
+      const still = less[0] === 't', ctx = await browser.newContext({ viewport: { width: w, height: 780 }, hasTouch: true, isMobile: true, colorScheme: scheme, reducedMotion: still ? 'reduce' : 'no-preference', serviceWorkers: 'block' }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), on = {}; page.setDefaultTimeout(9000);
+      const no = m => { errs.push([cname, w + ' px', scheme, less].filter(Boolean).join(', ') + ': ' + m); }, wait = ms => page.waitForTimeout(ms);
+      page.on('pageerror', e => no('error in the page: ' + e.message));
+      const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
+      const down = async (k, f) => { const r = await page.evaluate(k => { const e = document.querySelector('.gm-pad [data-k="' + k + '"]'), r = e && e.getBoundingClientRect(); return r && [r.left + r.width / 2, r.top + r.height / 2]; }, k); if (!r) throw new Error('no key ' + k); on[f] = { x: r[0], y: r[1], id: f }; await touch('touchStart', Object.values(on)); };
+      const up = async f => { const p = on[f]; delete on[f]; await touch('touchEnd', Object.keys(on).length ? [p] : []); }, tap = async k => { await down(k, 1); await wait(40); await up(1); await wait(120); };
+      const say = () => page.evaluate(() => { const S = __iopetQz.s(), it = S.items[S.i]; return { typed: it.g.t === 'num' ? it.typed : it.slots.map(x => x < 0 ? '_' : it.g.tiles[x]).join(''), box: it.g.t === 'num' ? document.querySelector('.gm-val').textContent : [...document.querySelectorAll('.gm-slot')].map(e => e.textContent || '_').join(''), down: [...document.querySelectorAll('.gm-pad .prs')].map(e => e.getAttribute('data-k')).join(' '), sounds: window.__kpRings }; });
+      try {
+        await page.addInitScript(() => { window.__kpRings = 0; const st = AudioBufferSourceNode.prototype.start; AudioBufferSourceNode.prototype.start = function () { if (!this.loop) window.__kpRings++; return st.apply(this, arguments); }; });
+        await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 15000 }); await wait(400); await page.locator('[data-act=guest]').first().tap(); await wait(500);
+        await page.locator('[data-act=course-open][data-id=' + id + ']').first().tap(); await page.locator('.screen[data-screen=practice]').waitFor(); await wait(700);   // its first set
+        if (less && !still) await page.evaluate(() => { __iopetProf.user().settings.calm = true; __iopetQz.repaint(); });   // (3.223.0: a question keeps its motions with it)
+        await page.evaluate(() => { const S = __iopetQz.s(), B = __iopetQz.bank(), Q = {}, first = S.items[S.i], one = q => document.querySelector(q); for (const k in B) for (const q of B[k]) Q[q.id] = q;
+          window.__kpSet = (k, again) => { const it = Object.assign({}, first); for (const x of ['pick2', 'given', 'given2', 'fixed', 'fz', 'tz', 'why', 'sel', 'card']) delete it[x]; Object.assign(it, { pick: null, retry: false, was: '' }, JSON.parse(k.it), { q: Q[k.id], t: k.topic }); if (again) { it.pick = -2; it.retry = true; it.given = '7'; if (it.g.t === 'num') it.was = '7'; }
+            S.items[S.i] = it; S.leaving = false; S.keyQ = null; __iopetQz.repaint(); window.__kpPad = one('.gm-pad'); };
+          window.__kpSize = () => { const p = one('.gm-pad'), P = p.getBoundingClientRect(), f = x => Math.round(x * 5) / 5, R = e => { const r = e.getBoundingClientRect(); return [r.left - P.left, r.top - P.top, r.width, r.height].map(f).join(); }; return { pad: f(P.width) + ' x ' + f(P.height) + ', Delete ' + R(one('.gm-pad .del')), keys: [...p.querySelectorAll('.gm-keys .gm-key')].map(R), top: [...p.querySelectorAll('.gm-pad-top .gm-key:not(.del)')].map(R).join(' ') }; };
+          window.__kpSame = () => { const h = () => (one('.page.qz .gm').outerHTML + one('.page.qz .q-dock').outerHTML).replace(/ (prs|rise)\b/g, ''), a = h(), mine = one('.gm-pad') === window.__kpPad; __iopetQz.repaint(); window.__kpPad = one('.gm-pad'); return (mine ? '' : 'the keypad was drawn anew; ') + (a === h() ? '' : 'the box typed in place is not the one drawn anew'); };
+          window.__kpSee = k => new Promise(done => { const e = one('.gm-pad [data-k="' + k + '"] .kf'), t0 = performance.now(), o = { low: 0, dn: -1, up: -1 }; let on = 0, off = 0; addEventListener('pointerdown', () => { on = performance.now(); }, { once: true, capture: true }); addEventListener('pointerup', () => { off = performance.now(); }, { once: true, capture: true });
+            (function look() { const t = getComputedStyle(e).transform, y = t === 'none' ? 0 : new DOMMatrix(t).m42, now = performance.now(); o.low = Math.max(o.low, y); if (on && o.dn < 0 && y > 1.9) o.dn = Math.round(now - on); if (off && y < .05) o.up = Math.round(now - off); if (o.up >= 0 || now - t0 > 2500) done(o); else requestAnimationFrame(look); })(); }); });
+        // one size and one place, whatever the question types
+        let ref = null, beside = ''; for (const [name, k] of all) { await page.evaluate(k => window.__kpSet(k), k); const m = await page.evaluate(() => window.__kpSize()); if (!ref) { ref = m; if (m.keys.length !== 10) no('the figures have ' + m.keys.length + ' keys'); continue; }
+          if (m.pad !== ref.pad) no(name + ': the pad is ' + m.pad + ', not ' + ref.pad); m.keys.forEach((x, i) => { if (x !== ref.keys[i]) no(name + ': key ' + (i + 1) + ' is at ' + x + ', not ' + ref.keys[i]); }); if (m.top) { beside = beside || m.top; if (m.top !== beside || !/,42,32$/.test(m.top)) no(name + ': its key beside Delete is at ' + m.top); } }
+        // a key the phone still calls :active, its finger gone, looks as it does at rest
+        await page.evaluate(k => window.__kpSet(k), KEYPADS.figures); await wait(400); await cdp.send('DOM.enable'); await cdp.send('CSS.enable'); const node = (await cdp.send('DOM.querySelector', { nodeId: (await cdp.send('DOM.getDocument')).root.nodeId, selector: '.gm-pad [data-k="5"]' })).nodeId;
+        const looks = async on => { await cdp.send('CSS.forcePseudoState', { nodeId: node, forcedPseudoClasses: on ? ['active'] : [] }); await wait(260); return page.evaluate(() => { const e = document.querySelector('.gm-pad [data-k="5"]'), f = e.querySelector('.kf'); return [[e], [e, '::before'], [f]].map(a => { const c = getComputedStyle(...a); return [c.transform, c.opacity, c.backgroundColor, c.boxShadow, c.filter, c.top].join(' '); }).join(' | ') + ' at ' + f.getBoundingClientRect().top.toFixed(1); }); };
+        const rest = await looks(false), act = await looks(true); await looks(false); await cdp.send('CSS.disable'); await cdp.send('DOM.disable'); if (act !== rest) no('a key the phone still holds :active is not at rest: ' + act + ', not ' + rest);
+        // down with the finger, up with it (three looks: a busy machine is late with its pictures, but one of them must be in time)
+        let best = { up: 1e9 }, s0 = (await say()).sounds; for (let i = 0; i < 3; i++) { const see = page.evaluate(() => window.__kpSee('5')); await wait(60); await down('5', 1); await wait(60); await up(1); const o = await see; if (o.up >= 0 && o.up < best.up) best = o; await wait(200); }
+        ups.push(best.up); if (!(best.low > 1.9 && best.dn >= 0 && best.dn < 100 && best.up < 120)) no('a key goes ' + (best.low || 0).toFixed(1) + ' px down (2), ' + best.dn + ' ms after the touch, and is home ' + best.up + ' ms after its finger has lifted (at most 120; it was 199)');
+        let v = await say(); if (v.typed !== '555' || v.box !== '555') no('three touches of 5 typed ' + v.typed); if (v.sounds - s0 !== 3) no('three keys sounded ' + (v.sounds - s0) + ' times');
+        await down('3', 1); await wait(70); await down('8', 2); await wait(70); const a = (await say()).down; await up(1); await wait(70); const b = (await say()).down; await up(2); await wait(120); v = await say(); if (a !== '3 8' || b !== '8' || v.down !== '' || v.typed !== '55538') no('two fingers on 3 and 8: down "' + a + '", the first lifted "' + b + '", both "' + v.down + '", typed ' + v.typed);
+        await down('6', 1); await wait(1700); await up(1); await wait(150); v = await say(); if (v.typed !== '555386') no('a key held for 1.7 s types once, but the box reads ' + v.typed);
+        // typed in place, both tries, figures and letters
+        for (const [k, again] of [[KEYPADS.figures, false], [KEYPADS.figures, true], [word[1], false], [word[1], true]]) { await page.evaluate(([k, again]) => window.__kpSet(k, again), [k, again]); await wait(250); const what = (k === word[1] ? 'a word' : 'a number') + (again ? ', the second try' : ''), ks = await page.evaluate(() => [...document.querySelectorAll('.gm-pad .gm-keys .gm-key')].slice(0, 2).map(e => [e.getAttribute('data-k'), e.textContent])), first = (await say()).typed;
+          for (const [key, reads] of [[ks[0][0], t => t.replace(/_/g, '') === ks[0][1]], [ks[1][0], t => t.replace(/_/g, '') === ks[0][1] + ks[1][1]], ['del', t => t.replace(/_/g, '') === ks[0][1]], ['del', t => t === first]]) { await tap(key); v = await say(); const bad = await page.evaluate(() => window.__kpSame()); if (!reads(v.typed) || v.typed !== v.box) no(what + ': after the key ' + key + ' it holds ' + v.typed + ' and shows ' + v.box); if (bad) no(what + ', the key ' + key + ': ' + bad); } }
+        // a key touched on the Try again sheet is not lost (row 31), a letter as little as a figure: heard at the touch, and typed in the new try
+        for (const k of [KEYPADS.figures, word[1]]) { const what = k === word[1] ? 'a letter' : 'a figure'; await page.evaluate(k => window.__kpSet(k), k); await wait(250);
+          const miss = await page.evaluate(() => { const S = __iopetQz.s(), it = S.items[S.i], g = it.g; if (g.t === 'num') return [g.ans === '9' ? '8' : '9']; const a = it.bank.slice(0, g.n); if (a.map(i => g.tiles[i]).join('') === [].concat(g.ans).join('')) a.reverse(); return a.map(i => 't' + i); });
+          for (const key of miss) await tap(key); await page.locator('.q-dock .btn-check').tap(); await page.locator('.qr-try').waitFor(); await wait(600);
+          const key = await page.evaluate(() => { const e = document.querySelector('.gm-pad .gm-keys .gm-key:not(.ghost)'), S = __iopetQz.s(); return [e.getAttribute('data-k'), e.textContent, window.__kpRings, S.items[S.i].retry]; }); await tap(key[0]); await wait(700); v = await say();
+          const open = await page.evaluate(() => { const S = __iopetQz.s(), it = S.items[S.i]; return { retry: it.retry, first: it.g.t === 'num' ? 0 : it.slots.findIndex((x, i) => !it.lock[i]), sheet: !!document.querySelector('.qr-try') }; });
+          if (key[3] || !open.retry || open.sheet || v.typed.charAt(open.first) !== key[1] || v.box !== v.typed || v.sounds - key[2] !== 1) no(what + ' (' + key[1] + ') touched on the Try again sheet: ' + (open.retry ? 'the new try holds ' + v.typed + ' and shows ' + v.box : 'no new try') + ', it sounded ' + (v.sounds - key[2]) + ' times'); }
+      } catch (e) { no(String(e.message).split('\n')[0]); }
+      await ctx.close();
+    }));
+    if (errs.length) bad(label + ' — ' + errs.slice(0, 6).join('; ') + (errs.length > 6 ? ' and ' + (errs.length - 6) + ' more' : '')); else ok(label + ': ' + all.length + ' kinds of keypad in both courses, a key home ' + ups.join(', ') + ' ms after its finger, with motion, with Reduce animations, with the phone\'s reduced motion (' + Math.round((Date.now() - T0) / 1000) + ' s)');
   }
   /* 3.313.0 (the owner, 24 Dec 2026: "its patch grew once, its arrow went once round, and then the solution came; now the solution comes at once")
      A TRAINING'S REPLAY, AS IT IS SEEN. Row 30 was FINAL, but only its code was read here: in 3.287.0 the panel was made to go down in the very

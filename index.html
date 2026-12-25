@@ -106,7 +106,7 @@
   --ink:#F2F2F2;--ink2:#B4B4B4;--ink3:#8F8F8F;--ink-deco:#5C5C5C;--ink-off:#444444;--ink-x:#5C5C5C;--flag:rgba(255,255,255,.34);   /* 14.9, 8.0 and 5.2:1 on a card; ink3 never on surface-3 (4.0:1): words on that grey block are --ink-off (4.9:1) */
   --fv3-n0:#7A1219;--fv3-n1:#0B5A34;--fv3-n2:#12307A;--fv3-n3:#6B5208;--fv3-n4:#0A5A66;--fv3-n5:#6E1563;--fv3-n6:#4A4A5A;   /* 3.266.0 (the owner) a Venn's numbers, each a dark shade of its part (§0 row 33) */
   --gv-l0:#EE3B45;--gv-l1:#4CB85A;--gv-l2:#3F63D8;--gv-l3:#F5D547;--gv-l4:#3FC4E0;--gv-l5:#C452C0;--gv-l6:#FFFFFF;--gv-h0:#EE3B45;--gv-h1:#4CB85A;--gv-h2:#3F63D8;--gv-h3:#F5D547;--gv-h4:#3FC4E0;--gv-h5:#C452C0;--gv-h6:#FFFFFF;--gv-d0:#5C3339;--gv-d1:#35513E;--gv-d2:#323C5C;--gv-d3:#5E5839;--gv-d4:#32545E;--gv-d5:#523856;--gv-d6:#606265;--gv-c1:#33353A;--gv-c2:#2A2C30;--gv-tx:#000000;--gv-tl:#E4E5E8;   /* 3.267.0 (the owner: "premium, not a cheap AI look") the Venn training: each part's light (red + green yellow, green + blue cyan, blue + red magenta, all three white), its brighter heart, the same dim before a tap, and the card's soft black */
-  --kp-pad:#262626;--kp-key:#363636;--kp-lip:#1A1A1A;--kp-key2:#424242;--kp-key2-lip:#202020;--kp-blue:#F2F2F2;--kp-bkey:#E8E8E8;--kp-bkey-lip:#B0B0B0;--kp-line:rgba(255,255,255,.08);--kp-on:#141414;--r-key:4px;--t-key:60ms;--r-box:4px;--r-ans:10px;--fs-box:18px;   /* 3.263.0 (the owner, 15 Dec 2026) the keypad, as Brilliant's: a blue-grey panel, keys with a lip */
+  --kp-pad:#262626;--kp-key:#363636;--kp-lip:#1A1A1A;--kp-key2:#424242;--kp-key2-lip:#202020;--kp-blue:#F2F2F2;--kp-bkey:#E8E8E8;--kp-bkey-lip:#B0B0B0;--kp-line:rgba(255,255,255,.08);--kp-on:#141414;--r-key:4px;--t-key:40ms;--r-box:4px;--r-ans:10px;--fs-box:18px;   /* 3.263.0 (the owner, 15 Dec 2026) the keypad, as Brilliant's: a blue-grey panel, keys with a lip */
   --mark-off:#707070;               /* a mark that is not text and is off: chart bars of other days, the off switch, an empty ring (3.4:1) */
   --cream:var(--ink);--cream60:var(--ink2);--cream40:var(--ink3);--border:var(--line);
   --primary:#FF8D23;--primary-2:#FFAA5C;--primary-soft:#303030;--primary-ink:#FFAA5C;   /* 8.1:1; its text tone 9.4:1. A chosen thing: orange ring + ink on a neutral fill */
@@ -1809,11 +1809,9 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .gm-slot.next{box-shadow:inset 0 -4px 0 var(--primary)}   /* the next place: a flame line under it */
 .gm-slot[aria-disabled="true"]{cursor:default}
 .gm-slot>.gm-tile{position:absolute;top:0;left:0;right:0;bottom:0;width:auto}
-.gm-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
 .gm-tile{position:relative;display:flex;align-items:center;justify-content:center;width:56px;height:56px;padding:0;background:var(--surface);border:var(--bw-edge) solid var(--edge);border-radius:var(--r-sm);box-shadow:0 2px 0 var(--edge),var(--edge-in);
   font-size:var(--fs-xl);font-weight:700;color:var(--ink);touch-action:manipulation;transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift)}
 .gm-tile:active:not([aria-disabled="true"]){transform:translateY(2px);box-shadow:var(--edge-in)}
-.gm-tile.ghost{background:var(--fill-2);border-color:transparent;box-shadow:none}
 .gm-slot .gm-tile .opt-mk{top:-5.5px;right:-5.5px}
 /* num: the answer, and the app's own keys */
 .gm-field{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 16px;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-md);
@@ -1825,13 +1823,12 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .gm-keys{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px}
 .gm-key{display:flex;align-items:center;justify-content:center;height:48px;padding:0;background:var(--surface);border:var(--bw-edge) solid var(--edge);border-radius:var(--r-md);box-shadow:0 2px 0 var(--edge),var(--edge-in);
   font-size:var(--fs-lg);font-weight:600;color:var(--ink);touch-action:manipulation}   /* 3.53.0 the figures as big as Brilliant's (they were 24 px) */
-.gm-key:active:not([aria-disabled="true"]){transform:translateY(2px);box-shadow:var(--edge-in)}
 .gm-key.nil{visibility:hidden}
 .gm-key .li{stroke-width:2.2}
 .gm-key.del{color:var(--ink3)}
 .gm-key.del .li{width:22px;height:22px;stroke-width:1.6}   /* 3.61.0 (the owner) the delete key quiet: thin, a step darker than its edge only */
-.gm.over .gm-key,.gm.over .gm-bank .gm-tile{opacity:.4;transition:opacity var(--t-fade) var(--ease-std)}   /* answered: the tools step back */
-@media (max-height:720px){.qz>.gm{margin-top:32px}.gm-keys{margin-top:8px}.gm-bank{margin-top:16px}}   /* a short screen: the game a little closer together */
+.gm.over .gm-key{opacity:.4;transition:opacity var(--t-fade) var(--ease-std)}   /* answered: the tools step back */
+@media (max-height:720px){.qz>.gm{margin-top:32px}.gm-keys{margin-top:8px}}   /* a short screen: the game a little closer together */
 /* checked: as an option speaks (§12.15) */
 .gm .ok{border-color:var(--right);background:var(--right-opt-bg);box-shadow:inset 0 0 0 .34px var(--right)}   /* 3.41.0 a game's right answer: the same family */
 .gm .bad{opacity:.4;border-color:var(--edge);background:var(--surface);box-shadow:var(--edge-in)}   /* 3.102.0 (the owner: one rule) a game's wrong piece speaks as a wrong option: faded, no red; the sheet says it */
@@ -1867,8 +1864,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .gm .gm-card,.gm .gm-tile,.gm .gm-key{border-width:0}
 .gm .gm-card{padding:calc(12px + var(--bw-edge)) calc(12px + var(--bw-edge)) calc(12px + var(--bw-edge)) calc(16px + var(--bw-edge));box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
 .gm .gm-tile,.gm .gm-key{box-shadow:0 2px 0 var(--edge),inset 0 0 0 var(--bw-opt) var(--edge)}
-.gm .gm-tile:active:not([aria-disabled="true"]),.gm .gm-key:active:not([aria-disabled="true"]){box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
-.gm .gm-tile.ghost{box-shadow:none}
+.gm .gm-tile:active:not([aria-disabled="true"]){box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
 .gm .gm-card.sel,.gm .gm-card.drag,.gm .gm-card.drop{background:var(--off);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral)}
 .gm .gm-card.ok,.gm .gm-tile.ok{box-shadow:inset 0 0 0 var(--bw-opt) var(--right)}
 .gm .gm-card.bad,.gm .gm-tile.bad{box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
@@ -1895,18 +1891,21 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .gm-field .gm-was{margin-right:4px;font-size:var(--fs-box);text-decoration-thickness:2px}
 .gm-pad{margin-top:12px;padding:12px;border-radius:var(--r-sm);background:var(--kp-pad);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}   /* 3.264.9 (the owner: on the iPad two keys at once did not both type): the phone takes no gesture here (no pinch, no scroll, no text pick), so each finger is a key */
 .gm-pad-top{display:flex;justify-content:flex-end;gap:8px;padding-bottom:8px;margin-bottom:8px;border-bottom:2px solid var(--kp-line)}
-.gm-pad .gm-keys{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0}
-.gm-pad .gm-keys.six{grid-template-columns:repeat(6,minmax(0,1fr))}
-.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile{width:auto;height:34px;border-radius:var(--r-key);background:var(--kp-key);box-shadow:0 2px 0 var(--kp-lip);font-size:var(--fs-in);font-weight:600;color:var(--ink);transition:transform var(--t-key) var(--ease-std),box-shadow var(--t-key) var(--ease-std)}   /* 3.264.8 (the owner, Brilliant: quickly down, quickly back, frictionless): 60 ms each way */
-.gm-pad .gm-key:active:not([aria-disabled="true"]),.gm-pad .gm-bank .gm-tile:active:not([aria-disabled="true"]),.gm-pad .prs{transform:translateY(2px);box-shadow:0 0 0 var(--kp-lip);transition:none}   /* 3.276.0 (the owner: the tap's look slow) down at once, with the finger; up in 60 ms */   /* 3.264.6 (the owner, Brilliant measured: a 2 px lip): down while the finger is on it, up when it lifts, no glide */
-.gm-pad .gm-key.del{width:42px;height:32px;background:var(--kp-key2);box-shadow:0 2px 0 var(--kp-key2-lip);color:var(--ink)}
+/* 3.317.0 (the owner, 25 Dec 2026: "in every question the keyboard's length, its keys' length, its working: 100 % the same") ONE KEYPAD for every
+   question, figures and letters alike: Delete over the line (a question that needs . or − has it beside Delete, as large), and under it
+   five keys across and two rows, whatever they type: four letters take the room of ten. A key stands still with its lip and only its
+   face (.kf) goes down and up, by transform alone, so nothing is painted while it moves. It is down while .prs is on it, never by :active:
+   the phone keeps :active on for about 150 ms after the finger has gone, and every key hung there (home 199 ms after the finger; now 33) */
+.gm-pad .gm-keys{grid-template-columns:repeat(5,minmax(0,1fr));align-content:start;min-height:76px;margin-top:0}
+.gm-pad .gm-key{position:relative;width:auto;height:34px;border-radius:var(--r-key);background:none;box-shadow:none;font-size:var(--fs-in);font-weight:600;color:var(--ink);transition:opacity var(--t-key) var(--ease-swift)}
+.gm-pad .gm-key::before{content:"";position:absolute;top:2px;right:0;bottom:-2px;left:0;border-radius:inherit;background:var(--kp-lip);will-change:transform}   /* 3.264.6 (the owner, Brilliant measured) a 2 px lip; it stands on its own picture as the face does, so the two always end on the same pixel (alone, the lip showed as a grey line beside some keys) */
+.gm-pad .kf{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;border-radius:inherit;background:var(--kp-key);will-change:transform;transition:transform var(--t-key) var(--ease-swift)}
+.gm-pad .prs .kf{transform:translateY(2px);transition:none}   /* 3.276.0 (the owner: the tap's look slow) down at once, with the finger; up as it lifts, in 40 ms */
+.gm-pad .gm-pad-top .gm-key{width:42px;height:32px}
+.gm-pad .gm-key.del .kf{background:var(--kp-key2)}.gm-pad .gm-key.del::before{background:var(--kp-key2-lip)}
 .gm-pad .gm-key.del .li{width:19px;height:19px;stroke-width:1.6;stroke-linecap:butt}   /* 3.264.11 (the owner): sharp corners, square line ends */   /* 3.263.2 (the owner): a thinner line */
-.gm-pad .gm-key.del:active:not([aria-disabled="true"]),.gm-pad .gm-key.del.prs{box-shadow:0 0 0 var(--kp-key2-lip)}
-.gm-pad .gm-key.tall{grid-row:1/span 2;grid-column:6;height:auto}
-.gm-pad .gm-key.neg{background:var(--kp-bkey);box-shadow:0 2px 0 var(--kp-bkey-lip);color:var(--kp-on);font-size:var(--fs-md)}
-.gm-pad .gm-key.neg:active:not([aria-disabled="true"]),.gm-pad .gm-key.neg.prs{box-shadow:0 0 0 var(--kp-bkey-lip)}
-.gm-pad .gm-bank{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:0}
-.gm-pad .gm-bank .gm-tile.ghost{visibility:hidden}
+.gm-pad .gm-key.neg .kf{background:var(--kp-bkey);color:var(--kp-on);font-size:var(--fs-md)}.gm-pad .gm-key.neg::before{background:var(--kp-bkey-lip)}
+.gm-pad .gm-key.ghost:not(.prs){opacity:0;visibility:hidden;transition:opacity var(--t-key) var(--ease-swift),visibility 0s var(--t-key)}   /* a letter used up goes as the finger lifts; Delete brings it back */
 .gm-ans{display:flex;align-items:center;justify-content:center;min-height:68px;padding:12px;border-radius:var(--r-ans);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
 .gm-ans .gm-slots{grid-template-columns:repeat(var(--n),minmax(0,34px))}
 .gm-ans .gm-slot{height:38px;border-radius:var(--r-box);background:transparent;box-shadow:inset 0 0 0 2px var(--edge)}
@@ -1918,7 +1917,6 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .gm-ans .gm-slot>.gm-tile.try{box-shadow:inset 0 0 0 2px var(--gold-fill)}
 .gm-ans .gm-slot>.gm-tile.bad{box-shadow:inset 0 0 0 2px var(--edge)}
 .gm-ans .gm-slot>.gm-tile{font-weight:600}
-.gm.over .gm-pad .gm-key,.gm.over .gm-pad .gm-bank .gm-tile{opacity:.4}
 @media (prefers-reduced-motion:reduce){.gm *,.gm{animation:none !important;transition:none !important}}
 /* 3.264.0 (the owner, 15 Dec 2026, Brilliant measured frame by frame): the end of a set, one page at a time (by hand: .spark-page) */
 .spark-page{display:flex;flex-direction:column;min-height:100%;text-align:center}
@@ -6454,7 +6452,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.316.0',
+  VERSION: '3.317.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -7073,9 +7071,9 @@ var PRESS_DN = 90, PRESS_WAIT = 0, pressEl = null, pressT0 = 0;   // 3.282.0 (th
 function pressDown(ev) {
   if (sinkOn) return;   // 3.280.0 a Check sinking: nothing else goes down
   var b = ev.target && ev.target.closest ? ev.target.closest('.btn') : null;   // every pressed button of the app (its own onclick too, as Training's)
-  if (!b && ev.target && ev.target.closest) b = ev.target.closest('.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile');   // 3.263.1 (the owner): a keypad key goes down for real too
+  if (!b && ev.target && ev.target.closest) b = ev.target.closest('.gm-pad .gm-key');   // 3.263.1 (the owner): a keypad key goes down for real too
   if (b && b.getAttribute('aria-disabled') === 'true') b = null;
-  if (b && !b.disabled && b.closest('.gm-pad') && (ev.isPrimary !== false || ev.pointerType !== 'mouse')) { padDown(b); return; }   // 3.264.5 (the owner)
+  if (b && !b.disabled && b.closest('.gm-pad') && (ev.isPrimary !== false || ev.pointerType !== 'mouse')) { padDown(b, ev); return; }   // 3.264.5 (the owner)
   padT = 0;   // 3.276.0 a touch off the keys: its own click is its own, never taken for a key's
   if (pressEl) pressEl.classList.remove('prs');
   pressEl = b && !b.disabled && !b.classList.contains('au-go') && !calmMotion() ? b : null; pressT0 = Date.now();
@@ -7086,39 +7084,36 @@ var pressPass = null, padT = 0, sinkOn = false, CHECK_SINK = 100;   // 3.280.0 a
 /* 3.264.5 (the owner, Brilliant's keypad beside ours: "I can't control it"): a key types the moment the finger touches it, not
    when it lifts, so fast thumbs, two at once or one landing before the other lifts, never lose a key (a click needs the same
    key under the finger from down to up, and the page is drawn anew between). The click that follows is let go. */
-function padDown(b) {
-  var sel = b.getAttribute('data-k') ? '[data-k="' + b.getAttribute('data-k') + '"]' : b.getAttribute('data-act') === 'gsd' ? '[data-act=gsd]' : '', k;
-  padT = Date.now();
-  if (b.classList.contains('gm-tile')) sel = '';
+function padDown(b, ev) {
+  var id = ev.pointerId || 0, k = b.getAttribute('data-k'), t = Date.now();
+  padT = t;
+  if (ev.isPrimary !== false) padFree();   // the only finger on the glass: a key still held for another one belongs to nobody
+  padHeld[id] = { k: k, t: t }; padDn[k] = t;
   pressPass = b; b.click(); pressPass = null;
-  k = sel ? elScreens.querySelector('.gm-pad ' + sel) : null;
-  if (!k && document.body.contains(b)) k = b;
-  if (!k) return;
-  k.classList.add('prs'); padDn[sel || 'k'] = padT;
-  padHeld.push(sel || k);
+  b = padKey(k);                           // (a page drawn anew has the same key again)
+  if (b) b.classList.add('prs');
 }
-/* the key stays down while the finger is on it and comes up the moment it lifts (the page drawn anew finds it by its key) */
-var padHeld = [], padDn = {}, PAD_MIN = 50;
-function padUp() {
-  var was = padHeld;
-  if (!was.length) return;
-  padHeld = [];
-  was.forEach(function (h) {
-    /* 3.277.0 (the owner) a quick tap still shows its key down, for PAD_MIN ms at least; a slower press comes up the moment it lifts */
-    var w = typeof h === 'string' ? Math.max(0, PAD_MIN - (Date.now() - (padDn[h] || 0))) : 0, t0 = padDn[typeof h === 'string' ? h : 'k'];
-    function up() { var k = typeof h === 'string' ? elScreens.querySelector('.gm-pad ' + h) : h; if (k && padHeld.indexOf(h) < 0 && padDn[typeof h === 'string' ? h : 'k'] === t0) k.classList.remove('prs'); }
-    if (w) setTimeout(up, w); else up();
-  });
+function padKey(k) { return elScreens.querySelector('.gm-pad [data-k="' + k + '"]'); }
+/* the key is down while its finger is on it and comes up the moment that finger lifts. 3.317.0 (the owner, 25 Dec 2026: "the keypad was faster,
+   how did it become slow?") each finger holds its own key: until then the first of two thumbs to lift let both keys up; and .prs alone
+   says that a key is down (see .gm-pad .prs) */
+var padHeld = {}, padDn = {}, PAD_MIN = 50;
+function padUp(ev) {
+  var h = padHeld[ev.pointerId || 0], t = Date.now();
+  if (!h) return;
+  delete padHeld[ev.pointerId || 0];
+  if (padT) padT = t;                      // (the click to let go comes after the lift, however long the key was held: a key held never types twice)
+  /* 3.277.0 (the owner) a quick tap still shows its key down, for PAD_MIN ms at least; a slower press comes up the moment it lifts */
+  if (t - h.t < PAD_MIN) setTimeout(function () { padRise(h); }, PAD_MIN - (t - h.t)); else padRise(h);
 }
-/* a keypad key works at once; the page drawn anew shows the same key still down until it has been down --t-press-dn */
-function keyNow(b) {
-  var sel = b.getAttribute('data-k') ? '[data-k="' + b.getAttribute('data-k') + '"]' : b.getAttribute('data-act') === 'gsd' ? '[data-act=gsd]' : '', t0 = pressT0, k;
-  pressPass = b; b.click(); pressPass = null;
-  k = sel ? elScreens.querySelector('.gm-pad ' + sel) : null;
-  if (!k) return;
-  k.classList.add('prs');
-  setTimeout(function () { k.classList.remove('prs'); }, Math.max(PRESS_DN - (Date.now() - t0), 0) + PRESS_WAIT);
+function padRise(h) {
+  var id, b;
+  if (padDn[h.k] !== h.t) return;                       // touched again since: that touch lets it up
+  for (id in padHeld) if (has(padHeld, id) && padHeld[id].k === h.k) return;
+  b = padKey(h.k);
+  if (b) b.classList.remove('prs');
 }
+function padFree() { for (var id in padHeld) if (has(padHeld, id)) { var h = padHeld[id]; delete padHeld[id]; padRise(h); } }
 /* 3.280.0 (the owner's pick S3 of three prototypes, 18 Dec 2026, on Brilliant's Submit): Check goes fully down and stays down; once
    down it turns to its edge alone and the button beside it steps back; CHECK_SINK later its work starts (the answer's sheet takes its
    place). Motion off: it works at once, as every button (pressClick is not reached) */
@@ -7136,13 +7131,12 @@ function checkSink(b, w) {
   }, w);
 }
 function pressClick(ev) {                                             // (capture: before onClick and a Training button's own onclick)
-  var b = pressEl, w, t = ev.target && ev.target.closest ? ev.target.closest('.gm-pad .gm-key,.gm-pad .gm-bank .gm-tile') : null;
+  var b = pressEl, w;
   if (sinkOn && pressPass === null) { ev.stopPropagation(); ev.preventDefault(); return; }   // 3.280.0 while a Check sinks, no other tap
   if (ev.detail > 0 && Date.now() - padT < 1500) {   /* 3.276.0 (the owner: "something else gets tapped") the click after a key's touch is let go wherever it lands, as the page drawn anew can put another button under the finger */ ev.stopPropagation(); ev.preventDefault(); return; }   // the key already typed on touch
   if (!b || pressPass === b || !b.contains(ev.target)) return;
   pressEl = null; w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;   // 3.252.0 (the owner's pick of four prototypes): fully down, then 70 ms, then its work
   ev.stopPropagation(); ev.preventDefault();
-  if (b.closest('.gm-pad')) { keyNow(b); return; }   // 3.263.2 (the owner, Brilliant): a key types the moment it is touched
   if (b.classList.contains('btn-check')) { checkSink(b, 0); return; }   // 3.283.0 it turns the moment the finger lifts   // 3.282.0 (the owner's pick A) Continue goes on at once again: only Check waits, 100 ms
   b.classList.add('prs');
   setTimeout(function () { b.classList.remove('prs'); if (b.disabled || !b.isConnected) return; pressPass = b; b.click(); pressPass = null; }, w);
@@ -7676,7 +7670,7 @@ function applyMerged(u, M) {
    lets it. The made tones were drawn very soft (some at 3 % of full), so they pass a gain that lifts them by 22 dB and then a
    limiter that keeps every peak just under full scale, so each sound, a key's tock as much as a right answer, ends at the top.
    The recorded sounds go through the same limiter only. A web page cannot be louder than the phone's own volume: that the
-   phone keeps for itself. */
+   phone keeps for itself. 3.317.0 the key alone no longer passes here: so short a sound was over before the limiter had hold of it, and was cut (playKey) */
 var BUS = null;
 function outBus(made) {
   var lim, up;
@@ -7689,33 +7683,45 @@ function outBus(made) {
   }
   return made ? BUS.up : BUS.lim;
 }
-/* 3.264.12 a short burst of noise through a band: the click and clack of a mechanical key */
-var NOISE = null;
-function hiss(freq, q, start, dur, vol) {
-  var n, f, g, t0 = actx.currentTime + start, i, d;
-  if (!NOISE) { NOISE = actx.createBuffer(1, Math.ceil(actx.sampleRate * 0.1), actx.sampleRate); d = NOISE.getChannelData(0); for (i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
-  n = actx.createBufferSource(); n.buffer = NOISE;
-  f = actx.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
-  g = actx.createGain(); g.gain.setValueAtTime(vol, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-  n.connect(f); f.connect(g); g.connect(outBus(true));
-  n.start(t0); n.stop(t0 + dur + 0.02);
+/* 3.317.0 (the owner, 25 Dec 2026: "it was not this harsh; smooth, premium, finished, the ears free") THE KEY'S SOUND: the owner's Tactile
+   (3.278.0, a mechanical key) in its three layers, the low thock, the clack and the short click, each made soft. Why it was harsh, measured:
+   lifted 22 dB into the limiter, every press went over full scale and was cut there (a cut wave rasps), and its click was open noise up to
+   20 kHz: on a phone's small speaker, which hardly plays the thock, that was the loudest part of it. Now a key is drawn sample by sample:
+   six notes of a small body that die in turn, the high ones first (not in tune with each other, so it never beeps); a breath of noise under
+   600 Hz, the clack; a shorter one under 2 kHz, the click; an edge of 1.3 ms, so nothing snaps. Nearly as loud to the ear as before, at two
+   thirds of full scale, so it is never cut, with 16 dB less from 2 to 5 kHz, which an ear likes least, and 30 dB less above. Five of them, a
+   little apart in pitch, as five keys are, and never the same twice running.
+   They are drawn once, while the first question is read, and played straight to the phone (the limiter looks ahead, which costs a few ms) */
+var KEY_F = [225, 365, 540, 790, 1150, 1700], KEY_A = [0.88, 0.8, 0.72, 0.53, 0.34, 0.2], KEY_T = [0.013, 0.0105, 0.008, 0.0058, 0.004, 0.0026],
+  KEY_MS = 60, KEY_TOP = 0.66, KEY_N = 5, KEYS = [], keyLast = -1, keyAt = -1, keyVol = 1;
+function keyNoise(n, fc, seed) {                      // noise under fc (two gentle slopes: it never rings), as strong whatever its seed
+  var k = 1 - Math.exp(-2 * Math.PI * fc / actx.sampleRate), z = [], u = 0, v = 0, e = 0, i;
+  for (i = 0; i < n; i++) { seed = seed * 16807 % 2147483647; u += k * (seed / 1073741823.5 - 1 - u); v += k * (u - v); z.push(v); e += v * v; }
+  e = Math.sqrt(e / n);
+  for (i = 0; i < n; i++) z[i] /= e;
+  return z;
 }
-/* 3.278.0 a burst of noise through a gentle filter (Q 0.5, so it never rings): a mechanical key's click and clack */
-function keyBurst(type, f, start, dur, vol) {
-  var n, q, g, t0 = actx.currentTime + start, i, d;
-  if (!NOISE) { NOISE = actx.createBuffer(1, Math.ceil(actx.sampleRate * 0.1), actx.sampleRate); d = NOISE.getChannelData(0); for (i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
-  n = actx.createBufferSource(); n.buffer = NOISE; n.playbackRate.value = 0.9 + Math.random() * 0.2;
-  q = actx.createBiquadFilter(); q.type = type; q.frequency.value = f; q.Q.value = 0.5;
-  g = actx.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.0005); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-  n.connect(q); q.connect(g); g.connect(outBus(true));
-  n.start(t0, Math.random() * 0.05); n.stop(t0 + dur + 0.01);
+function keyDraw(v) {                                 // key no. v (0 … KEY_N - 1)
+  var sr = actx.sampleRate, n = Math.ceil(sr * KEY_MS / 1000), b = actx.createBuffer(1, n, sr), d = b.getChannelData(0), end = KEY_MS / 1000,
+    clack = keyNoise(n, 600, 11 + 37 * v), click = keyNoise(n, 2000, 112 + 37 * v), w = 2 * Math.PI * (0.97 + 0.015 * v), top = 0, i, j, t, x;
+  for (i = 0; i < n; i++) {
+    t = i / sr; x = 0;
+    for (j = 0; j < KEY_F.length; j++) x += KEY_A[j] * Math.sin(w * KEY_F[j] * (t + 0.0003 * (1 - Math.exp(-t / 0.006)))) * Math.exp(-t / KEY_T[j]);
+    x += 0.14 * clack[i] * Math.exp(-t / 0.007) + 0.08 * click[i] * Math.exp(-t / 0.0018);
+    x *= (0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, t / 0.0013))) * (0.5 - 0.5 * Math.cos(Math.PI * Math.min(1, (end - t) / (end * 0.35))));   // it swells in and melts away
+    d[i] = x; top = Math.max(top, Math.abs(x));
+  }
+  for (i = 0; i < n; i++) d[i] *= KEY_TOP / top;
+  return b;
 }
-/* a low note that drops as it fades: the key landing on the board */
-function thock(from, to, start, dur, vol) {
-  var o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + start;
-  o.type = 'sine'; o.frequency.setValueAtTime(from, t0); o.frequency.exponentialRampToValueAtTime(to, t0 + dur);
-  g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.002); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-  o.connect(g); g.connect(outBus(true)); o.start(t0); o.stop(t0 + dur + 0.02);
+function keyWarm() { if (!actx || KEYS.length >= KEY_N) return; KEYS.push(keyDraw(KEYS.length)); setTimeout(keyWarm, 40); }   // (one at a time: no picture waits for them)
+function playKey() {
+  var s = actx.createBufferSource(), now = actx.currentTime, g, i;
+  if (!KEYS.length) keyWarm();
+  i = Math.floor(Math.random() * KEYS.length); if (i === keyLast) i = (i + 1) % KEYS.length;
+  keyVol = now - keyAt < 0.015 ? keyVol / 2 : 1; keyAt = now; keyLast = i;   // two thumbs in the same moment: the second at half, so together they stay under full scale
+  s.buffer = KEYS[i]; g = actx.createGain(); g.gain.value = keyVol;
+  s.connect(g); g.connect(actx.destination); s.start(0);
 }
 function tone(freq, start, dur, vol, type, att) {
   var o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + start;
@@ -7731,7 +7737,7 @@ function tone(freq, start, dur, vol, type, att) {
 function warmAudio() {
   if (actx || !user || !user.settings.sound) return;
   try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); } catch (e) { /* no audio */ }
-  loadSounds();
+  loadSounds(); setTimeout(keyWarm, 200);
 }
 /* 3.43.0 THE OWNER'S SOUNDS (approved 20 Nov 2026, softened in 3.43.1), kept inside the app as 16 kHz WAV (the sound has nothing above 7 kHz):
    right — a sweet rising run E4 G4 C5 E5 G5 (70 ms apart) that ends on a soft C major chord, over three soft low pulses
@@ -7817,7 +7823,7 @@ function padAwake(on) {
 }
 function sfx(kind) {
   if (!user || !user.settings.sound) return;
-  var p, kv, kp;
+  var p;
   try {
     warmAudio();
     if (!actx) return;
@@ -7831,12 +7837,7 @@ function sfx(kind) {
     else if (kind === 'tick') {                    // 3.264.2 (the owner, 15 Dec 2026) the XP rolling up: a thin, dry click, as a big volume knob turned (made here)
       tone(3200, 0, 0.012, 0.03, 'square', 0.001); tone(1600, 0, 0.018, 0.04, 'triangle', 0.001);
     }
-    else if (kind === 'key') {                     // 3.278.0 (the owner's pick A "Tactile" of four prototypes, 17 Dec 2026: a mechanical key)
-      kv = 0.9 + Math.random() * 0.2; kp = 0.95 + Math.random() * 0.1;   // each press a little different, as real keys
-      keyBurst('highpass', 2200 * kp, 0, 0.006, 0.35 * kv);   // the switch's short click (a gentle filter: no ring, no "zing")
-      keyBurst('lowpass', 900 * kp, 0.002, 0.03, 0.55 * kv);  // the key's clack
-      thock(240 * kp, 130 * kp, 0.002, 0.05, 0.45 * kv);       // and the low "thock" of it landing
-    }
+    else if (kind === 'key') playKey();            // 3.278.0 the owner's Tactile, soft since 3.317.0
     else if (kind === 'shown') {                   // 3.262.0 (the owner's pick A) an answer the app shows by itself turns green: two soft bells (C6 E6)
       tone(1047, 0, 0.32, 0.07); tone(2094, 0, 0.18, 0.012); tone(1319, 0.09, 0.38, 0.07); tone(2638, 0.09, 0.2, 0.012);
     }
@@ -13038,12 +13039,12 @@ function gSolve(it) {
 /* the tiles that changed place glide there from where they were (FLIP: measured before and after the drawing; transform only) */
 function gRects() {
   var m = {};
-  [].forEach.call(elScreens.querySelectorAll('.gm [data-tk]'), function (el) { m[el.getAttribute('data-tk')] = zR(el); });
+  [].forEach.call(elScreens.querySelectorAll('.gm [data-tk]:not(.ghost)'), function (el) { m[el.getAttribute('data-tk')] = zR(el); });
   return m;
 }
 function gFly(before) {
   if (!before || qMotionOff()) return;
-  [].forEach.call(elScreens.querySelectorAll('.gm [data-tk]'), function (el) {
+  [].forEach.call(elScreens.querySelectorAll('.gm [data-tk]:not(.ghost)'), function (el) {
     var a = before[el.getAttribute('data-tk')], b = zR(el), dx, dy, sx, sy, an;
     if (!a || !el.animate || !b.width || !b.height) return;
     dx = a.left - b.left; dy = a.top - b.top; sx = a.width / b.width; sy = a.height / b.height;
@@ -13105,39 +13106,42 @@ function gameHtml(it, stage, fresh) {
   nx = ask ? gNext(it) : -1;
   h = '<div class="gm gm-spell' + (ask ? '' : ' over') + '"><div class="gm-ans"><div class="gm-slots" style="--n:' + g.n + '">';
   for (k = 0; k < g.n; k++) {
-    x = it.slots[k];
-    if (x >= 0) used[x] = 1;
-    cls = look(k).replace(/ (shake|ok-in|ok-show)/g, '').replace(' bad', stage === 'miss' ? ' try' : ' bad');   // 3.263.2 (the owner): only the box speaks, as a typed number's
-    h += '<button type="button" class="gm-slot' + (x < 0 ? (k === nx ? ' next' + (stage === 'ask2' ? ' try' : '') : '') : ' full') + '" data-act="gs" data-i="' + k + '"' + (!ask || x < 0 || it.lock[k] ? ' aria-disabled="true"' : '') +
-      ' aria-label="Letter ' + (k + 1) + (x < 0 ? ', empty' : ': ' + g.tiles[x] + (/ (bad|try)/.test(cls) ? ', wrong' : / ok/.test(cls) ? ', right' : '')) + '">' +
-      (x >= 0 ? '<span class="gm-tile' + cls + '" data-tk="t' + x + '" style="--i:' + k + '">' + g.tiles[x] + '</span>' : '') + '</button>';
+    if (it.slots[k] >= 0) used[it.slots[k]] = 1;
+    h += gPlaceHtml(it, k, nx, stage, look(k).replace(/ (shake|ok-in|ok-show)/g, '').replace(' bad', stage === 'miss' ? ' try' : ' bad'));   // 3.263.2 (the owner): only the box speaks, as a typed number's
   }
-  h += '</div></div><div class="gm-pad"><div class="gm-pad-top"><button type="button" class="gm-key del" data-act="gsd"' + (ask ? '' : ' aria-disabled="true"') + ' aria-label="Delete">' + li('del', 26) + '</button></div><div class="gm-bank">';
-  it.bank.forEach(function (x) {
-    h += used[x] ? '<span class="gm-tile ghost" aria-hidden="true"></span>'
-      : '<button type="button" class="gm-tile" data-act="gt" data-i="' + x + '" data-tk="t' + x + '"' + (ask ? '' : ' aria-disabled="true"') + '>' + g.tiles[x] + '</button>';
-  });
-  return h + '</div></div></div>';
+  return h + '</div></div>' + gPadHtml(it.bank.map(function (x) { return gKeyHtml('t' + x, g.tiles[x], ask, used[x] ? ' ghost' : '', ' data-tk="t' + x + '"'); }).join(''), ask, '') + '</div>';
+}
+/* one place of a word, as it is drawn (cls: how the letter in it looks) */
+function gPlaceHtml(it, k, nx, stage, cls) {
+  var g = it.g, x = it.slots[k];
+  return '<button type="button" class="gm-slot' + (x < 0 ? (k === nx ? ' next' + (stage === 'ask2' ? ' try' : '') : '') : ' full') + '" data-act="gs" data-i="' + k + '"' + (!/^ask/.test(stage) || x < 0 || it.lock[k] ? ' aria-disabled="true"' : '') +
+    ' aria-label="Letter ' + (k + 1) + (x < 0 ? ', empty' : ': ' + g.tiles[x] + (/ (bad|try)/.test(cls) ? ', wrong' : / ok/.test(cls) ? ', right' : '')) + '">' +
+    (x >= 0 ? '<span class="gm-tile' + cls + '" data-tk="t' + x + '" style="--i:' + k + '">' + g.tiles[x] + '</span>' : '') + '</button>';
+}
+/* 3.317.0 (the owner, 25 Dec 2026: "in every question the keyboard's length, its keys' length, its working: 100 % the same") THE ONE KEYPAD: every
+   question's keys are made here, figures and letters alike. A key says what it types (data-k: a figure, t0 … t9 a letter's tile, del) and has a
+   face (.kf) that goes down while its lip stays. top: the key that stands beside Delete, if the question needs one (. or −) */
+function gKeyHtml(k, face, ask, cls, at) {
+  return '<button type="button" class="gm-key' + cls + '" data-act="gk" data-k="' + k + '"' + (at || '') + (ask ? '' : ' aria-disabled="true"') + '><span class="kf">' + face + '</span></button>';
+}
+function gPadHtml(keys, ask, top) {
+  return '<div class="gm-pad"><div class="gm-pad-top">' + top + gKeyHtml('del', li('del', 26), ask, ' del', ' aria-label="Delete"') + '</div><div class="gm-keys">' + keys + '</div></div>';
 }
 function gNumHtml(it, stage, fresh, ask, ok, shown, glow) {
   /* 3.263.2 (the owner, 15 Dec 2026, Brilliant): only the small box speaks. Typing: blue. A miss: the number struck out and set
      to the box's left, the box empty and yellow for one more try. Right: the box turns green, nothing else. The card stays quiet */
-  var g = it.g, val, was = '', box = 'gm-box', keys = '', say = '';
+  var g = it.g, val, was = '', box = 'gm-box', say = '';
   if (ask) { val = it.typed; box += stage === 'ask2' ? ' try' : ''; if (it.was) was = it.was; }
   else if (shown) { val = g.ans; box += ' ok'; was = it.retry && it.pick2 !== -1 ? it.given2 : it.pick !== -1 ? it.given : ''; say = ', the answer'; }
   else if (ok) { val = it.retry ? it.given2 : it.given; box += ' ok'; was = it.retry ? it.given : ''; say = ', right'; }
   else if (stage === 'miss') { val = ''; was = it.given; box += ' try'; say = ', wrong'; }
   else { val = ''; was = it.given2; box += ' bad'; say = ', wrong'; }
-  ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', g.key].forEach(function (c) {   // two rows by the thumb: the page keeps the question in sight
-    if (!c) return;
-    keys += '<button type="button" class="gm-key' + (c === '-' ? ' tall neg' : c === '.' ? ' tall' : '') + '" data-act="gk" data-k="' + c + '"' + (ask ? '' : ' aria-disabled="true"') +
-      (c === '6' && g.key ? ' style="grid-row:2;grid-column:1"' : '') + (c === '-' ? ' aria-label="Minus"' : '') + '>' + (c === '-' ? '(−)' : c) + '</button>';
-  });
-  return '<div class="gm gm-num' + (ask ? '' : ' over') + '"><div class="gm-field" role="status" aria-label="' + (val ? 'Your answer: ' + esc(val) : was ? 'Struck out: ' + esc(was) : 'Type the answer') + say + '">' +
+  return '<div class="gm gm-num' + (ask ? '' : ' over') + '"><div class="gm-field" role="status" aria-label="' + esc(gNumSay(val, was)) + say + '">' +
     (was ? '<s class="gm-was num">' + esc(String(was).replace('-', '−')) + '</s>' : '') + '<span class="' + box + '"><span class="gm-val num">' + esc(String(val || '').replace('-', '−')) + '</span>' +
-    '</span></div><div class="gm-pad"><div class="gm-pad-top"><button type="button" class="gm-key del" data-act="gk" data-k="del"' +
-    (ask ? '' : ' aria-disabled="true"') + ' aria-label="Delete">' + li('del', 26) + '</button></div><div class="gm-keys' + (g.key ? ' six' : '') + '">' + keys + '</div></div></div>';
+    '</span></div>' + gPadHtml(['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map(function (c) { return gKeyHtml(c, c, ask, ''); }).join(''), ask,   // two rows by the thumb: the page keeps the question in sight
+      g.key === '-' ? gKeyHtml('-', '(−)', ask, ' neg', ' aria-label="Minus"') : g.key ? gKeyHtml(g.key, g.key, ask, '') : '') + '</div>';
 }
+function gNumSay(val, was) { return val ? 'Your answer: ' + val : was ? 'Struck out: ' + was : 'Type the answer'; }
 /* order: a tap picks a card up; a tap on another swaps the two; a tap on the same one puts it down */
 ACTIONS.gc = function (el) {
   var it = gIt(), k = parseInt(el.getAttribute('data-i'), 10), a;
@@ -13149,33 +13153,17 @@ ACTIONS.gc = function (el) {
 function gSwap(it, a, b) {
   gPaint(it, function () { var t = it.at[a]; it.at[a] = it.at[b]; it.at[b] = t; it.lift = -1; it.moved = true; });
 }
-/* spell: a letter from the tray goes to the first free place; a letter in its place goes back to the tray */
-ACTIONS.gt = function (el) {
-  sfx('key');
-  var it = gIt(), x = parseInt(el.getAttribute('data-i'), 10), k;
-  if (!it || it.g.t !== 'spell' || !(x >= 0 && x < it.g.tiles.length) || it.slots.indexOf(x) >= 0) return;
-  k = gNext(it);
-  if (k < 0) { sense('refuse'); return; }
-  gPaint(it, function () { it.slots[k] = x; });
-};
+/* spell: a letter in its place, tapped, goes back to the tray (the keys: gKey, gLetter) */
 ACTIONS.gs = function (el) {
   var it = gIt(), k = parseInt(el.getAttribute('data-i'), 10);
   if (!it || it.g.t !== 'spell' || !(k >= 0 && k < it.g.n) || it.lock[k] || it.slots[k] < 0) return;
-  gPaint(it, function () { it.slots[k] = -1; });
+  gPut(it, k, -1);
 };
-/* 3.263.0 the keypad's Delete: the last letter placed goes back to the tray */
-ACTIONS.gsd = function () {
-  sfx('key');
-  var it = gIt(), k;
-  if (!it || it.g.t !== 'spell') return;
-  for (k = it.g.n - 1; k >= 0; k--) if (it.slots[k] >= 0 && !it.lock[k]) break;
-  if (k < 0) return;
-  gPaint(it, function () { it.slots[k] = -1; });
-};
-/* num: the app's own keys (a phone's keyboard would cover half the question and move the page) */
+/* the app's own keys (a phone's keyboard would cover half the question and move the page): every one of them, figure, letter or Delete, comes here */
 ACTIONS.gk = function (el) { sfx('key'); gKey(el.getAttribute('data-k')); };   // 3.263.3 each key its tock
 function gKey(c) {
   var it = gIt(), v;
+  if (it && it.g.t === 'spell') { gLetter(it, c); return; }
   if (!it || it.g.t !== 'num') return;
   v = it.typed;
   if (c === 'del') v = v.slice(0, -1);
@@ -13186,20 +13174,47 @@ function gKey(c) {
   if (gTypeInPlace(it, v)) return;
   gPaint(it, function () { it.typed = v; });
 }
+/* a word's keys: a letter goes to the first free place; 3.263.0 Delete takes the last one placed back to the tray */
+function gLetter(it, c) {
+  var x = /^t\d+$/.test(c) ? +c.slice(1) : -1, k;
+  if (c === 'del') { for (k = it.g.n - 1; k >= 0; k--) if (it.slots[k] >= 0 && !it.lock[k]) { gPut(it, k, -1); return; } return; }
+  if (!(x >= 0 && x < it.g.tiles.length) || it.slots.indexOf(x) >= 0) return;
+  k = gNext(it);
+  if (k < 0) { sense('refuse'); return; }
+  gPut(it, k, x);
+}
 /* 3.264.7 (the owner: the keys bounced like a ball as the box grew): a key changes only the number in its box. Nothing else
-   is drawn anew, nothing flies: the box just takes the digit, as Brilliant's. The whole question is drawn again only when
-   Check turns ready or not (the first digit in, the last one out). */
+   is drawn anew, nothing flies: the box just takes the digit, as Brilliant's. 3.317.0 the second try too, and a word's letters (gPut) */
 function gTypeInPlace(it, v) {
-  var el = elScreens.querySelector('.gm-num .gm-field .gm-box .gm-val'), f = el && el.closest('.gm-field'),
-    ck = elScreens.querySelector('.q-dock .btn-check[data-act=check]'), was, now;
-  if (!el || !ck || qStage(it) !== 'ask' || it.was) return false;
-  /* 3.277.0 (the owner: a fast press, a fast answer) the first digit and the last Delete too: the page is no longer drawn anew,
-     Check alone turns ready (and rises) or not, in place */
-  was = gReady(it); it.typed = v; now = gReady(it);
+  var el = elScreens.querySelector('.gm-num .gm-field .gm-box .gm-val'), was;
+  if (!el || !elScreens.querySelector('.q-dock .btn-check[data-act=check]')) return false;
+  was = gReady(it); it.typed = v;
   el.textContent = String(v).replace('-', '\u2212');
-  f.setAttribute('aria-label', v ? 'Your answer: ' + v : 'Type the answer');
-  if (now !== was) { ck.disabled = !now; ck.classList.remove('rise'); if (now) { void ck.offsetWidth; ck.classList.add('rise'); } }
+  el.closest('.gm-field').setAttribute('aria-label', gNumSay(v, it.was));
+  gCheckNow(was, gReady(it));
   return true;
+}
+/* 3.317.0 a letter (x) goes to place k, or (-1) place k gives its letter back: only the places that change are drawn, where they stand, and the
+   letter's key goes or comes back. Nothing flies: a word is typed as a number is */
+function gPut(it, k, x) {
+  var stage = qStage(it), was = gReady(it), old = draw(), now, el, i;
+  function draw() { var nx = gNext(it); return it.slots.map(function (y, j) { return gPlaceHtml(it, j, nx, stage, it.lock[j] ? ' ok lock' : ''); }); }
+  it.slots[k] = x; now = draw();
+  el = elScreens.querySelectorAll('.gm-spell .gm-slot');
+  if (el.length !== now.length) { S.ckRise = !was && gReady(it); repaint(); S.ckRise = false; return; }
+  for (i = 0; i < now.length; i++) if (now[i] !== old[i]) el[i].outerHTML = now[i];
+  el = elScreens.querySelectorAll('.gm-spell .gm-key[data-tk]');
+  for (i = 0; i < el.length; i++) el[i].classList.toggle('ghost', it.slots.indexOf(+el[i].getAttribute('data-k').slice(1)) >= 0);
+  gCheckNow(was, gReady(it));
+}
+/* 3.277.0 (the owner: a fast press, a fast answer) the first figure and the last Delete too: the page is not drawn anew, Check alone turns
+   ready (and rises) or not, in place */
+function gCheckNow(was, now) {
+  var ck = elScreens.querySelector('.q-dock .btn-check[data-act=check]');
+  if (!ck || now === was) return;
+  ck.disabled = !now;
+  if (now && ck.classList.contains('rise')) { ck.classList.remove('rise'); void ck.offsetWidth; }   // (only a rise still on it has to be started afresh: that makes the phone lay the page out in the middle of a tap)
+  ck.classList.toggle('rise', now);
 }
 /* the keys of a computer type the number too (Enter checks it) */
 function gKeyEv(ev) {
@@ -13271,7 +13286,7 @@ function gFit(sc) {
   var it = S && !S.exam && !S.done ? S.items[S.i] : null, body, dock, all, over, room;
   if (!it || !it.g || S.gFit === S.i || !sc) return;
   S.gFit = S.i;
-  body = sc.querySelector('.q-body'); dock = sc.querySelector('.q-dock'); all = sc.querySelectorAll('.gm-card,.gm-key,.gm-slot,.gm-bank .gm-tile,.gf-tray .gf-slot');
+  body = sc.querySelector('.q-body'); dock = sc.querySelector('.q-dock'); all = sc.querySelectorAll('.gm-card,.gm-key,.gm-slot,.gf-tray .gf-slot');
   if (!body || !dock || !all.length) return;
   over = zR(all[all.length - 1]).bottom - zR(dock).top;
   room = zR(body).top - zR(sc).top - 8;
@@ -16257,7 +16272,7 @@ function qTapAway(t) {
     pos = pos === null ? null : parseInt(pos, 10);
     if (pos !== null && !(typeof it.order[pos] === 'number' && it.order[pos] !== it.pick)) pos = null;   // the option found wrong stays out
     if (pos !== null) { act.classList.add('sel', 'sel-in'); sense('select'); }
-    key = act && act.getAttribute('data-act') === 'gk' && it.g && it.g.t === 'num' ? act.getAttribute('data-k') : null;   // 3.282.0 (the owner's pick A) a key touched on the Try again sheet is not lost: it starts the new try and types
+    key = act && act.getAttribute('data-act') === 'gk' ? act.getAttribute('data-k') : null;   // 3.282.0 (the owner's pick A) a key touched on the Try again sheet is not lost: it starts the new try and types
     if (key !== null) sfx('key');
     ACTIONS.retry(pos, key);
     return true;
@@ -16272,7 +16287,7 @@ function onClick(ev) {
   if (t !== elModal && !locked() && !busyOn && qTapAway(t)) return;
   if (Date.now() - swEnd < 350) return;                             // 3.72.0 the end of a swipe is not a tap
   el = upTo(t, 'data-act');
-  if (el && /^(pick|gc|gs|gt|gk)$/.test(el.getAttribute('data-act')) && el.getAttribute('aria-disabled') === 'true') return;   // 3.101.0 a game's resting keys, cards and slots too (they are not disabled, so a tap on them is heard: after Not quite it is Try again)   // 3.40.2 a locked option: no knock, nothing (only the options: a not-ready sign-in button still answers)
+  if (el && /^(pick|gc|gs|gk)$/.test(el.getAttribute('data-act')) && el.getAttribute('aria-disabled') === 'true') return;   // 3.101.0 a game's resting keys, cards and slots too (they are not disabled, so a tap on them is heard: after Not quite it is Try again)   // 3.40.2 a locked option: no knock, nothing (only the options: a not-ready sign-in button still answers)
   if (t === elModal) {                                              // tap outside the dialog closes it —
     if (backdropDown && !locked()) closeModal();                     // but only if the press also started outside
     backdropDown = false;                                           // (dragging to select text must not close it)
