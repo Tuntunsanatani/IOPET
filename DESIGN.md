@@ -799,7 +799,7 @@ heard):
 |---|---|---|
 | 60 ms (`--q-ans`) | pulse 1 | the card's border and words go from the flame to the green (`--t-fade` 200 ms, colours only; 3.56.0, Brilliant's: the spring from 96 %, the ring of light and the sparks are gone); the ✓ is drawn and its disc fades in round it (`--q-mark`, `--t-fade`; Brilliant's, 3.55.0); the sheet starts to rise (`--q-sheet`) |
 | 60 ms (`--q-sheet`) | pulse 2 | the sheet comes up whole: "Correct!", ? and a lit Continue with it (3.263.0, the owner, as Brilliant; until then "Correct!" popped at 200 ms and Continue lit at 340 ms). Check pressed, Skip greys with it in the same moment and takes no tap |
-| 1000 ms (`--q-try`) | | a first miss only: the answer tried lets its Try-again colour go and fades to grey (§0 row 23) |
+| 1000 ms (`--q-try`) | | a first miss only: the answer tried, which took the Try-again colour at once (over `--t-in`, 110 ms), lets it go and fades to grey (§0 row 23) |
 | 1000 ms (`--q-xp`) | its own coin | the XP pops and counts up (+0 to +10 in six steps), on its own: after the right answer's sound and its tick are over (3.261.0, the owner; was 270, then 480) |
 
 - On the question, only colours move (3.56.0, the owner: "no extra animation, just like Brilliant"): choosing turns an

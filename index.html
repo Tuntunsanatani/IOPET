@@ -1728,7 +1728,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .opts .opt-btn.ok-in{animation-name:q-ok-r}
 .qz .opts .opt-btn.ok-show{animation-name:q-show-r}
 .qz .opts .opt-btn.wrong.shake,.qz .opts .opt-btn.wrong.fade{animation-name:q-bad-r}
-.qz.q-try .opts .opt-btn.wrong.fade{animation:q-try-out-r var(--t-fade) var(--ease-std) var(--q-try) backwards,q-try-in-r var(--t-fade) var(--ease-std) var(--q-ans) backwards}   /* 3.317.0 it comes out of the choice's charcoal as every answer does (it changed in one picture since 3.143.0) */
+.qz.q-try .opts .opt-btn.wrong.fade{animation:q-try-out-r var(--t-fade) var(--ease-std) var(--q-try) backwards,q-try-in-r var(--t-in) var(--ease-std) backwards}   /* 3.317.0 it comes out of the choice's charcoal (it changed in one picture since 3.143.0), at once and quickly: its second in the sheet's colour stays whole (§0 row 23) */
 @keyframes q-sel-r{from{background-color:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}}
 @keyframes q-ok-r{from{background-color:var(--off);color:var(--neutral);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral)}}
 @keyframes q-show-r{from{opacity:var(--o0,1);background-color:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}}
@@ -1859,7 +1859,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .gm .bad{opacity:.4;border-color:var(--edge);background:var(--surface);box-shadow:var(--edge-in)}   /* 3.102.0 (the owner: one rule) a game's wrong piece speaks as a wrong option: faded, no red; the sheet says it */
 .qz.q-try .opt-btn.wrong.fade,.qz.q-try .gm .bad.shake{animation:q-try-out var(--t-fade) var(--ease-std) 1s backwards}   /* 3.143.0 (the owner) a first miss wears the Try-again sheet's colour as it is checked, then after 1 s fades to the grey of any wrong answer, so the next choice is made over a quiet page; drawn again (Try again tapped) it is grey at once. Options and games alike */
 .qz.q-try .opt-btn.wrong.fade .opt-mk,.qz.q-try .gm .bad.shake .opt-mk{animation:q-try-mk var(--t-fade) var(--ease-std) 1s backwards}
-.qz.q-try .opts .opt-btn.wrong.fade .opt-mk,.qz.q-try .gm-order .bad.shake .opt-mk{animation:q-try-mk var(--t-fade) var(--ease-std) var(--q-try) backwards,q-try-mk-in var(--t-fade) var(--ease-std) var(--q-mark) backwards}
+.qz.q-try .opts .opt-btn.wrong.fade .opt-mk,.qz.q-try .gm-order .bad.shake .opt-mk{animation:q-try-mk var(--t-fade) var(--ease-std) var(--q-try) backwards,q-try-mk-in var(--t-in) var(--ease-std) backwards}
 @keyframes q-try-mk-in{from{opacity:0;background:var(--try-sheet);color:var(--bg)}to{opacity:1;background:var(--try-sheet);color:var(--bg)}}   /* (the whole mark: its light cross alone cut the corner out of the dark line) */
 @keyframes q-try-out{from{opacity:1;background:var(--surface);border-color:var(--try-sheet);box-shadow:inset 0 0 0 .34px var(--try-sheet);color:var(--ink)}}
 @keyframes q-try-mk{from{background:var(--try-sheet);color:var(--bg)}}
@@ -1898,7 +1898,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .gm .gm-card.bad,.gm .gm-tile.bad{box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
 .gm .gm-card.sel-in{animation-name:q-sel-r}
 .qz .gm .ok-show{animation-name:q-show-r}
-.qz.q-try .gm .bad.shake{animation:q-try-out-r var(--t-fade) var(--ease-std) var(--q-try) backwards,q-try-in-g var(--t-fade) var(--ease-std) var(--q-ans) backwards}
+.qz.q-try .gm .bad.shake{animation:q-try-out-r var(--t-fade) var(--ease-std) var(--q-try) backwards,q-try-in-g var(--t-in) var(--ease-std) backwards}
 .gm-field.ok-in{animation:gm-ok-f var(--t-fade) var(--ease-std) var(--q-ans) backwards}
 @keyframes gm-ok-f{from{border-color:var(--neutral);background-color:var(--off);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral)}}   /* 3.56.0 the typed answer, from the flame to the green: colours only (the spring is gone) */
 .gm .ok-show{animation:q-show var(--t-state) var(--ease-std) var(--q-show) backwards}   /* the answer, shown after a miss */
@@ -16210,6 +16210,14 @@ ACTIONS.toggle = function (el) {
 function segPick(el) {
   [].forEach.call(el.parentNode.children, function (b) { b.classList.toggle('on', b === el); if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', b === el ? 'true' : 'false'); });
 }
+/* the same where the page hangs on the choice and is drawn anew (Admin): the colour goes on from the part that was chosen */
+function segAnew(act) {
+  var on = function () { var k = -1; qsa('[data-act=' + act + ']').forEach(function (b, i) { if (b.classList.contains('on')) k = i; }); return k; }, was = on(), now, l;
+  repaint(); now = on(); l = qsa('[data-act=' + act + ']');
+  if (now < 0 || was === now || !l[was]) return;
+  l.forEach(function (b) { b.style.transition = 'none'; }); segPick(l[was]); void l[was].offsetWidth;
+  l.forEach(function (b) { b.style.transition = ''; }); segPick(l[now]);
+}
 ACTIONS.theme = function (el) {
   var v = el.getAttribute('data-v'), go;
   if (THEMES.indexOf(v) < 0 || user.settings.theme === v) return;
@@ -17647,8 +17655,8 @@ function admTop() { var e = top(); if (e) e.p = e.p || {}; return e; }
 function admKeep(e) { e.p.note = val('adm-note'); e.p.email = val('adm-email'); e.p.gnote = val('adm-gnote'); }      // 3.9.7 what is typed survives a redraw
 function admUp(ok, text) { var e = admTop(); if (e && e.s === 'admin') { e.p.up = { ok: ok, text: text }; e.p.meta = null; repaint(); } }
 function admState(err) { return err === 'offline' ? 'No internet connection.' : err === 'denied' ? 'The database refused (is this account an admin? are the new rules published?).' : 'Something went wrong (' + err + ').'; }
-ACTIONS['adm-pack'] = function (el) { var e = admTop(); e.p.pack = el.getAttribute('data-id'); admKeep(e); e.p.made = null; e.p.given = null; e.p.glist = null; repaint(); };
-ACTIONS['adm-n'] = function (el) { var e = admTop(); e.p.n = parseInt(el.getAttribute('data-n'), 10) || 1; admKeep(e); repaint(); };
+ACTIONS['adm-pack'] = function (el) { var e = admTop(); e.p.pack = el.getAttribute('data-id'); admKeep(e); e.p.made = null; e.p.given = null; e.p.glist = null; segAnew('adm-pack'); };
+ACTIONS['adm-n'] = function (el) { var e = admTop(); e.p.n = parseInt(el.getAttribute('data-n'), 10) || 1; admKeep(e); segAnew('adm-n'); };
 ACTIONS['adm-make'] = function () {
   var e = admTop(), k = packById(e.p.pack) || PACKS[0], n = clamp(e.p.n || 1, 1, PACK_CODES_MAX), note = val('adm-note').replace(/\s+/g, ' ').slice(0, 60);
   busy('Making ' + (n === 1 ? 'a code' : n + ' codes') + '…');
