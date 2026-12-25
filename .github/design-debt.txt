@@ -5,7 +5,6 @@ offGrid   .fig-wide { margin:6px 0 }
 offGrid   .figs { margin:10px 0 2px }
 offGrid   .lvl-medal { margin:-18px 0 0 -15px }
 offGrid   .path .ch-name { margin-top:5px }
-offGrid   .ripple { margin:-22px 0 0 -22px }
 offGrid   .sub-header.titled { margin-top:-6px }
 rawColor  .cele-icon .chi { filter:drop-shadow(0 12px 14px rgba(0,0,0,.35)) }
 rawColor  .cele.sk { background:radial-gradient(80% 45% at 50% 30%,rgba(255,216,77,.14),transparent 75%),var(--bg) }
@@ -20,7 +19,6 @@ rawColor  .fv-h4 { stroke:#1E8A40 }
 rawColor  .lvl-track>i { background:hsl(var(--h),90%,52%) }
 rawColor  .modal::before { background:rgba(var(--veil-c),calc(.5 * var(--vo))) }
 rawColor  .qz>.q-dock::before { background:rgba(var(--veil-c),calc(.5 * var(--vo))) }
-rawColor  .splash { background:#1C1C1C }
 rawColor  [data-theme="light"] .cele.sk { background:radial-gradient(80% 45% at 50% 30%,rgba(255,196,0,.20),transparent 75%),var(--bg) }
 rawColor  [data-theme="light"] .lvl-track>i { background:hsl(var(--h),85%,38%) }
 rawEase   input:-webkit-autofill { transition:background-color 99999s ease-out 0s }
@@ -33,7 +31,6 @@ rawSize   .empty-ico { font-size:34px }
 rawSize   .hero-emoji { font-size:56px }
 rawSize   .icon-btn { font-size:17px }
 rawSize   .m-emoji { font-size:40px }
-rawSize   .menu-ico { font-size:18px }
 rawSize   .pack-ico { font-size:21px }
 rawSize   .pr-big { font-size:64px }
 rawSize   .prof-avatar { font-size:36px }

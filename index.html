@@ -96,7 +96,7 @@
      The old names (--cream60, --pur-bg, --flame …) stay as aliases, so every rule keeps working. */
   --hl1:#FFD60A;--hl1-e:#FFD60A;--hl2:#38BDF8;--hl2-e:#38BDF8;--hl3:#F472B6;--hl3-e:#F472B6;--hl4:#4ADE80;--hl4-e:#4ADE80;   /* 3.65.0 a reason's coloured parts: bright on the dark panel */
   --bg:#1C1C1C;--bg-deep:#1C1C1C;--surface:#1C1C1C;--surface-2:#303030;--surface-3:#3A3A3A;
-  --done-bg:#261E15;--path-on:#261E15;--new-ink:#FFFFFF;--path-done:#261E15;--veil:rgba(28,28,28,.5);--fld-note:#4A4A4A;--veil-c:28,28,28;--done-line:#FF8D23;--lip:6px;
+  --done-bg:#261E15;--new-ink:#FFFFFF;--path-done:#261E15;--veil:rgba(28,28,28,.5);--fld-note:#4A4A4A;--veil-c:28,28,28;--done-line:#FF8D23;--lip:6px;
   --win:#2DCC5A;--miss-sheet:#2E2E2E;--off:#222222;   /* 3.32.0 a right answer, as vivid as Brilliant's (measured: sheet #00350D, button #22B14C); a miss is neutral; not ready lies faint */
   --right:#2FEB64;--right-opt:var(--right);--right-opt-ink:var(--right);--right-lip:#25B84E;--right-sheet:#0E4520;--right-opt-bg:#0A2914;--right-ink:#6CF294;--on-right:#FFFFFF;   /* 3.42.0 a right answer: Brilliant's green one step brighter (the owner, back from the leaf of 3.41.0, which looked dull on the phone). Same hue (137°) and saturation as 3.40's #2DCC5A, more light: brighter colours are felt as more pleasant, saturated ones as more exciting (Valdez & Mehrabian 1994), so it keeps both. White words (1.6:1 dark, 1.8:1 light, the owner's choice); the ✓ white on the deeper green (FINAL 7). --win stays for the set's dots (FINAL 4) */
   --edge:#363636;--bw-edge:2px;--edge-in:inset 0 0 0 .34px var(--edge);   /* 3.30.0 Brilliant's rule, measured on the owner's phone: the panel IS the ground and its border
@@ -141,9 +141,9 @@
   --warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);   /* a warning or an info box has no hue of its own; 3.29.0 a panel like any other */
   --info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);
   --pur-bg:var(--primary-soft);--pur-line:var(--line-2);
-  --nav:#1C1C1C;--nav-0:rgba(28,28,28,0);--flash:#FFFFFF;--flash-glow:rgba(255,255,255,.55);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#303030;--pn:#1C1C1C;--bar-track:#494949;--pn-line:#333333;--pn-shade:none;--pn-en:#6C6C6C;--press-hi:rgba(255,255,255,.1);--press-lo:rgba(255,255,255,0);
+  --nav:#1C1C1C;--nav-0:rgba(28,28,28,0);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#303030;--pn:#1C1C1C;--bar-track:#494949;--pn-line:#333333;--pn-shade:none;--pn-en:#6C6C6C;
   --pn-on:#241D12;--pn-on-line:#4A3A1F;   /* a chapter on the go or passed: a faint warmth of the flame on its panel */
-  --ripple:rgba(255,255,255,.14);--tap-line:var(--primary);--tap-tint:rgba(255,159,10,.14);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--cv-gl:rgba(40,40,40,.68);--cv-gl-on:rgba(54,54,54,.76);--tap-ring:rgba(255,159,10,.34);   /* a touch on a chapter: the course colour (green is for "right") */
+  --tap-line:var(--primary);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--cv-gl:rgba(40,40,40,.68);--cv-gl-on:rgba(54,54,54,.76);   /* a touch on a chapter: the course colour (green is for "right") */
   --modal:var(--surface);--scrim:rgba(0,0,0,.66);--toast:#323232;--shadow:rgba(0,0,0,.5);
   --photo-veil:rgba(0,0,0,.45);--shade-near:rgba(0,0,0,.3);--shade-far:rgba(0,0,0,.5);   /* 3.302.0 on a photo, alike in both themes: the veil outside the cover's band, the sheet's shadow */
   --glow-a:rgba(255,159,10,.20);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.12);   /* only the celebration glows (--glow-a) */
@@ -186,7 +186,7 @@
   --q-ans:60ms;--q-ready:30ms;--q-flat:0ms;--t-rise:100ms;--q-dim:80ms;--q-mark:60ms;--q-sheet:60ms;--q-title:200ms;--q-show:240ms;--q-xp:1000ms;--q-go:340ms;   /* 3.261.0 (the owner, 14 Dec 2026) the XP, its coin and its count come on their own, once the right answer's sound (heard to ~900 ms on a phone) and its tick are over: --q-xp 1000 ms. 3.43.0 the right answer's beats follow its sound (the owner): the first soft pulse heard at ~60 ms (green, ✓, the sheet), the second at 200 ("Correct!"), E5 at 270 (the XP), the top note, its chord and the third pulse at 340 (Continue; the sparks until 3.56.0); a phone plays a sound about 60 ms late, so the eye and the ear meet */
   --t-xp:300ms;--ease-win:cubic-bezier(.34,1.7,.5,1);--q-step:40ms;--t-blink:1060ms;--t-dot:460ms;--t-dot-in:90ms;--ease-dot:cubic-bezier(.2,1.55,.36,1);   /* 3.33.0 a game's places light one after another; the caret blinks */
   /* what leaves goes evenly (--ease-leave), so it answers in its first frame and never jumps */
-  --ease-swift:cubic-bezier(.25,1,.5,1);--t-press-dn:90ms;--t-spin:800ms;--ease-leave:linear;--t-out:80ms;--t-in:110ms;--t-in-at:20ms;--t-late:120ms;--t-late-at:120ms;
+  --t-quick:200ms;--ease-quick:cubic-bezier(.33,.6,.2,1);--t-soft:300ms;--ease-soft:cubic-bezier(.33,.6,.2,1);--ease-swift:cubic-bezier(.25,1,.5,1);--t-press-dn:90ms;--t-spin:800ms;--ease-leave:linear;--t-out:80ms;--t-in:200ms;--t-in-at:20ms;--t-late:200ms;--t-late-at:420ms;
   --phone-r:0px;                   /* the phone's corners: none (3.58.0: a tablet has no phone frame any more; it was 40px) */
   --font-display:'IOPET Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;
   --font-body:'IOPET Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;--font-doc:'IOPET Slab','Roboto Slab',Georgia,serif;
@@ -199,7 +199,7 @@
   /* LIGHT: a matte light grey page, white cards, the same meanings. The flame is too light for letters on white, so text and
      thin marks use its deeper tones (--primary-ink 5.6:1, --primary for marks 3.5:1); the button keeps the bright flame. */
   --bg:#FFFFFF;--bg-deep:#E6E6E6;--surface:#FFFFFF;--surface-2:#F7F7F7;--surface-3:#EDEDED;
-  --edge:#E5E5E5;--done-bg:#F7F0E8;--path-on:#F7F0E8;--new-ink:#0E4520;--path-done:#F7F0E8;--veil:rgba(255,255,255,.5);--fld-note:#D0D0D0;--veil-c:255,255,255;--win:#29CC57;--miss-sheet:#EBEBEB;--off:#F5F5F5;--right:#2DE060;--right-opt:var(--right);--right-opt-ink:var(--right-lip);--right-lip:#18B348;--right-sheet:#CFF8DB;--right-opt-bg:#EFFCF3;--right-ink:#0E7C3A;   /* 3.32.0 Brilliant's, measured: sheet #D3F5DD, button #29CC57 on #15B440; not ready #F2F2F2 with #C2C2C2 */   /* 3.30.0 Brilliant's rule: white panel on the white page, a #E5E5E5 border */
+  --edge:#E5E5E5;--done-bg:#F7F0E8;--new-ink:#0E4520;--path-done:#F7F0E8;--veil:rgba(255,255,255,.5);--fld-note:#D0D0D0;--veil-c:255,255,255;--win:#29CC57;--miss-sheet:#EBEBEB;--off:#F5F5F5;--right:#2DE060;--right-opt:var(--right);--right-opt-ink:var(--right-lip);--right-lip:#18B348;--right-sheet:#CFF8DB;--right-opt-bg:#EFFCF3;--right-ink:#0E7C3A;   /* 3.32.0 Brilliant's, measured: sheet #D3F5DD, button #29CC57 on #15B440; not ready #F2F2F2 with #C2C2C2 */   /* 3.30.0 Brilliant's rule: white panel on the white page, a #E5E5E5 border */
   --line:#E5E5E5;--outline:#8A8A8A;--ok-tint:rgba(11,148,104,.08);--field-bad:#C9584E;--bad-tint:rgba(217,45,32,.04);--line-2:#C7C7C7;--fill:rgba(20,20,20,.05);--dot-ring:rgba(20,20,20,.04);--fill-2:rgba(20,20,20,.09);--ink-skip:rgba(20,20,20,.75);
   --ink:#141414;--ink2:#4D4D4D;--ink3:#6A6A6A;--ink-deco:#A3A3A3;--ink-off:#D2D2D2;--ink-x:#A3A3A3;--flag:rgba(20,20,20,.4);   /* 18.4, 8.4 and 5.4:1 on white (3.22.0: secondary was #5E5E5E, 6.5:1, one small step from tertiary; dark has 14.9 / 8.0 / 5.2) */
   --kp-pad:#EDEDED;--kp-key:#FFFFFF;--kp-lip:#CFCFCF;--kp-key2:#DCDCDC;--kp-key2-lip:#BDBDBD;--kp-blue:#141414;--kp-bkey:#2E2E2E;--kp-bkey-lip:#0A0A0A;--kp-line:rgba(255,255,255,.7);--kp-on:#FFFFFF;
@@ -220,8 +220,8 @@
   --purple-dark:#CC6A0C;
   --green:var(--good-ink);--red:var(--wrong-ink);--blue:#1F58CC;--orange:var(--primary-ink);
   --ok-line:#B4E6D3;--bad-line:#F5C2BD;--warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);--info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);--pur-line:var(--line-2);
-  --nav:#FFFFFF;--nav-0:rgba(255,255,255,0);--flash:#141414;--flash-glow:rgba(20,20,20,.16);--lock:#141414;--lock-hi:#FF8D23;--navsel:#E3E3E3;--pn:var(--surface);--bar-track:var(--fill-2);--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;--pn-en:#B1B1B1;--press-hi:rgba(0,0,0,0);--press-lo:rgba(0,0,0,.025);--pn-on-line:#F5D3A3;
-  --ripple:rgba(20,20,20,.09);--tap-line:var(--primary);--tap-tint:rgba(255,159,10,.10);--glass:rgba(255,255,255,.5);--glass-hi:rgba(255,255,255,.95);--glass-edge:rgba(255,255,255,.6);--glass-sh:rgba(163,82,0,.14);--cv-gl:rgba(255,255,255,.52);--cv-gl-on:rgba(255,255,255,.76);--tap-ring:rgba(255,159,10,.26);--scrim:rgba(20,20,20,.40);--toast:#141414;--shadow:rgba(20,20,20,.14);
+  --nav:#FFFFFF;--nav-0:rgba(255,255,255,0);--lock:#141414;--lock-hi:#FF8D23;--navsel:#E3E3E3;--pn:var(--surface);--bar-track:var(--fill-2);--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;--pn-en:#B1B1B1;--pn-on-line:#F5D3A3;
+  --tap-line:var(--primary);--glass:rgba(255,255,255,.5);--glass-hi:rgba(255,255,255,.95);--glass-edge:rgba(255,255,255,.6);--glass-sh:rgba(163,82,0,.14);--cv-gl:rgba(255,255,255,.52);--cv-gl-on:rgba(255,255,255,.76);--scrim:rgba(20,20,20,.40);--toast:#141414;--shadow:rgba(20,20,20,.14);
   --glow-a:rgba(255,159,10,.14);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.10);
   --bar:#FFFFFF;
   --ic-p:#FFFFFF;--ic-ps:#CFCFCF;--ic-pes:#8E8E8E;--ic-pef:#E4E4E4;--ic-pedge:#B5B5B5;   /* 3.29.0 neutral: the light look has no warm grey */
@@ -279,21 +279,20 @@ sub,sup{font-size:.72em;line-height:0}
 .screen{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
 /* 3.298.0 ONE PAGE TO THE NEXT (the owner, 22 Dec 2026: nothing may shift, no wait, as smooth as iOS). Every page, a tab's too,
-   changes the same way: the page left fades out where it lies (80 ms, evenly), and the new one, already whole in its place
-   under it, fades in with it (110 ms, from 20 ms on; 3.301.0, it was 160 from 40). So two pages' words are never both strong,
-   and no frame is empty. Opacity only, on the compositor: nothing slides, nothing is drawn again (pageOut). The bottom bar
+   changes the same way. 3.317.0 (the owner, 25 Dec 2026, his pick of three, "as Brilliant's"): the new page, whole and in its
+   place, comes in one piece over the one that goes, both on the soft spring (300 ms, 90 % of it in the first 200). So no
+   part of a page comes by itself, and no frame is empty. Opacity only, on the compositor: nothing slides, nothing is drawn again (pageOut). The bottom bar
    fades when it comes or goes, and stays as it is between two tabs.
-   3.301.0 WHAT MATTERS COMES FIRST (the owner, 23 Dec 2026): what a page is for comes with the page; what is there only to
-   know (the list under .scr-in) comes just after, from 120 ms on, as fast. Out of the opening (.from-sp) the same order,
-   calmer. A new page's quiet part goes on the list; what is not on it comes first.
+   3.301.0 WHAT MATTERS COMES FIRST (the owner, 23 Dec 2026) is kept out of the opening (.from-sp): what a page is for comes with
+   the page, what is there only to know (the list under .from-sp) just after. A new page's quiet part goes on that list.
    3.315.0 NO WAIT AT A TAB (the owner, 24 Dec 2026): .scr-off is an empty box, kept for the next page; .scr-rdy a tab's page built
    beforehand (rdyRun): laid out, but neither painted, nor touched, found or read aloud, and nothing in it moves. */
-.scr-off{display:none}.scr-rdy{z-index:-1;content-visibility:hidden}.scr-rdy .lk-big{animation:none}
-.scr-out{z-index:39;overflow:hidden;will-change:opacity;animation:scr-out var(--t-out) var(--ease-leave) both}
-.scr-in{z-index:0;will-change:opacity;animation:scr-in var(--t-in) var(--ease-swift) var(--t-in-at) both}
-.scr-in.from-sp,.scr-in.from-sp~.bottom-nav{--t-in:200ms;--t-in-at:260ms;--t-late:200ms;--t-late-at:420ms}
-.scr-in .hm-top,.scr-in .mat-hero,.scr-in .ch-new,.scr-in .chp-why,.scr-in .ach-strip,.scr-in .pf-add,.scr-in .hi-s,.scr-in .au-ghost,.scr-in .au-terms,.scr-in .au-foot,.scr-in .q-dock:not(.res),.scr-in .pi-past,.scr-in .pi-pass,.scr-in .stat-grid,.scr-in .sign-out,.scr-in .foot-note,.scr-in .about,.scr-in .doc-date,.scr-in .pe-note,
-.scr-in .progress>.card:not(.empty),.scr-in .page>.alert.info,.scr-in.from-sp~.bottom-nav{animation:scr-in var(--t-late) var(--ease-swift) var(--t-late-at) both}
+.scr-off{display:none}.scr-rdy{z-index:-1;content-visibility:hidden}.scr-rdy .lk-big.lk-big:before{animation:none}
+.scr-out{z-index:0;overflow:hidden;will-change:opacity;animation:scr-out var(--t-soft) var(--ease-soft) both}
+.scr-in{z-index:39;will-change:opacity;animation:scr-in var(--t-soft) var(--ease-soft) both}
+.scr-in.from-sp{--t-in-at:260ms;animation:scr-in var(--t-in) var(--ease-swift) var(--t-in-at) both}
+.scr-in.from-sp .hm-top,.scr-in.from-sp .mat-hero,.scr-in.from-sp .ch-new,.scr-in.from-sp .chp-why,.scr-in.from-sp .ach-strip,.scr-in.from-sp .pf-add,.scr-in.from-sp .hi-s,.scr-in.from-sp .au-ghost,.scr-in.from-sp .au-terms,.scr-in.from-sp .au-foot,.scr-in.from-sp .q-dock:not(.res),.scr-in.from-sp .pi-past,.scr-in.from-sp .pi-pass,.scr-in.from-sp .stat-grid,.scr-in.from-sp .sign-out,.scr-in.from-sp .foot-note,.scr-in.from-sp .about,.scr-in.from-sp .doc-date,.scr-in.from-sp .pe-note,
+.scr-in.from-sp .progress>.card:not(.empty),.scr-in.from-sp .page>.alert.info,.scr-in.from-sp~.bottom-nav{animation:scr-in var(--t-late) var(--ease-swift) var(--t-late-at) both}
 @keyframes scr-out{to{opacity:0}}
 @keyframes scr-in{from{opacity:0}}
 .screen.qn{animation:none}.screen.qn .qz>:not(.q-header){animation:qn-o var(--t-q-in-o) var(--ease-std) both}.screen.qn .qz>.q-body,.screen.qn .qz>.opts,.screen.qn .qz>.gm{animation:qn-o var(--t-q-in-o) var(--ease-std) both,qn-x var(--t-q-in) var(--ease-std) both}.qz.qn-out>:not(.q-header){opacity:0;transition:opacity var(--t-q-out) var(--ease-std),transform var(--t-q-out) var(--ease-q-out)}.qz.qn-out>.q-body,.qz.qn-out>.opts,.qz.qn-out>.gm{transform:translateX(var(--q-out-x))}@keyframes qn-o{from{opacity:0}}@keyframes qn-x{from{transform:translateX(var(--q-in-x))}}   /* 3.160.0 (the owner, on Brilliant's) one question to the next: a calm fade out and in, in place; the X and the dots stay */
@@ -355,7 +354,7 @@ sub,sup{font-size:.72em;line-height:0}
 .btn-sec,.btn-line{color:var(--ink)}
 .q-skip{color:var(--ink-skip)}   /* 3.33.1 Skip: its word a quarter fainter (the owner, §0): it must never call louder than Check. 3.33.3 the owner's pick: the ink at exactly 75 % */
 .btn-danger{background:var(--bad-bg);border:1px solid var(--bad-line);color:var(--bad-ink)}
-.link{display:inline-block;color:var(--ink2);font-size:var(--fs-md);font-weight:600;padding:12px 8px;letter-spacing:var(--ls-md)}   /* 3.24.0 one text action: grey, 15 px (orange was on Cancel, Close and Copy too); orange only where it moves you between accounts (.acc, the owner's "Create account") */
+.link{display:inline-block;color:var(--ink2);font-size:var(--fs-md);font-weight:600;padding:12px 8px;letter-spacing:var(--ls-md);transition:opacity var(--t-quick) var(--ease-quick)}   /* 3.24.0 one text action: grey, 15 px (orange was on Cancel, Close and Copy too); orange only where it moves you between accounts (.acc, the owner's "Create account") */
 .link.acc{color:var(--primary-ink)}
 .auth-switch .link{font-size:inherit;font-weight:700;padding:12px 4px}   /* inside a sentence: the sentence's size, bold; still 44 px to touch (3.22.0) */
 .link.block{display:block;width:100%;text-align:center}
@@ -363,7 +362,7 @@ sub,sup{font-size:.72em;line-height:0}
 .li.trend{margin:-2px 4px 0 0}   /* 3.29.0 the week-on-week arrow before its words */
 .pbar>i{display:block;height:100%;border-radius:var(--r-pill);background:var(--primary)}
 .pbar.thin{height:6px;margin-top:8px}
-.icon-btn{flex:none;width:var(--tap);height:var(--tap);border-radius:50%;background:var(--surface);border:var(--bw) solid var(--line-2);font-size:17px;line-height:1;text-align:center;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+.icon-btn{flex:none;width:var(--tap);height:var(--tap);border-radius:50%;background:var(--surface);border:var(--bw) solid var(--line-2);font-size:17px;line-height:1;text-align:center;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);transition:background-color var(--t-quick) var(--ease-quick)}
 .icon-btn svg{width:22px;height:22px}
 .icon-btn[data-act=back]{border:0;background:none;color:var(--ink-x);position:relative;top:-22px;left:-12px}   /* 3.37.0 the owner: every Back is an arrow (←) in the X's place (§12.18): no circle, its grey, 12 px up and left */
 .icon-btn[data-act=back]:active{background:var(--fill)}
@@ -966,10 +965,13 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .rv2>*+*{margin-top:16px}
 .rv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:12px;gap:12px}
 .rv-card[hidden]{display:none}
-.rv-card{display:flex;flex-direction:column;min-height:116px;padding:12px;text-align:left;background:var(--surface);border:var(--bw-edge) solid var(--edge);border-bottom:4px solid var(--line-2);border-radius:var(--r-md);transition:transform var(--t-press) var(--ease-swift),border-bottom-width var(--t-press) var(--ease-swift);box-shadow:var(--edge-in)}
-.rv-card.ok{border-bottom-color:var(--good)}
-.rv-card.bad{border-bottom-color:var(--wrong)}
-.rv-card:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}
+/* 3.317.0 a card in two layers: the button is its place, .rvc-f all that is seen. Under a finger the face goes 2 px down behind the line where its foot ends, so the foot gets thinner and nothing round it moves (the cards below were pushed 2 px and back) */
+.rv-card{--rl:var(--line-2);display:flex;align-items:stretch;min-height:116px;padding:0;text-align:left;transition:clip-path 0s linear var(--t-quick)}
+.rv-card.ok{--rl:var(--good)}
+.rv-card.bad{--rl:var(--wrong)}
+.rvc-f{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;padding:12px;background:var(--surface);border:var(--bw-edge) solid var(--edge);border-bottom:4px solid var(--rl);border-radius:var(--r-md);box-shadow:var(--edge-in);transition:transform var(--t-quick) var(--ease-quick)}
+.rv-card:active{clip-path:inset(-4px 0 0 0 round var(--r-md));transition-delay:0s}
+.rv-card:active .rvc-f{transform:translateY(2px)}
 .rv-top{display:flex;align-items:center;justify-content:space-between}
 .rv-n{font-size:var(--fs-cap);font-weight:700;letter-spacing:var(--ls-cap);color:var(--ink2)}
 .rv-dot{flex:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--on-mark)}
@@ -995,7 +997,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .rv-nav{display:flex;align-items:center;justify-content:space-between;margin-top:20px !important}
 .rv-nav .btn{flex:1;min-width:0;margin:0 12px}
 .rv-nav .icon-btn[disabled]{background:var(--off);border-color:var(--off);color:var(--ink-off)}   /* 3.32.1 the same not-ready look */
-.calm .rv-card{transition:none}
+.calm .rv-card,.calm .rvc-f{transition:none}
 
 /* ── PROGRESS ── */
 .progress>*+*,.profile>*+*{margin-top:var(--sp-sec)}   /* 3.24.0 a tab's sections: 24, as on Home */
@@ -1122,7 +1124,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .crop-zoom input::-moz-range-track,.de-rw input::-moz-range-track{height:4px;border-radius:var(--r-pill);background:var(--mark-off)}
 .crop-zoom input::-webkit-slider-thumb,.de-rw input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border:0;border-radius:50%;background:var(--knob);box-shadow:var(--knob-shadow)}
 .crop-zoom input::-moz-range-thumb,.de-rw input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--knob);box-shadow:var(--knob-shadow)}
-.ach-strip{display:flex;align-items:center;width:100%;background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:8px 16px;text-align:left}   /* 3.310.0 (the owner) a thin tile: the star and the name in its middle, no count */
+.ach-strip{transition:background-color var(--t-quick) var(--ease-quick);display:flex;align-items:center;width:100%;background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:8px 16px;text-align:left}   /* 3.310.0 (the owner) a thin tile: the star and the name in its middle, no count */
 .ach-strip .chi{margin-right:12px}
 .ach-strip-t{display:block;font-size:var(--fs-lg);font-weight:600;letter-spacing:var(--ls-lg)}
 .ach-strip .menu-arrow{margin-left:8px}
@@ -1131,11 +1133,11 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .menu-group>*{margin:0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important}
 .menu-group>*+*{border-top:var(--bw-in) solid var(--pg-line,var(--line)) !important}
 .menu-group>.card{padding:12px 16px}   /* 3.24.0 a control in a group keeps the rows' edges */
-.menu-item{display:flex;align-items:center;width:100%;min-height:64px;background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));box-shadow:var(--edge-in);border-radius:var(--r-md);padding:12px 16px;margin-top:8px !important;text-align:left}
+.menu-item{display:flex;align-items:center;width:100%;min-height:64px;background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));box-shadow:var(--edge-in);border-radius:var(--r-md);padding:12px 16px;margin-top:8px !important;text-align:left;transition:background-color var(--t-quick) var(--ease-quick)}
 .menu-group>.menu-item,.menu-group>.toggle-row{margin-top:0 !important;min-height:72px;padding-top:16px;padding-bottom:16px}.menu-group>.faq-item{margin-top:0 !important;padding:4px 0}   /* 3.145.3 a row in a group has no gap above it (the 8 px gap showed the group's edge as a step, the owner); the 8 px goes inside the row, half above and half below, so the rows stay where they were */
 .menu-item:active,.menu-item.press,.ach-strip:active,.ach-strip.press{background:var(--surface-2)}   /* 3.295.8 (the owner) a row or tile greys under the finger, and stays grey while the sheet it opened is up */
 .menu-ico{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin-right:12px}
-.mi{display:block;flex:none;overflow:visible;fill:none;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round}.mi-f{stroke:var(--ink)}.mi-f .mi-b{fill:var(--mi-in,var(--surface))}.mi-f .mi-d,.mi-f .mi-n{fill:var(--ink);stroke:none}.mi-n{fill-rule:evenodd}.mi-f .mi-q{fill:var(--pg-line,var(--fld-note));stroke:none}   /* 3.296.0 (the owner) the menu's icons: ink, the page's colour inside; 3.304.1 no shadow; 3.305.2 (the owner) as large as the icons before them: 22 px, 20 in Sign out */
+.mi{display:block;flex:none;overflow:visible;fill:none;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round}.mi-f{stroke:var(--ink)}.mi-f .mi-b{fill:var(--mi-in,var(--surface));transition:fill var(--t-quick) var(--ease-quick)}.mi-f .mi-d,.mi-f .mi-n{fill:var(--ink);stroke:none}.mi-n{fill-rule:evenodd}.mi-f .mi-q{fill:var(--pg-line,var(--fld-note));stroke:none}   /* 3.296.0 (the owner) the menu's icons: ink, the page's colour inside; 3.304.1 no shadow; 3.305.2 (the owner) as large as the icons before them: 22 px, 20 in Sign out */
 .menu-item:active,.menu-item.press,.prof-gear:active{--mi-in:var(--surface-2)}
 .menu-lbl{flex:1;min-width:0;min-width:min-content;font-size:var(--fs-md);font-weight:600;letter-spacing:var(--ls-md)}
 .menu-meta{flex:0 1 auto;max-width:52%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:var(--fs-sm);color:var(--fld-note);margin-right:4px;letter-spacing:var(--ls-sm)}   /* 3.309.0 (the owner) a row's value is quiet, under 2:1; 3.310.0 its ›, its panel's border and the rules inside are this same colour (--pg-line) */
@@ -1164,7 +1166,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .seg-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:var(--tap);padding:0 4px;border-radius:calc(var(--r-md) - 4px);font-size:var(--fs-xs);font-weight:600;text-align:center;color:var(--ink2);transition:background-color var(--t-state) var(--ease-swift);letter-spacing:var(--ls-xs)}   /* 3.22.0 44 px to touch (it was 37) */
 .seg-btn.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}   /* 3.29.0 the chosen part: a panel's own line, not a shadow */
 .stepper{display:flex;align-items:center}
-.step-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);border-radius:50%;background:var(--surface);border:var(--bw) solid var(--line-2);color:var(--ink)}
+.step-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);border-radius:50%;background:var(--surface);border:var(--bw) solid var(--line-2);color:var(--ink);transition:background-color var(--t-quick) var(--ease-quick)}
 .step-btn:active{background:var(--surface-2)}
 .step-val{flex:1;text-align:center;font-family:var(--font-display);font-size:var(--fs-2xl);font-weight:700;letter-spacing:var(--ls-2xl)}
 .step-val small{display:block;font-family:var(--font-body);font-size:var(--fs-xs);font-weight:600;color:var(--cream60);letter-spacing:var(--ls-xs)}
@@ -1193,7 +1195,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .ach-card .pbar{margin-top:auto}   /* 3.29.0 the bars of a row on one line, at the foot */
 .ach-card.locked .ach-desc{margin-bottom:8px}
 .faq-item{background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));border-radius:var(--r-md);margin-top:8px !important;overflow:hidden;box-shadow:var(--edge-in)}
-.faq-q{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:var(--h-row);padding:12px 16px;font-size:var(--fs-xs);font-weight:600;line-height:1.4;letter-spacing:var(--ls-xs)}
+.faq-q{transition:background-color var(--t-quick) var(--ease-quick);display:flex;align-items:center;justify-content:space-between;width:100%;min-height:var(--h-row);padding:12px 16px;font-size:var(--fs-xs);font-weight:600;line-height:1.4;letter-spacing:var(--ls-xs)}
 .faq-chev{flex:none;margin-left:8px;transition:transform var(--t-state) var(--ease-swift)}
 .faq-chev .li{transform:rotate(90deg)}
 .faq-item.open .faq-chev{transform:rotate(180deg)}
@@ -1260,7 +1262,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .auth-error,.auth-sub,.auth-switch,.m-text,.m-err,.m-list-item,.au-note,.au-fine,.au-steps,.alert,.nudge,.toast>span,.busy-t,.small{word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere}
 
 /* ── ACCOUNT & BACKUP ── */
-.nudge{display:flex;align-items:flex-start;width:100%;text-align:left;background:var(--info-bg);border:var(--bw-edge) solid var(--info-line);border-radius:var(--r-md);padding:12px 16px;font-size:var(--fs-xs);font-weight:600;color:var(--info-ink);line-height:1.5;box-shadow:var(--edge-in);letter-spacing:var(--ls-xs)}
+.nudge{display:flex;align-items:flex-start;width:100%;text-align:left;background:var(--info-bg);border:var(--bw-edge) solid var(--info-line);border-radius:var(--r-md);padding:12px 16px;font-size:var(--fs-xs);font-weight:600;color:var(--info-ink);line-height:1.5;box-shadow:var(--edge-in);letter-spacing:var(--ls-xs);transition:transform var(--t-quick) var(--ease-quick)}
 .nudge .li{margin:0 8px 0 0}
 .nudge .li.nudge-go{margin:0 0 0 auto;align-self:center}   /* 3.31.0 the row is the button: a chevron instead of "Tap here" */
 .nudge:active{transform:scale(.98)}
@@ -1275,23 +1277,26 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .btn.btn-primary[disabled]:active{box-shadow:none}
 
 /* ── BOTTOM NAV (CHANGE #6: solid background, no backdrop-filter) ── */
-.bottom-nav{position:absolute;left:0;right:0;bottom:0;visibility:hidden;opacity:0;z-index:40;pointer-events:none;transition:opacity var(--t-fade) var(--ease-leave),visibility var(--t-fade) var(--ease-leave)}
+.bottom-nav{position:absolute;left:0;right:0;bottom:0;visibility:hidden;opacity:0;z-index:40;pointer-events:none;transition:opacity var(--t-soft) var(--ease-soft),visibility var(--t-soft) var(--ease-leave)}
 .bottom-nav.show{visibility:visible;opacity:1}   /* 3.298.0 it comes and goes with the page, evenly */
 .mk-bk~.bottom-nav{visibility:visible;opacity:1}.mk-bk~.bottom-nav,.mk-bk~.bottom-nav .nav-ic,.bottom-nav.mk-nt{transition:none}   /* 3.306.2 with a page out of its hexagon it lies under the veil as it is and goes and comes with the You tab: no fade of its own, which was painted in every picture */
+.mk-bk~.bottom-nav .nav-item,.mk-bk~.bottom-nav .nav-ic:before,.bottom-nav.mk-nt .nav-item,.bottom-nav.mk-nt .nav-ic:before,.bottom-nav.mo-still .nav-item,.bottom-nav.mo-still .nav-ic:before{transition:none}   /* 3.317.0 nor its tab's; and a bar that comes has its tab marked already (.mo-still) */
+.calm .bottom-nav{transition:none}
 @media (prefers-reduced-motion:reduce){.bottom-nav{transition:none}}
 /* 3.9.1 the bar sits on the bottom edge, full width. No hard line on top: what scrolls under it fades into the bar over 28px —
    soft, yet the bar still reads as its own strip. A fade, not a blur: a blur behind the bar would make cheap phones stutter while scrolling. */
 .bottom-nav:before{content:'';position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(var(--nav-0),var(--nav));pointer-events:none}
 .nav-pill{display:flex;align-items:stretch;width:100%;padding:12px 0 16px;padding-bottom:calc(16px + env(safe-area-inset-bottom));background:var(--nav);pointer-events:auto}
-.nav-item{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:2px 0 0;text-align:center;color:var(--ink3);border-radius:var(--r-btn)}
-.nav-ic{display:flex;align-items:center;justify-content:center;width:70px;height:40px;border-radius:var(--r-pill);transition:background-color var(--t-state) var(--ease-swift)}
-.nav-item svg{display:block;width:35px;height:35px}
+.nav-item{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:2px 0 0;text-align:center;color:var(--ink3);border-radius:var(--r-btn);transition:color var(--t-quick) var(--ease-quick)}   /* 3.317.0 (the owner, as Brilliant's) a tab tapped: its colours change and the pill opens from its middle; no ring, no flash */
+.nav-ic{position:relative;display:flex;align-items:center;justify-content:center;width:70px;height:40px;border-radius:var(--r-pill)}
+.nav-ic:before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;border-radius:var(--r-pill);background:var(--navsel);opacity:0;transform:scaleX(.6);transition:opacity var(--t-quick) var(--ease-quick),transform var(--t-quick) var(--ease-quick)}
+.nav-item svg{position:relative;display:block;width:35px;height:35px}
 .nav-item .nav-hm{width:36px}   /* 3.316.0 (the owner's drawing) Home: a true pentagon with a door cut out (tools/icon-kit/settings/marks.js). 36 wide, so that its middle is the pill's on a whole pixel and the door's edges are sharp */
 .nav-lbl{display:block;font-size:var(--fs-lg);font-weight:400;line-height:1.2;margin-top:4px}   /* 3.12.0 (was 24px: bigger than the page titles) */
 .nav-item.active{color:var(--ink)}
-.nav-item.active .nav-ic{background:var(--navsel);color:var(--ink)}
+.nav-item.active .nav-ic:before{opacity:1;transform:none}
 .nav-item.active .nav-lbl{font-weight:700}
-.nav-item:active .nav-ic{background:var(--fill-2)}
+.nav-item:not(.active):active .nav-ic:before{opacity:.5;transform:scaleX(.8)}
 
 /* ── MODAL + TOAST (in-app, no browser confirm()/alert()) ── */
 .modal{position:absolute;top:0;right:0;bottom:0;left:0;display:none;align-items:flex-end;justify-content:center;z-index:60}
@@ -1424,7 +1429,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .mh-title[lang=hi]{font-weight:600}   /* 3.117.0 (the owner) the subject's Hindi name a little slimmer */
 .mh-desc{font-size:var(--fs-md);color:var(--ink3);line-height:1.45;margin-top:4px;letter-spacing:var(--ls-btn)}   /* 3.117.0 (the owner) 4 px closer to the name, its letters a little apart to read easily */
 .mh-desc{text-transform:uppercase;font-family:'IOPET Label',var(--font-display);font-weight:800;opacity:.8;font-size:var(--fs-cap);letter-spacing:var(--ls-cap)}   /* 3.129.0 (the owner, Brilliant measured) the English name in small spaced capitals, as on the panels; the subject's name 20 px, the bar's names 15 px */
-.mh-pill{position:relative;display:inline-flex;align-items:center;min-height:26px;padding:0 12px;border:0;border-radius:var(--r-pill);background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge),0 2px 10px var(--glass-sh);color:var(--primary-ink);font:inherit;letter-spacing:inherit;text-transform:inherit}   /* 3.116.0 (the owner) NMMS BIHAR is the button to how the tests work. 3.119.0 (the owner) slimmer (26), in glass: see-through, the page blurred behind it, a bright top edge */
+.mh-pill{position:relative;display:inline-flex;align-items:center;min-height:26px;padding:0 12px;border:0;border-radius:var(--r-pill);background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 1px 0 var(--glass-hi),inset 0 0 0 1px var(--glass-edge),0 2px 10px var(--glass-sh);color:var(--primary-ink);font:inherit;letter-spacing:inherit;text-transform:inherit;transition:opacity var(--t-quick) var(--ease-quick)}   /* 3.116.0 (the owner) NMMS BIHAR is the button to how the tests work. 3.119.0 (the owner) slimmer (26), in glass: see-through, the page blurred behind it, a bright top edge */
 .mh-pill:before{content:'';position:absolute;top:-9px;right:-6px;bottom:-9px;left:-6px}   /* 44 px to touch */
 .mh-pill:active{opacity:.7}
 .lvl{margin-top:24px;padding:0 16px 0 0}
@@ -1437,13 +1442,15 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .lvl-medal:not(.on){filter:grayscale(1);opacity:.45}
 .lvl-medal.on{transform:scale(1.2)}
 .calm .lvl-track>i,.calm .lvl-medal{transition:none}
-.subj-row{display:flex;overflow-x:auto;margin:0 -24px;padding:8px 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.subj-row::-webkit-scrollbar{display:none}
-.subj{flex:none;width:92px;margin-right:12px;display:flex;flex-direction:column;align-items:center;padding:0;background:none;border:0;color:var(--ink)}
+.subj-row{margin:0 -24px}
+.subj-sc{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}   /* 3.317.0 the bar stands; the tiles' row (.subj-tr) slides in it, under the line that stands still */
+.subj-sc::-webkit-scrollbar{display:none}
+.subj-sc:after{content:'';flex:none;width:calc(100% - 152px)}   /* room behind the last tile, so that it too can come to the first place */
+.subj-tr{flex:none;display:flex;padding:4px 24px 28px}
+.subj{position:relative;flex:none;width:92px;margin-right:12px;display:flex;flex-direction:column;align-items:center;padding:0;background:none;border:0;color:var(--ink)}
 .subj-ico{position:relative;width:92px;height:60px;border-radius:var(--r-md);border:var(--bw-edge) solid var(--edge);background:var(--surface);display:flex;align-items:center;justify-content:center;box-shadow:var(--edge-in)}
-.subj.on .subj-ico{border-color:var(--done-line);background:var(--done-bg);box-shadow:inset 0 0 0 .34px var(--done-line)}
 .subj.soon .subj-ico{border-color:var(--off);box-shadow:inset 0 0 0 .34px var(--off)}   /* 3.130.0 (the owner, Brilliant's tiles) a tile not yet open has a very light line that melts into the bar */
-.subj-ico{border-radius:var(--r-btn)}.subj.on .subj-ico{border-color:var(--primary);background:var(--path-done);box-shadow:inset 0 0 0 .34px var(--primary)}   /* 3.131.0 (the owner, Brilliant measured on his phone) tiles with 16 px corners and 14 px names; the open subject as a passed panel: its colour and ground, its line as thick as the others' (3.132.0, the owner: a thinner line broke the sameness) */
+.subj-ico{border-radius:var(--r-btn)}.subj-ico:before{content:'';position:absolute;top:-2px;right:-2px;bottom:-2px;left:-2px;border:2px solid var(--primary);border-radius:var(--r-btn);background:var(--path-done);box-shadow:inset 0 0 0 .34px var(--primary);opacity:0;transition:opacity var(--t-quick) var(--ease-quick)}.subj.on .subj-ico:before{opacity:1}.subj-ico .chi{position:relative}   /* 3.131.0 (the owner, Brilliant measured on his phone) tiles with 16 px corners and 14 px names; the open subject as a passed panel: its colour and ground, its line as thick as the others' (3.132.0, the owner: a thinner line broke the sameness) */
 .phone.bar-top::after{display:none}   /* 3.131.0 under the pinned subject bar the top fade has nothing to blend, and it dimmed the tiles' top line */
 .subj-t{font-family:'IOPET Label',var(--font-display);font-size:var(--fs-sm);font-weight:700;margin-top:8px;line-height:1.2;white-space:nowrap;letter-spacing:var(--ls-2xl)}   /* 3.120.0 (the owner, Brilliant's bar) the subjects in English, bold and close-set, in Inter */
 .subj.on .subj-t{color:var(--ink);font-weight:700}
@@ -1856,13 +1863,10 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .q-dock .q-ghost .btn.btn.btn,.btn.btn.btn.btn[disabled]{background-image:none;text-shadow:none}   /* 3.283.1 (the owner, 18 Dec 2026) the light from above only on a button that can be pressed: a grey (silent) Check, waiting or stepped back, is flat; 3.284.1 (the owner) its word has no shadow either
 .qz .btn-check[disabled],.btn.btn.btn[disabled],.btn.btn.btn[aria-disabled="true"],.au-go.au-go:not(.on){text-shadow:none;background-image:none}
 /* 3.174.0 (the owner, 9 Dec 2026, Brilliant's panels beside ours, measured): depth by shades of one colour. In the dark the page stays #141414 while the panels, the subjects' bar and the bottom bar stand a step lighter (#1C1C1C) with #333 edges; a done or chosen panel, the chosen subject and the head's glow share the colour's deepest shade (#2A1A02); in the light a clear tint (#FEF6EB); Skip keeps its plain white (no light from above) */
-.subj-row.subj-row{background:var(--nav)}.subj:not(.on) .subj-ico{background:var(--pn);border-color:var(--pn-line)}
+.subj-row.subj-row{background:var(--nav)}.subj .subj-ico{background:var(--pn);border-color:var(--pn-line)}   /* 3.317.0 what is chosen lies over the plain tile (.subj-ico:before) and only fades */
 /* 3.175.0 (the owner, 9 Dec 2026): a passed chapter's mark is its tick alone, no disc, its centre where the disc's was, larger, in the panel's own border colour. And the orange is Brilliant's brick orange, measured (#FF8D23 lines and buttons, #FFAA5C words on dark, #A3520A words on light and the lip, #CC6A0C, #663300 and #FFCB9C the drawings' sides and lights, #2A1502 / #FEF4EA a chosen panel's ground); the logo's flame keeps its own */
 [data-theme="light"] .pi-kick{color:var(--primary-ink)}
 .path .ch-badge.done .seal circle{fill:none}.path .ch-panel .ch-badge.done .seal path{stroke:var(--primary)}.path .ch-panel .ch-badge.done,.path .ch-panel .ch-badge.done .seal{width:32px;height:32px}.path .ch-panel .ch-badge.done{right:0;top:0}
-/* 3.177.0 (the owner, 10 Dec 2026, Brilliant's panels): a panel is lit from above inside its edges, whatever its state: one shade rises from its bottom edge, deepest at the edge (.41), mostly gone by the edge's own thickness and then thinning on, eased, until it melts away past half the panel's height with no line where it ends (3.177.0 second look), and a thin one (2 px) falls from its top and its sides. Pressed, it brightens where the thumb is and stays dark at the corners (--px / --py, set as the thumb comes down) */
-.path .ch-panel.ch-panel{box-shadow:var(--pn-shade) !important}
-.path .ch-panel.ch-panel:not(.k-locked):not(.k-soon):active,.path .ch-panel.ch-panel.press{background-image:radial-gradient(circle at var(--px,50%) var(--py,50%),var(--press-hi),var(--press-lo) 75%)}
 .ch-bar.ch-bar{background:var(--bar-track)}.path .ch-bar.ch-bar{flex:none;width:140px}   /* 3.181.0 (the owner, 10 Dec 2026, Brilliant measured on his phone: 140 x 4 px, the empty track #494949 on the #1C1C1C panel) a chapter bar 140 px on every phone, its empty track lifted off the dark panel */
 .gm .gm-card,.gm .gm-tile,.gm .gm-key{border-width:0}
 .gm .gm-card{padding:calc(12px + var(--bw-edge)) calc(12px + var(--bw-edge)) calc(12px + var(--bw-edge)) calc(16px + var(--bw-edge));box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}
@@ -2044,12 +2048,12 @@ a.link{text-decoration:none}
 .pay-app{display:inline-flex;align-items:center;margin-top:8px !important;padding-left:0}
 .pay-app svg{margin-right:8px}
 /* narrow phones (340 px wide or less): the side margin is 16px, so the full-width rows pull back by 16px only (last in the file: it must win) */
-@media (max-width:340px){.subj-row{margin-left:-16px;margin-right:-16px;padding-left:16px;padding-right:16px}}
+@media (max-width:340px){.subj-row{margin-left:-16px;margin-right:-16px}.subj-tr{padding-left:16px;padding-right:16px}.subj-sc:after{width:calc(100% - 136px)}.subj-row .subj-ind{left:25px}}
 /* 3.28.0 HOME (§12.12): the counts at the top, today's chapter in the middle, one card at the bottom with its button inside */
 .page.home.hm{display:flex;flex-direction:column;padding-bottom:calc(112px + env(safe-area-inset-bottom))}   /* the bar (94) and 16 */
 .hm>*+*{margin-top:var(--sp-grp)}
 .hm-top{display:flex;justify-content:space-between;align-items:center}
-.hm-pill{display:inline-flex;align-items:center;height:var(--tap);padding:0 16px 0 12px;border-radius:var(--r-pill);background:var(--surface);border:var(--bw-edge) solid var(--edge);color:var(--ink);font-size:var(--fs-lg);font-weight:600;box-shadow:var(--edge-in);letter-spacing:var(--ls-lg)}
+.hm-pill{display:inline-flex;align-items:center;height:var(--tap);padding:0 16px 0 12px;border-radius:var(--r-pill);background:var(--surface);border:var(--bw-edge) solid var(--edge);color:var(--ink);font-size:var(--fs-lg);font-weight:600;box-shadow:var(--edge-in);letter-spacing:var(--ls-lg);transition:transform var(--t-quick) var(--ease-quick)}
 .hm-pill .chi{display:block;width:24px;height:24px;margin-right:8px}
 .chi.off{filter:grayscale(1);opacity:.55}   /* 3.29.0 one rule for the flame, on Home and on Progress: lit once today's practice is done, grey until then */
 [data-theme="light"] .chi.off{opacity:1;filter:grayscale(1) brightness(.68)}
@@ -2075,14 +2079,8 @@ a.link{text-decoration:none}
 @media (max-height:700px){.hm-mid{padding:0}.hm-art{margin-bottom:12px}}
 @media (max-height:600px){.hm-art,.hm-en,.hm .nudge~.hm-line{display:none}.hm-name{margin-top:0}}   /* a short phone keeps the card and its button above the bar */
 /* 3.9.1 CHAPTER PANELS on one path: a big icon with room around it, two names, nothing else; a line joins one panel to the next */
-.path .ch-panel{position:relative;z-index:1;display:flex;align-items:center;min-height:112px;border-radius:var(--r-lg);
-  background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in)}   /* 3.26.0 only the syllabus: no lip; every card the same height. 3.29.0 the faint line every panel has */
-.path .ch-panel:first-child{margin-top:0 !important}
 .path{position:relative}
 .path:before{content:'';position:absolute;left:50%;top:56px;bottom:56px;width:var(--bw-edge);margin-left:calc(var(--bw-edge) / -2);background:var(--pn-line)}   /* 3.85.0 (the owner: every detail measured) one line behind the whole path, as wide as a panel's border and in its colour; the panels lie on it, so it meets each one exactly, at any zoom, pressed or not */
-.path .ch-panel{transition:background-color var(--t-press) var(--ease-swift)}
-.path .ch-panel:not(.k-locked):not(.k-soon):active,.path .ch-panel.press{   /* 3.85.0 Brilliant's: a press only tints the panel; nothing moves, so nothing comes apart */
-  background:var(--pn);background:linear-gradient(var(--tap-tint),var(--tap-tint)),var(--pn)}
 .chp-ic{flex:none;width:72px;height:72px;margin-right:20px}
 .chp-ic .chi{display:block}
 .chp-emo{display:flex;align-items:center;justify-content:center;font-size:calc(var(--fs-2xl) * 2);line-height:1;filter:grayscale(1);opacity:.85}   /* 3.87.0 a course without drawn icons: its emoji, without hue (3.10.0), in the icon's place */
@@ -2096,20 +2094,19 @@ a.link{text-decoration:none}
 .ch-badge{position:absolute;right:16px;top:16px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink3)}
 .ch-badge .li{stroke-width:2.6}
 .ch-badge.done{background:var(--good);color:var(--on-mark)}
-.path .k-locked,.path .k-soon{border-style:solid}
-.path .k-soon{background:var(--pn)}   /* opaque, so the path's line stays behind it */
 .path .k-locked .chp-ic,.path .k-locked .topic-info,.path .k-soon .chp-ic,.path .k-soon .topic-info{opacity:.45}
 .path .k-locked .chp-ic .chi,.path .k-soon .chp-ic .chi{filter:grayscale(.7)}
-@media (max-width:370px){.chp-ic{width:64px;height:64px;margin-right:16px}.chp-ic .chi{width:64px;height:64px}.path .ch-panel{padding:20px}.mh-art .chi{width:80px;height:80px}.mh-title{font-size:var(--fs-xl);letter-spacing:var(--ls-2xl)}}
+@media (max-width:370px){.chp-ic{width:64px;height:64px;margin-right:16px}.chp-ic .chi{width:64px;height:64px}.mh-art .chi{width:80px;height:80px}.mh-title{font-size:var(--fs-xl);letter-spacing:var(--ls-2xl)}}
 /* 3.9.1 room to breathe: the subject tiles on top, then a wide gap — the subject's name and its line sit just above the middle of
    the screen — then another gap, then the chapters, each with space around it */
-.subj-row:after{content:'';flex:none;width:8px}
-.subj-row{position:sticky;top:0;z-index:5;margin-top:-24px;padding-top:4px;padding-bottom:28px;background:var(--bg);box-shadow:var(--bar-shade)}   /* 3.115.0 (the owner, Brilliant's courses bar) pinned on top, a hairline under it. 3.116.0 (the owner) Brilliant's sizes, measured: tiles 92x60, 12 apart, corners 12, icon 30, names 16 px 12 under the tile; a soft edge under the hairline */
+.subj-row{position:sticky;top:0;z-index:5;margin-top:-24px;background:var(--bg);box-shadow:var(--bar-shade)}   /* 3.115.0 (the owner, Brilliant's courses bar) pinned on top, a hairline under it. 3.116.0 (the owner) Brilliant's sizes, measured: tiles 92x60, 12 apart, corners 12, icon 30, names 16 px 12 under the tile; a soft edge under the hairline */
 .screen[data-screen="topics"]{background:linear-gradient(var(--done-bg) 196px,var(--bg) 266px) no-repeat,var(--bg)}   /* 3.126.0 (the owner, Brilliant measured) the glow full under the bar for about 55 px, gone about 100 px down, so it never spreads over the panels; 3.116.0 (the owner) the subject's colour glows under the bar and fades down; it stays put while the panels scroll over it */
 .screen[data-screen="topics"] .bg-topics{background:transparent}
-.subj-ind{position:absolute;left:0;bottom:0;width:0;height:3px;border-radius:var(--r-pill) var(--r-pill) 0 0;background:var(--primary);pointer-events:none;transition:transform var(--t-fade) var(--ease-swift),width var(--t-fade) var(--ease-swift)}   /* the line under the subject you are in */
-.calm .subj-ind{transition:none}
-@media (prefers-reduced-motion:reduce){.subj-ind{transition:none}}
+.subj-ind{position:absolute;left:33px;bottom:0;width:74px;height:3px;border-radius:var(--r-pill) var(--r-pill) 0 0;background:var(--primary);pointer-events:none}   /* the line under the subject you are in. 3.317.0 it never moves: the tile comes to it */
+.subj:after{content:'';position:absolute;left:9px;bottom:-28px;width:74px;height:3px;border-radius:var(--r-pill) var(--r-pill) 0 0;background:var(--primary);opacity:0}   /* the row pushed by hand: the line goes with its tile */
+.subj-row.free .subj-ind{visibility:hidden}.subj-row.free .subj.on:after{opacity:1}
+.subj-row.mo-still .subj-ico:before{transition:none}
+.subj-row~.mat-hero,.subj-row~.path{will-change:transform,opacity}
 .subj.on{cursor:default}
 .page>.mat-hero{margin-top:72px}
 .mat-hero .lvl{margin-top:32px}
@@ -2117,14 +2114,10 @@ a.link{text-decoration:none}
 .path .pack-panel .ch-name{font-size:var(--fs-md)}   /* 3.119.0 (the owner) the Mock papers panel's words smaller (Latin reads bigger than Devanagari at one size) */
 .subj-row+.mat-hero{margin-top:48px}.subj-row~.path{margin-top:32px}   /* 3.118.0 (the owner, Brilliant side by side on one phone) the bar at the top, no line under it (its edge blurs), rounder tiles, a bigger picture, 54 px of empty space gone */
 .mh-kick{font-size:var(--fs-sm);font-weight:700;color:var(--ink3);letter-spacing:var(--ls-cap);text-transform:uppercase}.mat-hero .mh-pill{min-height:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit}.mh-row{margin-top:16px}.mh-title{margin-top:0;font-size:var(--fs-2xl);font-weight:800;line-height:1.2;letter-spacing:var(--ls-2xl)}.mh-title[lang=hi]{font-weight:600}.mh-desc{margin-top:8px;font-family:var(--font-body);font-size:var(--fs-in);font-weight:400;line-height:1.5;letter-spacing:0;text-transform:none;opacity:1;color:var(--ink3)}.mh-art{margin:0 0 0 16px}.mh-art .chi{width:64px;height:64px}   /* 3.157.0 (the owner, on Brilliant's course header) one header in every course: a small grey line (the exam), the name 24 px, a plain grey line under it, the picture 64 px at the right, in the middle of the name and its line */
-.path .ch-panel{min-height:112px;padding:20px 24px;margin-top:16px !important;background:var(--pn);border-color:var(--pn-line)}
 .ch-badge.done{width:22px;height:22px;right:17px;top:17px;background:none;color:var(--done-line)}
 .ch-badge .seal{display:block;width:22px;height:22px}   /* 3.144.0 the owner: the disc 21 % smaller, the same centre */
 /* 3.26.0 every mark of where a chapter stands (passed, locked, to come) sits in one place, the top right corner, clear of the names */
 .path .k-done .topic-info,.path .k-locked .topic-info,.path .k-soon .topic-info{padding-right:24px}
-/* 3.9.1 a tap on the bottom bar: the icon and the name brighten at once, then settle (not with "Reduce animations") */
-.nav-item.flash .nav-ic,.nav-item.flash .nav-lbl{animation:navflash var(--t-pop) var(--ease-swift)}
-@keyframes navflash{0%{color:var(--flash);filter:drop-shadow(0 0 6px var(--flash-glow))}100%{filter:drop-shadow(0 0 0 transparent)}}
 /* a locked chapter (3.9.1): the panel a little dimmer but fully readable; a flat lock (no ring, no 3D) — since 3.26.0 small, in the
    top right corner with the other marks, never over the names. A tap makes a light run across it once. Only the lock moves. */
 .path .k-locked .chp-ic,.path .k-locked .topic-info{opacity:.55}
@@ -2136,37 +2129,27 @@ a.link{text-decoration:none}
   opacity:.6}   /* 3.16.0 no loop: it shines once, when tapped */
 @keyframes lockshine{0%{background-position:100% 0;opacity:.6}50%{opacity:.9}100%{background-position:0 0;opacity:.6}}
 .ch-panel.tap .lock-mid{animation:lockshine .3s ease-in-out 1}
-.calm .nav-item.flash .nav-ic,.calm .nav-item.flash .nav-lbl,.calm .lock-mid,.calm .ch-panel.tap .lock-mid{animation:none}
-@media (prefers-reduced-motion:reduce){.nav-item.flash .nav-ic,.nav-item.flash .nav-lbl,.lock-mid,.ch-panel.tap .lock-mid{animation:none}}
-/* 3.9.1 the mark of a touch: a soft ring that spreads and fades (grey on the bar, green on a chapter) */
-.rip-clip{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;overflow:hidden;pointer-events:none}
-.ripple{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--ripple);transform:scale(0);animation:ripple .3s ease-out forwards}
-.ripple.go{width:120px;height:120px;margin:-60px 0 0 -60px;background:var(--tap-ring);animation-duration:.3s}
-@keyframes ripple{0%{transform:scale(0);opacity:1}100%{transform:scale(2.6);opacity:0}}
+.calm .lock-mid,.calm .ch-panel.tap .lock-mid{animation:none}
+@media (prefers-reduced-motion:reduce){.lock-mid,.ch-panel.tap .lock-mid{animation:none}}
 /* 3.9.1 purple belongs to the syllabus: only a chapter passed or on the go has a light purple ground (the one on the go also its
    strong edge); a chapter not started and a locked one stay neutral */
-.path .k-active,.path .k-revise{background:var(--done-bg);border-color:var(--done-line);box-shadow:inset 0 0 0 .34px var(--done-line)}   /* 3.84.0 (the owner, Brilliant's) only the chapter on the go wears the flame: the eye goes where the work is */
-.path .k-done{background:var(--pn);border-color:var(--pn-line);box-shadow:none}   /* a passed chapter is calm: its tick and its full bar say it */
 .path .ch-bar{height:4px}   /* thin, as Brilliant's */
 .path .k-done .ch-bar>i{background:var(--ink3)}   /* 3.31.0 Brilliant's finished card, in the flame (3.26.0 had no tint) */
 .path .k-done .ch-prog{margin-right:-24px}   /* 3.89.0 (the owner) one bar for every card: a passed card's as long as one on the go (its words keep room for the tick) */
 .path .k-done .ch-name{font-weight:var(--fw-q);color:var(--ink3)}   /* 3.89.0 (the owner) a passed chapter steps back: lighter words, a fainter picture; its tick stays bright */
 .path .k-done .ch-en{opacity:.75}
 .path .k-done .chp-ic{opacity:.45}
-.path .ch-panel{min-height:88px;padding:16px 20px;margin-top:24px !important;border-radius:var(--r-btn)}   /* 3.90.0 (the owner) slimmer panels, sharper corners, more air between them */
 .path .chp-ic{width:56px;height:56px;margin-right:16px}
 .path .chp-ic .chi{width:56px;height:56px}
 .path .chp-emo{font-size:calc(var(--fs-2xl) * 1.5)}
 .path .ch-prog{margin-top:8px}
 .path:before{top:52px;bottom:52px}
-.path .ch-panel{min-height:104px}   /* 3.91.0 (the owner, measured against Brilliant side by side) a panel as tall as Brilliant's */
 .path .k-done .ch-prog{display:none}   /* 3.91.0 (the owner) a passed chapter has nothing left to fill: no bar, only its tick */
 .path .ch-badge.done{width:23px;height:23px;right:4.5px;top:4.5px;color:var(--ink3)}   /* 3.108.0 (the owner) smaller, deeper in the corner: seen when looked for, never in the way */   /* the tick, small, in the corner: a grey disc */
 .path .ch-badge.done .seal{width:23px;height:23px}.path .ch-panel.k-done .ch-badge.done{color:var(--primary)}   /* 3.156.0 (the owner, on Brilliant's) the done mark in the panel's own border colour, as Brilliant's; its tick 3.1 (was 2.8), Brilliant's weight */   /* 3.146.0 the owner, Brilliant's measured on his phone: the disc 20 px (was 17.6), 8 px from the panel's outer edge (was 11) */
 .path .ch-new{position:absolute;right:8px;top:8px;height:20px;padding:0 8px;border-radius:var(--r-pill);background:var(--right-sheet);color:var(--new-ink);font-size:var(--fs-cap);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);line-height:20px}   /* 3.110.0 (the owner) New: the right answer's sheet green, the buttons' own letters, as small as the tick */
 .path .has-new .topic-info{padding-right:40px}
 .path .ch-badge.done .seal path{stroke:var(--pn)}   /* its mark the panel's own white */
-.path .ch-panel{align-items:stretch}   /* 3.92.0 (the owner, Brilliant measured) the words fill the panel: the English label at the top, bold and mid-grey; */
 .path .chp-ic{align-self:center}
 .path .topic-info{display:flex;flex-direction:column;justify-content:center}   /* 3.111.0 (the owner) the words in the panel's middle; with a bar under them, the three rise together */
 .path .ch-en{font-weight:700;letter-spacing:var(--ls-xs)}
@@ -2177,35 +2160,31 @@ a.link{text-decoration:none}
 .path .ch-en{text-transform:none;font-size:var(--fs-md);letter-spacing:var(--ls-lg)}   /* 3.133.0 (the owner, 5 Dec 2026) back to Title Case, 15 px, as big to the eye as the Hindi under it, its letters as close as the Hindi's, Inter 700 as before 3.124.0 (800 read too bold at 15 px); was 3.123.0 (the owner, 4 Dec 2026, option 2) capitals again, 20 % smaller (12) with air between the letters: a small label over the Hindi name */   /* 3.93.0 (the owner) the English label in capitals, a pair with the Hindi name under it */
 .path .ch-prog{margin-bottom:0}
 .path .ch-en{font-family:'IOPET Label',var(--font-display);font-weight:700;opacity:.8}   /* 3.121.0 (the owner, Brilliant's "GR 4-5") the English name in Title Case, Inter bold, 15, grey: quiet by its colour, not its size */   /* 3.94.0 (the owner, Brilliant's label measured) smaller, heavier, quieter */
-.path .ch-panel{border-width:2px}   /* 3.95.0 (the owner, against Brilliant) a thinner line all round */
-.path .k-locked,.path .k-soon{box-shadow:var(--edge-in)}   /* a locked chapter built as the others: the same lip, */
 .path .k-locked .topic-info,.path .k-soon .topic-info{opacity:1}   /* the same words; its lock and faded picture say it */
-.path .k-active,.path .k-revise{background:var(--path-on)}   /* the chapter on the go, less bright in the dark */   /* 3.112.0 (the owner) the path's line sharp again, no blur: 3 px (below) */
 .path:before{width:3px;margin-left:-1.5px}   /* 3.86.0 (the owner, Brilliant's measured) the path's line a little bolder, 3 px; the same colour */
-.path .ch-panel{box-shadow:var(--edge-in);transition:background-color var(--t-press) var(--ease-swift)}   /* 3.127.0 (the owner, Brilliant recorded) the press itself is instant, every part in the same frame, so nothing below can wobble */   /* 3.86.0 Brilliant's lip: a thin border all round and a 4 px lip below in the border's colour says it can be pressed */
-.path .k-active,.path .k-revise{box-shadow:inset 0 0 0 .34px var(--done-line)}
-.path .k-done{box-shadow:inset 0 0 0 .34px var(--primary)}
-.path .ch-panel:not(.k-locked):not(.k-soon):active,.path .ch-panel.press{transform:translateY(4px);box-shadow:var(--edge-in)}   /* the press: the panel goes down over its lip, and its bottom stays where it was */
-.path .k-active:not(.k-locked):not(.k-soon):active,.path .k-active.press,.path .k-revise:not(.k-locked):not(.k-soon):active,.path .k-revise.press{box-shadow:inset 0 0 0 .34px var(--done-line)}
-.path .k-active,.path .k-revise{background:var(--pn);border-color:var(--pn-line);box-shadow:var(--edge-in)}   /* 3.106.0 (the owner, Brilliant's) the chapter on the go is a plain panel: only its picture and its bar carry colour */
-.path .k-active:not(.k-locked):not(.k-soon):active,.path .k-active.press,.path .k-revise:not(.k-locked):not(.k-soon):active,.path .k-revise.press{box-shadow:var(--edge-in)}
-.path .k-done{background:var(--path-done)}   /* 3.106.0 a passed chapter: its ground barely warmed, almost the panel's own, with its tick in the corner */
-.path .ch-panel.k-done{border-color:var(--primary);box-shadow:inset 0 0 0 .34px var(--primary)}   /* 3.107.0 (the owner) a passed chapter's thin border and its lip in the bar's own colour, as Brilliant's */
-.path .k-done:not(.k-locked):not(.k-soon):active,.path .k-done.press{box-shadow:inset 0 0 0 .34px var(--primary)}
-.path .ch-panel,.path .ch-panel:active,.path .ch-panel.press{box-shadow:none !important}   /* 3.146.0 the owner, Brilliant's measured on his phone: a panel's line is 2 px (6 px lip), with no .34 px line inside it (it made 2.34) */
 .path .k-done .chp-ic,.path .k-done .ch-en{opacity:1}.path .k-done .ch-name{color:var(--ink)}   /* nothing passed is faded: its words stay slim (450), its picture whole */
 .path .k-locked .chp-ic .chi,.path .k-soon .chp-ic .chi{filter:grayscale(1)}   /* 3.106.0 a locked chapter's picture in black and white */
-.path .k-done:not(.k-locked):not(.k-soon):active,.path .k-done.press{box-shadow:inset 0 0 0 .34px var(--primary)}
-.path .ch-panel{min-height:112px;margin-top:20px !important;border-bottom-width:6px;border-radius:var(--r-btn)}   /* 3.147.0 (the owner, Brilliant's measured on his phone: 112 px, ours 108) 2 px more above and below the words */   /* 3.128.0 (the owner, Brilliant measured on his phone) a 2 px line all round, a 6 px lip, 16 px corners top and bottom alike */   /* 3.122.0 (the owner, his zoom) the lip is the panel's own border, 5.5 px at the foot: the thin side line grows into it smoothly round a true circle inside (16 x 20 outside, 14.5 inside), no step where they meet; the panel 4 px taller and 4 px less apart, so it looks as before */
+/* 3.317.0 (the owner, 25 Dec 2026, "as Brilliant's") A PANEL IN TWO LAYERS, in every course: the button is the lip and lies still (:before), its face (.chp-f) lies 4 px higher on
+   it and goes down over it under a finger, on the quick spring, a locked one too. Nothing else answers: no light, no ring, no colour, and nothing below it moves.
+   The look at rest is as it was: 112 px tall and 20 px apart (3.147.0), a 2 px line all round, a 6 px lip, 16 px corners (3.128.0); a chapter on the go is a plain panel
+   (3.106.0); a passed one has its line and lip in --primary and a barely warmed ground (3.106.0, 3.107.0); a locked one is built as the others */
+.path .ch-panel{--pl:var(--pn-line);--pf:var(--pn);position:relative;z-index:1;display:flex;align-items:stretch;min-height:112px;margin-top:20px !important;padding:0 0 4px;border:0;border-radius:var(--r-btn);background:none;box-shadow:none;transform:none;transition:none}
 .path .ch-panel:first-child{margin-top:0 !important}
-.path .ch-panel:not(.k-locked):not(.k-soon):active,.path .ch-panel.press{border-bottom-width:2px;min-height:108px}   /* 3.127.0 (the owner, his recording against Brilliant) the press: down 4 px over its lip, the panel exactly 4 px shorter whatever its words */
-.path .ch-panel:not(.k-locked):not(.k-soon):active+.ch-panel,.path .ch-panel.press+.ch-panel{margin-top:24px !important}   /* and the next panel's gap 4 px wider, so nothing below moves (a margin on the pressed one collapsed into this gap) */
+.path .ch-panel.k-done{--pl:var(--primary);--pf:var(--path-done)}
+.path .ch-panel:before{content:'';position:absolute;top:4px;right:0;bottom:0;left:0;border-radius:var(--r-btn);background:var(--pl)}
+.chp-f{position:relative;flex:1 1 auto;display:flex;align-items:stretch;min-width:0;min-height:108px;padding:16px 20px;border:2px solid var(--pl);border-radius:var(--r-btn);background:var(--pf);box-shadow:var(--pn-shade);transition:transform var(--t-quick) var(--ease-quick)}
+.path .ch-panel:active .chp-f,.path .ch-panel.press .chp-f{transform:translateY(4px)}
 /* 3.113.0 (the owner, his drawing) a locked chapter: its own picture gives way to a lock as big as a picture (56 px), the keyhole and the
    ring's inside cut through to the panel; in the panel's line colour, almost lost in it. Two orange stripes run across it every second. */
-.lk-big{display:block;width:56px;height:56px;pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M8.5 11.5V8.5a5.5 5.5 0 0 1 11 0v3' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3Cpath fill-rule='evenodd' d='M6 11h16a1.5 1.5 0 0 1 1.5 1.5V22a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4v-9.5A1.5 1.5 0 0 1 6 11zM14 16.2a2 2 0 0 1 1 3.73V22.5h-2v-2.57A2 2 0 0 1 14 16.2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M8.5 11.5V8.5a5.5 5.5 0 0 1 11 0v3' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3Cpath fill-rule='evenodd' d='M6 11h16a1.5 1.5 0 0 1 1.5 1.5V22a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4v-9.5A1.5 1.5 0 0 1 6 11zM14 16.2a2 2 0 0 1 1 3.73V22.5h-2v-2.57A2 2 0 0 1 14 16.2z'/%3E%3C/svg%3E") center/contain no-repeat;background:linear-gradient(110deg,var(--pn-line) 0 38%,var(--primary) 42%,var(--pn-line) 46%,var(--pn-line) 50%,var(--primary) 53%,var(--pn-line) 57%) 0 0/300% 100% no-repeat,var(--pn-line);animation:lk-sh 1s linear infinite}
-@keyframes lk-sh{from{background-position:100% 0}to{background-position:0 0}}
-.calm .lk-big{animation:none}
-@media (prefers-reduced-motion:reduce){.lk-big{animation:none}}
+.lk-big{display:block;width:56px;height:56px;pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M8.5 11.5V8.5a5.5 5.5 0 0 1 11 0v3' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3Cpath fill-rule='evenodd' d='M6 11h16a1.5 1.5 0 0 1 1.5 1.5V22a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4v-9.5A1.5 1.5 0 0 1 6 11zM14 16.2a2 2 0 0 1 1 3.73V22.5h-2v-2.57A2 2 0 0 1 14 16.2z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M8.5 11.5V8.5a5.5 5.5 0 0 1 11 0v3' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round'/%3E%3Cpath fill-rule='evenodd' d='M6 11h16a1.5 1.5 0 0 1 1.5 1.5V22a4 4 0 0 1-4 4h-11a4 4 0 0 1-4-4v-9.5A1.5 1.5 0 0 1 6 11zM14 16.2a2 2 0 0 1 1 3.73V22.5h-2v-2.57A2 2 0 0 1 14 16.2z'/%3E%3C/svg%3E") center/contain no-repeat;position:relative;overflow:hidden;background:var(--pn-line)}
+/* 3.317.0 the same light, but moved by the phone's graphics alone (a background that moves is painted again in every picture, on every lock of the page: a third of the app's time on a slow phone), and only on the locks in view (lkRun), all in step */
+.lk-big:before{content:'';position:absolute;top:0;bottom:0;left:0;width:300%;background:linear-gradient(110deg,var(--pn-line) 0 38%,var(--primary) 42%,var(--pn-line) 46%,var(--pn-line) 50%,var(--primary) 53%,var(--pn-line) 57%);transform:translate3d(-66.66667%,0,0)}
+.lk-big.run:before,.lk-all .lk-big:before{animation:lk-mv 1s linear infinite}
+@keyframes lk-mv{from{transform:translate3d(-66.66667%,0,0)}to{transform:none}}
+.calm .lk-big.lk-big:before{animation:none}
+/* motion reduced: a finger's answer is simply there */
+.calm .chp-f,.calm .subj-ico:before,.calm .nav-item,.calm .nav-ic:before,.calm .hm-pill,.calm .nudge,.calm .icon-btn:not(.prof-gear):not(.pf-bk),.calm .menu-item,.calm .ach-strip,.calm .step-btn,.calm .faq-q,.calm .link,.calm .mh-pill,.calm .mi-f .mi-b,.calm .tr-x{transition:none}
+@media (prefers-reduced-motion:reduce){.lk-big.lk-big:before{animation:none}.chp-f,.subj-ico:before,.nav-item,.nav-ic:before,.hm-pill,.nudge,.icon-btn:not(.prof-gear):not(.pf-bk),.menu-item,.ach-strip,.step-btn,.faq-q,.link,.mh-pill,.mi-f .mi-b,.tr-x,.rv-card,.rvc-f{transition:none}}
 /* 3.9.1 the bar on small phones: the names step down so the longest one (Progress) never touches its neighbours, in any font */
 @media (max-width:370px){.nav-lbl{font-size:var(--fs-lg)}}
 @media (max-width:340px){.nav-ic{width:60px;height:36px}.nav-item svg{width:30px;height:30px}.nav-item .nav-hm{width:32px}.nav-lbl{font-size:var(--fs-md)}}
@@ -2239,7 +2218,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .page.tr{position:relative;display:flex;flex-direction:column;padding:0}
 .tr-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:56px;padding:0 12px 8px;margin-top:env(safe-area-inset-top)}   /* 3.307.1 (the owner) its X where every X and every ← stands, its dots on that line (it stood 4 px to the left and down) */
 .tr-top{position:sticky;top:0;z-index:5;background:var(--bg)}   /* 3.214.0 (the owner) the X and the dots stay at the top while the page scrolls, as in the quiz (3.198.0) */
-.tr-x{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink-x)}.tr-x:active{background:var(--fill)}
+.tr-x{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink-x);transition:background-color var(--t-quick) var(--ease-quick)}.tr-x:active{background:var(--fill)}
 .tr-dots{display:flex;justify-content:center;align-items:center;gap:8px}
 .tr-dot{position:relative;width:12px;height:12px;border-radius:var(--r-pill);background:var(--fill)}
 .tr-dot::before{content:'';position:absolute;top:-16px;bottom:-16px;left:-4px;right:-4px}
@@ -6454,7 +6433,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.316.0',
+  VERSION: '3.317.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -7763,8 +7742,10 @@ function playSnd(b) {
 /* 3.16.0 SPRINGS (the owner's Phase 3) — stiffness k, damping c, mass m. pop: 1.9 % overshoot, settled in 250 ms (the owner's
    320/22/0.8 overshoots 5 % and needs 300 ms, so at 250 ms it would jump); sheet: critically damped, no bounce, 280 ms. Each is
    drawn once as a CSS linear() curve, so the compositor plays it and no script runs per frame. */
-var MOTION = { pop: { k: 400, c: 28, m: 0.8, ms: 250 }, sheet: { k: 400, c: 35.78, m: 0.8, ms: 280 } };
-var EASE = { pop: 'cubic-bezier(.34,1.3,.64,1)', sheet: 'cubic-bezier(.05,.7,.1,1)' };
+var MOTION = { pop: { k: 400, c: 28, m: 0.8, ms: 250 }, sheet: { k: 400, c: 35.78, m: 0.8, ms: 280 },
+  /* 3.317.0 what the finger touches answers on quick, what comes because of it (a page) on soft; run is quick over a long way: a longer end, so that it comes to rest and does not stop */
+  quick: { k: 1500, c: 77.46, m: 1, ms: 200, n: 40 }, soft: { k: 400, c: 40, m: 1, ms: 300, n: 40 }, run: { k: 1500, c: 77.46, m: 1, ms: 280, n: 56 } };
+var EASE = { pop: 'cubic-bezier(.34,1.3,.64,1)', sheet: 'cubic-bezier(.05,.7,.1,1)', quick: 'cubic-bezier(.33,.6,.2,1)', soft: 'cubic-bezier(.33,.6,.2,1)', run: 'cubic-bezier(.25,.6,.15,1)' };
 /* 3.291.5 (the owner: the Report sheet "jerked" at the top) the spring is not quite at rest when its time is up (the sheet's is at
    0.986), and the last point used to be forced to 1: a step three times the one before, a 6 px snap at the top. Now a spring
    with no bounce is scaled to end at 1, so it slows to its stop and never jumps. */
@@ -7773,7 +7754,7 @@ function springEase(o, n) {
   var w0 = Math.sqrt(o.k / o.m), z = o.c / (2 * Math.sqrt(o.k * o.m)), wd = w0 * Math.sqrt(Math.max(0, 1 - z * z)), pts = [], i, x, end = z < 0.999 ? 1 : springAt(o, z, w0, wd, o.ms / 1000);   // (a spring that overshoots, pop, keeps its own shape)
   for (i = 0; i <= n; i++) {
     x = springAt(o, z, w0, wd, o.ms / 1000 * i / n) / end;
-    pts.push(i === n ? '1' : String(Math.round(x * 1000) / 1000));
+    pts.push(i === n ? '1' : String(Math.round(x * (o.n ? 1e5 : 1e3)) / (o.n ? 1e5 : 1e3)));
   }
   return 'linear(' + pts.join(', ') + ')';
 }
@@ -7781,7 +7762,7 @@ function applyEase() {
   var k, ok = false;
   try { ok = !!(window.CSS && CSS.supports && CSS.supports('transition-timing-function', 'linear(0, 1)')); } catch (e) { /* old browser */ }
   if (!ok) return;
-  for (k in MOTION) if (has(MOTION, k)) { EASE[k] = springEase(MOTION[k], 20); document.documentElement.style.setProperty('--ease-' + k, EASE[k]); }
+  for (k in MOTION) if (has(MOTION, k)) { EASE[k] = springEase(MOTION[k], MOTION[k].n || 20); document.documentElement.style.setProperty('--ease-' + k, EASE[k]); }
 }
 /* the tapped option answers the finger: out by 3 % and back, on the pop spring (Web Animations, transform only) */
 function pop(el, by) {                                              // by: how far out (0.03 unless given)
@@ -8977,8 +8958,10 @@ function idle() {
   refreshAfter();
 }
 function paintNav(screen) {
+  var was = elNav.classList.contains('show');
   elNav.classList.toggle('show', !!TABS[screen]); elNav.classList.remove('mk-nt');
-  if (markFrom && !TABS[screen]) return;            // 3.306.2 a page out of its hexagon: the bar stays as it is, its tab marked, until the page is over it
+  if (!TABS[screen]) return;                        // 3.317.0 the bar goes and comes as one piece: its tab stays marked while it goes (3.306.2 did so under a page out of its hexagon),
+  if (!was) { elNav.classList.add('mo-still'); setTimeout(function () { elNav.classList.remove('mo-still'); }, 60); }   // and is marked already when it comes
   qsa('#nav .nav-item').forEach(function (b) {
     var on = b.getAttribute('data-tab') === screen;
     b.classList.toggle('active', on);
@@ -9867,9 +9850,9 @@ SCREENS.topics = function () {
     if (k === 'done') badge = '<span class="ch-badge ch-st done" aria-hidden="true">' + SEAL_TICK + '</span>';
     
     return '<button type="button" class="topic-row ch-card ch-panel k-' + k + (lk ? ' locked' : '') + '" data-act="' + (lk ? 'locked' : 'start') + '" data-topic="' + t.id + '"' +
-      ' aria-label="' + esc(t.name) + (k === 'done' ? ', mastered' : lk ? ', locked' : st.attempted ? ', ' + st.pct + ' percent' : '') + '">' +
+      ' aria-label="' + esc(t.name) + (k === 'done' ? ', mastered' : lk ? ', locked' : st.attempted ? ', ' + st.pct + ' percent' : '') + '"><span class="chp-f">' +
       '<span class="chp-ic' + (has(ICONS, t.id) ? '' : (k === 'locked' ? '' : ' chp-emo')) + '" aria-hidden="true">' + (k === 'locked' ? '<span class="lk-big"></span>' : has(ICONS, t.id) ? chIcon(t.id, 72) : t.emoji) + '</span><span class="topic-info"><span class="ch-en">' + esc(enTitle(t.subject)).replace(/ (\d+)$/, '&nbsp;$1') + '</span>' +
-      '<span class="topic-row-name ch-name">' + esc(t.name) + '</span>' + bar + '</span>' + badge + '</button>';
+      '<span class="topic-row-name ch-name">' + esc(t.name) + '</span>' + bar + '</span>' + badge + '</span></button>';
   }).join('') + '</div>';
   return html + '</div>';
 };
@@ -10039,9 +10022,9 @@ function chCard(u, v) {
   else if (k === 'soon') badge = '<span class="ch-badge soon" aria-hidden="true">' + li('clock', 16) + '</span>';
   act = k === 'soon' ? 'ch-soon' : k === 'locked' ? 'locked' : 'chapter';
   return '<button type="button" class="topic-row ch-card ch-panel k-' + k + (k === 'locked' ? ' locked' : '') + '" data-act="' + act + '" data-ch="' + esc(c.id) + '"' + (t ? ' data-topic="' + t.id + '"' : '') +
-    ' aria-label="' + esc(c.name) + (t && k !== 'soon' ? ', Mark ' + t.mark : '') + (k === 'soon' ? ', coming soon' : k === 'done' ? ', passed' : k === 'locked' ? ', locked' : '') + '">' +
+    ' aria-label="' + esc(c.name) + (t && k !== 'soon' ? ', Mark ' + t.mark : '') + (k === 'soon' ? ', coming soon' : k === 'done' ? ', passed' : k === 'locked' ? ', locked' : '') + '"><span class="chp-f">' +
     '<span class="chp-ic">' + (k === 'locked' ? '<span class="lk-big"></span>' : chIcon(c.id, 72)) + '</span><span class="topic-info"><span class="ch-en">' + escName(enTitle(c.name)) + '</span>' +
-    '<span class="topic-row-name ch-name" lang="hi">' + esc(c.hi) + '</span>' + bar + '</span>' + badge + '</button>';
+    '<span class="topic-row-name ch-name" lang="hi">' + esc(c.hi) + '</span>' + bar + '</span>' + badge + '</span></button>';
 }
   '<path d="M10.5 13.5h3v3.5h-3z" fill="#CF8E00"/><rect x="7" y="17" width="10" height="3.6" rx="1.4" fill="#9E6C00"/></svg>';
 /* the subjects of the NMMS course: MAT has its chapters; the SAT parts come later */
@@ -10089,11 +10072,11 @@ var SECTIONS = [{ id: 'mat', hi: 'मानसिक योग्यता', en:
 function markTopics(u, plan) {
   var mine = topicsOf(u), html;
   /* the subjects, as tiles: shown by their pictures, the ones still to come greyed with a small clock */
-  html = '<div class="subj-row">' + SUBJECTS.map(function (sj) {
+  html = '<div class="subj-row"><div class="subj-sc"><div class="subj-tr">' + SUBJECTS.map(function (sj) {
     return sj.open ? '<button type="button" class="subj on" aria-current="true" data-act="subj-go" data-id="' + sj.id + '"><span class="subj-ico">' + subjIcon(sj.id, 36) + '</span><span class="subj-t">' + sj.name + '</span></button>'
       : '<button type="button" class="subj soon" data-act="subj-soon" data-id="' + sj.id + '" aria-label="' + sj.en + ', coming soon"><span class="subj-ico">' + subjIcon(sj.id, 36) +
         '<span class="subj-clock">' + li('clock', 12) + '</span></span><span class="subj-t">' + sj.name + '</span></button>';
-  }).join('') + '<i class="subj-ind" aria-hidden="true"></i></div>';   // 3.115.0 the line under the subject you are in
+  }).join('') + '</div></div><i class="subj-ind" aria-hidden="true"></i></div>';   // 3.115.0 the line under the subject you are in
   SECTIONS.forEach(function (sec, n) {
     var views = plan.chapters.filter(function (c) { return chSub(c) === sec.id; }).map(function (c) { return chapterView(u, mine, c); });
     if (!views.length) return;
@@ -10114,59 +10097,111 @@ function markTopics(u, plan) {
    them. Only opacity, a small blur and a move — and not at all with "Reduce animations" or a phone set to reduce motion. */
 AFTER.topics = function (sc) {
   var heads = [].slice.call(sc.querySelectorAll('.mat-hero')), queued = false;
-  subjSpy(sc);
+  subjSpy(sc); lkRun(sc);
   if (!heads.length || calmMotion()) return;
   function draw() {
     queued = false;
-    heads.forEach(function (hd) {   // 3.162.0 every part's header (MAT, Science) does the same
-      var h = hd.offsetHeight || 1, t = Math.max(0, Math.min(1, (sc.scrollTop - hd.offsetTop + 24) / (h * 0.8)));   // from the moment it reaches the top
+    var y = sc.scrollTop, m = heads.map(function (hd) { return [hd.offsetHeight || 1, hd.offsetTop]; });   // (all measured first, then all written)
+    heads.forEach(function (hd, i) {   // 3.162.0 every part's header (MAT, Science) does the same
+      var h = m[i][0], t = Math.max(0, Math.min(1, (y - m[i][1] + 24) / (h * 0.8)));   // from the moment it reaches the top
       hd.style.opacity = String(1 - t);
       hd.style.transform = t ? 'translateY(' + (t * h * 0.35).toFixed(1) + 'px) scale(' + (1 - 0.04 * t).toFixed(3) + ')' : '';
       hd.style.filter = t > 0.05 ? 'blur(' + (t * 3).toFixed(1) + 'px)' : '';
     });
   }
   sc.addEventListener('scroll', function () { if (!queued) { queued = true; (window.requestAnimationFrame || setTimeout)(draw); } }, { passive: true });
-  draw();
+  draw(); sc.heads = draw;
 };
 
 /* 3.115.0 (the owner, Brilliant's courses bar measured frame by frame) the subjects' row stays pinned on top while the chapters
    scroll under it. Each subject's part starts at its header (data-sec); the part whose header has reached the row is the one you
-   are in: its tile lights up at once, the row slides it to the first place (about 0.2 s) and the orange line stays under it.
-   A tap on a subject goes to its part. Only the subjects that have chapters have a part; the others keep their clock. */
+   are in: its tile lights up, the row slides it to the first place and the orange line stands still under it.
+   A tap on a subject goes to its part. Only the subjects that have chapters have a part; the others keep their clock.
+   3.317.0 (the owner, 25 Dec 2026, "as Brilliant's") both the row and the page are put in their new place at once and are only seen
+   to come there (moMv): their picture moves, on the phone's graphics alone, and nothing is laid out or painted on the way. */
+function moMv(el, sp, x, y) {                                       // seen x, y beside its place at first, then in it
+  el.moA = el.animate([{ transform: 'translate3d(' + x + 'px,' + y + 'px,0)' }, { transform: 'translate3d(0,0,0)' }], { duration: MOTION[sp].ms, easing: EASE[sp], fill: 'both' });
+  return el.moA;
+}
+function moStop(el) { if (el.moA) { el.moA.cancel(); el.moA = null; } }
+function moAt(el) { var m; if (!el.moA || el.moA.playState !== 'running') return 0; m = getComputedStyle(el).transform.replace(/^.*\(/, '').split(','); return parseFloat(m[m.length > 6 ? 13 : 5]) || 0; }   // how far from its place it is seen now
+/* the light over the locks runs only on the locks in view, all of them in step */
+function lkRun(sc) {
+  var l = sc.querySelectorAll('.lk-big'), io;
+  if (!l.length || calmMotion()) return;
+  if (!window.IntersectionObserver || !sc.getAnimations) { sc.classList.add('lk-all'); return; }
+  io = new IntersectionObserver(function (es) { es.forEach(function (e) {
+    var k = e.target;
+    if (e.isIntersecting === k.classList.contains('run')) return;
+    k.classList.toggle('run', e.isIntersecting);
+    if (e.isIntersecting) k.getAnimations({ subtree: true }).forEach(function (a) { if (a.animationName === 'lk-mv') a.startTime = 0; });
+  }); }, { root: sc, rootMargin: '160px 0px' });
+  [].forEach.call(l, function (k) { io.observe(k); });
+}
 function subjSpy(sc) {
-  var row = sc.querySelector('.subj-row'), ind = row && row.querySelector('.subj-ind'), secs, cur = '', queued = false;
-  if (!row || !ind) return;
+  var bar = sc.querySelector('.subj-row'), row, tr, secs, cur = '', queued = false, home = 0;
+  if (!bar) return;
+  row = bar.querySelector('.subj-sc'); tr = row.firstChild;
   secs = [].slice.call(sc.querySelectorAll('[data-sec]'));
+  function slide(t, glide) {                                        // the tile to the first place
+    var was = tr.getBoundingClientRect().left, d;
+    bar.classList.remove('free'); moStop(tr);
+    row.scrollLeft = Math.max(0, t.offsetLeft - (parseFloat(getComputedStyle(tr).paddingLeft) || 0)); home = row.scrollLeft;
+    d = was - tr.getBoundingClientRect().left;
+    if (glide && !calmMotion() && tr.animate && Math.abs(d) > 0.5) moMv(tr, 'quick', d, 0).onfinish = function () { if (tr.moA === this) moStop(tr); };
+  }
   function mark(id, glide) {
-    var t = row.querySelector('.subj[data-id="' + id + '"]'), ic, x, all, i;
+    var t = bar.querySelector('.subj[data-id="' + id + '"]'), all, i;
     if (!t || id === cur) return;
-    cur = id; all = row.querySelectorAll('.subj');
+    cur = id; all = bar.querySelectorAll('.subj');
+    slide(t, glide);                                                // (measured before the look changes)
     for (i = 0; i < all.length; i++) {
       if (all[i] === t) { all[i].className = all[i].className.replace(/\s*\bon\b/g, '') + ' on'; all[i].setAttribute('aria-current', 'true'); }
       else if (!/\bsoon\b/.test(all[i].className)) { all[i].className = all[i].className.replace(/\s*\bon\b/g, ''); all[i].removeAttribute('aria-current'); }
     }
-    ic = t.querySelector('.subj-ico');
-    ind.style.width = Math.round(ic.offsetWidth * 0.8) + 'px';
-    ind.style.transform = 'translateX(' + Math.round(t.offsetLeft + ic.offsetWidth * 0.1) + 'px)';
-    x = Math.max(0, t.offsetLeft - (parseFloat(getComputedStyle(row).paddingLeft) || 0));
-    if (glide && !calmMotion()) row.scrollTo({ left: x, behavior: 'smooth' }); else row.scrollLeft = x;
   }
   function spy() {
     queued = false;
-    var lim = row.getBoundingClientRect().bottom + 16, a = secs.length ? secs[0] : null, i;
+    if (sc.hold) return;
+    var lim = bar.getBoundingClientRect().bottom + 56, a = secs.length ? secs[0] : null, i;   // (a part's name rests 48 px under the bar)
     for (i = 1; i < secs.length; i++) if (secs[i].getBoundingClientRect().top <= lim) a = secs[i];
     if (secs.length > 1 && sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2) a = secs[secs.length - 1];
     if (a) mark(a.getAttribute('data-subj') || a.getAttribute('data-sec'), true);
   }
+  sc.mark = mark; sc.spy = spy;
   sc.addEventListener('scroll', function () { if (!queued) { queued = true; (window.requestAnimationFrame || setTimeout)(spy); } }, { passive: true });
-  ind.style.transition = 'none'; spy(); ind.offsetWidth; ind.style.transition = '';
+  row.addEventListener('scroll', function () { bar.classList.toggle('free', Math.abs(row.scrollLeft - home) > 1); }, { passive: true });   // pushed by hand: the line goes with its tile
+  bar.classList.add('mo-still'); spy(); bar.offsetWidth; bar.classList.remove('mo-still');   // (a page that has just come shows its tile lit: nothing runs there)
 }
+/* where the parts of the page lie: read as the finger comes down, so that the tap only has to look it up */
+function partGeo(sc) {
+  var g = sc.geo, first, r0;
+  if (g && (sc.hold || (g.sh === sc.scrollHeight && g.w === sc.clientWidth && g.h === sc.clientHeight))) return g;
+  g = sc.geo = { sh: sc.scrollHeight, w: sc.clientWidth, h: sc.clientHeight, b: sc.querySelector('.subj-row').offsetHeight, kids: [], secs: [] };
+  [].forEach.call(sc.querySelectorAll('.mat-hero,.path'), function (k) { g.kids.push({ el: k, t: k.offsetTop, h: k.offsetHeight }); });
+  first = sc.querySelector('[data-sec]'); r0 = first.nextElementSibling.getBoundingClientRect().top;
+  [].forEach.call(sc.querySelectorAll('[data-sec]'), function (k) {                         // every part's name comes to rest at one height, the first one's
+    g.secs.push({ id: k.getAttribute('data-subj') || k.getAttribute('data-sec'), y: k === first ? 0 : Math.min(g.sh - g.h, k.nextElementSibling.getBoundingClientRect().top - r0) }); });
+  return g;
+}
+document.addEventListener('touchstart', function (ev) {
+  var t = ev.target;
+  if (t && t.closest && t.closest('.subj:not(.soon)') && !calmMotion()) partGeo(elScreens.firstChild);
+}, { passive: true });
+/* a tap on a subject: the page runs to its part, at most 1200 px of the way are seen, so a far part takes no longer than a near one */
 ACTIONS['subj-go'] = function (el) {
-  var sc = elScreens.firstChild, id = el.getAttribute('data-id') || '', sec = sc && /^[a-z]{1,8}$/.test(id) ? sc.querySelector('[data-subj="' + id + '"]') : null, row, y;
-  if (!sec) return;
-  row = sc.querySelector('.subj-row');
-  y = sec === sc.querySelector('[data-sec]') ? 0 : sec.getBoundingClientRect().top - sc.getBoundingClientRect().top + sc.scrollTop - (row ? row.offsetHeight : 0) - 8;
-  if (calmMotion()) sc.scrollTop = y; else sc.scrollTo({ top: y, behavior: 'smooth' });
+  var sc = elScreens.firstChild, id = el.getAttribute('data-id') || '', at, seen, y, z, still, g, to;
+  if (!sc || !/^[a-z]{1,8}$/.test(id) || !sc.querySelector('[data-subj="' + id + '"]')) return;
+  g = partGeo(sc); to = g.secs.filter(function (s) { return s.id === id; })[0]; still = calmMotion() || !sc.animate; at = seen = sc.scrollTop;
+  if (!still) g.kids.some(function (k) { var o = moAt(k.el); seen = at - o; return o; });    // a tap in the middle of a run goes on from there
+  g.kids.forEach(function (k) { moStop(k.el); });
+  sc.hold = true; sc.scrollTop = to.y; y = sc.scrollTop;                                     // (hold: on the way no other tile lights up)
+  if (sc.heads) sc.heads();
+  sc.mark(id, !still);
+  clearTimeout(sc.moT); sc.moT = setTimeout(function () { sc.hold = false; g.kids.forEach(function (k) { moStop(k.el); }); if (sc.heads) sc.heads(); if (Math.abs(sc.scrollTop - y) > 1) sc.spy(); }, still ? 0 : MOTION.run.ms + 20);
+  z = Math.max(-1200, Math.min(1200, y - seen));
+  if (still || Math.abs(z) < 1) return;
+  g.kids.forEach(function (k) { if (k.t - y + Math.min(0, z) < g.h && k.t + k.h - y + Math.max(0, z) > g.b) moMv(k.el, 'run', 0, z); });
 };
 
 /* IOPET training: टुकड़ों से आकृति — the pure engine (shapes, rotation, placement, solver). ES5. */
@@ -13447,8 +13482,8 @@ SCREENS.review = function () {
     var st = rvState(it), pv = rvPreview(it.q, seen[rvText(it.q.q)] > 1);
     c[st]++;
     cards += '<button type="button" class="rv-card ' + st + '"' + (rvShows(it) ? '' : ' hidden') + ' data-act="rv-open" data-i="' + i + '" aria-label="Question ' + (i + 1) + ', ' +
-      (st === 'ok' ? 'right' : st === 'bad' ? 'wrong' : 'skipped') + '. Show the explanation."><span class="rv-top"><span class="rv-n">Q' + (i + 1) + '</span>' +
-      '<span class="rv-dot ' + st + '">' + rvIcon(st) + '</span></span><span class="rv-pv"' + (/[\u0900-\u097F]/.test(pv) ? ' lang="hi"' : '') + '>' + esc(pv) + '</span></button>';
+      (st === 'ok' ? 'right' : st === 'bad' ? 'wrong' : 'skipped') + '. Show the explanation."><span class="rvc-f"><span class="rv-top"><span class="rv-n">Q' + (i + 1) + '</span>' +
+      '<span class="rv-dot ' + st + '">' + rvIcon(st) + '</span></span><span class="rv-pv"' + (/[\u0900-\u097F]/.test(pv) ? ' lang="hi"' : '') + '>' + esc(pv) + '</span></span></button>';
   });
   function f(k, w) { return '<button type="button" class="rv-f ' + k + (S.rvF === k ? ' on' : '') + '" data-act="rv-f" data-f="' + k + '" aria-pressed="' + (S.rvF === k) + '">' + w + '</button>'; }
   return '<div class="page bg-dash rv2">' + subHead('') +
@@ -16199,39 +16234,12 @@ function run(name, el, ev) {
     toast('Something went wrong. Please try again.');
   }
 }
-/* 3.9.1 the finger leaves a mark: a soft ring spreads from where it touched — grey on the bottom bar, green on a chapter.
-   Nothing of it with "Reduce animations" or a phone set to reduce motion. */
-/* 3.177.0 where the thumb comes down on a chapter panel: its light starts there */
-function panelPress(ev) {
-  var t = ev.target, p, r, pt;
-  if (t && t.nodeType === 3) t = t.parentNode;
-  for (p = t; p && p.classList && !p.classList.contains('ch-panel'); p = p.parentNode) {}
-  if (!p || !p.classList || !p.getBoundingClientRect) return;
-  pt = ev.touches && ev.touches[0] ? ev.touches[0] : ev;
-  r = p.getBoundingClientRect();
-  p.style.setProperty('--px', Math.round(pt.clientX - r.left) + 'px');
-  p.style.setProperty('--py', Math.round(pt.clientY - r.top) + 'px');
-}
-document.addEventListener('touchstart', panelPress, { passive: true });
-document.addEventListener('mousedown', panelPress);
-function splash(el, ev, cls) {
-  if (calmMotion() || !el.getBoundingClientRect) return;
-  var r = zR(el), clip = document.createElement('span'), dot = document.createElement('span');
-  var x = ev && ev.clientX ? zP(ev.clientX) - r.left : r.width / 2, y = ev && ev.clientY ? zP(ev.clientY) - r.top : r.height / 2;
-  clip.className = 'rip-clip'; dot.className = 'ripple' + (cls ? ' ' + cls : '');
-  dot.style.left = Math.round(x) + 'px'; dot.style.top = Math.round(y) + 'px';
-  clip.appendChild(dot); el.appendChild(clip);
-  setTimeout(function () { if (clip.parentNode) clip.parentNode.removeChild(clip); }, 700);
-}
-/* 3.9.1 a tab of the bottom bar answers the finger at once: its icon and name brighten, then settle back (one timer for all of them) */
-var navFlashEl = null, navFlashT = 0;
-function flashNav(el) {
-  var again = el.classList.contains('flash');
-  if (navFlashEl) navFlashEl.classList.remove('flash');
-  clearTimeout(navFlashT);
-  navFlashEl = el; if (again) { el.classList.remove('flash'); void el.offsetWidth; } el.classList.add('flash');   // (3.315.0 only a second tap in the same half second has to start it anew)
-  navFlashT = setTimeout(function () { if (navFlashEl) navFlashEl.classList.remove('flash'); navFlashEl = null; }, 520);
-}
+/* 3.317.0 when the finger came down: a panel that rests under it is down already, and its tap then waits for nothing */
+var panT0 = 0, panUp = 0;
+function panDown(ev) { if (ev.type === 'touchstart' || Date.now() - panUp > 700) panT0 = Date.now(); }   // (a touch makes a mouse's press too, after it has lifted: that one is no new press)
+document.addEventListener('touchstart', panDown, { passive: true });
+document.addEventListener('mousedown', panDown);
+document.addEventListener('touchend', function () { panUp = Date.now(); }, { passive: true, capture: true });
 /* 3.40.2 the owner, from a student at play: the sheet is put away by a tap on the page, not only by its own button. After a
    first wrong answer ("Not quite"), a tap anywhere above the sheet is Try again, and a tap on an option also chooses it, as
    the student meant. With Why? open, a tap above the sheet folds the reason away. The X and the sheet keep their own taps. */
@@ -16280,7 +16288,7 @@ function onClick(ev) {
   }
   el = upTo(t, 'data-act');
   if (!el || el.disabled || qSettling(el)) return;                 // 3.40.2 (the second tap of a double tap, on the dock)
-  if (el.classList && el.classList.contains('nav-item')) { splash(el, ev); flashNav(el); sense('select'); }   // 3.16.0 a tab: felt, never heard
+  if (el.classList && el.classList.contains('nav-item')) sense('select');   // 3.16.0 a tab: felt, never heard
   if (locked() || busyOn) return;                                   // CHANGE #5: navigation lock; nothing is tappable during a network step
   if (/(^| )(btn-primary|ch-card|topic-card-btn|seg-btn|opt-btn|gm-card|gm-tile|gm-slot|gm-key)( |$)/.test(el.className) && !/(^| )btn-check( |$)/.test(el.className) && !(el.closest && el.closest('.gm-pad'))) sense('select');   // 3.264.4 (the owner) the keypad's keys and letters: heard, not felt   // (CHECK has its own rhythm: right or wrong)   // the big buttons answer the finger (an answer has its own rhythm)
   if (el.classList && (el.classList.contains('menu-item') || el.classList.contains('ach-strip'))) {   // 3.295.8 (the owner) the grey is always seen, whatever the tap opens
@@ -16289,9 +16297,11 @@ function onClick(ev) {
     if (!modalOpen) setTimeout(function () { el.classList.remove('press'); }, 230);   // nothing rose over it: the grey goes
     return;
   }
-  if (el.classList && el.classList.contains('ch-panel') && !/(^| )k-(locked|soon)( |$)/.test(el.className) && !calmMotion()) {
-    el.classList.add('press'); splash(el, ev, 'go'); lock(260);
-    setTimeout(function () { run(el.getAttribute('data-act'), el, ev); }, 170);     // the press is seen first (a sixth of a second)
+  if (el.classList && el.classList.contains('ch-panel') && !calmMotion()) {   // 3.317.0 it goes down, then its work starts; a locked one goes down and comes back
+    var dn = Math.max(0, 210 - Math.max(100, Date.now() - panT0));   // (110 ms are enough to see it go down; the phone shows a press 100 ms after the finger came, so what it has rested longer is taken off)
+    el.classList.add('press');
+    if (/(^| )k-(locked|soon)( |$)/.test(el.className)) { run(el.getAttribute('data-act'), el, ev); setTimeout(function () { el.classList.remove('press'); }, dn); return; }
+    lock(dn + 90); setTimeout(function () { run(el.getAttribute('data-act'), el, ev); }, dn);
     return;
   }
   run(el.getAttribute('data-act'), el, ev);
@@ -16933,9 +16943,9 @@ function packSection(u) {
     if (k === 'done') badge = '<span class="ch-badge ch-st done" aria-hidden="true">' + SEAL_TICK + '</span>';
     else badge = '<span class="ch-new">New</span>';   // 3.110.0 (the owner) new to the app: a small green capsule in the corner (its black-and-white picture says locked)
     return '<button type="button" class="topic-row ch-card ch-panel pack-panel k-' + k + (k === 'done' ? '' : ' has-new') + '" data-act="pack" data-id="' + p.id + '"' +
-      ' aria-label="Mock papers, ' + esc(p.name) + (own ? (n ? ', ' + plural(n, 'paper') : ', downloading') : ', locked, ' + p.price + ' rupees') + '">' +
+      ' aria-label="Mock papers, ' + esc(p.name) + (own ? (n ? ', ' + plural(n, 'paper') : ', downloading') : ', locked, ' + p.price + ' rupees') + '"><span class="chp-f">' +
       '<span class="chp-ic chp-pack" aria-hidden="true">' + (k === 'locked' ? '<span class="lk-big"></span>' : statIcon('papers', 56)) + '</span><span class="topic-info"><span class="ch-en">' + esc(enTitle(p.name)) + '</span>' +
-      '<span class="topic-row-name ch-name">Mock papers of ' + esc(/nmms/.test(p.course) ? 'NMMS' : courseShort(p.course)) + '</span>' + bar + '</span>' + badge + '</button>';
+      '<span class="topic-row-name ch-name">Mock papers of ' + esc(/nmms/.test(p.course) ? 'NMMS' : courseShort(p.course)) + '</span>' + bar + '</span>' + badge + '</span></button>';
   }).join('');
 }
 /* 3.98.0 the papers of a pack, on their own page */
