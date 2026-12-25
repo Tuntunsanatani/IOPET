@@ -2456,7 +2456,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .gf-o{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:square;vector-effect:non-scaling-stroke}
 .gf-empty .gf-c{stroke-opacity:.18}
 .gf-empty .gf-o{stroke:var(--ink3);stroke-width:1.6}
-.gf-pc{display:block;padding:0;border:0;background:none;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.gf-pc{display:block;padding:0;border:0;background:none;transition:opacity var(--t-state) var(--ease-std),filter var(--t-state) var(--ease-std);touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .gf-slot>.gf-pc{position:relative}
 .gf-zone>.gf-pc{position:absolute;z-index:2}
 .gf-pc .gf-c{fill:var(--surface);transition:fill var(--t-state) var(--ease-std),stroke var(--t-state) var(--ease-std)}
@@ -2470,14 +2470,15 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .gf-pc.gf-out{opacity:.4;cursor:default}
 .gf-pc.gf-float{position:absolute;left:0;top:0;z-index:50;cursor:grabbing;pointer-events:none;will-change:transform}
 .gf-pc.gf-spin>svg{animation:gf-spin var(--t-fade) var(--ease-std);will-change:transform}
-@keyframes gf-spin{from{transform:rotate(-90deg)}}
+@keyframes gf-spin{from{transform:rotate(var(--tn,-90deg))}}   /* --tn: a tap while it still turns: on from there (3.316.0) */
 .gf-zone.gf-won-z{filter:var(--tr-drop)}
 .gf-zone.gf-won-z>.gf-fig{visibility:hidden}
 .gf-zone.gf-won-z>.gf-pc .gf-c{fill:none;stroke:var(--right-opt);stroke-opacity:.5}
 .gf-zone.gf-won-z>.gf-pc .gf-o{stroke:var(--right-opt);stroke-opacity:.8}
 .gf-zone.gf-won-z>.gf-pc{filter:none;cursor:default}
-.gf-won{animation:gf-won var(--t-state) var(--ease-std)}
-@keyframes gf-won{from{opacity:0}}
+/* 3.316.0 a figure's look goes over into its next one (lookOver): the old drawing over the new one, their two fades added up */
+.look-box{position:relative;isolation:isolate}.look-was{position:absolute !important;margin:0;pointer-events:none}.look-was,.look-was *{animation:none !important;transition:none !important}
+.look-was,.look-now{mix-blend-mode:plus-lighter;will-change:opacity}
 .gf-wf{fill:var(--right-opt-bg)}
 .gf-wl .gf-c{fill:none;stroke:var(--right-opt);stroke-opacity:.5}
 .gf-wl .gf-o{stroke:var(--right-opt);stroke-opacity:.8}
@@ -8833,7 +8834,7 @@ function hiSplit(n) {
   if (at < t.length) f.appendChild(document.createTextNode(t.slice(at)));
   n.parentNode.replaceChild(f, n);
 }
-function repaint() { paint(true); }
+function repaint() { var m = trSeen(); paint(true); trOn(m); }   // (3.316.0 a Training's figure goes on from what was seen)
 /* 3.247.0 (the owner, 14 Dec 2026): the answers stand in one place in every question of a kind, set and paper alike. A question whose
    figure would push them down is drawn smaller (down to half), once, as it first opens, so nothing moves while it is answered */
 /* 3.258.0 (the owner's pick B of three prototypes, 14 Dec 2026): a question of a cut piece (the figure-piece packs, nm*fp*) draws
@@ -11265,6 +11266,42 @@ function vnHtml(it, stage, fresh) {
     won = !it.demo && (ok || (!ask && it.fixed));
   return '<div class="gm gm-vn' + (ask ? '' : ' over') + '">' + vnTrain(g.lab, function (k) { return !!it.on[k]; }, function (k) { return ask && !it.lockR[k]; }, won) + '</div>';
 }
+/* 3.316.0 (the owner: every small glitch) the page drawn anew put a new Venn in, so none of its own fades (a part's light, its edge, its name, the lines' green) was ever
+   seen: all changed in one picture. The drawing that was there stays, and only what is said of its parts goes over (they are always the same parts in the same order) */
+function vnKeep(a, b) {
+  var x, y, i, AT = ['class', 'data-act', 'data-r', 'role', 'aria-pressed', 'pointer-events'];
+  if (!a || !b || a === b || a.textContent !== b.textContent || a.getAttribute('width') !== b.getAttribute('width')) return;
+  x = a.querySelectorAll('*'); y = b.querySelectorAll('*');
+  if (x.length !== y.length) return;
+  b.parentNode.replaceChild(a, b); void a.getBoundingClientRect();
+  a.setAttribute('class', b.getAttribute('class'));
+  for (i = 0; i < x.length; i++) AT.forEach(function (k) { var v = y[i].getAttribute(k); if (v === null) x[i].removeAttribute(k); else if (x[i].getAttribute(k) !== v) x[i].setAttribute(k, v); });
+}
+/* a set's Training figure as it is seen before the page is drawn anew (trSeen), and the new one going on from there (trOn): repaint() */
+function trPiece(el, was) {   // a figure's piece: its look; with was, it goes over from that one
+  var c = el.querySelector('.gf-c'), o = el.querySelector('.gf-o');
+  if (!was) return { b: lookOf(el, LK_PC), c: lookOf(c, LK_LN), o: lookOf(o, LK_LN) };
+  lookGo(el, was.b); lookGo(o, was.o); [].forEach.call(el.querySelectorAll('.gf-c'), function (e) { lookGo(e, was.c); });
+}
+function trSeen() {
+  var g = elScreens && elScreens.querySelector('.qz .gm-fit,.qz .gm-vn'), m;
+  if (!g || qStill()) return null;
+  if (g.classList.contains('gm-vn')) return { vn: g.querySelector('.gv-tr') };
+  m = { z: [].slice.call(g.querySelectorAll('.gf-zone')), p: {} };
+  m.o = m.z.map(function (z) { return lookOf(z, ['opacity']); });
+  [].forEach.call(g.querySelectorAll('.gf-pc[data-tk]'), function (el) { m.p[el.getAttribute('data-tk')] = trPiece(el); });
+  return m;
+}
+function trOn(m) {
+  var g = m && elScreens.querySelector('.qz .gm-fit,.qz .gm-vn');
+  if (!g) return;
+  if (m.vn) { vnKeep(m.vn, g.querySelector('.gv-tr')); return; }
+  [].forEach.call(g.querySelectorAll('.gf-pc[data-tk]'), function (el) { var w = m.p[el.getAttribute('data-tk')]; if (w && !el.closest('.gf-won-z')) trPiece(el, w); });
+  [].forEach.call(g.querySelectorAll('.gf-zone'), function (z, i) {
+    if (!m.z[i]) return;
+    if (z.classList.contains('gf-won-z') && !m.z[i].classList.contains('gf-won-z')) lookOver(m.z[i], z); else lookGo(z, m.o[i]);
+  });
+}
 ACTIONS.vr = function (el) {
   var it = gIt(), k = +el.getAttribute('data-r');
   if (!it || it.g.t !== 'vn' || it.lockR[k] || !(k >= 0 && k < 7)) return;
@@ -11321,6 +11358,8 @@ function bez(x1, y1, x2, y2, x) {   /* a CSS cubic-bezier's value at x (Newton's
   return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
 }
 function popK(tp) { if (!tp || qMotionOff()) return 0; var k = (Date.now() - tp) / PICK_POP_MS; return k >= 1 ? 1 : k <= 0 ? 0 : bez(.4, 0, .2, 1, k); }
+/* 3.316.0 taken up: how far (0 to 1, PICK_POP_MS) the piece in the hand has gone over from the one it was taken from to the thumb's hold */
+function takeK(t0) { var k = qMotionOff() ? 1 : (Date.now() - t0) / PICK_POP_MS; return k >= 1 ? 1 : k <= 0 ? 0 : bez(.4, 0, .2, 1, k); }
 function popOn(el) {
   if (!el || !el.animate || qMotionOff()) return null;
   try { return el.animate([{ transform: 'none', transformOrigin: '50% 50%' }, { transform: 'scale(' + PICK_POP + ')', transformOrigin: '50% 50%' }], { duration: PICK_POP_MS, easing: EASE_STD, fill: 'forwards' }); } catch (e) { return null; }
@@ -11337,13 +11376,57 @@ function boxOf(el) {
   var r = el.getBoundingClientRect(), p = padOf(el), k = el.offsetWidth ? r.width / el.offsetWidth : 1;
   return { left: r.left + p[0] * k, top: r.top + p[1] * k, width: r.width - (p[0] + p[2]) * k, height: r.height - (p[1] + p[3]) * k };
 }
-/* the same set down, from where and as big as it was let go (fr, its drawing) to where it is drawn now */
-function popSet(el, fr, ms) {
+/* the same set down, from where and as big as it was let go (fr, its drawing; fr.look, its look) to where it is drawn now */
+function popSet(el, fr, ms, ease) {
   var b;
-  if (!el || !fr || !el.animate || qMotionOff() || !(b = boxOf(el)).width) return;
+  if (!el || !fr || !el.animate || qMotionOff()) return;
+  lookGo(el, fr.look, ms || PICK_SET_MS);
+  if (!(b = boxOf(el)).width) return;
   try { el.animate([{ transform: 'translate(' + (fr.left + fr.width / 2 - b.left - b.width / 2) + 'px,' + (fr.top + fr.height / 2 - b.top - b.height / 2) + 'px) scale(' + fr.width / b.width + ')', transformOrigin: '50% 50%' },
-    { transform: 'none', transformOrigin: '50% 50%' }], { duration: ms || PICK_SET_MS, easing: EASE_STD }); } catch (e) { /* */ }
+    { transform: 'none', transformOrigin: '50% 50%' }], { duration: ms || PICK_SET_MS, easing: ease || EASE_STD }); } catch (e) { /* */ }
 }
+/* 3.316.0 (the owner: every small glitch) A FIGURE DRAWN ANEW GOES ON FROM WHAT WAS SEEN. Each change draws it anew, so its colours, its shadow, the way it
+   was turned and the thickness of its lines changed in one picture. For every Training:
+   lookOf, lookGo: one piece goes over from the look it had to its new one, in --t-state.
+   lookOver: a whole figure turning green or yellow. Its old drawing (was) lies over the new one (now) and goes out as that comes in, the two added up, so nothing is
+     lighter, darker or doubled on the way (the green alone, coming in, let the page shine through for a moment).
+   sizeTwin: a line is as thick as its drawing's scale makes it: an arrow on its way from the tray to the figure (2.5 times as big) set out hair-thin or landed thick, and
+     changed there in one picture. On a long way in size a piece carries the drawing of its other end too, the smaller one over the bigger one, seen near its own size only
+   turnOf: how far round something is seen (degrees), so a turn tapped again on its way goes on from there */
+var T_STATE = 180, LK_PC = ['opacity', 'filter', 'color'], LK_LN = ['fill', 'stroke', 'strokeOpacity'],   // T_STATE: --t-state
+  LOOK_ADD = !!(window.CSS && window.CSS.supports && window.CSS.supports('mix-blend-mode', 'plus-lighter'));
+function lookOf(el, ps) { var c = window.getComputedStyle(el), v = {}, i; for (i = 0; i < ps.length; i++) v[ps[i]] = c[ps[i]]; return v; }
+function lookGo(el, was, ms) {
+  var now, p, from = null, to = {};
+  if (!el || !was || !el.animate || qStill()) return;
+  now = window.getComputedStyle(el);
+  for (p in was) if (was[p] !== now[p]) { from = from || {}; from[p] = was[p]; to[p] = now[p]; }
+  if (from) try { el.animate([from, to], { duration: ms || T_STATE, easing: EASE_STD }); } catch (e) { /* an older phone: at once, as before */ }
+}
+function lookOver(was, now) {
+  var p = now && now.parentNode, a, b, an, o = { duration: T_STATE, easing: EASE_STD, fill: 'forwards' };
+  if (!was || !p || was === now || !now.animate || qStill()) return;
+  a = zR(now); b = zR(p);
+  [was].concat([].slice.call(was.querySelectorAll('*'))).forEach(function (e) { ['data-tk', 'data-id', 'data-act', 'data-z'].forEach(function (k) { e.removeAttribute(k); }); });
+  was.setAttribute('aria-hidden', 'true'); was.style.left = a.left - b.left + 'px'; was.style.top = a.top - b.top + 'px';
+  was.classList.add('look-was'); now.classList.add('look-now'); p.classList.add('look-box'); p.appendChild(was);
+  an = was.animate([{ opacity: 1 }, { opacity: 0 }], o);
+  if (LOOK_ADD) now.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T_STATE, easing: EASE_STD });
+  an.onfinish = an.oncancel = function () {
+    if (was.parentNode === p) p.removeChild(was);
+    now.classList.remove('look-now'); if (!p.querySelector('.look-was')) p.classList.remove('look-box');
+  };
+}
+function sizeTwin(el, draw, k, sets, t) {   // draw(k): its drawing k times as big as its own; sets: so big it sets out (else so big it lands); t: the time and curve of its way
+  var own = el && el.querySelector('svg'), o, an;
+  if (!own || !own.animate || !(k > 0) || (k < 1.3 && k > 0.77)) return;
+  o = draw(k); own.style.position = 'relative';
+  o.style.cssText = 'position:absolute;left:50%;top:50%;max-width:none;transform:translate(-50%,-50%) scale(' + own.getAttribute('width') / o.getAttribute('width') + ')';
+  el.insertBefore(o, k > 1 ? own : own.nextSibling);
+  an = (k > 1 ? own : o).animate(sets === k > 1 ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 1 }, { opacity: 0 }], { duration: t.ms, delay: t.at || 0, easing: t.ease, fill: 'both' });
+  an.onfinish = function () { if (!sets) return; if (o.parentNode) o.parentNode.removeChild(o); own.style.position = ''; an.cancel(); };   // (it has landed: its own drawing alone)
+}
+function turnOf(el) { var m = el && /matrix\(([^,]+),\s*([^,]+)/.exec(window.getComputedStyle(el).transform || ''); return m ? Math.atan2(+m[2], +m[1]) * 180 / Math.PI : 0; }
 function fitPlan(it) {
   var g = it.g, good = fitGood(it), fixed = {}, sol, list = [];
   g.pcs.forEach(function (p) { var P = it.P[p.id]; if (good[p.id]) fixed[p.id] = { k: P.k, r: P.r, c: P.c }; });
@@ -11356,17 +11439,21 @@ function fitPlan(it) {
   });
   return list;
 }
-/* one piece glides from where it was to where it is drawn now, turning the shorter way (transform only) */
-function fitFly(id, a, turns, ms) {
-  var el = elScreens.querySelector('.gm [data-tk="p' + id + '"]'), b, odd = turns % 2 === 1, sc, deg, k0, k1, k2, k3, all, an, P = PICK_POP;
+/* a figure's piece as it is seen: its box, how big a cell of it is drawn, and how it is turned */
+function fitBox(el) { var r = zR(el); return { left: r.left, top: r.top, width: r.width, height: r.height, k: +el.getAttribute('data-n') || 0, cell: +el.getAttribute('data-s') * (el.offsetWidth ? r.width / el.offsetWidth : 1) }; }
+/* one piece glides from where it was seen (a, its fitBox) to where it is drawn now, turning the shorter way (transform only): drawing to drawing, never
+   stretched (3.316.0: a piece that went home and turned back on the way was squeezed). ms: the answer shown; else in t, as the other games' pieces */
+function fitFly(el, a, ms, t) {
+  var b, turns, sc, deg, k0, k1, k2, k3, all, an, P = PICK_POP;
   if (!el || !a || !el.animate) return;
-  b = zR(el); if (!b.width || !b.height) return;
-  sc = a.width / (odd ? b.height : b.width); deg = turns === 3 ? 90 : -90 * turns;
+  b = fitBox(el); if (!b.width || !b.height) return;
+  turns = (b.k - a.k + 4) % 4; sc = a.cell / b.cell; deg = turns === 3 ? 90 : -90 * turns;
+  if (!ms && !turns && Math.abs(a.left + a.width / 2 - b.left - b.width / 2) < 1 && Math.abs(a.top + a.height / 2 - b.top - b.height / 2) < 1 && Math.abs(sc - 1) < 0.02) return;
   el.classList.add('fly');
   function at(k, far) { return { transform: far ? 'translate(' + (a.left + a.width / 2 - b.left - b.width / 2) + 'px,' + (a.top + a.height / 2 - b.top - b.height / 2) + 'px) rotate(' + deg + 'deg) scale(' + k + ')' : 'scale(' + k + ')', transformOrigin: '50% 50%' }; }
   try {
     if (!ms) {
-      an = el.animate([at(sc, true), { transform: 'none', transformOrigin: '50% 50%' }], { duration: FIT_STEP, easing: EASE.sheet });
+      an = el.animate([at(sc, true), { transform: 'none', transformOrigin: '50% 50%' }], t);
       an.onfinish = an.oncancel = function () { el.classList.remove('fly'); };
       return;
     }
@@ -11390,9 +11477,9 @@ function fitSteps(it) {
     if (it.run !== run) return;
     if (!S || S.done || S.items[S.i] !== it || it.fixed || top().s !== 'practice') { trLeft(it); return; }
     if (i >= list.length) { fitSolve(it); it.trBack = it.demo; it.demo = false; repaint(); it.trBack = false; sfx('shown'); return; }   // 3.254.0 the panel comes back
-    var m = list[i++], P = it.P[m.id], el = elScreens.querySelector('.gm [data-tk="p' + m.id + '"]'), a = el ? zR(el) : null, k0 = P.k;
+    var m = list[i++], P = it.P[m.id], tk = '.gm [data-tk="p' + m.id + '"]', el = elScreens.querySelector(tk), a = el ? fitBox(el) : null;
     if (m.s) { P.k = m.s.k; P.r = m.s.r; P.c = m.s.c; P.z = g.ans; } else { P.z = -1; P.k = 0; P.out = true; }
-    repaint(); fitFly(m.id, a, (P.k - k0 + 4) % 4, FIT_SHOW);
+    repaint(); fitFly(elScreens.querySelector(tk), a, FIT_SHOW);
     setTimeout(one, qMotionOff() ? 0 : PICK_POP_MS + FIT_SHOW + PICK_SET_MS + FIT_GAP);
   }
   one();
@@ -11427,7 +11514,7 @@ function fitDraw(cells, s, cls) {
 function fitSvg(w, h, inner, cls) { return '<svg class="' + (cls || '') + '" width="' + (w + 6) + '" height="' + (h + 6) + '" viewBox="-3 -3 ' + (w + 6) + ' ' + (h + 6) + '" aria-hidden="true" focusable="false">' + inner + '</svg>'; }
 function fitPieceHtml(it, id, s, cls, at, dis, lab) {
   var cs = TRE.rotK(fitBase(it.g, id), it.P[id].k), b = TRE.bbox(cs);
-  return '<button type="button" class="gf-pc' + cls + '" data-act="gf" data-id="' + id + '" data-tk="p' + id + '" style="width:' + (b.w * s + 6) + 'px;height:' + (b.h * s + 6) + 'px' +
+  return '<button type="button" class="gf-pc' + cls + '" data-act="gf" data-id="' + id + '" data-tk="p' + id + '" data-n="' + it.P[id].k + '" data-s="' + s + '" style="width:' + (b.w * s + 6) + 'px;height:' + (b.h * s + 6) + 'px' +
     (at ? ';left:' + at.c * s + 'px;top:' + at.r * s + 'px' : '') + '"' + (dis ? ' aria-disabled="true"' : '') + ' aria-label="' + lab + '">' + fitSvg(b.w * s, b.h * s, fitDraw(cs, s, 'gf-pv')) + '</button>';
 }
 function fitHtml(it, stage, fresh) {
@@ -11445,7 +11532,7 @@ function fitHtml(it, stage, fresh) {
         '<feGaussianBlur in="inv" stdDeviation="1.2"/><feOffset dy="1" result="sh"/><feFlood flood-color="#000" flood-opacity=".2"/><feComposite in2="sh" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="ins"/>' +
         '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="ins"/></feMerge></filter></defs><g filter="url(#' + fid + ')">' +
         all.map(function (q) { return '<rect x="' + q[1] * bc + '" y="' + q[0] * bc + '" width="' + bc + '" height="' + bc + '" class="gf-wf"/>'; }).join('') + '</g>' +
-        (Z.frame.length ? fitDraw(Z.frame, bc, 'gf-wl') : '') + fitDraw(all, bc, 'gf-wl gf-wo'), 'gf-won' + (fresh || S.fixIn ? '' : ' still'));
+        (Z.frame.length ? fitDraw(Z.frame, bc, 'gf-wl') : '') + fitDraw(all, bc, 'gf-wl gf-wo'), 'gf-won');   // (3.316.0 it comes out of the figure before it: trOn)
     }
     fitIn(it, z).forEach(function (id) {
       var P = it.P[id], cls = me ? '' : P.lock ? ' gf-ok' : good && !good[id] ? ' gf-bad' : ask ? ' gf-sel' : '';
@@ -11463,18 +11550,24 @@ function fitHtml(it, stage, fresh) {
 }
 /* a tap: on a piece in its place it turns 90°; on a piece in the figure it goes back to its place */
 ACTIONS.gf = function (el) {
-  var it = gIt(), id = el.getAttribute('data-id'), P;
+  var it = gIt(), id = el.getAttribute('data-id'), P, was, a0;
   if (!it || it.g.t !== 'fit' || !has(it.P, id) || Date.now() - gDragEnd < 400) return;
   P = it.P[id];
   if (P.lock || P.out) return;
   sense('select');
   if (P.z >= 0) { fitPaint(it, null, function () { P.z = -1; it.touch = id; }); return; }
-  fitPaint(it, null, function () { P.k = (P.k + 1) % 4; it.touch = id; });
-  if (!qMotionOff() && (el = elScreens.querySelector('.gf-tray .gf-pc[data-id="' + id + '"]'))) el.classList.add('gf-spin');
+  was = fitBox(el); a0 = turnOf(el.querySelector('svg'));
+  fitPaint(it, null, function () { P.k = (P.k + 1) % 4; it.touch = id; }, 'p' + id);
+  if (qMotionOff() || !(el = elScreens.querySelector('.gf-tray .gf-pc[data-id="' + id + '"]'))) return;
+  /* 3.316.0 it only turns: on from where a quick second tap finds it, as big as it had grown under the finger, coming back to its size (it was stretched to its old box) */
+  if (a0) el.querySelector('svg').style.setProperty('--tn', a0 - 90 + 'deg');
+  el.classList.add('gf-spin');
+  try { el.animate([{ transform: 'scale(' + was.cell / fitBox(el).cell + ')', transformOrigin: '50% 50%' }, { transform: 'none', transformOrigin: '50% 50%' }], { duration: PICK_SET_MS, easing: EASE_STD }); } catch (e) { /* */ }
 };
-function fitPaint(it, from, fn) {
+function fitPaint(it, from, fn, turned) {
   var before = gRects(), was = gReady(it);
   if (from) before[from.tk] = from.r;                 // a piece let go: it settles from where the finger left it
+  if (turned) delete before[turned];
   fn(); S.ckRise = !was && gReady(it); repaint(); S.ckRise = false; gFly(before);
 }
 /* a drag: the piece follows the finger (a little above it, under a thumb), and settles on the grid of the figure it is let go over */
@@ -11503,6 +11596,7 @@ function fitMove(ev) {
     d.on = true; d.it = it; d.gm = gm;
     tmp = document.createElement('div'); tmp.innerHTML = fitPieceHtml(it, d.id, it.g.bc, ' gf-sel gf-float', null, true, '');
     d.fl = tmp.firstChild; d.fl.removeAttribute('data-tk'); d.fl.removeAttribute('data-act'); d.fl.style.transformOrigin = '50% 50%'; gm.appendChild(d.fl);
+    trPiece(d.fl, trPiece(d.el)); d.k0 = (it.P[d.id].z >= 0 ? it.g.bc : it.g.tc) / it.g.bc; d.sx = x - d.x0; d.sy = y - d.y0; d.w2 = d.fl.offsetWidth / 2; d.h2 = d.fl.offsetHeight / 2;
     d.el.style.visibility = 'hidden'; d.t0 = Date.now(); if (d.pop) { d.pop.cancel(); d.pop = null; }   // the float carries the pop on
     try { d.el.setPointerCapture(d.pid); } catch (e) { /* */ }
   }
@@ -11514,10 +11608,11 @@ function fitMove(ev) {
   if (!d.raf) d.raf = window.requestAnimationFrame(function () { fitFollow(d); });
 }
 function fitFollow(d) {
-  var e = qMotionOff() ? 1 : liftEase(Date.now() - d.t0), up = d.lift * (1 - e), q = popK(d.tp);   // 3.234.0 the lift eases in
+  var e = qMotionOff() ? 1 : liftEase(Date.now() - d.t0), up = d.lift * (1 - e), q = popK(d.tp), g = takeK(d.t0), k = d.k0 + (1 - d.k0) * g, X = d.x - d.gr.left, Y = d.y - d.gr.top;   // 3.234.0 the lift eases in
   d.raf = 0; if (!d.fl || !d.fl.parentNode) return;
-  d.fl.style.transform = 'translate3d(' + d.fx + 'px,' + (d.fy + up) + 'px,0) scale(' + (1 + (PICK_POP - 1) * q) + ')';
-  if ((e < 1 || q < 1) && window.requestAnimationFrame && fDrag === d) d.raf = window.requestAnimationFrame(function () { fitFollow(d); });
+  /* 3.316.0 it sets out as the piece it was taken from, there and as big, and grows into the thumb's hold (takeK): it was as big as in the figure, and at the thumb, in one picture */
+  d.fl.style.transform = 'translate3d(' + (X + (d.fx + d.w2 - X) * k - d.sx * (1 - g) - d.w2) + 'px,' + (Y + (d.fy + d.lift + d.h2 - Y) * k - d.lift + up - d.sy * (1 - g) - d.h2) + 'px,0) scale(' + k * (1 + (PICK_POP - 1) * q) + ')';
+  if ((e < 1 || q < 1 || g < 1) && window.requestAnimationFrame && fDrag === d) d.raf = window.requestAnimationFrame(function () { fitFollow(d); });
 }
 function fitUp(ev) {
   var d = fDrag, it, g, P, b, cx, cy, zs, z = -1, i, r, n, from;
@@ -11529,7 +11624,7 @@ function fitUp(ev) {
   }
   gDragEnd = Date.now();
   it = gIt();
-  from = d.fl && d.fl.parentNode ? { tk: 'p' + d.id, r: zR(d.fl) } : null;
+  from = d.fl && d.fl.parentNode ? { tk: 'p' + d.id, r: fitBox(d.fl) } : null;
   if (d.fl && d.fl.parentNode) d.fl.parentNode.removeChild(d.fl);
   d.el.style.visibility = '';
   if (window.__trLog) window.__trLog.push('up ' + d.id);
@@ -13082,7 +13177,7 @@ function gRects() {
   var m = {};
   [].forEach.call(elScreens.querySelectorAll('.gm [data-tk]'), function (el) {
     var r = zR(el), l = el.querySelector('.gm-l');
-    m[el.getAttribute('data-tk')] = l ? { left: r.left, top: r.top, width: r.width, height: r.height, fs: gFs(l) } : r;
+    m[el.getAttribute('data-tk')] = l ? { left: r.left, top: r.top, width: r.width, height: r.height, fs: gFs(l) } : el.classList.contains('gf-pc') ? fitBox(el) : r;
   });
   return m;
 }
@@ -13099,6 +13194,7 @@ function gFly(before) {
   [].forEach.call(elScreens.querySelectorAll('.gm [data-tk]'), function (el) {
     var a = before[el.getAttribute('data-tk')], b = zR(el), dx, dy, sx, sy, an, l;
     if (!a || !el.animate || !b.width || !b.height) return;
+    if (a.cell) { fitFly(el, a, 0, { duration: MOTION.pop.ms, easing: EASE.pop }); return; }
     dx = a.left - b.left; dy = a.top - b.top; sx = a.width / b.width; sy = a.height / b.height;
     if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.02 && Math.abs(sy - 1) < 0.02) return;
     el.classList.add('fly');
@@ -15637,7 +15733,8 @@ ACTIONS.skip = function () {
   if (it.g && !steps) { before = gRects(); looks = gLooks(); gSolve(it); }        // 3.33.0 a game skipped: its answer glides into place
   if (S.train) trPass(it);
   repaint(); revealEnd(); gFly(before); gGoOn(looks); qSettle();
-  if (steps) { if (it.g.t === 'vn') vnSteps(it); else fitSteps(it); } else if (!S.exam) sfx('shown');   // 3.262.0 (the owner) the answer shown by itself: its bells
+  if (steps) { if (it.g.t === 'vn') vnSteps(it); else { S.fresh = true; fitSteps(it); } } else if (!S.exam) sfx('shown');   // (fresh again: the first step draws the page anew, and the sheet was there without its rise, 3.316.0)
+    // 3.262.0 (the owner) the answer shown by itself: its bells
 };
 /* 3.43.0 the XP counts up on its note (E5, --q-xp), six steps in about a sixth of a second. Seen, not heard: a screen reader
    is given the final number once, when the count is done. Not with Reduce animations. */
