@@ -604,6 +604,12 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: 'the head of a result sheet: the flag, "+10 XP", the ? and the replay\'s arrow (row 53; the shapes in step 2e, the line, the flag\'s quiet and its edge measured in "every course alike")', since: '3.314.0', status: 'FINAL, the owner, 25 Dec 2026',
+      test: () => { const e = [];
+        for (const line of [".qr-head .fb-title,.qr-head .fb-xp,.qr-why:not(.tr-replay) .qr-q{height:1em;line-height:0}.qr-head .fb-title:before,.qr-head .fb-xp:before,.qr-why:not(.tr-replay) .qr-q:before{content:'';display:inline-block;height:.85em}", ".fb-xp .xp-p{display:inline-block;position:relative;top:-.05em;margin-right:-.06em}", "--flag:rgba(255,255,255,.34);", "--flag:rgba(20,20,20,.4);", ".qr-flag{flex:none;width:44px;height:44px;margin-left:4px;margin-right:-16px;", "justify-content:center;color:var(--flag)}", ".qz .q-result.try .qr-flag{color:var(--try-x)}", ".qr-flag .li{width:22px;height:22px}", "flag: 'M5 19V3H17L14.1132 8L17 13H7V19zM7 5V11H13.5359L11.8038 8L13.5359 5z'", "if (calmMotion() || window.getComputedStyle(el).animationName === 'none') return;", 'M7.097 16.114A6.4 6.4 0 1 0 8.238 6.822" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="butt"', 'M4.581 8.696L7.258 3.082L10.732 9.616Z'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
@@ -1488,6 +1494,75 @@ const server = http.createServer((req, res) => {
       await page.locator('[data-act=check]').first().click(); const xp = await xpSeen, xpEnd = xp[xp.length - 1];
       if (!xpEnd || !/^\+[1-9]\d* XP$/.test(xpEnd[0]) || xpEnd[1] < 1) throw new Error("a right answer's XP does not end on its number: " + JSON.stringify(xpEnd));
       if (xp.some(v => /^\+0 /.test(v[0]) && v[1] > .9)) throw new Error('a right answer shows "+0 XP" for ' + xp.filter(v => /^\+0 /.test(v[0]) && v[1] > .9).length + ' pictures');
+      ok(label);
+    } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
+    await ctx.close();
+  }
+  /* 3.315.0 (the owner, 24 Dec 2026: "take the delay off all four tabs") THE TWO LONG TABS STAND READY, in every course, with motion on and off. Topics and Progress are
+     built beforehand, and a tap on their tab only shows them: in the tap none of their parts is made (the bottom bar waited for all 2,900 of them). Until then nobody sees,
+     touches or hears them, nothing in them moves, and at rest the app does nothing at all. Never an old page: what changed just before the tap is in the page that comes.
+     (With Progress open, Topics stands ready before it in the document: a check looks for things in #screens.) */
+  for (const [cname, path3] of COURSES) for (const reduce of [false, true]) {
+    const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, serviceWorkers: 'block', colorScheme: 'dark', reducedMotion: reduce ? 'reduce' : 'no-preference' });
+    const page = await ctx.newPage(); let label = 'the long tabs stand ready: ' + cname + (reduce ? ', motion reduced' : '');
+    try {
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 }); await enter(page, path3);
+      const ready = async n => { await page.waitForTimeout(350);   // (a new page takes no tap for 300 ms)
+        await page.waitForFunction(n => [...document.querySelectorAll('.scr-rdy')].filter(o => o.key).length === n && !document.querySelector('.scr-out, .scr-in'), n, { timeout: 9000 }).catch(() => { throw new Error('they are not made ready'); }); };
+      // a tap on a tab, what: something that changes just before it. own: the page that comes is the very one that stood ready; made: the parts made within the tap
+      const tab = (t, what) => page.evaluate(([t, what]) => {
+        const o = document.querySelector('.scr-rdy > .screen[data-screen=' + t + ']'), m = new MutationObserver(() => {}), u = window.__iopetProf.user(), B = window.__iopetQz.bank();
+        if (what) Object.keys(B).forEach(k => { const q = B[k].find(q => !u.q[q.id]); if (q) u.q[q.id] = { a: 1, c: 1, ok: 1, t: Date.now(), x: 10 }; });
+        m.observe(document.querySelector('#phone'), { childList: true, subtree: true }); document.querySelector('[data-act=tab][data-tab=' + t + ']').click();
+        const made = m.takeRecords().reduce((n, r) => n + [...r.addedNodes].reduce((k, e) => k + 1 + (e.querySelectorAll ? e.querySelectorAll('*').length : 0), 0), 0), s = document.querySelector('#screens > .screen'); m.disconnect();
+        return { s: s.getAttribute('data-screen'), own: !!o && s === o, made: made, top: s.scrollTop }; }, [t, what]);
+      const now = async at => { await page.waitForTimeout(700); if (!(await page.evaluate(() => { const g = () => document.querySelector('#screens > .screen').innerHTML, a = g(); window.__iopetProf.repaint(); return a === g(); }))) throw new Error(at + ': the page that came is not as it is drawn now'); };
+      const shown = async (t, at) => { const r = await tab(t); if (r.s !== t || !r.own || r.made > 40) throw new Error(at + ': the tap builds the page anew: ' + JSON.stringify(r)); return r; };
+      const wait = async at => { const un = await page.evaluate(() => { const o = [], L = [...document.querySelectorAll('#phone > div')], live = L.indexOf(document.querySelector('#screens')), ids = {};
+        document.querySelectorAll('[id]').forEach(e => { if (ids[e.id]) o.push('the id ' + e.id + ' stands twice: a picture may take the colours of another page'); ids[e.id] = 1; });
+        for (const b of document.querySelectorAll('.scr-rdy')) { const n = b.firstChild.getAttribute('data-screen'); if (b.getAttribute('aria-hidden') !== 'true') o.push(n + ' is read aloud'); if (getComputedStyle(b).contentVisibility !== 'hidden') o.push(n + ' is drawn'); if (L.indexOf(b) < live) o.push(n + ' stands before the page that is seen'); }
+        const a = document.getAnimations().filter(a => a.effect && a.effect.target && a.effect.target.closest('.scr-rdy')); if (a.length) o.push(a.length + ' motions in them, the first ' + (a[0].animationName || a[0].transitionProperty));
+        for (let y = 20; y < innerHeight; y += 40) { const e = document.elementFromPoint(180, y); if (e && e.closest('.scr-rdy')) { o.push('they take the touch'); break; } } return o.slice(0, 3).join('; '); }); if (un) throw new Error('while they wait, ' + at + ': ' + un); };
+      await ready(2); await wait('just built');
+      const busy = await page.evaluate(() => new Promise(r => { let n = 0; const st = window.setTimeout, rf = window.requestAnimationFrame; window.setTimeout = function () { n++; return st.apply(window, arguments); }; window.requestAnimationFrame = function () { n++; return rf.apply(window, arguments); };
+        st(() => { window.setTimeout = st; window.requestAnimationFrame = rf; r(n); }, 1500); }));
+      if (busy) throw new Error('at rest the app goes on working: ' + busy + ' times in 1.5 s');
+      await shown('topics', 'Home to Topics'); await now('Topics'); await ready(1); await shown('progress', 'Topics to Progress'); await now('Progress'); await ready(1); await shown('topics', 'Progress to Topics');
+      // it stays where it was left, from the first picture on
+      await page.waitForTimeout(400); const y = await page.evaluate(() => { const s = window.__left = document.querySelector('#screens > .screen'); s.scrollTop = 420; return s.scrollTop; }); await page.waitForTimeout(500);
+      await tab('profile'); await page.waitForTimeout(1500); await ready(2); await wait('seen once'); const back = await shown('topics', 'You to Topics'); if (!y || back.top !== y) throw new Error('Topics was left at ' + y + ' and opens at ' + back.top); if (!(await page.evaluate(() => window.__left === document.querySelector('#screens > .screen')))) throw new Error('nothing changed, and Topics was built once more'); await page.waitForTimeout(400); await page.evaluate(() => { document.querySelector('#screens > .screen').scrollTop = 0; }); await page.waitForTimeout(400);
+      // never an old page: answers, the width and the look changed just before the tap
+      for (const t of ['topics', 'progress']) { await tab('home'); await ready(2); const r = await tab(t, 'answers'); if (r.own) throw new Error(t + ': answers given just before the tap are not in it'); await now(t + ', with new answers'); }
+      await tab('home'); await ready(2); await page.setViewportSize({ width: 412, height: 780 }); if ((await tab('topics')).own) throw new Error('the width changed just before the tap, and Topics comes as it was laid out before'); await now('Topics at 412 px');
+      await tab('home'); await ready(2); await page.emulateMedia({ colorScheme: 'light' }); const l = await tab('topics'), c = await page.evaluate(() => [document.documentElement.getAttribute('data-theme'), getComputedStyle(document.querySelector('#screens .ch-panel')).backgroundColor]); await page.waitForTimeout(700);
+      const c2 = await page.evaluate(() => getComputedStyle(document.querySelector('#screens .ch-panel')).backgroundColor); if (l.own || c[0] !== 'light' || c[1] !== c2) throw new Error('the look changed just before the tap, and Topics comes in the old one, or turns slowly: ' + JSON.stringify([l.own, c, c2]));
+      // whichever box the You tab lies in, the page that opens out of its hexagon is drawn over the hexagon's pieces
+      for (const from of reduce ? [] : ['home', 'topics']) { await tab(from); await page.waitForTimeout(700); await tab('profile'); await page.waitForTimeout(700);
+        const over = await page.evaluate(() => new Promise(r => { document.querySelector('.prof-gear').click(); const t0 = performance.now(), f = () => { const b = document.querySelector('.mk-bk'), p = document.querySelector('.mk-pg'); if (b && p) r(b.compareDocumentPosition(p) & 4 ? '' : 'its pieces lie over it'); else if (performance.now() - t0 > 2000) r('it does not open out of its hexagon'); else requestAnimationFrame(f); }; f(); }));
+        if (over) throw new Error('Settings, the You tab come from ' + from + ': ' + over); await page.waitForTimeout(900); await page.goBack(); await page.waitForTimeout(900); }
+      ok(label);
+      /* one tap on a tab is enough, and is one tap only: while the page still glides (the phone itself only stops the glide with it), right after a pull on the You tab, and
+         though the finger slides 16 px meanwhile (until then each of these taps was lost, every time); gone off the tab it is none */
+      label = 'one tap on a tab is enough: ' + cname + (reduce ? ', motion reduced' : '');
+      const cdp = await ctx.newCDPSession(page), th = (t, x, y) => cdp.send('Input.dispatchTouchEvent', { type: t, touchPoints: t === 'touchEnd' ? [] : [{ x, y }] }), scr = () => page.evaluate(() => document.querySelector('#screens > .screen').getAttribute('data-screen'));
+      const swipe = async (y, d, n) => { await th('touchStart', 180, y); for (let i = 1; i <= n; i++) { await th('touchMove', 180, y + d * i); await page.waitForTimeout(8); } await th('touchEnd'); await page.waitForTimeout(60); };
+      await page.evaluate(() => { document.querySelector('#nav').addEventListener('click', () => { window.__taps++; }); });
+      for (const [from, first, dy, want] of [['topics', [620, -60, 5], 0, 1], ['profile', [300, 12, 6], 0, 1], ['topics', null, -16, 1], ['progress', null, -120, 0]]) {
+        await page.waitForTimeout(400); if (await scr() !== from) await tab(from); await page.waitForTimeout(900); await page.evaluate(() => { document.querySelector('#screens > .screen').scrollTop = 0; window.__taps = 0; }); await page.waitForTimeout(300);
+        const b = await page.locator('.nav-item[data-tab=home]').boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2; if (first) await swipe(...first);
+        await th('touchStart', x, y); for (let i = 1; dy && i <= 4; i++) await th('touchMove', x, y + dy * i / 4); await page.waitForTimeout(50); await th('touchEnd'); await page.waitForTimeout(700);
+        const got = [await scr(), await page.evaluate(() => window.__taps)].join(); if (got !== (want ? 'home,1' : from + ',0')) throw new Error((first ? (from === 'topics' ? 'the page still glides' : 'right after a pull on the You tab') : 'the finger slid ' + -dy + ' px') + ': ' + got); }
+      ok(label);
+    } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
+    await ctx.close();
+  }
+  { /* ... and a browser that cannot keep a page unseen and laid out (Chrome before August 2020, an iPhone before iOS 18) builds both at the tap, as it always did */
+    const ctx = await browser.newContext({ viewport: { width: 360, height: 780 }, serviceWorkers: 'block' }), page = await ctx.newPage(), label = 'an old browser builds the long tabs at the tap';
+    try {
+      await page.addInitScript(() => { const s = CSS.supports.bind(CSS); CSS.supports = function (a, b) { return /content-visibility/.test(a) ? false : arguments.length > 1 ? s(a, b) : s(a); }; });
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 }); await enter(page, COURSES[0][1]); await page.waitForTimeout(1500);
+      for (const t of ['topics', 'progress', 'topics', 'profile', 'home']) { const r = await page.evaluate(t => { document.querySelector('[data-act=tab][data-tab=' + t + ']').click(); return document.querySelector('#screens > .screen').getAttribute('data-screen'); }, t);
+        await page.waitForTimeout(900); const z = await page.evaluate(() => [document.querySelectorAll('.screen').length, document.querySelector('#screens').className, document.querySelectorAll('#phone > .scr-off').length].join()); if (r !== t || z !== '1,,3') throw new Error(t + ': ' + r + ' | ' + z); }
       ok(label);
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();

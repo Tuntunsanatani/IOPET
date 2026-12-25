@@ -80,6 +80,7 @@ in the pull request. `CLAUDE.md` (read by every Claude chat on this repo) points
 | 50 | A page of panels: one line, and short values (the owner: "the border is thick and the lines inside thin, it breaks the consistency") | The border of a panel and the rules inside it are one 1.6 px line (`--bw-opt`). A row's value is in the fewest words, on one line (`courseBrief`: NMMS Bihar; Class 11, BSEB). On You, Settings and every page behind them, Progress and a paper's first page, every course. Its colour is row 46 | 3.309.0 | **FINAL** (the owner, 24 Dec 2026) |
 | 51 | The marks of the Course and of Edit, and the thin Achievements tile (the owner's own drawings) | Straight edges only (§12.13, "Sharp edges"): the Course, which is also Topics, two fanned cards with a cut corner, the back one grey, the front one in ink; Edit a sharp pencil with one cut line and a cut square end. The Achievements tile: 8 px over and under its 40 px star, about 59 px tall, only its name, in the middle of its height, no count | 3.310.0, 3.311.0 | **FINAL** (the owner, 24 Dec 2026) |
 | 52 | The panels of a short page never touch (the owner) | On You, Settings and the pages behind them every panel, card and notice stands 24 px from the next | 3.312.1 | **FINAL** (the owner, 24 Dec 2026) |
+| 53 | The head of a result sheet: the flag, "+10 XP", the ? and the replay's arrow (the owner: "100 % visual perfection, 0 % irregularity"; "consistency for the user's eye") | On every result sheet, in every course: the word, the ?, the + and the XP stand on one line, by the middle of their capitals, on every phone (§5b); the + close to its number, as one word; with motion reduced the whole number at once, never "+0 XP". The flag: an outline of 2 px with sharp corners, 12 × 16 px in its 22 px box (`SHARP.flag`), as quiet as the X (`--flag`: white 34 % in the dark theme, #141414 40 % in the light; on Not quite the sheet's own `--try-x`), its right edge on Continue's. The Training's replay: its arrow's line 2.5 px, as the ?, the X and the Back look, with no seam at its head; its size and motion are row 30. The ?'s round and place are rows 13 and 20 | 3.314.0 | **FINAL** (the owner, 25 Dec 2026) |
 
 - **3.152.0 (the owner, 7 Dec 2026), every course:** in a set the question starts at the top, 40 px under the dots, and grows down; the answers (options or a game) stand at the bottom, over Skip and Check, so answers of one kind are in the same place in every question. The dock keeps Skip and Check's height in every state and a result sheet of any height comes over it, so nothing moves when Check is pressed or Try again goes (a question too long for the screen still scrolls to show its answers). 3.154.0: the answers stand 24 px above the tallest sheet, so no sheet touches an option or a key. This replaces 3.39.0's block in the middle (§12.19).
 
@@ -650,6 +651,19 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
     two pages' words are never both loud.
   - It starts at the tap: a row (`.menu-item`, the Achievements strip) opens its page or sheet at once (it waited 110 ms,
     3.295.8). Its grey is still seen: on the page that fades out, or under the sheet.
+  - **No wait at a tab** (3.315.0, the owner, 24 Dec 2026, who had filmed it beside Brilliant's: "take the delay off all four tabs"). The change is
+    as it was, picture for picture; only the wait before it is gone. The tap wrote and laid out the whole next page (Topics has some 2,900 parts)
+    before the bottom bar could answer. From the finger up to the bar, in NMMS on a processor slowed four times (medians): Topics 175 → 57 ms,
+    Progress 115 → 45, You 65 → 47, Home 55 → 45.
+    - **The two long tabs, Topics and Progress, stand ready** (`rdyRun()`): built beforehand in short steps, only while nothing goes on (no finger, no
+      glide, no sheet, no motion of a page, never on a question), and unseen: not drawn, not touched, not read aloud, not found, nothing in them moves. The tap only shows them.
+    - **Never an old page.** At the tap the page's words are written once more, and the page that stands ready is shown only if it is word for word
+      the same, for the same look, width and motion setting. If not, it is built at the tap, as before.
+    - A browser that cannot keep a page unseen and yet laid out (Chrome before August 2020, an iPhone before iOS 18) builds both at the tap, as it always did (`rdyTry()`).
+    - The boxes the pages lie in are four and always the same: with each box that came or went the browser worked out every part of every page again.
+    - One thing is not as it was: opened far down, Topics has its subjects' row in its place at once (it slid there while the page came).
+    - One tap on a tab is enough (§12.18): also while the page still glides, right after a pull on the You tab, and though the finger slides a little.
+    - A long page added to the tabs later goes on the list (`RDY_TABS`). At rest the app does nothing at all: a new page may not break that.
   - **What matters comes first** (3.301.0, the owner, 23 Dec 2026: "everything at once pulls at the eye; first what is used most, then,
     not slower but after it, the rest"). What the page is for comes with the page, faster than before. What is there only to know comes
     120 ms after the tap: the streak and XP pills (Home), a part's heading and the New tag (Topics), "About n questions" (chapter), the
@@ -682,7 +696,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
     - Reduce animations or the phone's reduce-motion: nothing grows, rolls, slides or opens; the page just changes. On a phone whose browser is
       from before mid-2020 (no `KeyframeEffect`) both pages come and go by the one fade.
   - Opacity only, on the compositor. The page left keeps its scroll and its size, takes no taps, and is gone at
-    the end. It needs no View Transitions, so old phones get the same.
+    the end (Topics and Progress stay ready as they were left, 3.315.0). It needs no View Transitions, so old phones get the same.
   - The bottom bar stays as it is between two tabs; it fades (`--t-fade`) when it comes or goes. With a page out of its mark it has no fade
     of its own: it lies under the veil as it is, its tab marked, and goes and comes with the You tab (3.306.2). The mark at the top left
     carries over as before (§12.18). One question to the next keeps its own way (3.160.0).
@@ -1483,7 +1497,8 @@ X and ← is smooth.
 - **One tap is enough** (3.312.0, the owner: "one tap does nothing, it takes two"): every Back and X, and the three marks on the You tab's
   cover, is tapped when the finger is let go on it (up to 8 px beside it), though it slid meanwhile, and also right after a swipe or a pull;
   never twice; gone off it, not at all (`tap1Down`, `tap1Up`, `tap1Click`; `touch-action:none` on them, so the phone does not take the slide for a
-  scroll). The end of a swipe is still not a tap (§0 19).
+  scroll). The end of a swipe is still not a tap (§0 19). 3.315.0: the four tabs of the bottom bar the same; there a tap was lost as well while the page still
+  glided, as the phone only stops the glide with it.
 
 **The morph (in place).**
 - **X → ←** (starting from the chapter page, Review, the paper page, Training; or the other way): the X is three strokes: its
@@ -1903,4 +1918,5 @@ One page, one job; nothing on it that does not serve that job, and what the app 
 - 3.313.0 (the owner, 24 Dec 2026): every button as Brilliant's Keep learning, his pick no. 4 of five. The words have no shadow, are 600 with .01em (were 700, .03em) and whole black or white on a button that stands on an edge (§0 1, 3, 25); the face is one flat colour (the light from above is gone) and every edge one soft step under its face (§0 26, 8); only the green Continue's white word has a faint even shade. One size for every button's word, 16 px, made a rule (§5): Sign out was 17, Open WhatsApp 13. A finished set's Next set and Start, a card's Continue in Learn and Training's last Continue look as every Continue (they were orange). Training's Skip is at its 75 % (it was dimmed twice, to 66 %). Nothing has moved: the face 48 px, the edge 4 px, the word in the middle.
 - 3.313.0 (the owner, 24 Dec 2026: "the round has gone; bring this animation back, smoother, with 0 % lag, and Edit profile the same"): a Training's replay shows its whole round again, the patch up and the arrow once round, and only then the solution comes (§0 row 30; 3.287.0 had put the round, the fade and the panel's going down into one moment, so the round could not be seen). Settings, Edit profile and their Back set out within the tap (§0 row 40, §7), and the blur under Edit profile is drawn once while the sheet rests: the same look, no picture missed. What a tap on the replay shows is from now on measured in the browser, in every Training, not only read in the code.
 - 3.314.0 (the owner, 24 Dec 2026: "100 % consistency as the eye feels it") The head of a result sheet: the word, the ?, the + and the XP on one line on every phone (they stood up to 1 px apart); the + close to its number; the report flag with sharp corners, as quiet as the X on every sheet, its right edge on Continue's (§12.13, §12.15); the Training's replay arrow with the X's 2.5 px line (it was 1.8) and no seam at its head, its size and motion as they were (§0 row 30). A Mark's number on the middle of its round the same way; with animations reduced the XP shows its whole number at once (it read "+0 XP" for a second).
+- 3.315.0 (the owner, 24 Dec 2026: "take the delay off all four tabs"): the bottom bar and the page answer at the tap, in every course. Topics and Progress stand ready, unseen, and a tap only shows them; an old page is never shown (§7, "No wait at a tab"). How a page changes is the same, picture for picture. Only the subjects' row no longer slides as Topics opens far down: it is there at once. One tap on a tab is enough (§12.18): it was lost while the page still glided, right after a pull on the You tab, and when the finger slid a little.
 - 3.316.0 (the owner, 25 Dec 2026): one heading for every page and sheet, Roboto Slab 500 at 20 px, on the Back arrow's line (§3 "One heading"; his pick on a demo of 18 to 24 px).
