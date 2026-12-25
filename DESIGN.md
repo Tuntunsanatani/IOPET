@@ -608,7 +608,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
 - **Card**: `--surface`, 1 px `--line`, radius 24. The current item gets an orange border and a deep orange
   tint. A done item gets a green tick, and its label stays at full ink. A locked item is dimmed with a lock.
 - **Chips**: small CAPS labels, used for state only (TODAY'S PRACTICE, NEW).
-- **Nav**: 4 tabs, outline icons, labels at `--fs-lg`. The active tab has its icon on a grey pill and a bold label.
+- **Nav**: 4 tabs, labels at `--fs-lg`; Home and Topics have the owner's solid marks (§12.13, "Sharp edges"), Progress and You outline icons until he draws them. The active tab has its icon on a grey pill and a bold label.
 
 ## 7. Motion
 
@@ -1233,7 +1233,7 @@ Under a finger it grows to 1.15 with its patch, and its page opens out of it and
 A row's name keeps its longest word whole and its value gives way, so they never lie over each other, from 320 px (3.304.1).
 
 **Sharp edges** (3.311.0, the owner, 24 Dec 2026: "all the edges sharp, not curved, made of line segments, as Settings'"): an icon the owner has drawn
-anew is solid and made of straight edges only: no curve, no round corner, no line of its own. So far four: Settings' hexagon and the three marks below.
+anew is solid and made of straight edges only: no curve, no round corner, no line of its own. So far five: Settings' hexagon and the four marks below.
 The others are changed one by one, each when the owner gives its drawing; until then they stay as they are.
 **The Course, which is also Topics** (the owner's drawing on a board; the idea from Brilliant's Topics icon): two cards of one size, fanned as two bank cards in
 the hand. A card is a square with its upper left corner cut at the hexagon's 60°, a third of the side down; the back one is the same card turned 30° about
@@ -1246,7 +1246,10 @@ on the picture's Edit button (18 px) and in the box of a name (20 px).
 **The flag, report a question** (3.314.0, the owner: "sharp corners for the flag too"): the flag it was, now an outline of 2 px, 12 × 16 px in its 22 px box,
 every corner sharp, the cloth's notch cut at 60°. One shape, so nothing lies over itself in a see-through colour. On every result sheet and in Admin's row
 Reported questions; the small solid flag at the end of a Mark's bar has its pole cut square. The achievement "flag" is a coloured picture.
-All three are worked out in `tools/icon-kit/settings/marks.js` (check.js compares the app with it); the straight edges lie on whole pixels at 2x and 3x. The achievement
+**Home** (3.316.0, the owner's drawing on a board: "a pentagon, and a part in the shape of a home's door cut out of it"): a true pentagon, five equal sides and
+angles, solid; the ground shows through the door. The door is a third of the foot, so the foot is three equal parts, wall, door, wall, and half a side tall.
+Only in the bar's Home tab: a side is 18 px (29 × 28 px in all, as large to the eye as Topics' cards), it stands on the cards' line and in the middle of its pill.
+All four are worked out in `tools/icon-kit/settings/marks.js` (check.js compares the app with it); the straight edges lie on whole pixels at 2x and 3x. The achievement
 "pencil" is a coloured picture, not this icon. Learning keeps the book: one drawing, one meaning.
 
 **Consistency is for the eye** (3.314.0, the owner, 24 Dec 2026: "consistency does not mean that everything has the same boldness, size or darkness; the user must
@@ -1910,3 +1913,4 @@ One page, one job; nothing on it that does not serve that job, and what the app 
 - 3.313.0 (the owner, 24 Dec 2026: "the round has gone; bring this animation back, smoother, with 0 % lag, and Edit profile the same"): a Training's replay shows its whole round again, the patch up and the arrow once round, and only then the solution comes (§0 row 30; 3.287.0 had put the round, the fade and the panel's going down into one moment, so the round could not be seen). Settings, Edit profile and their Back set out within the tap (§0 row 40, §7), and the blur under Edit profile is drawn once while the sheet rests: the same look, no picture missed. What a tap on the replay shows is from now on measured in the browser, in every Training, not only read in the code.
 - 3.314.0 (the owner, 24 Dec 2026: "100 % consistency as the eye feels it") The head of a result sheet: the word, the ?, the + and the XP on one line on every phone (they stood up to 1 px apart); the + close to its number; the report flag with sharp corners, as quiet as the X on every sheet, its right edge on Continue's (§12.13, §12.15); the Training's replay arrow with the X's 2.5 px line (it was 1.8) and no seam at its head, its size and motion as they were (§0 row 30). A Mark's number on the middle of its round the same way; with animations reduced the XP shows its whole number at once (it read "+0 XP" for a second).
 - 3.315.0 (the owner, 24 Dec 2026: "take the delay off all four tabs"): the bottom bar and the page answer at the tap, in every course. Topics and Progress stand ready, unseen, and a tap only shows them; an old page is never shown (§7, "No wait at a tab"). How a page changes is the same, picture for picture. Only the subjects' row no longer slides as Topics opens far down: it is there at once. One tap on a tab is enough (§12.18): it was lost while the page still glided, right after a pull on the You tab, and when the finger slid a little.
+- 3.316.0 (the owner's own drawing, 25 Dec 2026) The Home tab's icon is a true pentagon with a door cut out, solid and sharp as Settings' hexagon and Topics' cards (§12.13, "Sharp edges"). It was an outline house with round corners.
