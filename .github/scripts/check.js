@@ -604,6 +604,12 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: 'the head of a result sheet: the flag, "+10 XP", the ? and the replay\'s arrow (row 53; the shapes in step 2e, the line, the flag\'s quiet and its edge measured in "every course alike")', since: '3.314.0', status: 'FINAL, the owner, 25 Dec 2026',
+      test: () => { const e = [];
+        for (const line of [".qr-head .fb-title,.qr-head .fb-xp,.qr-why:not(.tr-replay) .qr-q{height:1em;line-height:0}.qr-head .fb-title:before,.qr-head .fb-xp:before,.qr-why:not(.tr-replay) .qr-q:before{content:'';display:inline-block;height:.85em}", ".fb-xp .xp-p{display:inline-block;position:relative;top:-.05em;margin-right:-.06em}", "--flag:rgba(255,255,255,.34);", "--flag:rgba(20,20,20,.4);", ".qr-flag{flex:none;width:44px;height:44px;margin-left:4px;margin-right:-16px;", "justify-content:center;color:var(--flag)}", ".qz .q-result.try .qr-flag{color:var(--try-x)}", ".qr-flag .li{width:22px;height:22px}", "flag: 'M5 19V3H17L14.1132 8L17 13H7V19zM7 5V11H13.5359L11.8038 8L13.5359 5z'", "if (calmMotion() || window.getComputedStyle(el).animationName === 'none') return;", 'M7.097 16.114A6.4 6.4 0 1 0 8.238 6.822" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="butt"', 'M4.581 8.696L7.258 3.082L10.732 9.616Z'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
