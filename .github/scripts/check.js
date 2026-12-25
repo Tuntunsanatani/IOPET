@@ -880,6 +880,25 @@ const server = http.createServer((req, res) => {
         }
         await page.setViewportSize(vp); await page.waitForTimeout(300);
       })
+      && await step('a sheet closes without a glitch: its row, the veil and the sheet go together, on every way out (3.316.0, the owner)', async () => {
+        await click('[data-act=tab][data-tab=profile]'); await page.waitForTimeout(500); await click('[data-act=go][data-to=profile-edit]'); await page.waitForTimeout(700);
+        for (const [name, wait, how] of [['the page behind', 600, 'tap'], ["the phone's Back", 600, 'back'], ['Save', 600, 'save'], ['Back while it still rises', 60, 'back']]) {
+          const e = await page.evaluate(async ([wait, how]) => {
+            const M = document.getElementById('modal'), rows = () => [...document.querySelectorAll('#screens .menu-item')], frame = () => new Promise(requestAnimationFrame), red = x => +getComputedStyle(x).backgroundColor.match(/[\d.]+/)[0], F = [];
+            const look = () => { const c = M.querySelector('.m-card'), r = rows(), b = /blur\(([\d.]+)/.exec(getComputedStyle(M, '::before').backdropFilter || ''); return { y: new DOMMatrix(getComputedStyle(c).transform).m42 / c.offsetHeight, b: b ? +b[1] : 0, g: Math.abs(red(r[0]) - red(r[r.length - 1])) }; };
+            rows()[0].click(); let t = performance.now(); while (performance.now() - t < wait) await frame();
+            if (!look().g) return 'the row does not stay grey under its sheet';
+            if (how === 'back') document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27, bubbles: true })); else if (how === 'save') M.querySelector('[data-act=name-save]').click(); else { M.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); M.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); M.click(); }
+            t = performance.now(); while (M.classList.contains('open') && performance.now() - t < 2000) { F.push(look()); await frame(); }
+            if (M.classList.contains('open')) return 'it does not close'; if (F.length < 4) return 'it is gone at once';
+            const z = F[F.length - 1]; if (z.y < .95 || z.b > .3 || z.g > 1) return 'cut off on its way: ' + JSON.stringify(z);
+            for (let i = 1; i < F.length; i++) if (F[i - 1].b > .8 && !F[i].b) return 'the blur goes in one picture';
+            if (!F.some(x => x.g > 0 && x.g < F[0].g)) return 'the grey goes in one picture'; return red(rows()[0]) !== red(rows().pop()) ? 'the row stays grey' : '';
+          }, [wait, how]);
+          if (e) throw new Error('closed by ' + name + ': ' + e); await page.waitForTimeout(400);
+        }
+        await click('[data-act=back]'); await page.waitForTimeout(400);
+      })
       && await step('the pages behind the You tab, each in the system', async () => {
         await click('[data-act=tab][data-tab=profile]');
         for (const way of [['settings'], ['profile-edit', 'account'], ['profile-edit', 'account', 'privacy'], ['profile-edit', 'account', 'terms'], ['settings', 'notifications'], ['settings', 'help'], ['profile-edit']]) {   // 3.294.0 every setting behind the gear; 3.295.0 Edit profile

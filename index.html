@@ -1132,6 +1132,9 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .menu-item{display:flex;align-items:center;width:100%;min-height:64px;background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));box-shadow:var(--edge-in);border-radius:var(--r-md);padding:12px 16px;margin-top:8px !important;text-align:left}
 .menu-group>.menu-item,.menu-group>.toggle-row{margin-top:0 !important;min-height:72px;padding-top:16px;padding-bottom:16px}.menu-group>.faq-item{margin-top:0 !important;padding:4px 0}   /* 3.145.3 a row in a group has no gap above it (the 8 px gap showed the group's edge as a step, the owner); the 8 px goes inside the row, half above and half below, so the rows stay where they were */
 .menu-item:active,.menu-item.press,.ach-strip:active,.ach-strip.press{background:var(--surface-2)}   /* 3.295.8 (the owner) a row or tile greys under the finger, and stays grey while the sheet it opened is up */
+.icon-btn:not(.prof-gear):not(.pf-bk),.menu-item,.ach-strip,.faq-q,.step-btn{transition:background-color var(--t-state) var(--ease-swift)}.menu-item .mi-b{transition:fill var(--t-state) var(--ease-swift)}.link,.mh-pill{transition:opacity var(--t-state) var(--ease-swift)}.hm-pill{transition:transform var(--t-press) var(--ease-swift)}   /* 3.316.0 (the owner, 25 Dec 2026: "it glitches a little when I come back to the page") the grey is there at once under the finger, and when let go it goes gently: it went in one picture */
+.icon-btn:not(.prof-gear):not(.pf-bk):active,.menu-item:active,.menu-item.press,.menu-item:active .mi-b,.menu-item.press .mi-b,.ach-strip:active,.ach-strip.press,.faq-q:active,.step-btn:active,.link:active,.mh-pill:active{transition-duration:0s}
+@media (prefers-reduced-motion:reduce){.icon-btn:not(.prof-gear):not(.pf-bk),.menu-item,.menu-item .mi-b,.ach-strip,.faq-q,.step-btn{transition:none}}   /* (a sheet closes at once then, and its row's grey with it) */
 .menu-ico{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin-right:12px}
 .mi{display:block;flex:none;overflow:visible;fill:none;stroke-width:4.8;stroke-linecap:round;stroke-linejoin:round}.mi-f{stroke:var(--ink)}.mi-f .mi-b{fill:var(--mi-in,var(--surface))}.mi-f .mi-d,.mi-f .mi-n{fill:var(--ink);stroke:none}.mi-n{fill-rule:evenodd}.mi-f .mi-q{fill:var(--pg-line,var(--fld-note));stroke:none}   /* 3.296.0 (the owner) the menu's icons: ink, the page's colour inside; 3.304.1 no shadow; 3.305.2 (the owner) as large as the icons before them: 22 px, 20 in Sign out */
 .menu-item:active,.menu-item.press,.prof-gear:active{--mi-in:var(--surface-2)}
@@ -1294,7 +1297,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 /* ── MODAL + TOAST (in-app, no browser confirm()/alert()) ── */
 .modal{position:absolute;top:0;right:0;bottom:0;left:0;display:none;align-items:flex-end;justify-content:center;z-index:60}
 .modal::before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;--vo:var(--m-o,1);background:rgba(var(--veil-c),calc(.5 * var(--vo)));-webkit-backdrop-filter:blur(calc(5.2px * var(--vo))) saturate(calc(1 - .5 * var(--vo)));backdrop-filter:blur(calc(5.2px * var(--vo))) saturate(calc(1 - .5 * var(--vo)))}   /* 3.291.4 (the owner, 21 Dec 2026): behind every sheet the page steps back blurred, as behind a question's result sheet (the same veil); only the veil fades in, the sheet rises solid */
-.modal::before{transition:background-color var(--m-ot,0ms) var(--ease-std),-webkit-backdrop-filter var(--m-ot,0ms) var(--ease-std),backdrop-filter var(--m-ot,0ms) var(--ease-std)}   /* 3.291.5 (the owner) the veil follows the sheet: pulled down, it thins as far as the sheet goes; closed, it goes as the sheet goes down. 3.293.0: by its blur's strength, never by fading a blurred layer */
+.modal::before{transition:background-color var(--m-ot,0ms) var(--m-oe,var(--ease-sheet)),-webkit-backdrop-filter var(--m-ot,0ms) var(--m-oe,var(--ease-sheet)),backdrop-filter var(--m-ot,0ms) var(--m-oe,var(--ease-sheet))}.modal.open.going::before{animation:none}.modal.going{pointer-events:none}   /* 3.291.5 (the owner) the veil follows the sheet: pulled down, it thins as far as the sheet goes; closed, it goes as the sheet goes down (3.316.0 on the sheet's own curve, --m-oe: it hung back and then went in two pictures). 3.293.0: by its blur's strength, never by fading a blurred layer */
 .modal>.m-card{position:relative}
 .modal.open{display:flex}
 /* every dialog is a bottom sheet (3.9.0): it rises from the bottom, where the thumb is */
@@ -1542,6 +1545,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 /* ── CELEBRATION (a Mark passed): the chapter's icon turns over in 3D and lands, rays turn behind it, confetti falls ──
    Only transform and opacity move (the phone's graphics chip does that work); the confetti is one small canvas that stops by itself.
    3.10.0 violet and gold rays (no colour per chapter) that turn for 4.5 s and come to rest — nothing on the screen moves for ever. */
+.cele.off{animation:cele-off var(--t-fade) var(--ease-std) both !important;pointer-events:none}@keyframes cele-off{to{opacity:0}}
 .cele{position:absolute;top:0;right:0;bottom:0;left:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 24px 88px;padding-bottom:calc(88px + env(safe-area-inset-bottom));text-align:center;
   background:var(--bg);background:radial-gradient(90% 55% at 50% 38%,var(--glow-a),transparent 75%),var(--bg);animation:cele-in .25s ease-out}
 /* 3.7.2 the phone's top bar and the app meet without a line: on a phone (the app fills the screen) its top 24px — the screens'
@@ -8079,7 +8083,7 @@ function forceSignOut(code) {
   endSession();
   if (code === 'USER_NOT_FOUND') dropLocal(uid);              // the account is gone, so its data on this phone goes too
   db.auth = null; db.session = null; user = null; S = null;
-  saveSignedOut(); applyPrefs(); idle(); hideModal();
+  saveSignedOut(); applyPrefs(); idle(); closeModal();
   toLogin({ email: a.email });
   toast(code === 'USER_DISABLED' ? 'This account has been disabled.' : (code === 'USER_NOT_FOUND' && delTried === uid) ? 'Account deleted.' : 'Please sign in again.');
   if (code !== 'USER_NOT_FOUND' && it) {
@@ -8108,7 +8112,7 @@ function onVerified() {
   var e = top();
   toast('Email confirmed. Cloud backup is on.');
   if (e && e.s === 'verify') {
-    hideModal();
+    closeModal();
     if ((e.p && e.p.fresh) || stack.length < 2) reset('welcome'); else { stack.pop(); paint(); }
   } else softRefresh();
   syncRun(true);
@@ -8741,7 +8745,7 @@ function paint(quiet) {
   calmClass(); coverLoad();
   stopTimer();
   if (celeEl && !quiet) closeCelebration();         // a new page ends a celebration that is still showing
-  hideModal();
+  closeModal();                                     // 3.316.0 a sheet still open goes down over the new drawing (a save, or the next page): it went in one picture
   e = guard();
   toldCourse = courseOf(user);
   if (e !== was) quiet = false;                     // the guard put another screen there: it comes in like any new screen (and taps wait a moment)
@@ -8772,6 +8776,7 @@ function paint(quiet) {
   if (elPhone && elPhone.classList.contains('wide') !== wide) { outStop(); elPhone.classList.toggle('wide', wide); }   // 3.58.0 a lying tablet: a set or a paper across the screen
   if (AWAKE && (!sc.querySelector('.gm-pad') || !user || !user.settings.sound)) padAwake(false);   // 3.277.0 the keypad gone: its sound sleeps
   qFit(sc);
+  if (quiet) rowAgain();
   if (quiet) sc.scrollTop = keep; else if (rd ? rd.at !== (e.scroll || 0) : e.scroll) sc.scrollTop = e.scroll || 0;
   paintNav(e.s);
   if (!quiet) lock(Math.max(e.s === 'practice' ? CONFIG.Q_LOCK_MS : CONFIG.NAV_LOCK_MS, offMs));   // (3.9.5 after the splash: until its light has opened onto the screen)
@@ -8992,7 +8997,7 @@ function appBack() {
   if (busyOn) return true;                          // a network step is finishing: stay put
   markDue();                                        // 3.313.0 (a page just on its way: it is there first, then it goes back)
   if (celeEl) { closeCelebration(); afterCele(); return true; }
-  if (modalOpen) { hideModal(); return true; }
+  if (modalOpen) { closeModal(); return true; }     // 3.316.0 the phone's Back closes a sheet as a tap does: it goes down
   var e = top();
   if (!e) return false;
   if (e.s === 'login' && auClose()) return true;    // 3.11.0 the email sheet goes down first
@@ -9021,19 +9026,28 @@ function showModal(html, enterAct) {
   lock(220);
 }
 function hideModal() {
-  var pr, i;
   if (!modalOpen) return;
-  pr = document.querySelectorAll('.menu-item.press,.ach-strip.press');   // 3.295.8 the row that opened the sheet is let go with it
-  for (i = 0; i < pr.length; i++) pr[i].classList.remove('press');
+  rowLet();
   elModal.classList.remove('open');
   elModal.innerHTML = '';
   modalOpen = false;
   modalStyleOff();
   refreshAfter();
 }
-function modalStyleOff() { elModal.style.removeProperty('--m-o'); elModal.style.removeProperty('--m-ot'); }
+function rowLet() {                                                 // 3.295.8 the row that opened the sheet is let go with it; 3.316.0 as the sheet sets out, so its grey is gone when the page is clear
+  var pr = document.querySelectorAll('.menu-item.press,.ach-strip.press'), i;
+  rowWas = pr.length ? [].indexOf.call(elScreens.querySelectorAll('.menu-item,.ach-strip'), pr[0]) : -1;
+  for (i = 0; i < pr.length; i++) pr[i].classList.remove('press');
+}
+var rowWas = -1;
+function rowAgain() {                                              // 3.316.0 the page drawn again under a sheet that goes (a save): its row's grey goes on fading
+  var w = modalOpen && rowWas >= 0 ? elScreens.querySelectorAll('.menu-item,.ach-strip')[rowWas] : null;
+  if (w) { w.classList.add('press'); void w.offsetWidth; w.classList.remove('press'); }
+}
+function modalStyleOff() { elModal.classList.remove('going'); elModal.style.removeProperty('--m-o'); elModal.style.removeProperty('--m-ot'); elModal.style.removeProperty('--m-oe'); }
 /* 3.291.5 (the owner: the blur went at once) a sheet the person closes goes down, and the veil fades with it; then it is gone.
-   With Reduce animations it closes at once. Code that closes a sheet on its way to another page still calls hideModal. */
+   With Reduce animations it closes at once. 3.316.0 (the owner: every small glitch) so does
+   a sheet closed by the phone's Back, by a save, or on the way to another page: nothing calls hideModal but these two. */
 var MODAL_OUT = 240, MODAL_EASE = 'cubic-bezier(.2,.7,.2,1)';
 function closeModal() {
   var c = modalOpen && elModal.querySelector('.m-card');
@@ -9044,12 +9058,19 @@ function closeModal() {
 }
 function sheetStill() { return calmMotion() || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }   // as the sheet's rise (the style sheet stills it with either)
 function modalGo(c, ty, ms) {                                       // the sheet down to ty, the veil out, then closed
+  var a = document.activeElement, y;
+  if (ms && !c.style.transform) {                                   // 3.316.0 closed while it still rises: down from where it stands (it was gone in one picture)
+    y = zR(c).bottom - zR(elModal).bottom;
+    if (y > 1) { c.style.animation = 'none'; c.style.transform = 'translateY(' + y + 'px)'; elModal.style.setProperty('--m-o', Math.max(0, 1 - y / (c.offsetHeight || 1)).toFixed(3)); elModal.classList.add('going'); void c.offsetWidth; }
+  }
+  if (a && a.blur && c.contains(a)) a.blur();                       // 3.316.0 the phone's keyboard goes with the sheet, not after it
+  elModal.classList.add('going'); rowLet();
   c.style.animation = 'none';
   c.style.transition = ms ? 'transform ' + ms + 'ms ' + MODAL_EASE : 'none';
   c.style.transform = 'translateY(' + ty + 'px)';
-  elModal.style.setProperty('--m-ot', ms + 'ms'); elModal.style.setProperty('--m-o', '0');
+  elModal.style.setProperty('--m-oe', MODAL_EASE); elModal.style.setProperty('--m-ot', ms + 'ms'); elModal.style.setProperty('--m-o', '0');
   lock(ms + 20);
-  setTimeout(function () { if (elModal.firstChild === c) hideModal(); }, ms);
+  setTimeout(function () { if (elModal.firstChild === c) hideModal(); }, ms + 40);   // (3.316.0 its last picture is drawn first: the clock starts before the motion does)
 }
 function confirmModal(o) {
   showModal(
@@ -9553,7 +9574,7 @@ function auDragSet(d, ty, ms, ease, dim) {                            // ty null
   if (d.er) { d.er.style.transition = t; d.er.style.transform = ty === null ? '' : 'translateY(' + ty + 'px)'; }
   if (d.sc) { d.sc.style.transition = ms ? 'opacity ' + ms + 'ms ease-out' : 'none'; d.sc.style.opacity = o === null ? '' : String(o); }
   if (d.modal) {                                                     // 3.291.5 the veil (blur and tint) thins as the sheet goes down
-    elModal.style.setProperty('--m-ot', (ms || 0) + 'ms');
+    if (ms) elModal.style.setProperty('--m-oe', ease); elModal.style.setProperty('--m-ot', (ms || 0) + 'ms');
     if (o === null) elModal.style.removeProperty('--m-o'); else elModal.style.setProperty('--m-o', o.toFixed(3));
   }
 }
@@ -10375,7 +10396,7 @@ function lnStart(ch) {
   if (!u || !has(LEARN, ch)) return;
   m1 = markTopic(topicsOf(u), ch, 1);
   if (!m1) { toast('That chapter is not part of your course.'); return; }
-  hideModal();
+  closeModal();
   if (stack.length && !SESSION_SCREENS[top().s]) top().scroll = curScroll();
   S = {
     learn: ch, topic: m1.id, i: 0, correct: 0, wrong: 0, skipped: 0, xp: 0, elapsed: 0, tick0: Date.now(), done: false,
@@ -10851,7 +10872,7 @@ function trStart(ch) {
   L = TRAIN[ch].levels;
   for (i = 0; i < L.length; i++) if (!trDone(u, ch, i)) from.push(i);
   if (!from.length) for (i = 0; i < L.length; i++) from.push(i);       // all done: the whole training again
-  hideModal();
+  closeModal();
   if (stack.length && !SESSION_SCREENS[top().s]) top().scroll = curScroll();
   S = {
     train: ch, topic: m1.id, i: 0, correct: 0, wrong: 0, skipped: 0, xp: 0, elapsed: 0, tick0: Date.now(), done: false,
@@ -13545,7 +13566,7 @@ function startPaper(id, resume) {
   if (!u || !t || !t.mock || !qs || !qs.length) { toast('This paper is not available.'); return; }
   if (topicsOf(u).indexOf(t) < 0) { toast('That paper is not part of your course.'); return; }
   if (!sv) dropPaper(u.id);                       // a fresh start: what was left of an earlier try goes
-  hideModal();
+  closeModal();
   TOPICS.forEach(function (x) { lockedBefore[x.id] = isLocked(u, x); });
   lim = paperMs(t);
   S = {
@@ -13649,7 +13670,7 @@ function paperPick(el) {
 function paperMove(i) {
   if (!S || !S.exam || S.done) return;
   S.i = clamp(i, 0, S.items.length - 1); S.pEnd = false;
-  savePaper(); hideModal();
+  savePaper(); closeModal();
   paint(true);
   if (elScreens.firstChild) elScreens.firstChild.scrollTop = 0;
 }
@@ -13669,7 +13690,7 @@ function submitPaper(auto) {
   S.auto = !!auto;
   finishSession();                                // the marks join Recent sessions; XP, streak and the day's numbers are already counted
   dropPaper(u.id);
-  hideModal();
+  closeModal();
   stack[stack.length - 1] = { s: 'paperres' };
   paint();
   sense('complete');
@@ -14699,11 +14720,11 @@ function showLocked(t) {
 function startSession(topicId) {
   var u = user, t = topicById(topicId), lockedBefore = {}, qs;
   if (!u || !t || !BANK[t.id] || !BANK[t.id].length) { toast('This topic has no questions yet.'); return; }
-  if (t.mock) { if (topicsOf(u).indexOf(t) >= 0) { hideModal(); go('paper', { topic: t.id }); } else toast('That paper is not part of your course.'); return; }   // 3.9.6 a full paper: its page first
+  if (t.mock) { if (topicsOf(u).indexOf(t) >= 0) { closeModal(); go('paper', { topic: t.id }); } else toast('That paper is not part of your course.'); return; }   // 3.9.6 a full paper: its page first
   if (!courseOf(u)) { reset('home'); return; }                 // no course (any more): the question comes first
   if (topicsOf(u).indexOf(t) < 0) { toast('That topic is not part of your course.'); return; }
   if (isLocked(u, t)) { showLocked(t); return; }
-  hideModal();
+  closeModal();
   TOPICS.forEach(function (x) { lockedBefore[x.id] = isLocked(u, x); });
   qs = pickQuestions(u, t.id, Math.min(t.size || u.settings.size, BANK[t.id].length));
   if (stack.length && !SESSION_SCREENS[top().s]) top().scroll = curScroll();
@@ -14777,8 +14798,10 @@ function celebrate(o) {
 }
 function closeCelebration() {
   if (confettiRaf) { window.cancelAnimationFrame(confettiRaf); confettiRaf = 0; }
-  if (celeEl && celeEl.parentNode) celeEl.parentNode.removeChild(celeEl);
+  var c = celeEl, still = sheetStill(), gone = function () { if (c.parentNode) c.parentNode.removeChild(c); };
   celeEl = null;
+  if (!c) return;
+  if (still) gone(); else { c.classList.add('off'); setTimeout(gone, 240); }   // 3.316.0 it fades out over the page (it went in one picture)
 }
 ACTIONS['cele-close'] = function () { closeCelebration(); afterCele(); };
 /* ninety paper bits shot up from below the icon; each one turns (its width follows a cosine: that is the 3D flip),
@@ -14940,7 +14963,7 @@ function quitNow() {
   var live = S && !S.done;
   if (live && S.exam) { savePaper(); stopTimer(); }  // 3.9.6 a paper left half-way: kept, to go on with later
   S = null;
-  hideModal();
+  closeModal();
   if (stack.length > 1) stack.pop(); else stack = [{ s: 'home' }];
   paint();
   if (live && user && !user.guest) syncSoon(800);
@@ -15194,21 +15217,21 @@ ACTIONS['verify-wrong'] = function () {
    3) Only when the new account exists does the progress move into it and is the mistyped sign-up removed (ACTIONS.signup). */
 ACTIONS['verify-restart'] = function () {
   var gen = authGen;
-  if (!db.auth || !user || user.guest) { hideModal(); return; }
+  if (!db.auth || !user || user.guest) { closeModal(); return; }
   busy('One moment…');
   idpAuthed('lookup', {}, function (err, j) {
     var info = !err && j && Array.isArray(j.users) ? j.users[0] : null;
     if (gen !== authGen || !db.auth || !user) { idle(); return; }
-    if (err || !info) { idle(); hideModal(); return formErr(authMsg(err || 'BAD_RESPONSE')); }
+    if (err || !info) { idle(); closeModal(); return formErr(authMsg(err || 'BAD_RESPONSE')); }
     if (info.emailVerified === true) {
       return getToken(true, function (e2) {
         idle();
         if (gen !== authGen || !db.auth) return;
-        hideModal();
+        closeModal();
         if (!e2 && db.auth.verified) onVerified(); else formErr('This email is already confirmed. Tap “I have confirmed”.');
       });
     }
-    idle(); hideModal();
+    idle(); closeModal();
     go('signup', { restart: db.auth.uid, name: user.name });
   });
 };
@@ -15236,13 +15259,13 @@ function finishSignOut(backedUp) {
   endSession();
   if (uid && backedUp) dropLocal(uid);                         // it is all in the cloud: leave nothing behind on a shared phone
   db.auth = null; db.session = null; user = null; S = null;
-  saveSignedOut(); applyPrefs(); idle(); hideModal();
+  saveSignedOut(); applyPrefs(); idle(); closeModal();
   toLogin();
   if (uid) toast(backedUp ? 'Signed out. Your progress is safe in the cloud.' : 'Signed out. Anything not backed up stays on this phone.');
 }
 ACTIONS['signout-yes'] = function () {
   if (!user) return;
-  if (user.guest || !db.auth) { db.session = null; user = null; S = null; saveLocal(); applyPrefs(); hideModal(); reset('hi'); return; }   // no login to protect
+  if (user.guest || !db.auth) { db.session = null; user = null; S = null; saveLocal(); applyPrefs(); closeModal(); reset('hi'); return; }   // no login to protect
   if (!syncAllowed()) return finishSignOut(false);
   var gen = authGen, over = false, timer;
   function end(backedUp) {
@@ -15634,7 +15657,7 @@ ACTIONS.report = function () {
 };
 ACTIONS['report-save'] = function (el) {
   var it = S && S.items[S.i];
-  if (!it) { hideModal(); return; }
+  if (!it) { closeModal(); return; }
   if (!el.classList.contains('on')) {   // 3.291.4 (the owner) the reason tapped turns dark first, then the report goes
     if (el.parentNode.querySelector('.sh-b.on')) return;
     el.classList.add('on');
@@ -15672,7 +15695,7 @@ ACTIONS['goal-save'] = function () {
   if (exam.length < 2) return modalErr('Enter the exam name.');
   if (!validDay(date)) return modalErr('Enter a date like 2027-05-02.');
   if (date < todayKey()) return modalErr('That date has already passed. Pick a future date.');
-  if (untouched) return hideModal();                         // nothing was changed: a target that follows the course goes on following it, and
+  if (untouched) return closeModal();                         // nothing was changed: a target that follows the course goes on following it, and
                                                                // one that was changed on another phone meanwhile is not put back to what this box shows
   user.goal.exam = exam; user.goal.date = date; user.goal.custom = true; touchPrefs(); save();
   repaint(); toast('Exam target updated.');
@@ -15916,7 +15939,7 @@ ACTIONS['bio-edit'] = function () {
 };
 ACTIONS['bio-save'] = function () {
   var b = val('m-bio').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').replace(/^\s+|\s+$/g, '').slice(0, BIO_MAX);
-  user.bio = b; touchPrefs(); save(); hideModal(); repaint(); toast(b ? 'Bio saved.' : 'Bio removed.');
+  user.bio = b; touchPrefs(); save(); closeModal(); repaint(); toast(b ? 'Bio saved.' : 'Bio removed.');
 };
 /* 3.295.0 the IOPET ID. One request, only on Save: the new name is taken in handles/ (refused by the server if someone has it), this
    account's handleOf/ points to it, and the old name is let go, all or nothing. The rules check the shape, the owner, the 14 days. */
@@ -15934,7 +15957,7 @@ ACTIONS['handle-edit'] = function () {
 ACTIONS['handle-save'] = function () {
   var u = user, a = db.auth, gen = authGen, h = val('m-handle').toLowerCase().replace(/^@+/, ''), bad = handleProblem(h), old = u.handle, uid, writes, again = false;
   if (!a || u.guest || !a.verified) return;
-  if (h === old) return hideModal();
+  if (h === old) return closeModal();
   if (bad) return modalErr(bad);
   if (old && u.handleAt && Date.now() < u.handleAt + HANDLE_GAP_MS) return modalErr('Next change: ' + fmtDate(new Date(u.handleAt + HANDLE_GAP_MS)));
   uid = a.uid;
@@ -15951,7 +15974,7 @@ ACTIONS['handle-save'] = function () {
     if (st === 'stale' || gen !== authGen) { idle(); return; }
     if (st === 'denied' && !again) { again = true; return getToken(true, function (err) { if (gen !== authGen) { idle(); return; } if (err) after('denied'); else send(); }); }
     idle();
-    if (st === 'ok') { u.handle = h; u.handleAt = Date.now(); touchPrefs(); save(); hideModal(); repaint(); toast('IOPET ID saved.'); return; }
+    if (st === 'ok') { u.handle = h; u.handleAt = Date.now(); touchPrefs(); save(); closeModal(); repaint(); toast('IOPET ID saved.'); return; }
     if (st === 'conflict') return modalErr('This ID is taken. Try another.');
     if (st === 'offline') return modalErr('No internet. Try again.');
     if (st === 'denied') {                                       // why? one read of this account's own handleOf/: refused too means the
@@ -16010,7 +16033,7 @@ ACTIONS['pass-save'] = function () {
     idp('update', { idToken: j.idToken, password: newP, returnSecureToken: true }, function (e2, k) {
       if (gen !== authGen) { idle(); return; }
       if (e2) { idle(); return modalErr(e2 === 'NETWORK' ? 'The connection dropped at the last step, so it is not known whether the password changed. When you next sign in, try the new password first.' : authMsg(e2)); }
-      function done() { idle(); hideModal(); toast('Password changed. Other phones are signed out.'); }
+      function done() { idle(); closeModal(); toast('Password changed. Other phones are signed out.'); }
       if (k && typeof k.idToken === 'string' && typeof k.refreshToken === 'string' && k.refreshToken && setTokens(k.idToken, k.refreshToken, k.expiresIn)) return done();
       idp('signInWithPassword', { email: a.email, password: newP, returnSecureToken: true }, function (e3, m) {      // no new tokens came back: sign in with the new password
         if (gen !== authGen) { idle(); return; }
@@ -16035,7 +16058,7 @@ ACTIONS['reset-ask'] = function () {
    by the server, as for "Delete account". A guest has no password; his progress lives on this phone only. */
 ACTIONS['reset-yes'] = function () {
   var a = db.auth, gen = authGen, pw;
-  function wipe() { resetProgress(user); dropPaper(user.id); S = null; save(); hideModal(); repaint(); toast('Progress reset.'); }
+  function wipe() { resetProgress(user); dropPaper(user.id); S = null; save(); closeModal(); repaint(); toast('Progress reset.'); }
   if (user.guest || !a) return wipe();
   pw = rawVal('m-pass');
   if (!pw) return modalErr('Enter your password to confirm.');
@@ -16067,7 +16090,7 @@ ACTIONS['delete-yes'] = function () {
   if (user.guest || !a) {
     delete db.users.guest; dropPaper('guest'); PSRC.drop('guest'); coverDrop('guest');
     try { window.localStorage.removeItem(ASK_KEY); } catch (e0) { /* */ }
-    db.session = null; user = null; S = null; saveSignedOut(); applyPrefs(); hideModal();
+    db.session = null; user = null; S = null; saveSignedOut(); applyPrefs(); closeModal();
     reset('hi'); toast('Guest data deleted from this device.');
     return;
   }
@@ -16080,7 +16103,7 @@ ACTIONS['delete-yes'] = function () {
   function gone() {                                            // the login no longer exists
     endSession(); dropLocal(uid);
     db.auth = null; db.session = null; user = null; S = null; delTried = '';
-    saveSignedOut(); applyPrefs(); idle(); hideModal();
+    saveSignedOut(); applyPrefs(); idle(); closeModal();
     reset('hi'); toast('Account deleted.');
   }
   idp('signInWithPassword', { email: a.email, password: pw, returnSecureToken: true }, function (err, j) {
@@ -16318,7 +16341,7 @@ function onStorage(ev) {
   if (!same) {                                                 // followed at once, even in the middle of a "please wait" step:
     endSession(); S = null; db = fresh;                        // a sign-out made in the other tab must never be undone by this one
     user = db.session && has(db.users, db.session) ? db.users[db.session] : null;
-    applyPrefs(); idle(); hideModal();
+    applyPrefs(); idle(); closeModal();
     reset(user ? 'home' : 'hi');
     if (user && user.np && syncAllowed()) syncSoon(1500);      // the other tab may be closed before the backup has come: this one fetches it too
     return;
@@ -17152,7 +17175,7 @@ ACTIONS['adm-drop'] = function (el) {
 };
 ACTIONS['adm-drop-yes'] = function (el) {
   var code = el.getAttribute('data-code') || '', e = top();
-  hideModal();
+  closeModal();
   if (!CODE_RE.test(code)) return;
   busy('Withdrawing…');
   dropCode(code, function (state) {
@@ -17201,7 +17224,7 @@ ACTIONS['adm-gdrop'] = function (el) {
 };
 ACTIONS['adm-gdrop-yes'] = function (el) {
   var email = grantKey(el.getAttribute('data-email')), e = top(), k = packById(e.p && e.p.pack) || PACKS[0];
-  hideModal();
+  closeModal();
   if (!email) return;
   busy('Removing…');
   dropGrant(k, email, function (state) {

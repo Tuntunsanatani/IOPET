@@ -342,9 +342,9 @@ Dark and light are the same design. Neither is made from the other by turning co
 | `--fs-sm` | 14 | `--ls-sm` +.02em | secondary text, text that is read (FAQ answers, Privacy, Terms: line 1.6), small links |
 | `--fs-md` | 15 | `--ls-md` +.015em | body text, menu rows, an FAQ question |
 | `--fs-lg` | 17 | `--ls-lg` +.01em | buttons, options (four short ones too, 3.53.0), card and list titles, nav labels, a game's keys (3.53.0) |
-| `--fs-xl` | 20 | `--ls-xl` 0 | question text, section titles, Hindi chapter names, result titles, a typed answer and a letter tile (3.53.0) |
-| `--fs-2xl` | 24 | `--ls-2xl` −.015em | screen titles, big stat values |
-| `--fs-3xl` | 28 | `--ls-3xl` −.018em | hero titles (Progress, summary, chapter) |
+| `--fs-xl` | 20 | `--ls-xl` 0 | every page's and sheet's heading (3.316.0, in Roboto Slab), question text, section titles, Hindi chapter names, result titles, a typed answer and a letter tile (3.53.0) |
+| `--fs-2xl` | 24 | `--ls-2xl` −.015em | big stat values (screen titles until 3.316.0) |
+| `--fs-3xl` | 28 | `--ls-3xl` −.018em | the Welcome's title with the logo |
 | `--fs-doc` | 36 | 0 (Roboto Slab) | a document's large line only (3.47.0, the owner) |
 
 - **One heading (3.316.0, the owner, 25 Dec 2026: "all headings in the text of End the session?, everywhere at once").** The name of
@@ -1051,6 +1051,12 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   down by its grab strip, the veil thins as far as the sheet goes (half way down, half the veil); closed (let go, Cancel,
   Keep going, the strip, the page behind, a reason sent), the sheet goes down in 240 ms and the veil fades with it, then
   it is gone. With Reduce animations or the phone's reduce-motion it closes at once (3.291.5).
+  3.316.0 (the owner, 25 Dec 2026: "it glitches when I come back to the page"): a sheet goes down so on every way out: the
+  phone's Back, a save, and on the way to another page too. The veil thins on the sheet's own curve; a sheet closed while it
+  still rises goes down from where it stands; the keyboard goes with it. The row that opened it is let go as the sheet
+  sets out, so its grey is gone when the page is clear.
+- A press is there at once and is let go gently (3.316.0): the grey of a row, a tile, a round button or a stepper, and a text link's
+  dimming, go over `--t-state`; nothing goes back in one picture. The Topics panels keep their own instant press (§0 row 22).
 - Pairs: the way back on the left, the way forward on the right (Skip | Check; Cancel | Delete),
   as the phone's own dialogs do. Orange marks the choice the app recommends: forward in a flow, back in a warning. In a
   dock the minor action takes about a third; in a dialog both halves are equal (two real choices).
@@ -1920,3 +1926,4 @@ One page, one job; nothing on it that does not serve that job, and what the app 
 - 3.314.0 (the owner, 24 Dec 2026: "100 % consistency as the eye feels it") The head of a result sheet: the word, the ?, the + and the XP on one line on every phone (they stood up to 1 px apart); the + close to its number; the report flag with sharp corners, as quiet as the X on every sheet, its right edge on Continue's (§12.13, §12.15); the Training's replay arrow with the X's 2.5 px line (it was 1.8) and no seam at its head, its size and motion as they were (§0 row 30). A Mark's number on the middle of its round the same way; with animations reduced the XP shows its whole number at once (it read "+0 XP" for a second).
 - 3.315.0 (the owner, 24 Dec 2026: "take the delay off all four tabs"): the bottom bar and the page answer at the tap, in every course. Topics and Progress stand ready, unseen, and a tap only shows them; an old page is never shown (§7, "No wait at a tab"). How a page changes is the same, picture for picture. Only the subjects' row no longer slides as Topics opens far down: it is there at once. One tap on a tab is enough (§12.18): it was lost while the page still glided, right after a pull on the You tab, and when the finger slid a little.
 - 3.316.0 (the owner, 25 Dec 2026): one heading for every page and sheet, Roboto Slab 500 at 20 px, on the Back arrow's line (§3 "One heading"; his pick on a demo of 18 to 24 px).
+- 3.316.0 (the owner, 25 Dec 2026, his two recordings): no glitch when a sheet closes. The row's grey fades with the sheet (it went in one picture after it), every way out goes down (Back, a save and a new page cut the sheet off), and a press anywhere is let go gently (§12.2).
