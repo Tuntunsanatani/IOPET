@@ -7,7 +7,7 @@
    2b. the design system keeps itself: tokens exist, and nothing new is written into a rule that should come from a token;
    2c. every question that becomes a game (3.33.0) gives, played right, its own right option;
    2d. what the owner has locked as FINAL (DESIGN.md §0) is still exactly as locked;
-   2e. the two marks of straight edges (the Course, the pencil) are drawn exactly as worked out in tools/icon-kit/settings/marks.js. */
+   2e. the marks of straight edges (the Course, the pencil, the flag) and the replay's arrow are drawn exactly as worked out in tools/icon-kit/settings/marks.js. */
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http');
 const ROOT = path.resolve(__dirname, '..', '..'), SHOTS = path.join(ROOT, 'ci-shots');
@@ -617,10 +617,10 @@ try {
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: 'Every Training teaches its answer step by step, with the result panel and the replay (row 30)', since: '3.243.0-3.244.0', status: 'FINAL, the owner, 14 Dec 2026; the replay\'s tap at once, its own roll, the answer right after it, at the owner\'s request 19 Dec 2026 (3.284.5); the tap 500 ms with the fade and the panel together, the answer 75 ms later, each piece chosen (pop 1.12, 120 ms), carried, set (90 ms), at the owner\'s request 20 Dec 2026 (3.287.0); its whole round seen before the panel and the answer, as in 3.284.5, at the owner\'s request 24 Dec 2026 (3.313.0; measured in the browser: "the replay is seen")',
+    ,{ what: 'Every Training teaches its answer step by step, with the result panel and the replay (row 30)', since: '3.243.0-3.244.0', status: 'FINAL, the owner, 14 Dec 2026; the replay\'s tap at once, its own roll, the answer right after it, at the owner\'s request 19 Dec 2026 (3.284.5); the tap 500 ms with the fade and the panel together, the answer 75 ms later, each piece chosen (pop 1.12, 120 ms), carried, set (90 ms), at the owner\'s request 20 Dec 2026 (3.287.0); its whole round seen before the panel and the answer, as in 3.284.5, at the owner\'s request 24 Dec 2026 (3.313.0; measured in the browser: "the replay is seen"); its arrow\'s line as heavy as the ?, the X and the Back, its size and motion as they were, at the owner\'s request 24 Dec 2026 (3.314.0)',
       test: () => { const e = [];
         for (const line of ["rb.classList.add('rp-go');", "--t-rp-tap:500ms;", "var TR_RP_MS = 500, TR_FADE_MS = 500, TR_RP_GAP = 75, RP_K = 1.15, RP_UP = 0.22;", "way = 360 - a + (a > 90 ? 360 : 0);", "trAway(r, at);", "elPhone.addEventListener('pointerdown', rpDown, true);", ".trm-el.turn.ccw svg{animation-name:trm-turn-b}", ".qz .q-result.tr-away{transform:translateY(var(--away,100vh));transition:transform var(--t-away) var(--ease-std)}", "function trReplay(rb, r, fig, build, here, play, left) {", "function trCopy(el) {", "(it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '')", "r.classList.remove('tr-away'); r.classList.add('tr-back');", "'qr-why hint tr-replay'", 'data-act="tr-replay"', "ACTIONS['tr-replay'] = function () {", 'var FIT_SHOW = 640, FIT_GAP = 360;', "TURN = calm ? 0 : 520;",
-                            'var PICK_POP = 1.12, PICK_POP_MS = 120, PICK_SET_MS = 90,', '.trm-el.turn.slow svg{animation-duration:var(--t-dot)}', "again ? 'Well done!' : 'Nice!'", "it.retry || S.trAll0 ? 'Well done!' : 'Nice!'", 't = setTimeout(take, 160);', 'function trTry(h) {', 'function trRpIcon() {', 'M6.79 16.37A6.8 6.8 0 1 0 8.81 6.00', 'M4.75 8.16L7.21 2.99L10.40 9.00Z', '--t-rp:1600ms;', '@keyframes tr-rp{0%{transform:none}18%,62%{transform:scale(1.15)}80%,100%{transform:none}}', '@keyframes tr-rp-q{0%,18%{transform:none}62%,100%{transform:rotate(-360deg)}}', '.busy .spin{width:26px', '.qz .qr-why.tr-replay,.qz .qr-why.tr-replay:focus,.qz .qr-why.tr-replay:focus-visible{outline:none}'])
+                            'var PICK_POP = 1.12, PICK_POP_MS = 120, PICK_SET_MS = 90,', '.trm-el.turn.slow svg{animation-duration:var(--t-dot)}', "again ? 'Well done!' : 'Nice!'", "it.retry || S.trAll0 ? 'Well done!' : 'Nice!'", 't = setTimeout(take, 160);', 'function trTry(h) {', 'function trRpIcon() {', 'M7.097 16.114A6.4 6.4 0 1 0 8.238 6.822" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="butt"', 'M4.581 8.696L7.258 3.082L10.732 9.616Z', '--t-rp:1600ms;', '@keyframes tr-rp{0%{transform:none}18%,62%{transform:scale(1.15)}80%,100%{transform:none}}', '@keyframes tr-rp-q{0%,18%{transform:none}62%,100%{transform:rotate(-360deg)}}', '.busy .spin{width:26px', '.qz .qr-why.tr-replay,.qz .qr-why.tr-replay:focus,.qz .qr-why.tr-replay:focus-visible{outline:none}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         if (/[}\n]\.spin\{/.test(html) || /classList\.add\('spin'\)/.test(html)) e.push('the replay tap must not wear the busy spinner (3.259.0, FINAL)');
         return e;
@@ -680,12 +680,13 @@ try {
   for (const f of FINAL) { const e = f.test(); if (e.length) bad('FINAL (' + f.since + ', ' + f.status + ') ' + f.what + ': ' + e.join('; ')); else ok('FINAL holds: ' + f.what + ' (' + f.since + ', ' + f.status + ')'); }
 })();
 
-// 2e. THE TWO MARKS OF STRAIGHT EDGES (3.311.0, the owner's own drawings, DESIGN.md §12.13 "Sharp edges"): the Course, which is also Topics, and the pencil
+// 2e. THE MARKS OF STRAIGHT EDGES (3.311.0, the owner's own drawings, DESIGN.md §12.13 "Sharp edges"): the Course, which is also Topics, and the pencil; the flag, and the replay's arrow (round, as it rolls), since 3.314.0
 { const M = require(path.join(ROOT, 'tools', 'icon-kit', 'settings', 'marks.js')), e = [], one = (n, d) => { if (html.split(d).length !== 2) e.push(n + ': not in index.html exactly once as in marks.js'); if (/[^MLHVz\d. ]/.test(d)) e.push(n + ': not straight edges only'); };
-  one("a row's back card", M.row[0]); one("a row's front card", M.row[1]); one("the bar's back card", M.bar[0]); one("the bar's front card", M.bar[1]); one('the pencil', M.pen);
-  for (const line of ["cards: { q: SHARP.cards[0], n: SHARP.cards[1], t: SHARP_T }", "pencil: { n: SHARP.pen, t: SHARP_T }", "'cards', 'Course',", ": 'cards', 22)", '.co-ico .li{color:var(--ink)}', '.li-q{fill-opacity:.4}']) if (!html.includes(line)) e.push('the app must keep: ' + line);
+  one("a row's back card", M.row[0]); one("a row's front card", M.row[1]); one("the bar's back card", M.bar[0]); one("the bar's front card", M.bar[1]); one('the pencil', M.pen); one('the flag', M.flag);
+  if (!html.includes('<path d="' + M.replay.arc + '" fill="none" stroke="currentColor" stroke-width="' + M.replay.line + '" stroke-linecap="butt"/><path d="' + M.replay.head + '" fill="currentColor"/>')) e.push("the replay's arrow is not as in marks.js");
+  for (const line of ["cards: { q: SHARP.cards[0], n: SHARP.cards[1], t: SHARP_T }", "pencil: { n: SHARP.pen, t: SHARP_T }", "flag: { n: SHARP.flag, t: SHARP_T }", "fill-rule=\"evenodd\" stroke=\"none\" d=\"' + SHARP.flag + '\"/>'", 'justify-content:center;color:var(--flag)}', "'cards', 'Course',", ": 'cards', 22)", '.co-ico .li{color:var(--ink)}', '.li-q{fill-opacity:.4}']) if (!html.includes(line)) e.push('the app must keep: ' + line);
   if ((html.match(/li\('book'/g) || []).length !== 1 || (html.match(/M5 18\.5V6a2\.5/g) || []).length !== 1) e.push("the book is Learning's only; the Course and the Topics tab are the two cards");
-  if (e.length) bad('the two marks of straight edges: ' + e.join('; ')); else ok('the two marks of straight edges, the Course and the pencil, are as worked out in marks.js'); }
+  if (e.length) bad('the marks of straight edges: ' + e.join('; ')); else ok("the marks of straight edges, the Course, the pencil and the flag, and the replay's arrow are as worked out in marks.js"); }
 
 // 2b. THE DESIGN SYSTEM KEEPS ITSELF (3.21.0, DESIGN.md §10). The style sheet is read rule by rule:
 //   - a token that is used must exist (a mistyped var(--name) draws nothing and says nothing), and a token of the light
@@ -1437,6 +1438,21 @@ const server = http.createServer((req, res) => {
       for (let g = 0; g < 3 && !(await page.locator('[data-act=skip]').count()); g++) { await page.locator('[data-act=start-smart], [data-act=start]').first().click(); await page.waitForTimeout(1500); }
       await same("the set's X", false, '#screens .icon-btn[data-act=quit]');
       await page.locator('[data-act=skip]').first().click(); await page.waitForTimeout(1500);
+      // 3.314.0 (the owner: "100 % visual perfection, 0 % irregularity") the result's head stands on one line: the middle of the capitals of the word, the ? and the XP, the middle of the
+      // flag and of the replay's arrow, each on the middle of the round, measured from the letters' own foot (a phone rounds a line's box its own way, and set them up to 1 px apart)
+      const uneven = await page.evaluate(() => { const o = [], h = document.querySelector('.q-result .qr-head').cloneNode(true), q = (e, s) => e.querySelector(s), mid = e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+        h.style.cssText = 'position:absolute;left:0;right:0;top:0;visibility:hidden'; q(document, '.q-result').appendChild(h);
+        const w = q(h, '.qr-why'); w.classList.remove('hint'); w.insertAdjacentHTML('afterend', '<button type="button" class="qr-why tr-replay"><span class="qr-q"><svg viewBox="0 0 24 24" width="20" height="20"></svg></span></button><span class="fb-xp num" style="animation:none"><span class="xp-p">+</span>10 XP</span>');
+        const [x, y] = mid(w), foot = e => { const i = document.createElement('i'); i.style.cssText = 'display:inline-block;width:0;height:0'; e.appendChild(i); const b = i.getBoundingClientRect().bottom; i.remove(); return b - .35 * parseFloat(getComputedStyle(e).fontSize) - y; };
+        const say = (n, v) => { if (Math.abs(v) > .1) o.push(n + ' stands ' + Math.abs(v).toFixed(2) + ' px too ' + (v < 0 ? 'high' : 'low')); };
+        say('the word', foot(q(h, '.fb-title'))); say('the ?', foot(q(w, '.qr-q'))); say('the XP', foot(q(h, '.fb-xp'))); say('the flag', mid(q(h, '.qr-flag path'))[1] - y); say("the flag's place", mid(q(h, '.qr-flag path'))[0] - mid(q(h, '.qr-flag'))[0]);
+        const past = q(document, '.q-result .qr-flag path').getBoundingClientRect().right - q(document, '.q-result .qr-go').getBoundingClientRect().right; if (Math.abs(past) > .1) o.push("the flag's right edge is " + past.toFixed(2) + " px from Continue's");
+        const rp = q(h, '.tr-replay'), a = mid(q(rp, 'svg')), c = mid(rp); say("the replay's arrow", a[1] - c[1]); say("the replay's arrow (sideways)", a[0] - c[0]);
+        if (Math.abs(foot(q(h, '.xp-p')) - foot(q(h, '.fb-xp')) + .05 * parseFloat(getComputedStyle(q(h, '.fb-xp')).fontSize)) > .1) o.push("the + is not .05em over the number's foot");
+        const l = c => { c = c / 255; return c <= .04045 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }, Y = c => .2126 * l(c[0]) + .7152 * l(c[1]) + .0722 * l(c[2]), n = s => s.match(/[\d.]+/g).map(Number), g = n(getComputedStyle(q(document, '.q-result')).backgroundColor), f = n(getComputedStyle(q(h, '.qr-flag')).color), k = f.length > 3 ? f[3] : 1;
+        const A = Y(g), B = Y([0, 1, 2].map(i => f[i] * k + g[i] * (1 - k))), r = (Math.max(A, B) + .05) / (Math.min(A, B) + .05); if (r < 2.4 || r > 3.1) o.push("the flag is not as quiet as the X on its page (2.5:1): " + r.toFixed(2) + ':1');
+        h.remove(); return o; });
+      if (uneven.length) throw new Error("the result's head: " + uneven.join('; '));
       const seen = new Set(); for (let i = 0; i < 16; i++) { seen.add(await page.evaluate(() => { const w = document.querySelector('.qr-why.hint'); return w ? getComputedStyle(w).transform : 'none-element'; })); await page.waitForTimeout(150); }
       if (seen.has('none-element')) throw new Error('the ? by the result is missing or not calling (no .hint)');
       if (!reduce && seen.size < 3) throw new Error('the ? by the result does not swing (' + seen.size + ' look(s) in 2.4 s)');
@@ -1450,6 +1466,17 @@ const server = http.createServer((req, res) => {
         if (await scr() !== 'chapter') throw new Error("on a slow phone one tap on the set's X does not go one page back: " + await scr());
         await slidTap("a chapter's Back", '#screens .icon-btn[data-act=back]'); }
       else await slidTap("the set's X", '#screens .icon-btn[data-act=quit]');
+      // 3.314.0 a right answer's XP: never "+0 XP" in sight (with motion reduced it stood there for a second), and it ends on its whole number
+      const xpAt = () => page.evaluate(() => { const s = window.__iopetQz.s(), it = s.items[s.i]; return it.g || it.card || !it.order ? -1 : it.order.indexOf(it.q.a); });
+      await page.locator(cname === 'neet' ? '[data-act=start]' : '[data-act=chapter]').first().click(); await page.waitForTimeout(1500);
+      for (let g = 0; g < 3 && !(await page.locator('[data-act=skip]').count()); g++) { await page.locator('[data-act=start-smart], [data-act=start]').first().click(); await page.waitForTimeout(1500); }
+      const on = async () => { await page.locator('[data-act=next]').first().click(); await page.waitForTimeout(900); };
+      for (let g = 0; g < 8 && await xpAt() < 0; g++) { await page.locator('[data-act=skip]').first().click(); await page.waitForTimeout(700); await on(); }
+      await page.locator('[data-act=pick][data-i="' + await xpAt() + '"]').first().click(); await page.waitForTimeout(400);
+      const xpSeen = page.evaluate(() => new Promise(done => { const o = [], t0 = performance.now(); (function f() { const e = document.querySelector('.q-result .fb-xp'); if (e) o.push([e.textContent, +getComputedStyle(e).opacity]); if (performance.now() - t0 < 2600) requestAnimationFrame(f); else done(o); })(); }));
+      await page.locator('[data-act=check]').first().click(); const xp = await xpSeen, xpEnd = xp[xp.length - 1];
+      if (!xpEnd || !/^\+[1-9]\d* XP$/.test(xpEnd[0]) || xpEnd[1] < 1) throw new Error("a right answer's XP does not end on its number: " + JSON.stringify(xpEnd));
+      if (xp.some(v => /^\+0 /.test(v[0]) && v[1] > .9)) throw new Error('a right answer shows "+0 XP" for ' + xp.filter(v => /^\+0 /.test(v[0]) && v[1] > .9).length + ' pictures');
       ok(label);
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
