@@ -205,7 +205,7 @@ Every part that can be touched has these, in both looks, from tokens only:
 | Chosen / on | | | | ink line + ring, key filled | `--primary` fill, dark tick |
 | Not ready, but answers | an outline (`--outline`), words `--ink3`: a tap shows what is missing (the forms) | | | | |
 | Cannot be pressed | Check before a choice: a flat grey block (`--surface-3`) with words that can be read (`--ink-off`, 4.6–4.9 : 1) | dimmed to 50 % | | dimmed after the answer | |
-| Waiting | the page's "please wait" card over everything; the button does not spin | | | | |
+| Waiting | the page's "please wait" card over everything, softly, from 180 ms after the tap on (3.316.0: a step that ends sooner never shows it; no other tap is taken meanwhile); the button does not spin | | | | |
 | Right | green button after a right answer | | `--good` line, `--ok-tint` | filled green, ✓ | |
 | Wrong | neutral button after a wrong answer | | `--field-bad` line, `--bad-tint`, one 4 px nudge | red line, ✕, never moved | `--field-bad` line when it is asked for |
 
@@ -371,8 +371,8 @@ Dark and light are the same design. Neither is made from the other by turning co
 - **3.46.0 (the owner):** a document's name is its title and its date the line under it; the large line ("Your data stays
   yours.") is the door into the text: centred, just above the first part, 84 px from it, 112 px below the date. The large
   line and the part headings are in **Roboto Slab 500** (`rs-500.woff2`, Fontsource 5.3.0, Apache-2.0,
-  `LICENSE-Roboto-Slab.txt`), the voice of a document, as Brilliant's About page sets its headings in a serif; only there.
-  The words of the text and every other screen stay in IOPET Sans.
+  `LICENSE-Roboto-Slab.txt`), the voice of a document, as Brilliant's About page sets its headings in a serif; only there
+  until 3.316.0, when every page's and sheet's name came to it too ("One heading", above). The words of every other screen stay in IOPET Sans.
 - **3.148.0 / 3.149.0 (the owner):** in every document the part headings are **Times New Roman Bold** (Tinos, its metric twin,
   `tinos-700.woff2`, where the phone has no Times) and all the words of the text are **Roboto Slab 400** (`rs-400.woff2`),
   lighter so a long read is easy; a heading's first paragraph stands 28 px below it. The large line keeps Roboto Slab 500.
@@ -637,7 +637,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
 | the cover's Back flies (`.pf-bk.fly`; 44 % of `--t-rp-tap`) | 220 ms | `--ease-q-out` | 3.312.0 (the owner: "it flies on like an arrow"): tapped, the arrow slides 40 px on, out of its patch, and the patch fades behind it from 100 ms on. The sheet sets out at the same tap: nothing waits for the arrow. None with motion reduced |
 | words into a mark (`ME_IN`, `ME_GO`) | 220 ms, the page starts at 150: 450 ms in all | the same pace | "Edit profile" slides into its rolling hexagon and is gone (3.306.1, below) |
 | look change | 200 ms | `linear` | light ↔ dark on a screen that is showing: the whole page dissolves (see §2b) |
-| celebrate | 600–1000 ms, once | | reward moments, count-up numbers; they never block the next tap |
+| celebrate | 600–1000 ms, once | | reward moments, count-up numbers; they never block the next tap; it goes in 240 ms, its confetti still falling (3.316.0) |
 
 - 3.16.0 springs: the curves are the real spring, drawn once at start as CSS `linear()` (20 points) by `applyEase()`, so
   the compositor plays them and no script runs per frame; an old browser keeps the cubic fallbacks in `:root`. The
@@ -697,7 +697,8 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
       from before mid-2020 (no `KeyframeEffect`) both pages come and go by the one fade.
   - Opacity only, on the compositor. The page left keeps its scroll and its size, takes no taps, and is gone at
     the end (Topics and Progress stay ready as they were left, 3.315.0). It needs no View Transitions, so old phones get the same.
-  - The bottom bar stays as it is between two tabs; it fades (`--t-fade`) when it comes or goes. With a page out of its mark it has no fade
+  - The bottom bar stays as it is between two tabs; it goes and comes with the page, in the page's own times, its tab marked all the way (3.316.0;
+    it took `--t-fade`, and the page behind was seen through it). The app opened again without its opening shows it together with the page. With a page out of its mark it has no fade
     of its own: it lies under the veil as it is, its tab marked, and goes and comes with the You tab (3.306.2). The mark at the top left
     carries over as before (§12.18). One question to the next keeps its own way (3.160.0).
   - Each tab keeps its place (per profile): coming back to Topics opens it where it was left; a second tap on the tab goes
@@ -705,6 +706,23 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
   - With "Reduce animations" or the phone's reduce-motion the page just changes.
 - Anything that answers a touch is done in 300 ms or less.
 - Only `transform` and `opacity` animate, except colour transitions on one element.
+- **Nothing changes in one picture** (3.316.0, the owner, 25 Dec 2026, on two recordings of a sheet that shut with a flash: "there can be many such glitches
+  in the app; find them all, make each one smooth, smoother than iOS; not a grain of a mistake"). The app was filmed page by page, 60 pictures a second, in
+  both looks and both courses, at 320, 360 and 412 px, with motion on and reduced, and each picture in which something stepped was looked at. What came of it is the rule for all that is built later:
+  - **What changes goes on from what is seen.** Its colour, line, shadow and strength go over in `--t-state`; what moves glides from where it stands, as big as it stands
+    there. A page drawn anew looks first at what stood on it (`trSeen`, `gLooks`) and goes on from there; where it can, it is not drawn anew at all (`optsPick`, `segPick`).
+    A second tap on the way turns round from that very place.
+  - **What leaves goes out over what comes** (`--t-out`, `--ease-leave`), never before it: the words of an error line (`over()`), the heading and the button's words in the
+    DP editor, a sheet, the "please wait" card, the celebration.
+  - **What makes room, glides** (`--t-sheet`, `--ease-sheet`): the questions of Help under an answer, a paper's question over its Submit sheet. A sheet that grows by its error line
+    keeps its buttons where they are; what stands over the line goes up in `--t-state`.
+  - **A moment plays once.** A page drawn again stands there finished, never empty (a set's last page was empty after Review answers).
+  - **With motion reduced** (the app's switch or the phone's) nothing of this moves, and all of it ends whole; a colour may still fade. The question's own motion stays as §0 and 3.223.0 have it.
+  - **Left at once, on purpose**, so not to be "repaired": a finger down on anything; the word and the icon of the tab that is tapped; the press of a Topics panel (§0 row 22); the
+    question a finger on the dots opens, and a paper's Next (§0 row 18); the ?'s words and the sheet's new height as a reason opens or folds (§0 rows 13, 14: the page's blur is
+    what goes softly); Check's face as its answer comes (§0 row 31) and its colour as it gets ready, before it rises (§0 row 29); a number counting; Review's
+    Correct / Wrong filter.
+  - `check.js` looks at the most of it in the browser, in both courses, with motion on and reduced ("no small glitch", "a sheet closes without a glitch"). A glitch found later gets its look there.
 - One thing shakes, asked for by the owner: a sign-in field that turns wrong is nudged 4 px once (3.19.0). A wrong quiz
   option shook once from 3.32.0; since 3.56.0 (the owner, Brilliant's) it only fades, and a game's wrong piece only turns
   red: an answer is told by colour, the knock and the sound. Nothing else moves to show a mistake (3.14.0).
@@ -780,6 +798,7 @@ heard):
 |---|---|---|
 | 60 ms (`--q-ans`) | pulse 1 | the card's border and words go from the flame to the green (`--t-fade` 200 ms, colours only; 3.56.0, Brilliant's: the spring from 96 %, the ring of light and the sparks are gone); the ✓ is drawn and its disc fades in round it (`--q-mark`, `--t-fade`; Brilliant's, 3.55.0); the sheet starts to rise (`--q-sheet`) |
 | 60 ms (`--q-sheet`) | pulse 2 | the sheet comes up whole: "Correct!", ? and a lit Continue with it (3.263.0, the owner, as Brilliant; until then "Correct!" popped at 200 ms and Continue lit at 340 ms). Check pressed, Skip greys with it in the same moment and takes no tap |
+| 1000 ms (`--q-try`) | | a first miss only: the answer tried lets its Try-again colour go and fades to grey (§0 row 23) |
 | 1000 ms (`--q-xp`) | its own coin | the XP pops and counts up (+0 to +10 in six steps), on its own: after the right answer's sound and its tick are over (3.261.0, the owner; was 270, then 480) |
 
 - On the question, only colours move (3.56.0, the owner: "no extra animation, just like Brilliant"): choosing turns an
@@ -918,8 +937,8 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
 | C, in its card | the action belongs to one card | inside that card, at its foot | Home (Start), Progress (Practice), Account (Create account & back up), Share |
 | D, dangerous | it deletes or resets | the last section ("Danger zone"), a red row, then a dialog in which the safe choice is the orange one | Delete account, Delete guest data, Reset progress |
 
-- The Quit and Report sheets of a question (3.291.4, the owner, 21 Dec 2026): one heading in Roboto Slab (as every sheet since 3.316.0,
-  `IOPET Slab` 500, 24 px; on these two headings only, nowhere else, never on Hindi): "End the session?" and "Report this
+- The Quit and Report sheets of a question (3.291.4, the owner, 21 Dec 2026): one heading in Roboto Slab (`IOPET Slab` 500, never on Hindi; until 3.316.0
+  at 24 px on these two alone, since then the 20 px heading of every page and sheet, §3 "One heading"): "End the session?" and "Report this
   question", with no line of text under it. Under it the choices stacked, each exactly a question's Continue (48 px, 16 px
   type, 16 px from the screen's sides), 12 px apart: Quit, then Keep going in Continue's own grey (`.qr-go.plain`); the
   three reasons to report. Quit and the reasons are drawn with an option's line (`--bw-opt` in `--edge`), plain, with no
@@ -979,6 +998,9 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     - The name's fonts, only here: Kaushan Script, Dancing Script, Pacifico, Satisfy, Courgette, Caveat, Grand Hotel, Outfit and the app's own;
       in Hindi Tiro, Kalam, Baloo 2 and Yatra One. `dpf-*.woff2` (436 KB in all) are fetched only when one is shown, then kept for no internet.
     - The look (`u.dps`) is private, kept and backed up with the name.
+    - 3.316.0 (the owner: every small glitch) From step to step the heading and the button's words go over, the old ones out over the new ones (`.wd`); as the
+      editor opens, its first words are simply there. Curved to Straight and back, and the shadow's colour, go over in `--t-state`. The pencil on Edit profile's picture stays over it:
+      it goes out as the picture sets out and comes in as it lands (`dpFly()`; it went behind it, and stood there again, in one picture).
   - 3.302.0 (the owner) A cover is moved and zoomed as the profile picture is (the same page): the window is the phone's shape, the
     clear band is what shows over the sheet at rest, the ring is where the picture stands. "Move and zoom" opens it again.
   - One place, two marks (top right, on `--surface` so they read on any photo): the gear (Settings), and on the open cover "Edit
@@ -1057,6 +1079,10 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   sets out, so its grey is gone when the page is clear.
 - A press is there at once and is let go gently (3.316.0): the grey of a row, a tile, a round button or a stepper, and a text link's
   dimming, go over `--t-state`; nothing goes back in one picture. The Topics panels keep their own instant press (§0 row 22).
+- What is wrong is said softly (3.316.0): the words of an error line go over from the old to the new, the same words twice change nothing (`over()`, `modalErr()`,
+  `auShowMsg()`). A sheet that has to grow for its line (Delete account and Reset progress, which ask for the password) lifts what stands over it in `--t-state`; the line
+  comes into the room that makes, and the buttons do not move (all of it jumped). On a code's page (Redeem a code, a pack) the card grows downward the same way (`codeErr()`).
+- A row of choices (Questions per session, Theme): the chosen one changes where it stands, its colour in `--t-state` (`segPick()`, 3.316.0; the page was drawn anew and it jumped).
 - Pairs: the way back on the left, the way forward on the right (Skip | Check; Cancel | Delete),
   as the phone's own dialogs do. Orange marks the choice the app recommends: forward in a flow, back in a warning. In a
   dock the minor action takes about a third; in a dialog both halves are equal (two real choices).
@@ -1391,6 +1417,12 @@ the review. Counting the second try would let two guesses out of four pass a Mar
 skip), so the answers never move when it comes; the page never scrolls under it. Opening "Why?" grows it, on the
 student's own tap.
 
+**No step in one picture** (3.316.0, the owner: "every small glitch"). A choice changes the options that stand there (`optsPick()`; the page is not drawn anew): the line and the words of
+the chosen one go over in `--t-state`, the others step back to their 65 % in the same tap and stay there when the choice changes, and Check alone gets ready and rises.
+After Check every option sets out from what it showed: the others from their 65 %, the one chosen from its charcoal, the one already found wrong at its 40 % all the time.
+Under the coming sheet Skip and Check turn grey out of what they showed, the ring in Check into its word. At Try again the page under the sheet turns
+while the sheet goes down (`qBack()`), not after it.
+
 **Not taken**: Brilliant's mascot and its help chat; the progress dots (a set of 12 keeps its line); amber for a miss
 (too close to the flame, which is now the choice).
 
@@ -1427,6 +1459,9 @@ rises once the game is complete (a first move for an order; every place filled; 
 shakes; a wrong one turns red with its ✕; §12.15 timeline). Nothing on the page moves when the sheet comes or on Try again (measured at 320, 360 ×
 640, 360 × 790, 412: 0 px). A game that does not fit a short screen starts scrolled by no more than the bar above it,
 so the question stays in sight and every key is above the buttons; below 720 px tall the game sits a little closer.
+3.316.0 (the owner: "every small glitch"): the game is drawn anew at each answer, so its pieces are looked at first (`gLooks()`) and each goes on from there to its new look
+(`gGoOn()`): its line, its strike and its fading in `--t-state`; a mark or a number that is gone fades out where it stood; a place green already stays green. A letter on its way
+from its key to its place is never squeezed or drawn wide (`gHold()`): its tile changes its shape round it.
 
 **One more try** (as §12.15): the places found right stay, green and locked; wrong letters go back to the tray, wrong
 cards stay to be swapped, a wrong number is shown struck through. A second miss is seen (700 ms), then the answer
@@ -1517,7 +1552,8 @@ X and ← is smooth.
   - The mark's top and bottom edge stand still, and its middle too.
   - ← → X is the same, backwards.
 - **Nothing else moves**: no circle, no glide, no colour change (the two states share place and colour). If the
-  page left was scrolled so the mark was not in its place, the mark slides back to it (the only case).
+  page left was scrolled so the mark was not in its place, the mark slides back to it (the only case). Where the two do have another colour (the black arrow on
+  the sign-in picture), it goes over with the page (3.316.0; it was the new one at once, unseen on the old page).
 - **Not used**: a turn of the whole, a crossfade from one icon to the other, a swap.
 
 **How it is drawn (smoothness).**
@@ -1712,6 +1748,8 @@ question open at a tap, and Submit.
   answered") and one big Submit (`.qr-go.plain`, as Continue). Nothing else beside it, and no box asking again: Submit
   opens the result at once. The grey dots show what is left; a tap opens the question, and its Next comes back to the
   sheet. "Seen to the end" is kept with the saved paper.
+  3.316.0 (the owner: "every small glitch"): the sheet comes over the buttons, which step back under it as a set's do; the question glides the little it stands higher, with
+  the sheet; a dot or a swipe takes the sheet down over the question it opens (`paperEnd()`, `paperShut()`). All three were one picture.
 
 ### 12.22 The dots follow the finger (3.52.0, the owner)
 On a small phone a 12 px dot is hard to hit. So a finger put on a row of dots (a paper's, or a set's) and slid sideways
@@ -1841,6 +1879,16 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
 - **Checked:** `check.js` plays every level through the quiz in the browser, turning and dragging the pieces (one drag by touch),
   three misses with Try again, one answer shown after two misses, and that no level shows words.
 
+- **No step in one picture (3.316.0, the owner, 25 Dec 2026: "every small glitch, find it and take it out").** All that rows 28 to 30 of §0 lock is as it was; these were steps between them:
+  - Continue turns the page as a set's does: the level goes in 200 ms, the next one comes, and the X and the dots stand still. A level opened gets its ring, and a level solved
+    by hand its green, as a set's dot does (`dots()`); the sheet comes over Skip and Check, which stay under it, grey.
+  - What gives its place up goes home by gliding (300 ms, `FIT_STEP`): the option or the mark that was in the figure, from there, as big as it stood. An answer that is shown
+    first lets what stands in a wrong place glide home, as it stands there, and then takes its steps.
+  - A figure drawn anew goes on from what was seen (`trSeen`, `trOn`, `lookOver`): a part turning yellow or green, a Venn's part lit, the shadow of a counted part. A part, a letter or a mark that
+    does not change is not drawn anew. A letter of a mirror turns over (it blinked into its other side); tapped again on its way, a letter, an arrow or a mark turns round from there.
+  - A piece taken in the hand sets out from where it lay, as big as it was, and is under the thumb in 120 ms (`takeK`); let go where it was, it goes back down.
+  - Check gets ready and rises also after Try again, when the answer is ready at once (a Venn).
+  - **A bug, not a look:** in a series and an analogy a tap on a black dot marked it, unseen, as emptied, so its right place was "Not quite". A dot is a dot (`tapped()`).
 - **Rests before the answer (3.260.0, the owner, 14 Dec 2026):** a right Check is told about 200 ms after the button is fully down (`CHECK_OK_WAIT` 130 ms after its own 70), for a moment's suspense, in a set and every Training; after a second miss the answer starts to show itself only after 700 ms of rest (`TR_SHOW_WAIT`; in a set `GAME_FIX_MS` 980 = the sheet's 280 + 700). With motion off, at once. 3.282.1 (the owner, 18 Dec 2026): that rest is gone (`CHECK_OK_WAIT` 0); a right answer comes as fast as a wrong one, after Check's own 100 ms.
 
 ### 12.27 The first minute: opening, Welcome, exam, first set (3.297.0, the owner, 22 Dec 2026)
@@ -1879,6 +1927,8 @@ One page, one job; nothing on it that does not serve that job, and what the app 
   3. What was won, only if anything (a Mark passed, new chapters, an achievement).
   4. Next: the next card; Start (or Next set) where Continue stood and in its look (`.btn-neutral`, 3.313.0, the owner: every button after a set alike), Practice this again a line button over it.
 - 3.264.2 (the owner): Review answers is a line button over Continue on the XP page; the XP rolls up with a thin click (`sfx('tick')`).
+- 3.316.0: the page's moment plays once (`S.endRan`). Come back from Review answers, it stands there finished: the title, TOTAL XP, the number in ink, Continue ready. (A bug:
+  it came back empty but for its buttons.) Review tapped while the moment still plays, too.
 - No other words, no instructions. The flame keeps IOPET's orange (`--primary`), XP is `--win`. Styles under `.spark-page` (by hand).
 
 - 3.264.3 (the owner): every sound as loud as the phone allows: made tones lifted 22 dB into a limiter just under full scale (`outBus`), recorded ones through the limiter. A page cannot go over the phone's own volume.
@@ -1927,3 +1977,6 @@ One page, one job; nothing on it that does not serve that job, and what the app 
 - 3.315.0 (the owner, 24 Dec 2026: "take the delay off all four tabs"): the bottom bar and the page answer at the tap, in every course. Topics and Progress stand ready, unseen, and a tap only shows them; an old page is never shown (§7, "No wait at a tab"). How a page changes is the same, picture for picture. Only the subjects' row no longer slides as Topics opens far down: it is there at once. One tap on a tab is enough (§12.18): it was lost while the page still glided, right after a pull on the You tab, and when the finger slid a little.
 - 3.316.0 (the owner, 25 Dec 2026): one heading for every page and sheet, Roboto Slab 500 at 20 px, on the Back arrow's line (§3 "One heading"; his pick on a demo of 18 to 24 px).
 - 3.316.0 (the owner, 25 Dec 2026, his two recordings): no glitch when a sheet closes. The row's grey fades with the sheet (it went in one picture after it), every way out goes down (Back, a save and a new page cut the sheet off), and a press anywhere is let go gently (§12.2).
+- 3.316.0 (the owner, 25 Dec 2026: "there can be many such glitches; find them all"): the whole app looked through, picture by picture (§7, "Nothing changes in one picture"). Sheets, error lines, the "please wait" card, Help, rows of
+  choices, the bottom bar, the DP editor, a set's options and buttons, the games, a paper's Submit sheet, every Training and the celebration go on from what is seen. Three bugs found on the way: a set's last page came back empty from Review answers; a black dot
+  tapped once in a series or an analogy was "Not quite" in its right place; a Learning card that came after another one was gone in one picture at Continue (its way in still held it). Nothing locked in §0 has changed. What stays at once on purpose is listed in §7. New in `check.js`: "no small glitch", in both courses, with motion on and reduced.

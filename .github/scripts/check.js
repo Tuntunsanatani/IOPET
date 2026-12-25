@@ -694,6 +694,19 @@ try {
   if ((html.match(/li\('book'/g) || []).length !== 1 || (html.match(/M5 18\.5V6a2\.5/g) || []).length !== 1) e.push("the book is Learning's only; the Course and the Topics tab are the two cards");
   if (e.length) bad('the marks of straight edges: ' + e.join('; ')); else ok("the marks of straight edges, the Course, the pencil and the flag, and the replay's arrow are as worked out in marks.js"); }
 
+// 2g. NO SMALL GLITCH (3.316.0, the owner, DESIGN.md §7 "Nothing changes in one picture"): most of it is looked at in the browser below; these are the places a check cannot easily come to (a sheet that asks for the
+// password, a code's page, a full paper's Submit sheet, a celebration, the DP editor, a Training's figures). Not FINAL: to do it another way, film it first, then change the line here and in DESIGN.md
+{ const e = []; for (const [what, ...lines] of [
+    ["a sheet's or a page's line for what is wrong makes room softly", 'function over(el, change) {', 'function modalErr(msg) {', "{ codeErr(el, msg); return; }"],
+    ['the "please wait" veil comes softly and late', '.busy.show{display:flex;animation:scr-in var(--t-fade) var(--ease-std) var(--t-state) backwards}', '.busy.show.out{opacity:0;'],
+    ["a paper's Submit sheet comes over its buttons and goes down", "paperEnd('ck');", 'function paperShut(old, sc) {', 'paperShut('],
+    ['the celebration fades out', "c.classList.add('off'); setTimeout(gone, 240);"],
+    ["the DP editor's words go over from step to step, not as it opens", 'if (D.seen && !calmMotion())'],
+    ["a game's pieces go on from what was seen", 'gFly(before); gGoOn(looks);'],
+    ["a Training's figure goes on from what was seen; what gives its place up glides home", 'var m = trSeen(); paint(true); trOn(m);', 'flyHome(p, was[k]);', 'goHome(old, was);'],
+  ]) for (const l of lines) if (!html.includes(l)) e.push(what + ': ' + l);
+  if (e.length) bad('no small glitch: gone from the app: ' + e.join('; ')); else ok('no small glitch: what makes each change go on from what is seen is in its place'); }
+
 // 2f. ONE HEADING (3.316.0, the owner, DESIGN.md §3 "One heading"): the name of every page and every sheet takes its font, size and weight from one rule, and no other rule gives a heading its own
 { const css = ((html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '').replace(/\/\*[\s\S]*?\*\//g, ''), e = [], H = '.h1,.sub-title,.m-title,.au-title,.auth-title,.sum-title,.hi-t:not([aria-label]),.mh-title:not([lang])';
   if (!css.includes(H + '{font-family:var(--font-head);font-size:var(--fs-xl);font-weight:500;line-height:1.25;letter-spacing:0}')) e.push('the one rule is gone');
@@ -1879,6 +1892,52 @@ const server = http.createServer((req, res) => {
     }));
     if (errs.length) bad(label + ' — ' + errs.slice(0, 6).join('; ') + (errs.length > 6 ? ' and ' + (errs.length - 6) + ' more' : '')); else ok(label + ': rows ' + [...done].sort((a, b) => a - b).join(', ') + ' in both courses, with motion, with Reduce animations, with the phone\'s reduced motion (' + Math.round((Date.now() - T0) / 1000) + ' s)');
   }
+  /* 3.316.0 (the owner, 25 Dec 2026: "every small glitch, find it and take it out") NOTHING CHANGES IN ONE PICTURE, NOTHING IS LEFT EMPTY, in both courses. With motion each of these is on its way in
+     more than one picture; with the phone's reduced motion it is there at once; in both it ends whole. (The ways out of a sheet are looked at in the walk above.) A glitch found later gets its look here */
+  for (const reduce of [false, true]) await Promise.all(COURSES.map(async ([cname, path3], c) => {
+    const label = 'no small glitch: ' + cname + (reduce ? ', motion reduced' : ''), errs = [], ctx = await browser.newContext({ viewport: { width: [320, 412][c], height: 780 }, colorScheme: ['dark', 'light'][+(c === +reduce)], reducedMotion: reduce ? 'reduce' : 'no-preference', serviceWorkers: 'block' }), page = await ctx.newPage(); page.setDefaultTimeout(9000);
+    const wait = ms => page.waitForTimeout(ms), click = async (q, ms) => { await page.locator(q).first().click(); await wait(ms || 700); }, see = (what, ok, v) => { if (!ok) errs.push(what + ' ' + JSON.stringify(v).slice(0, 220)); };
+    const soft = L => { const a = L[0], z = L[L.length - 1], n = L.filter(v => (v - a) / (z - a) > .02 && (v - a) / (z - a) < .98).length; return a !== z && (reduce ? n === 0 : n > 1); };   // the pictures on the way from the first look to the last: more than one, or with reduced motion none
+    try {
+      await page.addInitScript(() => {
+        window.__film = (read, act, ms) => new Promise((end, no) => { const F = [read()], t0 = performance.now(); act(); (function next() { requestAnimationFrame(() => { try { F.push(read()); } catch (e) { no(e); return; } if (performance.now() - t0 < ms) next(); else end(F); }); })(); });
+        window.__op = e => { let v = 1; for (; e && e.nodeType === 1; e = e.parentElement) { const s = getComputedStyle(e); v *= s.display === 'none' || s.visibility === 'hidden' ? 0 : +s.opacity; } return v; };
+        window.__bar = []; (function next() { const p = document.querySelector('#screens > .screen[data-screen=home]'), n = document.getElementById('nav'); if (p && n) window.__bar.push([window.__op(p), window.__op(n)]); if (window.__bar.length < 40) requestAnimationFrame(next); })(); });
+      const film = (q, act, ms, read) => page.evaluate(([q, act, ms, read]) => { const e = () => document.querySelector(q), rgb = k => getComputedStyle(e())[k].match(/[\d.]+/g).slice(0, 3).reduce((a, b) => a + +b, 0), f = { op: () => window.__op(e()), said: () => (e().textContent ? window.__op(e()) : 0), top: () => Math.round(e().getBoundingClientRect().top * 10) / 10, line: () => rgb('borderTopColor'), ink: () => rgb('color') }; return window.__film(f[read || 'op'], new Function(act), ms); }, [q, act, ms, read]), hit = q => "document.querySelector('" + q + "').click()";
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 15000 }); await wait(500);
+      // the "please wait" veil: a step that ends at once (Sign in without internet) never shows it, one that lasts shows it softly; the line under the fields comes softly
+      await click('[data-act=have-acc]', 900); await click('[data-act=au-open]', 900); let f = await film('.au-m', hit('[data-act=login]'), 500, 'said'); see('Sign in with nothing written: its line comes', soft(f) && f[f.length - 1] > .99, f);
+      await page.locator('#f-email').fill('abc@gmail.com'); await page.locator('#f-pass').fill('abcdefgh1'); await wait(300); await ctx.setOffline(true); f = await film('#busy', hit('[data-act=login]'), 700); await ctx.setOffline(false); see('Sign in without internet: the "please wait" veil is never seen', Math.max(...f) < .02, f);
+      f = await film('#busy', "document.getElementById('busy').classList.add('show')", 700); see('a wait that lasts: the veil comes softly', soft(f) && f[2] < .02 && f[f.length - 1] > .99, f); await page.evaluate(() => document.getElementById('busy').classList.remove('show'));
+      // the page opened again without the opening: the bottom bar stands there with it
+      await page.goto(base + 'index.html'); await wait(700); await enter(page, path3); await page.reload(); await page.locator('.screen[data-screen=home]').waitFor(); await wait(900); const bar = await page.evaluate(() => window.__bar); see('opened again: the page and the bottom bar come together', bar.length > 5 && bar.every(b => b[0] < .5 || b[1] > .9), bar.slice(0, 8));
+      // an option's line, and the set's last page when it is drawn again
+      await click('[data-act=start-smart]', 1200); const ok4 = await page.evaluate(() => { const S = window.__iopetQz.s(), a = S.items.filter(x => !x.card && !x.g && (x.order || []).length === 4)[0]; if (!a) return -1; S.items = [a]; window.__iopetQz.repaint(); return a.order.indexOf(a.q.a); }); if (ok4 < 0) throw new Error('its set has no question with four options'); await wait(500);
+      const Oi = k => '.qz .opt-btn[data-i="' + (ok4 + k) % 4 + '"]'; f = await film(Oi(1), hit(Oi(1)), 500, 'line'); see('an option chosen: its line takes its colour', soft(f), f);
+      f = await film(Oi(2), hit(Oi(0)), 500); see('another one chosen: the others stay stepped back', f.every(v => Math.abs(v - .65) < .01), f);
+      await click('.btn-check', 1700); await click('[data-act=next]', 1900); for (let k = 0; k < 3 && await page.locator('[data-act=cele-close]').count(); k++) await click('[data-act=cele-close]', 1900);
+      const last = () => page.evaluate(() => { const q = s => document.querySelector('#screens ' + s); return q('.end-t') ? [q('.end-t').textContent, +window.__op(q('.end-t')).toFixed(2), q('.end-n').textContent, +window.__op(q('.end-n')).toFixed(2), q('.end-go').disabled].join() : 'none'; }); const e1 = await last();
+      await click('#screens [data-act=review]', 900); await click('#screens [data-act=back].btn', 900); const e2 = await last(); see('the last page of a set after Review answers: as it was, not empty', e1 === e2 && /^Perfect!,1,[1-9]\d*,1,false$/.test(e2), [e1, e2]);
+      // a row of choices in Settings; Help: what stands under a question goes down as its answer comes; a sheet's line for what is missing
+      await page.reload(); await page.locator('.screen[data-screen=home]').waitFor(); await wait(900); await click('[data-act=tab][data-tab=profile]', 900); await click('.prof-gear', 1100);
+      const n = await page.locator('[data-act=size]:not(.on)').first().getAttribute('data-n'), N = '[data-act=size][data-n="' + n + '"]'; f = await film(N, hit(N), 500, 'ink'); see('Questions per session: the one chosen takes its colour', reduce || soft(f), f); await click('[data-act=go][data-to=help]', 900);
+      f = await film('.faq-item:nth-child(2), .faq-item + .faq-item', hit('[data-act=faq]'), 700, 'top'); see('Help: the next question makes room', soft(f), f);
+      await click('[data-act=feedback]', 700); f = await film('#m-err', hit('[data-act=feedback-send]'), 500, 'said'); see('Send feedback with nothing written: its line comes', soft(f) && f[f.length - 1] > .99, f);
+      // Training: a dot that was tapped is still that dot, right in its right place (3.316.0: a tap marked it unseen as filled, and its right place was "Not quite")
+      for (const ch of cname === 'nmms' ? ['fs', 'fa'] : []) {
+        await page.evaluate(ch => window.__iopetOpenTrain(ch), ch); await wait(1000); const lv = await page.evaluate(async () => { const T = window.__iopetTrain; for (let i = 0; i < 40; i++) { try { T.play(i); } catch (e) { return -1; } await new Promise(r => setTimeout(r, 60)); const v = T.view(); if (v && v.pieces && v.pieces.some(p => p.cur && p.cur.k === 'dot')) return i; } return -1; });
+        if (lv < 0) { errs.push('Training ' + ch + ': no level with a dot was found'); continue; } await wait(900);
+        const g = await page.evaluate(() => { const v = window.__iopetTrain.view(), i = v.pieces.findIndex(p => p.cur && p.cur.k === 'dot'), r = document.querySelector('.trm-tray .trm-slot[data-id="' + i + '"] .trm-pc').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); await page.mouse.click(g[0], g[1]); await wait(400);
+        await page.evaluate(() => { const v = window.__iopetTrain.view(); v.pieces.forEach((p, i) => { if (p.cur.k !== 'dot') p.cur = JSON.parse(JSON.stringify(p.goal)); v.put(i, p.goal.p); }); }); await wait(600); await click('.trm-bar .btn-check', 1500);
+        const said = await page.evaluate(() => (document.querySelector('.tr-dock .fb-title, .tr-dock .qr-head') || {}).textContent || ''); see('Training ' + ch + ', level ' + (lv + 1) + ': a dot tapped once, then put in its right place', /Nice|Well done|Correct/.test(said), said);
+      }
+      // Learning: a card that came after another one goes as softly as it came (its way in still held it: it was gone in one picture)
+      if (cname === 'nmms') { await page.reload(); await page.locator('.screen[data-screen=home]').waitFor(); await wait(900); await click('[data-act=tab][data-tab=topics]', 1000); await click('[data-act=chapter][data-ch=cl]', 900); await click('[data-act=learn]', 1200);
+        await page.evaluate(() => { const S = window.__iopetQz.s(), a = S.items.filter(x => x.card).slice(0, 2); S.items = a.concat(S.items.filter(x => !a.includes(x))); window.__iopetQz.repaint(); }); await wait(500);
+        await click('.ln-go', 1100); f = await film('.ln-b', hit('.ln-go'), 300); see('Learning: a card goes as softly as it came', reduce || soft(f), f); }
+    } catch (e) { errs.push(String(e.message).split('\n')[0]); }
+    await ctx.close(); if (errs.length) bad(label + ' — ' + errs.slice(0, 5).join('; ')); else ok(label);
+  }));
   await browser.close(); server.close();
   console.log(failed ? '\n' + failed + ' check(s) failed' : '\nall checks passed');
   process.exit(failed ? 1 : 0);

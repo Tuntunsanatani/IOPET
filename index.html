@@ -9148,13 +9148,26 @@ function modalErr(msg) {
   l.forEach(function (x) { x.animate([{ transform: 'translateY(' + -d + 'px)' }, { transform: 'none' }], t); });
   if (a) { a.cancel(); el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T_STATE, delay: 100, fill: 'backwards' }); }   // (the words once the field over them has made room)
 }
+/* the same in a page's card (a code's): the card makes room, what stands under the line goes down to its place, and the line comes into it (all of it jumped) */
+function codeErr(el, msg) {
+  var c = el.closest && el.closest('.card'), l = [], h = c ? c.offsetHeight : 0, d, e, n, t, a;
+  if (el.classList.contains('show') && el.textContent === msg) return;
+  for (n = el; c && n !== c; n = n.parentNode) for (e = n.nextElementSibling; e; e = e.nextElementSibling) l.push(e);
+  a = over(el, function () { el.textContent = msg; el.classList.add('show'); });
+  d = c ? c.offsetHeight - h : 0;
+  if (!d || !c.animate || calmMotion()) return;
+  t = { duration: T_STATE, easing: EASE_STD };
+  c.animate([{ height: h + 'px' }, { height: h + d + 'px' }], t);
+  l.forEach(function (x) { x.animate([{ transform: 'translateY(' + -d + 'px)' }, { transform: 'none' }], t); });
+  if (a) { a.cancel(); el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T_STATE, delay: 100, fill: 'backwards' }); }
+}
 /* A message inside the form of the page. On a page that is redrawn when data arrives ("Confirm your email") it is also kept
    with the page, so that a redraw shows it again. */
 function formErr(msg) {
   var el = $('err'), e = top();
   if (el && e && LIVE[e.s]) { e.p = e.p || {}; e.p.err = msg; }
   if (!el) { toast(msg); return; }
-  if (!el.classList.contains('au-err')) { el.textContent = msg; el.classList.add('show'); return; }
+  if (!el.classList.contains('au-err')) { codeErr(el, msg); return; }
   if (el.getAttribute('aria-hidden') && !el.parentNode.classList.contains('open')) { toast(msg); return; }   // sign-in page, sheet closed
   el.classList.add('show');                                         // shown first, so a screen reader hears the new words
   el.innerHTML = '<span class="au-err-ico">' + li('close') + '</span><span>' + esc(msg) + '</span>'; auErrPlace(el); auFit();
@@ -16026,6 +16039,7 @@ function qTurn(go) {
   var pg = elScreens.querySelector('.page.qz');
   if (!pg || motionOff() || (user && user.settings.calm)) { go(); return; }
   lock(350); trHurry(pg);
+  if (pg.parentNode.classList.contains('qn')) { [].forEach.call(pg.children, function (x) { x.style.animation = 'none'; }); void pg.offsetWidth; }   // 3.316.0 a Learning card that came in so and was not drawn anew since: its way in still held it, and it was gone in one picture
   pg.classList.add('qn-out');
   setTimeout(go, 350);   // 3.161.0 200 ms out, then 150 ms of white: the pause before the next question (Brilliant's, measured frame by frame)
 }
