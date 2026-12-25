@@ -275,7 +275,7 @@ sub,sup{font-size:.72em;line-height:0}
   .phone.wide .qz .q-result.open .qr-go{margin-top:24px !important}
   .phone.wide .qz.why>.q-body{justify-self:start;max-width:420px}   /* the question stays whole beside the reason */
 }
-#screens,.scr-out,.mk-pg,.mk-un,.screen{position:absolute;top:0;right:0;bottom:0;left:0}
+#screens,.scr-rdy,.scr-out,.mk-pg,.mk-un,.screen{position:absolute;top:0;right:0;bottom:0;left:0}
 .screen{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
 /* 3.298.0 ONE PAGE TO THE NEXT (the owner, 22 Dec 2026: nothing may shift, no wait, as smooth as iOS). Every page, a tab's too,
@@ -285,8 +285,11 @@ sub,sup{font-size:.72em;line-height:0}
    fades when it comes or goes, and stays as it is between two tabs.
    3.301.0 WHAT MATTERS COMES FIRST (the owner, 23 Dec 2026): what a page is for comes with the page; what is there only to
    know (the list under .scr-in) comes just after, from 120 ms on, as fast. Out of the opening (.from-sp) the same order,
-   calmer. A new page's quiet part goes on the list; what is not on it comes first. */
-.scr-out{z-index:39;overflow:hidden;pointer-events:none;will-change:opacity;animation:scr-out var(--t-out) var(--ease-leave) both}
+   calmer. A new page's quiet part goes on the list; what is not on it comes first.
+   3.314.0 NO WAIT AT A TAB (the owner, 24 Dec 2026): .scr-off is an empty box, kept for the next page; .scr-rdy a tab's page built
+   beforehand (rdyRun): laid out, but neither painted, nor touched, found or read aloud, and nothing in it moves. */
+.scr-off{display:none}.scr-rdy{z-index:-1;content-visibility:hidden}.scr-rdy .lk-big{animation:none}
+.scr-out{z-index:39;overflow:hidden;will-change:opacity;animation:scr-out var(--t-out) var(--ease-leave) both}
 .scr-in{z-index:0;will-change:opacity;animation:scr-in var(--t-in) var(--ease-swift) var(--t-in-at) both}
 .scr-in.from-sp,.scr-in.from-sp~.bottom-nav{--t-in:200ms;--t-in-at:260ms;--t-late:200ms;--t-late-at:420ms}
 .scr-in .hm-top,.scr-in .mat-hero,.scr-in .ch-new,.scr-in .chp-why,.scr-in .ach-strip,.scr-in .pf-add,.scr-in .hi-s,.scr-in .au-ghost,.scr-in .au-terms,.scr-in .au-foot,.scr-in .q-dock:not(.res),.scr-in .pi-past,.scr-in .pi-pass,.scr-in .stat-grid,.scr-in .sign-out,.scr-in .foot-note,.scr-in .about,.scr-in .doc-date,.scr-in .pe-note,
@@ -364,7 +367,7 @@ sub,sup{font-size:.72em;line-height:0}
 .icon-btn svg{width:22px;height:22px}
 .icon-btn[data-act=back]{border:0;background:none;color:var(--ink-x);position:relative;top:-22px;left:-12px}   /* 3.37.0 the owner: every Back is an arrow (←) in the X's place (§12.18): no circle, its grey, 12 px up and left */
 .icon-btn[data-act=back]:active{background:var(--fill)}
-.icon-btn[data-act=back],.icon-btn[data-act=quit],.tr-x,.sm-top .icon-btn[data-act=home]{touch-action:none}   /* 3.312.0 a finger that slides a little on a mark is a tap, not a scroll (tap1) */
+.icon-btn[data-act=back],.icon-btn[data-act=quit],.tr-x,.sm-top .icon-btn[data-act=home],.nav-item{touch-action:none}   /* 3.312.0 a finger that slides a little on a mark is a tap, not a scroll (tap1); 3.314.0 on a tab too */
 .icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li{width:30px;height:30px}   /* 3.307.1 (the owner) the X and the arrow in one box, whole pixels: a 23 px X stood half a pixel to the right and down */
 .nav-morph{position:absolute;z-index:59;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}   /* 3.35.0 the X ↔ ← morph (§12.18) */
 .nav-morph .nm-s{position:absolute;top:0;left:0;width:100%;height:100%;will-change:transform,opacity}.nav-morph .nm-c{overflow:hidden}.nav-morph .li{display:block;width:100%;height:100%}
@@ -6448,7 +6451,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.313.0',
+  VERSION: '3.314.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -6574,7 +6577,7 @@ var REC_UT = 'u' + CLOUD_V;
 var DAY_LOG_KEEP = 400, DAY_LOG_MAX = 430;            // the day-by-day log keeps 400 days (enough to count a streak past the 365 milestone)
 var ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
-function $(id) { return document.getElementById(id); }
+function $(id) { var e = document.getElementById(id); return e && outEl && outEl.contains(e) ? elScreens.querySelector('[id="' + id + '"]') : e; }   // (3.314.0 not in the page that is just fading away: two pages may use one id)
 function qsa(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ESC_MAP[c]; }); }
 /* 3.44.0 a range such as (A–Z) never splits at its dash: a word joiner after an en dash between two letters or digits */
@@ -7262,10 +7265,15 @@ function findQuestion(id) {
   for (k in BANK) if (has(BANK, k)) for (i = 0; i < BANK[k].length; i++) if (BANK[k][i].id === id) return BANK[k][i];
   return null;
 }
+var tally = null;   // 3.314.0 while a tab's page is written (pageHtml) each topic is counted once: the rules of the Marks ask for the same numbers many times over
 function topicStats(u, t) {
-  var qs = BANK[t.id] || [], mastered = 0, attempted = 0, i, r;
+  var m = tally && tally.u === u ? tally.m : null, qs, mastered = 0, attempted = 0, i, r;
+  if (m && has(m, t.id)) return m[t.id];
+  qs = BANK[t.id] || [];
   for (i = 0; i < qs.length; i++) { r = u.q[qs[i].id]; if (r) { attempted++; if (r.ok) mastered++; } }
-  return { total: qs.length, mastered: mastered, attempted: attempted, pct: pct(mastered, qs.length) };
+  r = { total: qs.length, mastered: mastered, attempted: attempted, pct: pct(mastered, qs.length) };
+  if (m) m[t.id] = r;
+  return r;
 }
 function isLocked(u, t) {
   if (t.mark) return !!markLock(u, t);
@@ -7466,7 +7474,7 @@ function applyTheme(s) {
   var on = (s || (stack.length ? top().s : 'splash')) === 'splash', th = themeOf(user || bootUser()), root = document.documentElement,
     meta = document.querySelector('meta[name="theme-color"]'), bar = on || barHold ? SPLASH_BAR[on && barStart ? 'dark' : th] : (framed() ? BAR_FRAMED : BAR)[th],
     changed = root.getAttribute('data-theme') !== th;
-  if (changed) themeSet(root, th);
+  if (changed) { themeSet(root, th); rdySoon(); }
   if (meta && meta.getAttribute('content') !== bar) meta.setAttribute('content', bar);      // the colour of the phone's top bar
   /* 3.9.2 the page starts in the splash's colour (the class is written in the page, so even the very first paint has it) and keeps
      it while the splash shows: body, the frame round the app and the phone are all one colour, and the top fade comes out of that */
@@ -8445,25 +8453,100 @@ function guard() {
 
 /* 3.298.0 (the owner) A PAGE CHANGES: the page left stays where it is, untouched (its own container, so it keeps its scroll and
    nothing of it is found by a search in elScreens), over the new one, and fades out (.scr-out) as the new one fades in (.scr-in). It takes no taps, keeps its
-   height if the keyboard goes, and is gone at the end; .scr-in goes once the quiet parts are in too (inFor). With Reduce animations or the phone's reduce-motion the page just changes. */
-var outEl = null, outT = 0, inT = 0;
+   height if the keyboard goes, and is gone at the end; .scr-in goes once the quiet parts are in too (inFor). With Reduce animations or the phone's reduce-motion the page just changes.
+   3.314.0 THE BOXES the pages lie in are always the same four, made once (boxesMake). A box put into the phone or taken out of it made the browser work out every part of every
+   page again, in the tap itself. Two are for any page in turn, then one each for the two long tabs: so a page that only stands ready never comes before the one that is seen */
+var outEl = null, outT = 0, inT = 0, boxes = [], RDY_TABS = ['topics', 'progress'];
+function boxesMake() {
+  var i, o;
+  boxes = [elScreens];
+  for (i = 0; i < 1 + RDY_TABS.length; i++) {
+    o = document.createElement('div'); o.className = 'scr-off'; o.setAttribute('aria-hidden', 'true');
+    elPhone.insertBefore(o, boxes[i].nextSibling); boxes.push(o);
+  }
+  boxes.forEach(function (o) { o.addEventListener('animationend', function (ev) { if (ev.target === o && outEl === o && ev.animationName === 'scr-out') outGone(); }); });
+}
+function boxFor(s) { var o = rdyBox(s); return o && o.className === 'scr-off' ? o : boxes[0].className === 'scr-off' ? boxes[0] : boxes[1]; }   // an empty one for this page
+function boxFree(o) { o.innerHTML = o.words = o.key = ''; o.removeAttribute('style'); o.className = 'scr-off'; }
 function inStop() { clearTimeout(inT); if (elScreens && !markNow) elScreens.className = ''; }
 function inFor(ms) { clearTimeout(inT); inT = setTimeout(inStop, ms); }
-function outGone() { clearTimeout(outT); if (outEl && outEl.parentNode) outEl.parentNode.removeChild(outEl); outEl = null; }
+function outGone() {
+  var o = outEl, t;
+  clearTimeout(outT); outEl = null;
+  if (!o) return;
+  t = o.firstChild ? o.firstChild.getAttribute('data-screen') : '';
+  if (!rdyCan || !o.key || o !== rdyBox(t) || t === top().s || !rdyMay() || o.querySelector('.press')) { boxFree(o); return; }
+  o.at = o.firstChild.scrollTop; o.removeAttribute('style'); o.className = 'scr-rdy';   // 3.314.0 a long tab stays ready as it was left (not with a panel still pressed: it opened a chapter)
+}
 function outStop() {
   markStop(); outGone(); inStop();
 }
-function pageOut() {
-  var o = elScreens, n, a = document.activeElement, h = o.offsetHeight;
-  n = document.createElement('div'); n.id = 'screens'; n.className = 'scr-in';
+function pageOut(n) {                                             // n: the box of the new page: empty, or with the page that stands ready
+  var o = elScreens, a = document.activeElement, h = o.offsetHeight;
   o.removeAttribute('id'); o.setAttribute('aria-hidden', 'true');
   o.style.height = h + 'px'; o.style.bottom = 'auto';
-  o.parentNode.insertBefore(n, o);                  // before the old one: an id is always found in the new page first
+  n.id = 'screens'; n.removeAttribute('aria-hidden'); n.className = 'scr-in';
   elScreens = n; outEl = o; o.className = 'scr-out';
   if (a && a.blur && o.contains(a)) a.blur();
-  o.addEventListener('animationend', function (ev) { if (ev.target === o && outEl === o) outGone(); });
+  markPic(function () { if (outEl === o && !markNow) o.className = 'scr-out mk-off'; });   // 3.314.0 it takes no touch: said just after the first picture, as each of its parts is then looked at again
   outT = setTimeout(function () { if (outEl === o) outGone(); }, 1000);   // (should the phone never say that it ended)
   inFor(450);
+}
+/* 3.314.0 (the owner, 24 Dec 2026: the bottom bar answered late, so the change of a tab felt less fine than Brilliant's) THE TWO LONG TABS STAND READY. Topics (some 2,900 parts)
+   and Progress took a phone up to a quarter of a second to write and lay out, and the bar waited for it. Now they are built beforehand, while nothing goes on (rdyRun), each
+   in its own box, unseen (.scr-rdy), and at the tap they are only shown. How a page changes is as before; only the wait is gone.
+   Never an old page: at the tap its words are written once more (that alone is quick), and the page that stands ready is shown only if it is word for word the same;
+   if not, it is built at the tap, as before. In a box: words, what is written in it; key, what it was laid out for (rdyKey); at, where it is scrolled to */
+var rdyT = 0, rdyUse = 0, rdyHold = false, rdyCan = null;             // (rdyCan: null until it is known)
+function rdyTry() {                                                // can this browser keep a page unseen, yet laid out and in the place it is scrolled to? If not (Chrome before August 2020, an iPhone before iOS 18), it builds them at the tap, as before
+  var o = document.createElement('div'), s, ok;
+  if (!(window.CSS && CSS.supports && CSS.supports('content-visibility', 'hidden'))) return false;
+  o.className = 'scr-rdy'; o.innerHTML = '<div class="screen"><div style="height:9000px"></div></div>'; s = o.firstChild;
+  elPhone.appendChild(o); s.scrollTop = 99; ok = s.firstChild.offsetHeight > 8000;
+  o.className = ''; ok = ok && Math.abs(s.scrollTop - 99) < 2; elPhone.removeChild(o);
+  return ok;
+}
+function rdyBox(s) { var i = RDY_TABS.indexOf(s); return i < 0 ? null : boxes[i + 2]; }
+function pageHtml(s, p) {
+  var i = RDY_TABS.indexOf(s), n = IC_B_N, h;
+  if (TABS[s]) tally = { u: user, m: {} };
+  if (i >= 0) IC_B_N = (i + 1) * 1e6;                              // (the pictures of these two number their parts from the same place each time: the same page, the same words)
+  try { h = SCREENS[s](p || {}); } finally { tally = null; if (i >= 0) IC_B_N = n; }
+  return h;
+}
+function pageIn(o, s, html, cls) { o.innerHTML = '<div class="screen' + (cls || '') + '" data-screen="' + s + '">' + html + '</div>'; hiNums(o.firstChild); return o.firstChild; }
+function rdyMay() { var s = stack.length ? top().s : 'splash'; return rdyCan !== false && !!user && !!courseOf(user) && !PUBLIC[s] && !SESSION_SCREENS[s] && !qOpen(); }   // never on a question
+function rdyKey() { return [calmMotion() ? 'calm' : '', document.documentElement.getAttribute('data-theme'), elPhone.clientWidth, zK].join(' '); }
+function rdyAt(t) { for (var i = stack.length - 1; i >= 0; i--) if (stack[i].s === t) return stack[i].scroll || 0; return tabMem()[t] || 0; }   // where it will open: where it was left
+function rdyTake(s, html) {                                        // the page that stands ready, if it is the page of this moment
+  var o = rdyBox(s);
+  if (!o || o.className !== 'scr-rdy') return null;
+  if (o.words === html && o.key === rdyKey()) return o;
+  boxFree(o); return null;
+}
+function rdyDrop() { boxes.forEach(function (o) { if (o.className === 'scr-rdy') boxFree(o); }); }
+function rdySoon(ms) { clearTimeout(rdyT); if (rdyCan !== false) rdyT = setTimeout(rdyRun, ms || 600); }
+function rdyAct(ev) { rdyUse = Date.now(); if (ev.type !== 'scroll') rdyHold = ev.type === 'pointerdown'; }   // a finger, or a page still gliding
+function rdyRun() {                                                // one short step at a time, and only while nothing goes on
+  var i, t, h, k, o, y, sc;
+  if (!rdyMay() || document.hidden || modalOpen || busyOn || celeEl) return;   // (a page drawn, a sheet or a "please wait" gone asks for it again: at rest nothing runs)
+  if (outEl || markNow || markWait || markSet || Date.now() - rdyUse < (rdyHold ? 5000 : 400)) { rdySoon(); return; }
+  if (rdyCan === null) { rdyCan = rdyTry(); rdySoon(60); return; }
+  k = rdyKey();
+  for (i = 0; i < RDY_TABS.length; i++) {
+    t = RDY_TABS[i]; o = rdyBox(t);
+    if (t === top().s || (o.className !== 'scr-off' && o.className !== 'scr-rdy')) continue;   // (it is the one that is seen)
+    try {
+      h = pageHtml(t); y = rdyAt(t);
+      if (o.className === 'scr-off' || o.words !== h || (o.key && o.key !== k)) {   // first its parts ...
+        o.className = 'scr-rdy'; o.words = h; o.key = ''; pageIn(o, t, h); rdySoon(60); return;
+      }
+      sc = o.firstChild;
+      if (!o.key) { sc.scrollTop = o.at = y; if (AFTER[t]) AFTER[t](sc); o.key = k; void sc.scrollHeight; rdySoon(60); return; }   // ... then all in its place
+      if (sc.scrollTop !== y) sc.scrollTop = y;                    // it still holds (read, so that whatever changed round it is laid out now)
+      o.at = y;
+    } catch (err) { if (window.console) console.error(err); boxFree(o); return; }
+  }
 }
 
 /* 3.306.0 (the owner, 24 Dec 2026: "the Settings icon grows, and the page opens from right there and closes right there") A PAGE OUT OF ITS
@@ -8548,7 +8631,7 @@ function markMove(out, m, s) {                                     // its pieces
   /* 3.312.0 the mark's patch is glass, the window solid: one fades into the other in the first (on the way back the last) 40 ms, so nothing jumps */
   g = st.map(function (j, i) { return out ? part(T * (1 - i / N), 0, 40) : part(T * i / N, 0, 40); });
   el.push(gp); kf.push(g.map(function (v) { return { opacity: v }; }));
-  elPhone.insertBefore(bk, out && outEl ? outEl : elScreens);
+  elPhone.insertBefore(bk, boxes[0]);                             // (before every page, so the moving one is always drawn over it)
   el.forEach(function (n, i) { var a = n.animate(kf[i], o); a.pause(); all.push(a); });
   return { out: out, el: null, bk: bk, w: w, all: all, pg: null, at: at, T: T, o: o, kf: st.map(function (j) { return j.c; }), gl: g.map(function (v) { return { opacity: 1 - v }; }) };
 }
@@ -8647,14 +8730,14 @@ function markPlan(to, from, w, s) {
 }
 function markAt() { var m = markNow; return m && !m.out ? m.at(m.all[0].currentTime || 0) : { q: 1, e: 0 }; }   // (Back pressed while it still opens: it goes back from where it is)
 
-/* CHANGE #5: one screen in the DOM at a time. The old screen is replaced in the same
-   tick, so screens can never stack up, however fast the user taps. */
+/* CHANGE #5: one screen is seen at a time. The old screen is replaced in the same
+   tick, so screens can never stack up, however fast the user taps. (3.314.0 the two long tabs may stand ready beside it, unseen: rdyRun.) */
 function paint(quiet) {
   if (markWait) { if (quiet) markDue(); else { markDrop(markWait.g); clearTimeout(markWait.t); markWait = null; } }   // 3.313.0 (something else is drawn while a page is on its way)
   markUnset();
   var nav = quiet ? null : navCapture();            // 3.36.0 the mark at the top left, carried over to the next screen (§12.18)
   navStop();                                        // 3.35.0 (a morph still going ends with any new drawing)
-  var keep = quiet ? curScroll() : 0, was = stack.length ? top() : null, e, html, sc, old = elScreens.firstChild, off, offMs = 0, wide, mq, mk = quiet ? null : markFrom;
+  var keep = quiet ? curScroll() : 0, was = stack.length ? top() : null, e, html, sc, rd = null, old = elScreens.firstChild, off, offMs = 0, wide, mq, mk = quiet ? null : markFrom;
   refreshDue = false;                               // this paint shows everything as it is now
   calmClass(); coverLoad();
   stopTimer();
@@ -8666,7 +8749,8 @@ function paint(quiet) {
   off = !!old && old.getAttribute('data-screen') === 'splash' && e.s !== 'splash';
   if (off) offMs = splashOff(old);                  // 3.9.2 leaving the splash: it is laid over the new screen and opens onto it (3.9.5)
   applyTheme(e.s);                                  // (leaving the splash: the chosen light or dark comes now)
-  try { html = SCREENS[e.s](e.p || {}); }
+  if (!user) rdyDrop();                             // 3.314.0 nobody is signed in: none of his pages stays
+  try { html = pageHtml(e.s, e.p); }
   catch (err) {
     if (window.console) console.error('IOPET render error on "' + e.s + '"', err);
     html = '<div class="page bg-auth err-page"><div class="empty"><div class="empty-ico">' + li('alert', 34) + '</div><div class="empty-t">This screen could not be shown</div>' +
@@ -8675,24 +8759,27 @@ function paint(quiet) {
   }
   if (!quiet) {
     mq = markAt(); outStop();
-    if (old && !off && !qTurnIn && !motionOff() && !(user && user.settings.calm) && !document.hidden) pageOut();   // (one question to the next has its own way)
+    if (old && !off && !qTurnIn) {                  // (one question to the next has its own way)
+      rd = rdyTake(e.s, html); pageOut(rd || boxFor(e.s));
+      if (motionOff() || (user && user.settings.calm) || document.hidden) outStop();   // no motion: the same change, at once
+    }
     if (off && !motionOff() && !(user && user.settings.calm)) { elScreens.className = 'scr-in from-sp'; inFor(900); }   // 3.301.0 out of the opening: what matters first
   } else inStop();                                  // (a redraw shows all of it at once: nothing comes in twice)
-  elScreens.innerHTML = '<div class="screen' + (off ? ' still' : '') + '" data-screen="' + e.s + '">' + html + '</div>';
-  sc = elScreens.firstChild;
+  if (rdyBox(e.s)) { elScreens.words = html; elScreens.key = rdyKey(); } else elScreens.words = elScreens.key = '';
+  sc = rd ? rd.firstChild : pageIn(elScreens, e.s, html, off ? ' still' : '');
   if (qTurnIn) { qTurnIn = false; if (e.s === 'practice' && !motionOff() && !(user && user.settings.calm)) sc.classList.add('qn'); }   // 3.161.0 never with Reduce animations or the phone's reduce-motion   // 3.160.0 the next question fades in, nothing moves
   if (elPhone) elPhone.classList.toggle('bar-top', !!sc.querySelector('.subj-row, .hi-pic, .pf, .splash'));   // 3.131.0 the subject bar is pinned at the top: no fade over it (nor over the splash, 3.300.2: by day it showed grey on the first black)
   wide = !!sc.querySelector('.page.qz') && wideNow();
   if (elPhone && elPhone.classList.contains('wide') !== wide) { outStop(); elPhone.classList.toggle('wide', wide); }   // 3.58.0 a lying tablet: a set or a paper across the screen
-  hiNums(sc);
   if (AWAKE && (!sc.querySelector('.gm-pad') || !user || !user.settings.sound)) padAwake(false);   // 3.277.0 the keypad gone: its sound sleeps
   qFit(sc);
-  if (quiet) sc.scrollTop = keep; else if (e.scroll) sc.scrollTop = e.scroll;
+  if (quiet) sc.scrollTop = keep; else if (rd ? rd.at !== (e.scroll || 0) : e.scroll) sc.scrollTop = e.scroll || 0;
   paintNav(e.s);
   if (!quiet) lock(Math.max(e.s === 'practice' ? CONFIG.Q_LOCK_MS : CONFIG.NAV_LOCK_MS, offMs));   // (3.9.5 after the splash: until its light has opened onto the screen)
-  if (AFTER[e.s]) { try { AFTER[e.s](sc); } catch (err2) { if (window.console) console.error(err2); } }
+  if (AFTER[e.s] && !rd) { try { AFTER[e.s](sc); } catch (err2) { if (window.console) console.error(err2); } }
   if (nav) { navMorph(nav); if (navEl && outEl) nav.el.style.visibility = 'hidden'; }   // (the mark is carried over: not a second one in the page that fades)
   if (!quiet && outEl) markPlan(e.s, old.getAttribute('data-screen'), mk, mq);   // 3.306.0 the You tab's hexagons
+  rdySoon();                                        // 3.314.0 once all is still, the long tabs are made ready
   if (upd && upd.ready && TABS[e.s]) setTimeout(function () { updSoon(true); }, 0);   // 3.33.4 a new version waiting: opening a tab is a quiet moment
 }
 /* 3.264.15 (the owner: "17वाँ" — the number looked bigger than the Hindi and stuck to it) a number written inside Hindi words
@@ -8872,6 +8959,7 @@ function softRefresh() {
 }
 /* A dialog or the "please wait" has just gone. Whatever closed it may be about to show another page: wait until it has finished. */
 function refreshAfter() {
+  rdySoon();                                        // 3.314.0 (under it nothing was made ready)
   if (refreshDue) setTimeout(function () { if (refreshDue) softRefresh(); }, 0);
 }
 /* A full-screen "please wait" for steps that must finish before anything else is tapped. */
@@ -14748,8 +14836,9 @@ var NAV_SEL = '.icon-btn[data-act=back], .icon-btn[data-act=quit], .tr-x, .sm-to
 /* 3.312.0 (the owner: "one tap does nothing, it takes two") every mark at the top (each Back, each X, the three on the cover) is a real
    button: let go on it, it is tapped, once. Until then the phone gave no click when the finger slid a few px meanwhile (it took that for
    a scroll; touch-action is none on them now), and a tap soon after a swipe or a pull was taken for the end of that (onClick, swEnd).
-   The end of a swipe is still no tap: only a new finger, put down on a mark, is heard at once */
-var TAP1_SEL = NAV_SEL + ', .pf-bk, .prof-gear, .pf-me', tap1 = null, tap1Late = false;
+   The end of a swipe is still no tap: only a new finger, put down on a mark, is heard at once.
+   3.314.0 the four tabs too: there a tap was lost as well while the page still glided (the phone only stops the glide with it) */
+var TAP1_SEL = NAV_SEL + ', .pf-bk, .prof-gear, .pf-me' + ', .nav-item', tap1 = null, tap1Late = false;
 function tap1Down(ev) {
   var el;
   if (!ev.isPrimary) return;
@@ -16133,9 +16222,10 @@ function splash(el, ev, cls) {
 /* 3.9.1 a tab of the bottom bar answers the finger at once: its icon and name brighten, then settle back (one timer for all of them) */
 var navFlashEl = null, navFlashT = 0;
 function flashNav(el) {
+  var again = el.classList.contains('flash');
   if (navFlashEl) navFlashEl.classList.remove('flash');
   clearTimeout(navFlashT);
-  navFlashEl = el; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+  navFlashEl = el; if (again) { el.classList.remove('flash'); void el.offsetWidth; } el.classList.add('flash');   // (3.314.0 only a second tap in the same half second has to start it anew)
   navFlashT = setTimeout(function () { if (navFlashEl) navFlashEl.classList.remove('flash'); navFlashEl = null; }, 520);
 }
 /* 3.40.2 the owner, from a student at play: the sheet is put away by a tap on the page, not only by its own button. After a
@@ -17125,6 +17215,8 @@ ACTIONS['adm-gdrop-yes'] = function (el) {
 
 function boot() {
   elApp = $('app'); elPhone = $('phone'); elScreens = $('screens'); elNav = $('nav'); elModal = $('modal'); elToast = $('toast'); elBusy = $('busy');
+  boxesMake();                                                       // 3.314.0
+  ['pointerdown', 'pointerup', 'pointercancel', 'scroll'].forEach(function (n) { document.addEventListener(n, rdyAct, { capture: true, passive: true }); }); window.addEventListener('resize', function () { rdySoon(); });
   zoomSet(); window.addEventListener('resize', zoomSet);   // 3.58.0 a tablet: drawn bigger; turned, it lays a set out across (zoomSet)
   elPhone.setAttribute('data-net', '0');
   try { if (window.history.state && window.history.state.iopetTrap) hist.armed = true; } catch (e) { hist.ok = false; }
