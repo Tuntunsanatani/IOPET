@@ -242,7 +242,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         has('.pd.at.on i', 'background:var(--primary)');
         has('.p-timer', 'display:inline-flex;align-items:center;height:36px;font-family:var(--font-display);font-size:var(--fs-xl);font-weight:700;line-height:1;color:var(--ink);opacity:.65;letter-spacing:var(--ls-xl);font-variant-numeric:tabular-nums');
         if (/background|border-radius|padding/.test(rule('.p-timer'))) e.push('.p-timer must have no capsule (no background, corners or padding)');
-        has('.qz.paper .p-timer', 'position:relative;top:-12px');
+        has('.qz.paper .p-timer', 'position:relative;top:-6px');
         has('.tm-d i.out', 'animation:tm-out var(--t-pop) var(--ease-std) forwards');
         has('.tm-d i.in', 'animation:tm-in var(--t-pop) var(--ease-pop)');
         has('.qz .q-result.p-end', 'background:var(--miss-sheet)');
@@ -585,7 +585,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
       } }
     ,{ what: "the marks on the open cover are glass: Back, Edit profile and Settings (row 48; measured in \"every course alike\")", since: '3.312.0', status: 'FINAL, the owner, 24 Dec 2026',
       test: () => { const e = [];
-        for (const line of ["--cv-gl:rgba(40,40,40,.68);--cv-gl-on:rgba(54,54,54,.76);", "--cv-gl:rgba(255,255,255,.52);--cv-gl-on:rgba(255,255,255,.76);", ".pf .icon-btn.pf-bk,.pf .icon-btn.prof-gear,.pf-me{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}}", ".pf .icon-btn.pf-bk:active,.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--cv-gl-on)}"])
+        for (const line of [".toast>span{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}", "--cv-gl:rgba(40,40,40,.68);--cv-gl-on:rgba(54,54,54,.76);", "--cv-gl:rgba(255,255,255,.52);--cv-gl-on:rgba(255,255,255,.76);", ".pf .icon-btn.pf-bk,.pf .icon-btn.prof-gear,.pf-me{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}}", ".pf .icon-btn.pf-bk:active,.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--cv-gl-on)}"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
@@ -608,9 +608,9 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: 'the panels of a short page stand 24 px apart, a card and a notice too (row 52; measured in "the pages behind the You tab")', since: '3.312.1', status: 'FINAL, the owner, 24 Dec 2026',
+    ,{ what: 'the panels of a short page stand 24 px apart, a card and a notice too (row 52; measured in "the pages behind the You tab")', since: '3.312.1', status: 'FINAL, the owner, 24 Dec 2026; My Goals and Redeem too at the owner\'s request, 30 Dec 2026',
       test: () => { const e = [];
-        for (const line of [".lo-in>.menu-group+.menu-group,.lo-in>.card+*,.lo-in>.alert+*{margin-top:24px}"])
+        for (const line of [".lo-in>.menu-group+.menu-group,.lo-in>.card+*,.lo-in>.alert+*,.lo-in>.goal-card+*,.lo-in>.btn+*{margin-top:24px}"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
@@ -647,14 +647,14 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (/[}\n]\.spin\{/.test(html) || /classList\.add\('spin'\)/.test(html)) e.push('the replay tap must not wear the busy spinner (3.259.0, FINAL)');
         return e;
       } }
-    ,{ what: 'A button presses as a real one, everywhere (row 31)', since: '3.248.0-3.253.0, Check 3.280.0, speed 3.282.0', status: 'FINAL, the owner, 14 Dec 2026; Check\'s sink the owner\'s pick S3, 18 Dec 2026; speed (pick A: no rest, Check 100 ms with a ring, Continue at once, a key on Try again kept) at the owner\'s request, 18 Dec 2026; Check still under the finger, grey as it lifts (3.283.0, Brilliant\'s Submit) at the owner\'s request, 18 Dec 2026',
+    ,{ what: 'A button presses as a real one, everywhere (row 31)', since: '3.248.0-3.253.0, Check 3.280.0, speed 3.282.0', status: 'FINAL, the owner, 14 Dec 2026; Check\'s sink the owner\'s pick S3, 18 Dec 2026; speed (pick A: no rest, Check 100 ms with a ring, Continue at once, a key on Try again kept) at the owner\'s request, 18 Dec 2026; Check still under the finger, grey as it lifts (3.283.0, Brilliant\'s Submit) at the owner\'s request, 18 Dec 2026; the main button of a sheet and of an end page as Check at the owner\'s request, 30 Dec 2026 (3.321.0)',
       test: () => { const e = [];
         for (const line of ['--t-press-dn:90ms;', '.btn:not([disabled]):active,.btn.prs{transition-duration:var(--t-press-dn)}', 'var PRESS_DN = 90, PRESS_WAIT = 0, pressEl = null, pressT0 = 0;',
                             "ev.target.closest('.btn') : null;", "elPhone.addEventListener('pointerdown', pressDown, true);", "elPhone.addEventListener('click', pressClick, true);",
-                            'w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;', 'var pressPass = null, padT = 0, sinkOn = false, CHECK_SINK = 100;', "if (b.classList.contains('btn-check')) { checkSink(b, 0); return; }",
+                            'w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;', 'var pressPass = null, padT = 0, sinkOn = false, CHECK_SINK = 100;', "if (asCheck(b)) { checkSink(b, 0); return; }", "return b.classList.contains('btn-check') || !!((b.classList.contains('btn-neutral') || b.classList.contains('plain')) && b.closest('.m-actions.qs,.m-col,.end-ck'));",
                             '.btn-check.sink:after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;', "key = act && act.getAttribute('data-act') === 'gk' ? act.getAttribute('data-k') : null;", 'ACTIONS.retry = function (pos, key) {', 'function checkSink(b, w) {', '.sinking>.btn:not(.sink){opacity:.35;pointer-events:none;',
                             '.btn-primary:active,.btn-primary.prs{transform:translateY(4px);box-shadow:0 0 0 var(--purple-dark)}',
-                            '.qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{transform:none;box-shadow:0 4px 0 var(--neutral-lip)}', '@keyframes ck-sink{from{transform:none;box-shadow:0 4px 0 var(--neutral-lip)}}', '.qz .q-dock .q-ghost .btn.btn.btn,.btn.btn.btn.btn[disabled]{background-image:none;text-shadow:none}', "if (pressEl && !pressEl.classList.contains('btn-check')) pressEl.classList.add('prs');",
+                            '.qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{transform:none;box-shadow:0 4px 0 var(--neutral-lip)}', '@keyframes ck-sink{from{transform:none;box-shadow:0 4px 0 var(--neutral-lip)}}', '.qz .q-dock .q-ghost .btn.btn.btn,.btn.btn.btn.btn[disabled]{background-image:none;text-shadow:none}', "if (pressEl && !asCheck(pressEl)) pressEl.classList.add('prs');",
                             '.qr-go.ok:active,.qr-go.ok.prs{transform:translateY(4px);box-shadow:0 0 0 var(--good-lip)}',
                             '.qz .q-dock .q-skip:active,.qz .q-dock .q-skip.prs{transform:translateY(2px);box-shadow:var(--edge-in)}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
@@ -727,7 +727,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
     ['the "please wait" veil comes softly and late', '.busy.show{display:flex;animation:scr-in var(--t-fade) var(--ease-std) var(--t-state) backwards}', '.busy.show.out{opacity:0;'],
     ["a paper's Submit sheet comes over its buttons and goes down", "paperEnd('ck');", 'function paperShut(old, sc) {', 'paperShut('],
     ['the celebration fades out', "c.classList.add('off'); setTimeout(gone, 240);"],
-    ['another message goes over the one that is shown', "if (elToast.classList.contains('show') && elToast.textContent !== msg) over(elToast, put); else put();"],
+    ['another message goes over the one that is shown', "if (elToast.classList.contains('show') && elToast.firstChild && elToast.textContent !== msg) over(elToast.firstChild, put); else put();"],
     ["Admin's rows of choices", "segAnew('adm-pack'); };", "segAnew('adm-n'); };"],
     ["the DP editor's words go over from step to step, not as it opens", 'if (D.seen && !calmMotion())'],
     ["a game's pieces go on from what was seen", 'gFly(before); gGoOn(looks);'],
@@ -1705,6 +1705,42 @@ const server = http.createServer((req, res) => {
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
   }
+  /* 3.321.0 (the owner, 30 Dec 2026: "End the session? is perfect; all the panels follow it") every sheet's buttons: the main one in Continue's grey
+     where Continue stands, the other above it; it goes down as Check does; the panels of My Goals and Redeem 24 px apart; a message in the cover's glass */
+  await Promise.all(COURSES.map(async ([cname, path3], c) => { for (const reduce of [false, true]) {
+    const W = c ? 320 : 412, scheme = reduce ? 'light' : 'dark', ctx = await browser.newContext({ viewport: { width: W, height: 792 }, hasTouch: true, colorScheme: scheme, serviceWorkers: 'block', reducedMotion: reduce ? 'reduce' : 'no-preference' });
+    const page = await ctx.newPage(), label = 'every sheet as the Quit sheet, its press as Check, equal gaps, messages in glass: ' + cname + (reduce ? ', motion reduced' : '');
+    try {
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 }); await enter(page, path3);
+      const go = async list => { await page.locator('[data-act=tab][data-tab=profile]').first().click(); await page.waitForTimeout(500); for (const x of list) { await page.locator('#screens > .screen:last-child [data-act=go][data-to=' + x + ']').first().click(); await page.waitForTimeout(700); } };
+      const sheet = async (act, words) => {
+        await page.locator('#screens [data-act=' + act + ']').first().click(); await page.waitForTimeout(500);
+        const m = await page.evaluate(() => { const l = [...document.querySelectorAll('#modal .btn')].map(b => { const r = b.getBoundingClientRect(), s = getComputedStyle(b); return { w: b.textContent, at: [r.left, innerWidth - r.right, innerHeight - r.bottom, r.height].map(Math.round).join(), n: b.classList.contains('btn-neutral'), s: s.fontSize }; }); return { l: l, link: document.querySelectorAll('#modal .link, #modal .btn-primary, #modal .btn-danger').length, emoji: document.querySelectorAll('#modal .m-emoji').length, a: getComputedStyle(document.querySelector('#modal .m-title')).textAlign }; });
+        const z = m.l[m.l.length - 1];
+        if (m.l.map(x => x.w).join('|') !== words) throw new Error(act + ': ' + m.l.map(x => x.w).join('|'));
+        if (z.at !== '16,16,20,48' || !z.n || m.l.length > 1 && (m.l[0].at !== '16,16,80,48' || m.l[0].n || m.l[0].s !== z.s)) throw new Error(act + ' is not laid out as the Quit sheet: ' + JSON.stringify(m.l));
+        if (m.link || m.emoji || m.a === 'center') throw new Error(act + ': a link, an orange or red button, a picture, or a heading in the middle');
+      };
+      const shut = async () => { await page.keyboard.press('Escape'); await page.waitForFunction(() => !document.querySelector('#modal.open'), null, { timeout: 3000 }); };
+      await go(['settings']); await sheet('signout-ask', 'Cancel|Sign out'); await shut(); await sheet('reset-ask', 'Reset|Cancel');
+      const F = await page.evaluate(async () => { const b = document.querySelector('#modal .btn-neutral'), r = b.getBoundingClientRect(), o = { bubbles: true, cancelable: true, isPrimary: true, clientX: r.left + 9, clientY: r.top + 9, detail: 1 }, F = [];
+        b.dispatchEvent(new PointerEvent('pointerdown', o)); b.dispatchEvent(new PointerEvent('pointerup', o)); b.dispatchEvent(new MouseEvent('click', o)); const t = performance.now();
+        while (performance.now() - t < 700) { if (b.isConnected) { const s = getComputedStyle(b); F.push({ s: b.classList.contains('sink'), g: b.classList.contains('gone'), y: new DOMMatrix(s.transform).m42, o: +s.opacity, out: !!document.querySelector('#modal [data-out]') }); } await new Promise(requestAnimationFrame); } return { F: F, open: document.querySelector('#modal').classList.contains('open') }; });
+      if (F.open) throw new Error('Cancel does not close its sheet');
+      if (!reduce) {
+        const f = F.F, a = f.findIndex(x => x.s), z = f.findIndex(x => x.out);
+        if (a < 0 || z <= a || f.slice(a, z).some(x => !x.s) || f[z].y < 3.9) throw new Error('the grey button does not go down as Check does, before its sheet goes');
+        if (f.slice(z).some(x => !x.g) || f[f.length - 1].o > .05) throw new Error('the pressed button comes up again on a sheet that goes');
+      } else if (F.F.some(x => x.s)) throw new Error('with motion reduced the button must work at once');
+      await go(['profile-edit']); await sheet('handle-edit', 'Cancel|Create account'); await shut();
+      await go(['goals']);
+      const gap = () => page.evaluate(() => { const l = [...document.querySelectorAll('#screens > .screen:last-child .lo-in > *')].map(e => e.getBoundingClientRect()); return l.slice(1).map((r, i) => Math.round(r.top - l[i].bottom)).join(); });
+      const g = await gap(); if (!g || g.split(',').some(x => x !== '24')) throw new Error('My Goals: the panels stand ' + g + ' px apart, not 24');
+      await go(['settings', 'redeem']); const g2 = await gap(); if (g2 !== '24') throw new Error('Redeem a code: ' + g2 + ' px, not 24');
+      ok(label);
+    } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
+    await ctx.close();
+  } }));
   /* 3.205.0 (the owner, 12 Dec 2026) a wrong option's shadow, every course: Continue's shadow is on the right option and on the
      last, fully wrong pick; a try-again miss (the first wrong pick, under the Try-again sheet, once Try again is tapped, and on the
      result) keeps its plain line with no shadow. Measured in a real browser: a first miss, Try again, a second miss. */
