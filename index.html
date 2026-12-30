@@ -14206,12 +14206,23 @@ function paperEnd(how) {
 }
 /* ... and goes down over the question it gives way to (a dot, a swipe), as a set's does at Try again: it was gone in one picture */
 function paperShut(old, sc) {
-  var sh = old && old.querySelector ? old.querySelector('.q-result.p-end') : null, w;
-  if (!sh || sc.querySelector('.p-end') || qStill() || elPhone.classList.contains('wide')) return;
+  var sh = old && old.querySelector ? old.querySelector('.q-result.p-end') : null;
+  if (sh && !sc.querySelector('.p-end') && !qStill()) sheetOn(sh);
+}
+/* 3.318.0 a sheet goes down over a page that is drawn anew under it: from where it stands, or (go: sheetGo) from where it is on its way */
+function sheetOn(sh, go) {
+  var w;
+  if (elPhone.classList.contains('wide')) return;                  // (there it lies in its own column)
   w = document.createElement('div'); w.className = 'page practice qz paper p-gone'; w.setAttribute('aria-hidden', 'true');
-  w.innerHTML = '<div class="q-dock res"></div>'; w.firstChild.appendChild(sh); sh.classList.remove('fresh');
-  elPhone.appendChild(w); void sh.offsetWidth; sh.classList.add('leave');
-  setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 220);
+  w.innerHTML = '<div class="q-dock res"></div>'; w.firstChild.appendChild(sh); sh.classList.remove('fresh'); sh.removeAttribute('id');
+  elPhone.appendChild(w); void sh.offsetWidth;
+  if (go) sh.animate(go.k, go.t).startTime = go.s; else sh.classList.add('leave');
+  setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, go ? 220 - go.at : 220);
+}
+/* the way down a sheet is on just now: its motion, when it set out, how far it is (nothing if it stands, or an older phone cannot tell) */
+function sheetGo(sh) {
+  var a = sh && sh.getAnimations ? sh.getAnimations().filter(function (a) { return a.transitionProperty === 'transform'; })[0] : null;
+  return a && a.startTime !== null ? { k: a.effect.getKeyframes(), t: a.effect.getTiming(), s: a.startTime, at: a.currentTime } : null;
 }
 ACTIONS['p-next'] = function () { if (S && S.exam && typeof S.items[S.i].sel === 'number') paperOn(); };
 /* 3.224.0 (the owner, 13 Dec 2026): Submit in Skip's place, on every question. A child who has had enough sees the marks
@@ -16035,7 +16046,7 @@ ACTIONS.retry = function (pos, key) {
   it = S.items[S.i];
   if (!it || qStage(it) !== 'miss') return;
   on = function () {
-    var before = it.g ? gRects() : null, looks = gLooks();
+    var before = it.g ? gRects() : null, looks = gLooks(), go = sheetGo(sh);
     if (it.g && it.g.t === 'num') [before, looks].forEach(function (m) { if (m) { m.w = m.n; m.n = null; } });   // (the struck number is the first one now; the next one typed is new)
     S.leaving = false; it.retry = true; it.sel = undefined; it.why = false;
     if (it.g) gRetry(it);                             // 3.33.0 the right places stay, locked; the wrong letters go back to the tray
@@ -16048,6 +16059,7 @@ ACTIONS.retry = function (pos, key) {
     });
     if (it.g && gReady(it)) S.ckRise = true;          // (3.318.0 a Venn's parts stay as they were: Check rises there too, as at a first choice)
     repaint(); gFly(before); gGoOn(looks); qSettle(); S.ckRise = false;
+    if (go) sheetOn(sh, go);                          // (a key on the sheet is typed after 100 ms: the sheet goes the rest of its way)
     if (typeof pos === 'number') showCheck();
   };
   sh = $('fb');

@@ -1469,6 +1469,7 @@ so the question stays in sight and every key is above the buttons; below 720 px 
 (`gGoOn()`): its line, its strike and its fading in `--t-state`; a mark or a number that is gone fades out where it stood; a place green already stays green. A letter that
 goes home to its key at Try again, or out of its key to its place as the answer is shown, is never squeezed or drawn wide (`gHold()`): its tile changes its shape round it, and the key's face and lip
 come round a letter coming home. A letter touched on the Try again sheet is typed before the page is drawn, as a figure is, and stands in its place at once (§0 row 12). The keys come back as the sheet goes.
+The page is drawn anew 100 ms after that touch, with the sheet still on its way: the sheet goes the rest of it over the new page (`sheetOn()`, the same motion from the same moment; it was cut off with 38 px of it to be seen).
 
 **One more try** (as §12.15): the places found right stay, green and locked; wrong letters go back to the tray, wrong
 cards stay to be swapped, a wrong number is shown struck through. A second miss is seen (700 ms), then the answer
@@ -1756,7 +1757,7 @@ question open at a tap, and Submit.
   opens the result at once. The grey dots show what is left; a tap opens the question, and its Next comes back to the
   sheet. "Seen to the end" is kept with the saved paper.
   3.318.0 (the owner: "every small glitch"): the sheet comes over the buttons, which step back under it as a set's do; the question glides the little it stands higher, with
-  the sheet; a dot or a swipe takes the sheet down over the question it opens (`paperEnd()`, `paperShut()`). All three were one picture.
+  the sheet; a dot or a swipe takes the sheet down over the question it opens (`paperEnd()`, `paperShut()`, which goes by `sheetOn()` as a set's sheet does). All three were one picture.
 
 ### 12.22 The dots follow the finger (3.52.0, the owner)
 On a small phone a 12 px dot is hard to hit. So a finger put on a row of dots (a paper's, or a set's) and slid sideways
