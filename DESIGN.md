@@ -115,7 +115,7 @@ ground on the way to full ink (in L*, the eye's scale): 0 % is the ground, 100 %
 | Primary | `--ink` | 14.9 : 1 | 18.4 : 1 | 100 % | what the screen is about: titles, values, answers, button words |
 | Secondary | `--ink2` | 8.0 : 1 | 8.4 : 1 | 72–74 % | what explains it: one line under a title, labels, quiet links |
 | Tertiary | `--ink3` | 5.2 : 1 | 5.4 : 1 | 57–59 % | hints, placeholders, small print, locked things |
-| A row's value | `--fld-note` | 1.9 : 1 | 1.5 : 1 | ~20 % | only the value at the right of a menu row (`.menu-meta`: NMMS Bihar, 24 days left): the same as its ›, its panel's border and the rules inside (3.310.0, §0 row 46), never over 2 : 1, the colour of the note under a box (3.309.0, the owner's pick B of two, 24 Dec 2026; far under the 4.5 : 1 of §3, so nothing a student must read may stand there alone) |
+| A row's value | `--fld-note` | 1.9 : 1 | 1.5 : 1 | ~20 % | only the value at the right of a menu row and, since 3.321.0, the words under a sheet's heading (§12.2) (`.menu-meta`: NMMS Bihar, 24 days left): the same as its ›, its panel's border and the rules inside (3.310.0, §0 row 46), never over 2 : 1, the colour of the note under a box (3.309.0, the owner's pick B of two, 24 Dec 2026; far under the 4.5 : 1 of §3, so nothing a student must read may stand there alone) |
 | Marks only | `--ink-deco` | 2.5 : 1 | 2.5 : 1 | ~35 % | a sheet's handle, a divider dot. Never words |
 
 - Tertiary cannot go lower (a row's value is the owner's one exception): under 4.5 : 1 small words fail on a cheap screen in the sun. Hierarchy
@@ -1060,6 +1060,9 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   The heading and the words stand at the left, with no picture over a question. Where a button deletes, resets, withdraws or leaves, it is the
   line above (its word `--red` where something is lost) and the safe choice (Cancel, Stay) is the grey one at the foot, as Keep going is.
   Sign out and Create account are main buttons. A sheet with fields and one button stays as in 3.295.10 (no Cancel).
+- **The words on a sheet are quiet** (3.321.0, the owner, 30 Dec 2026; said for the ID sheet in 3.295.3): every text under the heading (`.m-text`, a list, a
+  progress line) in `--fld-note`: Cancel's line, 10 % stronger. The owner's choice, told it reads about 1.9 : 1 at night and 1.5 : 1 by day. The heading,
+  what is typed, an error (red) and the buttons are not touched.
 - **The main button of a sheet and of an end page works as Check does** (3.321.0, the owner): still under the finger; as it lifts its face turns grey
   and only the edge is left (`.sink`), the edge closes (90 ms), 100 ms after the tap its work starts, and what is left of it goes in 80 ms (`.gone`) as the
   sheet or the page goes. It never comes up again on a sheet that closes. Motion reduced: at once. Its places are named in `asCheck` alone.

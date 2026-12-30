@@ -1314,7 +1314,8 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .m-card>.m-grab+*{margin-top:0}
 .m-emoji{font-size:40px;text-align:center;line-height:1.2;color:var(--ink2)}
 .m-emoji .li{width:40px;height:40px}
-.m-text{font-size:var(--fs-md);color:var(--ink2);line-height:1.55;letter-spacing:var(--ls-md)}
+.m-text{font-size:var(--fs-md);color:var(--fld-note);line-height:1.55;letter-spacing:var(--ls-md)}   /* 3.321.0 (the owner, 30 Dec 2026, said twice) every text under a sheet's heading is as quiet as Cancel's line, 10 % stronger: the grey of a field's note since 3.295.3 */
+.modal .m-list-item,.modal .small,.modal .small .num{color:var(--fld-note)}
 .m-err{display:none;font-size:var(--fs-xs);font-weight:600;color:var(--red);letter-spacing:var(--ls-xs)}
 .m-err.show{display:block}
 .m-actions{display:flex;margin-top:20px !important}
@@ -1337,8 +1338,8 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .fld{position:relative;margin-top:24px}   /* 3.295.2 (the owner) a field named in its own line, top left, and its error in the line under it, in the middle, as in most apps */
 .fld-lbl{position:absolute;top:0;left:12px;padding:0 4px;background:var(--modal);color:var(--ink2);font-size:var(--fs-xs);font-weight:600;line-height:16px;letter-spacing:var(--ls-xs);-webkit-transform:translateY(-50%);transform:translateY(-50%);pointer-events:none}
 .fld .m-err{position:absolute;bottom:0;left:50%;max-width:calc(100% - 32px);padding:0 8px;background:var(--modal);line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-transform:translate(-50%,50%);transform:translate(-50%,50%)}
-.fld+.m-text{margin-top:16px;color:var(--fld-note)}   /* 3.295.3 (the owner, told it reads about 1.5 : 1) the note under the field 10 % stronger than Cancel's line: --edge a tenth of the way to --ink */
-.fld .input-wrap,.modal .input-wrap{border:0;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}.fld .input-wrap:focus-within,.modal .input-wrap:focus-within{background:transparent;box-shadow:inset 0 0 0 var(--bw-opt) var(--outline-on)}.m-text.m-note{color:var(--fld-note)}   /* 3.295.8 every sheet's field so, and its quiet note (the password sheet) */   /* 3.295.3 (the owner) the field's line as Cancel's: --bw-opt in --edge */
+.fld+.m-text{margin-top:16px}   /* 3.295.3 (the owner, told it reads about 1.5 : 1) the note under the field 10 % stronger than Cancel's line: --edge a tenth of the way to --ink */
+.fld .input-wrap,.modal .input-wrap{border:0;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}.fld .input-wrap:focus-within,.modal .input-wrap:focus-within{background:transparent;box-shadow:inset 0 0 0 var(--bw-opt) var(--outline-on)}   /* 3.295.8 every sheet's field so, and its quiet note (the password sheet) */   /* 3.295.3 (the owner) the field's line as Cancel's: --bw-opt in --edge */
 .m-list{max-height:230px;max-height:54vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .m-list-item{font-size:var(--fs-xs);line-height:1.5;padding:8px 0;border-top:1px solid var(--line);letter-spacing:var(--ls-xs)}
 .m-list-item:first-child{border-top:0}
