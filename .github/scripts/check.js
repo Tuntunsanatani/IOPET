@@ -700,7 +700,7 @@ try {
   if ((html.match(/li\('book'/g) || []).length !== 1 || (html.match(/M5 18\.5V6a2\.5/g) || []).length !== 1) e.push("the book is Learning's only; the Course and the Topics tab are the two cards");
   if (e.length) bad('the marks of straight edges: ' + e.join('; ')); else ok("the marks of straight edges, the Course, the pencil, the flag and Home, and the replay's arrow are as worked out in marks.js"); }
 
-// 2g. NO SMALL GLITCH (3.317.0, the owner, DESIGN.md §7 "Nothing changes in one picture"): most of it is looked at in the browser below; these are the places a check cannot easily come to (a sheet that asks for the
+// 2g. NO SMALL GLITCH (3.318.0, the owner, DESIGN.md §7 "Nothing changes in one picture"): most of it is looked at in the browser below; these are the places a check cannot easily come to (a sheet that asks for the
 // password, a code's page, a full paper's Submit sheet, a celebration, the DP editor, a Training's figures). Not FINAL: to do it another way, film it first, then change the line here and in DESIGN.md
 { const e = []; for (const [what, ...lines] of [
     ["a sheet's or a page's line for what is wrong makes room softly", 'function over(el, change) {', 'function modalErr(msg) {', "{ codeErr(el, msg); return; }"],
@@ -715,7 +715,7 @@ try {
   ]) for (const l of lines) if (!html.includes(l)) e.push(what + ': ' + l);
   if (e.length) bad('no small glitch: gone from the app: ' + e.join('; ')); else ok('no small glitch: what makes each change go on from what is seen is in its place'); }
 
-// 2f. ONE HEADING (3.317.0, the owner, DESIGN.md §3 "One heading"): the name of every page and every sheet takes its font, size and weight from one rule, and no other rule gives a heading its own
+// 2f. ONE HEADING (3.318.0, the owner, DESIGN.md §3 "One heading"): the name of every page and every sheet takes its font, size and weight from one rule, and no other rule gives a heading its own
 { const css = ((html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '').replace(/\/\*[\s\S]*?\*\//g, ''), e = [], H = '.h1,.sub-title,.m-title,.au-title,.auth-title,.sum-title,.hi-t:not([aria-label]),.mh-title:not([lang])';
   if (!css.includes(H + '{font-family:var(--font-head);font-size:var(--fs-xl);font-weight:500;line-height:1.25;letter-spacing:0}')) e.push('the one rule is gone');
   if (!css.includes("--font-head:'IOPET Slab',var(--font-body)")) e.push("--font-head must be 'IOPET Slab'");
@@ -901,7 +901,7 @@ const server = http.createServer((req, res) => {
         }
         await page.setViewportSize(vp); await page.waitForTimeout(300);
       })
-      && await step('a sheet closes without a glitch: its row, the veil and the sheet go together, on every way out (3.317.0, the owner)', async () => {
+      && await step('a sheet closes without a glitch: its row, the veil and the sheet go together, on every way out (3.318.0, the owner)', async () => {
         await click('[data-act=tab][data-tab=profile]'); await page.waitForTimeout(500); await click('[data-act=go][data-to=profile-edit]'); await page.waitForTimeout(700);
         for (const [name, wait, how] of [['the page behind', 600, 'tap'], ["the phone's Back", 600, 'back'], ['Save', 600, 'save'], ['Back while it still rises', 60, 'back']]) {
           const e = await page.evaluate(async ([wait, how]) => {
@@ -925,7 +925,7 @@ const server = http.createServer((req, res) => {
         for (const way of [['settings'], ['profile-edit', 'account'], ['profile-edit', 'account', 'privacy'], ['profile-edit', 'account', 'terms'], ['settings', 'notifications'], ['settings', 'help'], ['profile-edit']]) {   // 3.294.0 every setting behind the gear; 3.295.0 Edit profile
           for (const to of way) await click('[data-act=go][data-to=' + to + ']');
           await geo('the ' + way[way.length - 1] + ' page');
-          // 3.317.0 (the owner) one heading: Roboto Slab 500, 20 px, on one line, its capitals' middle (.66 px under the line's) on the Back arrow's
+          // 3.318.0 (the owner) one heading: Roboto Slab 500, 20 px, on one line, its capitals' middle (.66 px under the line's) on the Back arrow's
           const head = await page.evaluate(() => { const o = [], t = [...document.querySelectorAll('.sub-title')].filter(e => e.offsetWidth).pop(); if (!t) return ['none']; const c = getComputedStyle(t), r = t.getBoundingClientRect(), g = t.parentNode.querySelector('.icon-btn svg').getBoundingClientRect(), d = r.top + r.height / 2 + .66 - g.top - g.height / 2;
             if (!/^"?IOPET Slab/.test(c.fontFamily) || c.fontSize !== '20px' || c.fontWeight !== '500') o.push([c.fontFamily.split(',')[0], c.fontSize, c.fontWeight].join(' ')); if (r.height > 26) o.push('on two lines'); if (Math.abs(d) > .8) o.push(d.toFixed(2) + ' px off the arrow\'s line'); return o; });
           if (head.length) throw new Error('the heading of the ' + way[way.length - 1] + ' page: ' + head.join('; '));
@@ -1060,7 +1060,7 @@ const server = http.createServer((req, res) => {
           if (n === 3) { const w = await page.locator('.de-wh').boundingBox(); await page.mouse.click(w.x + w.width / 2 + 96, w.y + 90); await page.waitForTimeout(900); if ((await dp()).en !== 'dancing') throw new Error('a tap on the next font did not turn the wheel to it'); }
           if (n !== 4) { const q = await page.locator('.de-dp .dp-t').boundingBox(), o = (await dp()).ox; await page.mouse.move(q.x + q.width / 2, q.y + q.height / 2); await page.mouse.down(); await page.mouse.move(q.x + q.width / 2 + (n === 3 ? -24 : 24), q.y + q.height / 2, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(400);
             const o2 = await dp(); if (o2.n !== n || !(Math.abs(o2.ox - o) > 1) || !(await page.locator('.de-pop').isVisible())) throw new Error('3.304.0 the name is not moved by touch on step ' + n + ': ' + JSON.stringify([o, o2])); 
-            for (const v of ['0', '1']) { await page.locator('.de-pop [data-act=de-cv][data-v="' + v + '"]').click(); await page.waitForTimeout(300); /* 3.317.0 the name goes over in 180 ms: after it only the new one is there */ const c4 = await page.evaluate(() => [window.__iopetProf.dp().K.cv, document.querySelectorAll('.de-dp .dp-t textPath').length, document.querySelectorAll('.seg-btn.on').length]); if (c4.join() !== v + ',' + v + ',2') throw new Error('Curved and Straight with Size and Bold do not turn the name: ' + c4); }
+            for (const v of ['0', '1']) { await page.locator('.de-pop [data-act=de-cv][data-v="' + v + '"]').click(); await page.waitForTimeout(300); /* 3.318.0 the name goes over in 180 ms: after it only the new one is there */ const c4 = await page.evaluate(() => [window.__iopetProf.dp().K.cv, document.querySelectorAll('.de-dp .dp-t textPath').length, document.querySelectorAll('.seg-btn.on').length]); if (c4.join() !== v + ',' + v + ',2') throw new Error('Curved and Straight with Size and Bold do not turn the name: ' + c4); }
             await page.goBack(); await page.waitForTimeout(450); }
           if (n === 4) {
             const q = await page.locator('.de-dp .dp-t').boundingBox(), b = await page.locator('.de-box').boundingBox(); await page.mouse.move(q.x + q.width / 2, q.y + q.height / 2); await page.mouse.down(); await page.mouse.move(q.x + q.width / 2, q.y - 200, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(450);
@@ -1180,7 +1180,7 @@ const server = http.createServer((req, res) => {
         const checkOff = async n => { if (!(await page.locator('.trm-bar .btn-check[disabled]').count())) throw new Error(n + ': Check is not waiting (disabled) before an answer'); };
         const press = async () => { await page.locator('.trm-bar .btn-check:not([disabled])').first().waitFor({ state: 'visible', timeout: 3000 }); await click('.trm-bar .btn-check', 700); };
         const won = async (n, ms) => { try { await page.locator('.trm-mfig.won, .trm-cbox.won, .trm-big.won').first().waitFor({ state: 'attached', timeout: ms || 9000 }); } catch (e) { throw new Error(n + ': no green figure'); } };   // 3.243.0 the answer is shown step by step: it takes a few seconds
-        /* 3.317.0 Continue: the next level comes in as a set's questions do. Measured only once it stands: 600 ms after the tap it was still 14 px from its place, and every letter was put one place too far */
+        /* 3.318.0 Continue: the next level comes in as a set's questions do. Measured only once it stands: 600 ms after the tap it was still 14 px from its place, and every letter was put one place too far */
         const next = async () => { await click('.tr-res .qr-go', 100); await page.waitForFunction(() => !document.querySelector('.page.tr.qn-out, .page.tr.qn-in'), null, { timeout: 5000 }); await page.waitForTimeout(100); };
         const v = () => page.evaluate(() => { const w = window.__iopetTrain.view(), l = window.__iopetTrain.data(); return { kind: l.kind, ans: l.ans }; });
         const pickDrag = async (k, touch) => { const g = await mid('.trm-pool .trm-home:nth-child(' + (k + 1) + ') .trm-pc'); const t = await page.evaluate(() => { const f = window.__iopetTrain.view().fig.getBoundingClientRect(); return { x: f.left + f.width / 2, y: f.top + f.height / 2 }; }); await drag(g, t, touch); };
@@ -1906,7 +1906,7 @@ const server = http.createServer((req, res) => {
     }));
     if (errs.length) bad(label + ' — ' + errs.slice(0, 6).join('; ') + (errs.length > 6 ? ' and ' + (errs.length - 6) + ' more' : '')); else ok(label + ': rows ' + [...done].sort((a, b) => a - b).join(', ') + ' in both courses, with motion, with Reduce animations, with the phone\'s reduced motion (' + Math.round((Date.now() - T0) / 1000) + ' s)');
   }
-  /* 3.317.0 (the owner, 25 Dec 2026: "every small glitch, find it and take it out") NOTHING CHANGES IN ONE PICTURE, NOTHING IS LEFT EMPTY, in both courses. With motion each of these is on its way in
+  /* 3.318.0 (the owner, 25 Dec 2026: "every small glitch, find it and take it out") NOTHING CHANGES IN ONE PICTURE, NOTHING IS LEFT EMPTY, in both courses. With motion each of these is on its way in
      more than one picture; with the phone's reduced motion it is there at once; in both it ends whole. (The ways out of a sheet are looked at in the walk above.) A glitch found later gets its look here */
   for (const reduce of [false, true]) await Promise.all(COURSES.map(async ([cname, path3], c) => {
     const label = 'no small glitch: ' + cname + (reduce ? ', motion reduced' : ''), errs = [], ctx = await browser.newContext({ viewport: { width: [320, 412][c], height: 780 }, colorScheme: ['dark', 'light'][+(c === +reduce)], reducedMotion: reduce ? 'reduce' : 'no-preference', serviceWorkers: 'block' }), page = await ctx.newPage(); page.setDefaultTimeout(9000);
@@ -1937,7 +1937,7 @@ const server = http.createServer((req, res) => {
       const n = await page.locator('[data-act=size]:not(.on)').first().getAttribute('data-n'), N = '[data-act=size][data-n="' + n + '"]'; f = await film(N, hit(N), 500, 'ink'); see('Questions per session: the one chosen takes its colour', reduce || soft(f), f); await click('[data-act=go][data-to=help]', 900);
       f = await film('.faq-item:nth-child(2), .faq-item + .faq-item', hit('[data-act=faq]'), 700, 'top'); see('Help: the next question makes room', soft(f), f);
       await click('[data-act=feedback]', 700); f = await film('#m-err', hit('[data-act=feedback-send]'), 500, 'said'); see('Send feedback with nothing written: its line comes', soft(f) && f[f.length - 1] > .99, f);
-      // Training: a dot that was tapped is still that dot, right in its right place (3.317.0: a tap marked it unseen as filled, and its right place was "Not quite")
+      // Training: a dot that was tapped is still that dot, right in its right place (3.318.0: a tap marked it unseen as filled, and its right place was "Not quite")
       for (const ch of cname === 'nmms' ? ['fs', 'fa'] : []) {
         await page.evaluate(ch => window.__iopetOpenTrain(ch), ch); await wait(1000); const lv = await page.evaluate(async () => { const T = window.__iopetTrain; for (let i = 0; i < 40; i++) { try { T.play(i); } catch (e) { return -1; } await new Promise(r => setTimeout(r, 60)); const v = T.view(); if (v && v.pieces && v.pieces.some(p => p.cur && p.cur.k === 'dot')) return i; } return -1; });
         if (lv < 0) { errs.push('Training ' + ch + ': no level with a dot was found'); continue; } await wait(900);
