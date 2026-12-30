@@ -924,8 +924,21 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
 - The You tab is two pages on one screen (3.299.0, the owner, 22 Dec 2026). **Behind**, the cover photo, the way to the
   profile's own settings; **in front**, the sheet (`.pf-paper`, `--bg`): the picture, the name, the IOPET ID and the bio (if there
   are any), "Edit profile" as a text (`.link`), Achievements, Course, My goal.
-  - The cover is 152 px high at rest; its lower line runs through the middle of the picture, a 170 px round (`--dp`, `.pf-dp`; 136 px until 3.302.0, 4 px of it a
-    ring of the page). No level ring. At rest the cover is a little dim (80 %) and soft (2 px), so the sheet leads.
+  - The cover is 152 px high at rest; its lower line runs through the middle of the picture, a hexagon 180 px wide and 156 high (`--dp`, `--dh`, `.pf-dp`; 3.319.0,
+    the next lines) with 4 px of the page round it. No level ring. At rest the cover is a little dim (80 %) and soft (2 px), so the sheet leads.
+  - **The DP is Settings' hexagon** (3.319.0, the owner, 30 Dec 2026: "the DP must be hexagonal too, so that it stays consistent"). The picture of a student, and the
+    letter while there is none, has one shape in every place and every course, that of Settings' own mark (§12.13): a true hexagon, flat side up, sharp corners, no
+    line. It was a round. One token cuts it, `--hex`: a square box as wide as the hexagon, the hexagon 13/15 of it high; so 13 px of height go with 15 of width, and
+    its level sides lie on whole pixels wherever it stands still.
+    - Its sizes, wide × high: You 180 × 156; Edit profile 106 × 92 (as high as the round was); the editor at most 270 × 234, 150 × 130 at the least; the font
+      wheel 84 × 73; a shadow colour 69 × 60 (58 × 50 under 350 px). The round on You was 170: a hexagon that high would be 196 wide, one that wide 147 high; 180 has
+      the round's weight.
+    - A line round a DP is a hexagon too, as far from it on every side: 2 px round the font in the middle of the wheel and the colour chosen, 1 px where the DP
+      will stand on the cover's page, 2 px inside it for a keyboard's focus.
+    - Only the hexagon is tapped: beside it, at its cut corners, a tap opens the cover.
+    - The photo is kept as it was, a square of 256 px. The hexagon stands inside the round it was cut for, so an older photo shows 7 % less at its top and its foot;
+      "Move and zoom" sets it again. The marks on it (the pencil, the patches on the cover) stay round, as the patch behind Settings' hexagon is.
+    - A browser that cannot cut a shape (before 2017) shows the whole square.
   - A tap on the cover opens it 42 % of the way: it becomes clear and bright, the sheet blurs more toward its foot (three masked
     layers, up to 12 px). While it rests so, that blur lies ready drawn (3.313.0, `still()`): the live layers were computed anew in every
     picture the phone showed, which held Edit profile's motion up. A finger on the sheet brings them back, and it looks the same. A second tap opens all of it: since 3.302.0 (the owner) nothing of the sheet is left on it, not even the
@@ -940,7 +953,7 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     shuts by a spring with no bounce, from the thumb's own speed. A tap on the sheet, a pull up or the phone's Back shuts it.
     A tall sheet scrolls first; scrolled back it stops at its top. With motion reduced it goes to its place at once.
   - 3.302.0 (the owner, 22 Dec 2026) The sheet is solid: never see-through, never dimmed. Only what lies on it blurs (`.pf-in`, and the
-    picture inside its round, `.pf-face`); its straight edge and the half round over it (`.pf-shape`) stay sharp all the way.
+    picture inside its hexagon, `.pf-face`); its straight edge and the half hexagon over it (`.pf-shape`) stay sharp all the way.
     That one shape throws one shadow on the cover, the same along the line and round the picture, in both themes
     (`--shade-near`, `--shade-far`).
   - 3.305.0 (the owner, 24 Dec 2026) On every sheet that rises from the bottom the heading is the loudest: its options (`.sh-b`) and its plain
@@ -949,13 +962,13 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     and My goal stand low, over the bar, in the thumb's reach. The free room is between the two, 24 px at the least; with no room the sheet scrolls.
   - 3.305.0 (the owner) The sheet goes on far below its rows: however hard it is pulled up, the cover never shows under it.
   - 3.302.0 (the owner) The DP name: a short name (at most 14 letters) on the picture's foot, which goes to pure black over its lowest
-    part with no edge to see. White, handwritten (`'IOPET Hand'`, Kaushan Script, used here only), along the round (since 3.303.0 the look it starts with);
+    part with no edge to see. White, handwritten (`'IOPET Hand'`, Kaushan Script, used here only), in a curve, as a smile (since 3.303.0 the look it starts with);
     a Hindi name straight, in the app's own Hindi face (a curve breaks its head line). A long one is written smaller, never cut.
     Set in Edit profile; empty, it is the first word of the name; a guest with no name has none. Private, kept with the name.
   - 3.303.0 (the owner, 23 Dec 2026) THE DP EDITOR (`dp-edit`). A new picture or the pencil opens it at its first step, the DP name's row at its
     second: Move and zoom, DP name (Curved or Straight), Font, Text, DP shadow, then "Use it". Nothing is kept before that; Back goes one step
     back, from the first step out. An empty name shows "Use it without a name": the picture then has no name and no dark foot.
-    - One DP, in one place and one size on every step (240 px, 132 at the least, from the step that needs the most room): only what is under it
+    - One DP, in one place and one size on every step (234 px high, 130 at the least, from the step that needs the most room): only what is under it
       changes, fading and sliding 28 px (fading only with motion reduced). It travels from the profile's picture to its place and back
       (`--t-away`). A keyboard does not move it. Move and zoom is as before (row 35, the dimmed square, the grid, the pinch, "Choose another photo").
     - 3.304.0 (the owner, 24 Dec 2026) On every step alike a finger moved left or right goes to the next or the last step: the DP stands still, the
@@ -969,15 +982,16 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
       are there already does nothing; on Text a tap on the name brings Size, Bold and Curved or Straight (on every step a drag or a hold does). Back then
       returns to where the student was. A swipe, a drag or two fingers are no tap; with Size and Bold open a tap only shuts them. Opened from the
       DP name's row, Move and zoom is there too, with the photo where it was cut; not moved, the photo kept is the same.
-    - Font: small DPs on the top of a ring of 250 px, 22° apart, turned by the thumb; it runs on and stops with one in the middle.
-    - Text: the name is dragged by touch, never onto the face (below 106 of 162) or outside the round; let go, Size and Bold come under the DP
+    - Font: small DPs on the top of a ring of 250 px, 24° apart, turned by the thumb; it runs on and stops with one in the middle.
+    - Text: the name is dragged by touch, never onto the face (below 114 of the DP's 180 units) or outside the hexagon; let go, Size and Bold come under the DP
       and the rest blurs. Two sliders: Text (its strength) and Text shadow.
+    - 3.319.0 A name whose size was not chosen is as large as its hand allows; a long one is only as large as still stands in the dark foot, not pushed up onto the face.
     - DP shadow: Black, White (dark letters), Charcoal and Space grey, each shown on a small DP; Height, Edge blur, Darkness.
     - The name's fonts, only here: Kaushan Script, Dancing Script, Pacifico, Satisfy, Courgette, Caveat, Grand Hotel, Outfit and the app's own;
       in Hindi Tiro, Kalam, Baloo 2 and Yatra One. `dpf-*.woff2` (436 KB in all) are fetched only when one is shown, then kept for no internet.
     - The look (`u.dps`) is private, kept and backed up with the name.
   - 3.302.0 (the owner) A cover is moved and zoomed as the profile picture is (the same page): the window is the phone's shape, the
-    clear band is what shows over the sheet at rest, the ring is where the picture stands. "Move and zoom" opens it again.
+    clear band is what shows over the sheet at rest, the thin hexagon is where the picture stands. "Move and zoom" opens it again.
   - One place, two marks (top right, on `--surface` so they read on any photo): the gear (Settings), and on the open cover "Edit
     profile" with a small gear, written out so the two are never mistaken. They fade and blur into each other. Each page opens out of
     its mark and closes into it (3.306.0, 3.306.1, §7).
@@ -992,10 +1006,10 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   bio are private (their owner only: this phone and the owner's own backup document) until a public profile has
   parental consent, moderation and its own rules.
 - Edit profile and the IOPET ID (3.295.0, the owner, 21 Dec 2026): under the bio "Edit profile" (`.prof-edit`, a text since 3.299.0) opens Edit profile: the picture with "Change picture", then Name, IOPET ID (`li('at')`) and Bio as menu
-  rows. A chosen picture is not kept at once: it opens "Move and zoom" (`.crop-box`), a square window with a round mask
-  (`--scrim` outside the circle); one finger moves it, two pinch around their middle, the zoom slider (track
-  `--mark-off`, knob `--knob` as a toggle's) and the wheel zoom up to 5×; it always fills the circle (held, never
-  sprung back). A 3×3 grid (`--knob` at .7) shows while it moves. "Use this picture" cuts the circle's square to the
+  rows. A chosen picture is not kept at once: it opens "Move and zoom" (`.crop-box`), a square window with the DP clear in it
+  (`--scrim` outside; a circle until 3.319.0, now the hexagon); one finger moves it, two pinch around their middle, the zoom slider (track
+  `--mark-off`, knob `--knob` as a toggle's) and the wheel zoom up to 5×; it always fills the square (held, never
+  sprung back). A 3×3 grid (`--knob` at .7) shows while it moves. "Use this picture" cuts the square to the
   256 px JPEG. 3.295.1 (the owner): no hint line; "Use this picture" is a question's Continue in place and look (`.sm-dock`,
   `btn-neutral`: dark on the light page, light grey on the dark one, the same words, lip and shadow); the back arrow cancels.
   The picture and its slider stand two thirds of the way down from the title to it, near the thumb, 16 px apart as before.
@@ -1020,7 +1034,7 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   are columns (`.page.low`) with free room (`.lo-sp`) around their content (`.lo-in`): Edit profile title / 1 / picture / 1 /
   box and note / 1, the others title / 2 / content / 1. A page taller than the screen is as before (the room is 0).
   Edit profile's note: 24 px under the box, in `--fld-note`. Edit picture (`.pe-ed`): a 36 px round on the picture's lower
-  right, in Continue's colours (`--neutral`, `--on-neutral`) with a ring of the page, 48 px to touch; it opens the crop page on
+  right (since 3.319.0 its middle on the hexagon's slanted side), in Continue's colours (`--neutral`, `--on-neutral`) with a ring of the page, 48 px to touch; it opens the crop page on
   the picture the profile picture was cut from, where it was cut. That picture is kept on this phone only (IndexedDB
   `iopet.photo`, under the profile's id, never sent), and goes with Remove photo and with the profile.
 - 3.295.8 (the owner, 22 Dec 2026):
@@ -1233,7 +1247,7 @@ were too big). In a row it stands in the middle of a 40 px place, so the words b
 password, a wrench Admin, a padlock cloud security, a page the Terms, an ID card the bio, one turning arrow Reset. Drawn in
 `tools/icon-kit/settings`. Every other line icon stays `li()`.
 **Settings' own mark** (3.305.0, the owner's drawing, his pick 1 of 3, 23 Dec 2026) is no cog: a true hexagon, solid `--ink`, flat side up,
-with a hexagon hole half its size (radius 25 and 12.5 in the 64 box; the hole was 9.4 until 3.305.2, the owner), no line and no shadow; the ground shows through the hole. The same in `.pf-me`.
+with a hexagon hole half its size (radius 25 and 12.5 in the 64 box; the hole was 9.4 until 3.305.2, the owner), no line and no shadow; the ground shows through the hole. The same in `.pf-me`. Since 3.319.0 it is the shape of the DP too (the You tab, §12.2).
 The round patch behind it on the cover is 36 px (3.305.4, the owner: a little smaller; it was 44), the place to tap still 44.
 Under a finger it grows to 1.15 with its patch, and its page opens out of it and closes into it (3.306.0, the owner, §7).
 A row's name keeps its longest word whole and its value gives way, so they never lie over each other, from 320 px (3.304.1).
@@ -1922,3 +1936,4 @@ One page, one job; nothing on it that does not serve that job, and what the app 
 - 3.316.0 (the owner's own drawing, 25 Dec 2026) The Home tab's icon is a true pentagon with a door cut out, solid and sharp as Settings' hexagon and Topics' cards (§12.13, "Sharp edges"). It was an outline house with round corners.
 - 3.317.0 (the owner, 25 Dec 2026: "the typing was faster, how did it become slow? the sound was not this harsh; every question's keyboard 100 % the same; then lock it again"). The keypad's code had not changed since 3.278.0; the faults were in it. **Slow:** a key was held down by the phone's `:active`, 150 ms after the finger had gone; now it is home 33 ms after the lift (199 before), and a letter and the second try are typed in place as a first figure is. **Harsh:** the key's sound went over full scale and was cut at every press, with open noise up to 20 kHz; the same three layers are now soft, with 16 dB less from 2 to 5 kHz and 30 dB less above. **Uneven:** a question with . had narrower keys and one with a short word a lower pad; every question now has one pad. Rows 12 and 32 changed at the owner's request and locked again; both are from now on measured, under a finger and by ear in numbers, not only read in the code.
 - 3.318.0 (the owner, 25 Dec 2026: "ours reacts with a jerk, everything wobbles at once; only what the animation is for may react"; his pick of three ways, "as Brilliant's"): how the app answers a finger and changes a page, in every course (§0 row 22, §7). A panel's face goes down over a lip that lies still, on a spring, with no light, ring or colour; a subject's page runs to its place and its tile slides under a line that stands still; a page comes in one piece over the one that goes, on a softer spring; a tab changes its colours only; and whatever jumped under a finger (rows, round buttons, words, review cards, whose neighbours were pushed 2 px) now glides. The stripes over the locks are moved, not painted: at rest Topics took about a third of a slow phone's time and takes almost none.
+- 3.319.0 (the owner, 30 Dec 2026: "the DP must be hexagonal too, so that it stays consistent") The DP is Settings' hexagon in every place and every course (§12.2, the You tab): on You, on Edit profile, in the DP editor and its small samples, and as the thin line on the cover's page. The same true hexagon, flat side up, sharp corners, 4 px of the page round it on You; the lines round the font and the colour chosen are hexagons as well. What the DP does has not changed: §0 rows 35 and 42 to 45 hold. The name's room is the hexagon's foot now, and a long name with no size chosen is only as large as still stands in the dark foot (it would have been pushed up onto the face).
