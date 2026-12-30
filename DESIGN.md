@@ -206,7 +206,7 @@ Every part that can be touched has these, in both looks, from tokens only:
 | Chosen / on | | | | ink line + ring, key filled | `--primary` fill, dark tick |
 | Not ready, but answers | an outline (`--outline`), words `--ink3`: a tap shows what is missing (the forms) | | | | |
 | Cannot be pressed | Check before a choice: a flat grey block (`--surface-3`) with words that can be read (`--ink-off`, 4.6–4.9 : 1) | dimmed to 50 % | | dimmed after the answer | |
-| Waiting | the page's "please wait" card over everything, softly, from 180 ms after the tap on (3.319.0: a step that ends sooner never shows it; no other tap is taken meanwhile); the button does not spin | | | | |
+| Waiting | the page's "please wait" card over everything, softly, from 180 ms after the tap on (3.320.0: a step that ends sooner never shows it; no other tap is taken meanwhile); the button does not spin | | | | |
 | Right | green button after a right answer | | `--good` line, `--ok-tint` | filled green, ✓ | |
 | Wrong | neutral button after a wrong answer | | `--field-bad` line, `--bad-tint`, one 4 px nudge | red line, ✕, never moved | `--field-bad` line when it is asked for |
 
@@ -343,12 +343,12 @@ Dark and light are the same design. Neither is made from the other by turning co
 | `--fs-sm` | 14 | `--ls-sm` +.02em | secondary text, text that is read (FAQ answers, Privacy, Terms: line 1.6), small links |
 | `--fs-md` | 15 | `--ls-md` +.015em | body text, menu rows, an FAQ question |
 | `--fs-lg` | 17 | `--ls-lg` +.01em | buttons, options (four short ones too, 3.53.0), card and list titles, nav labels, a game's keys (3.53.0) |
-| `--fs-xl` | 20 | `--ls-xl` 0 | every page's and sheet's heading (3.319.0, in Roboto Slab), question text, section titles, Hindi chapter names, result titles, a typed answer and a letter tile (3.53.0) |
-| `--fs-2xl` | 24 | `--ls-2xl` −.015em | big stat values (screen titles until 3.319.0) |
+| `--fs-xl` | 20 | `--ls-xl` 0 | every page's and sheet's heading (3.320.0, in Roboto Slab), question text, section titles, Hindi chapter names, result titles, a typed answer and a letter tile (3.53.0) |
+| `--fs-2xl` | 24 | `--ls-2xl` −.015em | big stat values (screen titles until 3.320.0) |
 | `--fs-3xl` | 28 | `--ls-3xl` −.018em | the Welcome's title with the logo |
 | `--fs-doc` | 36 | 0 (Roboto Slab) | a document's large line only (3.47.0, the owner) |
 
-- **One heading (3.319.0, the owner, 25 Dec 2026: "all headings in the text of End the session?, everywhere at once").** The name of
+- **One heading (3.320.0, the owner, 25 Dec 2026: "all headings in the text of End the session?, everywhere at once").** The name of
   every page and of every sheet is **Roboto Slab 500, 20 px** (`--font-head`, `--fs-xl`, line 1.25, no letter spacing): beside a Back
   (`.sub-title`), on a page without one (`.h1` Progress, `.hi-t`, `.au-title`, `.auth-title`, `.sum-title`) and on a sheet (`.m-title`).
   They were IOPET Sans 700 at 20, 24 and 28 px. Beside a Back the capitals' middle stands on the arrow's line, 24 px down
@@ -373,7 +373,7 @@ Dark and light are the same design. Neither is made from the other by turning co
   yours.") is the door into the text: centred, just above the first part, 84 px from it, 112 px below the date. The large
   line and the part headings are in **Roboto Slab 500** (`rs-500.woff2`, Fontsource 5.3.0, Apache-2.0,
   `LICENSE-Roboto-Slab.txt`), the voice of a document, as Brilliant's About page sets its headings in a serif; only there
-  until 3.319.0, when every page's and sheet's name came to it too ("One heading", above). The words of every other screen stay in IOPET Sans.
+  until 3.320.0, when every page's and sheet's name came to it too ("One heading", above). The words of every other screen stay in IOPET Sans.
 - **3.148.0 / 3.149.0 (the owner):** in every document the part headings are **Times New Roman Bold** (Tinos, its metric twin,
   `tinos-700.woff2`, where the phone has no Times) and all the words of the text are **Roboto Slab 400** (`rs-400.woff2`),
   lighter so a long read is easy; a heading's first paragraph stands 28 px below it. The large line keeps Roboto Slab 500.
@@ -640,7 +640,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
 | the cover's Back flies (`.pf-bk.fly`; 44 % of `--t-rp-tap`) | 220 ms | `--ease-q-out` | 3.312.0 (the owner: "it flies on like an arrow"): tapped, the arrow slides 40 px on, out of its patch, and the patch fades behind it from 100 ms on. The sheet sets out at the same tap: nothing waits for the arrow. None with motion reduced |
 | words into a mark (`ME_IN`, `ME_GO`) | 220 ms, the page starts at 150: 450 ms in all | the same pace | "Edit profile" slides into its rolling hexagon and is gone (3.306.1, below) |
 | look change | 200 ms | `linear` | light ↔ dark on a screen that is showing: the whole page dissolves (see §2b) |
-| celebrate | 600–1000 ms, once | | reward moments, count-up numbers; they never block the next tap; it goes in 240 ms, its confetti still falling (3.319.0) |
+| celebrate | 600–1000 ms, once | | reward moments, count-up numbers; they never block the next tap; it goes in 240 ms, its confetti still falling (3.320.0) |
 
 - 3.16.0 springs: the curves are the real spring, drawn once at start as CSS `linear()` (20 points) by `applyEase()`, so
   the compositor plays them and no script runs per frame; an old browser keeps the cubic fallbacks in `:root`. The
@@ -704,7 +704,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
   - Opacity only, on the compositor. The page left keeps its scroll and its size, takes no taps, and is gone at
     the end (Topics and Progress stay ready as they were left, 3.315.0). It needs no View Transitions, so old phones get the same.
   - The bottom bar stays as it is between two tabs; it goes and comes with the page, in the page's own times, its tab marked all the way. The soft edge at the
-    top of a page (`.phone::after`; Topics and You have none) goes and comes the same way (3.319.0, it was one picture). The app opened again without its opening shows the bar together with the page. With a page out of its mark it has no fade
+    top of a page (`.phone::after`; Topics and You have none) goes and comes the same way (3.320.0, it was one picture). The app opened again without its opening shows the bar together with the page. With a page out of its mark it has no fade
     of its own: it lies under the veil as it is, its tab marked, and goes and comes with the You tab (3.306.2). The mark at the top left
     carries over as before (§12.18). One question to the next keeps its own way (3.160.0).
   - Each tab keeps its place (per profile): coming back to Topics opens it where it was left; a second tap on the tab goes
@@ -712,7 +712,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
   - With "Reduce animations" or the phone's reduce-motion the page just changes.
 - Anything that answers a touch is done in 300 ms or less.
 - Only `transform` and `opacity` animate, except colour transitions on one element.
-- **Nothing changes in one picture** (3.319.0, the owner, 25 Dec 2026, on two recordings of a sheet that shut with a flash: "there can be many such glitches
+- **Nothing changes in one picture** (3.320.0, the owner, 25 Dec 2026, on two recordings of a sheet that shut with a flash: "there can be many such glitches
   in the app; find them all, make each one smooth, smoother than iOS; not a grain of a mistake"). The app was filmed page by page, 60 pictures a second, in
   both looks and both courses, at 320, 360 and 412 px, with motion on and reduced, and each picture in which something stepped was looked at. What came of it is the rule for all that is built later:
   - **What changes goes on from what is seen.** Its colour, line, shadow and strength go over in `--t-state`; what moves glides from where it stands, as big as it stands
@@ -944,7 +944,7 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
 | C, in its card | the action belongs to one card | inside that card, at its foot | Home (Start), Progress (Practice), Account (Create account & back up), Share |
 | D, dangerous | it deletes or resets | the last section ("Danger zone"), a red row, then a dialog in which the safe choice is the orange one | Delete account, Delete guest data, Reset progress |
 
-- The Quit and Report sheets of a question (3.291.4, the owner, 21 Dec 2026): one heading in Roboto Slab (`IOPET Slab` 500, never on Hindi; until 3.319.0
+- The Quit and Report sheets of a question (3.291.4, the owner, 21 Dec 2026): one heading in Roboto Slab (`IOPET Slab` 500, never on Hindi; until 3.320.0
   at 24 px on these two alone, since then the 20 px heading of every page and sheet, §3 "One heading"): "End the session?" and "Report this
   question", with no line of text under it. Under it the choices stacked, each exactly a question's Continue (48 px, 16 px
   type, 16 px from the screen's sides), 12 px apart: Quit, then Keep going in Continue's own grey (`.qr-go.plain`); the
@@ -953,8 +953,21 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
 - The You tab is two pages on one screen (3.299.0, the owner, 22 Dec 2026). **Behind**, the cover photo, the way to the
   profile's own settings; **in front**, the sheet (`.pf-paper`, `--bg`): the picture, the name, the IOPET ID and the bio (if there
   are any), "Edit profile" as a text (`.link`), Achievements, Course, My goal.
-  - The cover is 152 px high at rest; its lower line runs through the middle of the picture, a 170 px round (`--dp`, `.pf-dp`; 136 px until 3.302.0, 4 px of it a
-    ring of the page). No level ring. At rest the cover is a little dim (80 %) and soft (2 px), so the sheet leads.
+  - The cover is 152 px high at rest; its lower line runs through the middle of the picture, a hexagon 180 px wide and 156 high (`--dp`, `--dh`, `.pf-dp`; 3.319.0,
+    the next lines) with 4 px of the page round it. No level ring. At rest the cover is a little dim (80 %) and soft (2 px), so the sheet leads.
+  - **The DP is Settings' hexagon** (3.319.0, the owner, 30 Dec 2026: "the DP must be hexagonal too, so that it stays consistent"). The picture of a student, and the
+    letter while there is none, has one shape in every place and every course, that of Settings' own mark (§12.13): a true hexagon, flat side up, sharp corners, no
+    line. It was a round. One token cuts it, `--hex`: a square box as wide as the hexagon, the hexagon 13/15 of it high; so 13 px of height go with 15 of width, and
+    its level sides lie on whole pixels wherever it stands still.
+    - Its sizes, wide × high: You 180 × 156; Edit profile 106 × 92 (as high as the round was); the editor at most 270 × 234, 150 × 130 at the least; the font
+      wheel 84 × 73; a shadow colour 69 × 60 (58 × 50 under 350 px). The round on You was 170: a hexagon that high would be 196 wide, one that wide 147 high; 180 has
+      the round's weight.
+    - A line round a DP is a hexagon too, as far from it on every side: 2 px round the font in the middle of the wheel and the colour chosen, 1 px where the DP
+      will stand on the cover's page, 2 px inside it for a keyboard's focus.
+    - Only the hexagon is tapped: beside it, at its cut corners, a tap opens the cover.
+    - The photo is kept as it was, a square of 256 px. The hexagon stands inside the round it was cut for, so an older photo shows 7 % less at its top and its foot;
+      "Move and zoom" sets it again. The marks on it (the pencil, the patches on the cover) stay round, as the patch behind Settings' hexagon is.
+    - A browser that cannot cut a shape (before 2017) shows the whole square.
   - A tap on the cover opens it 42 % of the way: it becomes clear and bright, the sheet blurs more toward its foot (three masked
     layers, up to 12 px). While it rests so, that blur lies ready drawn (3.313.0, `still()`): the live layers were computed anew in every
     picture the phone showed, which held Edit profile's motion up. A finger on the sheet brings them back, and it looks the same. A second tap opens all of it: since 3.302.0 (the owner) nothing of the sheet is left on it, not even the
@@ -969,7 +982,7 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     shuts by a spring with no bounce, from the thumb's own speed. A tap on the sheet, a pull up or the phone's Back shuts it.
     A tall sheet scrolls first; scrolled back it stops at its top. With motion reduced it goes to its place at once.
   - 3.302.0 (the owner, 22 Dec 2026) The sheet is solid: never see-through, never dimmed. Only what lies on it blurs (`.pf-in`, and the
-    picture inside its round, `.pf-face`); its straight edge and the half round over it (`.pf-shape`) stay sharp all the way.
+    picture inside its hexagon, `.pf-face`); its straight edge and the half hexagon over it (`.pf-shape`) stay sharp all the way.
     That one shape throws one shadow on the cover, the same along the line and round the picture, in both themes
     (`--shade-near`, `--shade-far`).
   - 3.305.0 (the owner, 24 Dec 2026) On every sheet that rises from the bottom the heading is the loudest: its options (`.sh-b`) and its plain
@@ -978,13 +991,13 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     and My goal stand low, over the bar, in the thumb's reach. The free room is between the two, 24 px at the least; with no room the sheet scrolls.
   - 3.305.0 (the owner) The sheet goes on far below its rows: however hard it is pulled up, the cover never shows under it.
   - 3.302.0 (the owner) The DP name: a short name (at most 14 letters) on the picture's foot, which goes to pure black over its lowest
-    part with no edge to see. White, handwritten (`'IOPET Hand'`, Kaushan Script, used here only), along the round (since 3.303.0 the look it starts with);
+    part with no edge to see. White, handwritten (`'IOPET Hand'`, Kaushan Script, used here only), in a curve, as a smile (since 3.303.0 the look it starts with);
     a Hindi name straight, in the app's own Hindi face (a curve breaks its head line). A long one is written smaller, never cut.
     Set in Edit profile; empty, it is the first word of the name; a guest with no name has none. Private, kept with the name.
   - 3.303.0 (the owner, 23 Dec 2026) THE DP EDITOR (`dp-edit`). A new picture or the pencil opens it at its first step, the DP name's row at its
     second: Move and zoom, DP name (Curved or Straight), Font, Text, DP shadow, then "Use it". Nothing is kept before that; Back goes one step
     back, from the first step out. An empty name shows "Use it without a name": the picture then has no name and no dark foot.
-    - One DP, in one place and one size on every step (240 px, 132 at the least, from the step that needs the most room): only what is under it
+    - One DP, in one place and one size on every step (234 px high, 130 at the least, from the step that needs the most room): only what is under it
       changes, fading and sliding 28 px (fading only with motion reduced). It travels from the profile's picture to its place and back
       (`--t-away`). A keyboard does not move it. Move and zoom is as before (row 35, the dimmed square, the grid, the pinch, "Choose another photo").
     - 3.304.0 (the owner, 24 Dec 2026) On every step alike a finger moved left or right goes to the next or the last step: the DP stands still, the
@@ -998,18 +1011,19 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
       are there already does nothing; on Text a tap on the name brings Size, Bold and Curved or Straight (on every step a drag or a hold does). Back then
       returns to where the student was. A swipe, a drag or two fingers are no tap; with Size and Bold open a tap only shuts them. Opened from the
       DP name's row, Move and zoom is there too, with the photo where it was cut; not moved, the photo kept is the same.
-    - Font: small DPs on the top of a ring of 250 px, 22° apart, turned by the thumb; it runs on and stops with one in the middle.
-    - Text: the name is dragged by touch, never onto the face (below 106 of 162) or outside the round; let go, Size and Bold come under the DP
+    - Font: small DPs on the top of a ring of 250 px, 24° apart, turned by the thumb; it runs on and stops with one in the middle.
+    - Text: the name is dragged by touch, never onto the face (below 114 of the DP's 180 units) or outside the hexagon; let go, Size and Bold come under the DP
       and the rest blurs. Two sliders: Text (its strength) and Text shadow.
+    - 3.319.0 A name whose size was not chosen is as large as its hand allows; a long one is only as large as still stands in the dark foot, not pushed up onto the face.
     - DP shadow: Black, White (dark letters), Charcoal and Space grey, each shown on a small DP; Height, Edge blur, Darkness.
     - The name's fonts, only here: Kaushan Script, Dancing Script, Pacifico, Satisfy, Courgette, Caveat, Grand Hotel, Outfit and the app's own;
       in Hindi Tiro, Kalam, Baloo 2 and Yatra One. `dpf-*.woff2` (436 KB in all) are fetched only when one is shown, then kept for no internet.
     - The look (`u.dps`) is private, kept and backed up with the name.
-    - 3.319.0 (the owner: every small glitch) From step to step the heading and the button's words go over, the old ones out over the new ones (`.wd`); as the
+    - 3.320.0 (the owner: every small glitch) From step to step the heading and the button's words go over, the old ones out over the new ones (`.wd`); as the
       editor opens, its first words are simply there. Curved to Straight and back, and the shadow's colour, go over in `--t-state`. The pencil on Edit profile's picture stays over it:
       it goes out as the picture sets out and comes in as it lands (`dpFly()`; it went behind it, and stood there again, in one picture).
   - 3.302.0 (the owner) A cover is moved and zoomed as the profile picture is (the same page): the window is the phone's shape, the
-    clear band is what shows over the sheet at rest, the ring is where the picture stands. "Move and zoom" opens it again.
+    clear band is what shows over the sheet at rest, the thin hexagon is where the picture stands. "Move and zoom" opens it again.
   - One place, two marks (top right, on `--surface` so they read on any photo): the gear (Settings), and on the open cover "Edit
     profile" with a small gear, written out so the two are never mistaken. They fade and blur into each other. Each page opens out of
     its mark and closes into it (3.306.0, 3.306.1, §7).
@@ -1024,10 +1038,10 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   bio are private (their owner only: this phone and the owner's own backup document) until a public profile has
   parental consent, moderation and its own rules.
 - Edit profile and the IOPET ID (3.295.0, the owner, 21 Dec 2026): under the bio "Edit profile" (`.prof-edit`, a text since 3.299.0) opens Edit profile: the picture with "Change picture", then Name, IOPET ID (`li('at')`) and Bio as menu
-  rows. A chosen picture is not kept at once: it opens "Move and zoom" (`.crop-box`), a square window with a round mask
-  (`--scrim` outside the circle); one finger moves it, two pinch around their middle, the zoom slider (track
-  `--mark-off`, knob `--knob` as a toggle's) and the wheel zoom up to 5×; it always fills the circle (held, never
-  sprung back). A 3×3 grid (`--knob` at .7) shows while it moves. "Use this picture" cuts the circle's square to the
+  rows. A chosen picture is not kept at once: it opens "Move and zoom" (`.crop-box`), a square window with the DP clear in it
+  (`--scrim` outside; a circle until 3.319.0, now the hexagon); one finger moves it, two pinch around their middle, the zoom slider (track
+  `--mark-off`, knob `--knob` as a toggle's) and the wheel zoom up to 5×; it always fills the square (held, never
+  sprung back). A 3×3 grid (`--knob` at .7) shows while it moves. "Use this picture" cuts the square to the
   256 px JPEG. 3.295.1 (the owner): no hint line; "Use this picture" is a question's Continue in place and look (`.sm-dock`,
   `btn-neutral`: dark on the light page, light grey on the dark one, the same words, lip and shadow); the back arrow cancels.
   The picture and its slider stand two thirds of the way down from the title to it, near the thumb, 16 px apart as before.
@@ -1052,7 +1066,7 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   are columns (`.page.low`) with free room (`.lo-sp`) around their content (`.lo-in`): Edit profile title / 1 / picture / 1 /
   box and note / 1, the others title / 2 / content / 1. A page taller than the screen is as before (the room is 0).
   Edit profile's note: 24 px under the box, in `--fld-note`. Edit picture (`.pe-ed`): a 36 px round on the picture's lower
-  right, in Continue's colours (`--neutral`, `--on-neutral`) with a ring of the page, 48 px to touch; it opens the crop page on
+  right (since 3.319.0 its middle on the hexagon's slanted side), in Continue's colours (`--neutral`, `--on-neutral`) with a ring of the page, 48 px to touch; it opens the crop page on
   the picture the profile picture was cut from, where it was cut. That picture is kept on this phone only (IndexedDB
   `iopet.photo`, under the profile's id, never sent), and goes with Remove photo and with the profile.
 - 3.295.8 (the owner, 22 Dec 2026):
@@ -1080,14 +1094,14 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   down by its grab strip, the veil thins as far as the sheet goes (half way down, half the veil); closed (let go, Cancel,
   Keep going, the strip, the page behind, a reason sent), the sheet goes down in 240 ms and the veil fades with it, then
   it is gone. With Reduce animations or the phone's reduce-motion it closes at once (3.291.5).
-  3.319.0 (the owner, 25 Dec 2026: "it glitches when I come back to the page"): a sheet goes down so on every way out: the
+  3.320.0 (the owner, 25 Dec 2026: "it glitches when I come back to the page"): a sheet goes down so on every way out: the
   phone's Back, a save, and on the way to another page too. The veil thins on the sheet's own curve; a sheet closed while it
   still rises goes down from where it stands; the keyboard goes with it. The row that opened it is let go as the sheet
   sets out, so its grey is gone when the page is clear.
-- What is wrong is said softly (3.319.0): the words of an error line go over from the old to the new, the same words twice change nothing (`over()`, `modalErr()`,
+- What is wrong is said softly (3.320.0): the words of an error line go over from the old to the new, the same words twice change nothing (`over()`, `modalErr()`,
   `auShowMsg()`). A sheet that has to grow for its line (Delete account and Reset progress, which ask for the password) lifts what stands over it in `--t-state`; the line
   comes into the room that makes, and the buttons do not move (all of it jumped). On a code's page (Redeem a code, a pack) the card grows downward the same way (`codeErr()`).
-- A row of choices (Questions per session, Theme): the chosen one changes where it stands, its colour in `--t-state` (`segPick()`, 3.319.0; the page was drawn anew and it jumped).
+- A row of choices (Questions per session, Theme): the chosen one changes where it stands, its colour in `--t-state` (`segPick()`, 3.320.0; the page was drawn anew and it jumped).
 - Pairs: the way back on the left, the way forward on the right (Skip | Check; Cancel | Delete),
   as the phone's own dialogs do. Orange marks the choice the app recommends: forward in a flow, back in a warning. In a
   dock the minor action takes about a third; in a dialog both halves are equal (two real choices).
@@ -1273,7 +1287,7 @@ were too big). In a row it stands in the middle of a 40 px place, so the words b
 password, a wrench Admin, a padlock cloud security, a page the Terms, an ID card the bio, one turning arrow Reset. Drawn in
 `tools/icon-kit/settings`. Every other line icon stays `li()`.
 **Settings' own mark** (3.305.0, the owner's drawing, his pick 1 of 3, 23 Dec 2026) is no cog: a true hexagon, solid `--ink`, flat side up,
-with a hexagon hole half its size (radius 25 and 12.5 in the 64 box; the hole was 9.4 until 3.305.2, the owner), no line and no shadow; the ground shows through the hole. The same in `.pf-me`.
+with a hexagon hole half its size (radius 25 and 12.5 in the 64 box; the hole was 9.4 until 3.305.2, the owner), no line and no shadow; the ground shows through the hole. The same in `.pf-me`. Since 3.319.0 it is the shape of the DP too (the You tab, §12.2).
 The round patch behind it on the cover is 36 px (3.305.4, the owner: a little smaller; it was 44), the place to tap still 44.
 Under a finger it grows to 1.15 with its patch, and its page opens out of it and closes into it (3.306.0, the owner, §7).
 A row's name keeps its longest word whole and its value gives way, so they never lie over each other, from 320 px (3.304.1).
@@ -1425,7 +1439,7 @@ the review. Counting the second try would let two guesses out of four pass a Mar
 skip), so the answers never move when it comes; the page never scrolls under it. Opening "Why?" grows it, on the
 student's own tap.
 
-**No step in one picture** (3.319.0, the owner: "every small glitch"). A choice changes the options that stand there (`optsPick()`; the page is not drawn anew): the line and the words of
+**No step in one picture** (3.320.0, the owner: "every small glitch"). A choice changes the options that stand there (`optsPick()`; the page is not drawn anew): the line and the words of
 the chosen one go over in `--t-state`, the others step back to their 65 % in the same tap and stay there when the choice changes, and Check alone gets ready and rises.
 After Check every option sets out from what it showed: the others from their 65 %, the one chosen from its charcoal, the one already found wrong at its 40 % all the time.
 Under the coming sheet Skip and Check turn grey out of what they showed, the ring in Check into its word. At Try again the page under the sheet turns
@@ -1467,7 +1481,7 @@ rises once the game is complete (a first move for an order; every place filled; 
 shakes; a wrong one turns red with its ✕; §12.15 timeline). Nothing on the page moves when the sheet comes or on Try again (measured at 320, 360 ×
 640, 360 × 790, 412: 0 px). A game that does not fit a short screen starts scrolled by no more than the bar above it,
 so the question stays in sight and every key is above the buttons; below 720 px tall the game sits a little closer.
-3.319.0 (the owner: "every small glitch"): the game is drawn anew at each answer, so its pieces are looked at first (`gLooks()`) and each goes on from there to its new look
+3.320.0 (the owner: "every small glitch"): the game is drawn anew at each answer, so its pieces are looked at first (`gLooks()`) and each goes on from there to its new look
 (`gGoOn()`): its line, its strike and its fading in `--t-state`; a mark or a number that is gone fades out where it stood; a place green already stays green. A letter that
 goes home to its key at Try again, or out of its key to its place as the answer is shown, is never squeezed or drawn wide (`gHold()`): its tile changes its shape round it, and the key's face and lip
 come round a letter coming home. A letter touched on the Try again sheet is typed before the page is drawn, as a figure is, and stands in its place at once (§0 row 12). The keys come back as the sheet goes.
@@ -1563,7 +1577,7 @@ X and ← is smooth.
   - ← → X is the same, backwards.
 - **Nothing else moves**: no circle, no glide, no colour change (the two states share place and colour). If the
   page left was scrolled so the mark was not in its place, the mark slides back to it (the only case). Where the two do have another colour (the black arrow on
-  the sign-in picture), it goes over with the page (3.319.0; it was the new one at once, unseen on the old page).
+  the sign-in picture), it goes over with the page (3.320.0; it was the new one at once, unseen on the old page).
 - **Not used**: a turn of the whole, a crossfade from one icon to the other, a swap.
 
 **How it is drawn (smoothness).**
@@ -1758,7 +1772,7 @@ question open at a tap, and Submit.
   answered") and one big Submit (`.qr-go.plain`, as Continue). Nothing else beside it, and no box asking again: Submit
   opens the result at once. The grey dots show what is left; a tap opens the question, and its Next comes back to the
   sheet. "Seen to the end" is kept with the saved paper.
-  3.319.0 (the owner: "every small glitch"): the sheet comes over the buttons, which step back under it as a set's do; the question glides the little it stands higher, with
+  3.320.0 (the owner: "every small glitch"): the sheet comes over the buttons, which step back under it as a set's do; the question glides the little it stands higher, with
   the sheet; a dot or a swipe takes the sheet down over the question it opens (`paperEnd()`, `paperShut()`, which goes by `sheetOn()` as a set's sheet does). All three were one picture.
 
 ### 12.22 The dots follow the finger (3.52.0, the owner)
@@ -1889,7 +1903,7 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
 - **Checked:** `check.js` plays every level through the quiz in the browser, turning and dragging the pieces (one drag by touch),
   three misses with Try again, one answer shown after two misses, and that no level shows words.
 
-- **No step in one picture (3.319.0, the owner, 25 Dec 2026: "every small glitch, find it and take it out").** All that rows 28 to 30 of §0 lock is as it was; these were steps between them:
+- **No step in one picture (3.320.0, the owner, 25 Dec 2026: "every small glitch, find it and take it out").** All that rows 28 to 30 of §0 lock is as it was; these were steps between them:
   - Continue turns the page as a set's does: the level goes in 200 ms, the next one comes, and the X and the dots stand still. A level opened gets its ring, and a level solved
     by hand its green, as a set's dot does (`dots()`); the sheet comes over Skip and Check, which stay under it, grey.
   - What gives its place up goes home by gliding (300 ms, `FIT_STEP`): the option or the mark that was in the figure, from there, as big as it stood. An answer that is shown
@@ -1937,7 +1951,7 @@ One page, one job; nothing on it that does not serve that job, and what the app 
   3. What was won, only if anything (a Mark passed, new chapters, an achievement).
   4. Next: the next card; Start (or Next set) where Continue stood and in its look (`.btn-neutral`, 3.313.0, the owner: every button after a set alike), Practice this again a line button over it.
 - 3.264.2 (the owner): Review answers is a line button over Continue on the XP page; the XP rolls up with a thin click (`sfx('tick')`).
-- 3.319.0: the page's moment plays once (`S.endRan`). Come back from Review answers, it stands there finished: the title, TOTAL XP, the number in ink, Continue ready. (A bug:
+- 3.320.0: the page's moment plays once (`S.endRan`). Come back from Review answers, it stands there finished: the title, TOTAL XP, the number in ink, Continue ready. (A bug:
   it came back empty but for its buttons.) Review tapped while the moment still plays, too.
 - No other words, no instructions. The flame keeps IOPET's orange (`--primary`), XP is `--win`. Styles under `.spark-page` (by hand).
 
@@ -1988,8 +2002,9 @@ One page, one job; nothing on it that does not serve that job, and what the app 
 - 3.316.0 (the owner's own drawing, 25 Dec 2026) The Home tab's icon is a true pentagon with a door cut out, solid and sharp as Settings' hexagon and Topics' cards (§12.13, "Sharp edges"). It was an outline house with round corners.
 - 3.317.0 (the owner, 25 Dec 2026: "the typing was faster, how did it become slow? the sound was not this harsh; every question's keyboard 100 % the same; then lock it again"). The keypad's code had not changed since 3.278.0; the faults were in it. **Slow:** a key was held down by the phone's `:active`, 150 ms after the finger had gone; now it is home 33 ms after the lift (199 before), and a letter and the second try are typed in place as a first figure is. **Harsh:** the key's sound went over full scale and was cut at every press, with open noise up to 20 kHz; the same three layers are now soft, with 16 dB less from 2 to 5 kHz and 30 dB less above. **Uneven:** a question with . had narrower keys and one with a short word a lower pad; every question now has one pad. Rows 12 and 32 changed at the owner's request and locked again; both are from now on measured, under a finger and by ear in numbers, not only read in the code.
 - 3.318.0 (the owner, 25 Dec 2026: "ours reacts with a jerk, everything wobbles at once; only what the animation is for may react"; his pick of three ways, "as Brilliant's"): how the app answers a finger and changes a page, in every course (§0 row 22, §7). A panel's face goes down over a lip that lies still, on a spring, with no light, ring or colour; a subject's page runs to its place and its tile slides under a line that stands still; a page comes in one piece over the one that goes, on a softer spring; a tab changes its colours only; and whatever jumped under a finger (rows, round buttons, words, review cards, whose neighbours were pushed 2 px) now glides. The stripes over the locks are moved, not painted: at rest Topics took about a third of a slow phone's time and takes almost none.
-- 3.319.0 (the owner, 25 Dec 2026): one heading for every page and sheet, Roboto Slab 500 at 20 px, on the Back arrow's line (§3 "One heading"; the owner's pick on a demo of 18 to 24 px).
-- 3.319.0 (the owner, 25 Dec 2026, two recordings): no glitch when a sheet closes. The row's grey fades with the sheet (it went in one picture after it), and every way out goes down (Back, a save and a new page cut the sheet off; §12.2).
-- 3.319.0 (the owner, 25 Dec 2026: "there can be many such glitches; find them all"): the whole app looked through, picture by picture (§7, "Nothing changes in one picture"). Sheets, error lines, the "please wait" card, Help, rows of
+- 3.319.0 (the owner, 30 Dec 2026: "the DP must be hexagonal too, so that it stays consistent") The DP is Settings' hexagon in every place and every course (§12.2, the You tab): on You, on Edit profile, in the DP editor and its small samples, and as the thin line on the cover's page. The same true hexagon, flat side up, sharp corners, 4 px of the page round it on You; the lines round the font and the colour chosen are hexagons as well. What the DP does has not changed: §0 rows 35 and 42 to 45 hold. The name's room is the hexagon's foot now, and a long name with no size chosen is only as large as still stands in the dark foot (it would have been pushed up onto the face).
+- 3.320.0 (the owner, 25 Dec 2026): one heading for every page and sheet, Roboto Slab 500 at 20 px, on the Back arrow's line (§3 "One heading"; the owner's pick on a demo of 18 to 24 px).
+- 3.320.0 (the owner, 25 Dec 2026, two recordings): no glitch when a sheet closes. The row's grey fades with the sheet (it went in one picture after it), and every way out goes down (Back, a save and a new page cut the sheet off; §12.2).
+- 3.320.0 (the owner, 25 Dec 2026: "there can be many such glitches; find them all"): the whole app looked through, picture by picture (§7, "Nothing changes in one picture"). Sheets, error lines, the "please wait" card, Help, rows of
   choices, the bottom bar, the DP editor, a set's options and buttons, the games, a paper's Submit sheet, every Training and the celebration go on from what is seen. Three bugs found on the way: a set's last page came back empty from Review answers; a black dot
   tapped once in a series or an analogy was "Not quite" in its right place; a Learning card that came after another one was gone in one picture at Continue (its way in still held it). Nothing locked in §0 has changed. What stays at once on purpose is listed in §7. New in `check.js`: "no small glitch", in both courses, with motion on and reduced.

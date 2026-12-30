@@ -720,7 +720,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
   if ((html.match(/li\('book'/g) || []).length !== 1 || (html.match(/M5 18\.5V6a2\.5/g) || []).length !== 1) e.push("the book is Learning's only; the Course and the Topics tab are the two cards");
   if (e.length) bad('the marks of straight edges: ' + e.join('; ')); else ok("the marks of straight edges, the Course, the pencil, the flag and Home, and the replay's arrow are as worked out in marks.js"); }
 
-// 2g. NO SMALL GLITCH (3.319.0, the owner, DESIGN.md §7 "Nothing changes in one picture"): most of it is looked at in the browser below; these are the places a check cannot easily come to (a sheet that asks for the
+// 2g. NO SMALL GLITCH (3.320.0, the owner, DESIGN.md §7 "Nothing changes in one picture"): most of it is looked at in the browser below; these are the places a check cannot easily come to (a sheet that asks for the
 // password, a code's page, a full paper's Submit sheet, a celebration, the DP editor, a Training's figures). Not FINAL: to do it another way, film it first, then change the line here and in DESIGN.md
 { const e = []; for (const [what, ...lines] of [
     ["a sheet's or a page's line for what is wrong makes room softly", 'function over(el, change) {', 'function modalErr(msg) {', "{ codeErr(el, msg); return; }"],
@@ -735,7 +735,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
   ]) for (const l of lines) if (!html.includes(l)) e.push(what + ': ' + l);
   if (e.length) bad('no small glitch: gone from the app: ' + e.join('; ')); else ok('no small glitch: what makes each change go on from what is seen is in its place'); }
 
-// 2f. ONE HEADING (3.319.0, the owner, DESIGN.md §3 "One heading"): the name of every page and every sheet takes its font, size and weight from one rule, and no other rule gives a heading its own
+// 2f. ONE HEADING (3.320.0, the owner, DESIGN.md §3 "One heading"): the name of every page and every sheet takes its font, size and weight from one rule, and no other rule gives a heading its own
 { const css = ((html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '').replace(/\/\*[\s\S]*?\*\//g, ''), e = [], H = '.h1,.sub-title,.m-title,.au-title,.auth-title,.sum-title,.hi-t:not([aria-label]),.mh-title:not([lang])';
   if (!css.includes(H + '{font-family:var(--font-head);font-size:var(--fs-xl);font-weight:500;line-height:1.25;letter-spacing:0}')) e.push('the one rule is gone');
   if (!css.includes("--font-head:'IOPET Slab',var(--font-body)")) e.push("--font-head must be 'IOPET Slab'");
@@ -823,6 +823,28 @@ const MARK_SEE = () => { window.__mkSee = async (at, was) => {
     return { win: u && [u[0] - P.left, u[1] - P.top, u[2] - u[0], u[3] - u[1]], hex: [r.left + r.width / 2, r.top + r.height / 2], turn: m ? Math.atan2(m.b, m.a) * 180 / Math.PI : 0, tx: x && [x.left, x.right], edge: w && one('.mk-tw').getBoundingClientRect().left }; });
   an.forEach(a => { a.currentTime = 0; a.play(); }); const nav = one('#nav'), nc = getComputedStyle(nav), you = nav.querySelector('[data-tab=profile] .nav-lbl');
   return { first: first, bar: [nc.visibility, nc.opacity, getComputedStyle(you).fontWeight, nav.getAnimations({ subtree: true }).length].join(), T: T, moves: [...new Set(an.flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))))].filter(k => !not.includes(k)).sort().join(), way: way }; }; };
+/* 3.319.0 (the owner, 30 Dec 2026: "the DP must be hexagonal too, so that it is consistent") every DP that is seen, and every line round one, has the shape of Settings' own mark, side for side:
+   flat side up, sharp corners, its level sides on whole pixels; and no picture of a student stands anywhere without it */
+const DP_HEX = () => {
+  const o = [], cs = getComputedStyle, near = (a, b, d) => Math.abs(a - b) <= d, seen = e => { const b = e.getBoundingClientRect(); return b.width > 1 && cs(e).visibility === 'visible'; };
+  const cut = (e, p, w) => { const v = cs(e, p).clipPath, m = v && /^polygon\((?:(?:evenodd|nonzero), )?(.*)\)$/.exec(v); if (!m) return null;   // its points, from its middle, in halves of its width
+    const px = t => { let n = 0; for (const x of t.match(/-?[\d.]+(?:%|px)/g) || []) n += x.endsWith('%') ? parseFloat(x) * w / 100 : parseFloat(x); return n; };
+    return m[1].split(/, (?![^(]*\))/).map(q => { const x = q.match(/calc\([^)]*\)|\S+/g); return [px(x[0]) * 2 / w - 1, px(x[1]) * 2 / w - 1]; }); };
+  const S = Math.sqrt(3) / 2, G = [[-1, 0], [-.5, -S], [.5, -S], [1, 0], [.5, S], [-.5, S]], hex = (P, d) => P && P.length >= 6 && G.every((g, i) => near(P[i][0], g[0], d) && near(P[i][1], g[1], d));
+  const mark = document.querySelector('.prof-gear .mi-n'); if (mark) { const Q = mark.getAttribute('d').split('z')[0].slice(1).split('L').map(x => x.trim().split(/[ ,]+/).map(Number)), mid = k => Q.reduce((t, x) => t + x[k], 0) / Q.length, M = Q.map(x => [(x[0] - mid(0)) / 25, (x[1] - mid(1)) / 25]); if (!G.every(g => M.some(m => near(m[0], g[0], .003) && near(m[1], g[1], .003)))) o.push("Settings' own mark is no longer the hexagon the DP is cut as"); }
+  const one = (e, n, p) => { const c = cs(e, p), b = p ? { width: parseFloat(c.width), height: parseFloat(c.height), top: 0 } : { width: e.offsetWidth ? parseFloat(c.width) : 0, height: parseFloat(c.height), top: e.getBoundingClientRect().top }, P = cut(e, p, b.width);
+    if (!near(b.width, b.height, .01)) o.push(n + ': its box is not a square (' + b.width + ' x ' + b.height + ')'); if (!hex(P, .0025)) o.push(n + ": not Settings' hexagon"); if (parseFloat(c.borderTopLeftRadius)) o.push(n + ': its corners are rounded'); return b; };
+  for (const [q, n, level] of [['.pf-dp', 'the DP on You', 1], ['.pe-pic', 'the DP on Edit profile', 1], ['.de-dp', 'the DP in its editor', 1], ['.de-it .dpv', 'a DP of the font wheel', 0], ['.de-cs .dpv', 'a DP of a shadow colour', 1], ['.crop-dp', "the DP's line on the cover's page", 0], ['.de-rg', "the font wheel's ring", 1]])
+    for (const e of [...document.querySelectorAll(q)].filter(seen)) { const b = one(e, n), y = e.getBoundingClientRect().top - (e.closest('.page') || document.body).getBoundingClientRect().top + b.width / 15; if (level && !near(b.width * 13 / 15, Math.round(b.width * 13 / 15), .04)) o.push(n + ': it is not a whole number of pixels high'); if (level && q !== '.pe-pic' && !near(y, Math.round(y), .04)) o.push(n + ': its level sides do not lie on whole pixels (' + y.toFixed(2) + ')'); }
+  // only the hexagon is tapped: 3 px inside each of its sides it is the DP, in the empty corners of its box it is not
+  for (const [q, n] of [['.pf-dp', 'the DP on You'], ['.pe-pic', 'the DP on Edit profile']]) { const e = document.querySelector(q); if (!e || !seen(e) || document.querySelector('.modal.open, #modal.open')) continue; const b = e.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, at = (a, c) => { const h = document.elementFromPoint(a, c); return !!h && (h === e || e.contains(h)); }, R = b.width / 2 * S - 3; if (b.top < 0 || b.bottom > innerHeight) continue;
+    const pen = document.querySelector('.pe-ed'); for (const [i, j] of [[0, -1], [S, -.5], [S, .5], [0, 1], [-S, .5], [-S, -.5]]) if (!at(x + i * R, y + j * R) && !(pen && pen.contains(document.elementFromPoint(x + i * R, y + j * R)))) o.push(n + ': a tap just inside its side does not reach it');
+    for (const [i, j] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) if (at(x + i * (b.width / 2 - 5), y + j * (b.width / 2 - 12))) o.push(n + ': a tap in the empty corner of its box is taken for a tap on it'); }
+  const rim = document.querySelector('.pf-shape i'), dp = document.querySelector('.pf-dp'); if (rim && dp && seen(dp)) { const b = one(rim, 'the edge round the DP on You', ':after'); if (!near((b.width - dp.offsetWidth) * 13 / 30, 4, .02)) o.push('the edge round the DP on You is not 4 px'); }
+  const on = document.querySelector('.de-cs .on'); if (on && seen(on)) { const b = one(on, "the chosen colour's line", ':before'), d = on.querySelector('.dpv'), k = parseFloat(cs(d).width), y = parseFloat(cs(on, ':before').top) + b.width / 2 - d.offsetTop - k / 2; if (!near((b.width - k) * 13 / 30, 4, .02) || !near(y, 0, .6)) o.push("the chosen colour's line does not stand 2 px round its DP"); }
+  for (const a of [...document.querySelectorAll('.prof-avatar, .dpv .crop-img')].filter(seen)) { let e = a; while (e && !(cs(e).clipPath || '').startsWith('polygon')) e = e.parentElement; if (!e) o.push('a picture of the student that is not cut as the hexagon: ' + a.parentElement.className); }
+  return o;
+};
 const MARK_LEFT = () => document.querySelectorAll('.mk-pg, .mk-un, .mk-bk, .mk-rd, .mk-no, .mk-hd, .scr-out, .scr-in').length;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.txt': 'text/plain' };
 const server = http.createServer((req, res) => {
@@ -884,6 +906,7 @@ const server = http.createServer((req, res) => {
     };
     const click = async (sel, wait) => { await page.locator(sel).first().click({ timeout: 8000 }); await page.waitForTimeout(wait || 700); };
     const geo = async where => { const bad = await page.evaluate(GEO); if (bad.length) throw new Error(where + ': ' + bad.join('; ')); };
+    const dpHex = async where => { const bad = await page.evaluate(DP_HEX); if (bad.length) throw new Error('3.319.0 ' + where + ': ' + bad.join('; ')); };
     const go = await step('splash with the name', async () => { await page.goto(base + 'index.html'); await page.locator('.splash .sp-word').waitFor({ state: 'attached', timeout: 5000 }); })
       && await step('Welcome after the splash (3.297.0): the brand once, Start where and as every Continue', async () => {
         await page.locator('.splash').waitFor({ state: 'detached', timeout: 8000 });      // gone (taps wait until then)
@@ -921,7 +944,7 @@ const server = http.createServer((req, res) => {
         }
         await page.setViewportSize(vp); await page.waitForTimeout(300);
       })
-      && await step('a sheet closes without a glitch: its row, the veil and the sheet go together, on every way out (3.319.0, the owner)', async () => {
+      && await step('a sheet closes without a glitch: its row, the veil and the sheet go together, on every way out (3.320.0, the owner)', async () => {
         await click('[data-act=tab][data-tab=profile]'); await page.waitForTimeout(500); await click('[data-act=go][data-to=profile-edit]'); await page.waitForTimeout(700);
         for (const [name, wait, how] of [['the page behind', 600, 'tap'], ["the phone's Back", 600, 'back'], ['Save', 600, 'save'], ['Back while it still rises', 60, 'back']]) {
           const e = await page.evaluate(async ([wait, how]) => {
@@ -945,7 +968,7 @@ const server = http.createServer((req, res) => {
         for (const way of [['settings'], ['profile-edit', 'account'], ['profile-edit', 'account', 'privacy'], ['profile-edit', 'account', 'terms'], ['settings', 'notifications'], ['settings', 'help'], ['profile-edit']]) {   // 3.294.0 every setting behind the gear; 3.295.0 Edit profile
           for (const to of way) await click('[data-act=go][data-to=' + to + ']');
           await geo('the ' + way[way.length - 1] + ' page');
-          // 3.319.0 (the owner) one heading: Roboto Slab 500, 20 px, on one line, its capitals' middle (.66 px under the line's) on the Back arrow's
+          // 3.320.0 (the owner) one heading: Roboto Slab 500, 20 px, on one line, its capitals' middle (.66 px under the line's) on the Back arrow's
           const head = await page.evaluate(() => { const o = [], t = [...document.querySelectorAll('.sub-title')].filter(e => e.offsetWidth).pop(); if (!t) return ['none']; const c = getComputedStyle(t), r = t.getBoundingClientRect(), g = t.parentNode.querySelector('.icon-btn svg').getBoundingClientRect(), d = r.top + r.height / 2 + .66 - g.top - g.height / 2;
             if (!/^"?IOPET Slab/.test(c.fontFamily) || c.fontSize !== '20px' || c.fontWeight !== '500') o.push([c.fontFamily.split(',')[0], c.fontSize, c.fontWeight].join(' ')); if (r.height > 26) o.push('on two lines'); if (Math.abs(d) > .8) o.push(d.toFixed(2) + ' px off the arrow\'s line'); return o; });
           if (head.length) throw new Error('the heading of the ' + way[way.length - 1] + ' page: ' + head.join('; '));
@@ -1000,13 +1023,13 @@ const server = http.createServer((req, res) => {
         const at = () => page.evaluate(() => window.__iopetProf.pf()), near = (a, b) => Math.abs(a - b) < 1, no = (m, v) => { throw new Error(m + ': ' + JSON.stringify(v)); };
         await page.locator('.pf-add').waitFor({ state: 'visible', timeout: 4000 }); await geo('the You tab, no cover');
         await click('.pf-add'); const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=cover-pick]').click()]);
-        await fc.setFiles(path.join(ROOT, 'icon-512-e.png')); await page.locator('.crop-box.cov').waitFor({ timeout: 6000 }); await page.waitForTimeout(700); await geo('the crop page of the cover');
-        const cw = await page.evaluate(() => { const b = q => document.querySelector(q).getBoundingClientRect(), x = b('#crop-box'), z = b('.crop-zoom'), n = b('.crop-band'); return { shape: x.width / x.height - innerWidth / innerHeight, zoom: z.top - x.bottom, foot: b('.crop-page .sm-dock .btn').top - z.bottom, band: n.height / x.height * innerHeight * 1.06 }; });
-        if (Math.abs(cw.shape) > 0.01 || cw.zoom < 8 || cw.foot < 0 || Math.abs(cw.band - 152) > 2) no("3.302.0 the cover's window is not the phone's shape with the 152 px band in it", cw);
+        await fc.setFiles(path.join(ROOT, 'icon-512-e.png')); await page.locator('.crop-box.cov').waitFor({ timeout: 6000 }); await page.waitForTimeout(700); await geo('the crop page of the cover'); await dpHex('the crop page of the cover');
+        const cw = await page.evaluate(() => { const b = q => document.querySelector(q).getBoundingClientRect(), x = b('#crop-box'), z = b('.crop-zoom'), n = b('.crop-band'); return { shape: x.width / x.height - innerWidth / innerHeight, zoom: z.top - x.bottom, foot: b('.crop-page .sm-dock .btn').top - z.bottom, band: n.height / x.height * innerHeight * 1.06, ring: b('.crop-dp').width / x.width * innerWidth * 1.06 }; });
+        if (Math.abs(cw.shape) > 0.01 || cw.zoom < 8 || cw.foot < 0 || Math.abs(cw.band - 152) > 2 || Math.abs(cw.ring - 189.23) > 2) no("3.302.0 the cover's window is not the phone's shape with the 152 px band and the DP's own size in it", cw);
         await page.evaluate(() => { const r = document.querySelector('#crop-z'); r.value = '400'; r.dispatchEvent(new Event('input', { bubbles: true })); });
         const z1 = await page.evaluate(() => window.__iopetProf.crop().z); await click('[data-act=crop-use]', 1000); await page.locator('.pf-img').first().waitFor({ state: 'attached', timeout: 6000 }); await page.waitForTimeout(500);
         const g = await page.evaluate(() => { const b = q => document.querySelector(q).getBoundingClientRect(), d = b('.pf-dp'), p = b('.pf-paper'); return { w: d.width, mid: d.top + d.height / 2 - p.top, line: p.top, gear: b('.prof-gear').top, sent: JSON.stringify(window.__iopetProf.user()).includes('cover') }; });
-        if (g.w !== 170 || Math.abs(g.mid) > 1) no("the picture is not 170 px with the cover's line through its middle", g);
+        if (g.w !== 180 || Math.abs(g.mid) > .1) no("the picture is not 180 px wide with the cover's line through its middle", g); await dpHex('the You tab');
         if (g.line !== 152 || g.gear !== 16) no('the cover is not 152 px high with the gear 16 px from the top (its place to tap 12)', g);
         if (g.sent) no('the cover is in the profile that is backed up: it must stay on this phone', g);
         const cov = async () => { await page.mouse.click(60, 60); await page.waitForTimeout(1100); return at(); };
@@ -1034,7 +1057,7 @@ const server = http.createServer((req, res) => {
         if (loud[1] > loud[0] * 0.85) no('3.305.0 an option on a sheet is as loud as its heading', loud); await page.goBack(); await page.waitForTimeout(500);
         await pull(740, 5, async () => { const v = await page.evaluate(() => [window.__iopetProf.pf().y, document.querySelector('.pf-shape').getBoundingClientRect().bottom - innerHeight]); if (v[0] > -100 || v[1] < 0) no('3.305.0 pulled up, the cover shows under the sheet', v); });
         await pull(400, 660, async () => { const v = await at(); if (v.u !== 1 || v.y < 100) no('pulled by the thumb, the sheet does not follow or does not blur alike', v);
-          const f = await page.evaluate(() => ['.pf-in', '.pf-face', '.pf-shape', '.pf-dp', '.pf-other'].map(q => { const c = getComputedStyle(document.querySelector(q)); return /blur/.test(c.filter) + ' ' + c.opacity; }).join()); if (f !== 'true 1,true 1,false 1,false 1,false 1') no('3.302.0 the sheet: what lies on it blurs, its edge and the half round never do, and nothing is see-through', f); });
+          const f = await page.evaluate(() => ['.pf-in', '.pf-face', '.pf-shape', '.pf-dp', '.pf-other'].map(q => { const c = getComputedStyle(document.querySelector(q)); return /blur/.test(c.filter) + ' ' + c.opacity; }).join()); if (f !== 'true 1,true 1,false 1,false 1,false 1') no('3.302.0 the sheet: what lies on it blurs, its edge and the half hexagon over it never do, and nothing is see-through', f); });
         s = await at(); if (!near(s.y, s.full)) no('let go low, the cover did not open', s);
         await gone('a pull'); await pull(600, 300); s = await at(); if (!near(s.y, s.full)) no('3.302.0 pulled up on the whole cover, the sheet came: only Back brings it', s);
         await click('.pf-bk', 1000); s = await at(); if (s.y !== 0) no("the cover's Back did not bring the sheet up", s);
@@ -1046,8 +1069,11 @@ const server = http.createServer((req, res) => {
         const z2 = await page.evaluate(() => { const C = window.__iopetProf.crop(); return C && C.cover ? C.z : 0; }); if (Math.abs(z2 - z1) > 0.01) no('3.302.0 Move and zoom did not open the cover where it was cut', [z1, z2]); await click('[data-act=back]');
         for (const [n, t] of [['Tuntun', 1], ['Alexandersingh', 1], ['\u091f\u0941\u0928\u091f\u0941\u0928', 0]]) {   // 3.302.0 the DP name
           await click('.menu-item[data-act=dpn-edit]', 900); if (n === 'Tuntun') await geo('the DP editor'); await page.fill('#de-nm', n); for (let i = 0; i < 4; i++) await click('[data-act=de-next]', 450); await page.waitForTimeout(500); await click('[data-act=back]');
-          const v = await page.evaluate(() => { const x = document.querySelector('.pf-face .dp-t'), t = x && x.querySelector('text'), d = document.querySelector('.pf-face').getBoundingClientRect(), r = x && x.getBoundingClientRect(); return x ? { t: t.textContent, in: r.left >= d.left - 4 && r.right <= d.right + 4 && r.bottom <= d.bottom + 4 && r.top > d.top + d.height * 0.55, curve: x.getElementsByTagName('textPath').length } : null; });
-          if (!v || v.t !== n || !v.in || v.curve !== t) no('the DP name is not on the picture as it should be', [n, v]);
+          const v = await page.evaluate(() => { const x = document.querySelector('.pf-face .dp-t'), t = x && x.querySelector('text'), d = document.querySelector('.pf-face').getBoundingClientRect(), r = x && x.getBoundingClientRect(); if (!x) return null;
+            const B = x.viewBox.baseVal, k = r.width / B.width, fs = parseFloat(t.getAttribute('font-size')), P = []; for (let i = 0; i < t.getNumberOfChars(); i++) for (const p of [t.getStartPositionOfChar(i), t.getEndPositionOfChar(i)]) for (const y of [p.y - fs * .5, p.y]) P.push([r.left + (p.x - B.x) * k, r.top + (y - B.y) * k]);   // (each letter's foot and the top of its small part, on the screen)
+            const c = [d.left + d.width / 2, d.top + d.height / 2], far = Math.max(...P.map(([a, b]) => { const p = Math.abs(a - c[0]), q = Math.abs(b - c[1]); return Math.max(q, p * Math.sqrt(3) / 2 + q / 2) / d.width; }));   // (how near to a side of the hexagon: .433 is on it)
+            return { t: t.textContent, in: far < .425 && Math.min(...P.map(p => p[1])) > d.top + d.height * .6, far: far, curve: x.getElementsByTagName('textPath').length }; });
+          if (!v || v.t !== n || !v.in || v.curve !== t) no('the DP name is not on the picture as it should be, every letter inside its hexagon', [n, v]);
           await click('[data-act=go][data-to=profile-edit]');
         }
         await click('.menu-item[data-act=dpn-edit]', 900); await page.fill('#de-nm', ''); await click('[data-act=de-next]', 900);   // no name at all
@@ -1070,17 +1096,17 @@ const server = http.createServer((req, res) => {
         for (const v of [0, 300, 0, 600]) await slide(v);   // 3.295.1 (the owner) zoomed out and in again, the picture comes back to the place chosen
         const c2 = await page.evaluate(() => { const C = window.__iopetProf.crop(); return { cx: C.cx, cy: C.cy }; });   // row 35, FINAL
         if (Math.abs(c2.cx - c.cx) > 1 || Math.abs(c2.cy - c.cy) > 1) throw new Error('zoomed out and in, the picture did not come back to the chosen place: ' + JSON.stringify([c, c2]));
-        if (await page.locator('.de .sm-dock .btn-neutral[data-act=de-next]').count() !== 1) throw new Error('the DP editor has no Continue in the dock');
+        if (await page.locator('.de .sm-dock .btn-neutral[data-act=de-next]').count() !== 1) throw new Error('the DP editor has no Continue in the dock'); await dpHex('the DP editor, Move and zoom');
         const place = () => page.evaluate(() => { const r = document.querySelector('.de-box').getBoundingClientRect(); return [r.left, r.top, r.width, r.height].join(); }), at1 = await place(), dp = () => page.evaluate(() => { const D = window.__iopetProf.dp(); return Object.assign({ n: D.n }, D.K); });
         const put = (id, v) => page.evaluate(([id, v]) => { const r = document.querySelector(id); r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })); }, [id, String(v)]);
         for (const n of [2, 3, 4, 5]) {
           await click('[data-act=de-next]', 600); const k = await dp(), p = await place(); if (k.n !== n) throw new Error('Continue did not lead to step ' + n); if (p !== at1) throw new Error('the DP moved on step ' + n + ': ' + at1 + ' to ' + p);
-          await geo('the DP editor, step ' + n);
+          await geo('the DP editor, step ' + n); await dpHex('the DP editor, step ' + n);
           if (n === 2) await page.fill('#de-nm', 'Tuntun');
           if (n === 3) { const w = await page.locator('.de-wh').boundingBox(); await page.mouse.click(w.x + w.width / 2 + 96, w.y + 90); await page.waitForTimeout(900); if ((await dp()).en !== 'dancing') throw new Error('a tap on the next font did not turn the wheel to it'); }
           if (n !== 4) { const q = await page.locator('.de-dp .dp-t').boundingBox(), o = (await dp()).ox; await page.mouse.move(q.x + q.width / 2, q.y + q.height / 2); await page.mouse.down(); await page.mouse.move(q.x + q.width / 2 + (n === 3 ? -24 : 24), q.y + q.height / 2, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(400);
             const o2 = await dp(); if (o2.n !== n || !(Math.abs(o2.ox - o) > 1) || !(await page.locator('.de-pop').isVisible())) throw new Error('3.304.0 the name is not moved by touch on step ' + n + ': ' + JSON.stringify([o, o2])); 
-            for (const v of ['0', '1']) { await page.locator('.de-pop [data-act=de-cv][data-v="' + v + '"]').click(); await page.waitForTimeout(300); /* 3.319.0 the name goes over in 180 ms: after it only the new one is there */ const c4 = await page.evaluate(() => [window.__iopetProf.dp().K.cv, document.querySelectorAll('.de-dp .dp-t textPath').length, document.querySelectorAll('.seg-btn.on').length]); if (c4.join() !== v + ',' + v + ',2') throw new Error('Curved and Straight with Size and Bold do not turn the name: ' + c4); }
+            for (const v of ['0', '1']) { await page.locator('.de-pop [data-act=de-cv][data-v="' + v + '"]').click(); await page.waitForTimeout(300); /* 3.320.0 the name goes over in 180 ms: after it only the new one is there */ const c4 = await page.evaluate(() => [window.__iopetProf.dp().K.cv, document.querySelectorAll('.de-dp .dp-t textPath').length, document.querySelectorAll('.seg-btn.on').length]); if (c4.join() !== v + ',' + v + ',2') throw new Error('Curved and Straight with Size and Bold do not turn the name: ' + c4); }
             await page.goBack(); await page.waitForTimeout(450); }
           if (n === 4) {
             const q = await page.locator('.de-dp .dp-t').boundingBox(), b = await page.locator('.de-box').boundingBox(); await page.mouse.move(q.x + q.width / 2, q.y + q.height / 2); await page.mouse.down(); await page.mouse.move(q.x + q.width / 2, q.y - 200, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(450);
@@ -1094,7 +1120,7 @@ const server = http.createServer((req, res) => {
         if (sq.join() !== '5,4,3,2,1,1,2,3,3,4,5' || (await place()) !== at1) throw new Error('a swipe does not lead from step to step with the DP standing still: ' + sq);
         // 3.307.0 (the owner) a tap on a part of the DP: its settings at once, no step between seen, the DP still; Back returns
         await page.evaluate(() => { window.__sv = new Set(); const f = () => { if (!window.__sv) return; document.querySelectorAll('.de-st').forEach(e => { const s = getComputedStyle(e); if (s.visibility === 'visible' && +s.opacity > 0.02) window.__sv.add(+e.getAttribute('data-s')); }); requestAnimationFrame(f); }; f(); });
-        const part = async w => { const b = await page.locator('.de-box').boundingBox(), q = await page.locator('.de-dp .dp-t').boundingBox(); await page.evaluate(() => window.__sv.clear()); if (w === 'name') await page.mouse.click(q.x + q.width / 2, q.y + q.height / 2); else if (w === 'photo') await page.mouse.click(b.x + b.width / 2, b.y + b.height * 0.3); else { const c = b.x + b.width / 2, h = b.width * 0.39, l = q.x - (c - h), r = c + h - q.x - q.width; await page.mouse.click(l > r ? q.x - l / 2 : q.x + q.width + r / 2, b.y + b.height * 0.83); }   // the foot, beside the name
+        const part = async w => { const b = await page.locator('.de-box').boundingBox(), q = await page.locator('.de-dp .dp-t').boundingBox(); await page.evaluate(() => window.__sv.clear()); if (w === 'name') await page.mouse.click(q.x + q.width / 2, q.y + q.height / 2); else if (w === 'photo') await page.mouse.click(b.x + b.width / 2, b.y + b.height * 0.3); else { const c = b.x + b.width / 2, h = b.width * 0.3, l = q.x - (c - h), r = c + h - q.x - q.width; await page.mouse.click(l > r ? q.x - l / 2 : q.x + q.width + r / 2, b.y + b.height * 0.83); }   // the foot, beside the name
           await page.waitForTimeout(500); return page.evaluate(() => window.__iopetProf.dp().n + ':' + [...window.__sv].sort().join('')); };
         const nameAt = await dp(), tapsDone = []; for (const w of ['photo', 'name', 'photo', 'foot', 'foot', 'name']) tapsDone.push(await part(w));
         await page.goBack(); await page.waitForTimeout(450); tapsDone.push((await dp()).n); const nameNow = await dp();
@@ -1104,7 +1130,7 @@ const server = http.createServer((req, res) => {
         const lk = await page.evaluate(() => window.__iopetProf.user().dps); if (!lk || lk.en !== 'dancing' || lk.sz !== 30 || lk.ht !== 80 || lk.col !== 1) throw new Error('Use it did not keep the look of the name: ' + JSON.stringify(lk));
         const u = await page.evaluate(() => { const u = window.__iopetProf.user(); return { s: window.__iopetProf.screen(), photo: u.photo.length }; });
         if (u.s !== 'profile-edit' || !(u.photo > 100)) throw new Error('Use it did not keep the picture: ' + JSON.stringify(u));
-        await geo('Edit profile with a picture');
+        await geo('Edit profile with a picture'); await dpHex('Edit profile');
         await click('.pe-ed', 1200);   // 3.295.5 (the owner) Edit picture: the same picture, opened where it was cut
         const c3 = await page.evaluate(() => { const C = window.__iopetProf.crop(); return C ? { s: window.__iopetProf.screen(), z: C.z, cx: C.cx, cy: C.cy, w: C.w } : null; });
         if (!c3 || c3.s !== 'dp-edit' || c3.w !== c.w || Math.abs(c3.z - c.z) > 0.01 || Math.abs(c3.cx - c2.cx) > 1 || Math.abs(c3.cy - c2.cy) > 1) throw new Error('Edit picture did not open the picture where it was cut: ' + JSON.stringify([c, c2, c3]));
@@ -1200,7 +1226,7 @@ const server = http.createServer((req, res) => {
         const checkOff = async n => { if (!(await page.locator('.trm-bar .btn-check[disabled]').count())) throw new Error(n + ': Check is not waiting (disabled) before an answer'); };
         const press = async () => { await page.locator('.trm-bar .btn-check:not([disabled])').first().waitFor({ state: 'visible', timeout: 3000 }); await click('.trm-bar .btn-check', 700); };
         const won = async (n, ms) => { try { await page.locator('.trm-mfig.won, .trm-cbox.won, .trm-big.won').first().waitFor({ state: 'attached', timeout: ms || 9000 }); } catch (e) { throw new Error(n + ': no green figure'); } };   // 3.243.0 the answer is shown step by step: it takes a few seconds
-        /* 3.319.0 Continue: the next level comes in as a set's questions do. Measured only once it stands: 600 ms after the tap it was still 14 px from its place, and every letter was put one place too far */
+        /* 3.320.0 Continue: the next level comes in as a set's questions do. Measured only once it stands: 600 ms after the tap it was still 14 px from its place, and every letter was put one place too far */
         const next = async () => { await click('.tr-res .qr-go', 100); await page.waitForFunction(() => !document.querySelector('.page.tr.qn-out, .page.tr.qn-in'), null, { timeout: 5000 }); await page.waitForTimeout(100); };
         const v = () => page.evaluate(() => { const w = window.__iopetTrain.view(), l = window.__iopetTrain.data(); return { kind: l.kind, ans: l.ans }; });
         const pickDrag = async (k, touch) => { const g = await mid('.trm-pool .trm-home:nth-child(' + (k + 1) + ') .trm-pc'); const t = await page.evaluate(() => { const f = window.__iopetTrain.view().fig.getBoundingClientRect(); return { x: f.left + f.width / 2, y: f.top + f.height / 2 }; }); await drag(g, t, touch); };
@@ -1490,10 +1516,12 @@ const server = http.createServer((req, res) => {
       await hexagon('.prof-gear', 'settings', false); await page.mouse.click(60, 60); await page.waitForTimeout(1200); await hexagon('.pf-me', 'profile-edit', true);
       await one(() => document.querySelector('.prof-edit').click()); if (await one(() => document.querySelectorAll('.mk-pg, .mk-bk').length)) throw new Error('the text link Edit profile must open its page by the fade'); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(900);
       // 0. 3.303.0 the DP editor: the picture travels to its place (with motion reduced it is just there), then stands still while the steps change
-      await page.locator('.prof-edit').click(); await page.waitForTimeout(700);
+      const dps = async where => { const bad = await page.evaluate(DP_HEX); if (bad.length) throw new Error('3.319.0 ' + where + ': ' + bad.join('; ')); }; await dps('the You tab');
+      await page.locator('.prof-edit').click(); await page.waitForTimeout(700); await dps('Edit profile');
       const de = await page.evaluate(() => { document.querySelector('[data-act=dpn-edit]').click(); const f = document.querySelectorAll('.dp-fly').length, b = document.querySelector('.de-box').getBoundingClientRect(); return { f: f, w: b.width, t: getComputedStyle(document.querySelector('.de-st:not(.on)')).transform }; });
-      if (de.f !== (reduce ? 0 : 1) || de.w < 132 || (de.t === 'none') !== reduce) throw new Error('the DP editor does not open as it should: ' + JSON.stringify(de));
+      if (de.f !== (reduce ? 0 : 1) || de.w < 149.9 || (de.t === 'none') !== reduce) throw new Error('the DP editor does not open as it should: ' + JSON.stringify(de));
       await page.waitForTimeout(700); if (await page.locator('.dp-fly').count() || !(await page.locator('.de-box').isVisible())) throw new Error('the travelling picture was not put away');
+      await dps('the DP editor'); await page.fill('#de-nm', 'Tuntun'); for (const n of [3, 4, 5]) { await page.locator('[data-act=de-next]').click(); await page.waitForTimeout(500); await dps('the DP editor, step ' + n); } for (let i = 0; i < 3; i++) { await page.goBack(); await page.waitForTimeout(400); }
       await page.goBack(); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(700);
       // 0. 3.298.0 a page changes by the one fade, at the tap (with motion reduced it just changes)
       const pc = await page.evaluate(() => { document.querySelector('[data-act=tab][data-tab=topics]').click(); const s = document.querySelector('#screens > .screen'), o = document.querySelector('.scr-out'), n = document.querySelector('.scr-in');
@@ -2007,7 +2035,7 @@ const server = http.createServer((req, res) => {
     }));
     if (errs.length) bad(label + ' — ' + errs.slice(0, 6).join('; ') + (errs.length > 6 ? ' and ' + (errs.length - 6) + ' more' : '')); else ok(label + ': rows ' + [...done].sort((a, b) => a - b).join(', ') + ' in both courses, with motion, with Reduce animations, with the phone\'s reduced motion (' + Math.round((Date.now() - T0) / 1000) + ' s)');
   }
-  /* 3.319.0 (the owner, 25 Dec 2026: "every small glitch, find it and take it out") NOTHING CHANGES IN ONE PICTURE, NOTHING IS LEFT EMPTY, in both courses. With motion each of these is on its way in
+  /* 3.320.0 (the owner, 25 Dec 2026: "every small glitch, find it and take it out") NOTHING CHANGES IN ONE PICTURE, NOTHING IS LEFT EMPTY, in both courses. With motion each of these is on its way in
      more than one picture; with the phone's reduced motion it is there at once; in both it ends whole. (The ways out of a sheet are looked at in the walk above.) A glitch found later gets its look here */
   for (const reduce of [false, true]) await Promise.all(COURSES.map(async ([cname, path3], c) => {
     const label = 'no small glitch: ' + cname + (reduce ? ', motion reduced' : ''), errs = [], ctx = await browser.newContext({ viewport: { width: [320, 412][c], height: 780 }, colorScheme: ['dark', 'light'][+(c === +reduce)], reducedMotion: reduce ? 'reduce' : 'no-preference', serviceWorkers: 'block' }), page = await ctx.newPage(); page.setDefaultTimeout(9000);
@@ -2049,7 +2077,7 @@ const server = http.createServer((req, res) => {
       const n = await page.locator('[data-act=size]:not(.on)').first().getAttribute('data-n'), N = '[data-act=size][data-n="' + n + '"]'; f = await film(N, hit(N), 500, 'ink'); see('Questions per session: the one chosen takes its colour', reduce || soft(f), f); await click('[data-act=go][data-to=help]', 900);
       f = await film('.faq-item:nth-child(2), .faq-item + .faq-item', hit('[data-act=faq]'), 700, 'top'); see('Help: the next question makes room', soft(f), f);
       await click('[data-act=feedback]', 700); f = await film('#m-err', hit('[data-act=feedback-send]'), 500, 'said'); see('Send feedback with nothing written: its line comes', soft(f) && f[f.length - 1] > .99, f);
-      // Training: a dot that was tapped is still that dot, right in its right place (3.319.0: a tap marked it unseen as filled, and its right place was "Not quite")
+      // Training: a dot that was tapped is still that dot, right in its right place (3.320.0: a tap marked it unseen as filled, and its right place was "Not quite")
       for (const ch of cname === 'nmms' ? ['fs', 'fa'] : []) {
         await page.evaluate(ch => window.__iopetOpenTrain(ch), ch); await wait(1000); const lv = await page.evaluate(async () => { const T = window.__iopetTrain; for (let i = 0; i < 40; i++) { try { T.play(i); } catch (e) { return -1; } await new Promise(r => setTimeout(r, 60)); const v = T.view(); if (v && v.pieces && v.pieces.some(p => p.cur && p.cur.k === 'dot')) return i; } return -1; });
         if (lv < 0) { errs.push('Training ' + ch + ': no level with a dot was found'); continue; } await wait(900);

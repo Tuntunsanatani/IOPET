@@ -150,6 +150,7 @@
   --bar:#1C1C1C;                    /* the phone's top bar (BAR in app.js, the same value) = the page colour */
   --ic-p:#FFF8E7;--ic-ps:#CFC8B6;--ic-pes:#A39C8C;--ic-pef:#E6DFCC;--ic-pedge:transparent;   /* the drawings' paper: the cream of the diya's bowl */
   --r-sm:12px;--word-shadow:0 1px 2px rgba(0,0,0,.2);--word-halo:0 0 4px rgba(0,0,0,.25);--bar-shade:0 6px 10px -4px var(--shadow);--opt-shade:inset 0 1px 2px var(--bw-opt) rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.2);--r-md:18px;--r-lg:24px;--r-xl:32px;--r-pill:999px;--r-btn:16px;
+  --hex:polygon(0 50%,25% 6.66667%,75% 6.66667%,100% 50%,75% 93.33333%,25% 93.33333%);   /* 3.319.0 (the owner, 30 Dec 2026) the DP: Settings' hexagon, flat side up, in a square box as wide as it is; 13 / 15 of that high, so its level sides lie on whole pixels */
   --key-drop:drop-shadow(0 1.15px 2.3px rgba(0,0,0,.26));   /* 3.285.0 (the owner, 20 Dec 2026) a control (a key, a tool's button) keeps the dark shadow in both looks; the grey one below is for figures */
   --tr-drop:drop-shadow(0 1px 3px rgba(92,92,92,.9));   /* 3.209.0 Training: a piece touched and a figure done; 3.285.0 (the owner, 20 Dec 2026: "on dark a shadow is grey, charcoal, so it is seen") on dark the charcoal of --ink-deco, as on light the black */
   /* 3.49.0 the NMMS card (the owner): light mint in both looks; the name in the dark of the boy's bag; WIN in green; the
@@ -331,7 +332,7 @@ sub,sup{font-size:.72em;line-height:0}
 .between{justify-content:space-between}
 .grow{flex:1;min-width:0}
 .center{text-align:center}
-/* 3.319.0 (the owner, 25 Dec 2026) ONE HEADING: the name of every page and every sheet is Roboto Slab 500, 20 px; beside a Back, its capitals' middle is on the arrow's line (.sub-title) */
+/* 3.320.0 (the owner, 25 Dec 2026) ONE HEADING: the name of every page and every sheet is Roboto Slab 500, 20 px; beside a Back, its capitals' middle is on the arrow's line (.sub-title) */
 .h1,.sub-title,.m-title,.au-title,.auth-title,.sum-title,.hi-t:not([aria-label]),.mh-title:not([lang]){font-family:var(--font-head);font-size:var(--fs-xl);font-weight:500;line-height:1.25;letter-spacing:0}
 .sub{font-size:var(--fs-sm);color:var(--ink2);margin-top:2px !important;letter-spacing:var(--ls-sm)}
 .lbl{font-size:var(--fs-xs);font-weight:600;color:var(--ink2);letter-spacing:var(--ls-xs)}
@@ -834,7 +835,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz.paper>.opts{margin-top:32px}
 .qz.paper>.q-dock:not(.res){padding-top:32px}
 .qz .q-result.p-end{background:var(--miss-sheet)}
-.p-gone.p-gone.p-gone{position:absolute;left:0;right:0;bottom:0;z-index:6;display:block;min-height:0;padding:0;background:none;pointer-events:none}.p-gone.p-gone>.q-dock.q-dock{position:static;margin:0}   /* 3.319.0 the Submit sheet on its way down over the next question */
+.p-gone.p-gone.p-gone{position:absolute;left:0;right:0;bottom:0;z-index:6;display:block;min-height:0;padding:0;background:none;pointer-events:none}.p-gone.p-gone>.q-dock.q-dock{position:static;margin:0}   /* 3.320.0 the Submit sheet on its way down over the next question */
 .p-timer.low{color:var(--warn)}
 .paper-intro>*+*{margin-top:16px}
 .pi-head{padding-top:4px}
@@ -1044,7 +1045,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .profile{position:relative}.prof-top{position:absolute;top:12px;right:12px;z-index:1}.icon-btn.prof-gear{border:0;background:none}.icon-btn.prof-gear:active{background:var(--surface-2)}   /* 3.294.0 (the owner) the gear, top right: the way to every setting */
 .prof-avatar{display:block;margin:0 auto}.prof-photo{object-fit:cover;background:var(--surface-3)}
 .prof-bio{display:block;max-width:100%;margin:4px auto 0;padding:0;border:0;background:none;color:var(--ink2);font-size:var(--fs-sm);line-height:1.45;letter-spacing:var(--ls-sm);white-space:pre-line;overflow-wrap:break-word;text-align:center}
-.prof-avatar{width:92px;height:92px;line-height:92px;text-align:center;border-radius:50%;background:var(--surface-3);color:var(--ink);font-size:36px;font-weight:700;box-shadow:0 0 0 2px var(--bg)}
+.prof-avatar{text-align:center;background:var(--surface-3);color:var(--ink);font-weight:700}
 .prof-name{font-size:var(--fs-2xl);font-weight:700;line-height:1.25;word-wrap:break-word;overflow-wrap:break-word;letter-spacing:var(--ls-2xl)}
 .prof-email{font-size:var(--fs-sm);color:var(--ink2);margin-top:2px;word-break:break-all;letter-spacing:var(--ls-sm)}
 .prof-rank{display:inline-flex;align-items:center;background:var(--primary-soft);border-radius:var(--r-pill);padding:4px 12px;font-size:var(--fs-sm);font-weight:600;color:var(--ink);margin-top:12px;letter-spacing:var(--ls-sm)}
@@ -1054,34 +1055,34 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .prof-edit{margin-top:4px;font-size:var(--fs-sm)}   /* 3.299.0 (the owner) Edit profile, a text under the name */
 /* 3.299.0 (the owner, 22 Dec 2026) the You tab is two pages on one screen. Behind, the cover photo: the way to the profile's own settings.
    In front, the sheet with the picture, the name and the rows. The cover's lower line runs through the picture's middle. pfDraw() moves it. */
-.page.pf{position:absolute;top:0;right:0;bottom:0;left:0;min-height:0;padding:0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;--cv:152px;--dp:170px}
+.page.pf{position:absolute;top:0;right:0;bottom:0;left:0;min-height:0;padding:0;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;--cv:152px;--dp:180px;--dh:156px;--dr:189.23px}
 .page.pf>*{margin:0 !important}   /* its parts stand where they are put, not one under the other */
 .pf-cover{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;padding:0;border:0;background:var(--surface-3);overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf-pic{position:absolute;top:0;right:0;bottom:0;left:0;will-change:transform,filter}
 .pf-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}.pf-img.under{top:100%;-webkit-transform:scaleY(-1);transform:scaleY(-1)}   /* under it, its mirror: the see-through sheet never shows where the cover ends */
 .pf-add{position:absolute;left:calc(50% - 80px);top:calc(50% - 22px);width:160px;min-height:var(--tap);text-align:center}
 .pf-other{position:absolute;top:0;left:0;right:0;padding-top:var(--cv);pointer-events:none;will-change:transform}
-/* 3.302.0 (the owner) the sheet's own shape, its straight edge and the half round over it, is one solid thing: it never blurs or thins, and throws one shadow on the cover. Only what lies on it blurs.
+/* 3.302.0 (the owner) the sheet's own shape, its straight edge and the half hexagon over it, is one solid thing: it never blurs or thins, and throws one shadow on the cover. Only what lies on it blurs.
    3.305.0 (the owner) it goes on a whole page below its rows: however far it is pulled up, the cover behind never shows under it */
 .pf-shape{position:absolute;top:var(--cv);right:-40px;bottom:-100%;left:-40px;background:var(--bg);will-change:transform}
 .pf-shape i{position:absolute;top:0;right:0;left:0;height:24px;-webkit-filter:drop-shadow(0 -1px 2px var(--shade-near)) drop-shadow(0 -4px 12px var(--shade-far));filter:drop-shadow(0 -1px 2px var(--shade-near)) drop-shadow(0 -4px 12px var(--shade-far))}   /* inside the moving layer: drawn once, then only carried along */
 .pf-shape i:before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;background:var(--bg)}
-.pf-shape i:after{content:'';position:absolute;top:calc(var(--dp) / -2);left:calc(50% - var(--dp) / 2);width:var(--dp);height:var(--dp);border-radius:50%;background:var(--bg)}
+.pf-shape i:after{content:'';position:absolute;top:calc(var(--dr) / -2);left:calc(50% - var(--dr) / 2);width:var(--dr);height:var(--dr);background:var(--bg)}
 .pf-shape:after{content:'';position:absolute;top:24px;right:0;left:0;height:120px;background:var(--bg)}   /* the shadow falls on the cover only, not down the sheet */
 .pf-paper{position:relative;margin:0 -40px;pointer-events:auto}   /* wider than the screen: its blurred sides are never seen */
-.pf-in{display:flex;flex-direction:column;box-sizing:border-box;padding:calc(var(--dp) / 2 + 8px) 64px 136px;padding-bottom:calc(136px + env(safe-area-inset-bottom))}
+.pf-in{display:flex;flex-direction:column;box-sizing:border-box;padding:calc(var(--dh) / 2 + 12px) 64px 136px;padding-bottom:calc(136px + env(safe-area-inset-bottom))}
 .pf-in .prof-header{padding-top:0}.pf-in .ach-strip{flex:none;margin-top:auto}.pf-in .prof-header{flex:none;margin-bottom:24px}.pf-in .menu-group{flex:none;margin-top:24px}   /* 3.305.0 (the owner) the profile stands above, the panels low, in the thumb's reach, with the free room between them */
-.pf-dp{position:absolute;top:calc(var(--dp) / -2);left:calc(50% - var(--dp) / 2);width:var(--dp);height:var(--dp);padding:4px;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.pf-clip{position:relative;display:block;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--surface-3)}.pf-face{position:absolute;top:0;right:0;bottom:0;left:0;display:block}
-.pf-face.dpv{position:absolute;border-radius:0}.pf-face.dpv .prof-avatar{width:100%;height:100%;line-height:calc(var(--dp) - 8px);font-size:var(--fs-end);box-shadow:none;-webkit-user-drag:none}.pf-face.dpv .prof-avatar.named:not(.prof-photo){line-height:calc(var(--dp) - 40px)}   /* 3.304.1 .dpv in it: the general rule below had taken it over, and the letter was small and at the top */
-.dpv{position:relative;display:block;overflow:hidden;border-radius:50%;background:var(--surface-3)}.dpv>svg{position:absolute;top:0;left:0;width:100%;height:100%}.dpv .dp-t{overflow:visible;-webkit-transform-origin:0 0;transform-origin:0 0;pointer-events:none}.dpv .dp-t text{text-anchor:middle;stroke-linejoin:round;text-rendering:geometricPrecision}
-.dpv .prof-avatar{width:100%;height:100%;line-height:var(--dv);font-size:calc(var(--dv) * .4);box-shadow:none;-webkit-user-drag:none}.dpv .prof-avatar.named:not(.prof-photo){line-height:calc(var(--dv) * .76)}
+.pf-dp{position:absolute;top:calc(var(--dp) / -2);left:calc(50% - var(--dp) / 2);width:var(--dp);height:var(--dp);padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pf-clip{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:var(--surface-3)}.pf-face{position:absolute;top:0;right:0;bottom:0;left:0;display:block}
+.pf-face.dpv{position:absolute;--dv:var(--dp)}.pf-face.dpv .prof-avatar{font-size:var(--fs-end)}   /* 3.304.1 .dpv in it: the general rule below had taken it over, and the letter was small and at the top */
+.dpv{position:relative;display:block;overflow:hidden;background:var(--surface-3)}.dpv,.pf-dp,.pe-pic,.pf-shape i:after,.de-gr{-webkit-clip-path:var(--hex);clip-path:var(--hex)}.pf-face,.pe-pic .dpv{-webkit-clip-path:none;clip-path:none}.dpv>svg{position:absolute;top:0;left:0;width:100%;height:100%}.dpv .dp-t{overflow:visible;-webkit-transform-origin:0 0;transform-origin:0 0;pointer-events:none}.dpv .dp-t text{text-anchor:middle;stroke-linejoin:round;text-rendering:geometricPrecision}
+.dpv .prof-avatar{width:100%;height:100%;line-height:var(--dv);font-size:calc(var(--dv) * .36);-webkit-user-drag:none}.dpv .prof-avatar.named:not(.prof-photo){line-height:calc(var(--dv) * .8)}
 .pf-fog{position:absolute;top:0;right:40px;bottom:0;left:40px;display:none;pointer-events:none}.pf-fog.on{display:block}
 .pf-f1{-webkit-mask-image:linear-gradient(transparent,#000 25%);mask-image:linear-gradient(transparent,#000 25%)}
 .pf-f2{-webkit-mask-image:linear-gradient(transparent 18%,#000 48%);mask-image:linear-gradient(transparent 18%,#000 48%)}
 .pf-f3{-webkit-mask-image:linear-gradient(transparent 40%,#000 75%);mask-image:linear-gradient(transparent 40%,#000 75%)}
 .pf-still{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}.pf-still .pf-in{position:absolute;top:0;right:0;left:0;mix-blend-mode:plus-lighter}.pf-paper.st{isolation:isolate}   /* 3.313.0 the fogs' three steps, drawn once, while the sheet rests (still()) */
-.pf-shut{position:absolute;top:calc(var(--dp) / -2);right:0;bottom:0;left:0;width:100%;display:none;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.pf.open .pf-shut{display:block}
+.pf-shut{position:absolute;top:calc(var(--dh) / -2 - 4px);right:0;bottom:0;left:0;width:100%;display:none;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.pf.open .pf-shut{display:block}
 .pf .icon-btn.prof-gear,.pf-me{position:absolute;top:0;right:0;background:var(--surface)}
 .pf-me,.mk-fc.wide{display:flex;align-items:center;padding:0 16px 0 12px;font-size:var(--fs-sm);font-weight:600;letter-spacing:var(--ls-sm);white-space:nowrap}.pf-me .mi,.mk-fc.wide .mi{margin-right:8px}.pf-me{min-height:var(--tap);border:0;border-radius:var(--r-pill);color:var(--ink);visibility:hidden;opacity:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pf .prof-top{left:12px;pointer-events:none}.pf .icon-btn.pf-bk{position:absolute;top:0;left:0;border:0;background:var(--surface);overflow:hidden;visibility:hidden;opacity:0}   /* 3.302.0 (the owner) the whole cover is a page of its own: its Back, on its left */
@@ -1098,17 +1099,17 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .mk-fc{display:flex;align-items:center;height:var(--tap);color:var(--ink);-webkit-transform-origin:0 0;transform-origin:0 0}
 .mk-tw{position:absolute;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4px);mask-image:linear-gradient(90deg,transparent,#000 4px)}.mk-tx{position:absolute;top:0;left:0;display:flex;align-items:center;height:var(--tap);color:var(--ink);font-size:var(--fs-sm);font-weight:600;letter-spacing:var(--ls-sm);white-space:nowrap;-webkit-transform-origin:0 0;transform-origin:0 0}   /* 3.306.1 (the owner) Edit profile's words go into the rolling hexagon: their last 4 px before it they fade, as if they went into something */
 .prof-handle{font-size:var(--fs-sm);color:var(--ink2);margin-top:2px;letter-spacing:var(--ls-sm);overflow-wrap:break-word}
-.pe-head{display:flex;flex-direction:column;align-items:center;padding:8px 0 16px}.pe-pic{display:block;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-pic .dpv{--dv:92px;width:92px;height:92px}.pe-head .link{margin-top:8px}
+.pe-head{display:flex;flex-direction:column;align-items:center;padding:8px 0 16px}.pe-pic{position:relative;top:-7.077px;display:block;width:106.154px;height:106.154px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-pic .dpv{--dv:106.154px;width:100%;height:100%}.pe-head .link{margin-top:8px}
 .lo-sp+.pe-head,.pe-head+.lo-sp{margin-top:0}   /* 3.302.0 an empty spacer adds no gap of its own: 16 under the header on a short phone too, and one more row fits with no scroll */
 .pe-note{margin-top:24px;color:var(--fld-note)}   /* 3.295.5 (the owner) a step away from the box, and only a tenth louder than its line */
-.pe-pw{position:relative;z-index:1}.pe-ed{position:absolute;right:-4px;bottom:-4px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:3px solid var(--bg);border-radius:50%;background:var(--neutral);color:var(--on-neutral);cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-ed:after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}   /* 3.295.5 (the owner) the picture opened again where it was cut: Continue's colours, 48 px to touch */
+.pe-pw{position:relative;z-index:1;height:92px}.pe-ed{position:absolute;right:1.077px;bottom:-6px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:3px solid var(--bg);border-radius:50%;background:var(--neutral);color:var(--on-neutral);cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-ed:after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}   /* 3.295.5 (the owner) the picture opened again where it was cut: Continue's colours, 48 px to touch */
 .page.low{display:flex;flex-direction:column}.lo-sp{flex:1 1 0;min-height:0}.lo-in>.menu-group+.menu-group,.lo-in>.card+*,.lo-in>.alert+*{margin-top:24px}.lo-sp.x2{flex-grow:2}.page.low>.sub-header+.lo-sp+.lo-in>:first-child{margin-top:0 !important}   /* 3.295.5 (the owner) a short page of tiles stands low, in the thumb's reach; a tall one is as before. 3.312.1 (the owner) a card or a notice stands as far from the next panel as two panels do; on Account and Notifications they touched */
 /* 3.295.0 (the owner: "zoom in, zoom out, and the part I choose goes on the DP") the picture is moved and zoomed under a round window */
 .err-page{display:flex;flex-direction:column}   /* a page whose button stands in the dock at its foot (3.295.4; Unlock 3.295.8) */.crop-page{display:flex;flex-direction:column}.crop-mid{flex:1;display:flex;flex-direction:column;padding:0 0 16px}.crop-mid:before{content:'';flex:2}.crop-mid:after{content:'';flex:1}.crop-page .sm-dock{margin-top:0 !important}   /* 3.295.1 (the owner) the picture and its slider low, near the thumb, two thirds of the way down from the title to Use this picture */
 .crop-box{position:relative;width:100%;max-width:360px;margin:0 auto;overflow:hidden;border-radius:var(--r-md);background:var(--surface-3);touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
 .crop-box:before{content:'';display:block;padding-top:100%}
 .crop-img{position:absolute;top:0;left:0;max-width:none;-webkit-transform-origin:0 0;transform-origin:0 0;pointer-events:none;-webkit-user-drag:none}
-.crop-ring{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;box-shadow:0 0 0 999px var(--scrim);pointer-events:none}
+.crop-ring{position:absolute;top:0;right:0;bottom:0;left:0;background:var(--scrim);pointer-events:none}   /* the DP editor's window, dimmed; the DP lies clear over it */
 .crop-grid{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;pointer-events:none;transition:opacity var(--t-state) var(--ease-std)}
 .crop-box.moving .crop-grid{opacity:1}
 .crop-grid i{position:absolute;background:var(--knob);opacity:.7}
@@ -1116,7 +1117,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .crop-grid i:nth-child(3),.crop-grid i:nth-child(4){left:0;right:0;height:1px}.crop-grid i:nth-child(3){top:33.333%}.crop-grid i:nth-child(4){top:66.667%}
 .crop-box.cov{max-width:none}.crop-box.cov:before{padding-top:0}
 .crop-band{position:absolute;right:0;left:0;pointer-events:none;box-shadow:0 0 0 999px var(--photo-veil)}.crop-band:before,.crop-band:after{content:'';position:absolute;right:0;left:0;height:1px;background:var(--knob)}.crop-band:before{top:0}.crop-band:after{bottom:0}
-.crop-dp{position:absolute;left:50%;bottom:0;border:1px solid var(--knob);border-radius:50%;-webkit-transform:translate(-50%,50%);transform:translate(-50%,50%)}   /* 3.302.0 (the owner) the cover's window is the whole phone; the clear band is what shows over the sheet, the ring where the picture stands */
+.crop-dp{position:absolute;left:50%;bottom:0;--rw:1px;--rc:var(--knob);-webkit-transform:translate(-50%,50%);transform:translate(-50%,50%)}   /* 3.302.0 (the owner) the cover's window is the whole phone; the clear band is what shows over the sheet, the ring where the picture stands */
 .crop-zoom{display:flex;align-items:center;width:100%;max-width:360px;margin:16px auto 0;color:var(--ink2)}
 .crop-zoom input,.de-rw input{flex:1;min-width:0;height:var(--tap);margin:0 12px;background:none;-webkit-appearance:none;appearance:none}
 .crop-zoom input::-webkit-slider-runnable-track,.de-rw input::-webkit-slider-runnable-track{height:4px;border-radius:var(--r-pill);background:var(--mark-off)}
@@ -1151,8 +1152,8 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .sub-title{margin-left:12px}
 .sub-header.titled{margin-top:-6px}   /* 3.37.0 the Back stands in the X's place, 12 px up and left; a title stays on its line, beside it, and the page under it keeps its 16 */
 .sub-header.titled .icon-btn[data-act=back]{top:-16px;align-self:flex-start}   /* 3.217.0 (the owner, 12 Dec 2026): every Back on the quiz X's line, its centre 24 px down (3.199.0) */
-.sub-header.titled .sub-title{margin-left:0;align-self:flex-start;position:relative;top:-7.5px}   /* 3.319.0 (the owner) on the arrow's line, 24 px down; the page under it stays where it was */
-.sub-header.titled+.sub{margin-top:-12px !important;padding-bottom:12px}   /* 3.319.0 a line under the title stays close to it */
+.sub-header.titled .sub-title{margin-left:0;align-self:flex-start;position:relative;top:-7.5px}   /* 3.320.0 (the owner) on the arrow's line, 24 px down; the page under it stays where it was */
+.sub-header.titled+.sub{margin-top:-12px !important;padding-bottom:12px}   /* 3.320.0 a line under the title stays close to it */
 .toggle-row{display:flex;align-items:center;min-height:64px;background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));box-shadow:var(--edge-in);border-radius:var(--r-md);padding:12px 16px;margin-top:8px !important}
 .toggle-info{flex:1;min-width:0;padding-right:12px}
 .toggle-label{font-size:var(--fs-md);font-weight:600;letter-spacing:var(--ls-md)}
@@ -1201,7 +1202,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .faq-item.open .faq-chev{transform:rotate(180deg)}
 .faq-a{display:none;padding:0 16px 16px;font-size:var(--fs-xs);color:var(--cream60);line-height:1.6;letter-spacing:var(--ls-xs)}
 .faq-item.open .faq-a{display:block}
-.faq-item.shut{position:relative;overflow:visible}.faq-item.shut .faq-a{display:block;position:absolute;left:0;right:0;top:100%}.menu-group.going>.faq-item{box-shadow:0 3px 0 var(--surface) !important}   /* 3.319.0 an answer that shuts lies still, without room, till the questions have come up over it */
+.faq-item.shut{position:relative;overflow:visible}.faq-item.shut .faq-a{display:block;position:absolute;left:0;right:0;top:100%}.menu-group.going>.faq-item{box-shadow:0 3px 0 var(--surface) !important}   /* 3.320.0 an answer that shuts lies still, without room, till the questions have come up over it */
 .foot-note{text-align:center;font-size:var(--fs-xs);color:var(--cream40);line-height:1.6;margin-top:16px !important;letter-spacing:var(--ls-xs)}
 .about{display:flex;flex-direction:column;align-items:center;text-align:center;margin-top:32px !important}
 .about-full{font-size:var(--fs-xs);font-weight:600;color:var(--cream60);letter-spacing:var(--ls-xs);margin-top:8px}
@@ -1301,7 +1302,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 /* ── MODAL + TOAST (in-app, no browser confirm()/alert()) ── */
 .modal{position:absolute;top:0;right:0;bottom:0;left:0;display:none;align-items:flex-end;justify-content:center;z-index:60}
 .modal::before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;--vo:var(--m-o,1);background:rgba(var(--veil-c),calc(.5 * var(--vo)));-webkit-backdrop-filter:blur(calc(5.2px * var(--vo))) saturate(calc(1 - .5 * var(--vo)));backdrop-filter:blur(calc(5.2px * var(--vo))) saturate(calc(1 - .5 * var(--vo)))}   /* 3.291.4 (the owner, 21 Dec 2026): behind every sheet the page steps back blurred, as behind a question's result sheet (the same veil); only the veil fades in, the sheet rises solid */
-.modal::before{transition:background-color var(--m-ot,0ms) var(--m-oe,var(--ease-sheet)),-webkit-backdrop-filter var(--m-ot,0ms) var(--m-oe,var(--ease-sheet)),backdrop-filter var(--m-ot,0ms) var(--m-oe,var(--ease-sheet))}.modal.open.going::before{animation:none}.modal.going{pointer-events:none}   /* 3.291.5 (the owner) the veil follows the sheet: pulled down, it thins as far as the sheet goes; closed, it goes as the sheet goes down (3.319.0 on the sheet's own curve, --m-oe: it hung back and then went in two pictures). 3.293.0: by its blur's strength, never by fading a blurred layer */
+.modal::before{transition:background-color var(--m-ot,0ms) var(--m-oe,var(--ease-sheet)),-webkit-backdrop-filter var(--m-ot,0ms) var(--m-oe,var(--ease-sheet)),backdrop-filter var(--m-ot,0ms) var(--m-oe,var(--ease-sheet))}.modal.open.going::before{animation:none}.modal.going{pointer-events:none}   /* 3.291.5 (the owner) the veil follows the sheet: pulled down, it thins as far as the sheet goes; closed, it goes as the sheet goes down (3.320.0 on the sheet's own curve, --m-oe: it hung back and then went in two pictures). 3.293.0: by its blur's strength, never by fading a blurred layer */
 .modal>.m-card{position:relative}
 .modal.open{display:flex}
 /* every dialog is a bottom sheet (3.9.0): it rises from the bottom, where the thumb is */
@@ -1345,7 +1346,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 
 /* ── "PLEASE WAIT" (sign in, create account, delete account …) ── */
 .busy{position:absolute;top:0;right:0;bottom:0;left:0;display:none;align-items:center;justify-content:center;padding:20px;background:var(--scrim);z-index:80}
-/* 3.319.0 (the owner: every small glitch) it comes softly, --t-state after the tap (taps are off from the tap on): a step that ends before then never shows it (without internet it covered the whole page for one picture); it goes as a page goes */
+/* 3.320.0 (the owner: every small glitch) it comes softly, --t-state after the tap (taps are off from the tap on): a step that ends before then never shows it (without internet it covered the whole page for one picture); it goes as a page goes */
 .busy.show{display:flex;animation:scr-in var(--t-fade) var(--ease-std) var(--t-state) backwards}
 .busy.show.out{opacity:0;pointer-events:none;animation:none;transition:opacity var(--t-out) var(--ease-leave)}
 .calm .busy.show{animation-duration:var(--q-flat)}@media (prefers-reduced-motion:reduce){.busy.show{animation-duration:var(--q-flat)}.busy.show.out{transition:none}}
@@ -1452,7 +1453,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .subj-ico{position:relative;width:92px;height:60px;border-radius:var(--r-md);border:var(--bw-edge) solid var(--edge);background:var(--surface);display:flex;align-items:center;justify-content:center;box-shadow:var(--edge-in)}
 .subj.soon .subj-ico{border-color:var(--off);box-shadow:inset 0 0 0 .34px var(--off)}   /* 3.130.0 (the owner, Brilliant's tiles) a tile not yet open has a very light line that melts into the bar */
 .subj-ico{border-radius:var(--r-btn)}.subj-ico:before{content:'';position:absolute;top:-2px;right:-2px;bottom:-2px;left:-2px;border:2px solid var(--primary);border-radius:var(--r-btn);background:var(--path-done);box-shadow:inset 0 0 0 .34px var(--primary);opacity:0;transition:opacity var(--t-quick) var(--ease-quick)}.subj.on .subj-ico:before{opacity:1}.subj-ico .chi{position:relative}   /* 3.131.0 (the owner, Brilliant measured on his phone) tiles with 16 px corners and 14 px names; the open subject as a passed panel: its colour and ground, its line as thick as the others' (3.132.0, the owner: a thinner line broke the sameness) */
-.phone.bar-top::after{display:none;opacity:0;transition:opacity var(--t-soft) var(--ease-soft),display var(--t-soft) allow-discrete}   /* 3.131.0 under the pinned subject bar the top fade has nothing to blend, and it dimmed the tiles' top line; 3.319.0 it goes and comes with the page (it was one picture) */
+.phone.bar-top::after{display:none;opacity:0;transition:opacity var(--t-soft) var(--ease-soft),display var(--t-soft) allow-discrete}   /* 3.131.0 under the pinned subject bar the top fade has nothing to blend, and it dimmed the tiles' top line; 3.320.0 it goes and comes with the page (it was one picture) */
 @starting-style{.phone::after{opacity:0}}
 .subj-t{font-family:'IOPET Label',var(--font-display);font-size:var(--fs-sm);font-weight:700;margin-top:8px;line-height:1.2;white-space:nowrap;letter-spacing:var(--ls-2xl)}   /* 3.120.0 (the owner, Brilliant's bar) the subjects in English, bold and close-set, in Inter */
 .subj.on .subj-t{color:var(--ink);font-weight:700}
@@ -1645,7 +1646,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
   animation:qd-fill var(--t-dot) var(--ease-dot) var(--q-ans) backwards,qd-show var(--t-dot-in) linear var(--q-ans) backwards}   /* transform and opacity only: drawn by the graphics chip at the screen's own rate (60 to 144 Hz), whatever the page does meanwhile */
 @keyframes qd-fill{from{transform:scale(.15)}}
 @keyframes qd-show{from{opacity:0}}
-.tr-dot.ok-in::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;border-radius:inherit;background:var(--win);will-change:transform,opacity;animation:qd-fill var(--t-dot) var(--ease-dot) var(--q-ans) backwards,qd-show var(--t-dot-in) linear var(--q-ans) backwards}   /* 3.319.0 a Training level's dot, the same */
+.tr-dot.ok-in::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;border-radius:inherit;background:var(--win);will-change:transform,opacity;animation:qd-fill var(--t-dot) var(--ease-dot) var(--q-ans) backwards,qd-show var(--t-dot-in) linear var(--q-ans) backwards}   /* 3.320.0 a Training level's dot, the same */
 .q-dots .qd-b{position:relative;flex:none;display:block;padding:0;border:0;background:none;border-radius:50%}
 .q-dots .qd-b::before{content:'';position:absolute;top:-16px;right:-4px;bottom:-16px;left:-4px}   /* a 44 px tall place to tap; half the gap on each side */
 .q-dots.scroll{justify-content:flex-start;padding:0 12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%)}
@@ -1699,7 +1700,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .opts.grid:not(.short) .opt-btn{min-height:128px}   /* 3.247.0 (the owner) drawn options: one tile size in every question, so they stand in one place */
 .qz.fp .opts.grid .opt-btn{min-height:96px;height:96px;padding:0}.qz.fp .figs .fig{zoom:1;--fig-k:1}.qz.fp .figs .fig svg{max-width:none}   /* 3.258.0 (the owner, B) a piece question: one 96 px tile, the piece at the square's own scale */
 .qz .opt-btn{border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);font-weight:400;min-height:60px;
-  transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift),color var(--t-state) var(--ease-swift),box-shadow var(--t-state) var(--ease-swift),text-shadow var(--t-state) var(--ease-swift),opacity var(--t-state) var(--ease-std)}   /* 3.319.0 each of an option's looks grows out of the one before, from what it shows at that moment (optsPick) */
+  transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift),color var(--t-state) var(--ease-swift),box-shadow var(--t-state) var(--ease-swift),text-shadow var(--t-state) var(--ease-swift),opacity var(--t-state) var(--ease-std)}   /* 3.320.0 each of an option's looks grows out of the one before, from what it shows at that moment (optsPick) */
 .qz .opt-btn:active{transform:none}   /* 3.56.0 Brilliant's (the owner): a touch on an option changes its colours only; nothing moves (felt by the knock and the sound) */
 .qz .opts.grid.short .opt-btn{min-height:64px;font-weight:400}
 .qz .opts .opt-btn{font-size:var(--fs-in)}.qz .opts.grid.short .opt-btn{min-height:60px;font-size:var(--fs-in)}   /* 3.158.0 (the owner, Brilliant measured on his phone) an option as Brilliant's: 60 px tall, its words 16 px (a capital 11.7 px, ours was 12.7) */
@@ -1707,10 +1708,10 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .opt-mk .li{width:14px;height:14px;stroke-width:3.2}
 .qz .opt-btn.sel{border-color:var(--neutral);background:var(--off);box-shadow:inset 0 0 0 .34px var(--neutral);color:var(--neutral)}   /* 3.168.0 (the owner, 9 Dec 2026: a student took the flame for "wrong"): the choice in Check's charcoal, its border and words alike, on a light grey */   /* the student's choice: the flame, its border and its words alike (3.56.0, Brilliant's, the owner) */
 .qz .opt-btn.sel-in{animation:q-sel var(--t-state) var(--ease-swift)}
-.qz .opts.held-o .opt-btn:not(.sel):not(.wrong):not(.out){opacity:.65}   /* 3.240.0 (the owner, 14 Dec 2026) the chosen option stands out: the others at 65 %, as in Training; the one already found wrong stays at its 40 % (3.319.0: it came back to 65) */
+.qz .opts.held-o .opt-btn:not(.sel):not(.wrong):not(.out){opacity:.65}   /* 3.240.0 (the owner, 14 Dec 2026) the chosen option stands out: the others at 65 %, as in Training; the one already found wrong stays at its 40 % (3.320.0: it came back to 65) */
 .qz .opts.held-in .opt-btn:not(.sel):not(.out){animation:q-dimo var(--t-state) var(--ease-std)}
 @keyframes q-dimo{from{opacity:1}to{opacity:.65}}
-/* 3.319.0 (the owner: every small glitch) an answer sets out from what the options showed: the others from their 65 % (.from-h), an option chosen
+/* 3.320.0 (the owner: every small glitch) an answer sets out from what the options showed: the others from their 65 % (.from-h), an option chosen
    and then skipped from its charcoal (.was-sel). They all jumped to full in one picture first */
 .qz .opts.from-h .opt-btn:not(.was-sel){--o0:.65}
 .qz .opt-btn .fv-l,.qz .opt-btn .fv-k,.qz .opt-btn .fv-f,.qz .opt-btn .fig-line,.qz .opt-btn .fig-hub{transition:stroke var(--t-state) var(--ease-swift),fill var(--t-state) var(--ease-swift)}
@@ -1731,7 +1732,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .opts .opt-btn.ok-in{animation-name:q-ok-r}
 .qz .opts .opt-btn.ok-show{animation-name:q-show-r}
 .qz .opts .opt-btn.wrong.shake,.qz .opts .opt-btn.wrong.fade{animation-name:q-bad-r}
-.qz.q-try .opts .opt-btn.wrong.fade{animation:q-try-out-r var(--t-fade) var(--ease-std) var(--q-try) backwards,q-try-in-r var(--t-rise) var(--ease-std) backwards}   /* 3.319.0 it comes out of the choice's charcoal (it changed in one picture since 3.143.0), at once and quickly: its second in the sheet's colour stays whole (§0 row 23) */
+.qz.q-try .opts .opt-btn.wrong.fade{animation:q-try-out-r var(--t-fade) var(--ease-std) var(--q-try) backwards,q-try-in-r var(--t-rise) var(--ease-std) backwards}   /* 3.320.0 it comes out of the choice's charcoal (it changed in one picture since 3.143.0), at once and quickly: its second in the sheet's colour stays whole (§0 row 23) */
 @keyframes q-sel-r{from{background-color:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}}
 @keyframes q-ok-r{from{background-color:var(--off);color:var(--neutral);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral)}}
 @keyframes q-show-r{from{opacity:var(--o0,1);background-color:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}}
@@ -1796,7 +1797,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .q-dock .q-ghost .btn-check{animation:none}   /* 3.263.0 (the owner, 15 Dec 2026, Brilliant): Check pressed, Skip steps back with it, grey and out of reach */
 .qz .q-dock .q-ghost .btn-check{transform:translateY(4px);-webkit-text-fill-color:currentColor}.qz .q-dock .q-ghost.up .btn-check{transform:none}   /* 3.284.2 (the owner's bug, 19 Dec 2026: the buttons jumped as a sheet came or went) the grey Check behind a sheet lies where a grey Check lies (sunk, 4 px down), so it does not hop up as the sheet comes over a pressed Check, nor down as Try again goes; Skip pressed while Check was up: it stays up. Its word whole, as a grey Check's (the 88 % is for a button that can be pressed) */
 .qz .q-dock .q-ghost.back .q-skip{background:transparent;color:var(--ink-skip);border-color:var(--edge);box-shadow:0 2px 0 var(--edge),var(--edge-in);transition:none}   /* 3.284.2 Try again tapped: under the going sheet Skip is already the Skip that comes back, so nothing changes as the sheet leaves */
-/* 3.319.0 (the owner: every small glitch) they turn grey out of what they showed, in --t-state: after Check (.ck) Skip from its 35 % and the ring into the word; after Skip (.sk) Skip from under the finger, and a Check that was up from its charcoal. It was one picture */
+/* 3.320.0 (the owner: every small glitch) they turn grey out of what they showed, in --t-state: after Check (.ck) Skip from its 35 % and the ring into the word; after Skip (.sk) Skip from under the finger, and a Check that was up from its charcoal. It was one picture */
 .qz .q-dock .q-ghost.ck .q-skip,.trm-bar.ck .trm-skip{animation:gh-skip var(--t-state) var(--ease-std)}@keyframes gh-skip{from{opacity:.35;background:transparent;color:var(--ink-skip);border-color:var(--edge);box-shadow:0 2px 0 var(--edge),var(--edge-in)}}
 .qz .q-dock .q-ghost.sk .q-skip{animation:gh-skip-p var(--t-state) var(--ease-std)}@keyframes gh-skip-p{from{background:transparent;color:var(--ink-skip);border-color:var(--edge);box-shadow:var(--edge-in);transform:translateY(2px)}}
 .qz .q-dock .q-ghost.up .btn-check{animation:gh-up var(--t-state) var(--ease-std)}@keyframes gh-up{from{background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}}
@@ -1852,7 +1853,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .gm-key.del{color:var(--ink3)}
 .gm-key.del .li{width:22px;height:22px;stroke-width:1.6}   /* 3.61.0 (the owner) the delete key quiet: thin, a step darker than its edge only */
 .gm.over .gm-key{opacity:.4}   /* answered: the tools step back */
-.gm.over-in .gm-key{animation:q-dim var(--t-fade) var(--ease-std) var(--q-dim) backwards}   /* 3.319.0 as the options do (in one picture before: the page is drawn anew, so their transition never ran) */
+.gm.over-in .gm-key{animation:q-dim var(--t-fade) var(--ease-std) var(--q-dim) backwards}   /* 3.320.0 as the options do (in one picture before: the page is drawn anew, so their transition never ran) */
 @media (max-height:720px){.qz>.gm{margin-top:32px}.gm-keys{margin-top:8px}}   /* a short screen: the game a little closer together */
 /* checked: as an option speaks (§12.15) */
 .gm .ok{border-color:var(--right);background:var(--right-opt-bg);box-shadow:inset 0 0 0 .34px var(--right)}   /* 3.41.0 a game's right answer: the same family */
@@ -2044,7 +2045,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pay-btn{width:auto;flex:1 1 130px;min-height:var(--tap);margin:4px;padding:8px 12px;text-decoration:none}
 .code-form>*+*{margin-top:12px}
 .code-form input{letter-spacing:1.5px;text-transform:uppercase;font-weight:600}
-b.sel,.adm-code.sel{-webkit-user-select:all;user-select:all}   /* 3.319.0 only what is to be copied: it took a chosen option too (.opt-btn.sel), whose letter turned blue under a second tap */
+b.sel,.adm-code.sel{-webkit-user-select:all;user-select:all}   /* 3.320.0 only what is to be copied: it took a chosen option too (.opt-btn.sel), whose letter turned blue under a second tap */
 .seg.wrap{flex-wrap:wrap}
 .seg.wrap .seg-btn{flex:1 1 100%;margin:2px 0}
 .adm-lbl{margin-top:12px !important;margin-bottom:8px}
@@ -2242,7 +2243,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .tr-dot::before{content:'';position:absolute;top:-16px;bottom:-16px;left:-4px;right:-4px}
 .tr-dot.done{background:var(--win)}
 .tr-dot.on{background:var(--line-2);box-shadow:0 0 0 3px var(--bg),0 0 0 4.75px var(--dot-ring)}
-.tr-dot.done.on{background:var(--win)}.tr-dot.done.on.ok-in{background:var(--line-2)}   /* 3.319.0 the green grows out of it, as a set's dot (.q-dots .qd.ok-in) */
+.tr-dot.done.on{background:var(--win)}.tr-dot.done.on.ok-in{background:var(--line-2)}   /* 3.320.0 the green grows out of it, as a set's dot (.q-dots .qd.ok-in) */
 .tr-dot.miss{background:var(--ink3)}   /* 3.230.0 a level missed or skipped in this play: as a set's dot (.q-dots .qd.miss) */
 .tr-stage{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:40px;padding:24px 24px 24px}
 .tr-zones{display:flex;justify-content:center}
@@ -2381,15 +2382,15 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-big .trm-box.sel .trm-bx{fill:var(--off);stroke:var(--neutral)}
 .trm-big .trm-box.sel{color:var(--neutral);background:none;box-shadow:none}
 .trm-big .trm-box.bad{color:var(--hl1-e)}
-.trm-bad{color:var(--hl1-e)}.trm-bad.in{animation:trm-bad var(--t-state) var(--ease-std)}@keyframes trm-bad{from{color:var(--ink)}}@media (prefers-reduced-motion:reduce){.trm-bad.in{animation:none}}   /* 3.319.0 a wrong part goes over into its yellow */
-.trm-under{position:absolute;left:0;top:0;z-index:-1}.trm-big{isolation:isolate}   /* 3.319.0 the empty box under an option that is landing in it */
+.trm-bad{color:var(--hl1-e)}.trm-bad.in{animation:trm-bad var(--t-state) var(--ease-std)}@keyframes trm-bad{from{color:var(--ink)}}@media (prefers-reduced-motion:reduce){.trm-bad.in{animation:none}}   /* 3.320.0 a wrong part goes over into its yellow */
+.trm-under{position:absolute;left:0;top:0;z-index:-1}.trm-big{isolation:isolate}   /* 3.320.0 the empty box under an option that is landing in it */
 .trm-big.won .trm-box{color:var(--right-opt);background:none;box-shadow:none}
 .trm-big.won .trm-bx{fill:var(--right-opt-bg);stroke:var(--right-opt)}
 .trm-big.won svg{filter:var(--tr-drop)}
 .trm-el{display:inline-flex;align-items:center;justify-content:center;line-height:0;padding:4px}
 .trm-el.turn svg{animation:trm-turn var(--t-fade) var(--ease-std)}
 .trm-ar.turn{animation:trm-turn var(--t-fade) var(--ease-std);transform-origin:50px 50px}   /* 3.231.0 an arrow turned in the figure */
-@keyframes trm-turn{from{transform:rotate(var(--tn,-45deg))}}   /* --tn: tapped again on its way round, from there (3.319.0) */
+@keyframes trm-turn{from{transform:rotate(var(--tn,-45deg))}}   /* --tn: tapped again on its way round, from there (3.320.0) */
 .tr-stage>*{transition:opacity var(--t-state) var(--ease-std)}   /* 3.239.0 (the owner, 14 Dec 2026) a piece in hand: the other pieces 35 % fainter, the rest (the figure, the row) 15 % */
 .tr-stage.trm-hold>*:not(.trm-tray):not(.trm-pool){opacity:.85}
 .tr-stage.trm-hold .trm-pc:not(.sel):not(.in){opacity:.65}
@@ -2403,7 +2404,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .trm-box.trm-pc{padding:8px}
 .trm-big .trm-box.trm-pc{padding:0}   /* 3.245.0 (the owner, 14 Dec 2026) filled, the big box stays exactly where and as big as it was: no 8 px of touch room round it there */
 .trm-bar{display:flex;gap:12px}
-.trm-bar.ghost{pointer-events:none}.trm-bar.ghost .trm-skip{background:var(--off);color:var(--ink-off);border-color:transparent;box-shadow:none;transform:none}.trm-bar.out{opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--t-state) var(--ease-std),visibility 0s linear var(--t-state)}@media (prefers-reduced-motion:reduce){.trm-bar.out{transition:none}}   /* 3.319.0 (the owner: every small glitch) under the result's sheet they lie grey, as in a set (.q-ghost); as the answer shows itself they fade out (both were gone in one picture) */
+.trm-bar.ghost{pointer-events:none}.trm-bar.ghost .trm-skip{background:var(--off);color:var(--ink-off);border-color:transparent;box-shadow:none;transform:none}.trm-bar.out{opacity:0;visibility:hidden;pointer-events:none;transition:opacity var(--t-state) var(--ease-std),visibility 0s linear var(--t-state)}@media (prefers-reduced-motion:reduce){.trm-bar.out{transition:none}}   /* 3.320.0 (the owner: every small glitch) under the result's sheet they lie grey, as in a set (.q-ghost); as the answer shows itself they fade out (both were gone in one picture) */
 .trm-bar .btn{margin:0}
 .trm-bar .trm-skip{flex:0 0 86px;padding-left:12px;padding-right:12px;border:var(--bw-edge) solid var(--edge);color:var(--ink-skip);font-weight:var(--fw-btn);box-shadow:0 2px 0 var(--edge),var(--edge-in);background:transparent}   /* the quiz's own Skip and Check */
 .trm-bar .trm-skip:active,.trm-bar .trm-skip.prs{transform:translateY(2px);box-shadow:var(--edge-in)}
@@ -2448,13 +2449,13 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .gf-pc.gf-out{opacity:.4;cursor:default}
 .gf-pc.gf-float{position:absolute;left:0;top:0;z-index:50;cursor:grabbing;pointer-events:none;will-change:transform}
 .gf-pc.gf-spin>svg{animation:gf-spin var(--t-fade) var(--ease-std);will-change:transform}
-@keyframes gf-spin{from{transform:rotate(var(--tn,-90deg))}}   /* --tn: a tap while it still turns: on from there (3.319.0) */
+@keyframes gf-spin{from{transform:rotate(var(--tn,-90deg))}}   /* --tn: a tap while it still turns: on from there (3.320.0) */
 .gf-zone.gf-won-z{filter:var(--tr-drop)}
 .gf-zone.gf-won-z>.gf-fig{visibility:hidden}
 .gf-zone.gf-won-z>.gf-pc .gf-c{fill:none;stroke:var(--right-opt);stroke-opacity:.5}
 .gf-zone.gf-won-z>.gf-pc .gf-o{stroke:var(--right-opt);stroke-opacity:.8}
 .gf-zone.gf-won-z>.gf-pc{filter:none;cursor:default}
-/* 3.319.0 a figure's look goes over into its next one (lookOver): the old drawing over the new one, their two fades added up */
+/* 3.320.0 a figure's look goes over into its next one (lookOver): the old drawing over the new one, their two fades added up */
 .look-box{position:relative;isolation:isolate}.look-was{position:absolute !important;margin:0;pointer-events:none}.look-was,.look-was *{animation:none !important;transition:none !important}
 .look-was,.look-now{mix-blend-mode:plus-lighter;will-change:opacity}
 .gf-wf{fill:var(--right-opt-bg)}
@@ -2468,24 +2469,31 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .qz.ln .ln-t{margin-bottom:8px}
 .qz.ln .ln-go{flex:1}
 .calm .gm-fit *{animation:none !important;transition:none !important}
+/* 3.319.0 a line round a DP is its hexagon too, --rw thick, --rc its colour: where the picture stands on the cover's page, the font in the wheel's middle, the colour chosen, a keyboard's focus */
+.pf-dp:after,.pe-pic:after{content:'';position:absolute;top:0;right:0;bottom:0;left:0;display:none;--rw:2px;--rc:var(--purple)}
+.pf-dp:focus-visible:after,.pe-pic:focus-visible:after{display:block}   /* (a rule of its own: a browser that does not know :focus-visible leaves out the whole rule it stands in) */
+.crop-dp,.de-rg,.de-cs button:before,.pf-dp:after,.pe-pic:after{border:var(--rw) solid var(--rc)}
+@supports ((-webkit-clip-path:polygon(0 0)) or (clip-path:polygon(0 0))){.crop-dp,.de-rg,.de-cs button:before,.pf-dp:after,.pe-pic:after{border:0;background:var(--rc);-webkit-clip-path:polygon(evenodd,0 50%,25% 6.66667%,75% 6.66667%,100% 50%,75% 93.33333%,25% 93.33333%,0 50%,calc(var(--rw) * 1.1538) 50%,calc(25% + var(--rw) * .5769) calc(6.66667% + var(--rw)),calc(75% - var(--rw) * .5769) calc(6.66667% + var(--rw)),calc(100% - var(--rw) * 1.1538) 50%,calc(75% - var(--rw) * .5769) calc(93.33333% - var(--rw)),calc(25% + var(--rw) * .5769) calc(93.33333% - var(--rw)),calc(var(--rw) * 1.1538) 50%);clip-path:polygon(evenodd,0 50%,25% 6.66667%,75% 6.66667%,100% 50%,75% 93.33333%,25% 93.33333%,0 50%,calc(var(--rw) * 1.1538) 50%,calc(25% + var(--rw) * .5769) calc(6.66667% + var(--rw)),calc(75% - var(--rw) * .5769) calc(6.66667% + var(--rw)),calc(100% - var(--rw) * 1.1538) 50%,calc(75% - var(--rw) * .5769) calc(93.33333% - var(--rw)),calc(25% + var(--rw) * .5769) calc(93.33333% - var(--rw)),calc(var(--rw) * 1.1538) 50%)}}
 /* 3.303.0 (the owner, 23 Dec 2026) the DP editor: one DP that stands in one place on every step; only the settings under it change */
 .page.de{touch-action:pan-y;display:flex;flex-direction:column;min-height:0;height:100%;overflow:hidden;-webkit-user-select:none;user-select:none}.de .sm-dock{position:relative;margin-top:0 !important}.de.kb .sm-dock{display:none}
 .de-room{flex:1;min-height:0;position:relative}
 .de-box{position:absolute;top:0;left:50%;z-index:6;touch-action:none;will-change:transform}.de-box .crop-win{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;border-radius:var(--r-md);background:var(--surface-3);visibility:hidden;opacity:0;transition:opacity var(--t-fade) linear,visibility var(--t-fade) linear}.de[data-n="1"] .crop-win{visibility:visible;opacity:1}
-.de-box .crop-ring{border-radius:0;box-shadow:none;background:var(--scrim)}.de-box .dpv{position:absolute;top:0;right:0;bottom:0;left:0}.de[data-n="1"] .de-box.moving .crop-grid{opacity:1}.de-box .dp-t{will-change:transform;outline:0 dashed;outline-offset:-3px}.de-box.mv .dp-t{outline-width:1px}
+.de-box .dpv{position:absolute;top:0;right:0;bottom:0;left:0}.de[data-n="1"] .de-box.moving .crop-grid{opacity:1}.de-box .dp-t{will-change:transform;outline:0 dashed;outline-offset:-3px}.de-box.mv .dp-t{outline-width:1px}
 .de-st{position:absolute;right:0;bottom:0;left:0;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:4px;visibility:hidden;opacity:0;-webkit-transform:translate3d(28px,0,0);transform:translate3d(28px,0,0);transition:opacity var(--t-out) linear,visibility 0s var(--t-out),transform 0s var(--t-out)}.de-st.l{-webkit-transform:translate3d(-28px,0,0);transform:translate3d(-28px,0,0)}
 .de-st.on{visibility:visible;opacity:1;-webkit-transform:none;transform:none;transition:opacity var(--t-fade) linear var(--t-in-at),visibility 0s,transform var(--t-sheet) var(--ease-swift) var(--t-in-at),filter var(--t-state) linear}.calm .de-st{-webkit-transform:none;transform:none}@media (prefers-reduced-motion:reduce){.de-st,.de-st.l{-webkit-transform:none;transform:none}}
-/* 3.319.0 (the owner: every small glitch) words that change where they stand (the heading and Continue from step to step): the old ones go out over the new ones coming in, as a page's do (they were gone in one picture) */
+/* 3.320.0 (the owner: every small glitch) words that change where they stand (the heading and Continue from step to step): the old ones go out over the new ones coming in, as a page's do (they were gone in one picture) */
 .de .wd{animation:wd-in var(--t-fade) linear}.de .wd::after{content:attr(data-was);position:absolute;top:0;left:0;color:var(--ink);white-space:nowrap;opacity:0;pointer-events:none;animation:wd-out var(--t-out) linear}.de .btn.wd{position:relative}.de .btn.wd::after{right:0;bottom:0;display:flex;align-items:center;justify-content:center;color:var(--on-neutral)}@keyframes wd-in{from{color:transparent}}@keyframes wd-out{from{opacity:1}}
 /* the colour chosen for the shadow comes over the DP in --t-state, its ring and its word with it */
-.de-dp.cg stop{transition:stop-color var(--t-state) var(--ease-std)}.de-dp.cg text{transition:fill var(--t-state) var(--ease-std),stroke var(--t-state) var(--ease-std)}.de-cs button{transition:color var(--t-state) var(--ease-std)}.de-cs .dpv{transition:box-shadow var(--t-state) var(--ease-std)}@media (prefers-reduced-motion:reduce){.de-dp.cg stop,.de-dp.cg text,.de-cs button,.de-cs .dpv{transition:none}}
-.de-gr{border-radius:50%;overflow:hidden}.pe-ed.dp-pen{right:auto;bottom:auto;z-index:46;pointer-events:none}.dp-fly{position:absolute;z-index:45;border-radius:50% !important;pointer-events:none;will-change:transform;-webkit-transform-origin:0 0;transform-origin:0 0}
+.de-dp.cg stop{transition:stop-color var(--t-state) var(--ease-std)}.de-dp.cg text{transition:fill var(--t-state) var(--ease-std),stroke var(--t-state) var(--ease-std)}.de-cs button{transition:color var(--t-state) var(--ease-std)}.de-cs button:before{opacity:0;transition:opacity var(--t-state) var(--ease-std)}.de-cs .on:before{opacity:1}@media (prefers-reduced-motion:reduce){.de-dp.cg stop,.de-dp.cg text,.de-cs button,.de-cs button:before{transition:none}}
+.de-gr{overflow:hidden}.pe-ed.dp-pen{right:auto;bottom:auto;z-index:46;pointer-events:none}.dp-fly{position:absolute;z-index:45;-webkit-clip-path:var(--hex);clip-path:var(--hex);pointer-events:none;will-change:transform;-webkit-transform-origin:0 0;transform-origin:0 0}
 .de-st .de-hint{margin:auto 0}.de-ls{width:100%}
 .de-st.up{justify-content:flex-start;padding-top:24px}.de-st.mid{justify-content:center}.de-st .crop-zoom{margin-top:0}.de-st>*{flex:none}.de-in{width:100%;max-width:360px;margin:0 auto}.de-in input{text-align:center}.de-st .seg{width:100%;max-width:360px;margin:16px auto 0}.de-st .seg-btn:disabled{opacity:.4}.de-nt{margin-top:12px;color:var(--ink2);font-size:var(--fs-sm);line-height:20px;text-align:center}.de-st .link{align-self:center}
 .de-rw{display:flex;align-items:center;width:100%;max-width:360px;margin:0 auto;color:var(--ink2);font-size:var(--fs-sm);font-weight:600}.de-rw+.de-rw{margin-top:24px}.de-rw span{flex:none;width:92px}.de-rw input{margin:0}
-.de-cs{display:flex;justify-content:space-between;width:100%;max-width:360px;margin:0 auto 20px}.de-cs button{width:72px;padding:0;color:var(--ink2);font-size:var(--fs-xs);font-weight:600;line-height:16px;text-align:center}.de-cs .dpv{--dv:60px;width:60px;height:60px;margin:0 auto 8px;box-shadow:0 0 0 2px var(--bg),0 0 0 4px transparent}.de-cs .on{color:var(--ink)}.de-cs .on .dpv{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.de-cs{display:flex;justify-content:space-between;width:100%;max-width:360px;margin:0 auto 20px}.de-cs button{width:72px;padding:0;color:var(--ink2);font-size:var(--fs-xs);font-weight:600;line-height:16px;text-align:center}.de-cs .dpv{--dv:69.231px;top:-4.615px;width:var(--dv);height:var(--dv);margin:0 auto -1.231px}.de-cs button{position:relative}.de-cs .on{color:var(--ink)}.de-cs button:before{content:'';position:absolute;top:-9.231px;left:calc(50% - 39.231px);width:78.462px;height:78.462px;--rw:2px;--rc:var(--ink)}
 @media (max-height:700px){.de-rw+.de-rw{margin-top:8px}.de-cs{margin-bottom:8px}}
-.de-wh{position:relative;height:178px;margin:0 -24px;overflow:hidden;touch-action:none;cursor:grab}.de-it{position:absolute;top:0;left:calc(50% - 38px);width:76px;will-change:transform}.de-it .dpv{--dv:76px;width:76px;height:76px;pointer-events:none}.de-rg{position:absolute;top:14px;left:50%;width:104px;height:104px;margin-left:-52px;border:2px solid var(--ink);border-radius:50%;pointer-events:none}.de-fn{position:absolute;right:0;bottom:12px;left:0;color:var(--ink2);font-size:var(--fs-sm);font-weight:600;text-align:center;pointer-events:none}
+@media (max-width:349px){.de-cs .dpv{--dv:57.692px;top:-3.846px;margin-bottom:.308px}.de-cs button:before{top:-8.462px;left:calc(50% - 33.462px);width:66.923px;height:66.923px}}
+.de:not(.pp) .de-st>*{position:relative;z-index:7}   /* the DP's square box ends a little under the hexagon: what stands there is still tapped */
+.de-wh{position:relative;height:178px;margin:0 -24px;overflow:hidden;touch-action:none;cursor:grab}.de-it{position:absolute;top:0;left:calc(50% - 42px);width:84px;will-change:transform}.de-it .dpv{--dv:84px;width:84px;height:84px;pointer-events:none}.de-rg{position:absolute;top:8.308px;left:calc(50% - 57.692px);width:115.385px;height:115.385px;--rw:2px;--rc:var(--ink);pointer-events:none}.de-fn{position:absolute;right:0;bottom:12px;left:0;color:var(--ink2);font-size:var(--fs-sm);font-weight:600;text-align:center;pointer-events:none}
 .de-sc{position:absolute;top:-100px;right:-24px;bottom:-200px;left:-24px;z-index:6;display:none}.de.pp .de-sc{display:block}.de .sub-header,.de .sm-dock{-webkit-backface-visibility:hidden;backface-visibility:hidden}.de .sub-header,.de .sm-dock{transition:filter var(--t-state) linear,opacity var(--t-state) linear}.de.pp .sub-header,.de.pp .sm-dock,.de.pp .de-st.on{-webkit-filter:blur(8px);filter:blur(8px);opacity:.5}
 .de-pop{position:absolute;left:50%;z-index:7;width:264px;margin-left:-132px;padding:8px 20px;border:var(--bw-opt) solid var(--edge);border-radius:var(--r-md);background:var(--modal);box-shadow:0 12px 40px var(--shade-near);visibility:hidden;opacity:0;-webkit-transform-origin:50% 0;transform-origin:50% 0;-webkit-transform:scale(.6);transform:scale(.6);transition:transform var(--t-sheet) var(--ease-swift),opacity var(--t-tick) linear,visibility var(--t-sheet)}.de.pp .de-pop{visibility:visible;opacity:1;-webkit-transform:none;transform:none}.de.pp.dr .de-pop{opacity:0;pointer-events:none}.de-pop .de-rw+.de-rw{margin-top:0}.de-pop span{width:52px}.de-pop .seg{margin:4px 0 8px}
 </style>
@@ -6456,7 +6464,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.319.0',
+  VERSION: '3.320.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -6648,7 +6656,7 @@ function dpName(u) {
   return '';
 }
 /* 3.303.0 (the owner, 23 Dec 2026) how the DP name looks, chosen in the DP editor (u.dps; private, as the picture). off: no name at all;
-   cv: along the round; en, hi: its hand; tx, ts: the words' strength and shadow; bd: bold; sz: size (null: the hand's own); ox, oy: moved from
+   cv: curved; en, hi: its hand; tx, ts: the words' strength and shadow; bd: bold; sz: size (null: the hand's own); ox, oy: moved from
    its first place; ht, eb, dk, col: the dark foot's height, soft edge, strength and colour */
 var DP0 = { off: 0, cv: 1, en: 'kaushan', hi: 'tiro', tx: 100, ts: 30, bd: 0, sz: null, ox: 0, oy: 0, ht: 45, eb: 40, dk: 100, col: 0 },
   DP_EN = [['kaushan', 'Kaushan', 24, 'IOPET Hand'], ['dancing', 'Dancing', 26], ['pacifico', 'Pacifico', 20], ['satisfy', 'Satisfy', 24], ['courgette', 'Courgette', 22], ['caveat', 'Caveat', 29], ['grand', 'Grand Hotel', 29], ['outfit', 'Outfit', 22], ['iopet', 'IOPET', 21, 'IOPET Sans']],
@@ -6674,15 +6682,15 @@ function dpOf(u) { var o = {}, k, v = u.dps || DP0; for (k in DP0) o[k] = v[k]; 
 function dpFace(u, named) { var h = avatarHtml(u); return named ? h.replace('"prof-avatar', '"prof-avatar named') : h; }
 var DP_NS = 'http://www.w3.org/2000/svg', dpId = 0, dpGot = {}, dpLive = [];
 function dpEl(n, a, p) { var e = document.createElementNS(DP_NS, n), k; for (k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
-/* a DP is built once in its round (el holds the picture already); after that only its numbers change, so a slider or a finger draws no photo again */
+/* a DP is built once in its hexagon (el holds the picture already); after that only its numbers change, so a slider or a finger draws no photo again */
 function dpMake(el) {
   var q = { el: el, id: ++dpId, st: [] }, i, g;
-  q.sv = dpEl('svg', { viewBox: '0 0 162 162', 'aria-hidden': 'true', focusable: 'false' }, el);
+  q.sv = dpEl('svg', { viewBox: '0 0 180 180', 'aria-hidden': 'true', focusable: 'false' }, el);
   g = dpEl('linearGradient', { id: 'dpg' + q.id, x1: 0, y1: 0, x2: 0, y2: 1 }, dpEl('defs', {}, q.sv));
   for (i = 0; i <= 16; i++) q.st.push(dpEl('stop', {}, g));
-  dpEl('rect', { x: -1, y: -1, width: 164, height: 164, fill: 'url(#dpg' + q.id + ')' }, q.sv);
+  dpEl('rect', { x: 0, y: 0, width: 180, height: 180, fill: 'url(#dpg' + q.id + ')' }, q.sv);
   q.nl = dpEl('svg', { 'class': 'dp-t', 'aria-hidden': 'true', focusable: 'false' }, el);
-  dpEl('path', { id: 'dpc' + q.id, d: 'M16 127Q81 159 146 127' }, dpEl('defs', {}, q.nl));
+  dpEl('path', { id: 'dpc' + q.id, d: DP_ARC }, dpEl('defs', {}, q.nl));
   q.g = dpEl('g', {}, q.nl); q.t = dpEl('text', {}, q.g);
   return q;
 }
@@ -6690,7 +6698,7 @@ function dpShade(q, o) {
   var L = 0.92 - 0.42 * o.ht / 100, w = 0.004 + 0.16 * o.eb / 100, a = Math.max(0, L - w), b = L + w, i, y, t;
   for (i = 0; i <= 16; i++) {
     y = a + (b - a) * i / 16; t = Math.max(0, Math.min(1, (y - (L - w)) / (2 * w)));
-    q.st[i].setAttribute('offset', Math.min(1, y).toFixed(4)); q.st[i].setAttribute('stop-color', DP_COL[o.col][1]); q.st[i].setAttribute('stop-opacity', (o.dk / 100 * t * t * (3 - 2 * t)).toFixed(3));
+    q.st[i].setAttribute('offset', ((1 + 13 * Math.min(1, y)) / 15).toFixed(4)); q.st[i].setAttribute('stop-color', DP_COL[o.col][1]); q.st[i].setAttribute('stop-opacity', (o.dk / 100 * t * t * (3 - 2 * t)).toFixed(3));
   }
 }
 function dpBold(q, o) { q.t.setAttribute('stroke-width', (o.bd / 100 * 0.07 * (q.b || 24)).toFixed(2)); }
@@ -6700,9 +6708,9 @@ function dpLook(q, o) {
 }
 /* The name is drawn once, as large as it may ever be, on a sheet of its own. Moving it and changing its size only move and scale that sheet:
    no letter is laid out or drawn again, so nothing trembles and nothing waits.
-   Its room is the piece of the round below y = DP_LOW (never on the face). D: the letters' outer corners round the anchor; the limits are exact
+   Its room is the piece of the hexagon below y = DP_LOW (never on the face). D: the letters' outer corners round the anchor; the limits are exact
    (no steps), and the name goes to the point of its room nearest to the finger: along an edge it slides. */
-var DP_LOW = 106, DP_RAD = 78, DP_MIN = 13, DP_MAX = 34;
+var DP_LOW = 114, DP_IN = 75, DP_MIN = 13, DP_MAX = 34, DP_ARC = 'M25 136Q90 168 155 136';
 function dpHull(p) {
   function h(q) { var r = [], i, n; for (i = 0; i < q.length; i++) { while ((n = r.length) > 1 && (r[n - 1][0] - r[n - 2][0]) * (q[i][1] - r[n - 2][1]) - (r[n - 1][1] - r[n - 2][1]) * (q[i][0] - r[n - 2][0]) <= 0) r.pop(); r.push(q[i]); } r.pop(); return r; }
   p.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
@@ -6711,55 +6719,60 @@ function dpHull(p) {
 function dpPoints(t, fs, ay) {
   var n = t.getNumberOfChars(), r = [], i, a, b;
   for (i = 0; i < n; i++) {
-    try { a = t.getStartPositionOfChar(i); b = t.getEndPositionOfChar(i); r.push([a.x - 81, a.y - fs * 0.72 - ay], [a.x - 81, a.y + fs * 0.16 - ay], [b.x - 81, b.y - fs * 0.72 - ay], [b.x - 81, b.y + fs * 0.16 - ay]); } catch (e) { /* a sign drawn with the letter before it */ }
+    try { a = t.getStartPositionOfChar(i); b = t.getEndPositionOfChar(i); r.push([a.x - 90, a.y - fs * 0.72 - ay], [a.x - 90, a.y + fs * 0.16 - ay], [b.x - 90, b.y - fs * 0.72 - ay], [b.x - 90, b.y + fs * 0.16 - ay]); } catch (e) { /* a sign drawn with the letter before it */ }
   }
   return dpHull(r);
 }
-function dpTop(D) { var i, m = 1e9; for (i = 0; i < D.length; i++) m = Math.min(m, D[i][1]); return m; }
-function dpRoom(D, k) {                          // straight above and below the middle: from where to where, at this size
-  var a = DP_LOW - 81 - k * dpTop(D), b = 1e9, i, x, h;
-  for (i = 0; i < D.length; i++) { x = k * D[i][0]; if (Math.abs(x) >= DP_RAD) return null; h = Math.sqrt(DP_RAD * DP_RAD - x * x); a = Math.max(a, -h - k * D[i][1]); b = Math.min(b, h - k * D[i][1]); }
-  return a <= b ? [a, b] : null;
+/* the edges of the name's room at size k, each as [x, y, c]: the anchor must keep x px + y py <= c. The hexagon's foot and its two lower sides, and the line it never goes above */
+function dpEdges(D, k) {
+  return [[0, 1], [0.8660254, 0.5], [-0.8660254, 0.5], [0, -1]].map(function (n, i) {
+    var m = -1e9, j;
+    for (j = 0; j < D.length; j++) m = Math.max(m, n[0] * D[j][0] + n[1] * D[j][1]);
+    return [n[0], n[1], (i === 3 ? 90 - DP_LOW : DP_IN) - k * m];
+  });
 }
-function dpNear(D, k, x, y) {
-  var L = DP_LOW - 81 - k * dpTop(D), R2 = DP_RAD * DP_RAD, C = [], i, j, a, b, d, e, h, mx, my, u, best = null, bd = 1e18;
-  function fits(x, y) { var i, a, b; if (y < L - 1e-6) return false; for (i = 0; i < C.length; i++) { a = x - C[i][0]; b = y - C[i][1]; if (a * a + b * b > R2 + 1e-5) return false; } return true; }
-  function tr(px, py) { var d = (px - x) * (px - x) + (py - y) * (py - y); if (d < bd && fits(px, py)) { bd = d; best = [px, py]; } }
-  for (i = 0; i < D.length; i++) C.push([-k * D[i][0], -k * D[i][1]]);
+function dpRoom(D, k) {                          // straight above and below the middle: from where to where, at this size
+  var E = dpEdges(D, k), b = Math.min(E[0][2], 2 * E[1][2], 2 * E[2][2]);
+  return -E[3][2] <= b ? [-E[3][2], b] : null;
+}
+function dpNear(D, k, x, y) {                    // the point of the room nearest to x, y: itself, the foot of its upright on an edge, or a corner
+  var E = dpEdges(D, k), i, j, a, b, d, u, best = null, bd = 1e18;
+  function fits(p, r) { for (var i = 0; i < 4; i++) if (E[i][0] * p + E[i][1] * r > E[i][2] + 1e-6) return false; return true; }
+  function tr(p, r) { var d = (p - x) * (p - x) + (r - y) * (r - y); if (d < bd && fits(p, r)) { bd = d; best = [p, r]; } }
   if (fits(x, y)) return [x, y];
-  if (y < L) tr(x, L);
-  for (i = 0; i < C.length; i++) { a = x - C[i][0]; b = y - C[i][1]; d = Math.sqrt(a * a + b * b); if (d > DP_RAD) tr(C[i][0] + a * DP_RAD / d, C[i][1] + b * DP_RAD / d); }
+  for (i = 0; i < 4; i++) { a = E[i]; d = a[0] * x + a[1] * y - a[2]; if (d > 0) tr(x - d * a[0], y - d * a[1]); }
+  for (i = 0; i < 4; i++) for (j = i + 1; j < 4; j++) { a = E[i]; b = E[j]; d = a[0] * b[1] - a[1] * b[0]; if (Math.abs(d) > 1e-9) tr((a[2] * b[1] - a[1] * b[2]) / d, (a[0] * b[2] - a[2] * b[0]) / d); }
   if (best) return best;
-  for (i = 0; i < C.length; i++) {
-    e = L - C[i][1]; if (Math.abs(e) < DP_RAD) { h = Math.sqrt(R2 - e * e); tr(C[i][0] + h, L); tr(C[i][0] - h, L); }
-    for (j = i + 1; j < C.length; j++) {
-      a = C[j][0] - C[i][0]; b = C[j][1] - C[i][1]; d = a * a + b * b; if (d < 1e-9 || d > 4 * R2) continue;
-      h = Math.sqrt(R2 / d - 0.25); mx = (C[i][0] + C[j][0]) / 2; my = (C[i][1] + C[j][1]) / 2; tr(mx - b * h, my + a * h); tr(mx + b * h, my - a * h);
-    }
-  }
-  if (best) return best;
-  u = dpRoom(D, k); return u ? [0, Math.max(u[0], Math.min(u[1], y))] : [0, L];
+  u = dpRoom(D, k); return [0, u ? Math.max(u[0], Math.min(u[1], y)) : -E[3][2]];
 }
 function dpWords(q, o, f) {
   var n = o.name, cv = o.cv && !dpHin(n), t = q.t, key = n + '|' + cv + '|' + f[0] + (dpGot[f[0]] || 0), i, b, w, lo, hi, m;
   q.sv.style.display = q.nl.style.display = n ? '' : 'none'; if (!n) return;
   if (q.k !== key) {
-    q.k = key; q.ay = cv ? 143 : 142; q.b = f[2];
+    q.k = key; q.ay = cv ? 152 : 151; q.b = f[2];
     while (t.firstChild) t.removeChild(t.firstChild);
-    t.style.fontFamily = "'" + dpFam(f) + "','IOPET Sans',sans-serif"; t.setAttribute('x', 81); t.setAttribute('y', 142); t.setAttribute('font-size', q.b); t.textContent = n;
+    t.style.fontFamily = "'" + dpFam(f) + "','IOPET Sans',sans-serif"; t.setAttribute('x', 90); t.setAttribute('y', 151); t.setAttribute('font-size', q.b); t.textContent = n;
     if (cv) { w = t.getComputedTextLength(); if (w > 126) { q.b = f[2] * 126 / w; t.setAttribute('font-size', q.b); } t.textContent = ''; t.removeAttribute('x'); t.removeAttribute('y'); dpEl('textPath', { href: '#dpc' + q.id, startOffset: '50%' }, t).textContent = n; }
     q.D = dpPoints(t, q.b, q.ay); lo = 0.1; hi = DP_MAX / q.b;
     if (dpRoom(q.D, hi)) lo = hi; else for (i = 0; i < 30; i++) { m = (lo + hi) / 2; if (dpRoom(q.D, m)) lo = m; else hi = m; }
     q.mx = lo * q.b; q.mn = Math.min(DP_MIN, q.mx); q.S = Math.max(1, lo);
     b = t.getBBox(); q.B = { x: b.x - 5, y: b.y - 2, w: b.width + 10, h: b.height + 4 }; b = q.B;
-    q.nl.setAttribute('viewBox', b.x + ' ' + b.y + ' ' + b.w + ' ' + b.h); q.nl.style.width = b.w * q.S / 1.62 + '%'; q.nl.style.height = b.h * q.S / 1.62 + '%';
+    q.nl.setAttribute('viewBox', b.x + ' ' + b.y + ' ' + b.w + ' ' + b.h); q.nl.style.width = b.w * q.S / 1.8 + '%'; q.nl.style.height = b.h * q.S / 1.8 + '%';
   }
   dpBold(q, o); dpSize(q, o, f);
 }
-function dpSize(q, o, f) { if (!o.name) return; if (f) q.df = f[2]; q.fs = o.sz === null ? Math.min(q.df, q.mx) : q.mn + (q.mx - q.mn) * o.sz / 100; dpMove(q, o.ox, o.oy); }
+/* no size chosen (sz null): the hand's own, or for a longer name the largest at which it still stands in the dark foot, not pushed up onto the face */
+function dpOwn(q, f) {
+  var lo = q.mn / q.b, hi = Math.min(f, q.mx) / q.b, y = q.ay - 90, i, k;
+  function low(k) { var r = dpRoom(q.D, k); return r && r[1] >= y - 5; }
+  if (low(hi)) return hi * q.b;
+  for (i = 0; i < 20; i++) { k = (lo + hi) / 2; if (low(k)) lo = k; else hi = k; }
+  return lo * q.b;
+}
+function dpSize(q, o, f) { if (!o.name) return; if (f) q.df = dpOwn(q, f[2]); q.fs = o.sz === null ? q.df : q.mn + (q.mx - q.mn) * o.sz / 100; dpMove(q, o.ox, o.oy); }
 function dpMove(q, ox, oy) {                     // the sheet goes to its place: ox, oy from where the name first stood
-  var k = q.fs / q.b, p = dpNear(q.D, k, ox, oy + q.ay - 81), b = q.B;
-  q.ox = p[0]; q.oy = p[1] + 81 - q.ay; q.l = 81 + k * (b.x - 81) + q.ox; q.u = q.ay + k * (b.y - q.ay) + q.oy;
+  var k = q.fs / q.b, p = dpNear(q.D, k, ox, oy + q.ay - 90), b = q.B;
+  q.ox = p[0]; q.oy = p[1] + 90 - q.ay; q.l = 90 + k * (b.x - 90) + q.ox; q.u = q.ay + k * (b.y - q.ay) + q.oy;
   q.nl.style.webkitTransform = q.nl.style.transform = 'translate3d(' + (q.l / (b.w * q.S) * 100).toFixed(4) + '%,' + (q.u / (b.h * q.S) * 100).toFixed(4) + '%,0) scale(' + (k / q.S).toFixed(5) + ')';
 }
 function dpList(o) { return dpHin(o.name) ? DP_HI : DP_EN; }
@@ -8752,7 +8765,7 @@ function paint(quiet) {
   calmClass(); coverLoad();
   stopTimer();
   if (celeEl && !quiet) closeCelebration();         // a new page ends a celebration that is still showing
-  closeModal();                                     // 3.319.0 a sheet still open goes down over the new drawing (a save, or the next page): it went in one picture
+  closeModal();                                     // 3.320.0 a sheet still open goes down over the new drawing (a save, or the next page): it went in one picture
   e = guard();
   toldCourse = courseOf(user);
   if (e !== was) quiet = false;                     // the guard put another screen there: it comes in like any new screen (and taps wait a moment)
@@ -8821,7 +8834,7 @@ function hiSplit(n) {
   if (at < t.length) f.appendChild(document.createTextNode(t.slice(at)));
   n.parentNode.replaceChild(f, n);
 }
-function repaint() { var m = trSeen(); paint(true); trOn(m); }   // (3.319.0 a Training's figure goes on from what was seen)
+function repaint() { var m = trSeen(); paint(true); trOn(m); }   // (3.320.0 a Training's figure goes on from what was seen)
 /* 3.247.0 (the owner, 14 Dec 2026): the answers stand in one place in every question of a kind, set and paper alike. A question whose
    figure would push them down is drawn smaller (down to half), once, as it first opens, so nothing moves while it is answered */
 /* 3.258.0 (the owner's pick B of three prototypes, 14 Dec 2026): a question of a cut piece (the figure-piece packs, nm*fp*) draws
@@ -8985,7 +8998,7 @@ function idle() {
   refreshAfter();
 }
 var busyT = 0;
-function busySee(on) {                                             // 3.319.0 the veil itself: gone from the page once it has faded
+function busySee(on) {                                             // 3.320.0 the veil itself: gone from the page once it has faded
   var c = elBusy.classList;
   clearTimeout(busyT);
   if (on) { c.remove('out'); c.add('show'); }
@@ -9013,7 +9026,7 @@ function appBack() {
   if (busyOn) return true;                          // a network step is finishing: stay put
   markDue();                                        // 3.313.0 (a page just on its way: it is there first, then it goes back)
   if (celeEl) { closeCelebration(); afterCele(); return true; }
-  if (modalOpen) { closeModal(); return true; }     // 3.319.0 the phone's Back closes a sheet as a tap does: it goes down
+  if (modalOpen) { closeModal(); return true; }     // 3.320.0 the phone's Back closes a sheet as a tap does: it goes down
   var e = top();
   if (!e) return false;
   if (e.s === 'login' && auClose()) return true;    // 3.11.0 the email sheet goes down first
@@ -9050,19 +9063,19 @@ function hideModal() {
   modalStyleOff();
   refreshAfter();
 }
-function rowLet() {                                                 // 3.295.8 the row that opened the sheet is let go with it; 3.319.0 as the sheet sets out, so its grey is gone when the page is clear
+function rowLet() {                                                 // 3.295.8 the row that opened the sheet is let go with it; 3.320.0 as the sheet sets out, so its grey is gone when the page is clear
   var pr = document.querySelectorAll('.menu-item.press,.ach-strip.press'), i;
   rowWas = pr.length ? [].indexOf.call(elScreens.querySelectorAll('.menu-item,.ach-strip'), pr[0]) : -1;
   for (i = 0; i < pr.length; i++) pr[i].classList.remove('press');
 }
 var rowWas = -1;
-function rowAgain() {                                              // 3.319.0 the page drawn again under a sheet that goes (a save): its row's grey goes on fading
+function rowAgain() {                                              // 3.320.0 the page drawn again under a sheet that goes (a save): its row's grey goes on fading
   var w = modalOpen && rowWas >= 0 ? elScreens.querySelectorAll('.menu-item,.ach-strip')[rowWas] : null;
   if (w) { w.classList.add('press'); void w.offsetWidth; w.classList.remove('press'); }
 }
 function modalStyleOff() { elModal.classList.remove('going'); elModal.style.removeProperty('--m-o'); elModal.style.removeProperty('--m-ot'); elModal.style.removeProperty('--m-oe'); }
 /* 3.291.5 (the owner: the blur went at once) a sheet the person closes goes down, and the veil fades with it; then it is gone.
-   With Reduce animations it closes at once. 3.319.0 (the owner: every small glitch) so does
+   With Reduce animations it closes at once. 3.320.0 (the owner: every small glitch) so does
    a sheet closed by the phone's Back, by a save, or on the way to another page: nothing calls hideModal but these two. */
 var MODAL_OUT = 240, MODAL_EASE = 'cubic-bezier(.2,.7,.2,1)';
 function closeModal() {
@@ -9072,22 +9085,22 @@ function closeModal() {
   c.setAttribute('data-out', '1');
   modalGo(c, sheetFar(c.offsetHeight), MODAL_OUT);
 }
-function sheetFar(h) { return Math.round((h || 1) + 52); }           // 3.319.0 how far down a sheet is gone: its height and its shadow over it (--shadow-sheet, 50 px), which was cut off in the last picture
+function sheetFar(h) { return Math.round((h || 1) + 52); }           // 3.320.0 how far down a sheet is gone: its height and its shadow over it (--shadow-sheet, 50 px), which was cut off in the last picture
 function sheetStill() { return calmMotion() || !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }   // as the sheet's rise (the style sheet stills it with either)
 function modalGo(c, ty, ms) {                                       // the sheet down to ty, the veil out, then closed
   var a = document.activeElement, y;
-  if (ms && !c.style.transform) {                                   // 3.319.0 closed while it still rises: down from where it stands (it was gone in one picture)
+  if (ms && !c.style.transform) {                                   // 3.320.0 closed while it still rises: down from where it stands (it was gone in one picture)
     y = zR(c).bottom - zR(elModal).bottom;
     if (y > 1) { c.style.animation = 'none'; c.style.transform = 'translateY(' + y + 'px)'; elModal.style.setProperty('--m-o', Math.max(0, 1 - y / (c.offsetHeight || 1)).toFixed(3)); elModal.classList.add('going'); void c.offsetWidth; }
   }
-  if (a && a.blur && c.contains(a)) a.blur();                       // 3.319.0 the phone's keyboard goes with the sheet, not after it
+  if (a && a.blur && c.contains(a)) a.blur();                       // 3.320.0 the phone's keyboard goes with the sheet, not after it
   elModal.classList.add('going'); rowLet();
   c.style.animation = 'none';
   c.style.transition = ms ? 'transform ' + ms + 'ms ' + MODAL_EASE : 'none';
   c.style.transform = 'translateY(' + ty + 'px)';
   elModal.style.setProperty('--m-oe', MODAL_EASE); elModal.style.setProperty('--m-ot', ms + 'ms'); elModal.style.setProperty('--m-o', '0');
   lock(ms + 20);
-  setTimeout(function () { if (elModal.firstChild === c) hideModal(); }, ms + 40);   // (3.319.0 its last picture is drawn first: the clock starts before the motion does)
+  setTimeout(function () { if (elModal.firstChild === c) hideModal(); }, ms + 40);   // (3.320.0 its last picture is drawn first: the clock starts before the motion does)
 }
 function confirmModal(o) {
   showModal(
@@ -9096,7 +9109,7 @@ function confirmModal(o) {
     '<div class="m-actions"><button class="btn ' + (o.danger || o.stay ? 'btn-primary' : 'btn-sec') + '" data-act="modal-close">' + (o.no || 'Cancel') + '</button>' +
     '<button class="btn ' + (o.danger ? 'btn-danger' : o.stay ? 'btn-sec' : 'btn-primary') + '" data-act="' + o.act + '">' + o.yes + '</button></div>');   // 3.10.0 the safe choice is the white one
 }
-/* 3.319.0 (the owner: every small glitch) what stands in el is changed by change(): the old goes out over the new coming in, as a page does (it changed in one picture) */
+/* 3.320.0 (the owner: every small glitch) what stands in el is changed by change(): the old goes out over the new coming in, as a page does (it changed in one picture) */
 function over(el, change) {
   var still = calmMotion() || !el.animate, g = !still && el.offsetWidth && el.textContent ? el.cloneNode(true) : null, a, z;
   if (g) {
@@ -9175,7 +9188,7 @@ function toast(msg, ico) {                                         // ico: a lin
     elToast.innerHTML = '<span>' + (ico || '') + esc(msg) + '</span>';
     elToast.classList.toggle('at-top', !!(stack.length && TOAST_TOP[top().s]));
   }
-  if (elToast.classList.contains('show') && elToast.textContent !== msg) over(elToast, put); else put();   // 3.319.0 another message while one is shown: the old one goes out over it (its words and its width changed in one picture)
+  if (elToast.classList.contains('show') && elToast.textContent !== msg) over(elToast, put); else put();   // 3.320.0 another message while one is shown: the old one goes out over it (its words and its width changed in one picture)
   elToast.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function () { elToast.classList.remove('show'); }, 2400);
@@ -9441,7 +9454,7 @@ function auShowMsg(form) {
     if (inp) inp.setAttribute('aria-describedby', 'au-m');
   }
   if (row.className === cls && row.textContent === txt) return;
-  over(row, function () {                                          // 3.319.0
+  over(row, function () {                                          // 3.320.0
     row.className = cls;
     if (sug) row.innerHTML = '<button type="button" class="au-fix" data-act="au-fix" data-v="' + esc(sug) + '">Did you mean <b>' + esc(sug) + '</b>?</button>';
     else row.textContent = txt;
@@ -10621,7 +10634,7 @@ function trMount(root, ch, p) {
   $stage.addEventListener('click', function () { var t = $dock.querySelector('.tr-try'); if (t && t._fold) t._fold(); });   // 3.284.4 a tap on the page above Try again is Try again
   function contentW() { return Math.min(root.clientWidth || window.innerWidth, 412) - 48; }
   var seen = {}, dotAt = -1;
-  function dots(on, right) {   // 3.319.0 as a set's: the ring comes in when a level opens, the green (right: solved by hand, just now) grows out of the dot
+  function dots(on, right) {   // 3.320.0 as a set's: the ring comes in when a level opens, the green (right: solved by hand, just now) grows out of the dot
     $dots.innerHTML = '';
     LV.forEach(function (l, i) {
       var reach = i === 0 || trDone(user, ch, i - 1) || trDone(user, ch, i), d = h('button', 'tr-dot' + (seen[i] === 1 ? ' done' : seen[i] === 0 ? ' miss' : '') + (i === on ? ' on' : '') + (i !== on ? '' : right ? ' ok-in' : on !== dotAt ? ' at-in' : ''));   // 3.230.0 (the owner) this play's levels only: a set played again starts with every dot open
@@ -10633,7 +10646,7 @@ function trMount(root, ch, p) {
   }
   function pass(own) { var was = seen[cur]; seen[cur] = own === false ? 0 : 1; if (!user.flags[trKey(ch, cur)]) { user.flags[trKey(ch, cur)] = 1; save(); } dots(cur, own !== false && was !== 1); }
   function next() { turn(function () { if (cur + 1 >= LV.length) finish(); else play(cur + 1); }); }
-  /* 3.319.0 (the owner: every small glitch) Continue: one level goes and the next one comes as a set's questions do (qTurn): out in 200 ms, 150 ms of rest, in; the X and
+  /* 3.320.0 (the owner: every small glitch) Continue: one level goes and the next one comes as a set's questions do (qTurn): out in 200 ms, 150 ms of rest, in; the X and
      the dots stay. The whole page changed in one picture. A dot or a swipe takes you there as before */
   function turning() { return root.classList.contains('qn-out'); }
   function turn(go) {
@@ -10707,7 +10720,7 @@ function trMount(root, ch, p) {
   function endDock(own, tried, sk) {
     var again = tried || !!user.flags[trKey(ch, cur)], bar = $dock.querySelector('.trm-bar.ghost,.trm-bar.out');
     pass(own !== false);
-    /* 3.319.0 (the owner: every small glitch) solved by hand: the sheet comes over Skip and Check, grey and out of reach as in a set (they were gone before it came) */
+    /* 3.320.0 (the owner: every small glitch) solved by hand: the sheet comes over Skip and Check, grey and out of reach as in a set (they were gone before it came) */
     [].slice.call($dock.children).forEach(function (e) { if (e !== bar) $dock.removeChild(e); });
     if (bar) setTimeout(function () { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 400);
     /* 3.243.0 (the owner) every Training alike: shown by itself, the panel says Not quite, as in a figure's Training */
@@ -11382,7 +11395,7 @@ function vnHtml(it, stage, fresh) {
     won = !it.demo && (ok || (!ask && it.fixed));
   return '<div class="gm gm-vn' + (ask ? '' : ' over') + '">' + vnTrain(g.lab, function (k) { return !!it.on[k]; }, function (k) { return ask && !it.lockR[k]; }, won) + '</div>';
 }
-/* 3.319.0 (the owner: every small glitch) the page drawn anew put a new Venn in, so none of its own fades (a part's light, its edge, its name, the lines' green) was ever
+/* 3.320.0 (the owner: every small glitch) the page drawn anew put a new Venn in, so none of its own fades (a part's light, its edge, its name, the lines' green) was ever
    seen: all changed in one picture. The drawing that was there stays, and only what is said of its parts goes over (they are always the same parts in the same order) */
 function vnKeep(a, b) {
   var x, y, i, AT = ['class', 'data-act', 'data-r', 'role', 'aria-pressed', 'pointer-events'];
@@ -11474,7 +11487,7 @@ function bez(x1, y1, x2, y2, x) {   /* a CSS cubic-bezier's value at x (Newton's
   return 3 * (1 - t) * (1 - t) * t * y1 + 3 * (1 - t) * t * t * y2 + t * t * t;
 }
 function popK(tp) { if (!tp || qMotionOff()) return 0; var k = (Date.now() - tp) / PICK_POP_MS; return k >= 1 ? 1 : k <= 0 ? 0 : bez(.4, 0, .2, 1, k); }
-/* 3.319.0 taken up: how far (0 to 1, PICK_POP_MS) the piece in the hand has gone over from the one it was taken from to the thumb's hold */
+/* 3.320.0 taken up: how far (0 to 1, PICK_POP_MS) the piece in the hand has gone over from the one it was taken from to the thumb's hold */
 function takeK(t0) { var k = qMotionOff() ? 1 : (Date.now() - t0) / PICK_POP_MS; return k >= 1 ? 1 : k <= 0 ? 0 : bez(.4, 0, .2, 1, k); }
 function popOn(el) {
   if (!el || !el.animate || qMotionOff()) return null;
@@ -11503,7 +11516,7 @@ function popSet(el, fr, ms, ease, draw) {
     { transform: 'none', transformOrigin: '50% 50%' }], { duration: t.ms, easing: t.ease }); } catch (e) { /* */ }
   return an;
 }
-/* 3.319.0 (the owner: every small glitch) A FIGURE DRAWN ANEW GOES ON FROM WHAT WAS SEEN. Each change draws it anew, so its colours, its shadow, the way it
+/* 3.320.0 (the owner: every small glitch) A FIGURE DRAWN ANEW GOES ON FROM WHAT WAS SEEN. Each change draws it anew, so its colours, its shadow, the way it
    was turned and the thickness of its lines changed in one picture. For every Training:
    lookOf, lookGo: one piece goes over from the look it had to its new one, in --t-state (trPiece: with its lines and letters; looks: all that a box holds,
      taken before it changes, and the function it gives called after).
@@ -11572,7 +11585,7 @@ function fitPlan(it) {
 /* a figure's piece as it is seen: its box, how big a cell of it is drawn, and how it is turned */
 function fitBox(el) { var r = zR(el); return { left: r.left, top: r.top, width: r.width, height: r.height, k: +el.getAttribute('data-n') || 0, cell: +el.getAttribute('data-s') * (el.offsetWidth ? r.width / el.offsetWidth : 1) }; }
 /* one piece glides from where it was seen (a, its fitBox) to where it is drawn now, turning the shorter way (transform only): drawing to drawing, never
-   stretched (3.319.0: a piece that went home and turned back on the way was squeezed). ms: the answer shown; else in t, as the other games' pieces */
+   stretched (3.320.0: a piece that went home and turned back on the way was squeezed). ms: the answer shown; else in t, as the other games' pieces */
 function fitFly(el, a, ms, t) {
   var b, turns, sc, deg, k0, k1, k2, k3, all, an, P = PICK_POP;
   if (!el || !a || !el.animate) return;
@@ -11662,7 +11675,7 @@ function fitHtml(it, stage, fresh) {
         '<feGaussianBlur in="inv" stdDeviation="1.2"/><feOffset dy="1" result="sh"/><feFlood flood-color="#000" flood-opacity=".2"/><feComposite in2="sh" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="ins"/>' +
         '<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="ins"/></feMerge></filter></defs><g filter="url(#' + fid + ')">' +
         all.map(function (q) { return '<rect x="' + q[1] * bc + '" y="' + q[0] * bc + '" width="' + bc + '" height="' + bc + '" class="gf-wf"/>'; }).join('') + '</g>' +
-        (Z.frame.length ? fitDraw(Z.frame, bc, 'gf-wl') : '') + fitDraw(all, bc, 'gf-wl gf-wo'), 'gf-won');   // (3.319.0 it comes out of the figure before it: trOn)
+        (Z.frame.length ? fitDraw(Z.frame, bc, 'gf-wl') : '') + fitDraw(all, bc, 'gf-wl gf-wo'), 'gf-won');   // (3.320.0 it comes out of the figure before it: trOn)
     }
     fitIn(it, z).forEach(function (id) {
       var P = it.P[id], cls = me ? '' : P.lock ? ' gf-ok' : good && !good[id] ? ' gf-bad' : ask ? ' gf-sel' : '';
@@ -11689,7 +11702,7 @@ ACTIONS.gf = function (el) {
   was = fitBox(el); a0 = turnOf(el.querySelector('svg'));
   fitPaint(it, null, function () { P.k = (P.k + 1) % 4; it.touch = id; }, 'p' + id);
   if (qMotionOff() || !(el = elScreens.querySelector('.gf-tray .gf-pc[data-id="' + id + '"]'))) return;
-  /* 3.319.0 it only turns: on from where a quick second tap finds it, as big as it had grown under the finger, coming back to its size (it was stretched to its old box) */
+  /* 3.320.0 it only turns: on from where a quick second tap finds it, as big as it had grown under the finger, coming back to its size (it was stretched to its old box) */
   if (a0) el.querySelector('svg').style.setProperty('--tn', a0 - 90 + 'deg');
   el.classList.add('gf-spin');
   try { el.animate([{ transform: 'scale(' + was.cell / fitBox(el).cell + ')', transformOrigin: '50% 50%' }, { transform: 'none', transformOrigin: '50% 50%' }], { duration: PICK_SET_MS, easing: EASE_STD }); } catch (e) { /* */ }
@@ -11740,7 +11753,7 @@ function fitMove(ev) {
 function fitFollow(d) {
   var e = qMotionOff() ? 1 : liftEase(Date.now() - d.t0), up = d.lift * (1 - e), q = popK(d.tp), g = takeK(d.t0), k = d.k0 + (1 - d.k0) * g, X = d.x - d.gr.left, Y = d.y - d.gr.top;   // 3.234.0 the lift eases in
   d.raf = 0; if (!d.fl || !d.fl.parentNode) return;
-  /* 3.319.0 it sets out as the piece it was taken from, there and as big, and grows into the thumb's hold (takeK): it was as big as in the figure, and at the thumb, in one picture */
+  /* 3.320.0 it sets out as the piece it was taken from, there and as big, and grows into the thumb's hold (takeK): it was as big as in the figure, and at the thumb, in one picture */
   d.fl.style.transform = 'translate3d(' + (X + (d.fx + d.w2 - X) * k - d.sx * (1 - g) - d.w2) + 'px,' + (Y + (d.fy + d.lift + d.h2 - Y) * k - d.lift + up - d.sy * (1 - g) - d.h2) + 'px,0) scale(' + k * (1 + (PICK_POP - 1) * q) + ')';
   if ((e < 1 || q < 1 || g < 1) && window.requestAnimationFrame && fDrag === d) d.raf = window.requestAnimationFrame(function () { fitFollow(d); });
 }
@@ -11993,7 +12006,7 @@ function trmLevel(c, l) {
   function check() {
     if (done || chk.disabled) return;
     var r = G.judge();
-    if (chk.classList.contains('sink')) { bar.classList.add('ck'); setTimeout(function () { bar.classList.remove('ck'); }, T_STATE); }   // 3.319.0 as a set's buttons under the sheet: the ring goes over into the word, Skip comes back from its 35 %
+    if (chk.classList.contains('sink')) { bar.classList.add('ck'); setTimeout(function () { bar.classList.remove('ck'); }, T_STATE); }   // 3.320.0 as a set's buttons under the sheet: the ring goes over into the word, Skip comes back from its 35 %
     if (r === true) { done = true; chk.disabled = true; setTimeout(function () { if (c.gen() === myGen) finish(true); }, calm ? 0 : CHECK_OK_WAIT); return; }   /* 3.260.0 (the owner) a moment's suspense after Check */
     misses++; c.sense('wrong'); chk.disabled = true;
     G.wrong(r, function () {
@@ -12002,7 +12015,7 @@ function trmLevel(c, l) {
     });
   }
   function finish(own) {
-    done = true; if (own) chk.disabled = true;   // (3.319.0 Skip with an answer ready: Check goes out as it stands, not grey first)
+    done = true; if (own) chk.disabled = true;   // (3.320.0 Skip with an answer ready: Check goes out as it stands, not grey first)
     bar.classList.add(own ? 'ghost' : 'out'); bar.setAttribute('aria-hidden', 'true');
     function end() {
       if (c.gen() !== myGen) return;
@@ -12028,10 +12041,10 @@ function trmLevel(c, l) {
       c.stage.classList.add('trm-hold');               // 3.239.0 (the owner) the piece in hand stands out: the rest steps back
       function start(m) {
         d.moved = true; d.fl = o.make(d.sc); d.fl.classList.add('trm-float'); d.fl.classList.add('sel'); d.fl.style.transformOrigin = '50% 50%'; c.root.appendChild(d.fl);
-        trPiece(d.fl, mid ? el._look : trPiece(el)); el.style.visibility = 'hidden';   // 3.319.0 its colour and shadow go on from what was seen: in the tray, or in the figure
+        trPiece(d.fl, mid ? el._look : trPiece(el)); el.style.visibility = 'hidden';   // 3.320.0 its colour and shadow go on from what was seen: in the tray, or in the figure
         if (d.pop) { d.pop.cancel(); d.pop = null; }   // the float carries the pop on (popK), from the same moment
         d.w = d.fl.offsetWidth; d.hh = d.fl.offsetHeight;
-        if (m) { d.sx = m.clientX - d.x0; d.sy = m.clientY - d.y0; }   // 3.319.0 it sets out where it lay and is under the thumb in PICK_POP_MS (takeK): the 7 px the thumb had gone were one jump
+        if (m) { d.sx = m.clientX - d.x0; d.sy = m.clientY - d.y0; }   // 3.320.0 it sets out where it lay and is under the thumb in PICK_POP_MS (takeK): the 7 px the thumb had gone were one jump
         /* 3.235.0 (the owner) from the figure: drawn as big as it stood there (not stretched), and held where the thumb took it, so it
            does not jump sideways to the thumb */
         if (mid && el._from) { d.ox = ev.clientX - el._from.cx + d.w / 2; d.oy = ev.clientY - el._from.cy + d.hh / 2; }
@@ -12057,16 +12070,16 @@ function trmLevel(c, l) {
       function up() {
         c.stage.classList.remove('trm-hold');
         off(); if (d.raf && window.cancelAnimationFrame) window.cancelAnimationFrame(d.raf); d.raf = 0;
-        if (!d.moved) {                                 // 3.287.0 let go where it was: it comes back to its size (the tap's piece drawn anew does too; 3.319.0 not one the tap sends home: it glides from as big as it was)
+        if (!d.moved) {                                 // 3.287.0 let go where it was: it comes back to its size (the tap's piece drawn anew does too; 3.320.0 not one the tap sends home: it glides from as big as it was)
           if (o.tap && !d.mid) { if (!o.tap()) popOff(o.now(), d.tp); } else popOff(el, d.tp, d.pop);
           d.pop = null; return;
         }
         var fr = hand();                                // 3.287.0 its drawing, as big as it is carried (popped)
         if (d.mid && !d.far && !done) {                 // 3.235.0 a touch on the figure that did not move: the piece goes back, and the tap is a tap
           choose(null);
-          if (el._back) el._back(fr); return;           // 3.319.0 from where it was held: it had risen, and was down again in one picture
+          if (el._back) el._back(fr); return;           // 3.320.0 from where it was held: it had risen, and was down again in one picture
         }
-        if (done) return;                               // 3.319.0 Skip under another finger: the answer has the pieces now
+        if (done) return;                               // 3.320.0 Skip under another finger: the answer has the pieces now
         o.drop(d.l + d.w / 2, d.t + d.hh / 2, fr);
       }
       function hand() { var fr = boxOf(d.fl); fr.look = trPiece(d.fl); if (d.fl.parentNode) d.fl.parentNode.removeChild(d.fl); el.style.visibility = ''; return fr; }   // let go: the drawing in the hand as it is seen
@@ -12114,7 +12127,7 @@ function trmLevel(c, l) {
   /* 3.287.0 (the owner, 20 Dec 2026) as a thumb would do it: chosen where it lies (it pops up by PICK_POP in PICK_POP_MS, dark with its
      shadow, as a piece touched), carried to its place (--t-show 640 ms, --ease-show; growing on the way to the size it lands at, to.grow),
      then set: its shadow goes and it shrinks to its own size (PICK_SET_MS). One animation on its own layer, so nothing steps.
-     3.319.0 drawing to drawing: from (boxOf) the one that lay there to one to.w wide about its place (to.cx, to.cy), so it neither jumps nor changes its size as it sets
+     3.320.0 drawing to drawing: from (boxOf) the one that lay there to one to.w wide about its place (to.cx, to.cy), so it neither jumps nor changes its size as it sets
      out (an option was 9 % too big there); to.draw: its drawing at another size, for its lines (sizeTwin) */
   function glide(make, from, to, after) {
     if (calm || !from) { after(); return; }
@@ -12140,7 +12153,7 @@ function trmLevel(c, l) {
   /* ---------- the pieces to choose from: four, no cards; the one carried onto the figure is the answer ---------- */
   function pick(fig, make, show, target, os, twin) {   // twin(k, s): option k's drawing s times as big as in the figure (home false) or at home (true)
     var homes = [], grid = h('div', 'trm-pool'), at = -1, tried = {};
-    /* 3.319.0 the option in the figure as it is seen (its drawing, its look), and one that glides home from there */
+    /* 3.320.0 the option in the figure as it is seen (its drawing, its look), and one that glides home from there */
     function inFig() { var e = fig.querySelector('.trm-pc.in'), b = e && boxOf(e); if (b) b.look = trPiece(e); return b; }
     function drawn(k, home) { return twin && function (z) { return twin(k, z, home); }; }
     function goHome(k, was, ms) { popSet(homes[k].querySelector('.trm-pc'), was, ms || FIT_STEP, ms ? '' : EASE.sheet, drawn(k, true)); }
@@ -12162,12 +12175,12 @@ function trmLevel(c, l) {
       var old = at, was = old >= 0 && old !== k ? inFig() : null;
       at = k; if (old >= 0) draw(old); homes[k].innerHTML = ''; show(k, fr ? 'sel set' : 'sel'); choose(null); ready(true); c.buzz(8);
       if (fr) popSet(fig.querySelector('.trm-pc.in'), fr, 0, '', drawn(k));   // 3.287.0 (the owner) put down in the figure, it fits there and only then comes back to its size
-      if (was) { goHome(old, was); fig.style.zIndex = 1; setTimeout(function () { fig.style.zIndex = ''; }, FIT_STEP); }   // 3.319.0 the one that was there glides home, out from under the new one (it was there in one picture)
+      if (was) { goHome(old, was); fig.style.zIndex = 1; setTimeout(function () { fig.style.zIndex = ''; }, FIT_STEP); }   // 3.320.0 the one that was there glides home, out from under the new one (it was there in one picture)
     }
     G = {
       judge: function () { return at === l.ans ? true : [at]; },
       wrong: function (r, after) {
-        var k = at, go = looks(fig); show(k, 'bad'); go();   // 3.319.0 yellow in --t-state
+        var k = at, go = looks(fig); show(k, 'bad'); go();   // 3.320.0 yellow in --t-state
         later(function () {
           /* 3.233.0 (the owner) the option glides back to its place from where it stood in the figure, as a figure's parts do */
           var was = inFig();                                  // 3.245.0 drawing to drawing, so the size is the same at the start
@@ -12177,9 +12190,9 @@ function trmLevel(c, l) {
       },
       show: function (after) {
         var pc = homes[l.ans].querySelector('.trm-pc'), from = pc && boxOf(pc), to = target(), k = at, was;   // 3.241.0 from the piece itself
-        if (at === l.ans) { after(); return; }                // 3.319.0 Skip with the right one in the figure already: it stays (it was gone, and came again from its empty place)
+        if (at === l.ans) { after(); return; }                // 3.320.0 Skip with the right one in the figure already: it stays (it was gone, and came again from its empty place)
         if (at >= 0) { was = inFig(); at = -1; draw(k); }
-        show(-1); if (was) goHome(k, was);                    // 3.319.0 the wrong one glides home as the right one sets out
+        show(-1); if (was) goHome(k, was);                    // 3.320.0 the wrong one glides home as the right one sets out
         homes[l.ans].innerHTML = ''; at = l.ans;
         glide(function () { return make(l.ans, 'trm-pc', to.sc); }, from, to, function () { show(l.ans, ''); after(); });
       },
@@ -12229,7 +12242,7 @@ function trmLevel(c, l) {
     function home(t) { return tray.querySelector('.trm-slot[data-id="' + t.id + '"]'); }
     function inSpot(i) { for (var k = 0; k < tiles.length; k++) if (tiles[k].at === i) return tiles[k]; return null; }
     function mine(t) { return $stage.querySelector('.trm-pc[data-id="' + t.id + '"]'); }
-    /* 3.319.0 (the owner: every small glitch) a letter that does not change stays as it is drawn. One that does goes on from what was seen: its colour, the way it is
+    /* 3.320.0 (the owner: every small glitch) a letter that does not change stays as it is drawn. One that does goes on from what was seen: its colour, the way it is
        turned (it turns over; it went out and came in again), and its place: it glides there from where it stood, as a wrong option does. One in the hand comes from there (drop).
        tap: the letter tapped (it turns even if it looks the same turned) */
     function render(tap) {
@@ -12273,7 +12286,7 @@ function trmLevel(c, l) {
       show: function (cb) {   /* every letter turns itself and moves to its own place */
         var wrongs = tiles.filter(function (t) { return !right(t); }), zr = M.zone.getBoundingClientRect(), left = wrongs.length, from;
         if (!left) { cb(); return; }
-        /* 3.319.0 each from where it stands, turning over as it sets out (one in a wrong place was back in the tray in one picture, and every one was turned at once) */
+        /* 3.320.0 each from where it stands, turning over as it sets out (one in a wrong place was back in the tray in one picture, and every one was turned at once) */
         from = wrongs.map(function (t) { var e = mine(t), b = boxOf(e); b.ch = flipOf(e); return b; });
         wrongs.forEach(function (t, i) {
           var to = img.t.indexOf(t.ch), e = mine(t); t.f = FL; t.st = ''; t.at = null; t.fly = true; e.parentNode.removeChild(e);
@@ -12327,7 +12340,7 @@ function trmLevel(c, l) {
     var room = ($stage.clientHeight || (window.innerHeight || 700) - 200) - 48 - 40 - CF_BAR,
       sc = Math.min((cw - 2 * CF_PAD) / (X1 - X0), (room - 2 * CF_PAD) / (Y1 - Y0)), pd = CF_PAD / sc, BX = [X0 - pd, Y0 - pd, X1 - X0 + 2 * pd, Y1 - Y0 + 2 * pd];
     var FC = TRM_CFG.faces(F), ALL = TRM_CFG.shapes(F, l.shape).map(function (x) { return TRM_CFG.partsOf(F, FC, x); });
-    var wrap = h('div', 'trm-figwrap trm-cmid'), box = h('div', 'trm-cbox'), fw = h('div', 'trm-cfw'), s = cfFig(F, l.W, l.H, sc, null, BX), gShow = sv('g', { style: 'isolation:isolate' }), gSel = sv('g', { 'class': 'trm-cpart' });   // (3.319.0 each shape in gShow has its own shadow; the group's second one made it darker the moment it was added)
+    var wrap = h('div', 'trm-figwrap trm-cmid'), box = h('div', 'trm-cbox'), fw = h('div', 'trm-cfw'), s = cfFig(F, l.W, l.H, sc, null, BX), gShow = sv('g', { style: 'isolation:isolate' }), gSel = sv('g', { 'class': 'trm-cpart' });   // (3.320.0 each shape in gShow has its own shadow; the group's second one made it darker the moment it was added)
     s.appendChild(gShow); s.appendChild(gSel); s.setAttribute('class', 'trm-cfig trm-board');
     var add = h('button', 'trm-add', li('plus', 17));
     add.type = 'button'; add.setAttribute('aria-label', 'Add this shape');
@@ -12394,7 +12407,7 @@ function trmLevel(c, l) {
       if (now) { void add.offsetWidth; add.style.transition = ''; }
     }
     function sel() { var k = [], i; for (i = 0; i < FC.length; i++) if (on[i]) k.push(i); return k; }
-    /* 3.319.0 (the owner: every small glitch) the parts chosen, and the shapes the answer shows, come and go in --t-state, as the Venn's parts (they were there, or gone, in one
+    /* 3.320.0 (the owner: every small glitch) the parts chosen, and the shapes the answer shows, come and go in --t-state, as the Venn's parts (they were there, or gone, in one
        picture). swap: a drawing (e, or none) comes into g and what is there goes out as it comes, the two added up, so a part both have stays as it is; changed again on the
        way, all that is still seen goes out from there. now, or an older phone: at once. Painted picture by picture: on a layer of its own, as an animation puts it, a part of
        an SVG is drawn a hair off its place, and its outline would twitch as it sets out and lands */
@@ -12461,7 +12474,7 @@ function trmLevel(c, l) {
         })();
       },
       green: function () {
-        var go = looks(box, '.trm-cin,.trm-ln,.trm-board'), go2 = looks(cnt, '.gm-field', ['boxShadow']);   // 3.319.0 green in --t-state
+        var go = looks(box, '.trm-cin,.trm-ln,.trm-board'), go2 = looks(cnt, '.gm-field', ['boxShadow']);   // 3.320.0 green in --t-state
         swap(gShow, null); on = {}; paint(); add.classList.remove('on'); box.classList.add('won'); fld.classList.add('ok'); cbx.classList.add('ok'); go(); go2();
       }
     };
@@ -12493,21 +12506,21 @@ function trmLevel(c, l) {
     $stage.appendChild(tray);
     pieces.forEach(function (p) { var sl = h('div', 'trm-slot'); sl.setAttribute('data-id', p.id); sl.style.width = sl.style.height = ps + 8 + 'px'; tray.appendChild(sl); });
     function home(p) { return tray.querySelector('.trm-slot[data-id="' + p.id + '"]'); }
-    /* what a tap does to a part: an arrow turns 45°, a mark fills or empties. 3.319.0 (a bug) a dot does neither, and stays as it is: it counted as empty after one tap, with
+    /* what a tap does to a part: an arrow turns 45°, a mark fills or empties. 3.320.0 (a bug) a dot does neither, and stays as it is: it counted as empty after one tap, with
        nothing to be seen, and in its right place it was "Not quite" */
     function tapped(e) { if (e.k === 'arrow') e.a = TRM_FFE.mod(e.a + 45, 360); else if (e.k !== 'dot') e.f = e.f ? 0 : 1; }
-    /* 3.319.0 the lines of an arrow are as thick in the tray as in the figure, 2.5 times as big there: its drawing z times as big as at the size it has (sizeTwin) */
+    /* 3.320.0 the lines of an arrow are as thick in the tray as in the figure, 2.5 times as big there: its drawing z times as big as at the size it has (sizeTwin) */
     function drawing(e, size) { return e.k === 'arrow' && function (z) { return elEl(e, Math.round(size * z)).firstChild; }; }
-    /* 3.319.0 a part in the figure as it is seen: where it stands, how big, its colour, how it is turned or filled */
+    /* 3.320.0 a part in the figure as it is seen: where it stands, how big, its colour, how it is turned or filled */
     function seenAt(p) { var a = spot(p.at); a.look = { b: lookOf(Q.big.querySelector(p.st === 'bad' ? '.trm-bad' : '.trm-box'), LK_PC) }; a.e = p.at; return a; }
-    /* 3.319.0 a mark that fills or empties sets out from as much of it as is seen */
+    /* 3.320.0 a mark that fills or empties sets out from as much of it as is seen */
     function fillFrom(mk, was, ms, at) {
       var a = mk && !calm && mk.animate && was !== +mk.getAttribute('fill-opacity') ? mk.animate([{ fillOpacity: was }, { fillOpacity: mk.getAttribute('fill-opacity') }], { duration: ms, easing: EASE_STD }) : null;
       if (a && at) a.currentTime = at;                         // at: that much of it has been seen already
       return a;
     }
     function markAt(p) { return Q.big.querySelector('.trm-mk[data-p="' + p + '"]'); }
-    /* 3.319.0 the figure drawn anew while a mark in it still fills, or its arrow still turns: that goes on from what was seen (the function it gives is called after) */
+    /* 3.320.0 the figure drawn anew while a mark in it still fills, or its arrow still turns: that goes on from what was seen (the function it gives is called after) */
     function going() {
       var ar = Q.big.querySelector('.trm-ar'), tn = ar ? turnOf(ar) : 0, how = ar && ar.innerHTML, ms = [];
       if (!calm) [].forEach.call(Q.big.querySelectorAll('.trm-mk'), function (m) { var f = filled(m); if (f > 0 && f < 1) ms.push([m.getAttribute('data-p'), m.getAttribute('fill-opacity'), f]); });
@@ -12527,12 +12540,12 @@ function trmLevel(c, l) {
     function render(anim) {
       pieces.forEach(function (p) {
         var sl = home(p), old = sl.querySelector('.trm-pc'), key = [p.cur.a, p.cur.f, p.st].join(), mine = anim && anim.id === p.id, lk, tn, fl;
-        if (old && !p.at && old._k === key && !mine) return;   // 3.319.0 a part that does not change stays as it is drawn: drawn anew, it stepped out of its 65 % (another one in the hand) in one picture
+        if (old && !p.at && old._k === key && !mine) return;   // 3.320.0 a part that does not change stays as it is drawn: drawn anew, it stepped out of its 65 % (another one in the hand) in one picture
         if (old && !p.at) { lk = trPiece(old); tn = turnOf(old.querySelector('svg')); fl = filled(old.querySelector('.trm-mk')); }
         sl.innerHTML = '';
         if (p.at) return;
         var e = elEl(p.cur, ps, 'trm-pc' + (p.st ? ' ' + p.st : '') + (mine && !calm ? ' ' + anim.c : '')); e.setAttribute('data-id', p.id); e._k = key; sl.appendChild(e);
-        if (tn && mine) e.style.setProperty('--tn', tn + (/ccw/.test(anim.c) ? 45 : -45) + 'deg');   // 3.319.0 tapped again on its way round, or half filled: it goes on from there
+        if (tn && mine) e.style.setProperty('--tn', tn + (/ccw/.test(anim.c) ? 45 : -45) + 'deg');   // 3.320.0 tapped again on its way round, or half filled: it goes on from there
         if (fl > 0 && fl < 1 && mine) fillFrom(e.querySelector('.trm-mk'), fl, T_DOT);
         if (lk) trPiece(e, lk);
         if (!done) grab(e, { locked: function () { return false; }, make: function (sc) { return elEl(p.cur, Math.round(ps * (sc || 1)), 'trm-pc'); }, now: function () { return home(p).querySelector('.trm-pc'); },
@@ -12545,7 +12558,7 @@ function trmLevel(c, l) {
             var gone = pieces.filter(function (o) { return o !== p && o.at && o.at.k !== 'arrow' && p.cur.k !== 'arrow' && o.at.p === best; }), was = gone.map(seenAt);   /* one mark a place */
             gone.forEach(function (o) { o.cur.f = o.at.f; o.at = null; });
             p.at = p.cur.k === 'arrow' ? { k: 'arrow', a: p.cur.a } : { k: p.cur.k, f: p.cur.f, p: best }; p.st = '';
-            c.buzz(8); render(); after(); boxSet(p, fr); gone.forEach(function (o, i) { flyHome(o, was[i]); });   // 3.319.0 the mark that was there glides home, as it stood
+            c.buzz(8); render(); after(); boxSet(p, fr); gone.forEach(function (o, i) { flyHome(o, was[i]); });   // 3.320.0 the mark that was there glides home, as it stood
           } });
       });
     }
@@ -12553,7 +12566,7 @@ function trmLevel(c, l) {
     /* 3.234.0 (the owner) a piece put down in the tray settles into its place and its own size from where it was let go (120 ms) */
     function settle(p, a) { popSet(home(p) && home(p).querySelector('.trm-pc'), a, 120, '', drawing(p.cur, ps)); }
     /* 3.287.0 (the owner, 20 Dec 2026) a part put down in the figure fits its place and only then comes back to its size (PICK_SET_MS):
-       drawn by itself over the figure for that moment, then in it. 3.319.0 drawn as big as it stands there, so its lines are the figure's own as it lands; was: held, not
+       drawn by itself over the figure for that moment, then in it. 3.320.0 drawn as big as it stands there, so its lines are the figure's own as it lands; was: held, not
        moved and let go, it was a tap: it turns, or fills, from there (was) as it settles */
     function boxSet(p, fr, was) {
       var sp, g, gr, rr, size, an, fl = null, me = myGen;
@@ -12582,12 +12595,12 @@ function trmLevel(c, l) {
     function flyHome(p, a) {
       var el = home(p).querySelector('.trm-pc');
       if (calm || !el || !el.animate) return;
-      /* 3.319.0 as it was seen there (seenAt): its colour, its lines, an arrow turned there turning back the shorter way round, a mark filling or emptying */
+      /* 3.320.0 as it was seen there (seenAt): its colour, its lines, an arrow turned there turning back the shorter way round, a mark filling or emptying */
       popSet(el, { left: a.cx - a.w / 2, top: a.cy - a.w / 2, width: a.w, height: a.w, look: a.look, turn: p.cur.k === 'arrow' ? TRM_FFE.mod(a.e.a - p.cur.a + 180, 360) - 180 : 0 }, FIT_STEP, EASE.sheet, drawing(p.cur, ps));
       if (p.cur.k !== 'arrow') fillFrom(el.querySelector('.trm-mk'), a.e.f ? 1 : 0, FIT_STEP);
     }
     function right(p) { return p.at && TRM_FFE.key(p.at) === TRM_FFE.key(p.goal); }
-    function landed() { pieces.forEach(function (p) { if (p.end) p.end(); }); }   // 3.319.0 Check or Skip while a part is still on its way into the figure: it is in
+    function landed() { pieces.forEach(function (p) { if (p.end) p.end(); }); }   // 3.320.0 Check or Skip while a part is still on its way into the figure: it is in
     G = {
       judge: function () { landed(); var bad = pieces.filter(function (p) { return !right(p); }); return bad.length ? bad : true; },
       wrong: function (bad, cb) {
@@ -12607,7 +12620,7 @@ function trmLevel(c, l) {
         var flew = false, was = wrongs.map(function (p) { return p.at ? seenAt(p) : null; });
         wrongs.forEach(function (p) { if (p.at) { if (p.at.k === 'arrow') p.cur.a = p.at.a; else p.cur.f = p.at.f; } p.at = null; p.st = ''; }); render(); inBox();
         if (!wrongs.length) { cb(); return; }
-        wrongs.forEach(function (p, k) { if (was[k]) { flew = true; flyHome(p, was[k]); } });   // 3.319.0 a part put in a wrong place glides home first, as it stood there; then the steps
+        wrongs.forEach(function (p, k) { if (was[k]) { flew = true; flyHome(p, was[k]); } });   // 3.320.0 a part put in a wrong place glides home first, as it stood there; then the steps
         wrongs.forEach(function (p) {
           if (p.goal.k === 'arrow') {
             var n = TRM_FFE.mod(p.goal.a - p.cur.a, 360) / 45, back = n > 4, k;
@@ -12644,7 +12657,7 @@ function trmLevel(c, l) {
       });
       return best;
     }, function (best) {
-      if (best.end) best.end();                        // 3.319.0 taken again before it has landed
+      if (best.end) best.end();                        // 3.320.0 taken again before it has landed
       var sp = seenAt(best), was = JSON.parse(JSON.stringify(best.at)), el;
       if (best.at.k === 'arrow') best.cur.a = best.at.a; else { best.cur.f = best.at.f; }
       best.at = null; best.st = '';
@@ -12660,7 +12673,7 @@ function trmLevel(c, l) {
       if (fr) { boxSet(p, fr, was); return; }
       inBox(); e = calm ? null : at();
       if (!e) return;
-      /* 3.231.0 (the owner) the placed arrow turns smoothly, as it does in the tray; 3.236.0 a mark fills. 3.319.0 tapped again on its way, it goes on from there */
+      /* 3.231.0 (the owner) the placed arrow turns smoothly, as it does in the tray; 3.236.0 a mark fills. 3.320.0 tapped again on its way, it goes on from there */
       e.setAttribute('class', p.at.k === 'arrow' ? 'trm-ar turn' : e.getAttribute('class') + ' tog');
       if (tn) e.style.setProperty('--tn', tn - 45 + 'deg');
       if (fl > 0 && fl < 1) fillFrom(e, fl, T_DOT);
@@ -12672,12 +12685,12 @@ function trmLevel(c, l) {
   }
   function fopts() {
     var Q = boxRow(), os = Math.min(92, Math.floor((cw - 36) / 2) - 24);
-    /* 3.319.0 an option: its box's line as thick as the figure's (2 px) at the figure's size, as the tray's (1.6) at the tray's */
+    /* 3.320.0 an option: its box's line as thick as the figure's (2 px) at the figure's size, as the tray's (1.6) at the tray's */
     function opt(k, size, cls) { var e = boxEl(l.opts[k], size, cls); e.querySelector('.trm-bx').style.strokeWidth = size > (os + Q.T) / 2 ? 2 : 1.6; return e; }
     function twin(k, z, home) { return opt(k, Math.round((home ? os : Q.T) * z)).firstChild; }
     pick(Q.big, function (k, cls, sc) { return opt(k, Math.round(os * (sc || 1)), cls); }, function (k, cls) {
       Q.put(k >= 0 ? l.opts[k] : [], k >= 0 ? 'trm-pc in ' + (cls || '') : '');
-      if (/ set/.test(cls) && !calm) { var u = boxEl([], Q.T, 'trm-under'); Q.big.appendChild(u); setTimeout(function () { if (u.parentNode) u.parentNode.removeChild(u); }, PICK_SET_MS); }   // 3.319.0 the empty box stays under the option until it has landed on it
+      if (/ set/.test(cls) && !calm) { var u = boxEl([], Q.T, 'trm-under'); Q.big.appendChild(u); setTimeout(function () { if (u.parentNode) u.parentNode.removeChild(u); }, PICK_SET_MS); }   // 3.320.0 the empty box stays under the option until it has landed on it
       /* 3.237.0 (the owner) an option put in the figure fills it softly, not at once */
       var b = Q.big.firstChild; if (k >= 0 && cls === 'sel' && !calm && b && b.animate) b.animate([{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 400, easing: 'cubic-bezier(.4,0,.2,1)' });
     },
@@ -12923,7 +12936,7 @@ SCREENS.practice = function () {
   var it = S.items[S.i], q = it.q, total = S.items.length, stage = qStage(it);
   if (it.card) { S.fresh = false; return lnCard(S.i, S.i === total - 1 ? 'Done' : 'Continue', 'next'); }   // 3.212.0 a Basics card
   var ask = stage === 'ask' || stage === 'ask2', last = S.i === total - 1, fresh = !!S.fresh, html, ok, latest, sel, ready, had;
-  S.fresh = false; had = fresh && !ask && typeof it.sel === 'number' ? it.sel : -1;   // 3.319.0 the option that was chosen as this answer came: the others stood at 65 %, so they set out from there
+  S.fresh = false; had = fresh && !ask && typeof it.sel === 'number' ? it.sel : -1;   // 3.320.0 the option that was chosen as this answer came: the others stood at 65 %, so they set out from there
   latest = it.retry ? it.pick2 : it.pick;            // the answer shown now (the second try, once there is one)
   sel = ask && typeof it.sel === 'number' ? it.sel : -1;
   ready = it.g ? ask && gReady(it) : sel >= 0;
@@ -13410,7 +13423,7 @@ function gRects() {
   return m;
 }
 function gFs(el) { return parseFloat(window.getComputedStyle(el).fontSize) || 1; }
-/* 3.319.0 a letter goes from its key to its place, and these are not the same shape: what its tile is stretched by is taken back from the
+/* 3.320.0 a letter goes from its key to its place, and these are not the same shape: what its tile is stretched by is taken back from the
    letter, picture for picture (the same curve), so a letter in flight is never squeezed or drawn wide; only its size goes over to the new one */
 function gHold(l, sx, sy, f) {
   var ks = [], pts = /^linear\(/.test(EASE.pop) ? EASE.pop.slice(7, -1).split(',') : null, i, e, z;
@@ -13438,7 +13451,7 @@ function gPaint(it, fn) {
   var before = it.g.t === 'num' ? null : gRects(), was = gReady(it);
   fn(); S.ckRise = !was && gReady(it); repaint(); S.ckRise = false; gFly(before);
 }   // (a number being typed never flies: 3.264.7)
-/* 3.319.0 (the owner: every small glitch) AN ANSWER'S LOOKS NEVER CHANGE IN ONE PICTURE. The page is drawn anew, so the pieces are looked at
+/* 3.320.0 (the owner: every small glitch) AN ANSWER'S LOOKS NEVER CHANGE IN ONE PICTURE. The page is drawn anew, so the pieces are looked at
    before it (gLooks) and each goes on from there to its new look (gGoOn): its line, its strike, its fading, in --t-state; a mark or a number
    that is gone fades out where it stood. wait: the answer's own beat (--q-ans). A tap on a piece while answering still answers at once */
 var G_CLEAR = 'rgba(0, 0, 0, 0)',
@@ -13538,7 +13551,7 @@ function gameHtml(it, stage, fresh) {
   /* how place k looks once checked: right (green), wrong (red, shaken once), or the answer shown */
   function look(k) {
     if (ask) return it.lock[k] ? ' ok lock' : '';
-    if (shown) return ' ok' + (glow && !it.lock[k] && !(S.fixKeep && S.fixKeep[k]) ? ' ok-show' : '');   // (3.319.0 a place already green stays green: it went plain and green again)
+    if (shown) return ' ok' + (glow && !it.lock[k] && !(S.fixKeep && S.fixKeep[k]) ? ' ok-show' : '');   // (3.320.0 a place already green stays green: it went plain and green again)
     if (ok) return ' ok' + (fresh && !it.lock[k] ? ' ok-in' : '');
     return gRight(it, k) ? ' ok' : ' bad' + (fresh ? ' shake' : '');
   }
@@ -13566,7 +13579,7 @@ function gameHtml(it, stage, fresh) {
   }
   return h + '</div></div>' + gPadHtml(it.bank.map(function (x) { return gKeyHtml('t' + x, gLHtml(g.tiles[x]), ask, used[x] ? ' ghost' : '', ' data-tk="t' + x + '"'); }).join(''), ask, '') + '</div>';
 }
-function gLHtml(c) { return '<span class="gm-l">' + c + '</span>'; }   // 3.319.0 a letter by itself, in its place and on its key: on its way from one to the other it keeps its shape (gHold)
+function gLHtml(c) { return '<span class="gm-l">' + c + '</span>'; }   // 3.320.0 a letter by itself, in its place and on its key: on its way from one to the other it keeps its shape (gHold)
 /* one place of a word, as it is drawn (cls: how the letter in it looks) */
 function gPlaceHtml(it, k, nx, stage, cls) {
   var g = it.g, x = it.slots[k];
@@ -13651,7 +13664,7 @@ function gTypeInPlace(it, v) {
   if (!el || !elScreens.querySelector('.q-dock .btn-check[data-act=check]')) return false;
   was = gReady(it); it.typed = v;
   el.textContent = String(v).replace('-', '\u2212');
-  if (v) el.setAttribute('data-tk', 'n'); else el.removeAttribute('data-tk');   // (3.319.0 as it is drawn anew: Check knows it again)
+  if (v) el.setAttribute('data-tk', 'n'); else el.removeAttribute('data-tk');   // (3.320.0 as it is drawn anew: Check knows it again)
   el.closest('.gm-field').setAttribute('aria-label', gNumSay(v, it.was));
   gCheckNow(was, gReady(it));
   return true;
@@ -13790,7 +13803,7 @@ function endWins() {
 var SPARK4 = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 5.4 5.1 9.6 10.5 10.5-5.4.9-9.6 5.1-10.5 10.5C11.1 17.1 6.9 12.9 1.5 12 6.9 11.1 11.1 6.9 12 1.5z"/></svg>';
 SCREENS.summary = function () {
   var u = user, n = S.items.length, t = topicById(S.topic), steps = endSteps(), k = steps[Math.min(S.endAt || 0, steps.length - 1)],
-    calm = calmMotion() || S.endRan === (S.endAt || 0),   /* 3.319.0 its moment is played once: drawn again (back from Review answers) it stands there finished (it stayed empty) */
+    calm = calmMotion() || S.endRan === (S.endAt || 0),   /* 3.320.0 its moment is played once: drawn again (back from Review answers) it stands there finished (it stayed empty) */
     html = '<div class="page bg-dash summary end spark-page end-' + k + (calm ? ' still' : '') + '">', st, d, i, wk = '', dk, lit, tk, nx, same;
   if (k === 'xp') {
     html += '<div class="end-mid"><div class="end-t" role="heading" aria-level="1">' + (S.correct === n ? 'Perfect!' : S.correct * 10 >= n * 6 ? 'Well done!' : 'Set complete') + '</div>' +
@@ -13841,7 +13854,7 @@ function endRun() {
 var END_COUNT_AT = 700, END_COUNT_MS = 700, SK_LIGHT_AT = 1100, SK_SAID_AT = 1500;   // Brilliant measured (15 Dec 2026, 30 fps)
 function endCount() {
   var el = elScreens.querySelector('.end-xp .end-n'), to, t0 = 0, n, last = 0, lastT = -99;
-  if (!el || !el.closest('.run')) return;                          // (3.319.0 only the page whose moment plays)
+  if (!el || !el.closest('.run')) return;                          // (3.320.0 only the page whose moment plays)
   to = parseInt(el.getAttribute('data-to'), 10) || 0;
   function step(ts) {
     var p;
@@ -14051,7 +14064,7 @@ function startPaper(id, resume) {
 /* the options as drawn: four drawings or four short answers sit 2 x 2, anything longer one under the other */
 function optsHeld(html, fresh) { return optsIs(html, 'held-o' + (fresh ? ' held-in' : '')); }   /* 3.240.0 (the owner, 14 Dec 2026): once an option is chosen, the others step back, as a piece in hand does in Training */
 function optsIs(html, cls) { var k = html.lastIndexOf('<div class="opts'); return html.slice(0, k) + '<div class="opts ' + cls + html.slice(k + 16); }
-/* 3.319.0 (the owner: every small glitch) a tap on an option changes the options that stand there, as a key changes its box (3.277.0): the page is
+/* 3.320.0 (the owner: every small glitch) a tap on an option changes the options that stand there, as a key changes its box (3.277.0): the page is
    not drawn anew. So each goes from what it shows at that moment to its new look, by its own transitions: when the choice is changed, the
    others stay at their 65 % and the old one lets go gently (drawn anew, all of them flashed to full and back). Check alone turns ready and rises */
 function optsPick(el, pos, rise) {
@@ -14217,7 +14230,7 @@ function paperOn() {
   if (S.i < S.items.length - 1 && !S.pSeen) { paperMove(S.i + 1); return; }
   S.pSeen = true; paperEnd('ck');
 }
-/* the Submit sheet comes. 3.319.0 (the owner: every small glitch) it takes a little more room than the buttons, so the question stands a little
+/* the Submit sheet comes. 3.320.0 (the owner: every small glitch) it takes a little more room than the buttons, so the question stands a little
    higher over it: it glides there with the sheet (it hopped there in one picture), and the buttons step back under the coming sheet, as a
    set's do (they were gone before it came). how: 'ck' Next was pressed; 'sk' Submit was, and 'up' with it when Next stood ready */
 function paperEnd(how) {
@@ -14238,7 +14251,7 @@ function paperShut(old, sc) {
   var sh = old && old.querySelector ? old.querySelector('.q-result.p-end') : null;
   if (sh && !sc.querySelector('.p-end') && !qStill()) sheetOn(sh);
 }
-/* 3.319.0 a sheet goes down over a page that is drawn anew under it: from where it stands, or (go: sheetGo) from where it is on its way */
+/* 3.320.0 a sheet goes down over a page that is drawn anew under it: from where it stands, or (go: sheetGo) from where it is on its way */
 function sheetOn(sh, go) {
   var w;
   if (elPhone.classList.contains('wide')) return;                  // (there it lies in its own column)
@@ -14424,7 +14437,7 @@ AFTER.profile = function (sc) {
     var nav = elNav.offsetHeight;
     H = pg.clientHeight; cv = parseFloat(getComputedStyle(oth).paddingTop) || 0;
     half = Math.round(Math.max(1, H - nav - 34 - cv) * 0.42);
-    full = Math.max(half + 1, H - nav - cv + pap.querySelector('.pf-dp').offsetHeight / 2 + 30);   // 3.302.0 (the owner) all of the sheet, its picture and its shadow, is behind the bar: nothing of it is left on the cover
+    full = Math.max(half + 1, H - nav - cv + pap.querySelector('.pf-dp').offsetHeight / 2 + 22);   // 3.302.0 (the owner) all of the sheet, its picture and its shadow, is behind the bar: nothing of it is left on the cover
     pap.style.minHeight = inn.style.minHeight = (H - cv) + 'px';
     min = H - cv - pap.offsetHeight; if (min > -8) min = 0;       // (a few px of nothing are not a scroll)
   }
@@ -14478,7 +14491,7 @@ AFTER.profile = function (sc) {
     oth.style.visibility = y >= full - 0.5 ? 'hidden' : 'visible';
     oth.style.transform = 'translate3d(0,' + y.toFixed(2) + 'px,0)';
     inn.style.filter = even > 0.05 ? 'blur(' + even.toFixed(2) + 'px)' : 'none';
-    b = even + foot * 0.5;                                         // the picture blurs inside its round, a little larger so that the blur has no pale rim
+    b = even + foot * 0.5;                                         // the picture blurs inside its hexagon, a little larger so that the blur has no pale rim
     face.style.filter = b > 0.05 ? 'blur(' + b.toFixed(2) + 'px)' : 'none'; face.style.transform = b > 0.05 ? 'scale(' + (1 + b * 0.018).toFixed(4) + ')' : 'none';
     for (i = 0; i < 3; i++) {
       b = sl ? 0 : foot * PF_FOG[i]; fog[i].classList.toggle('on', b > 0.05);
@@ -14486,7 +14499,7 @@ AFTER.profile = function (sc) {
     }
     pic.style.transform = 'translate3d(0,' + mid.toFixed(2) + 'px,0) scale(' + (1.06 - 0.06 * p).toFixed(4) + ')';   // its middle stays in the middle of what is seen of it
     pic.style.filter = h < 1 ? 'blur(' + (2 * (1 - h)).toFixed(2) + 'px) brightness(' + (0.8 + 0.2 * h).toFixed(3) + ')' : 'none';
-    add.style.transform = 'translate3d(0,' + (mid - 42 * (1 - p)).toFixed(2) + 'px,0)';   // (shut, in the middle of the room over the picture)
+    add.style.transform = 'translate3d(0,' + (mid - 41 * (1 - p)).toFixed(2) + 'px,0)';   // (shut, in the middle of the room over the picture)
     mark(gear, 1 - ease(h, 0.15, 0.5)); mark(me, ease(h, 0.5, 0.9)); if (!bk.classList.contains('fly')) mark(bk, ease(p, 0.7, 0.98));
     topb.style.transform = y < 0 ? 'translate3d(0,' + y.toFixed(2) + 'px,0)' : 'none';
     pg.classList.toggle('open', y > 1);
@@ -14611,7 +14624,7 @@ var CROP = null, CROP_ZMAX = 5;
 SCREENS['photo-crop'] = function () {
   return '<div class="page bg-profile crop-page">' + subHead('Move and zoom') +
     '<div class="crop-mid"><div class="crop-box' + (CROP && CROP.cover ? ' cov' : '') + '" id="crop-box"><img class="crop-img" id="crop-img" alt="" draggable="false"' + (CROP ? ' src="' + CROP.src + '"' : '') + '>' +
-    '<div class="crop-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' + (CROP && CROP.cover ? '<div class="crop-band" aria-hidden="true"><div class="crop-dp"></div></div>' : '<div class="crop-ring" aria-hidden="true"></div>') + '</div>' +
+    '<div class="crop-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="crop-band" aria-hidden="true"><div class="crop-dp"></div></div></div>' +
     '<div class="crop-zoom">' + li('minus', 20) + '<input type="range" id="crop-z" min="0" max="1000" step="1" value="0" aria-label="Zoom">' + li('plus', 20) + '</div></div>' +
     '<div class="sm-dock"><button type="button" class="btn btn-neutral" data-act="crop-use">Use this picture</button></div></div>';   // 3.295.1 (the owner) where and as a question's Continue; the back arrow cancels
 };
@@ -14621,12 +14634,12 @@ AFTER['photo-crop'] = function (sc) {
   cropMove(box, sc.querySelectorAll('.crop-img'), sc.querySelector('#crop-z'), null);
 };
 /* the picture in its window moved and zoomed by the finger, two fingers, the wheel and the slider: one and the same for the cover's page and
-   the DP editor (3.303.0). imgs: the picture, once or twice (the editor's square window and its round); live: whether it may be moved now */
+   the DP editor (3.303.0). imgs: the picture, once or twice (the editor's square window and its hexagon); live: whether it may be moved now */
 function cropMove(box, imgs, zr, live) {
   var pts = {}, n = 0, last = null, quiet = 0;
   function each(f) { var i; for (i = 0; i < imgs.length; i++) f(imgs[i].style); }
   each(function (st) { st.width = CROP.w + 'px'; st.height = CROP.h + 'px'; });
-  function side() { return Math.min(CROP.w, CROP.h * CROP.a) / CROP.z; }        // the window's width in the picture's own pixels; its height is that / CROP.a (1: the round)
+  function side() { return Math.min(CROP.w, CROP.h * CROP.a) / CROP.z; }        // the window's width in the picture's own pixels; its height is that / CROP.a (1: the DP)
   function fit() {                                                 // 3.302.0 the cover: the phone's own shape, as big as the room between the title and the slider
     var mid = box.parentNode, H, W, band = box.querySelector('.crop-band'), dp = box.querySelector('.crop-dp'), k;
     if (!CROP.cover) return;
@@ -14634,7 +14647,7 @@ function cropMove(box, imgs, zr, live) {
     box.style.width = W.toFixed(1) + 'px'; box.style.height = H.toFixed(1) + 'px';
     k = W / elPhone.clientWidth;
     band.style.height = (152 / 1.06 * k).toFixed(1) + 'px'; band.style.top = ((H - 152 / 1.06 * k) / 2).toFixed(1) + 'px';
-    dp.style.width = dp.style.height = (170 / 1.06 * k).toFixed(1) + 'px';
+    dp.style.width = dp.style.height = (189.23 / 1.06 * k).toFixed(1) + 'px';
   }
   function clamp() {
     var h;
@@ -14722,7 +14735,7 @@ ACTIONS['crop-use'] = function () {
    3 Font, 4 Text, 5 DP shadow, then Use it; nothing is kept before that. One DP stands in one place on every step, in one size, worked out from
    the step that needs the most room under it; only what is under it changes. DE: n the step, first where it was opened (1 by a new picture or
    the pencil, 2 by the DP name's row), K the look being chosen, cut the picture as it will be kept */
-var DE = null, DE_T = ['', 'Move and zoom', 'DP name', 'Font', 'Text', 'DP shadow'], DE_R = 250, DE_ST = 22 * Math.PI / 180;
+var DE = null, DE_T = ['', 'Move and zoom', 'DP name', 'Font', 'Text', 'DP shadow'], DE_R = 250, DE_ST = 24 * Math.PI / 180;
 function dpAtRect() { var e = elScreens.querySelector('.de-box,.pe-pic .dpv,.pf-face'); return e ? e.getBoundingClientRect() : null; }
 function dpOpen(n) { DE = { n: n, first: n, pic: n === 1, id: user.id, K: dpOf(user), cut: user.photo, from: dpAtRect() }; go('dp-edit'); }
 function dpLeave() {
@@ -14735,18 +14748,18 @@ function dpLeave() {
 /* the picture goes from its place on the page left to its place on the new one, over both */
 var dpFlyT = 0, dpFlyEnd = null;
 function dpFly(a, to) {
-  var b, c, f, p, st, i, l, ps = [];
+  var b, c, f, p, st, i, l, w, ps = [];
   if (dpFlyEnd) dpFlyEnd();
   if (!a || !a.width || !to || calmMotion()) return;
   b = to.getBoundingClientRect(); p = elPhone.getBoundingClientRect(); if (!b.width) return;
   if (outEl) { l = outEl.querySelectorAll('.de-box,.pe-pic .dpv,.pf-face'); for (i = 0; i < l.length; i++) l[i].style.visibility = 'hidden'; }
   c = to.cloneNode(true); st = c.style; c.className = 'dpv dp-fly' + (to.className.indexOf('pf-face') >= 0 ? ' pf-face' : ''); c.setAttribute('aria-hidden', 'true');
-  f = to.offsetWidth ? b.width / to.offsetWidth : 1;                                  // (a tablet draws the app bigger)
-  st.left = (b.left - p.left) / f + 'px'; st.top = (b.top - p.top) / f + 'px'; st.width = st.height = to.offsetWidth + 'px';
-  st.setProperty('--dv', to.offsetWidth + 'px'); st.setProperty('--dp', getComputedStyle(to).getPropertyValue('--dp') || '0px');
+  w = parseFloat(getComputedStyle(to).width); f = b.width / w;                                  // (a tablet draws the app bigger)
+  st.left = (b.left - p.left) / f + 'px'; st.top = (b.top - p.top) / f + 'px'; st.width = st.height = w + 'px';
+  st.setProperty('--dv', w + 'px'); st.setProperty('--dp', getComputedStyle(to).getPropertyValue('--dp') || '0px');
   st.transform = 'translate3d(' + (a.left - b.left) / f + 'px,' + (a.top - b.top) / f + 'px,0) scale(' + a.width / b.width + ')';
   elPhone.appendChild(c); to.style.visibility = 'hidden';
-  /* 3.319.0 the pencil on the picture of Edit profile stays over it: it goes out as the picture sets out and comes in as it lands (it went behind it, and stood before it again, in one picture) */
+  /* 3.320.0 the pencil on the picture of Edit profile stays over it: it goes out as the picture sets out and comes in as it lands (it went behind it, and stood before it again, in one picture) */
   function pen(e, on) {
     var r, d;
     if (!e) return;
@@ -14793,15 +14806,15 @@ AFTER['dp-edit'] = function (sc) {
   function copy(o) { var x = {}, k; for (k in o) x[k] = o[k]; return x; }
   /* the DP's one place and size. A keyboard does not move it */
   function size() {
-    var i, st, h, p, z, t, kb;
+    var i, st, h, p, k, z, g, t, u, kb;
     if (window.innerWidth !== WW) { WW = window.innerWidth; HH = 0; }
     HH = Math.max(HH, window.innerHeight); kb = window.innerHeight < HH - 120;
     pg.classList.toggle('kb', kb); if (kb) return;
     pg.scrollTop = 0; h = room.clientHeight; p = q('.de-st[data-s="5"] .de-ls').offsetHeight + 4;
-    z = Math.max(132, Math.min(240, 2 * Math.floor((h - p - 14) / 2))); t = Math.max(0, Math.round((h - p - z) / 2));
+    k = 2 * Math.floor(Math.max(130, Math.min(234, room.clientWidth * 13 / 15, (h - p - 7) * 13 / 14)) / 2); g = k / 13; z = 15 * g; u = Math.max(Math.ceil(g), Math.round((h - p - k) / 2)); t = u - g;   // the hexagon is k high (whole and even) from u on; z: its square box, from t on, with an empty strip, g, over and under it
     box.style.top = t + 'px'; box.style.width = box.style.height = z + 'px'; box.style.marginLeft = -z / 2 + 'px'; box.style.setProperty('--dv', z + 'px');
-    q('.de-pop').style.top = t + z + 12 + 'px';
-    st = pg.querySelectorAll('.de-st'); for (i = 0; i < st.length; i++) st[i].style.top = t + z + 'px';
+    q('.de-pop').style.top = u + k + 12 + 'px';
+    st = pg.querySelectorAll('.de-st'); for (i = 0; i < st.length; i++) st[i].style.top = u + k + (i ? 0 : Math.ceil(g)) + 'px';   // under the hexagon; on Move and zoom under the whole square
     if (CROP && CROP.redraw) CROP.redraw();
   }
   function shut() { if (pg.classList.contains('pp')) again(); pg.classList.remove('pp'); pg.classList.remove('dr'); }
@@ -14829,7 +14842,7 @@ AFTER['dp-edit'] = function (sc) {
     var was = K.cv === v || !K.name || calmMotion() || !Q.nl.animate ? null : Q.nl.cloneNode(true), t = { duration: T_STATE, easing: 'linear' }, a;
     K.cv = v; name(); text();
     if (!was) return;
-    /* 3.319.0 the name goes over from curved to straight, and back (it changed in one picture) */
+    /* 3.320.0 the name goes over from curved to straight, and back (it changed in one picture) */
     Q.nl.parentNode.insertBefore(was, Q.nl); a = was.animate([{ opacity: was.style.opacity }, { opacity: 0 }], t); Q.nl.animate([{ opacity: 0 }, { opacity: Q.nl.style.opacity }], t);
     a.onfinish = a.oncancel = function () { if (was.parentNode) was.parentNode.removeChild(was); };
   };
@@ -14845,7 +14858,7 @@ AFTER['dp-edit'] = function (sc) {
     for (i = 0; i < its.length; i++) {
       t = (i - a) * DE_ST; d = Math.min(1, Math.abs(i - a)); st = its[i].style;
       st.visibility = Math.abs(t) > 1.2 ? 'hidden' : ''; st.opacity = (1 - 0.45 * d).toFixed(3);
-      st.transform = st.webkitTransform = 'translate3d(' + (DE_R * Math.sin(t)).toFixed(2) + 'px,' + (28 + DE_R * (1 - Math.cos(t))).toFixed(2) + 'px,0) rotate(' + (t * 0.5).toFixed(3) + 'rad) scale(' + (1.18 - 0.34 * d).toFixed(3) + ')';
+      st.transform = st.webkitTransform = 'translate3d(' + (DE_R * Math.sin(t)).toFixed(2) + 'px,' + (24 + DE_R * (1 - Math.cos(t))).toFixed(2) + 'px,0) rotate(' + (t * 0.5).toFixed(3) + 'rad) scale(' + (1.18 - 0.34 * d).toFixed(3) + ')';
     }
     if (n !== shown) { if (shown >= 0) buzz(4); shown = n; K[dpKey(K)] = L[n][0]; dpPut(Q, K); q('.de-fn').textContent = L[n][1]; }
   }
@@ -14900,19 +14913,19 @@ AFTER['dp-edit'] = function (sc) {
     var f = Q.fs / Q.b, n = Q.t.getNumberOfChars(), h = Q.fs, i, a, b, l, u, v;
     for (i = 0; i < n; i++) {
       try { a = Q.t.getStartPositionOfChar(i); b = Q.t.getEndPositionOfChar(i); } catch (e) { continue; }
-      l = 81 + f * (Math.min(a.x, b.x) - 81) + Q.ox; u = Q.ay + f * (Math.min(a.y, b.y) - Q.ay) + Q.oy - h * 0.72; v = Q.ay + f * (Math.max(a.y, b.y) - Q.ay) + Q.oy + h * 0.16;
+      l = 90 + f * (Math.min(a.x, b.x) - 90) + Q.ox; u = Q.ay + f * (Math.min(a.y, b.y) - Q.ay) + Q.oy - h * 0.72; v = Q.ay + f * (Math.max(a.y, b.y) - Q.ay) + Q.oy + h * 0.16;
       if (x > l - 5 && x < l + f * Math.abs(b.x - a.x) + 5 && y > u - 4 && y < v + 8) return true;
     }
     return false;
   }
   function part(x, y) {
     if (K.name && onName(x, y)) return 4;
-    if ((x - 81) * (x - 81) + (y - 81) * (y - 81) > 7225) return 0;
-    return K.name && y > 162 * Math.min(0.82, 0.916 - 0.42 * K.ht / 100 - Math.min(0.08, 0.16 * K.eb / 100)) ? 5 : CROP ? 1 : 0;       // (dpShade: from where the dark is seen to begin)
+    if (Math.max(Math.abs(y - 90), Math.abs(x - 90) * 0.8660254 + Math.abs(y - 90) / 2) > 82) return 0;
+    return K.name && y > 12 + 156 * Math.min(0.82, 0.916 - 0.42 * K.ht / 100 - Math.min(0.08, 0.16 * K.eb / 100)) ? 5 : CROP ? 1 : 0;       // (dpShade: from where the dark is seen to begin)
   }
   function jump(n) { var w = D.n; if (!n || n === w || (w === 1 && !cutNow())) return; lock(180); step(n); D.was = w; }
   box.addEventListener('pointerdown', function (ev) {
-    var b = box.getBoundingClientRect(), k = 162 / b.width;
+    var b = box.getBoundingClientRect(), k = 180 / b.width;
     tp = null; if (!ev.isPrimary) return;
     if (pg.classList.contains('pp') || (ev.pointerType === 'mouse' && ev.button !== 0)) return;
     tp = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, t: Date.now(), n: part((ev.clientX - b.left) * k, (ev.clientY - b.top) * k), c: D.n === 1 && [CROP.ix, CROP.iy] };
@@ -14933,7 +14946,7 @@ AFTER['dp-edit'] = function (sc) {
       CROP.down({ pointerId: x.id, clientX: x.cx, clientY: x.cy, preventDefault: function () {} }); return;
     }
     if (mv || !K.name || (ev.pointerType === 'mouse' && ev.button !== 0) || (D.n === 1 && box.classList.contains('moving') && !ev.isPrimary)) return;
-    b = box.getBoundingClientRect(); k = 162 / b.width; x = (ev.clientX - b.left) * k; y = (ev.clientY - b.top) * k; s = Q.fs / Q.b; w = Q.B.w * s; h = Q.B.h * s;
+    b = box.getBoundingClientRect(); k = 180 / b.width; x = (ev.clientX - b.left) * k; y = (ev.clientY - b.top) * k; s = Q.fs / Q.b; w = Q.B.w * s; h = Q.B.h * s;
     if (x < Q.l - 12 || x > Q.l + w + 12 || y < Q.u - 10 || y > Q.u + h + 16) { shut(); return; }
     nm.blur();
     mv = { id: ev.pointerId, cx: ev.clientX, cy: ev.clientY, kx: K.ox, ky: K.oy, x: ev.clientX, y: ev.clientY, ox: Q.ox, oy: Q.oy, k: k, jx: 0, jy: 0, n: 0 };
@@ -14964,7 +14977,7 @@ AFTER['dp-edit'] = function (sc) {
   }
   ['ht', 'eb', 'dk'].forEach(function (k) { sl(k, function () { dpShade(Q, K); four(true); }); });
   D.col = function (i) { var e = q('.de-dp'); clearTimeout(cgT); e.classList.add('cg'); cgT = setTimeout(function () { e.classList.remove('cg'); }, 300); K.col = i; dpShade(Q, K); look(); four(true); };   // .cg: only then its colours take their time, not as the editor is drawn
-  function words(e, t) {                           // 3.319.0 new words in their place: they go over (.wd)
+  function words(e, t) {                           // 3.320.0 new words in their place: they go over (.wd)
     var was = e.textContent;
     if (was === t) return;
     e.textContent = t; e.classList.remove('wd');
@@ -15048,7 +15061,7 @@ AFTER['dp-edit'] = function (sc) {
   D.size = size;
   D.fresh = function () { if (D.n === 4) text(); };
   function live() { cropMove(box, pg.querySelectorAll('.crop-img'), q('#crop-z'), function () { return D.n === 1 && !mv; }); }
-  function take() { var e = q('.de-dp>.prof-photo'); D.pic = true; if (e) e.parentNode.removeChild(e); }     // from here on the round shows the photo that is moved
+  function take() { var e = q('.de-dp>.prof-photo'); D.pic = true; if (e) e.parentNode.removeChild(e); }     // from here on the DP shows the photo that is moved
   /* opened from the DP name's row: the photo comes to Move and zoom behind the DP, unseen, so a tap on it finds it ready */
   D.photo = function (C) {
     var e = q('.de-dp>.prof-photo');
@@ -15338,7 +15351,7 @@ function closeCelebration() {
   celeEl = null;
   if (!c) return;
   if (sheetStill()) gone();
-  else { c.style.opacity = window.getComputedStyle(c).opacity; c.classList.add('off'); setTimeout(gone, 240); }   // 3.319.0 it fades out over the page, from what it shows, its confetti still falling (it went in one picture)
+  else { c.style.opacity = window.getComputedStyle(c).opacity; c.classList.add('off'); setTimeout(gone, 240); }   // 3.320.0 it fades out over the page, from what it shows, its confetti still falling (it went in one picture)
 }
 ACTIONS['cele-close'] = function () { closeCelebration(); afterCele(); };
 /* ninety paper bits shot up from below the icon; each one turns (its width follows a cosine: that is the 3D flip),
@@ -15472,7 +15485,7 @@ function navMorph(from) {
   try {
     dx = from.r.left - r.left; dy = from.r.top - r.top;            // the same place, unless the page it leaves was scrolled
     if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) box.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], t);
-    if (from.c !== to.c) box.animate([{ color: from.c }, { color: to.c }], { duration: MOTION.soft.ms, easing: EASE.soft });   // 3.319.0 another colour there (the sign-in picture's black arrow): it changes with the page, it was the new one at once, unseen on the old page
+    if (from.c !== to.c) box.animate([{ color: from.c }, { color: to.c }], { duration: MOTION.soft.ms, easing: EASE.soft });   // 3.320.0 another colour there (the sign-in picture's black arrow): it changes with the page, it was the new one at once, unseen on the old page
     if (from.arrow === to.arrow) box.innerHTML = '<div class="nm-s"><svg class="li" viewBox="0 0 24 24">' + svg.innerHTML + '</svg></div>';   // the same state: the mark itself, held still
     else {
       /* each stroke is drawn once, where it will end, and only slides there from its place in the old mark: the graphics chip moves it by itself */
@@ -15523,7 +15536,7 @@ function scrollToEnd() { var sc = elScreens.firstChild; if (sc) sc.scrollTop = s
    zaroori hai"): inside a question the motion teaches (the answer's pieces going in one by one, a piece turning, a wrong piece
    going back), so it plays even with Reduce animations or the phone's reduce-motion. Only a browser that cannot move skips it */
 function qOpen() { var s = stack.length ? top().s : ''; return s === 'practice' || s === 'train' || s === 'paper'; }
-function qStill() { return qMotionOff() || motionOff() || !!(user && user.settings.calm); }   // 3.319.0 the small fades of a question: never with Reduce animations or the phone's reduce-motion
+function qStill() { return qMotionOff() || motionOff() || !!(user && user.settings.calm); }   // 3.320.0 the small fades of a question: never with Reduce animations or the phone's reduce-motion
 function qMotionOff() { return !('scrollBehavior' in document.documentElement.style) || !document.body.animate; }
 function calmMotion() {
   if (qOpen()) return qMotionOff();                 // 3.223.0 a question: its motion plays
@@ -16029,7 +16042,7 @@ ACTIONS.skip = function () {
   if (it.g && !steps) { before = gRects(); looks = gLooks(); gSolve(it); }        // 3.33.0 a game skipped: its answer glides into place
   if (S.train) trPass(it);
   repaint(); revealEnd(); gFly(before); gGoOn(looks); qSettle();
-  if (steps) { if (it.g.t === 'vn') vnSteps(it); else { S.fresh = true; fitSteps(it); } } else if (!S.exam) sfx('shown');   // (fresh again: the first step draws the page anew, and the sheet was there without its rise, 3.319.0)
+  if (steps) { if (it.g.t === 'vn') vnSteps(it); else { S.fresh = true; fitSteps(it); } } else if (!S.exam) sfx('shown');   // (fresh again: the first step draws the page anew, and the sheet was there without its rise, 3.320.0)
     // 3.262.0 (the owner) the answer shown by itself: its bells
 };
 /* 3.43.0 the XP counts up on its note (E5, --q-xp), six steps in about a sixth of a second. Seen, not heard: a screen reader
@@ -16056,7 +16069,7 @@ var qDockAt = -1e9;
 function qSettle() { qDockAt = window.performance.now(); }
 function qSettling(el) { return window.performance.now() - qDockAt < CONFIG.Q_LOCK_MS && !!el.closest && !!el.closest('.qz>.q-dock'); }
 /* 3.32.0 one more try after a first wrong answer: the sheet goes down, the wrong option stays out (faded, with its cross) */
-/* 3.319.0 (the owner: every small glitch) as the sheet goes, what it lies over turns, out of what it shows, to how it will be drawn once the
+/* 3.320.0 (the owner: every small glitch) as the sheet goes, what it lies over turns, out of what it shows, to how it will be drawn once the
    sheet is gone: the keys and the wrong cards come back, the strikes go, an option just found wrong is out. It was one picture, 200 ms late */
 function qBack() {
   var looks = gLooks(), g = elScreens.querySelector('.qz .gm-num,.qz .gm-order,.qz .gm-spell'), keys = g ? [].slice.call(g.querySelectorAll('.gm-key')) : [];
@@ -16080,13 +16093,13 @@ ACTIONS.retry = function (pos, key) {
     S.leaving = false; it.retry = true; it.sel = undefined; it.why = false;
     if (it.g) gRetry(it);                             // 3.33.0 the right places stay, locked; the wrong letters go back to the tray
     if (typeof pos === 'number') { it.sel = pos; S.ckRise = true; }   // 3.79.0 the option tapped on the sheet is already chosen
-    keys = S.keyQ || []; S.keyQ = null;   // 3.282.0 the keys touched on the sheet, typed in their order (their sound was heard at the touch); 3.319.0 before the page is drawn, so it is drawn once
+    keys = S.keyQ || []; S.keyQ = null;   // 3.282.0 the keys touched on the sheet, typed in their order (their sound was heard at the touch); 3.320.0 before the page is drawn, so it is drawn once
     if (it.g) keys.forEach(function (c) {
       var a;
       if (it.g.t === 'num') it.typed = gTyped(it, it.typed, c);
       else if (it.g.t === 'spell' && (a = gSpelt(it, c))) { it.slots[a[0]] = a[1]; [before, looks].forEach(function (m) { if (m) m[c] = null; }); }   // (it stands in its place at once, §0 row 12)
     });
-    if (it.g && gReady(it)) S.ckRise = true;          // (3.319.0 a Venn's parts stay as they were: Check rises there too, as at a first choice)
+    if (it.g && gReady(it)) S.ckRise = true;          // (3.320.0 a Venn's parts stay as they were: Check rises there too, as at a first choice)
     repaint(); gFly(before); gGoOn(looks); qSettle(); S.ckRise = false;
     if (go) sheetOn(sh, go);                          // (a key on the sheet is typed after 100 ms: the sheet goes the rest of its way)
     if (typeof pos === 'number') showCheck();
@@ -16123,7 +16136,7 @@ function qTurn(go) {
   var pg = elScreens.querySelector('.page.qz');
   if (!pg || motionOff() || (user && user.settings.calm)) { go(); return; }
   lock(350); trHurry(pg);
-  if (pg.parentNode.classList.contains('qn')) { [].forEach.call(pg.children, function (x) { x.style.animation = 'none'; }); void pg.offsetWidth; }   // 3.319.0 a Learning card that came in so and was not drawn anew since: its way in still held it, and it was gone in one picture
+  if (pg.parentNode.classList.contains('qn')) { [].forEach.call(pg.children, function (x) { x.style.animation = 'none'; }); void pg.offsetWidth; }   // 3.320.0 a Learning card that came in so and was not drawn anew since: its way in still held it, and it was gone in one picture
   pg.classList.add('qn-out');
   setTimeout(go, 350);   // 3.161.0 200 ms out, then 150 ms of white: the pause before the next question (Brilliant's, measured frame by frame)
 }
@@ -16289,7 +16302,7 @@ ACTIONS.toggle = function (el) {
     if (key === 'haptic' && box[key]) feel('ok');
   }
 };
-/* 3.319.0 (the owner: every small glitch) the chosen part of a row of choices changes in place, so its colour goes over in --t-state, as it was meant to: the page was drawn anew, and it jumped */
+/* 3.320.0 (the owner: every small glitch) the chosen part of a row of choices changes in place, so its colour goes over in --t-state, as it was meant to: the page was drawn anew, and it jumped */
 function segPick(el) {
   [].forEach.call(el.parentNode.children, function (b) { b.classList.toggle('on', b === el); if (b.hasAttribute('aria-pressed')) b.setAttribute('aria-pressed', b === el ? 'true' : 'false'); });
 }
@@ -16723,7 +16736,7 @@ function dropMyGrants(tok, cb) {
 }
 
 /* ── help ── */
-/* 3.319.0 (the owner: every small glitch) an answer opens and shuts as a sheet moves: the questions under it glide down and uncover it, or
+/* 3.320.0 (the owner: every small glitch) an answer opens and shuts as a sheet moves: the questions under it glide down and uncover it, or
    come back up over it, and the panel grows with them (all of it jumped in one picture). Tapped again on the way, they turn round from where they are */
 ACTIONS.faq = function (el) {
   var item = el.parentNode, grp, ans, rows, was, h0, h1, d, top0, t = { duration: MOTION.sheet.ms, easing: EASE.sheet };
@@ -16840,7 +16853,7 @@ function qTapAway(t) {
     pos = pos === null ? null : parseInt(pos, 10);
     if (pos !== null && !(typeof it.order[pos] === 'number' && it.order[pos] !== it.pick)) pos = null;   // the option found wrong stays out
     if (pos !== null) { act.classList.add('sel', 'sel-in'); sense('select'); }
-    if (pos !== null) act.parentNode.classList.add('held-o');           // 3.319.0 the others step back in the same tap (they did in one picture, as the page was drawn again)
+    if (pos !== null) act.parentNode.classList.add('held-o');           // 3.320.0 the others step back in the same tap (they did in one picture, as the page was drawn again)
     key = act && act.getAttribute('data-act') === 'gk' ? act.getAttribute('data-k') : null;   // 3.282.0 (the owner's pick A) a key touched on the Try again sheet is not lost: it starts the new try and types
     if (key !== null) sfx('key');
     ACTIONS.retry(pos, key);
@@ -17872,7 +17885,7 @@ function boot() {
   applyTheme(); watchTheme();                                       // light or dark before anything is drawn
   setTimeout(registerHelper, CONFIG.SPLASH_MS + 1000);              // (after the first screens: they come first)
   if (db.session && has(db.users, db.session) && db.users[db.session].settings.calm) elPhone.classList.add('calm');   // "Reduce animations": no screen fades (the logo itself still lights up)
-  if (splashSeen()) { enterApp(); elNav.classList.add('mk-nt'); return; }         // 3.9.2 a reload in the same session: straight in, no splash; 3.319.0 its bottom bar with it (it faded in after the page)
+  if (splashSeen()) { enterApp(); elNav.classList.add('mk-nt'); return; }         // 3.9.2 a reload in the same session: straight in, no splash; 3.320.0 its bottom bar with it (it faded in after the page)
   stack = [{ s: 'splash' }];
   paint();
   splashWait();
