@@ -88,7 +88,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
     return (r - l) / w;
   };
   const FINAL = [
-    { what: 'action buttons: the words 600, .01em between the letters, 16 px whatever the word\'s length (3.313.0, the owner\'s pick no. 4 beside Brilliant\'s Keep learning; 700 and .03em from 3.295.7)', since: '3.33.1, 3.295.7, 3.313.0', status: 'FINAL, the owner, 18 Nov 2026; weight, spacing and the one size changed at the owner\'s request, 24 Dec 2026',
+    { what: 'action buttons: the words 600, .01em between the letters, 16 px whatever the word\'s length (3.313.0, the owner\'s pick no. 4 beside Brilliant\'s Keep learning; 700 and .03em from 3.295.7)', since: '3.33.1, 3.295.7, 3.313.0', status: 'FINAL, the owner, 18 Nov 2026; weight, spacing and the one size changed at the owner\'s request, 24 Dec 2026; tried on the phone and locked as in 3.313.0, the owner, 25 Dec 2026',
       test: () => {
         const e = [];
         if (!/(^|;)--fw-btn:600(;|$)/.test(root) || !/(^|;)--ls-btn:\.01em(;|$)/.test(root)) e.push(':root must hold --fw-btn:600 and --ls-btn:.01em');
@@ -118,7 +118,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         }
         return e;
       } },
-    { what: 'action buttons: a flat one\'s words at 88 % of their colour (--btn-ink), Skip apart; whole on a button that stands on an edge, black on a light face, white on a dark or a green one', since: '3.33.3, 3.313.0', status: 'FINAL, the owner, 18 Nov 2026; whole on an edge at the owner\'s request (his pick no. 4), 24 Dec 2026',
+    { what: 'action buttons: a flat one\'s words at 88 % of their colour (--btn-ink), Skip apart; whole on a button that stands on an edge, black on a light face, white on a dark or a green one', since: '3.33.3, 3.313.0', status: 'FINAL, the owner, 18 Nov 2026; whole on an edge at the owner\'s request (his pick no. 4), 24 Dec 2026; tried on the phone and locked as in 3.313.0, the owner, 25 Dec 2026',
       test: () => {
         const e = [], SEL = '.btn:not([disabled]):not(.q-skip),.au-go:not(.off),.sign-out';
         if (!/(^|;)--btn-ink:88%(;|$)/.test(root)) e.push(':root must hold --btn-ink:88%');
@@ -459,7 +459,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (!html.includes('.qz .q-result.try{padding-top:8px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.qz .q-dock .q-result.try .qr-go.qr-try{margin-top:4px !important;min-height:40px}')) e.push('the Try again sheet must keep 8 px above, 4 px gap, 40 px Try again, 12 px below');
         return e;
       } },
-    { what: 'the words on a quiz button with a lip: 16 px, no shadow since 3.313.0 but a faint even shade round the white ones on the green, both the owner\'s request (row 25)', since: '3.172.0', status: 'FINAL (9 Dec 2026)',
+    { what: 'the words on a quiz button with a lip: 16 px, no shadow since 3.313.0 but a faint even shade round the white ones on the green, both the owner\'s request (row 25)', since: '3.172.0', status: 'FINAL (9 Dec 2026); tried on the phone and locked as in 3.313.0, the owner, 25 Dec 2026',
       test: () => { const e = [];
         if (!html.includes('--word-shadow:0 1px 2px rgba(0,0,0,.2);')) e.push('--word-shadow must stay 0 1px 2px rgba(0,0,0,.2)');
         if (!html.includes('.qz .qr-go,.qz .btn-check,.qz .btn-neutral{font-size:var(--fs-in)}')) e.push('quiz button words must be 16 px');
@@ -467,7 +467,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (!html.includes('.qz .qr-go.qr-try{text-shadow:none}')) e.push('Try again (not a button) has no shadow');
         return e;
       } },
-    { what: 'every button as the quiz\'s Continue: 16 px words with no shadow, the green one\'s faint shade apart, and a face of one flat colour (row 26; its light from above is gone since 3.313.0, the owner\'s pick no. 4)', since: '3.173.0, 3.313.0', status: 'FINAL (9 Dec 2026); flat at the owner\'s request, 24 Dec 2026',
+    { what: 'every button as the quiz\'s Continue: 16 px words with no shadow, the green one\'s faint shade apart, and a face of one flat colour (row 26; its light from above is gone since 3.313.0, the owner\'s pick no. 4)', since: '3.173.0, 3.313.0', status: 'FINAL (9 Dec 2026); flat at the owner\'s request, 24 Dec 2026; tried on the phone and locked as in 3.313.0, the owner, 25 Dec 2026',
       test: () => { const e = [];
         if (html.includes('--btn-light')) e.push('a button\'s face is one flat colour: --btn-light is gone');
         for (const r of rules) if (/\.btn|\.qr-go|\.au-go|\.sign-out|\.pack-hero-price|\.tr-check/.test(r.sel) && !/\.(icon|opt|seg)-btn/.test(r.sel) && /gradient\(/.test(r.body)) e.push('a button\'s face is one flat colour: ' + r.sel);
@@ -532,7 +532,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (!/\n\.sh-b\{[^}]*color:var\(--ink2\);/.test(html)) e.push('an option is as loud as the heading');
         if (!/\n\.m-actions \.btn-sec\{[^}]*color:var\(--ink2\);/.test(html)) e.push('a plain button is as loud as the heading');
         return e; } }
-    ,{ what: 'Settings and Edit profile open out of their hexagon and close into it, the words go into it (row 40; measured in "every course alike")', since: '3.306.2', status: 'FINAL, the owner, 24 Dec 2026',
+    ,{ what: 'Settings and Edit profile open out of their hexagon and close into it, the words go into it (row 40; measured in "every course alike")', since: '3.306.2', status: 'FINAL, the owner, 24 Dec 2026; tried on the phone and locked as in 3.313.0, the owner, 25 Dec 2026',
       test: () => { const e = [];
         for (const line of ["var MARK = { settings: '.prof-gear', 'profile-edit': '.pf-me' }, MARK_IN = 300, MARK_OUT = 260, ME_IN = 220, ME_GO = 150, ME_TURN = -180,", 'var A = 0.2, D = 0.45, V = 1 / (1 - (A + D) / 2), y = 1 - x;', 'tx = a.x + (m.hx + 10) * a.k;',
                             '.prof-gear.sw,.pf-me.sw,.pf-bk.sw{transform:scale(1.15)}', '.prof-gear,.pf-me,.pf-bk{transition:transform calc(.22 * var(--t-rp-tap)) var(--ease-std)}', 'mask-image:linear-gradient(90deg,transparent,#000 4px)}.mk-tx{',
@@ -639,7 +639,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: 'Every Training teaches its answer step by step, with the result panel and the replay (row 30)', since: '3.243.0-3.244.0', status: 'FINAL, the owner, 14 Dec 2026; the replay\'s tap at once, its own roll, the answer right after it, at the owner\'s request 19 Dec 2026 (3.284.5); the tap 500 ms with the fade and the panel together, the answer 75 ms later, each piece chosen (pop 1.12, 120 ms), carried, set (90 ms), at the owner\'s request 20 Dec 2026 (3.287.0); its whole round seen before the panel and the answer, as in 3.284.5, at the owner\'s request 24 Dec 2026 (3.313.0; measured in the browser: "the replay is seen"); its arrow\'s line as heavy as the ?, the X and the Back, its size and motion as they were, at the owner\'s request 24 Dec 2026 (3.314.0)',
+    ,{ what: 'Every Training teaches its answer step by step, with the result panel and the replay (row 30)', since: '3.243.0-3.244.0', status: 'FINAL, the owner, 14 Dec 2026; the replay\'s tap at once, its own roll, the answer right after it, at the owner\'s request 19 Dec 2026 (3.284.5); the tap 500 ms with the fade and the panel together, the answer 75 ms later, each piece chosen (pop 1.12, 120 ms), carried, set (90 ms), at the owner\'s request 20 Dec 2026 (3.287.0); its whole round seen before the panel and the answer, as in 3.284.5, at the owner\'s request 24 Dec 2026 (3.313.0; measured in the browser: "the replay is seen"); its arrow\'s line as heavy as the ?, the X and the Back, its size and motion as they were, at the owner\'s request 24 Dec 2026 (3.314.0); tried on the phone and locked as in 3.313.0, the owner, 25 Dec 2026',
       test: () => { const e = [];
         for (const line of ["rb.classList.add('rp-go');", "--t-rp-tap:500ms;", "var TR_RP_MS = 500, TR_FADE_MS = 500, TR_RP_GAP = 75, RP_K = 1.15, RP_UP = 0.22;", "way = 360 - a + (a > 90 ? 360 : 0);", "trAway(r, at);", "elPhone.addEventListener('pointerdown', rpDown, true);", ".trm-el.turn.ccw svg{animation-name:trm-turn-b}", ".qz .q-result.tr-away{transform:translateY(var(--away,100vh));transition:transform var(--t-away) var(--ease-std)}", "function trReplay(rb, r, fig, build, here, play, left) {", "function trCopy(el) {", "(it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '')", "r.classList.remove('tr-away'); r.classList.add('tr-back');", "'qr-why hint tr-replay'", 'data-act="tr-replay"', "ACTIONS['tr-replay'] = function () {", 'var FIT_SHOW = 640, FIT_GAP = 360;', "TURN = calm ? 0 : 520;",
                             'var PICK_POP = 1.12, PICK_POP_MS = 120, PICK_SET_MS = 90,', '.trm-el.turn.slow svg{animation-duration:var(--t-dot)}', "again ? 'Well done!' : 'Nice!'", "it.retry || S.trAll0 ? 'Well done!' : 'Nice!'", 't = setTimeout(take, 160);', 'function trTry(h) {', 'function trRpIcon() {', 'M7.097 16.114A6.4 6.4 0 1 0 8.238 6.822" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="butt"', 'M4.581 8.696L7.258 3.082L10.732 9.616Z', '--t-rp:1600ms;', '@keyframes tr-rp{0%{transform:none}18%,62%{transform:scale(1.15)}80%,100%{transform:none}}', '@keyframes tr-rp-q{0%,18%{transform:none}62%,100%{transform:rotate(-360deg)}}', '.busy .spin{width:26px', '.qz .qr-why.tr-replay,.qz .qr-why.tr-replay:focus,.qz .qr-why.tr-replay:focus-visible{outline:none}'])
@@ -719,6 +719,28 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
   for (const line of ["cards: { q: SHARP.cards[0], n: SHARP.cards[1], t: SHARP_T }", "pencil: { n: SHARP.pen, t: SHARP_T }", "flag: { n: SHARP.flag, t: SHARP_T }", "fill-rule=\"evenodd\" stroke=\"none\" d=\"' + SHARP.flag + '\"/>'", 'justify-content:center;color:var(--flag)}', "'cards', 'Course',", ": 'cards', 22)", '.co-ico .li{color:var(--ink)}', '.li-q{fill-opacity:.4}']) if (!html.includes(line)) e.push('the app must keep: ' + line);
   if ((html.match(/li\('book'/g) || []).length !== 1 || (html.match(/M5 18\.5V6a2\.5/g) || []).length !== 1) e.push("the book is Learning's only; the Course and the Topics tab are the two cards");
   if (e.length) bad('the marks of straight edges: ' + e.join('; ')); else ok("the marks of straight edges, the Course, the pencil, the flag and Home, and the replay's arrow are as worked out in marks.js"); }
+
+// 2g. NO SMALL GLITCH (3.320.0, the owner, DESIGN.md §7 "Nothing changes in one picture"): most of it is looked at in the browser below; these are the places a check cannot easily come to (a sheet that asks for the
+// password, a code's page, a full paper's Submit sheet, a celebration, the DP editor, a Training's figures). Not FINAL: to do it another way, film it first, then change the line here and in DESIGN.md
+{ const e = []; for (const [what, ...lines] of [
+    ["a sheet's or a page's line for what is wrong makes room softly", 'function over(el, change) {', 'function modalErr(msg) {', "{ codeErr(el, msg); return; }"],
+    ['the "please wait" veil comes softly and late', '.busy.show{display:flex;animation:scr-in var(--t-fade) var(--ease-std) var(--t-state) backwards}', '.busy.show.out{opacity:0;'],
+    ["a paper's Submit sheet comes over its buttons and goes down", "paperEnd('ck');", 'function paperShut(old, sc) {', 'paperShut('],
+    ['the celebration fades out', "c.classList.add('off'); setTimeout(gone, 240);"],
+    ['another message goes over the one that is shown', "if (elToast.classList.contains('show') && elToast.textContent !== msg) over(elToast, put); else put();"],
+    ["Admin's rows of choices", "segAnew('adm-pack'); };", "segAnew('adm-n'); };"],
+    ["the DP editor's words go over from step to step, not as it opens", 'if (D.seen && !calmMotion())'],
+    ["a game's pieces go on from what was seen", 'gFly(before); gGoOn(looks);'],
+    ["a Training's figure goes on from what was seen; what gives its place up glides home", 'var m = trSeen(); paint(true); trOn(m);', 'flyHome(p, was[k]);', 'goHome(old, was);'],
+  ]) for (const l of lines) if (!html.includes(l)) e.push(what + ': ' + l);
+  if (e.length) bad('no small glitch: gone from the app: ' + e.join('; ')); else ok('no small glitch: what makes each change go on from what is seen is in its place'); }
+
+// 2f. ONE HEADING (3.320.0, the owner, DESIGN.md §3 "One heading"): the name of every page and every sheet takes its font, size and weight from one rule, and no other rule gives a heading its own
+{ const css = ((html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '').replace(/\/\*[\s\S]*?\*\//g, ''), e = [], H = '.h1,.sub-title,.m-title,.au-title,.auth-title,.sum-title,.hi-t:not([aria-label]),.mh-title:not([lang])';
+  if (!css.includes(H + '{font-family:var(--font-head);font-size:var(--fs-xl);font-weight:500;line-height:1.25;letter-spacing:0}')) e.push('the one rule is gone');
+  if (!css.includes("--font-head:'IOPET Slab',var(--font-body)")) e.push("--font-head must be 'IOPET Slab'");
+  for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) if (m[1].trim() !== H && m[1].split(',').some(x => /(\.h1|\.sub-title|\.m-title|\.au-title|\.auth-title|\.sum-title|\.hi-t)(?![\w-]|\[aria-label)[^\s>+~]*$/.test(x.trim())) && /(^|;)\s*(font|letter-spacing|line-height)/.test(m[2])) e.push('a second rule: ' + m[1].trim());
+  if (e.length) bad('one heading: ' + e.join('; ')); else ok("one heading: the name of every page and sheet has one look, from one rule"); }
 
 // 2b. THE DESIGN SYSTEM KEEPS ITSELF (3.21.0, DESIGN.md §10). The style sheet is read rule by rule:
 //   - a token that is used must exist (a mistyped var(--name) draws nothing and says nothing), and a token of the light
@@ -922,11 +944,34 @@ const server = http.createServer((req, res) => {
         }
         await page.setViewportSize(vp); await page.waitForTimeout(300);
       })
+      && await step('a sheet closes without a glitch: its row, the veil and the sheet go together, on every way out (3.320.0, the owner)', async () => {
+        await click('[data-act=tab][data-tab=profile]'); await page.waitForTimeout(500); await click('[data-act=go][data-to=profile-edit]'); await page.waitForTimeout(700);
+        for (const [name, wait, how] of [['the page behind', 600, 'tap'], ["the phone's Back", 600, 'back'], ['Save', 600, 'save'], ['Back while it still rises', 60, 'back']]) {
+          const e = await page.evaluate(async ([wait, how]) => {
+            const M = document.getElementById('modal'), rows = () => [...document.querySelectorAll('#screens .menu-item')], frame = () => new Promise(requestAnimationFrame), red = x => +getComputedStyle(x).backgroundColor.match(/[\d.]+/)[0], F = [];
+            const look = () => { const c = M.querySelector('.m-card'), r = rows(), b = /blur\(([\d.]+)/.exec(getComputedStyle(M, '::before').backdropFilter || ''); return { y: new DOMMatrix(getComputedStyle(c).transform).m42 / c.offsetHeight, b: b ? +b[1] : 0, g: Math.abs(red(r[0]) - red(r[r.length - 1])) }; };
+            rows()[0].click(); let t = performance.now(); while (performance.now() - t < wait) await frame();
+            if (!look().g) return 'the row does not stay grey under its sheet';
+            if (how === 'back') document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27, bubbles: true })); else if (how === 'save') M.querySelector('[data-act=name-save]').click(); else { M.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); M.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })); M.click(); }
+            t = performance.now(); while (M.classList.contains('open') && performance.now() - t < 2000) { F.push(look()); await frame(); }
+            if (M.classList.contains('open')) return 'it does not close'; if (F.length < 4) return 'it is gone at once';
+            const z = F[F.length - 1]; if (z.y < .95 || z.b > .3 || z.g > 1) return 'cut off on its way: ' + JSON.stringify(z);
+            for (let i = 1; i < F.length; i++) if (F[i - 1].b > .8 && !F[i].b) return 'the blur goes in one picture';
+            if (!F.some(x => x.g > 0 && x.g < F[0].g)) return 'the grey goes in one picture'; return red(rows()[0]) !== red(rows().pop()) ? 'the row stays grey' : '';
+          }, [wait, how]);
+          if (e) throw new Error('closed by ' + name + ': ' + e); await page.waitForTimeout(400);
+        }
+        await click('[data-act=back]'); await page.waitForTimeout(400);
+      })
       && await step('the pages behind the You tab, each in the system', async () => {
         await click('[data-act=tab][data-tab=profile]');
         for (const way of [['settings'], ['profile-edit', 'account'], ['profile-edit', 'account', 'privacy'], ['profile-edit', 'account', 'terms'], ['settings', 'notifications'], ['settings', 'help'], ['profile-edit']]) {   // 3.294.0 every setting behind the gear; 3.295.0 Edit profile
           for (const to of way) await click('[data-act=go][data-to=' + to + ']');
           await geo('the ' + way[way.length - 1] + ' page');
+          // 3.320.0 (the owner) one heading: Roboto Slab 500, 20 px, on one line, its capitals' middle (.66 px under the line's) on the Back arrow's
+          const head = await page.evaluate(() => { const o = [], t = [...document.querySelectorAll('.sub-title')].filter(e => e.offsetWidth).pop(); if (!t) return ['none']; const c = getComputedStyle(t), r = t.getBoundingClientRect(), g = t.parentNode.querySelector('.icon-btn svg').getBoundingClientRect(), d = r.top + r.height / 2 + .66 - g.top - g.height / 2;
+            if (!/^"?IOPET Slab/.test(c.fontFamily) || c.fontSize !== '20px' || c.fontWeight !== '500') o.push([c.fontFamily.split(',')[0], c.fontSize, c.fontWeight].join(' ')); if (r.height > 26) o.push('on two lines'); if (Math.abs(d) > .8) o.push(d.toFixed(2) + ' px off the arrow\'s line'); return o; });
+          if (head.length) throw new Error('the heading of the ' + way[way.length - 1] + ' page: ' + head.join('; '));
           // 3.312.1 (the owner) no two panels of a short page touch: 24 px between them; a second card, as a signed-in student sees on Account, too
           const near = await page.evaluate(() => { const o = [], b = [...document.querySelectorAll('.lo-in')].filter(e => e.offsetWidth).pop(); if (!b) return o; const c = b.querySelector('.card'), k = c && c.cloneNode(true); if (k) c.after(k);
             for (const e of b.querySelectorAll(':scope > .card, :scope > .alert, :scope > .menu-group')) { const n = e.nextElementSibling; if (n && n.matches('.card, .alert, .menu-group')) { const g = n.getBoundingClientRect().top - e.getBoundingClientRect().bottom; if (Math.abs(g - 24) > .6) o.push(e.className + ' to ' + n.className + ': ' + g.toFixed(1) + ' px'); } }
@@ -1061,7 +1106,7 @@ const server = http.createServer((req, res) => {
           if (n === 3) { const w = await page.locator('.de-wh').boundingBox(); await page.mouse.click(w.x + w.width / 2 + 96, w.y + 90); await page.waitForTimeout(900); if ((await dp()).en !== 'dancing') throw new Error('a tap on the next font did not turn the wheel to it'); }
           if (n !== 4) { const q = await page.locator('.de-dp .dp-t').boundingBox(), o = (await dp()).ox; await page.mouse.move(q.x + q.width / 2, q.y + q.height / 2); await page.mouse.down(); await page.mouse.move(q.x + q.width / 2 + (n === 3 ? -24 : 24), q.y + q.height / 2, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(400);
             const o2 = await dp(); if (o2.n !== n || !(Math.abs(o2.ox - o) > 1) || !(await page.locator('.de-pop').isVisible())) throw new Error('3.304.0 the name is not moved by touch on step ' + n + ': ' + JSON.stringify([o, o2])); 
-            for (const v of ['0', '1']) { await page.locator('.de-pop [data-act=de-cv][data-v="' + v + '"]').click(); await page.waitForTimeout(150); const c4 = await page.evaluate(() => [window.__iopetProf.dp().K.cv, document.querySelectorAll('.de-dp .dp-t textPath').length, document.querySelectorAll('.seg-btn.on').length]); if (c4.join() !== v + ',' + v + ',2') throw new Error('Curved and Straight with Size and Bold do not turn the name: ' + c4); }
+            for (const v of ['0', '1']) { await page.locator('.de-pop [data-act=de-cv][data-v="' + v + '"]').click(); await page.waitForTimeout(300); /* 3.320.0 the name goes over in 180 ms: after it only the new one is there */ const c4 = await page.evaluate(() => [window.__iopetProf.dp().K.cv, document.querySelectorAll('.de-dp .dp-t textPath').length, document.querySelectorAll('.seg-btn.on').length]); if (c4.join() !== v + ',' + v + ',2') throw new Error('Curved and Straight with Size and Bold do not turn the name: ' + c4); }
             await page.goBack(); await page.waitForTimeout(450); }
           if (n === 4) {
             const q = await page.locator('.de-dp .dp-t').boundingBox(), b = await page.locator('.de-box').boundingBox(); await page.mouse.move(q.x + q.width / 2, q.y + q.height / 2); await page.mouse.down(); await page.mouse.move(q.x + q.width / 2, q.y - 200, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(450);
@@ -1181,6 +1226,8 @@ const server = http.createServer((req, res) => {
         const checkOff = async n => { if (!(await page.locator('.trm-bar .btn-check[disabled]').count())) throw new Error(n + ': Check is not waiting (disabled) before an answer'); };
         const press = async () => { await page.locator('.trm-bar .btn-check:not([disabled])').first().waitFor({ state: 'visible', timeout: 3000 }); await click('.trm-bar .btn-check', 700); };
         const won = async (n, ms) => { try { await page.locator('.trm-mfig.won, .trm-cbox.won, .trm-big.won').first().waitFor({ state: 'attached', timeout: ms || 9000 }); } catch (e) { throw new Error(n + ': no green figure'); } };   // 3.243.0 the answer is shown step by step: it takes a few seconds
+        /* 3.320.0 Continue: the next level comes in as a set's questions do. Measured only once it stands: 600 ms after the tap it was still 14 px from its place, and every letter was put one place too far */
+        const next = async () => { await click('.tr-res .qr-go', 100); await page.waitForFunction(() => !document.querySelector('.page.tr.qn-out, .page.tr.qn-in'), null, { timeout: 5000 }); await page.waitForTimeout(100); };
         const v = () => page.evaluate(() => { const w = window.__iopetTrain.view(), l = window.__iopetTrain.data(); return { kind: l.kind, ans: l.ans }; });
         const pickDrag = async (k, touch) => { const g = await mid('.trm-pool .trm-home:nth-child(' + (k + 1) + ') .trm-pc'); const t = await page.evaluate(() => { const f = window.__iopetTrain.view().fig.getBoundingClientRect(); return { x: f.left + f.width / 2, y: f.top + f.height / 2 }; }); await drag(g, t, touch); };
         for (const ch of ['mi', 'cf', 'fs', 'fa']) {
@@ -1223,7 +1270,7 @@ const server = http.createServer((req, res) => {
                 if (!(await page.locator('.tr-try .qr-try').count())) throw new Error(n + ': no Try again when shapes are missing');
                 if (misses === 2) { await addK(order.shift()); await press(); await page.waitForTimeout(900); await won(n, 1000 * sh.length + 9000);   // the shapes not found, one at a time
                   if (await found() !== sh.length) throw new Error(n + ': the answer shown counts ' + (await found()) + ' of ' + sh.length);
-                  await click('.tr-res .qr-go', 600); continue; }
+                  await next(); continue; }
               }
               for (const j of order) await addK(j);
               const y1 = await page.evaluate(() => window.__iopetTrain.view().board.getBoundingClientRect().top);
@@ -1231,7 +1278,7 @@ const server = http.createServer((req, res) => {
               if (await found() !== sh.length) throw new Error(n + ': counted ' + (await found()) + ' of ' + sh.length + ' shapes');
               await press(); await won(n);
               if (i === 0) await geo('a ' + ch + ' level answered');
-              await click('.tr-res .qr-go', 600); continue;
+              await next(); continue;
             }
             if (k.kind === 'mopts' || k.kind === 'fopts') {
               for (let m = 0; m < misses; m++) {
@@ -1242,12 +1289,12 @@ const server = http.createServer((req, res) => {
                   if (!(await page.locator('.trm-pool .trm-home:nth-child(' + (w + 1) + ') .trm-pc.tried').count())) throw new Error(n + ': the wrong piece did not go home dimmed');
                 }
               }
-              if (misses === 2) { await page.waitForTimeout(900); await won(n); await click('.tr-res .qr-go', 600); continue; }
+              if (misses === 2) { await page.waitForTimeout(900); await won(n); await next(); continue; }
               await pickDrag(k.ans, i === 0); await press(); await won(n);
               if (i === 0) await geo('a ' + ch + ' level answered');
-              await click('.tr-res .qr-go', 600); continue;
+              await next(); continue;
             }
-            if (misses === 2) { await click('.trm-bar .trm-skip', 900); await won(n); await click('.tr-res .qr-go', 600); continue; }   // Skip shows the answer
+            if (misses === 2) { await click('.trm-bar .trm-skip', 900); await won(n); await next(); continue; }   // Skip shows the answer
             if (k.kind === 'mtiles') {
               const plan = await page.evaluate(() => { const w = window.__iopetTrain.view(), z = w.zone.getBoundingClientRect(); return w.img.t.split('').map((ch, i) => ({ id: w.tiles.filter(t => t.ch === ch)[0].id, x: z.left + i * w.s + w.s / 2, y: z.top + w.s * 0.6 })); });
               for (const st of plan) {
@@ -1265,7 +1312,7 @@ const server = http.createServer((req, res) => {
                 await drag(await mid(sel), st, i === 0 && st === plan[0]);
               }
             }
-            await press(); await won(n); await click('.tr-res .qr-go', 600);
+            await press(); await won(n); await next();
           }
           await page.locator('.tr-medal').first().waitFor({ state: 'visible', timeout: 3000 });
           await click('.tr-dock .btn', 900);
@@ -1988,6 +2035,63 @@ const server = http.createServer((req, res) => {
     }));
     if (errs.length) bad(label + ' — ' + errs.slice(0, 6).join('; ') + (errs.length > 6 ? ' and ' + (errs.length - 6) + ' more' : '')); else ok(label + ': rows ' + [...done].sort((a, b) => a - b).join(', ') + ' in both courses, with motion, with Reduce animations, with the phone\'s reduced motion (' + Math.round((Date.now() - T0) / 1000) + ' s)');
   }
+  /* 3.320.0 (the owner, 25 Dec 2026: "every small glitch, find it and take it out") NOTHING CHANGES IN ONE PICTURE, NOTHING IS LEFT EMPTY, in both courses. With motion each of these is on its way in
+     more than one picture; with the phone's reduced motion it is there at once; in both it ends whole. (The ways out of a sheet are looked at in the walk above.) A glitch found later gets its look here */
+  for (const reduce of [false, true]) await Promise.all(COURSES.map(async ([cname, path3], c) => {
+    const label = 'no small glitch: ' + cname + (reduce ? ', motion reduced' : ''), errs = [], ctx = await browser.newContext({ viewport: { width: [320, 412][c], height: 780 }, colorScheme: ['dark', 'light'][+(c === +reduce)], reducedMotion: reduce ? 'reduce' : 'no-preference', serviceWorkers: 'block' }), page = await ctx.newPage(); page.setDefaultTimeout(9000);
+    const wait = ms => page.waitForTimeout(ms), click = async (q, ms) => { await page.locator(q).first().click(); await wait(ms || 700); }, see = (what, ok, v) => { if (!ok) errs.push(what + ' ' + JSON.stringify(v).slice(0, 220)); };
+    const soft = L => { const a = L[0], z = L[L.length - 1], n = L.filter(v => (v - a) / (z - a) > .02 && (v - a) / (z - a) < .98).length; return a !== z && (reduce ? n === 0 : n > 1); };   // the pictures on the way from the first look to the last: more than one, or with reduced motion none
+    try {
+      await page.addInitScript(() => {
+        window.__film = (read, act, ms) => new Promise((end, no) => { const F = [read()], t0 = performance.now(); act(); (function next() { requestAnimationFrame(() => { try { F.push(read()); } catch (e) { no(e); return; } if (performance.now() - t0 < ms) next(); else end(F); }); })(); });
+        window.__op = e => { let v = 1; for (; e && e.nodeType === 1; e = e.parentElement) { const s = getComputedStyle(e); v *= s.display === 'none' || s.visibility === 'hidden' ? 0 : +s.opacity; } return v; };
+        window.__bar = []; (function next() { const p = document.querySelector('#screens > .screen[data-screen=home]'), n = document.getElementById('nav'); if (p && n) window.__bar.push([window.__op(p), window.__op(n)]); if (window.__bar.length < 40) requestAnimationFrame(next); })(); });
+      const film = (q, act, ms, read) => page.evaluate(([q, act, ms, read]) => { const e = () => document.querySelector(q), rgb = k => getComputedStyle(e())[k].match(/[\d.]+/g).slice(0, 3).reduce((a, b) => a + +b, 0), f = { op: () => window.__op(e()), said: () => (e().textContent ? window.__op(e()) : 0), top: () => Math.round(e().getBoundingClientRect().top * 10) / 10, line: () => rgb('borderTopColor'), ink: () => rgb('color'), left: () => Math.round(e().getBoundingClientRect().left * 10) / 10, low: () => (e() ? Math.max(0, Math.round(innerHeight - e().getBoundingClientRect().top)) : 0), shape: () => { const r = e().getBoundingClientRect(); return Math.round(r.width / r.height / (e().offsetWidth / e().offsetHeight) * 100) / 100; } }; return window.__film(f[read || 'op'], new Function(act), ms); }, [q, act, ms, read]), hit = q => "document.querySelector('" + q + "').click()";
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 15000 }); await wait(500);
+      // the "please wait" veil: a step that ends at once (Sign in without internet) never shows it, one that lasts shows it softly; the line under the fields comes softly
+      await click('[data-act=have-acc]', 900); await click('[data-act=au-open]', 900); let f = await film('.au-m', hit('[data-act=login]'), 500, 'said'); see('Sign in with nothing written: its line comes', soft(f) && f[f.length - 1] > .99, f);
+      await page.locator('#f-email').fill('abc@gmail.com'); await page.locator('#f-pass').fill('abcdefgh1'); await wait(300); await ctx.setOffline(true); f = await film('#busy', hit('[data-act=login]'), 700); await ctx.setOffline(false); see('Sign in without internet: the "please wait" veil is never seen', Math.max(...f) < .02, f);
+      f = await film('#busy', "document.getElementById('busy').classList.add('show')", 700); see('a wait that lasts: the veil comes softly', soft(f) && f[2] < .02 && f[f.length - 1] > .99, f); await page.evaluate(() => document.getElementById('busy').classList.remove('show'));
+      // the page opened again without the opening: the bottom bar stands there with it
+      await page.goto(base + 'index.html'); await wait(700); await enter(page, path3); await page.reload(); await page.locator('.screen[data-screen=home]').waitFor(); await wait(900); const bar = await page.evaluate(() => window.__bar); see('opened again: the page and the bottom bar come together', bar.length > 5 && bar.every(b => b[0] < .5 || b[1] > .9), bar.slice(0, 8));
+      // an option's line, and the set's last page when it is drawn again
+      await click('[data-act=start-smart]', 1200);
+      // a game with keys, a number and a word: after Check, and at Try again, each piece goes on from where and how it was seen (the keys' own quickness is looked at above, rows 12 and 32)
+      const set = async k => { const miss = await page.evaluate(k => { const S = window.__iopetQz.s(), B = window.__iopetQz.bank(), it = Object.assign({}, S.items[S.i]); let q; for (const t in B) for (const x of B[t]) if (x.id === k.id) q = x; for (const x of ['pick2', 'given', 'given2', 'fixed', 'fz', 'tz', 'why', 'sel', 'card']) delete it[x];
+          S.items[S.i] = Object.assign(it, { pick: null, retry: false, was: '' }, JSON.parse(k.it), { q, t: k.topic }); S.leaving = false; S.keyQ = null; window.__iopetQz.repaint(); const g = it.g; if (g.t === 'num') return [g.ans === '9' ? '8' : '9']; return it.bank.filter(i => g.tiles[i] !== g.ans[0]).concat(it.bank.filter(i => g.tiles[i] === g.ans[0])).slice(0, g.n).map(i => 't' + i); }, k);
+        await wait(300); for (const x of miss) await click('.gm-pad [data-k="' + x + '"]', 120); return miss; };
+      for (const [what, k] of [['a number', KEYPADS.figures], ['a word', (Object.entries(KEYPADS).filter(x => /^a word of [345] /.test(x[0]))[0] || [])[1]]]) {
+        const miss = await set(k), back = '.gm-key.del', typed = '.gm-was, .gm-val', l0 = '.gm [data-tk="' + miss[0] + '"]:not(.ghost) .gm-l'; f = await (what === 'a number' ? film(typed, hit('.btn-check'), 1000, 'left') : film(back, hit('.btn-check'), 1000)); see(what + ' found wrong: ' + (what === 'a number' ? 'it goes on to its struck place' : 'the keys step back'), soft(f), f); await wait(700);
+        f = await film(what === 'a number' ? back : l0, hit('[data-act=retry]'), 900, what === 'a number' ? 'op' : 'shape'); see(what === 'a number' ? 'Try again: the keys come back' : 'Try again: a wrong letter goes home in its own shape', what === 'a number' ? soft(f) : f.every(v => Math.abs(v - 1) < .04), f);
+        // a key touched on that sheet is typed after 100 ms, and the sheet still goes its whole way down (it was cut off with 38 px of it to be seen)
+        await set(k); await click('.btn-check', 1700); f = await film('.q-result.try, .q-result.leave', hit('.gm-key:not(.del):not(.ghost)'), 500, 'low'); see(what + ', a key touched on the sheet: the sheet goes its whole way down', f[0] > 60 && f[f.length - 1] === 0 && (reduce || Math.min(...f.filter(v => v > 0)) < 20), f); await wait(300);
+      }
+      const ok4 = await page.evaluate(() => { const S = window.__iopetQz.s(), a = S.items.filter(x => !x.card && !x.g && (x.order || []).length === 4)[0]; if (!a) return -1; S.items = [a]; window.__iopetQz.repaint(); return a.order.indexOf(a.q.a); }); if (ok4 < 0) throw new Error('its set has no question with four options'); await wait(500);
+      const Oi = k => '.qz .opt-btn[data-i="' + (ok4 + k) % 4 + '"]'; f = await film(Oi(1), hit(Oi(1)), 500, 'line'); see('an option chosen: its line takes its colour', soft(f), f);
+      f = await film(Oi(2), hit(Oi(0)), 500); see('another one chosen: the others stay stepped back', f.every(v => Math.abs(v - .65) < .01), f);
+      await click('.btn-check', 1700); await click('[data-act=next]', 1900); for (let k = 0; k < 3 && await page.locator('[data-act=cele-close]').count(); k++) await click('[data-act=cele-close]', 1900);
+      const last = () => page.evaluate(() => { const q = s => document.querySelector('#screens ' + s); return q('.end-t') ? [q('.end-t').textContent, +window.__op(q('.end-t')).toFixed(2), q('.end-n').textContent, +window.__op(q('.end-n')).toFixed(2), q('.end-go').disabled].join() : 'none'; }); const e1 = await last();
+      await click('#screens [data-act=review]', 900); await click('#screens [data-act=back].btn', 900); const e2 = await last(); see('the last page of a set after Review answers: as it was, not empty', e1 === e2 && /^Perfect!,1,[1-9]\d*,1,false$/.test(e2), [e1, e2]);
+      // a row of choices in Settings; Help: what stands under a question goes down as its answer comes; a sheet's line for what is missing
+      await page.reload(); await page.locator('.screen[data-screen=home]').waitFor(); await wait(900); await click('[data-act=tab][data-tab=profile]', 900); await click('.prof-gear', 1100);
+      const n = await page.locator('[data-act=size]:not(.on)').first().getAttribute('data-n'), N = '[data-act=size][data-n="' + n + '"]'; f = await film(N, hit(N), 500, 'ink'); see('Questions per session: the one chosen takes its colour', reduce || soft(f), f); await click('[data-act=go][data-to=help]', 900);
+      f = await film('.faq-item:nth-child(2), .faq-item + .faq-item', hit('[data-act=faq]'), 700, 'top'); see('Help: the next question makes room', soft(f), f);
+      await click('[data-act=feedback]', 700); f = await film('#m-err', hit('[data-act=feedback-send]'), 500, 'said'); see('Send feedback with nothing written: its line comes', soft(f) && f[f.length - 1] > .99, f);
+      // Training: a dot that was tapped is still that dot, right in its right place (3.320.0: a tap marked it unseen as filled, and its right place was "Not quite")
+      for (const ch of cname === 'nmms' ? ['fs', 'fa'] : []) {
+        await page.evaluate(ch => window.__iopetOpenTrain(ch), ch); await wait(1000); const lv = await page.evaluate(async () => { const T = window.__iopetTrain; for (let i = 0; i < 40; i++) { try { T.play(i); } catch (e) { return -1; } await new Promise(r => setTimeout(r, 60)); const v = T.view(); if (v && v.pieces && v.pieces.some(p => p.cur && p.cur.k === 'dot')) return i; } return -1; });
+        if (lv < 0) { errs.push('Training ' + ch + ': no level with a dot was found'); continue; } await wait(900);
+        const g = await page.evaluate(() => { const v = window.__iopetTrain.view(), i = v.pieces.findIndex(p => p.cur && p.cur.k === 'dot'), r = document.querySelector('.trm-tray .trm-slot[data-id="' + i + '"] .trm-pc').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); await page.mouse.click(g[0], g[1]); await wait(400);
+        await page.evaluate(() => { const v = window.__iopetTrain.view(); v.pieces.forEach((p, i) => { if (p.cur.k !== 'dot') p.cur = JSON.parse(JSON.stringify(p.goal)); v.put(i, p.goal.p); }); }); await wait(600); await click('.trm-bar .btn-check', 1500);
+        const said = await page.evaluate(() => (document.querySelector('.tr-dock .fb-title, .tr-dock .qr-head') || {}).textContent || ''); see('Training ' + ch + ', level ' + (lv + 1) + ': a dot tapped once, then put in its right place', /Nice|Well done|Correct/.test(said), said);
+      }
+      // Learning: a card that came after another one goes as softly as it came (its way in still held it: it was gone in one picture)
+      if (cname === 'nmms') { await page.reload(); await page.locator('.screen[data-screen=home]').waitFor(); await wait(900); await click('[data-act=tab][data-tab=topics]', 1000); await click('[data-act=chapter][data-ch=cl]', 900); await click('[data-act=learn]', 1200);
+        await page.evaluate(() => { const S = window.__iopetQz.s(), a = S.items.filter(x => x.card).slice(0, 2); S.items = a.concat(S.items.filter(x => !a.includes(x))); window.__iopetQz.repaint(); }); await wait(500);
+        await click('.ln-go', 1100); f = await film('.ln-b', hit('.ln-go'), 300); see('Learning: a card goes as softly as it came', reduce || soft(f), f); }
+    } catch (e) { errs.push(String(e.message).split('\n')[0]); }
+    await ctx.close(); if (errs.length) bad(label + ' — ' + errs.slice(0, 5).join('; ')); else ok(label);
+  }));
   await browser.close(); server.close();
   console.log(failed ? '\n' + failed + ' check(s) failed' : '\nall checks passed');
   process.exit(failed ? 1 : 0);
