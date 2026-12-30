@@ -896,8 +896,8 @@ const server = http.createServer((req, res) => {
     var back = root.querySelector('.sub-header [data-act=back], .au-top [data-act=back], .sm-top [data-act=home]');
     if (back && shown(back)) { var br = back.getBoundingClientRect(); if (Math.round(br.left) !== 12 || Math.round(br.top) !== 2) out.push('the top-left mark stands at ' + Math.round(br.left) + ',' + Math.round(br.top) + ', not 12,2 (the place of the quiz X, 3.217.0)'); }
     var sh = root.querySelector('.sub-header');
-    if (sh && shown(sh)) { var n = sh.nextElementSibling; while (n && !shown(n)) n = n.nextElementSibling;
-      if (n && !n.classList.contains('sub')) { var gap = Math.round(n.getBoundingClientRect().top - sh.getBoundingClientRect().bottom); if (gap !== 16) out.push('the header is ' + gap + ' px over the first block, not 16'); } }
+    if (sh && shown(sh)) { var n = sh.nextElementSibling, air = 0; while (n && !shown(n)) { if (n.classList.contains('lo-sp')) air += n.getBoundingClientRect().height; n = n.nextElementSibling; }   // 3.321.0 a page's free room (.lo-sp) under 2 px high is not seen as a block: it is no part of the 16 px
+      if (n && !n.classList.contains('sub')) { var gap = Math.round(n.getBoundingClientRect().top - sh.getBoundingClientRect().bottom - air); if (gap !== 16) out.push('the header is ' + gap + ' px over the first block, not 16'); } }
     var chk = root.querySelector('.btn-check[disabled]');
     if (chk && shown(chk)) { var t = document.createElement('i'); t.style.background = 'var(--off)'; document.body.appendChild(t);
       var want = cs(t).backgroundColor; t.remove(); if (cs(chk).backgroundColor !== want) out.push('the not-ready Check is ' + cs(chk).backgroundColor + ', not the one not-ready grey ' + want); }
