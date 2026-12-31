@@ -655,6 +655,24 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: "the cover stays as sharp as the photo itself (row 59; measured in \"the photo as sharp as it was\")", since: '3.326.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["function coverPx() { var r = zR(elPhone); return [Math.round(photoPx(r.width)), Math.round(photoPx(r.height))]; }", "go(COVER, 'cover:' + COVER.id, p[0], p[1], function (im) { coverPut(COVER, im, null); });", "photoJpg(d, 1, function (b) {", "K.b = K.b || o.big || null;", "photoTrue(cov ? o.from : o.src, K, photoArea(o, W / H), W, H, function (d) {", "var CROP_PX = 2560;"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: "the DP stays as sharp as the photo itself (row 60; measured in \"the photo as sharp as it was\")", since: '3.326.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["function dpPx() { return Math.ceil(photoPx(180) - 0.01) + 1; }", "go(HD, HD.id, S, S, function (im) { hdShow(im, null); });", "photoJpg(d, 1, function (b) {", "K.b = K.b || o.big || null;", "photoTrue(cov ? o.from : o.src, K, photoArea(o, W / H), W, H, function (d) {", "var CROP_PX = 2560;"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: "the sheet's way up and down between the cover and the DP (row 61; measured in \"every course alike\" and on the You tab)", since: '3.326.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["PF_LV = [3, 6, 12]", "w = a === half && !tu ? 11 : 15,", "function pos(t) { return a + (x0 + k * t) * Math.exp(-w * t); }", "if (thumb) x.startTime = t0; else x.currentTime = 16;", ".pf.ls .z{opacity:.0015 !important}", "function plan(t) {"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
