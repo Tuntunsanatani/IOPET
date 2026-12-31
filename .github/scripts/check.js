@@ -640,6 +640,12 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (/<div class="m-actions[^\n]*btn-(primary|danger)/.test(html)) e.push('a sheet has an orange or a filled red button again');
         return e;
       } }
+    ,{ what: 'a message is the cover\'s glass, small, with no line and no shadow (row 57; measured in "messages in glass")', since: '3.321.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of [".toast{position:absolute;left:0;right:0;bottom:132px;text-align:center;pointer-events:none;visibility:hidden;transition:visibility var(--t-fade) var(--ease-std);z-index:70}", ".toast.show{visibility:visible}.toast.show>span{opacity:1}", ".toast.at-top{bottom:auto;top:56px;top:calc(56px + env(safe-area-inset-top))}", ".toast>span{display:inline-block;max-width:86%;opacity:0;transition:opacity var(--t-fade) var(--ease-std);background:var(--bg);color:var(--ink);border-radius:var(--r-pill);padding:8px 16px;font-size:var(--fs-sm);font-weight:600;line-height:1.4;letter-spacing:var(--ls-sm)}", "@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.toast>span{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}}", ".toast .li{margin:-2px 8px 0 -4px;color:var(--toast-star)}", "if (elToast.classList.contains('show') && elToast.firstChild && elToast.textContent !== msg) over(elToast.firstChild, put); else put();", "toastTimer = setTimeout(function () { elToast.classList.remove('show'); }, 2400);", "--cv-gl:rgba(40,40,40,.68);", "--cv-gl:rgba(255,255,255,.52);"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
