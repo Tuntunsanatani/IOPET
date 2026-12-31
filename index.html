@@ -16472,7 +16472,7 @@ function photoCv(w, h) {                                           // a sheet to
   return { c: c, x: x };
 }
 /* that part of the picture, W x H points; one made much smaller goes down by halves, so that no fine line is jumped over. With cb it is drawn in bands, each in a
-   task of its own, so that a tap in between never waits for the whole of it; cb(null): it could not be drawn */
+   task of its own, and only while nothing goes on (fineThen), so that a finger never waits for the whole of it; cb(null): it could not be drawn */
 function photoDraw(im, sx, sy, sw, sh, W, H, cb) {
   var k = 1, y = 0, s, p;
   function band() {
@@ -16481,7 +16481,7 @@ function photoDraw(im, sx, sy, sw, sh, W, H, cb) {
   function halves() { var n; while (k > 1) { k /= 2; n = photoCv(W * k, H * k); n.x.drawImage(p.c, 0, 0, n.c.width, n.c.height); p = n; } return p.c; }
   function next() {
     var c = null;
-    try { band(); p.x.getImageData(0, 0, 1, 1); if (y < p.c.height) { setTimeout(next, 0); return; } c = halves(); } catch (e) { /* null */ }   // (a point read: this band is drawn now, not all of them at the end)
+    try { band(); p.x.getImageData(0, 0, 1, 1); if (y < p.c.height) { setTimeout(function () { fineThen(next); }, 0); return; } c = halves(); } catch (e) { /* null */ }   // (a point read: this band is drawn now, not all of them at the end)
     cb(c);
   }
   while (k < (cb ? 4 : 2) && W * k * 2 <= sw && H * k * 2 <= sh && W * H * k * k * 4 <= 3e6) k *= 2;
@@ -16619,7 +16619,7 @@ var fineT = 0, fineN = -1, FINE_KEY = 'iopet.fine';
 function fineSoon(ms) { clearTimeout(fineT); fineT = setTimeout(fineRun, ms || 900); }
 function fineTold(n) { try { if (n === undefined) return +window.localStorage.getItem(FINE_KEY) || 0; if (n) window.localStorage.setItem(FINE_KEY, n); else window.localStorage.removeItem(FINE_KEY); } catch (e) { /* */ } return 0; }
 function fineAway() { if (fineN >= 0) fineTold(document.hidden ? fineN : fineN + 1); else if (!document.hidden) fineSoon(); }   // (left in the middle of it: that is no breakdown)
-function fineRest() { return !outEl && !markNow && !markWait && !markSet && Date.now() - rdyUse > 400 && !(PF && top().s === 'profile' && !PF.still()); }
+function fineRest() { return !outEl && !markNow && !markWait && !markSet && Date.now() - rdyUse > (rdyHold ? 5000 : 400) && !(PF && stack.length && top().s === 'profile' && !PF.still()); }
 function fineThen(f) { if (fineRest()) f(); else setTimeout(function () { fineThen(f); }, 120); }   // never under a sheet or a page on its way
 function fineRun() {
   var s = user && stack.length ? top().s : '', p, S;
