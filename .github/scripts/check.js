@@ -714,6 +714,18 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (/keyBurst|thock\(|hiss\(/.test(scripts.join('\n'))) e.push('the harsh key of 3.278.0 stays gone (keyBurst, thock, hiss)');
         return e;
       } }
+    ,{ what: 'the four icons of the bottom bar, the owner\'s own drawings: Home, Topics, Progress, You (row 57; as worked out in step 2e, their place and size measured in "every course alike")', since: '3.325.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [], nav = (html.match(/<nav class="bottom-nav"[\s\S]*?<\/nav>/) || [''])[0];
+        for (const [tab, svg] of [
+          ['home', '<svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M18 3.3008L32.5623 13.881L27 31H21V22H15V31H9L3.4377 13.881z"/></svg>'],
+          ['topics', '<svg viewBox="0 0 35 35" fill="currentColor" aria-hidden="true"><path class="li-q" d="M3 18.8756V10.7927L17.6865 2.3135L20.9697 8H12.8868L8 16.4641V27.5359z"/><path d="M10 31V17L14.0415 10H31V31z"/></svg>'],
+          ['progress', '<svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M4 31V15H11V31zM14 31V7H22V31zM25 31V15H32V31z"/></svg>'],
+          ['profile', '<svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M14 3H22L24 8L23 12L20 15H16L13 12L12 8zM5 31V19L9 14H12.1716L15.1716 17H20.8284L23.8284 14H27L31 19V31z"/></svg>']])
+          if ((nav.match(new RegExp('data-tab="' + tab + '">\\s*<span class="nav-ic">(<svg[\\s\\S]*?<\\/svg>)<\\/span>')) || [])[1] !== svg) e.push('the bar\'s ' + tab + ' is not the icon that was locked');
+        for (const line of ['.nav-item svg{position:relative;display:block;width:35px;height:35px}', '.nav-item .nav-hm{width:36px}', '.nav-item svg{width:30px;height:30px}.nav-item .nav-hm{width:32px}'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'A Venn of three in red, green and blue on a space-grey card, matte, the lit parts with one short shadow together (row 33)', since: '3.266.0, premium 3.268.0, refined 3.273.0, zero glow 3.274.0, one shadow 3.281.0', status: 'FINAL, the owner, 17 Dec 2026; refined at the owner\'s request, 17 Dec 2026 (3.273.0); one shadow at the owner\'s request, 18 Dec 2026 (3.281.0); the Training\'s Venn as a counting figure (no card, thin grey circles, bigger, the lit parts one shape with the ink edge and one shadow outside) at the owner\'s request, 20 Dec 2026 (3.291.0); its edge drawn on the circles\' own path, so it meets the grey lines clean, at the owner\'s request, 21 Dec 2026 (3.291.1)',
       test: () => { const e = [];
         for (const line of ['var VN_VB = [45, 20, 150, 144];', '.gv-sel{filter:var(--tr-drop)}', 'for (k = 0; k < 3; k++) h += seg(k, function (pi, po) { return \'gv-ed\' + (lit(pi) !== lit(po) ? \' on\' : \'\'); });', 'function vnTrain(lab, on, live, won) {', '--gv-l0:#EE3B45;--gv-l1:#4CB85A;--gv-l2:#3F63D8;--gv-l3:#F5D547;--gv-l4:#3FC4E0;--gv-l5:#C452C0;--gv-l6:#FFFFFF;--gv-h0:#EE3B45;--gv-h1:#4CB85A;--gv-h2:#3F63D8;--gv-h3:#F5D547;--gv-h4:#3FC4E0;--gv-h5:#C452C0;--gv-h6:#FFFFFF;',
