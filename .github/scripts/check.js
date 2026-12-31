@@ -632,6 +632,14 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: 'every sheet\'s buttons as the Quit sheet\'s: the main one grey where Continue stands, the other above it; their press as Check\'s (row 56; measured in "every sheet as the Quit sheet")', since: '3.321.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["function one(b, cls) { return '<button type=\"button\" class=\"btn ' + cls + '\" data-act=\"' + b[1] + '\"' + (b[2] || '') + '>' + b[0] + '</button>'; }", "return '<div class=\"m-actions qs\">' + (other ? one(other, 'btn-sec' + (bad ? ' bad' : '')) : '') + one(main, 'btn-neutral') + '</div>';", "(o.danger || o.stay ? mBtns(yes, no, o.danger) : mBtns(no, yes))", "no: 'Stay', yes: 'Leave', act: 'quit-yes', stay: true }", "padding-bottom:calc(20px + env(safe-area-inset-bottom));box-shadow:var(--shadow-sheet)}", ".m-actions.qs{flex-direction:column;margin:24px -8px 0 !important}.m-actions.qs .btn{flex:none;min-height:var(--h-btn);font-size:var(--fs-in);padding:8px 24px;margin:0}.m-actions.qs .btn+.btn{margin:12px 0 0}", ".m-actions.qs .btn-sec.bad{color:var(--red)}", ".btn.sink.sink.gone{opacity:0;"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        if (/class="m-actions(?! qs)[^"]*"/.test(html)) e.push('a sheet has its buttons side by side again');
+        if (/<div class="m-actions[^\n]*btn-(primary|danger)/.test(html)) e.push('a sheet has an orange or a filled red button again');
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
