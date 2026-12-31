@@ -6465,7 +6465,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.325.0',
+  VERSION: '3.326.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -6686,7 +6686,7 @@ function dpEl(n, a, p) { var e = document.createElementNS(DP_NS, n), k; for (k i
 /* a DP is built once in its hexagon (el holds the picture already); after that only its numbers change, so a slider or a finger draws no photo again */
 function dpMake(el) {
   var q = { el: el, id: ++dpId, st: [] }, i, g;
-  hdPut(el);                                       // 3.325.0 as sharp as this phone has it
+  hdPut(el);                                       // 3.326.0 as sharp as this phone has it
   q.sv = dpEl('svg', { viewBox: '0 0 180 180', 'aria-hidden': 'true', focusable: 'false' }, el);
   g = dpEl('linearGradient', { id: 'dpg' + q.id, x1: 0, y1: 0, x2: 0, y2: 1 }, dpEl('defs', {}, q.sv));
   for (i = 0; i <= 16; i++) q.st.push(dpEl('stop', {}, g));
@@ -8078,7 +8078,7 @@ function enterAccount(j, nameHint, adopt, isNew, carry) {
     if (g.course && (!u.course || g.courseAt > u.courseAt)) { u.course = g.course; u.courseAt = g.courseAt; }   // the course comes along too
     fixUser(u); pruneDays(u); checkAch(u);
     coverMove(g.id, uid);                                    // 3.299.0 the cover photo comes along (before what is left behind goes)
-    if (g.guest) { delete db.users.guest; dropPaper('guest'); } else dropLocal(g.id);
+    if (g.guest) { delete db.users.guest; dropPaper('guest'); PSRC.drop('guest'); } else dropLocal(g.id);
     delete db.sync[uid];                                     // this phone now holds work the cloud has never seen: the next backup joins, never replaces
   }
   /* Empty left-overs of other sign-ins go. Anything with progress waits for its owner, however long. A profile that only has a
@@ -14431,7 +14431,7 @@ SCREENS.profile = function () {
    sheet scrolled up); u is how it blurs: 0 by a tap on the cover (more toward its foot), 1 by the thumb (all of it alike). A tap opens the
    cover part of the way, a second tap all of it; the thumb pulls it as far as it likes, and it comes to rest open or shut. A tap on the
    sheet, a pull up or the phone's Back shuts it. Where it rests is kept with the page, so coming back from Edit profile finds it so. */
-/* 3.325.0 (the owner, 31 Dec 2026: "this going up and down must be smoother") NOTHING IS DRAWN WHILE THE SHEET MOVES. The blur was made anew in every picture the phone
+/* 3.326.0 (the owner, 31 Dec 2026: "this going up and down must be smoother") NOTHING IS DRAWN WHILE THE SHEET MOVES. The blur was made anew in every picture the phone
    showed, from five large layers, and pictures were missed. Now it lies ready: the rows and the picture blurred by 3, 6 and 12 px (PF_LV), drawn once while the page rests,
    and two neighbours of these mixed look like the blur between them. What moves is a place and an opacity only; after a tap, or let go, the phone's own compositor
    plays the whole way by itself, so nothing the app does meanwhile can hold it up. The way is as it was: the same springs, the same blur at the same place */
@@ -14667,7 +14667,7 @@ AFTER.profile = function (sc) {
     fresh: function () { lay.forEach(function (l) { if (l.k === 'D') { l.e.innerHTML = ''; l.on = false; } }); if (mv || d || y > 1) all('D'); else soon(350); },   // (the picture's own letters have come)
     size: function () { d = null; rest(); },
     still: function () { return !mv && !d; },
-    sit: function () {                                             // 3.325.0 one point of the picture on one point of the screen
+    sit: function () {                                             // 3.326.0 one point of the picture on one point of the screen
       var l = face.querySelectorAll('.prof-photo'), e = l[l.length - 1], S = dpPx(), k = photoPx(1), r, t;
       if (!e || !e.fine || HD.px !== S + ' ' + S) return;
       r = zR(q('.pf-clip')); t = r.top - zR(oth).top + zR(pg).top;   // (where it is while the sheet is shut; anywhere else it rests on whole points too: dpx)
@@ -15089,7 +15089,7 @@ AFTER['dp-edit'] = function (sc) {
     var d, o = CROP.o;
     clearTimeout(D.t); if (o && o[0] === CROP.cx && o[1] === CROP.cy && o[2] === CROP.z) { D.out = D.cut; return true; }
     D.out = ''; d = photoCut(CROP, 256); if (d) D.cut = d; else toast('Could not use this picture.');
-    if (d) D.t = setTimeout(function () { if (DE === D) D.out = photoCut(CROP, PHOTO_PX); }, 900);   // 3.325.0 cut: for the small DPs of the steps; out: the backup's, sharper, made while the next step lies still
+    if (d) D.t = setTimeout(function () { if (DE === D) D.out = photoCut(CROP, PHOTO_PX); }, 900);   // 3.326.0 cut: for the small DPs of the steps; out: the backup's, sharper, made while the next step lies still
     return !!d;
   }
   /* 3.304.0 (the owner, 24 Dec 2026) every step alike: a finger moved left or right goes to the next or the last one. The DP stands still; the
@@ -15164,7 +15164,7 @@ AFTER['dp-edit'] = function (sc) {
     if (CROP || !e) return;
     CROP = C; if (!e.style.position) e.style.position = 'relative'; e.insertAdjacentHTML('beforebegin', deImg()); q('.de-st[data-s="1"]').innerHTML = deZoom();
     q('.de-dp').insertAdjacentHTML('beforebegin', deWin()); box.insertAdjacentHTML('beforeend', deGrid(' de-gr')); live(); CROP.redraw(); CROP.o = [CROP.cx, CROP.cy, CROP.z];
-    photoReady(q('.de-dp>.crop-img'), function () { if (e.parentNode) e.parentNode.removeChild(e); });   // 3.325.0 the photo itself, sharper than the cut it was
+    photoReady(q('.de-dp>.crop-img'), function () { if (e.parentNode) e.parentNode.removeChild(e); });   // 3.326.0 the photo itself, sharper than the cut it was
   };
   if (CROP) live();
   size(); dpPut(Q, K); D.seen = 0; step(D.n); D.seen = 1;
@@ -15173,7 +15173,7 @@ AFTER['dp-edit'] = function (sc) {
 /* the end: only now the picture, the name and its look are kept. All three private: this phone and the owner's own backup, as before */
 function dpUse() {
   var D = DE, K = D.K, own = dpName({ name: user.name }), pic = D.pic, C = CROP;
-  if (pic) {                                                       // 3.295.5 for Edit picture: this phone only; 3.325.0 with the photo itself, and what is shown is as sharp as it (HD)
+  if (pic) {                                                       // 3.295.5 for Edit picture: this phone only; 3.326.0 with the photo itself, and what is shown is as sharp as it (HD)
     user.photo = D.out || photoCut(C, PHOTO_PX) || D.cut; fineTold(0);
     PSRC.put(user.id, { src: C.K.f || C.src, w: C.w, h: C.h, ix: C.ix, iy: C.iy, z: C.z, out: user.photo, big: C.K.b || null });
     HD = { id: user.id, of: user.photo, im: C.im, A: photoArea(C, 1), px: '', K: C.K };
@@ -16456,7 +16456,7 @@ function photoRead(f, then) {                                      // then(im, K
   };
   rd.readAsDataURL(f); photoBare(f, function (b) { K.b = b; });
 }
-/* 3.325.0 (the owner, 31 Dec 2026: "both exactly as perfect as the original photo, whatever happens") A PHOTO LOSES NOTHING HERE. It was made small two or three times over
+/* 3.326.0 (the owner, 31 Dec 2026: "both exactly as perfect as the original photo, whatever happens") A PHOTO LOSES NOTHING HERE. It was made small two or three times over
    (1600 px to be moved, then 1440 px high for the cover and 256 px for the profile picture) and drawn larger again: a third of its fine detail was left on the cover, a sixth on
    the picture. Now what is seen is cut once, out of the photo itself, at exactly the points of this phone's screen (coverPx, dpPx): one point of the cut on one point of the
    screen. Nothing waits for it: at the tap the copy that was moved is shown just as it was moved (photoLay), and when all is still the true cut comes over it (fineRun). The
@@ -16502,7 +16502,7 @@ function photoPx(v) { return v * zK * (window.devicePixelRatio || 1); }
 function coverPx() { var r = zR(elPhone); return [Math.round(photoPx(r.width)), Math.round(photoPx(r.height))]; }
 function dpPx() { return Math.ceil(photoPx(180) - 0.01) + 1; }     // the hexagon's box on You (--dp), and one more: it need not begin on a whole point (PF.sit)
 function photoReady(im, f) { if (im.decode) im.decode().then(f, f); else f(); }   // read out beforehand, so that it is there in the first picture that shows it
-function photoUrl(b, cb) {                                         // a kept picture (its file; before 3.325.0 its text) as text for an <img>, or ''; a large file is read piece by piece, so that nothing waits for it
+function photoUrl(b, cb) {                                         // a kept picture (its file; before 3.326.0 its text) as text for an <img>, or ''; a large file is read piece by piece, so that nothing waits for it
   var rd, t = '', at = 0, S = 393216;                              // (a piece's bytes: a multiple of 3, so that their texts can stand one after the other)
   function next() { rd.readAsDataURL(b.slice(at, at + S)); at += S; }
   if (typeof b === 'string') { cb(PHOTO_RE.test(b) ? b : ''); return; }
@@ -16722,7 +16722,7 @@ var PSRC = (function () {
       if (!d) { end(null); return; }
       try {
         t = d.transaction('src', mode); q = fn(t.objectStore('src'));
-        if (mode === 'readonly') q.onsuccess = function () { end(q.result); }; else t.oncomplete = function () { end(true); };   // 3.325.0 kept only once all of it is written: a full phone says so at the very end
+        if (mode === 'readonly') q.onsuccess = function () { end(q.result); }; else t.oncomplete = function () { end(true); };   // 3.326.0 kept only once all of it is written: a full phone says so at the very end
         q.onerror = t.onabort = function () { end(null); };
       } catch (e) { end(null); }
     });
@@ -16730,7 +16730,7 @@ var PSRC = (function () {
   function put(id, o, cb) { run('readwrite', function (s) { return s.put(o, String(id)); }, cb); }
   function told(id) { me.n[id] = (me.n[id] || 0) + 1; }
   var me = {
-    n: {},                                                         // 3.325.0 how often each was written or dropped: what works on one meanwhile sees by it that it is another now (photoFine)
+    n: {},                                                         // 3.326.0 how often each was written or dropped: what works on one meanwhile sees by it that it is another now (photoFine)
     put: function (id, o, cb) { if (!id) return; told(id); put(id, o, function (ok) { if (ok || !o.big) { if (cb) cb(ok); } else { o.big = null; put(id, o, cb); } }); },   // (no room for the photo itself: then without it)
     get: function (id, cb) { if (id) run('readonly', function (s) { return s.get(String(id)); }, cb); else cb(null); },
     drop: function (id) { if (id) { told(id); run('readwrite', function (s) { return s['delete'](String(id)); }); } }
@@ -16780,7 +16780,7 @@ ACTIONS['cover-move'] = function () {                              // 3.302.0 (t
   });
 };
 ACTIONS['cover-remove'] = function () { var id = user.id; coverDrop(id); COVER = { id: id, im: null, none: true, px: '', K: {} }; closeModal(); repaint(); toast('Cover removed.'); };
-function coverUse() {                                              // 3.325.0 nothing is cut in the tap: the copy goes to the cover just as it was moved, and the true cut follows (fineRun)
+function coverUse() {                                              // 3.326.0 nothing is cut in the tap: the copy goes to the cover just as it was moved, and the true cut follows (fineRun)
   var C = CROP, id = user && user.id, o;
   if (!id || C.busy) return;
   C.busy = true; o = { src: '', from: C.K.f || C.src, w: C.w, h: C.h, ix: C.ix, iy: C.iy, z: C.z };

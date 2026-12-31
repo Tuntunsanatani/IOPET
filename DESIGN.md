@@ -966,7 +966,7 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   profile's own settings; **in front**, the sheet (`.pf-paper`, `--bg`): the picture, the name, the IOPET ID and the bio (if there
   are any), "Edit profile" as a text (`.link`), Achievements, Course, My goal.
   - The cover is 152 px high at rest; its lower line runs through the middle of the picture, a hexagon 180 px wide and 156 high (`--dp`, `--dh`, `.pf-dp`; 3.319.0,
-    the next lines) with 4 px of the page round it. No level ring. At rest the cover is a little dim (80 %) and soft (2 px), so the sheet leads.
+    the next lines) with 4 px of the page round it. No level ring. At rest the cover is a little dim (80 %), so the sheet leads; it is sharp (until 3.326.0 it was 2 px soft: a photo at rest is never blurred).
   - **The DP is Settings' hexagon** (3.319.0, the owner, 30 Dec 2026: "the DP must be hexagonal too, so that it stays consistent"). The picture of a student, and the
     letter while there is none, has one shape in every place and every course, that of Settings' own mark (§12.13): a true hexagon, flat side up, sharp corners, no
     line. It was a round. One token cuts it, `--hex`: a square box as wide as the hexagon, the hexagon 13/15 of it high; so 13 px of height go with 15 of width, and
@@ -977,12 +977,10 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     - A line round a DP is a hexagon too, as far from it on every side: 2 px round the font in the middle of the wheel and the colour chosen, 1 px where the DP
       will stand on the cover's page, 2 px inside it for a keyboard's focus.
     - Only the hexagon is tapped: beside it, at its cut corners, a tap opens the cover.
-    - The photo is kept as it was, a square of 256 px. The hexagon stands inside the round it was cut for, so an older photo shows 7 % less at its top and its foot;
+    - The photo is cut as a square. The hexagon stands inside the round it was cut for, so an older photo shows 7 % less at its top and its foot;
       "Move and zoom" sets it again. The marks on it (the pencil, the patches on the cover) stay round, as the patch behind Settings' hexagon is.
     - A browser that cannot cut a shape (before 2017) shows the whole square.
-  - A tap on the cover opens it 42 % of the way: it becomes clear and bright, the sheet blurs more toward its foot (three masked
-    layers, up to 12 px). While it rests so, that blur lies ready drawn (3.313.0, `still()`): the live layers were computed anew in every
-    picture the phone showed, which held Edit profile's motion up. A finger on the sheet brings them back, and it looks the same. A second tap opens all of it: since 3.302.0 (the owner) nothing of the sheet is left on it, not even the
+  - A tap on the cover opens it 42 % of the way: it becomes bright, the sheet blurs more toward its foot (up to 12 px). A second tap opens all of it: since 3.302.0 (the owner) nothing of the sheet is left on it, not even the
     picture's top, and a round Back stands top left (`.pf-bk`). There no tap and no pull brings the sheet: only a Back does.
     Its arrow is as large as every other Back, 30 px drawn, 16.75 wide (3.307.3, the owner; it was 12.3), in the same 44 px round, with no line round it, as `.pf-me` has none.
   - 3.312.0 (the owner, 24 Dec 2026: "translucent, as the ? and the replay button") The three patches on the cover (`.prof-gear`, `.pf-me`,
@@ -990,6 +988,15 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     words read at 4.5 : 1 on any photo: the ?'s own fill lies on a plain sheet and is thinner; on a white sky white words would be lost in it. Without `backdrop-filter`: `--surface`.
   - 3.312.0 (the owner: "one tap does nothing, it takes two") One tap on any of the three is enough, as on every Back and X (§12.18).
   - 3.302.0 (the owner) The blur never creeps up from nothing: it is at a quarter within 75 ms of the sheet's first move, then follows it.
+  - **Nothing is drawn while the sheet moves** (3.326.0, the owner, 31 Dec 2026, on a recording: "this going up and down must be smoother"). The blur was made anew in every picture the
+    phone showed, from five large layers; on the recording nothing moved for some 150 ms after the tap, and then the sheet jumped 258 px in one picture. Now it lies ready:
+    - The rows and the picture stand there blurred by 3, 6 and 12 px, each drawn once while the page lies still (`fill()`, one after the other, never under a finger), and kept drawn
+      at an opacity nobody sees (`.pf.ls .z`). Two neighbours mixed by their opacity look like the blur between them (`part()`).
+    - So only places and opacities move, and after a tap, or once the thumb lets go, the phone's compositor plays the whole way by itself (`way()`, `to()`): the app's work cannot hold it up.
+    - What a tap would set off is reckoned while the finger is still down (`plan()`), and the sheet sets out in the tap itself. Taken by the thumb, or tapped again on the way, it goes on from where it is seen, as fast as it is.
+    - The way is as it was: the same springs, the same blur at the same place, no bounce. Two small things are not: the cover no longer grows by 6 % on its way (it only slides), and the three
+      marks blur in whole pixels.
+    - The sheet, the cover and the pictures come to rest on whole points of the screen (`dpx()`), a scrolled sheet too, so that photo and letters are as sharp as they can be.
   - Pulled by the thumb, the sheet follows it 1:1 and blurs all alike; let go, it opens or
     shuts by a spring with no bounce, from the thumb's own speed. A tap on the sheet, a pull up or the phone's Back shuts it.
     A tall sheet scrolls first; scrolled back it stops at its top. With motion reduced it goes to its place at once.
@@ -1040,21 +1047,34 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     profile" with a small gear, written out so the two are never mistaken. They fade and blur into each other. Each page opens out of
     its mark and closes into it (3.306.0, 3.306.1, §7).
   - Edit profile holds the profile and its account: Name, DP name, IOPET ID, Bio, Cover photo, then Account & backup, 24 px apart.
-  - The cover is private and kept on this phone only (IndexedDB `iopet.photo`, `cover:` and the profile's id, at most 1440 px,
-    JPEG), never sent; it goes with Remove cover, a sign-out that clears the phone, and the profile. A guest's comes along into the account.
+  - The cover is private and kept on this phone only (IndexedDB `iopet.photo`, `cover:` and the profile's id: the photo itself, the copy that
+    is moved, its true cut), never sent; it goes with Remove cover, a sign-out that clears the phone, and the profile. A guest's comes along into the account.
+  - **A photo stays as sharp as it was** (3.326.0, the owner, 31 Dec 2026: "the quality of both must be exactly as perfect as the original photo's, whatever happens"). The profile picture and the cover, in every course.
+    A photo was made small two or three times over (1600 px to be moved, then 1440 px high for the cover, 256 px for the picture) and drawn larger again: a third of its fine detail was left on
+    the open cover, a sixth on the picture. The rules, for every photo of a student the app shows, now and later:
+    - **Cut once, out of the photo itself, point for point.** The true cut has exactly the points of this phone's screen where it is seen (`coverPx()`, `dpPx()`): one point of the cut lies on one point of the
+      screen, so nothing is drawn larger or smaller again. A JPEG of quality 1, its colours in full, in the wide colours of a screen that shows them.
+    - **The photo itself is kept**, to the last point (`big`), so moved and zoomed again, or on a screen of another size, it is cut out of it anew, never out of a cut. Whatever else its file tells is
+      left out (`jpgBare()`: the place, the time, the phone, a second picture or film inside it); only which way up it is and its colours' profile stay.
+    - **Nothing waits for it.** What the finger moves is a copy (2560 px at most, it was 1600). At "Use this picture" the copy goes to its place just as it was moved, nothing is cut in the tap; when all is still the
+      true cut comes over it in `--t-state` (`fineRun()`; with motion reduced at once). It is made in short steps, only on You and Edit profile, never under a finger or a motion, once for each photo and screen.
+    - **Whatever happens**: the app shut in between, it is made on the next opening; no room for the photo itself on the phone, the cut is made all the same and kept without it; no room at all, "Picture not saved.";
+      a photo taken away or changed meanwhile, its cut is dropped; a phone that broke down over it twice shows the copy (`iopet.fine`) and is asked again with another photo. A photo from before 3.326.0 is cut out of what was kept of it.
+    - **At rest it is never blurred** and lies on whole points of the screen (`PF.sit()`).
+    - The backup holds the profile picture 512 px wide (it was 256), the same field as before, at most 60,000 letters, private; another phone shows that one. The cover is not in the backup.
 - The You tab as it was in 3.294.0 (the owner, 21 Dec 2026; its layout replaced in 3.299.0): the picture (or the first letter) in the ring, the name, the bio
   under it (`.prof-bio`, `--ink2`, `--fs-sm`; "Add bio" while there is none), then Achievements, Course and My goal.
   No e-mail and no level lines on it. Every other setting is behind one gear, top right (`.prof-gear`, an `icon-btn`, no circle since 3.296.0):
   the Settings page holds (Account & backup until 3.299.0) Notifications, Practice, Feedback, Appearance, More (Redeem a code,
-  Admin, Help & Support), Data and Sign out. The picture is cut square and made 256 px JPEG on the phone; picture and
+  Admin, Help & Support), Data and Sign out. The picture is cut square on the phone (3.326.0: "A photo stays as sharp as it was", above); picture and
   bio are private (their owner only: this phone and the owner's own backup document) until a public profile has
   parental consent, moderation and its own rules.
 - Edit profile and the IOPET ID (3.295.0, the owner, 21 Dec 2026): under the bio "Edit profile" (`.prof-edit`, a text since 3.299.0) opens Edit profile: the picture with "Change picture", then Name, IOPET ID (`li('at')`) and Bio as menu
   rows. A chosen picture is not kept at once: it opens "Move and zoom" (`.crop-box`), a square window with the DP clear in it
   (`--scrim` outside; a circle until 3.319.0, now the hexagon); one finger moves it, two pinch around their middle, the zoom slider (track
   `--mark-off`, knob `--knob` as a toggle's) and the wheel zoom up to 5×; it always fills the square (held, never
-  sprung back). A 3×3 grid (`--knob` at .7) shows while it moves. "Use this picture" cuts the square to the
-  256 px JPEG. 3.295.1 (the owner): no hint line; "Use this picture" is a question's Continue in place and look (`.sm-dock`,
+  sprung back). A 3×3 grid (`--knob` at .7) shows while it moves. "Use this picture" keeps the square as it was
+  moved. 3.295.1 (the owner): no hint line; "Use this picture" is a question's Continue in place and look (`.sm-dock`,
   `btn-neutral`: dark on the light page, light grey on the dark one, the same words, lip and shadow); the back arrow cancels.
   The picture and its slider stand two thirds of the way down from the title to it, near the thumb, 16 px apart as before.
   The slider zooms around the middle the student chose: zoomed out, the window stays inside the picture; zoomed in again,
