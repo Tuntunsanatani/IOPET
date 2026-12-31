@@ -85,6 +85,7 @@ in the pull request. `CLAUDE.md` (read by every Claude chat on this repo) points
 | 55 | The DP is Settings' hexagon (the owner: "the DP must be hexagonal too, so that it stays consistent") | A student's picture, and the letter where there is none, is the true hexagon of Settings' mark, flat side up, with sharp corners (`--hex`): on You (180 × 156 px, 4 px of the page round it), on Edit profile, in the DP editor and its small samples, while it flies between pages, and as the thin line on the cover's page. The lines round a chosen font and colour, and a keyboard's focus, are hexagons too. Only the hexagon is tapped, not its box's corners. The name stays inside its foot, off the face. Every course, both themes. The round patches (rows 41, 48) are not part of it, and a line's thickness follows §2 "One border" (§12.2, the You tab) | 3.319.0 | **FINAL** (the owner, 31 Dec 2026) |
 | 56 | Every sheet's buttons as the Quit sheet's (the owner: "End the session? is perfect; all the panels follow it") | The main button in Continue's grey, exactly where Continue stands (16 px from the sides, 20 px from the foot, 48 px), the other choice above it as a line, 12 px between; never side by side, never orange. What resets, deletes, withdraws, removes or leaves is the line above (its word red where something is lost), and Cancel or Stay is the grey one. The main button goes down as Check does: the face, then the edge, then the sheet goes; with motion reduced at once. A sheet with fields has its one button at the foot (3.295.10). Every course, both themes. The words' grey and a line's thickness and colour are not part of it (§12.2 "Every sheet as the Quit sheet") | 3.321.0 | **FINAL** (the owner, 31 Dec 2026) |
 | 57 | The night ground is as dark as Brilliant's, one colour in the whole app and every course (the owner, 31 Dec 2026, on Brilliant beside ours) | At night `--bg`, `--bg-deep`, `--surface`, `--nav`, `--pn`, `--bar` and the phone's top bar (`BAR.dark`) are `#141414`, red, green and blue alike, so no tint; the veil behind an open explanation is that colour at 50 %. The splash is apart: black | 3.324.0 | **FINAL** (the owner, 31 Dec 2026) |
+| 58 | A message is the cover's glass (the owner: "exactly as the patches of Settings, Edit profile and Back: blurred, see-through") | Every short message that comes and goes by itself (toast) is a pill of the same glass as the cover's patches (row 48): `--cv-gl`, blur 14 px, saturate 180 %, no line, no shadow, the page's own ink, 36 px tall when its words take one line (padding 8 and 16 px). It fades in and out itself, stays 2.4 s, and one that follows fades over the one shown. At the top it stands 56 px down, between the header and the question; elsewhere above the foot; it never lies on a button. A browser that cannot blur shows the page's colour. Every course, both themes. The words of a message are not part of it; a new one is a few words | 3.321.0 | **FINAL** (the owner, 31 Dec 2026) |
 
 - **3.152.0 (the owner, 7 Dec 2026), every course:** in a set the question starts at the top, 40 px under the dots, and grows down; the answers (options or a game) stand at the bottom, over Skip and Check, so answers of one kind are in the same place in every question. The dock keeps Skip and Check's height in every state and a result sheet of any height comes over it, so nothing moves when Check is pressed or Try again goes (a question too long for the screen still scrolls to show its answers). 3.154.0: the answers stand 24 px above the tallest sheet, so no sheet touches an option or a key. This replaces 3.39.0's block in the middle (§12.19).
 
@@ -650,6 +651,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
 | a mark grows (`swell()`; 22 % of `--t-rp-tap`) | 110 ms | standard | the You tab's two hexagons under a finger: to 1.15, as the Training's replay button (3.306.0); the open cover's Back too (3.312.0) |
 | the replay's round (`rpRoll()`; `TR_RP_MS`) | 500 ms, 640 at the most | `rpPace()`: the hexagons' pace, from the speed the arrow already has | a Training's replay tapped: its patch grows under the finger, its arrow goes once round, then the panel goes down and the answer plays (3.313.0, §0 row 30) |
 | the cover's Back flies (`.pf-bk.fly`; 44 % of `--t-rp-tap`) | 220 ms | `--ease-q-out` | 3.312.0 (the owner: "it flies on like an arrow"): tapped, the arrow slides 40 px on, out of its patch, and the patch fades behind it from 100 ms on. The sheet sets out at the same tap: nothing waits for the arrow. None with motion reduced |
+| the sheet over the cover (`way()`; the You tab) | 90 % in 350 ms (a tap's 42 %), in 260 (every other way) | critically damped springs, no bounce, from the thumb's own speed | up and down between the cover and the picture (3.299.0). Since 3.326.0 only places and opacities move, all of it drawn beforehand, played by the compositor (§12.2, "Nothing is drawn while the sheet moves") |
 | words into a mark (`ME_IN`, `ME_GO`) | 220 ms, the page starts at 150: 450 ms in all | the same pace | "Edit profile" slides into its rolling hexagon and is gone (3.306.1, below) |
 | look change | 200 ms | `linear` | light ↔ dark on a screen that is showing: the whole page dissolves (see §2b) |
 | celebrate | 600–1000 ms, once | | reward moments, count-up numbers; they never block the next tap; it goes in 240 ms, its confetti still falling (3.320.0) |
@@ -724,6 +726,8 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
   - With "Reduce animations" or the phone's reduce-motion the page just changes.
 - Anything that answers a touch is done in 300 ms or less.
 - Only `transform` and `opacity` animate, except colour transitions on one element.
+- **A blur that grows is not made on the way** (3.326.0, the owner, 31 Dec 2026: "smoother"): it lies ready drawn in a few steps, one over the other, kept drawn while the page lies still, and only their
+  opacity moves. So with every large thing that moves later: ready before the finger lifts, then only carried. The three small marks on the cover are the one exception; their blur goes in whole pixels (§12.2).
 - **Nothing changes in one picture** (3.320.0, the owner, 25 Dec 2026, on two recordings of a sheet that shut with a flash: "there can be many such glitches
   in the app; find them all, make each one smooth, smoother than iOS; not a grain of a mistake"). The app was filmed page by page, 60 pictures a second, in
   both looks and both courses, at 320, 360 and 412 px, with motion on and reduced, and each picture in which something stepped was looked at. What came of it is the rule for all that is built later:
@@ -966,7 +970,7 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
   profile's own settings; **in front**, the sheet (`.pf-paper`, `--bg`): the picture, the name, the IOPET ID and the bio (if there
   are any), "Edit profile" as a text (`.link`), Achievements, Course, My goal.
   - The cover is 152 px high at rest; its lower line runs through the middle of the picture, a hexagon 180 px wide and 156 high (`--dp`, `--dh`, `.pf-dp`; 3.319.0,
-    the next lines) with 4 px of the page round it. No level ring. At rest the cover is a little dim (80 %) and soft (2 px), so the sheet leads.
+    the next lines) with 4 px of the page round it. No level ring. At rest the cover is a little dim (80 %), so the sheet leads; it is sharp (until 3.326.0 it was 2 px soft: a photo at rest is never blurred).
   - **The DP is Settings' hexagon** (3.319.0, the owner, 30 Dec 2026: "the DP must be hexagonal too, so that it stays consistent"). The picture of a student, and the
     letter while there is none, has one shape in every place and every course, that of Settings' own mark (§12.13): a true hexagon, flat side up, sharp corners, no
     line. It was a round. One token cuts it, `--hex`: a square box as wide as the hexagon, the hexagon 13/15 of it high; so 13 px of height go with 15 of width, and
@@ -977,12 +981,10 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     - A line round a DP is a hexagon too, as far from it on every side: 2 px round the font in the middle of the wheel and the colour chosen, 1 px where the DP
       will stand on the cover's page, 2 px inside it for a keyboard's focus.
     - Only the hexagon is tapped: beside it, at its cut corners, a tap opens the cover.
-    - The photo is kept as it was, a square of 256 px. The hexagon stands inside the round it was cut for, so an older photo shows 7 % less at its top and its foot;
+    - The photo is cut as a square. The hexagon stands inside the round it was cut for, so an older photo shows 7 % less at its top and its foot;
       "Move and zoom" sets it again. The marks on it (the pencil, the patches on the cover) stay round, as the patch behind Settings' hexagon is.
     - A browser that cannot cut a shape (before 2017) shows the whole square.
-  - A tap on the cover opens it 42 % of the way: it becomes clear and bright, the sheet blurs more toward its foot (three masked
-    layers, up to 12 px). While it rests so, that blur lies ready drawn (3.313.0, `still()`): the live layers were computed anew in every
-    picture the phone showed, which held Edit profile's motion up. A finger on the sheet brings them back, and it looks the same. A second tap opens all of it: since 3.302.0 (the owner) nothing of the sheet is left on it, not even the
+  - A tap on the cover opens it 42 % of the way: it becomes bright, the sheet blurs more toward its foot (up to 12 px). A second tap opens all of it: since 3.302.0 (the owner) nothing of the sheet is left on it, not even the
     picture's top, and a round Back stands top left (`.pf-bk`). There no tap and no pull brings the sheet: only a Back does.
     Its arrow is as large as every other Back, 30 px drawn, 16.75 wide (3.307.3, the owner; it was 12.3), in the same 44 px round, with no line round it, as `.pf-me` has none.
   - 3.312.0 (the owner, 24 Dec 2026: "translucent, as the ? and the replay button") The three patches on the cover (`.prof-gear`, `.pf-me`,
@@ -990,6 +992,15 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     words read at 4.5 : 1 on any photo: the ?'s own fill lies on a plain sheet and is thinner; on a white sky white words would be lost in it. Without `backdrop-filter`: `--surface`.
   - 3.312.0 (the owner: "one tap does nothing, it takes two") One tap on any of the three is enough, as on every Back and X (§12.18).
   - 3.302.0 (the owner) The blur never creeps up from nothing: it is at a quarter within 75 ms of the sheet's first move, then follows it.
+  - **Nothing is drawn while the sheet moves** (3.326.0, the owner, 31 Dec 2026, on a recording: "this going up and down must be smoother"). The blur was made anew in every picture the
+    phone showed, from five large layers; on the recording nothing moved for some 150 ms after the tap, and then the sheet jumped 258 px in one picture. Now it lies ready:
+    - The rows and the picture stand there blurred by 3, 6 and 12 px, each drawn once while the page lies still (`fill()`, one after the other, never under a finger), and kept drawn
+      at an opacity nobody sees (`.pf.ls .z`). Two neighbours mixed by their opacity look like the blur between them (`part()`).
+    - So only places and opacities move, and after a tap, or once the thumb lets go, the phone's compositor plays the whole way by itself (`way()`, `to()`): the app's work cannot hold it up.
+    - What a tap would set off is reckoned while the finger is still down (`plan()`), and the sheet sets out in the tap itself. Taken by the thumb, or tapped again on the way, it goes on from where it is seen, as fast as it is.
+    - The way is as it was: the same springs, the same blur at the same place, no bounce. Two small things are not: the cover no longer grows by 6 % on its way (it only slides), and the three
+      marks blur in whole pixels.
+    - The sheet, the cover and the pictures come to rest on whole points of the screen (`dpx()`), a scrolled sheet too, so that photo and letters are as sharp as they can be.
   - Pulled by the thumb, the sheet follows it 1:1 and blurs all alike; let go, it opens or
     shuts by a spring with no bounce, from the thumb's own speed. A tap on the sheet, a pull up or the phone's Back shuts it.
     A tall sheet scrolls first; scrolled back it stops at its top. With motion reduced it goes to its place at once.
@@ -1040,21 +1051,34 @@ on every push (`check.js`, "each in the system"), so a page cannot drift off the
     profile" with a small gear, written out so the two are never mistaken. They fade and blur into each other. Each page opens out of
     its mark and closes into it (3.306.0, 3.306.1, §7).
   - Edit profile holds the profile and its account: Name, DP name, IOPET ID, Bio, Cover photo, then Account & backup, 24 px apart.
-  - The cover is private and kept on this phone only (IndexedDB `iopet.photo`, `cover:` and the profile's id, at most 1440 px,
-    JPEG), never sent; it goes with Remove cover, a sign-out that clears the phone, and the profile. A guest's comes along into the account.
+  - The cover is private and kept on this phone only (IndexedDB `iopet.photo`, `cover:` and the profile's id: the photo itself, the copy that
+    is moved, its true cut), never sent; it goes with Remove cover, a sign-out that clears the phone, and the profile. A guest's comes along into the account.
+  - **A photo stays as sharp as it was** (3.326.0, the owner, 31 Dec 2026: "the quality of both must be exactly as perfect as the original photo's, whatever happens"). The profile picture and the cover, in every course.
+    A photo was made small two or three times over (1600 px to be moved, then 1440 px high for the cover, 256 px for the picture) and drawn larger again: a third of its fine detail was left on
+    the open cover, a sixth on the picture. The rules, for every photo of a student the app shows, now and later:
+    - **Cut once, out of the photo itself, point for point.** The true cut has exactly the points of this phone's screen where it is seen (`coverPx()`, `dpPx()`): one point of the cut lies on one point of the
+      screen, so nothing is drawn larger or smaller again. A JPEG of quality 1, its colours in full, in the wide colours of a screen that shows them.
+    - **The photo itself is kept**, to the last point (`big`), so moved and zoomed again, or on a screen of another size, it is cut out of it anew, never out of a cut. Whatever else its file tells is
+      left out (`jpgBare()`: the place, the time, the phone, a second picture or film inside it); only which way up it is and its colours' profile stay.
+    - **Nothing waits for it.** What the finger moves is a copy (2560 px at most, it was 1600). At "Use this picture" the copy goes to its place just as it was moved, nothing is cut in the tap; when all is still the
+      true cut comes over it in `--t-state` (`fineRun()`; with motion reduced at once). It is made in short steps, only on You and Edit profile, never under a finger or a motion, once for each photo and screen.
+    - **Whatever happens**: the app shut in between, it is made on the next opening; no room for the photo itself on the phone, the cut is made all the same and kept without it; no room at all, "Picture not saved.";
+      a photo taken away or changed meanwhile, its cut is dropped; a phone that broke down over it twice shows the copy (`iopet.fine`) and is asked again with another photo. A photo from before 3.326.0 is cut out of what was kept of it.
+    - **At rest it is never blurred** and lies on whole points of the screen (`PF.sit()`).
+    - The backup holds the profile picture 512 px wide (it was 256), the same field as before, at most 60,000 letters, private; another phone shows that one. The cover is not in the backup.
 - The You tab as it was in 3.294.0 (the owner, 21 Dec 2026; its layout replaced in 3.299.0): the picture (or the first letter) in the ring, the name, the bio
   under it (`.prof-bio`, `--ink2`, `--fs-sm`; "Add bio" while there is none), then Achievements, Course and My goal.
   No e-mail and no level lines on it. Every other setting is behind one gear, top right (`.prof-gear`, an `icon-btn`, no circle since 3.296.0):
   the Settings page holds (Account & backup until 3.299.0) Notifications, Practice, Feedback, Appearance, More (Redeem a code,
-  Admin, Help & Support), Data and Sign out. The picture is cut square and made 256 px JPEG on the phone; picture and
+  Admin, Help & Support), Data and Sign out. The picture is cut square on the phone (3.326.0: "A photo stays as sharp as it was", above); picture and
   bio are private (their owner only: this phone and the owner's own backup document) until a public profile has
   parental consent, moderation and its own rules.
 - Edit profile and the IOPET ID (3.295.0, the owner, 21 Dec 2026): under the bio "Edit profile" (`.prof-edit`, a text since 3.299.0) opens Edit profile: the picture with "Change picture", then Name, IOPET ID (`li('at')`) and Bio as menu
   rows. A chosen picture is not kept at once: it opens "Move and zoom" (`.crop-box`), a square window with the DP clear in it
   (`--scrim` outside; a circle until 3.319.0, now the hexagon); one finger moves it, two pinch around their middle, the zoom slider (track
   `--mark-off`, knob `--knob` as a toggle's) and the wheel zoom up to 5×; it always fills the square (held, never
-  sprung back). A 3×3 grid (`--knob` at .7) shows while it moves. "Use this picture" cuts the square to the
-  256 px JPEG. 3.295.1 (the owner): no hint line; "Use this picture" is a question's Continue in place and look (`.sm-dock`,
+  sprung back). A 3×3 grid (`--knob` at .7) shows while it moves. "Use this picture" keeps the square as it was
+  moved. 3.295.1 (the owner): no hint line; "Use this picture" is a question's Continue in place and look (`.sm-dock`,
   `btn-neutral`: dark on the light page, light grey on the dark one, the same words, lip and shadow); the back arrow cancels.
   The picture and its slider stand two thirds of the way down from the title to it, near the thumb, 16 px apart as before.
   The slider zooms around the middle the student chose: zoomed out, the window stays inside the picture; zoomed in again,
@@ -2048,5 +2072,7 @@ One page, one job; nothing on it that does not serve that job, and what the app 
 - 31 Dec 2026 (the owner): the hexagon DP of 3.319.0 is FINAL (§0 row 55). The app is not changed.
 - 3.323.0 (the owner, 29 to 31 Dec 2026) The keypad's key is a real keyboard's, recorded, not a drawn one. **3.317.0** was sweet but "a drum, or artificial": it took 6 ms to its top and nearly all of it lay under 800 Hz. Real keys, as loud as a phone can play them, were "very sharp", then "knock-knock" (none of them was released). Then the owner sent a recording of a key he finds sweet, to be followed in its manner and loudness, only a little heavier. Measured, that key is a tick and a tock 7 ms apart, over in 20 ms, without a way up, and far quieter than ours: 2.8 sone through a model of a phone's speaker, 3.317.0 has 5.9, the sharp ones had 10. **What made a key harsh was how loud its sharp part was, not its share.** Ours now: the same build, from our own open recording (`LICENSE-kbsim.txt`), 2.8 sone; the part under 1 kHz four times as strong, the sharp part a fifth less. Risk: in a noisy room it is quieter than before; there is room to make it louder. The owner heard three weights of it on the app's own keypad, took this one (the middle) and locked it: FINAL, 31 Dec 2026. Two thumbs in one moment are both heard, one 20 ms after the other (before, the second at half). Row 32 changed at the owner's request.
 - 31 Dec 2026 (the owner): every sheet's buttons as of 3.321.0 are FINAL (§0 row 56). The app is not changed.
+- 31 Dec 2026 (the owner): the glass of a message as of 3.321.0 is FINAL (§0 row 58). The app is not changed.
 - 3.324.0 (the owner, 31 Dec 2026, on a picture of Brilliant beside ours: "ours has a bluish or reddish tint; as dark as theirs, exactly so") The night ground is `#141414`, Brilliant's (measured 20, 20, 20), no longer `#1C1C1C`: the page, panels, options, sheets, the bars, in every course. Neither has a tint in the code; ours was only lighter, and a phone's screen may add one to a dark grey. The borders stay `#363636` and are a little clearer (1.5 : 1, was 1.4). The day look is as it was. §0 rows 7, 22, 27 and 34 follow at the owner's request; the veil behind an open explanation, which must be the ground at 50 %, follows it.
 - 3.325.0 (the owner's own drawings, 31 Dec 2026) The Progress and You tabs' icons are solid and sharp as Home and Topics (§12.13, "Sharp edges"): three bars; a head and a body whose neck follows the chin. They were thin outlines. The empty Progress page has the same three bars.
+- 3.326.0 (the owner, 31 Dec 2026, on a recording of the You tab: "this going up and down between the cover image and the DP must be smoother; and the quality of both falls once they are set: it must be exactly as perfect as the original photo's, whatever happens"), in every course (§12.2, the You tab; §7). **The way:** the sheet's blur was made anew in every picture the phone showed, so it set out late and jumped. Now everything lies ready drawn and only places and opacities move; the same springs and the same look. **The photo:** it was made small two or three times and drawn larger again. Now the photo itself is kept on the phone (without the place and the time in its file), and what is seen is cut out of it once, at exactly the points of the screen. At rest the cover is no longer 2 px soft, only dim. The backup's profile picture is 512 px wide (it was 256), in the same private field, at most 60,000 letters; no new request, no new field. New in `check.js`: "the photo as sharp as it was" and "the sheet's way", in the app itself.
