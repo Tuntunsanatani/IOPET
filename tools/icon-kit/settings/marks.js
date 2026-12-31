@@ -9,6 +9,9 @@
    HOME (3.316.0), in the bar: a true pentagon, all five sides and angles one, with a door cut out of its foot. The door is a third of the side wide and half of it
    tall, so the foot is three equal parts: wall, door, wall (on the owner's drawing the door is .36 of the foot, and 1.48 times as tall as wide; here .33 and 1.5).
    A side is 18, so each part is 6 and the door 9: every level and upright edge lies on whole pixels. It stands on the line the cards stand on.
+   PROGRESS (3.325.0), in the bar: three solid bars on one line, the middle one a little wider and the tallest, the outer two alike and two thirds as tall.
+   YOU (3.325.0), in the bar: a head of eight corners, flat on top, widest above its middle, its jaw cut at 45 to a flat chin; a body with upright sides and cut
+   shoulders. The body's neck runs along the jaw and the chin, 2 px from them everywhere, as the line between the Course's cards.
    THE FLAG, report a question (3.314.0): an outline 2 px thick, 12 x 16, every corner sharp, the cloth's notch cut at 60; its middle is the middle of its box.
    THE REPLAY of a Training (3.314.0): round, as it rolls; its ring's middle is the button's, so it never wobbles. As large as the owner's own of 3.244.0; its line is
    the X's and the Back's (2.5 px at the 20 px it is drawn), as heavy to the eye as the "?" that stands in its place elsewhere; the arc goes on under the head, so no
@@ -35,6 +38,15 @@ function home(x, y, s) {                                 /* x: its middle; y: th
   var wall = s * Math.sin(72 * R), w = s / 2 + s * Math.cos(72 * R), d = s / 6;
   return path([[x, y - wall - s * Math.sin(36 * R)], [x + w, y - wall], [x + s / 2, y], [x + d, y], [x + d, y - s / 2], [x - d, y - s / 2], [x - d, y], [x - s / 2, y], [x - w, y - wall]]);
 }
+function bars(x, y, side, gap, mid, h) {                  /* x: the middle; y: the line they stand on; side, mid: how wide; h: how tall the middle one is, the others two thirds of it */
+  function one(l, w, t) { return path([[l, y], [l, y - t], [l + w, y - t], [l + w, y]]); }
+  return one(x - mid / 2 - gap - side, side, h * 2 / 3) + one(x - mid / 2, mid, h) + one(x + mid / 2 + gap, side, h * 2 / 3);
+}
+function you(x, y, g) {                                  /* x: its middle; y: the line it stands on; g: the even line of the ground between the chin and the body */
+  var top = y - 28, jaw = top + 9, chin = top + 12, neck = chin + g, sh = top + 11, a = 2 + g * Math.tan(22.5 * R), b = a + neck - sh;   /* the jaw is at 45, so its parallel at g meets the neck's floor g x tan 22.5 further out */
+  return path([[x - 4, top], [x + 4, top], [x + 6, top + 5], [x + 5, jaw], [x + 2, chin], [x - 2, chin], [x - 5, jaw], [x - 6, top + 5]]) +
+    path([[x - 13, y], [x - 13, sh + 5], [x - 9, sh], [x - b, sh], [x - a, neck], [x + a, neck], [x + b, sh], [x + 9, sh], [x + 13, sh + 5], [x + 13, y]]);
+}
 function flag(x, y, w, h, cloth, s) {                    /* x, y: its upper left corner; s: how thick its line is */
   var t = Math.tan(30 * R), c = Math.cos(30 * R), mid = y + cloth / 2, notch = x + w - cloth / 2 * t, top = y + s, low = y + cloth - s;
   var r = notch - s / c;                                   /* the notch seen from inside: the same line, s further in */
@@ -48,9 +60,9 @@ function replay(r, s, from, to, len, wide) {             /* about 12,12 in a 24 
   var e = at(to, r), tip = [e[0] + Math.sin(to * R) * len, e[1] - Math.cos(to * R) * len];
   return { line: s, arc: 'M' + n(at(from, r)) + 'A' + r + ' ' + r + ' 0 1 0 ' + n(at(to - 8, r)), head: 'M' + n(tip) + 'L' + n(at(to, r + wide / 2)) + 'L' + n(at(to, r - wide / 2)) + 'Z' };
 }
-/* home: the bottom bar's too, but 36 wide: its middle, 18, is then the middle of the 70 px pill, on a whole pixel (in 35 it would fall between two).
+/* home, bars, you: the bottom bar's too, but 36 wide: the middle, 18, is then the middle of the 70 px pill, on a whole pixel (in 35 it would fall between two).
    row: a 22 box, one unit is one pixel of a menu row. bar: the bottom bar's 35 px box. Neither is set by the middle of its outline: the back card is faint, so the
    middle of the outline lies a little to one side of the box's middle and the middle of what the eye weighs as much to the other (0.7 and 1.1 px in a row) */
-var M = { row: cards(6, 19, 13, 1), bar: cards(10, 31, 21, 2), pen: pen(2, 20, 18), home: home(18, 31, 18), flag: flag(5, 3, 12, 16, 10, 2), replay: replay(6.4, 3, 140, -118, 5, 7.4) };
+var M = { row: cards(6, 19, 13, 1), bar: cards(10, 31, 21, 2), pen: pen(2, 20, 18), home: home(18, 31, 18), bars: bars(18, 31, 7, 3, 8, 24), you: you(18, 31, 2), flag: flag(5, 3, 12, 16, 10, 2), replay: replay(6.4, 3, 140, -118, 5, 7.4) };
 if (typeof module !== 'undefined') module.exports = M;
 if (typeof require !== 'undefined' && require.main === module) console.log(M);
