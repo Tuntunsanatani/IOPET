@@ -15175,7 +15175,7 @@ function dpUse() {
   var D = DE, K = D.K, own = dpName({ name: user.name }), pic = D.pic, C = CROP;
   if (pic) {                                                       // 3.295.5 for Edit picture: this phone only; 3.326.0 with the photo itself, and what is shown is as sharp as it (HD)
     user.photo = D.out || photoCut(C, PHOTO_PX) || D.cut; fineTold(0);
-    PSRC.put(user.id, { src: C.K.f || C.src, w: C.w, h: C.h, ix: C.ix, iy: C.iy, z: C.z, out: user.photo, big: C.K.b || null });
+    PSRC.put(user.id, { src: C.K.f || C.src, w: CROP.w, h: CROP.h, ix: CROP.ix, iy: CROP.iy, z: CROP.z, out: user.photo, big: C.K.b || null });
     HD = { id: user.id, of: user.photo, im: C.im, A: photoArea(C, 1), px: '', K: C.K };
   }
   user.dpn = K.name === own ? '' : K.name; K.off = !K.name && own ? 1 : 0; user.dps = dpClean(K);
