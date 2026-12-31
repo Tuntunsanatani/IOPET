@@ -6686,6 +6686,7 @@ function dpEl(n, a, p) { var e = document.createElementNS(DP_NS, n), k; for (k i
 /* a DP is built once in its hexagon (el holds the picture already); after that only its numbers change, so a slider or a finger draws no photo again */
 function dpMake(el) {
   var q = { el: el, id: ++dpId, st: [] }, i, g;
+  hdPut(el);                                       // 3.325.0 as sharp as this phone has it
   q.sv = dpEl('svg', { viewBox: '0 0 180 180', 'aria-hidden': 'true', focusable: 'false' }, el);
   g = dpEl('linearGradient', { id: 'dpg' + q.id, x1: 0, y1: 0, x2: 0, y2: 1 }, dpEl('defs', {}, q.sv));
   for (i = 0; i <= 16; i++) q.st.push(dpEl('stop', {}, g));
@@ -6925,7 +6926,7 @@ var Store = (function () {
 /* 3.294.0 (the owner, 21 Dec 2026) a profile of one's own: a picture and a few words. The picture is cut square and made small on the
    phone (PHOTO_PX, JPEG) before it is kept, so it never weighs on the backup; only a JPEG made here is accepted back. For now it is seen
    only by its owner (on this phone and in the owner's own backup); a public profile waits for its own rules. */
-var DPN_MAX = 14, BIO_MAX = 150, PHOTO_PX = 256, PHOTO_MAX = 60000, PHOTO_RE = /^data:image\/jpeg;base64,[A-Za-z0-9+\/]+=*$/;
+var DPN_MAX = 14, BIO_MAX = 150, PHOTO_PX = 512, PHOTO_MAX = 60000, PHOTO_RE = /^data:image\/jpeg;base64,[A-Za-z0-9+\/]+=*$/;
 /* 3.295.0 (the owner: "IOPET ID बनाना शुरू करो") the IOPET ID: one name for one account, unique across IOPET. 3 to 20 small letters, figures,
    dots and underscores; at least one letter (so it can never be a phone number); a dot or underscore only between letters or figures;
    no name that could pass for IOPET's own. The database rules (handles/, handleOf/) check all of this again and are the real lock; the
@@ -8546,7 +8547,7 @@ function rdyTake(s, html) {                                        // the page t
   boxFree(o); return null;
 }
 function rdyDrop() { boxes.forEach(function (o) { if (o.className === 'scr-rdy') boxFree(o); }); }
-function rdySoon(ms) { clearTimeout(rdyT); if (rdyCan !== false) rdyT = setTimeout(rdyRun, ms || 600); }
+function rdySoon(ms) { clearTimeout(rdyT); if (rdyCan !== false) rdyT = setTimeout(rdyRun, ms || 600); fineSoon(); }
 function rdyAct(ev) { rdyUse = Date.now(); if (ev.type !== 'scroll') rdyHold = ev.type === 'pointerdown'; }   // a finger, or a page still gliding
 function rdyRun() {                                                // one short step at a time, and only while nothing goes on
   var i, t, h, k, o, y, sc;
@@ -8760,7 +8761,7 @@ function paint(quiet) {
   navStop();                                        // 3.35.0 (a morph still going ends with any new drawing)
   var keep = quiet ? curScroll() : 0, was = stack.length ? top() : null, e, html, sc, rd = null, old = elScreens.firstChild, off, offMs = 0, wide, mq, mk = quiet ? null : markFrom;
   refreshDue = false;                               // this paint shows everything as it is now
-  calmClass(); coverLoad();
+  calmClass(); coverLoad(); hdLoad();
   stopTimer();
   if (celeEl && !quiet) closeCelebration();         // a new page ends a celebration that is still showing
   closeModal();                                     // 3.320.0 a sheet still open goes down over the new drawing (a save, or the next page): it went in one picture
@@ -14450,7 +14451,7 @@ AFTER.profile = function (sc) {
     half = dpx(Math.max(1, H - nav - 34 - cv) * 0.42);
     full = Math.max(half + 1, dpx(H - nav - cv + q('.pf-dp').offsetHeight / 2 + 22));   // 3.302.0 (the owner) all of the sheet, its picture and its shadow, is behind the bar: nothing of it is left on the cover
     pap.style.minHeight = inn.style.minHeight = (H - cv) + 'px';
-    min = H - cv - pap.offsetHeight; if (min > -8) min = 0;       // (a few px of nothing are not a scroll)
+    min = dpx(H - cv - pap.offsetHeight); if (min > -8) min = 0;       // (a few px of nothing are not a scroll)
     if (was !== [H, cv, min].join()) { pre = null; wipe(); }
   }
   /* THE BLUR, READY DRAWN. F: the rows, blurred more toward their foot (a tap): a sharp one and three blurred by PF_FOG of the whole, each with its share at every height, added up;
@@ -14602,13 +14603,13 @@ AFTER.profile = function (sc) {
   }
   function settle(v) {
     var e = y + v * 0.16, shut;
-    if (y < 0 || e <= 0 && y <= 0) { to(cl(e, min, 0), 0, v, true); return; }
+    if (y < 0 || e <= 0 && y <= 0) { to(dpx(cl(e, min, 0)), 0, v, true); return; }
     shut = v < -250 || (e < full * 0.35 && v < 250);
     to(shut ? 0 : full, 1, v, true);
   }
   function rest() {                                                // where it rested before (a new drawing, a turned phone)
     var o = ent.pf;
-    stop(); size();
+    stop(); size(); self.sit();
     y = o ? (o.at === 2 ? full : o.at === 1 ? half : cl(o.y, min, 0)) : 0; u = o && o.at ? o.u : 0; g = gt = y > 1 ? 1 : 0;
     if (y > 1) all(u ? 'ED' : 'FD');                               // (what is seen at once; the others when all is still)
     show(); soon(350);
@@ -14645,14 +14646,14 @@ AFTER.profile = function (sc) {
     settle(dt > 0 && window.performance.now() - b[0] < 70 ? (b[1] - a[1]) / dt : 0);
   }
   pg.addEventListener('pointerup', up); pg.addEventListener('pointercancel', up);
-  pg.addEventListener('wheel', function (ev) { now(); if (y > 1 || d) return; size(); if (min < 0) { stop(); y = cl(y - ev.deltaY, min, 0); u = g = gt = 0; ent.pf = { at: 0, y: y, u: 0 }; show(); } }, { passive: true });
+  pg.addEventListener('wheel', function (ev) { now(); if (y > 1 || d) return; size(); if (min < 0) { stop(); y = dpx(cl(y - ev.deltaY, min, 0)); u = g = gt = 0; ent.pf = { at: 0, y: y, u: 0 }; show(); } }, { passive: true });
   pg.addEventListener('scroll', function () { pg.scrollTop = 0; });
   pap.addEventListener('focusin', function (ev) {                  // a keyboard or a screen reader reaches a row that is out of sight
     var r, end;
     if (d || ev.target === q('.pf-shut')) return;
     now(); if (y > 1) { to(0, u); return; }
     r = ev.target.getBoundingClientRect(); end = elNav.getBoundingClientRect().top - 28;
-    if (r.bottom > end) to(cl(y - zP(r.bottom - end), min, 0), 0);
+    if (r.bottom > end) to(dpx(cl(y - zP(r.bottom - end), min, 0)), 0);
   });
   self = PF = {
     tap: function () { now(); size(); if (ent.pf && ent.pf.at === 2) return; if (y >= half - 2) to(full, 1); else { if (y <= 1) u = 0; to(half, 0); } },
@@ -14662,9 +14663,16 @@ AFTER.profile = function (sc) {
       bk.style.opacity = '1'; bk.style.webkitFilter = bk.style.filter = 'none'; bk.style.visibility = 'visible'; bk.classList.add('fly');
       setTimeout(function () { bk.classList.remove('fly'); if (PF !== self) return; now(); parts.forEach(function (o) { if (o.e === bk) { o.s = null; set(o, o.f(look(y, u, g))); } }); fade(look(y, u, g), !!mv); }, TR_RP_MS * 0.44);
     },
-    cover: function () { pic.innerHTML = ''; if (COVER.im) pic.appendChild(COVER.im); veil.hidden = !COVER.im; add.hidden = !COVER.none; },
+    cover: function () { var o = pic.lastChild, n = COVER.im; if (!n) pic.innerHTML = ''; else if (!o) pic.appendChild(n); else if (o !== n) photoOver(o, n); veil.hidden = !n; add.hidden = !COVER.none; },
     fresh: function () { lay.forEach(function (l) { if (l.k === 'D') { l.e.innerHTML = ''; l.on = false; } }); if (mv || d || y > 1) all('D'); else soon(350); },   // (the picture's own letters have come)
     size: function () { d = null; rest(); },
+    still: function () { return !mv && !d; },
+    sit: function () {                                             // 3.325.0 one point of the picture on one point of the screen
+      var l = face.querySelectorAll('.prof-photo'), e = l[l.length - 1], S = dpPx(), k = photoPx(1), r, t;
+      if (!e || !e.fine || HD.px !== S + ' ' + S) return;
+      r = zR(q('.pf-clip')); t = r.top - zR(oth).top + zR(pg).top;   // (where it is while the sheet is shut; anywhere else it rests on whole points too: dpx)
+      e.style.width = e.style.height = S / k + 'px'; e.style.left = Math.floor(r.left * k + 0.02) / k - r.left + 'px'; e.style.top = Math.floor(t * k + 0.02) / k - t + 'px';
+    },
     at: function () { now(); return { y: y, u: u, half: half, full: full, min: min }; }
   };
   dpShow(face, user); [gear, me, bk].forEach(swell);
@@ -14728,8 +14736,8 @@ function cropMove(box, imgs, zr, live) {
     box.style.height = '0'; H = Math.max(160, mid.clientHeight - (mid.querySelector('.crop-zoom').offsetHeight + 40)); W = Math.min(mid.clientWidth, H * CROP.a); H = W / CROP.a;
     box.style.width = W.toFixed(1) + 'px'; box.style.height = H.toFixed(1) + 'px';
     k = W / elPhone.clientWidth;
-    band.style.height = (152 / 1.06 * k).toFixed(1) + 'px'; band.style.top = ((H - 152 / 1.06 * k) / 2).toFixed(1) + 'px';
-    dp.style.width = dp.style.height = (189.23 / 1.06 * k).toFixed(1) + 'px';
+    band.style.height = (152 * k).toFixed(1) + 'px'; band.style.top = ((H - 152 * k) / 2).toFixed(1) + 'px';
+    dp.style.width = dp.style.height = (189.23 * k).toFixed(1) + 'px';
   }
   function clamp() {
     var h;
@@ -15077,7 +15085,13 @@ AFTER['dp-edit'] = function (sc) {
     for (i = 0; i < st.length; i++) { s = +st[i].getAttribute('data-s'); st[i].classList.toggle('on', s === n); st[i].classList.toggle('l', s < n); }
   }
   D.back = function () { if (pg.classList.contains('pp')) { shut(); return true; } if (D.was || D.n !== D.first) { if (D.n === 1) cutNow(); lock(180); step(D.was || (D.n < D.first ? D.first : D.n - 1)); return true; } return false; };   // after a tap on a part: back where the student was
-  function cutNow() { var d, o = CROP.o; if (o && o[0] === CROP.cx && o[1] === CROP.cy && o[2] === CROP.z) return true; d = photoCut(CROP.im, CROP.cx, CROP.cy, Math.min(CROP.w, CROP.h) / CROP.z); if (d) D.cut = d; else toast('Could not use this picture.'); return !!d; }
+  function cutNow() {
+    var d, o = CROP.o;
+    clearTimeout(D.t); if (o && o[0] === CROP.cx && o[1] === CROP.cy && o[2] === CROP.z) { D.out = D.cut; return true; }
+    D.out = ''; d = photoCut(CROP, 256); if (d) D.cut = d; else toast('Could not use this picture.');
+    if (d) D.t = setTimeout(function () { if (DE === D) D.out = photoCut(CROP, PHOTO_PX); }, 900);   // 3.325.0 cut: for the small DPs of the steps; out: the backup's, sharper, made while the next step lies still
+    return !!d;
+  }
   /* 3.304.0 (the owner, 24 Dec 2026) every step alike: a finger moved left or right goes to the next or the last one. The DP stands still; the
      settings follow the finger, the neighbour's beside them. What has a sideways move of its own keeps it: a slider, the font wheel, the photo on
      Move and zoom, the name on Text. At the ends (and with no name written) it only gives a little: a swipe never saves and never leaves */
@@ -15148,8 +15162,9 @@ AFTER['dp-edit'] = function (sc) {
   D.photo = function (C) {
     var e = q('.de-dp>.prof-photo');
     if (CROP || !e) return;
-    CROP = C; e.style.position = 'relative'; e.insertAdjacentHTML('beforebegin', deImg()); q('.de-st[data-s="1"]').innerHTML = deZoom();
+    CROP = C; if (!e.style.position) e.style.position = 'relative'; e.insertAdjacentHTML('beforebegin', deImg()); q('.de-st[data-s="1"]').innerHTML = deZoom();
     q('.de-dp').insertAdjacentHTML('beforebegin', deWin()); box.insertAdjacentHTML('beforeend', deGrid(' de-gr')); live(); CROP.redraw(); CROP.o = [CROP.cx, CROP.cy, CROP.z];
+    photoReady(q('.de-dp>.crop-img'), function () { if (e.parentNode) e.parentNode.removeChild(e); });   // 3.325.0 the photo itself, sharper than the cut it was
   };
   if (CROP) live();
   size(); dpPut(Q, K); D.seen = 0; step(D.n); D.seen = 1;
@@ -15157,8 +15172,12 @@ AFTER['dp-edit'] = function (sc) {
 };
 /* the end: only now the picture, the name and its look are kept. All three private: this phone and the owner's own backup, as before */
 function dpUse() {
-  var D = DE, K = D.K, own = dpName({ name: user.name }), pic = D.pic;
-  if (pic) { PSRC.put(user.id, { src: CROP.src, w: CROP.w, h: CROP.h, ix: CROP.ix, iy: CROP.iy, z: CROP.z, out: D.cut }); user.photo = D.cut; }   // 3.295.5 for Edit picture: this phone only
+  var D = DE, K = D.K, own = dpName({ name: user.name }), pic = D.pic, C = CROP;
+  if (pic) {                                                       // 3.295.5 for Edit picture: this phone only; 3.325.0 with the photo itself, and what is shown is as sharp as it (HD)
+    user.photo = D.out || photoCut(C, PHOTO_PX) || D.cut; fineTold(0);
+    PSRC.put(user.id, { src: C.K.f || C.src, w: C.w, h: C.h, ix: C.ix, iy: C.iy, z: C.z, out: user.photo, big: C.K.b || null });
+    HD = { id: user.id, of: user.photo, im: C.im, A: photoArea(C, 1), px: '', K: C.K };
+  }
   user.dpn = K.name === own ? '' : K.name; K.off = !K.name && own ? 1 : 0; user.dps = dpClean(K);
   touchPrefs(); save(); dpLeave(); toast(pic ? 'Picture saved.' : 'DP name saved.');
 }
@@ -16421,10 +16440,10 @@ function photoPick(then) {
   inp.type = 'file'; inp.accept = 'image/*';
   inp.onchange = function () { var f = inp.files && inp.files[0]; if (f) photoRead(f, then); };
   try { inp.click(); } catch (e) { toast('Photos did not open.'); }
-};
+}
 ACTIONS['photo-remove'] = function () { PSRC.drop(user.id); user.photo = ''; touchPrefs(); save(); closeModal(); repaint(); toast('Picture removed.'); };
-function photoRead(f, then) {
-  var rd;
+function photoRead(f, then) {                                      // then(im, K): K holds the photo itself, for the true cut (photoFine): b its file, im as it was opened, f the copy that is moved
+  var rd, K = { b: null, im: null, f: null };
   if (!/^image\//.test(f.type || '')) { toast('Choose a picture.'); return; }
   if (f.size > 25e6) { toast('That picture is too big.'); return; }
   rd = new FileReader();
@@ -16432,47 +16451,250 @@ function photoRead(f, then) {
   rd.onload = function () {
     var im = new Image();
     im.onerror = function () { toast('Could not read this picture.'); };
-    im.onload = function () { then(im); };
+    im.onload = function () { K.im = im; then(im, K); };
     im.src = rd.result;
   };
-  rd.readAsDataURL(f);
+  rd.readAsDataURL(f); photoBare(f, function (b) { K.b = b; });
 }
-/* 3.295.0 (the owner) the picture is not kept at once: it opens where the student moves and zooms it. It is first made at most
+/* 3.325.0 (the owner, 31 Dec 2026: "both exactly as perfect as the original photo, whatever happens") A PHOTO LOSES NOTHING HERE. It was made small two or three times over
+   (1600 px to be moved, then 1440 px high for the cover and 256 px for the profile picture) and drawn larger again: a third of its fine detail was left on the cover, a sixth on
+   the picture. Now what is seen is cut once, out of the photo itself, at exactly the points of this phone's screen (coverPx, dpPx): one point of the cut on one point of the
+   screen. Nothing waits for it: at the tap the copy that was moved is shown just as it was moved (photoLay), and when all is still the true cut comes over it (fineRun). The
+   photo itself stays on this phone, to the last point (jpgBare): moved again, or on a screen of another size, it is cut out of it anew */
+var PHOTO_WIDE = null;
+function photoCv(w, h) {                                           // a sheet to draw on: white (a picture with see-through parts gets a white ground), in the wide colours of a screen that shows them
+  var c = document.createElement('canvas'), o = { willReadFrequently: true }, x;   // (drawn by the phone's own processor: its points are read back, and it comes out alike on every phone)
+  if (PHOTO_WIDE === null) PHOTO_WIDE = !!(window.matchMedia && window.matchMedia('(color-gamut: p3)').matches);
+  if (PHOTO_WIDE) o.colorSpace = 'display-p3';
+  c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); x = c.getContext('2d', o);
+  x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, c.width, c.height);
+  x.imageSmoothingEnabled = true; if ('imageSmoothingQuality' in x) x.imageSmoothingQuality = 'high';
+  return { c: c, x: x };
+}
+/* that part of the picture, W x H points; one made much smaller goes down by halves, so that no fine line is jumped over. With cb it is drawn in bands, each in a
+   task of its own, so that a tap in between never waits for the whole of it; cb(null): it could not be drawn */
+function photoDraw(im, sx, sy, sw, sh, W, H, cb) {
+  var k = 1, y = 0, s, p;
+  function band() {
+    p.x.save(); p.x.beginPath(); p.x.rect(0, y, p.c.width, s); p.x.clip(); p.x.drawImage(im, sx, sy, sw, sh, 0, 0, p.c.width, p.c.height); p.x.restore(); y += s;
+  }
+  function halves() { var n; while (k > 1) { k /= 2; n = photoCv(W * k, H * k); n.x.drawImage(p.c, 0, 0, n.c.width, n.c.height); p = n; } return p.c; }
+  function next() {
+    var c = null;
+    try { band(); p.x.getImageData(0, 0, 1, 1); if (y < p.c.height) { setTimeout(next, 0); return; } c = halves(); } catch (e) { /* null */ }   // (a point read: this band is drawn now, not all of them at the end)
+    cb(c);
+  }
+  while (k < (cb ? 4 : 2) && W * k * 2 <= sw && H * k * 2 <= sh && W * H * k * k * 4 <= 3e6) k *= 2;
+  p = photoCv(W * k, H * k); s = cb ? Math.ceil(p.c.height / 6) : p.c.height;
+  if (cb) { next(); return null; }
+  band(); return halves();
+}
+function photoArea(o, a) {                                         // what is seen of it (o: a kept record, or CROP), in parts of its width and height; a: the window's width to its height
+  var w = Math.min(o.w, o.h * a) / o.z, h = w / a;
+  return { x: Math.max(0, Math.min(o.w - w, o.ix - w / 2)) / o.w, y: Math.max(0, Math.min(o.h - h, o.iy - h / 2)) / o.h, w: w / o.w, h: h / o.h };
+}
+function photoPart(im, A, W, H, cb) { var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height; return photoDraw(im, A.x * w, A.y * h, A.w * w, A.h * h, W, H, cb); }
+function photoLay(im, A) {                                         // a whole picture laid so that its box shows this part of it; no A: a cut, which fills its box
+  var s = im.style;
+  s.position = 'absolute'; s.left = A ? -100 * A.x / A.w + '%' : '0'; s.top = A ? -100 * A.y / A.h + '%' : '0'; s.width = A ? 100 / A.w + '%' : '100%'; s.height = A ? 100 / A.h + '%' : '100%';
+}
+function photoPx(v) { return v * zK * (window.devicePixelRatio || 1); }
+function coverPx() { var r = zR(elPhone); return [Math.round(photoPx(r.width)), Math.round(photoPx(r.height))]; }
+function dpPx() { return Math.ceil(photoPx(180) - 0.01) + 1; }     // the hexagon's box on You (--dp), and one more: it need not begin on a whole point (PF.sit)
+function photoReady(im, f) { if (im.decode) im.decode().then(f, f); else f(); }   // read out beforehand, so that it is there in the first picture that shows it
+function photoUrl(b, cb) {                                         // a kept picture (its file; before 3.325.0 its text) as text for an <img>, or ''; a large file is read piece by piece, so that nothing waits for it
+  var rd, t = '', at = 0, S = 393216;                              // (a piece's bytes: a multiple of 3, so that their texts can stand one after the other)
+  function next() { rd.readAsDataURL(b.slice(at, at + S)); at += S; }
+  if (typeof b === 'string') { cb(PHOTO_RE.test(b) ? b : ''); return; }
+  if (!b || !b.size || b.type !== 'image/jpeg') { cb(''); return; }
+  rd = new FileReader(); rd.onerror = function () { cb(''); };
+  rd.onload = function () { t += rd.result.slice(rd.result.indexOf(',') + 1); if (at < b.size) next(); else cb('data:image/jpeg;base64,' + t); };
+  try { next(); } catch (e) { cb(''); }
+}
+function photoImg(b, cb) {                                         // ... opened, ready to be shown; or null
+  photoUrl(b, function (d) {
+    var im = new Image();
+    if (!d) { cb(null); return; }
+    im.alt = ''; im.draggable = false; im.decoding = 'sync';
+    im.onload = function () { photoReady(im, function () { cb(im.naturalWidth ? im : null); }); }; im.onerror = function () { cb(null); }; im.src = d;
+  });
+}
+function photoBit(b, cb) {                                         // ... opened only to be drawn from: it is read out beside the app's own thread
+  if (b && typeof b !== 'string' && window.createImageBitmap) window.createImageBitmap(b).then(cb, function () { photoImg(b, cb); }); else photoImg(b, cb);
+}
+function photoJpg(c, q, cb) {                                      // (1: its colours point by point too; below that a JPEG keeps one colour for four points)
+  if (!c.toBlob) { cb(c.toDataURL('image/jpeg', q)); return; }
+  c.toBlob(function (b) { cb(b && b.type === 'image/jpeg' && b.size > 99 ? b : null); }, 'image/jpeg', q);
+}
+function photoOver(o, n) {                                         // the sharper picture n comes over o, which is the same one
+  function end() { if (o.parentNode) o.parentNode.removeChild(o); }
+  o.parentNode.insertBefore(n, o.nextSibling);
+  if (n.animate && !calmMotion()) n.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T_STATE }).onfinish = end; else end();
+}
+/* the photo's own file, as it is to the last point, but without whatever else it tells: where and when it was taken, with which phone, a second picture or a film inside it.
+   Only which way up it is stays, and its colours' profile. null: not a JPEG, or not as one should be; then a JPEG of it is made here (photoFine) */
+function photoBare(f, cb) {
+  var rd = new FileReader();
+  rd.onload = function () { var b = null; try { b = jpgBare(new Uint8Array(rd.result)); } catch (e) { /* made here */ } cb(b); };
+  try { rd.readAsArrayBuffer(f); } catch (e) { /* made here */ }
+}
+function jpgBare(u) {
+  var n = u.length, out = [u.subarray(0, 2)], up = 0, i = 2, m, j, s;
+  function is(p, w) { var q; for (q = 0; q < w.length; q++) if (u[p + q] !== w.charCodeAt(q)) return false; return true; }
+  function turn(t) {                                               // out of its Exif: 1 to 8, which way up
+    var le = u[t] === 73, e, k, c;
+    function g(p, l) { var v = 0, q; for (q = 0; q < l; q++) v = v * 256 + u[p + (le ? l - 1 - q : q)]; return v; }
+    e = t + g(t + 4, 4); c = g(e, 2);
+    for (k = 0; k < c && k < 200; k++) if (g(e + 2 + 12 * k, 2) === 274) return g(e + 10 + 12 * k, 2);
+    return 0;
+  }
+  if (u[0] !== 255 || u[1] !== 216) return null;
+  while (i < n - 3) {
+    if (u[i] !== 255) return null;
+    m = u[i + 1];
+    if (m === 255) { i++; continue; }
+    if (m === 217) break;                                          // its end
+    j = i + 2 + u[i + 2] * 256 + u[i + 3]; if (j < i + 4 || j > n) return null;
+    if (m === 225 && !up && is(i + 4, 'Exif')) up = turn(i + 10);
+    if (m === 218) for (;;) {                                      // the picture's own points: on to the next mark
+      j = u.indexOf(255, j); if (j < 0 || j > n - 2) { j = n; break; }
+      s = u[j + 1]; if (s === 0 || (s > 207 && s < 216)) j += 2; else if (s === 255) j++; else break;
+    }
+    if (m <= 224 || m === 238 || (m === 226 && is(i + 4, 'ICC_PROFILE'))) out.push(u.subarray(i, j));
+    i = j;
+  }
+  if (out.length < 5) return null;
+  if (up > 1 && up < 9) out.splice(1, 0, new Uint8Array([255, 225, 0, 34, 69, 120, 105, 102, 0, 0, 73, 73, 42, 0, 8, 0, 0, 0, 1, 0, 18, 1, 3, 0, 1, 0, 0, 0, up, 0, 0, 0, 0, 0, 0, 0]));
+  out.push(new Uint8Array([255, 217]));
+  return new Blob(out, { type: 'image/jpeg' });
+}
+/* W x H points out of the photo itself: K.b its file, or K.im as it was opened; out of the copy that was moved only if neither opens as the same picture */
+function photoTrue(copy, K, A, W, H, cb) {
+  function look(im, A) { return photoPart(im, A, 24, 24).getContext('2d').getImageData(0, 0, 24, 24).data; }
+  function shut(im) { if (im.close) im.close(); }
+  photoBit(copy, function (pv) {
+    var l, a;
+    function cut(im, no) {
+      var w = im ? im.naturalWidth || im.width : 0, h = im ? im.naturalHeight || im.height : 0;
+      if (!w || !h || Math.abs(w / h / a - 1) > 0.01) { no(); return; }
+      photoPart(im, A, W, H, function (c) {
+        var v = c ? look(c, { x: 0, y: 0, w: 1, h: 1 }) : l, i, s = 0;
+        shut(im); for (i = 0; i < v.length; i++) s += Math.abs(v[i] - l[i]);
+        if (c && s / l.length < 6) cb(c); else no();
+      });
+    }
+    function opened() { cut(K.im, function () { photoBit(copy, function (pv) { if (pv) photoPart(pv, A, W, H, function (c) { shut(pv); cb(c); }); else cb(null); }); }); }
+    if (!pv) { cb(null); return; }
+    l = look(pv, A); a = (pv.naturalWidth || pv.width) / (pv.naturalHeight || pv.height); shut(pv);
+    if (K.b) photoBit(K.b, function (im) { cut(im, function () { K.b = null; opened(); }); }); else opened();
+  });
+}
+/* the true cut for a kept record (a cover, or a profile picture under the profile's id): made, kept, and handed on; null if it could not be */
+function photoFine(key, W, H, K, cb) {
+  var cov = /^cover:/.test(key), n = PSRC.n[key];
+  function gone() { return PSRC.n[key] !== n; }                    // meanwhile another photo was chosen, or this one was taken away
+  PSRC.get(key, function (o) {
+    if (!o || !(o.w > 0 && o.h > 0 && o.z >= 1)) { cb(null); return; }
+    K.b = K.b || o.big || null;
+    photoTrue(cov ? o.from : o.src, K, photoArea(o, W / H), W, H, function (d) {
+      if (!d || gone()) { cb(null); return; }
+      photoJpg(d, 1, function (b) {
+        var w, h, s;
+        function keep(p) {
+          if (gone()) { cb(null); return; }
+          o[cov ? 'src' : 'hd'] = b; o.px = W + ' ' + H; if (p) o.big = p;
+          PSRC.put(key, o, function () { cb(gone() ? null : b); }); n = PSRC.n[key];
+        }
+        if (!b) { cb(null); return; }
+        if (K.b || !K.im) { keep(K.b); return; }
+        w = K.im.naturalWidth; h = K.im.naturalHeight; s = Math.min(1, Math.sqrt(16e6 / (w * h)));   // not a JPEG file: the photo is kept as one
+        photoDraw(K.im, 0, 0, w, h, w * s, h * s, function (c) { if (c) photoJpg(c, 0.95, keep); else keep(null); });
+      });
+    });
+  });
+}
+/* while nothing goes on, on the two pages that show them: the cover and the profile picture get their true cut, once for this phone's screen. Its beginning is noted (iopet.fine):
+   a phone that broke down over it twice (too large a photo for it) is not asked again until another photo is chosen; it keeps showing the copy */
+var fineT = 0, fineN = -1, FINE_KEY = 'iopet.fine';
+function fineSoon(ms) { clearTimeout(fineT); fineT = setTimeout(fineRun, ms || 900); }
+function fineTold(n) { try { if (n === undefined) return +window.localStorage.getItem(FINE_KEY) || 0; if (n) window.localStorage.setItem(FINE_KEY, n); else window.localStorage.removeItem(FINE_KEY); } catch (e) { /* */ } return 0; }
+function fineAway() { if (fineN >= 0) fineTold(document.hidden ? fineN : fineN + 1); else if (!document.hidden) fineSoon(); }   // (left in the middle of it: that is no breakdown)
+function fineRest() { return !outEl && !markNow && !markWait && !markSet && Date.now() - rdyUse > 400 && !(PF && top().s === 'profile' && !PF.still()); }
+function fineThen(f) { if (fineRest()) f(); else setTimeout(function () { fineThen(f); }, 120); }   // never under a sheet or a page on its way
+function fineRun() {
+  var s = user && stack.length ? top().s : '', p, S;
+  function go(O, key, W, H, show) {
+    O.no = W + ' ' + H; fineN = fineTold(); fineTold(fineN + 1);
+    photoFine(key, W, H, O.K, function (b) {
+      photoImg(b, function (im) {
+        O.K = {}; fineN = -1; fineTold(0); fineSoon();
+        if (im) fineThen(function () { if (O === COVER || O === HD) { O.px = W + ' ' + H; show(im); } });
+      });
+    });
+  }
+  if (fineN >= 0 || (s !== 'profile' && s !== 'profile-edit') || document.hidden || modalOpen || busyOn || celeEl) return;   // (asked for again as a page is drawn or a sheet goes: rdySoon)
+  if (!fineRest()) { fineSoon(300); return; }
+  p = coverPx(); S = dpPx();
+  if (fineTold() > 1) return;
+  if (COVER.im && COVER.px !== p.join(' ') && COVER.no !== p.join(' ')) go(COVER, 'cover:' + COVER.id, p[0], p[1], function (im) { coverPut(COVER, im, null); });
+  else if (HD.im && HD.px !== S + ' ' + S && HD.no !== S + ' ' + S) go(HD, HD.id, S, S, function (im) { hdShow(im, null); });
+}
+/* the profile picture as sharp as this screen: kept beside the photo, on this phone only. In the backup, and on another phone, there is the small one (user.photo, at most
+   PHOTO_MAX letters); of says which small one it belongs to. A: it is the whole copy, laid so that this part of it is seen; null: the true cut */
+var HD = { id: '', of: '', im: null, A: null, px: '', K: {} };
+function hdOne(cls) {                                              // it, or, while it still stands on a page that goes, another just like it
+  var n = HD.im;
+  if (n.parentNode && document.documentElement.contains(n)) n = n.cloneNode(false);
+  n.className = cls; n.removeAttribute('style'); photoLay(n, HD.A); n.fine = !HD.A;
+  return n;
+}
+function hdPut(el) { var e = HD.im && el.querySelector('.prof-photo'); if (e && e.getAttribute('src') === HD.of) e.parentNode.replaceChild(hdOne(e.className), e); }   // in this hexagon it takes the small one's place
+function hdShow(im, A) {
+  var l = elPhone.querySelectorAll('.pf-fs>.pf-face>.prof-photo,.pe-pic .prof-photo'), i;
+  HD.im = im; HD.A = A;
+  for (i = 0; i < l.length; i++) photoOver(l[i], hdOne(l[i].className));
+  if (l.length && PF && top().s === 'profile') { PF.sit(); PF.fresh(); }
+}
+function hdLoad() {
+  var u = user, ph = u ? u.photo : '', O;
+  if (HD.id === (ph ? u.id : '') && HD.of === ph) return;
+  O = HD = { id: ph ? u.id : '', of: ph, im: null, A: null, px: '', K: {} };
+  if (ph) PSRC.get(u.id, function (o) {
+    function end(im, A) { if (im) fineThen(function () { if (HD !== O || O.im) return; O.px = A ? '' : o.px || ''; hdShow(im, A); fineSoon(); }); }
+    if (o && o.out === ph) photoImg(o.hd, function (im) { if (im) end(im, null); else photoImg(o.src, function (im) { end(im, photoArea(o, 1)); }); });
+  });
+}
+/* 3.295.0 (the owner) the picture is not kept at once: it opens where the student moves and zooms it. What is moved is a copy, at most
    CROP_PX on its long side (a phone's 12-megapixel photo would be slow to move), with a phone's own turn of the photo kept. */
-var CROP_PX = 1600;
-function photoCrop(im, cover) {
-  var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, f = Math.min(1, CROP_PX / Math.max(w, h)), c, x, d;
-  if (!w || !h) { toast('Could not read this picture.'); return; }
-  try {
-    c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * f)); c.height = Math.max(1, Math.round(h * f)); x = c.getContext('2d');
-    x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, c.width, c.height);                    // (a picture with see-through parts gets a white ground)
-    x.imageSmoothingEnabled = true; if ('imageSmoothingQuality' in x) x.imageSmoothingQuality = 'high';
-    x.drawImage(im, 0, 0, c.width, c.height);
-    d = c.toDataURL('image/jpeg', 0.9);
-  } catch (e) { toast('Could not read this picture.'); return; }
-  photoOpen(d, null, cover);
+var CROP_PX = 2560;
+function photoCrop(im, K, cover) {
+  var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, f = Math.min(1, CROP_PX / Math.max(w, h));
+  function no() { toast('Could not read this picture.'); }
+  if (!w || !h) { no(); return; }
+  try { photoJpg(photoDraw(im, 0, 0, w, h, w * f, h * f), 0.9, function (b) { K.f = b; photoUrl(b, function (d) { if (d) photoOpen(d, null, cover, K); else no(); }); }); } catch (e) { no(); }
 }
 /* the picture d opened on the crop page: at the middle and the whole short side, or where it was cut before (at, 3.295.5) */
-function photoOpen(d, at, cover) {
-  photoLoad(d, at, cover, function (C) {
+function photoOpen(d, at, cover, K) {
+  photoLoad(d, at, cover, K, function (C) {
     CROP = C;
     if (!cover) { if (DE && top() && top().s === 'dp-edit') { DE.n = DE.first = 1; DE.pic = true; repaint(); } else dpOpen(1); return; }   // 3.303.0 the profile picture: the DP editor
     if (top() && top().s === 'photo-crop') repaint(); else go('photo-crop');
   });
 }
-function photoLoad(d, at, cover, then) {
+function photoLoad(d, at, cover, K, then) {
   var im = new Image();
   im.onerror = function () { toast('Could not read this picture.'); };
   im.onload = function () {
-    var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, C;
+    var w = im.naturalWidth || im.width, h = im.naturalHeight || im.height, p = coverPx(), C;
     if (!w || !h) { toast('Could not read this picture.'); return; }
-    C = { src: d, im: im, w: w, h: h, cx: w / 2, cy: h / 2, ix: w / 2, iy: h / 2, z: 1, cover: !!cover, a: cover ? elPhone.clientWidth / elPhone.clientHeight : 1 };   // the middle, the whole short side: as before
+    C = { src: d, im: im, w: w, h: h, cx: w / 2, cy: h / 2, ix: w / 2, iy: h / 2, z: 1, cover: !!cover, a: cover ? p[0] / p[1] : 1, K: K };   // the middle, the whole short side: as before
     if (at && at.w === w && at.h === h && at.z >= 1 && at.z <= CROP_ZMAX && isFinite(at.ix) && isFinite(at.iy)) {
       C.z = at.z; C.ix = C.cx = at.ix; C.iy = C.cy = at.iy;
     }
+    if (!cover && typeof K.f !== 'string') photoBit(K.f, function (b) { C.bm = b; });                  // read out beside the app's thread, for the small cut in the tap on Continue
     then(C);
   };
-  im.src = d;
+  im.alt = ''; im.draggable = false; im.decoding = 'sync'; im.src = d;
 }
 /* 3.295.5 (the owner) the profile picture opened again where it was cut, to move and zoom it anew without choosing it again. The
    picture it was cut from is kept on this phone only (IndexedDB: a room of its own, so it can never crowd out the progress kept in
@@ -16495,41 +16717,44 @@ var PSRC = (function () {
   }
   function run(mode, fn, cb) {
     open(function (d) {
-      var q;
-      if (!d) { if (cb) cb(null); return; }
-      try { q = fn(d.transaction('src', mode).objectStore('src')); q.onsuccess = function () { if (cb) cb(q.result || null); }; q.onerror = function () { if (cb) cb(null); }; }
-      catch (e) { if (cb) cb(null); }
+      var t, q, over = false;
+      function end(v) { if (!over) { over = true; if (cb) cb(v || null); } }
+      if (!d) { end(null); return; }
+      try {
+        t = d.transaction('src', mode); q = fn(t.objectStore('src'));
+        if (mode === 'readonly') q.onsuccess = function () { end(q.result); }; else t.oncomplete = function () { end(true); };   // 3.325.0 kept only once all of it is written: a full phone says so at the very end
+        q.onerror = t.onabort = function () { end(null); };
+      } catch (e) { end(null); }
     });
   }
-  return {
-    put: function (id, o, cb) { if (id) run('readwrite', function (s) { return s.put(o, String(id)); }, cb); },
+  function put(id, o, cb) { run('readwrite', function (s) { return s.put(o, String(id)); }, cb); }
+  function told(id) { me.n[id] = (me.n[id] || 0) + 1; }
+  var me = {
+    n: {},                                                         // 3.325.0 how often each was written or dropped: what works on one meanwhile sees by it that it is another now (photoFine)
+    put: function (id, o, cb) { if (!id) return; told(id); put(id, o, function (ok) { if (ok || !o.big) { if (cb) cb(ok); } else { o.big = null; put(id, o, cb); } }); },   // (no room for the photo itself: then without it)
     get: function (id, cb) { if (id) run('readonly', function (s) { return s.get(String(id)); }, cb); else cb(null); },
-    drop: function (id) { if (id) run('readwrite', function (s) { return s['delete'](String(id)); }); }
+    drop: function (id) { if (id) { told(id); run('readwrite', function (s) { return s['delete'](String(id)); }); } }
   };
+  return me;
 })();
 /* 3.299.0 (the owner, 22 Dec 2026) the cover photo. Private: it is kept on this phone only, beside the picture above (IndexedDB, 'cover:' and the
-   profile's id), and never sent anywhere; it goes with Remove cover and with the profile. Made small here (COVER_PX) before it is kept.
-   COVER holds it ready, already read, so the You tab opens with it; none: this profile is known to have no cover. */
-var COVER = { id: '', im: null, none: false }, COVER_PX = 1440, COVER_MAX = 1200000;
+   profile's id), and never sent anywhere; it goes with Remove cover and with the profile.
+   COVER holds it ready, already read, so the You tab opens with it; none: this profile is known to have no cover. px: the size of screen it is truly cut for (photoFine) */
+var COVER = { id: '', im: null, none: false, px: '', K: {} };
 function coverShow() { if (PF && top() && top().s === 'profile') PF.cover(); }
-function coverSet(id, src, cb) {
-  var im = new Image();
-  im.className = 'pf-img'; im.alt = ''; im.draggable = false;
-  im.onload = function () { if (COVER.id === id) { COVER.im = im; COVER.none = false; coverShow(); } if (cb) cb(); };
-  im.onerror = function () { if (COVER.id === id) { COVER.none = !COVER.im; coverShow(); } };
-  im.src = src;
-}
+function coverPut(O, im, A) { O.im = im; O.none = !im; if (im) { im.className = 'pf-img'; photoLay(im, A); } if (O === COVER) coverShow(); }
 function coverLoad() {
-  var id = user && user.id;
+  var id = user && user.id, O;
   if (!id || COVER.id === id) return;
-  COVER = { id: id, im: null, none: false };
+  O = COVER = { id: id, im: null, none: false, px: '', K: {} };
   PSRC.get('cover:' + id, function (o) {
-    if (COVER.id !== id || COVER.im) return;
-    if (o && typeof o.src === 'string' && PHOTO_RE.test(o.src)) coverSet(id, o.src);
-    else { COVER.none = true; coverShow(); }
+    function end(im, A) { if (COVER !== O || O.im) return; if (im && !A) O.px = o.px || ''; coverPut(O, im, A); fineSoon(); }
+    photoImg(o && o.src, function (im) {
+      if (im || !o) end(im, null); else photoImg(o.from, function (im) { var p = coverPx(); end(im, im ? photoArea(o, p[0] / p[1]) : null); });
+    });
   });
 }
-function coverDrop(id) { PSRC.drop('cover:' + id); if (COVER.id === id) COVER = { id: '', im: null, none: false }; }
+function coverDrop(id) { PSRC.drop('cover:' + id); if (COVER.id === id) COVER = { id: '', im: null, none: false, px: '', K: {} }; }
 function coverMove(from, to) {                                     // a guest's cover goes with the guest into the account, unless it has one
   var has1 = null;
   PSRC.get('cover:' + to, function (o) { has1 = o; });
@@ -16546,32 +16771,29 @@ ACTIONS['cover-ask'] = function () {
     '<div class="m-text m-note center">Kept on this phone only.</div>' +
     '<button class="link block" data-act="modal-close">Cancel</button>');
 };
-ACTIONS['cover-pick'] = function () { photoPick(function (im) { photoCrop(im, true); }); };
+ACTIONS['cover-pick'] = function () { photoPick(function (im, K) { photoCrop(im, K, true); }); };
 ACTIONS['cover-move'] = function () {                              // 3.302.0 (the owner) the cover moved and zoomed again, from the photo it was cut from
   var id = user.id;
   PSRC.get('cover:' + id, function (o) {
-    if (!user || user.id !== id || !modalOpen) return;
-    if (o && PHOTO_RE.test(o.from || '')) photoOpen(o.from, o, true); else if (o && PHOTO_RE.test(o.src || '')) photoOpen(o.src, null, true);
+    function open(d, at, f) { if (d && user && user.id === id && modalOpen) photoOpen(d, at, true, { b: at && at.big || null, im: null, f: f }); }
+    if (o) photoUrl(o.from, function (d) { if (d) open(d, o, o.from); else photoUrl(o.src, function (d) { open(d, null, o.src); }); });
   });
 };
-ACTIONS['cover-remove'] = function () { var id = user.id; coverDrop(id); COVER = { id: id, im: null, none: true }; closeModal(); repaint(); toast('Cover removed.'); };
-function coverUse() {
-  var C = CROP, id = user && user.id, sw = Math.min(C.w, C.h * C.a) / C.z, sh = sw / C.a, h = Math.min(COVER_PX, Math.round(sh)), w = Math.round(h * C.a), c, x, d, k = 0.85;
+ACTIONS['cover-remove'] = function () { var id = user.id; coverDrop(id); COVER = { id: id, im: null, none: true, px: '', K: {} }; closeModal(); repaint(); toast('Cover removed.'); };
+function coverUse() {                                              // 3.325.0 nothing is cut in the tap: the copy goes to the cover just as it was moved, and the true cut follows (fineRun)
+  var C = CROP, id = user && user.id, o;
   if (!id || C.busy) return;
-  try {
-    c = document.createElement('canvas'); c.width = Math.max(1, w); c.height = Math.max(1, h); x = c.getContext('2d');
-    x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, c.width, c.height);
-    x.imageSmoothingEnabled = true; if ('imageSmoothingQuality' in x) x.imageSmoothingQuality = 'high';
-    x.drawImage(C.im, C.cx - sw / 2, C.cy - sh / 2, sw, sh, 0, 0, c.width, c.height);
-    do { d = c.toDataURL('image/jpeg', k); k -= 0.15; } while (d.length > COVER_MAX && k > 0.3);
-  } catch (e) { d = ''; }
-  if (!d || d.length > COVER_MAX || !PHOTO_RE.test(d)) { toast('Could not use this picture.'); return; }
-  C.busy = true;
-  PSRC.put('cover:' + id, { src: d, from: C.src, w: C.w, h: C.h, ix: C.ix, iy: C.iy, z: C.z }, function (ok) {
-    C.busy = false;
+  C.busy = true; o = { src: '', from: C.K.f || C.src, w: C.w, h: C.h, ix: C.ix, iy: C.iy, z: C.z };
+  PSRC.put('cover:' + id, o, function (ok) {
     if (!user || user.id !== id) return;
-    if (!ok) { toast('Picture not saved.'); return; }
-    coverSet(id, d, function () { if (!user || user.id !== id || CROP !== C) return; CROP = null; if (top() && top().s === 'photo-crop') appBack(); toast('Cover saved.'); });
+    if (!ok) { C.busy = false; toast('Picture not saved.'); return; }
+    fineTold(0); if (C.K.b) { o.big = C.K.b; PSRC.put('cover:' + id, o); }     // the photo itself beside it; nothing waits for that
+    photoReady(C.im, function () {
+      C.busy = false; if (!user || user.id !== id) return;
+      COVER = { id: id, im: null, none: false, px: '', K: C.K }; coverPut(COVER, C.im, photoArea(o, C.a)); fineSoon();
+      if (CROP !== C) return;
+      CROP = null; if (top() && top().s === 'photo-crop') appBack(); toast('Cover saved.');
+    });
   });
 }
 var photoEditing = false;
@@ -16582,25 +16804,20 @@ ACTIONS['photo-edit'] = function () {
   photoSrc(u, function (d, at) {
     photoEditing = false;
     if (user !== u || u.photo !== ph || !top() || top().s !== 'profile-edit') return;   // meanwhile changed or left
-    photoOpen(d, at);
+    photoOpen(d, at, false, photoKept(d, at));
   });
 };
 function photoSrc(u, then) {                       // the picture it was cut from, and where; or the picture itself
   var ph = u.photo;
-  PSRC.get(u.id, function (o) { if (o && o.out === ph && typeof o.src === 'string' && /^data:image\/jpeg;base64,/.test(o.src)) then(o.src, o); else then(ph, null); });
+  PSRC.get(u.id, function (o) { photoUrl(o && o.out === ph ? o.src : '', function (d) { if (d) then(d, o); else then(ph, null); }); });
 }
-/* the square of the picture with its middle at (cx, cy) and the given side, PHOTO_PX wide, as a JPEG small enough to keep */
-function photoCut(im, cx, cy, sd) {
-  var c, x, q = 0.85, d;
-  if (!(sd > 0)) return '';
-  try {
-    c = document.createElement('canvas'); c.width = c.height = PHOTO_PX; x = c.getContext('2d');
-    x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, PHOTO_PX, PHOTO_PX);
-    x.imageSmoothingEnabled = true; if ('imageSmoothingQuality' in x) x.imageSmoothingQuality = 'high';
-    x.drawImage(im, cx - sd / 2, cy - sd / 2, sd, sd, 0, 0, PHOTO_PX, PHOTO_PX);
-    do { d = c.toDataURL('image/jpeg', q); q -= 0.15; } while (d.length > PHOTO_MAX && q > 0.3);
-  } catch (e) { return ''; }
-  return d.length <= PHOTO_MAX && PHOTO_RE.test(d) ? d : '';
+function photoKept(d, at) { return { b: at && at.big || null, im: null, f: at ? at.src : d }; }   // as photoRead's K, from what is kept
+/* the square that was chosen of the picture, at most px wide, as a JPEG small enough for the backup: as good as its room allows */
+function photoCut(C, px) {
+  var c, Q = [0.9, 0.85, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3], lo = px > 256 ? 0 : 1, hi = 7, m, d, out = '';
+  px = Math.max(256, Math.min(px, Math.round(Math.min(C.w, C.h) / C.z)));
+  try { c = photoPart(C.bm || C.im, photoArea(C, 1), px, px); while (lo <= hi) { m = px > 256 ? (lo + hi) >> 1 : lo; d = c.toDataURL('image/jpeg', Q[m]); if (d.length <= PHOTO_MAX) { out = d; hi = m - 1; } else lo = m + 1; } } catch (e) { /* said where it is asked for */ }
+  return PHOTO_RE.test(out) ? out : '';
 }
 ACTIONS['bio-edit'] = function () {
   showModal('<div class="m-title">Bio</div><textarea id="m-bio" class="ta" maxlength="' + BIO_MAX + '" aria-label="Bio" placeholder="A few words about you">' + esc(user.bio) + '</textarea>' +
@@ -16679,7 +16896,7 @@ ACTIONS['name-save'] = function () {
 ACTIONS['dpn-edit'] = function () {                 // 3.303.0 the DP editor from its second step
   var u = user, D;
   CROP = null; dpOpen(2); D = DE;
-  if (u.photo) photoSrc(u, function (d, at) { if (DE === D) photoLoad(d, at, false, function (C) { if (DE === D && user === u && D.photo) D.photo(C); }); });
+  if (u.photo) photoSrc(u, function (d, at) { if (DE === D) photoLoad(d, at, false, photoKept(d, at), function (C) { if (DE === D && user === u && D.photo) D.photo(C); }); });
 };
 ACTIONS['pass-edit'] = function () {
   if (user.guest || !db.auth) return;
@@ -17947,6 +18164,7 @@ function boot() {
   document.addEventListener('pointerup', gUp);
   document.addEventListener('pointercancel', gUp);
   document.addEventListener('visibilitychange', function () {
+    fineAway();
     if (document.hidden) updSoon(false); else updCheck();          // 3.33.4 a new version: looked for on coming back, taken in while away
     if (document.hidden) {
       if (S && !S.done && S.tick0) { S.elapsed += Date.now() - S.tick0; S.tick0 = 0; }
