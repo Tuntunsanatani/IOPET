@@ -176,7 +176,7 @@
        motion    --t-press a finger down · --t-state one thing changes colour (focus, right, wrong, ready) · --t-fade a
                  thing appears or goes in place; --ease-swift what answers a touch, --ease-std a fade or a two-way move */
   --outline-on:#A0A0A0;--ctl-on:#303030;
-  --bw:var(--bw-edge);--bw-in:var(--bw-edge);--bw-ctl:var(--bw-edge);--ring:0px;--bw-opt:var(--bw-edge);   /* 3.321.0 (the owner, 30 Dec 2026, Brilliant's measure) one border in the whole app: 2 px in --edge, options, fields, buttons and panels alike; a state changes its colour, never its width */
+  --bw:var(--bw-edge);--bw-in:var(--bw-edge);--bw-ctl:var(--bw-edge);--ring:0px;--bw-opt:var(--bw-edge);   /* 3.322.0 (the owner, 30 Dec 2026, Brilliant's measure) one border in the whole app: 2 px in --edge, options, fields, buttons and panels alike; a state changes its colour, never its width */
   --h-ctl:56px;--h-btn:48px;--h-row:48px;--tap:44px;--ic:24px;--ic-sm:20px;--ic-xs:16px;
   --sp-icon:8px;--sp-rel:8px;--sp-in:16px;--sp-grp:16px;--sp-sec:24px;
   --t-press:120ms;--t-state:180ms;--t-fade:200ms;--t-q-out:200ms;--t-q-in:220ms;--t-q-in-o:130ms;--ease-q-out:cubic-bezier(.4,0,1,1);--q-out-x:-8%;--q-in-x:50%;--ease-std:cubic-bezier(.4,0,.2,1);--t-show:640ms;--t-rp:1600ms;--t-rp-tap:500ms;--t-tick:140ms;--t-away:360ms;--t-xfade:500ms;--t-snap:1ms;--ease-show:cubic-bezier(.45,0,.2,1);
@@ -811,7 +811,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 
 /* ── FULL PAPER (3.9.6): taken like the exam — the count opens the grid, the clock runs down, Previous / Next, then the marks ── */
 .qz.paper .q-header{grid-template-columns:44px minmax(0,1fr) auto}
-.qz.paper .p-timer{position:relative;top:-12px}
+.qz.paper .p-timer{position:relative;top:-6px}   /* 3.321.0 on the X's line again (row 9): the X had moved to -6 px in 3.71.0, the clock had stayed */
 .p-timer{display:inline-flex;align-items:center;height:36px;font-family:var(--font-display);font-size:var(--fs-xl);font-weight:700;line-height:1;color:var(--ink);opacity:.65;letter-spacing:var(--ls-xl);font-variant-numeric:tabular-nums}
 .tm-d{position:relative;display:inline-block;width:.62em;height:1.3em;overflow:hidden;text-align:center}
 .tm-d i{position:absolute;top:0;right:0;left:0;font-style:normal;line-height:1.3em}
@@ -859,8 +859,8 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pr-pass .li{flex:none;margin-right:8px;stroke-width:3}
 .paper-res .stat-val{font-size:var(--fs-xl)}
 .pr-part+.pr-part{margin-top:12px}
-.paper-res .btn-sec{display:flex;align-items:center;justify-content:center}
-.paper-res .btn-sec .li,.sh-btn .li{margin-right:8px}
+.paper-res{display:flex;flex-direction:column}.paper-res .end-two>.link{align-self:center}.paper-res .btn-line{display:flex;align-items:center;justify-content:center}
+.paper-res .btn-line .li,.sh-btn .li{margin-right:8px}
 .share-card{display:flex;align-items:center}
 .sh-btn{flex:none;width:auto;min-height:var(--tap);padding:8px 16px;margin:0 0 0 12px}
 
@@ -1103,7 +1103,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .lo-sp+.pe-head,.pe-head+.lo-sp{margin-top:0}   /* 3.302.0 an empty spacer adds no gap of its own: 16 under the header on a short phone too, and one more row fits with no scroll */
 .pe-note{margin-top:24px;color:var(--fld-note)}   /* 3.295.5 (the owner) a step away from the box, and only a tenth louder than its line */
 .pe-pw{position:relative;z-index:1;height:92px}.pe-ed{position:absolute;right:1.077px;bottom:-6px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:3px solid var(--bg);border-radius:50%;background:var(--neutral);color:var(--on-neutral);cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-ed:after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}   /* 3.295.5 (the owner) the picture opened again where it was cut: Continue's colours, 48 px to touch */
-.page.low{display:flex;flex-direction:column}.lo-sp{flex:1 1 0;min-height:0}.lo-in>.menu-group+.menu-group,.lo-in>.card+*,.lo-in>.alert+*{margin-top:24px}.lo-sp.x2{flex-grow:2}.page.low>.sub-header+.lo-sp+.lo-in>:first-child{margin-top:0 !important}   /* 3.295.5 (the owner) a short page of tiles stands low, in the thumb's reach; a tall one is as before. 3.312.1 (the owner) a card or a notice stands as far from the next panel as two panels do; on Account and Notifications they touched */
+.page.low{display:flex;flex-direction:column}.lo-sp{flex:1 1 0;min-height:0}.lo-in>.menu-group+.menu-group,.lo-in>.card+*,.lo-in>.alert+*,.lo-in>.goal-card+*,.lo-in>.btn+*{margin-top:24px}.lo-sp.x2{flex-grow:2}.page.low>.sub-header+.lo-sp+.lo-in>:first-child{margin-top:0 !important}   /* 3.295.5 (the owner) a short page of tiles stands low, in the thumb's reach; a tall one is as before. 3.312.1 (the owner) a card or a notice stands as far from the next panel as two panels do; on Account and Notifications they touched */
 /* 3.295.0 (the owner: "zoom in, zoom out, and the part I choose goes on the DP") the picture is moved and zoomed under a round window */
 .err-page{display:flex;flex-direction:column}   /* a page whose button stands in the dock at its foot (3.295.4; Unlock 3.295.8) */.crop-page{display:flex;flex-direction:column}.crop-mid{flex:1;display:flex;flex-direction:column;padding:0 0 16px}.crop-mid:before{content:'';flex:2}.crop-mid:after{content:'';flex:1}.crop-page .sm-dock{margin-top:0 !important}   /* 3.295.1 (the owner) the picture and its slider low, near the thumb, two thirds of the way down from the title to Use this picture */
 .crop-box{position:relative;width:100%;max-width:360px;margin:0 auto;overflow:hidden;border-radius:var(--r-md);background:var(--surface-3);touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
@@ -1171,7 +1171,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .step-btn:active{background:var(--surface-2)}
 .step-val{flex:1;text-align:center;font-family:var(--font-display);font-size:var(--fs-2xl);font-weight:700;letter-spacing:var(--ls-2xl)}
 .step-val small{display:block;font-family:var(--font-body);font-size:var(--fs-xs);font-weight:600;color:var(--cream60);letter-spacing:var(--ls-xs)}
-.goal-card{background:var(--surface);border:var(--bw-edge) solid var(--edge);border-radius:var(--r-lg);padding:16px;box-shadow:var(--edge-in)}
+.goal-card{background:var(--surface);border:var(--bw-edge) solid var(--edge);border-radius:var(--r-lg);padding:20px;box-shadow:var(--edge-in)}
 .goal-exam{font-family:var(--font-display);font-size:var(--fs-xl);font-weight:700;word-break:break-word;letter-spacing:var(--ls-xl)}
 .goal-date{font-size:var(--fs-xs);color:var(--cream60);margin-top:4px;letter-spacing:var(--ls-xs)}
 .goal-countdown{display:flex;background:var(--fill);border-radius:var(--r-md);padding:12px 8px;margin-top:16px}
@@ -1189,7 +1189,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .ach-emoji{font-size:30px;line-height:1.2}
 .ach-card.locked .ach-emoji{opacity:.4;filter:grayscale(.9)}
 .ach-emoji .chi{margin:0 auto}
-.ach-big .chi{margin:0 auto}
+.m-emoji.ach-big{text-align:left}.ach-big .chi{margin:0}
 .ach-big.off .chi{opacity:.4;filter:grayscale(.9)}
 .ach-name{font-size:var(--fs-xs);font-weight:600;margin-top:8px;letter-spacing:var(--ls-xs)}
 .ach-desc{font-size:var(--fs-xs);color:var(--cream60);margin-top:4px;line-height:1.35;letter-spacing:var(--ls-xs)}
@@ -1306,7 +1306,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .modal>.m-card{position:relative}
 .modal.open{display:flex}
 /* every dialog is a bottom sheet (3.9.0): it rises from the bottom, where the thumb is */
-.m-card{width:100%;max-width:480px;max-height:92%;overflow-y:auto;background:var(--modal);border-radius:var(--r-xl) var(--r-xl) 0 0;padding:12px 24px 28px;box-shadow:var(--shadow-sheet)}
+.m-card{width:100%;max-width:480px;max-height:92%;overflow-y:auto;background:var(--modal);border-radius:var(--r-xl) var(--r-xl) 0 0;padding:12px 24px 20px;padding-bottom:calc(20px + env(safe-area-inset-bottom));box-shadow:var(--shadow-sheet)}   /* 3.321.0 (the owner) a sheet's last button stands exactly where Continue stands: 20 px from the foot (it stood 8 px higher) */
 .m-card>*+*{margin-top:12px}
 /* 3.14.0 every sheet's grab line is a real strip that follows the finger (as on the sign-in sheet); it stays on top when the
    sheet scrolls */
@@ -1314,7 +1314,8 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .m-card>.m-grab+*{margin-top:0}
 .m-emoji{font-size:40px;text-align:center;line-height:1.2;color:var(--ink2)}
 .m-emoji .li{width:40px;height:40px}
-.m-text{font-size:var(--fs-md);color:var(--ink2);line-height:1.55;letter-spacing:var(--ls-md)}
+.m-text{font-size:var(--fs-md);color:var(--fld-note);line-height:1.55;letter-spacing:var(--ls-md)}   /* 3.321.0 (the owner, 30 Dec 2026, said twice) every text under a sheet's heading is as quiet as Cancel's line, 10 % stronger: the grey of a field's note since 3.295.3 */
+.modal .m-list-item,.modal .small,.modal .small .num{color:var(--fld-note)}
 .m-err{display:none;font-size:var(--fs-xs);font-weight:600;color:var(--red);letter-spacing:var(--ls-xs)}
 .m-err.show{display:block}
 .m-actions{display:flex;margin-top:20px !important}
@@ -1328,20 +1329,26 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .m-actions.qs{flex-direction:column;margin:24px -8px 0 !important}.m-actions.qs .btn{flex:none;min-height:var(--h-btn);font-size:var(--fs-in);padding:8px 24px;margin:0}.m-actions.qs .btn+.btn{margin:12px 0 0}   /* 3.295.2 (the owner) as the Quit sheet: the other choice above, the main one under it where a question's Continue is, each as long as Continue */
 .m-card.m-form{display:flex;flex-direction:column;min-height:min(440px,92%)}.m-form>.m-actions.qs{margin-top:auto !important;padding-top:32px}   /* 3.295.9 (the owner, 22 Dec 2026) every sheet with fields is as tall as one with three (no sheet has more), its fields under the heading and its one button at its foot, a clear gap between. 3.295.10 (the owner) no Cancel: the sheet is pulled down, or the veil tapped; 60 px less, the fields' room the same */
 .modal textarea.ta{border:0;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}.modal textarea.ta:focus{box-shadow:inset 0 0 0 var(--bw-opt) var(--outline-on)}   /* 3.295.9 a sheet's text box has its fields' line */
-.m-actions.qs .btn-sec{transition:none}.m-actions.qs .btn-sec:active{transform:none}
+.m-actions.qs .btn-sec{transition:none}.m-actions.qs .btn-sec:active{transform:none}.m-actions.qs .btn-sec.bad{color:var(--red)}
+/* 3.321.0 (the owner: "these buttons work as Check does") the main button of a sheet and of an end page: still under the finger; as it lifts the face turns grey and only its edge is left (.sink, Check's own), then the edge goes too (.gone) as the sheet or the page does */
+.m-actions.qs .btn-neutral:active,.m-col .qr-go.plain:active,.end-ck .btn-neutral:active{transform:none;box-shadow:0 4px 0 var(--neutral-lip)}
+.btn.btn-neutral.sink.sink,.btn.qr-go.plain.sink.sink{transform:translateY(4px);background:var(--off);background-image:none;color:var(--ink3);box-shadow:0 0 0 var(--neutral-lip);transition:none;animation:ck-sink var(--t-press-dn) var(--ease-std)}
+.btn.btn-neutral.sink.sink,.btn.qr-go.plain.sink.sink{color:transparent;position:relative}.btn-neutral.sink:after,.qr-go.plain.sink:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;margin:auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink3);border-top-color:var(--neutral);animation:spin var(--t-spin) linear infinite}
+.btn.sink.sink.gone{opacity:0;transition:opacity var(--t-out) var(--ease-leave)}
 .fld{position:relative;margin-top:24px}   /* 3.295.2 (the owner) a field named in its own line, top left, and its error in the line under it, in the middle, as in most apps */
 .fld-lbl{position:absolute;top:0;left:12px;padding:0 4px;background:var(--modal);color:var(--ink2);font-size:var(--fs-xs);font-weight:600;line-height:16px;letter-spacing:var(--ls-xs);-webkit-transform:translateY(-50%);transform:translateY(-50%);pointer-events:none}
 .fld .m-err{position:absolute;bottom:0;left:50%;max-width:calc(100% - 32px);padding:0 8px;background:var(--modal);line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-transform:translate(-50%,50%);transform:translate(-50%,50%)}
-.fld+.m-text{margin-top:16px;color:var(--fld-note)}   /* 3.295.3 (the owner, told it reads about 1.5 : 1) the note under the field 10 % stronger than Cancel's line: --edge a tenth of the way to --ink */
-.fld .input-wrap,.modal .input-wrap{border:0;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}.fld .input-wrap:focus-within,.modal .input-wrap:focus-within{background:transparent;box-shadow:inset 0 0 0 var(--bw-opt) var(--outline-on)}.m-text.m-note{color:var(--fld-note)}   /* 3.295.8 every sheet's field so, and its quiet note (the password sheet) */   /* 3.295.3 (the owner) the field's line as Cancel's: --bw-opt in --edge */
+.fld+.m-text{margin-top:16px}   /* 3.295.3 (the owner, told it reads about 1.5 : 1) the note under the field 10 % stronger than Cancel's line: --edge a tenth of the way to --ink */
+.fld .input-wrap,.modal .input-wrap{border:0;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}.fld .input-wrap:focus-within,.modal .input-wrap:focus-within{background:transparent;box-shadow:inset 0 0 0 var(--bw-opt) var(--outline-on)}   /* 3.295.8 every sheet's field so, and its quiet note (the password sheet) */   /* 3.295.3 (the owner) the field's line as Cancel's: --bw-opt in --edge */
 .m-list{max-height:230px;max-height:54vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .m-list-item{font-size:var(--fs-xs);line-height:1.5;padding:8px 0;border-top:var(--bw-edge) solid var(--edge);letter-spacing:var(--ls-xs)}
 .m-list-item:first-child{border-top:0}
 .m-list-item b{display:block;font-size:var(--fs-xs);letter-spacing:var(--ls-xs)}
-.toast{position:absolute;left:0;right:0;bottom:132px;text-align:center;pointer-events:none;opacity:0;visibility:hidden;transition:opacity var(--t-fade) var(--ease-std),visibility var(--t-fade) var(--ease-std);z-index:70}
-.toast.show{opacity:1;visibility:visible}
-.toast.at-top{bottom:auto;top:76px;top:calc(76px + env(safe-area-inset-top))}   /* 3.12.0 in a quiz the bottom is the result panel: messages come under the header */
-.toast>span{display:inline-block;max-width:86%;background:var(--toast);color:var(--on-toast);border:1px solid var(--toast-line);border-radius:var(--r-pill);padding:12px 20px;font-size:var(--fs-sm);font-weight:600;line-height:1.4;box-shadow:var(--shadow-2);letter-spacing:var(--ls-sm)}
+.toast{position:absolute;left:0;right:0;bottom:132px;text-align:center;pointer-events:none;visibility:hidden;transition:visibility var(--t-fade) var(--ease-std);z-index:70}
+.toast.show{visibility:visible}.toast.show>span{opacity:1}
+.toast.at-top{bottom:auto;top:56px;top:calc(56px + env(safe-area-inset-top))}   /* 3.12.0 in a quiz the bottom is the result panel: messages come under the header */
+.toast>span{display:inline-block;max-width:86%;opacity:0;transition:opacity var(--t-fade) var(--ease-std);background:var(--bg);color:var(--ink);border-radius:var(--r-pill);padding:8px 16px;font-size:var(--fs-sm);font-weight:600;line-height:1.4;letter-spacing:var(--ls-sm)}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.toast>span{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}}   /* 3.321.0 (the owner, 30 Dec 2026) a message is the cover's glass, exactly as Back, Edit profile and Settings there (row 48): no line, no shadow, small and short. The fade is the glass's own: a parent that fades takes the blur away */
 .toast .li{margin:-2px 8px 0 -4px;color:var(--toast-star)}   /* 3.10.0 "Achievement unlocked": its star is gold (the toast is dark in both looks) */
 
 /* ── "PLEASE WAIT" (sign in, create account, delete account …) ── */
@@ -1521,10 +1528,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 @media (max-height:700px){   /* a short phone: the picture and the gap give way, so the Mark to do shows above the dock */
   .chp-art .chi{width:88px;height:88px}.chp-en{margin-top:12px}.chapter>.mp{margin-top:24px}}
 .sheet-list .topic-row{box-shadow:none}
-.m-actions.col{display:block}
-.m-actions.col .btn,.m-actions.col .link{margin:0}
-.m-actions.col .link{margin-top:4px}
-.m-icon{position:relative;width:72px;height:72px;margin:0 auto}
+.m-icon{position:relative;width:72px;height:72px}
 .m-lock{position:absolute;right:-6px;bottom:-4px;width:30px;height:30px;border-radius:50%;background:var(--modal);border:var(--bw-edge) solid var(--edge);color:var(--ink2);display:flex;align-items:center;justify-content:center}
 
 /* the practice button: no hop any more (3.9.0) — the calm hero card asks for it */
@@ -1596,7 +1600,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 }
 
 /* ── CHOOSE, THEN CHECK (3.6.0) ── the chosen option: a violet ring, a soft fill, a tick; CHECK wakes up only when something is chosen */
-.opt-btn.sel{border-color:var(--ink2);background:var(--ctl-on)}   /* 3.24.0 the owner's choice C: a neutral grey (orange is the Check button's); 3.321.0 the same 2 px as every line */
+.opt-btn.sel{border-color:var(--ink2);background:var(--ctl-on)}   /* 3.24.0 the owner's choice C: a neutral grey (orange is the Check button's); 3.322.0 the same 2 px as every line */
 .opt-btn.sel .opt-key{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 
 /* ── NON-VERBAL FIGURES ── ink on paper, like the exam; colour only in the explanation patches (H1–H4) */
@@ -1947,7 +1951,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .spark-page{display:flex;flex-direction:column;min-height:100%;text-align:center}
 .spark-page .end-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-top:0}
 .spark-page .sm-dock{margin-top:auto}
-.spark-page .end-two{display:flex;flex-direction:column;gap:12px}   /* 3.264.2 (the owner): the second choice a full button over the first; the first always where Continue stands */
+.spark-page .end-two,.paper-res .end-two{display:flex;flex-direction:column;gap:12px}   /* 3.264.2 (the owner): the second choice a full button over the first; the first always where Continue stands */
 .spark-page .end-t{font-size:var(--fs-3xl);font-weight:700;line-height:1.2;letter-spacing:var(--ls-3xl);color:var(--ink)}
 .spark-page .end-cap{margin-top:28px;font-size:var(--fs-cap);font-weight:700;letter-spacing:.06em;color:var(--ink)}
 .spark-page .end-xp{position:relative;display:flex;align-items:center;justify-content:center;margin-top:2px}
@@ -6464,7 +6468,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.321.0',
+  VERSION: '3.322.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -7094,7 +7098,7 @@ function pressDown(ev) {
   padT = 0;   // 3.276.0 a touch off the keys: its own click is its own, never taken for a key's
   if (pressEl) pressEl.classList.remove('prs');
   pressEl = b && !b.disabled && !b.classList.contains('au-go') && !calmMotion() ? b : null; pressT0 = Date.now();
-  if (pressEl && !pressEl.classList.contains('btn-check')) pressEl.classList.add('prs');   // 3.283.0 Check does not move under the finger (Brilliant's Submit)
+  if (pressEl && !asCheck(pressEl)) pressEl.classList.add('prs');   // 3.283.0 Check does not move under the finger (Brilliant's Submit)
 }
 function pressOff() { if (pressEl) { var b = pressEl; setTimeout(function () { if (pressEl !== b) b.classList.remove('prs'); else if (Date.now() - pressT0 > 400) { b.classList.remove('prs'); pressEl = null; } }, 420); } }
 var pressPass = null, padT = 0, sinkOn = false, CHECK_SINK = 100;   // 3.280.0 a pressed Check stays down (the owner's pick S3); 3.282.0 (pick A) for 100 ms, a spinner in it, then its answer
@@ -7134,7 +7138,11 @@ function padFree() { for (var id in padHeld) if (has(padHeld, id)) { var h = pad
 /* 3.280.0 (the owner's pick S3 of three prototypes, 18 Dec 2026, on Brilliant's Submit): Check goes fully down and stays down; once
    down it turns to its edge alone and the button beside it steps back; CHECK_SINK later its work starts (the answer's sheet takes its
    place). Motion off: it works at once, as every button (pressClick is not reached) */
+function asCheck(b) {                                               // 3.321.0 (the owner) the main button of every sheet and end page works as Check does
+  return b.classList.contains('btn-check') || !!((b.classList.contains('btn-neutral') || b.classList.contains('plain')) && b.closest('.m-actions.qs,.m-col,.end-ck'));
+}
 function checkSink(b, w) {
+  var at = top();
   sinkOn = true;
   setTimeout(function () {
     if (b.disabled || !b.isConnected) { sinkOn = false; b.classList.remove('prs'); return; }
@@ -7143,6 +7151,7 @@ function checkSink(b, w) {
       sinkOn = false;
       if (!b.isConnected) return;
       pressPass = b; b.click(); pressPass = null;
+      if (b.closest('.m-card[data-out]') || !b.classList.contains('btn-check') && at !== top()) { b.classList.add('gone'); return; }   // 3.321.0 its sheet or its page is going: it goes with it, it does not come up again
       if (b.isConnected) { b.classList.remove('prs', 'sink'); if (b.parentNode) b.parentNode.classList.remove('sinking'); }
     }, CHECK_SINK);
   }, w);
@@ -7154,7 +7163,7 @@ function pressClick(ev) {                                             // (captur
   if (!b || pressPass === b || !b.contains(ev.target)) return;
   pressEl = null; w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;   // 3.252.0 (the owner's pick of four prototypes): fully down, then 70 ms, then its work
   ev.stopPropagation(); ev.preventDefault();
-  if (b.classList.contains('btn-check')) { checkSink(b, 0); return; }   // 3.283.0 it turns the moment the finger lifts   // 3.282.0 (the owner's pick A) Continue goes on at once again: only Check waits, 100 ms
+  if (asCheck(b)) { checkSink(b, 0); return; }   // 3.283.0 it turns the moment the finger lifts   // 3.282.0 (the owner's pick A) Continue goes on at once again: only Check waits, 100 ms
   b.classList.add('prs');
   setTimeout(function () { b.classList.remove('prs'); if (b.disabled || !b.isConnected) return; pressPass = b; b.click(); pressPass = null; }, w);
 }
@@ -8130,7 +8139,7 @@ function checkVerified(cb) {
 }
 function onVerified() {
   var e = top();
-  toast('Email confirmed. Cloud backup is on.');
+  toast('Email confirmed. Backup is on.');
   if (e && e.s === 'verify') {
     closeModal();
     if ((e.p && e.p.fresh) || stack.length < 2) reset('welcome'); else { stack.pop(); paint(); }
@@ -9102,12 +9111,18 @@ function modalGo(c, ty, ms) {                                       // the sheet
   lock(ms + 20);
   setTimeout(function () { if (elModal.firstChild === c) hideModal(); }, ms + 40);   // (3.320.0 its last picture is drawn first: the clock starts before the motion does)
 }
+/* 3.321.0 (the owner, 30 Dec 2026: "the Quit panel is perfect, all the others follow it") every sheet's buttons, one builder: the main one in
+   Continue's grey at the foot, where every Continue stands, the other choice above it as a line. What deletes, resets or leaves is the
+   line one (bad: its word red), and the safe choice stands at the foot, as Keep going does. b = [word, action, more attributes] */
+function mBtns(other, main, bad) {
+  function one(b, cls) { return '<button type="button" class="btn ' + cls + '" data-act="' + b[1] + '"' + (b[2] || '') + '>' + b[0] + '</button>'; }
+  return '<div class="m-actions qs">' + (other ? one(other, 'btn-sec' + (bad ? ' bad' : '')) : '') + one(main, 'btn-neutral') + '</div>';
+}
 function confirmModal(o) {
+  var no = [o.no || 'Cancel', 'modal-close'], yes = [o.yes, o.act];
   showModal(
-    (o.emoji ? '<div class="m-emoji">' + o.emoji + '</div>' : '') +
     '<div class="m-title">' + o.title + '</div><div class="m-text">' + o.text + '</div>' +
-    '<div class="m-actions"><button class="btn ' + (o.danger || o.stay ? 'btn-primary' : 'btn-sec') + '" data-act="modal-close">' + (o.no || 'Cancel') + '</button>' +
-    '<button class="btn ' + (o.danger ? 'btn-danger' : o.stay ? 'btn-sec' : 'btn-primary') + '" data-act="' + o.act + '">' + o.yes + '</button></div>');   // 3.10.0 the safe choice is the white one
+    (o.danger || o.stay ? mBtns(yes, no, o.danger) : mBtns(no, yes)));   // 3.10.0 the safe choice is the filled one
 }
 /* 3.320.0 (the owner: every small glitch) what stands in el is changed by change(): the old goes out over the new coming in, as a page does (it changed in one picture) */
 function over(el, change) {
@@ -9185,10 +9200,11 @@ function formNote(msg) {
 var TOAST_TOP = { practice: 1, login: 1, signup: 1, forgot: 1, verify: 1, sent: 1, welcome: 1 };
 function toast(msg, ico) {                                         // ico: a line icon (li()) before the words, or nothing
   function put() {
-    elToast.innerHTML = '<span>' + (ico || '') + esc(msg) + '</span>';
+    if (!elToast.firstChild) { elToast.innerHTML = '<span></span>'; void elToast.offsetWidth; }   // (stands there unseen first, so the first message fades in too)
+    elToast.firstChild.innerHTML = (ico || '') + esc(msg);
     elToast.classList.toggle('at-top', !!(stack.length && TOAST_TOP[top().s]));
   }
-  if (elToast.classList.contains('show') && elToast.textContent !== msg) over(elToast, put); else put();   // 3.320.0 another message while one is shown: the old one goes out over it (its words and its width changed in one picture)
+  if (elToast.classList.contains('show') && elToast.firstChild && elToast.textContent !== msg) over(elToast.firstChild, put); else put();   // 3.320.0 another message while one is shown: the old one goes out over it (its words and its width changed in one picture)
   elToast.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function () { elToast.classList.remove('show'); }, 2400);
@@ -9732,7 +9748,7 @@ function gisLoad(cb) {
 ACTIONS.google = function () {
   var adopt = moving(top().p || {}), tc;
   if (!auAgreed()) return;
-  if (navigator.onLine === false) return toast('Google sign-in needs the internet. Connect and try again.');
+  if (navigator.onLine === false) return toast('No internet. Connect and try again.');
   if (!gisReady()) {
     gisLoad(function (ok) { toast(ok ? 'Ready — tap “Continue with Google” again.' : 'Google could not be reached. Check the connection, or use email.'); });
     return;
@@ -9743,14 +9759,14 @@ ACTIONS.google = function () {
       callback: function (r) { googleDone(r, adopt); },
       error_callback: function (e) {
         if (e && e.type === 'popup_closed') return;                                     // the student closed Google's window: nothing to say
-        toast('Google sign-in could not open here. Use email instead.');
+        toast('Google did not open. Use email.');
       }
     });
     tc.requestAccessToken();
-  } catch (e) { toast('Google sign-in could not open here. Use email instead.'); }
+  } catch (e) { toast('Google did not open. Use email.'); }
 };
 function googleDone(r, adopt) {
-  if (!r || r.error || !r.access_token) { if (r && r.error && r.error !== 'access_denied') toast('Google sign-in did not finish. Try again.'); return; }
+  if (!r || r.error || !r.access_token) { if (r && r.error && r.error !== 'access_denied') toast('Google did not finish. Try again.'); return; }
   busy('Signing in…');
   idp('signInWithIdp', { postBody: 'access_token=' + encodeURIComponent(r.access_token) + '&providerId=google.com', requestUri: location.origin + location.pathname,
                          returnSecureToken: true, returnIdpCredential: true }, function (err, j) {
@@ -9778,7 +9794,7 @@ function googleLink() {
                          returnSecureToken: true }, function (err, j) {
     if (err || !goodLogin(j) || !db.auth || j.localId !== db.auth.uid) return;                 // not joined this time: password sign-in still works
     setTokens(j.idToken, j.refreshToken, j.expiresIn);
-    toast('Google is now connected to this account.');
+    toast('Google connected.');
   });
 }
 
@@ -10529,7 +10545,7 @@ function lnStart(ch) {
   var u = user, m1;
   if (!u || !has(LEARN, ch)) return;
   m1 = markTopic(topicsOf(u), ch, 1);
-  if (!m1) { toast('That chapter is not part of your course.'); return; }
+  if (!m1) { toast('Not in your course.'); return; }
   closeModal();
   if (stack.length && !SESSION_SCREENS[top().s]) top().scroll = curScroll();
   S = {
@@ -10583,7 +10599,7 @@ ACTIONS.train = function (el) { var ch = el.getAttribute('data-ch') || ''; if (h
 if (navigator.webdriver) window.__iopetOpenTrain = function (ch) { if (!ch) return Object.keys(TRAIN); if (has(TRAIN, ch)) trGo(ch, 0); };
 if (navigator.webdriver) window.__iopetProf = { crop: function () { return CROP; }, dp: function () { return DE; }, screen: function () { return top().s; }, user: function () { return user; }, repaint: function () { repaint(); }, pf: function () { return PF && PF.at(); }, cover: function () { return { id: COVER.id, on: !!COVER.im, none: COVER.none }; } };   // 3.295.0 the checks move a picture
 if (navigator.webdriver) window.__iopetQz = { s: function () { return S; }, repaint: function () { repaint(); }, bank: function () { return BANK; } };   // 3.247.0 the checks open any question in a set
-ACTIONS['train-locked'] = function () { sense('refuse'); toast('Training opens when you pass Mark 1.', li('lock', 18)); };
+ACTIONS['train-locked'] = function () { sense('refuse'); toast('Pass Mark 1 first.', li('lock', 18)); };
 SCREENS.train = function (p) {
   var ch = p && has(TRAIN, p.ch) ? p.ch : '';
   if (!ch) return '<div class="page bg-topics">' + subHead('Training') + '<div class="empty"><div class="empty-t">This training is not in your course</div></div></div>';
@@ -11020,7 +11036,7 @@ function trStart(ch) {
   var u = user, mine, m1, L, from = [], i;
   if (!u || !has(TRAIN, ch)) return;
   mine = topicsOf(u); m1 = markTopic(mine, ch, 1);
-  if (!m1) { toast('That chapter is not part of your course.'); return; }
+  if (!m1) { toast('Not in your course.'); return; }
   L = TRAIN[ch].levels;
   for (i = 0; i < L.length; i++) if (!trDone(u, ch, i)) from.push(i);
   if (!from.length) for (i = 0; i < L.length; i++) from.push(i);       // all done: the whole training again
@@ -12757,10 +12773,10 @@ SCREENS.chapter = function (p) {
 ACTIONS['topics-info'] = function () {
   var plan = planOf(courseOf(user)), mine = topicsOf(user), size = (mine[0] && mine[0].size) || user.settings.size;
   if (!plan) return;
-  showModal('<div class="m-title center">How the tests work</div><div class="m-text">Each test has ' + plural(size, 'question') + '; the ones you got wrong come back first. ' +
+  showModal('<div class="m-title">How the tests work</div><div class="m-text">Each test has ' + plural(size, 'question') + '; the ones you got wrong come back first. ' +
     'Right answers add up across tests, so a bad test never wipes out earlier work. You can have ' + SLOTS + ' chapters on the go at a time in each subject.</div>' +
     '<div class="m-text">' + esc(plan.note) + ' SAT is Science 35, Social Science 35 and Maths 20: the Science chapters are in the Science part, the others come later.</div>' +
-    '<div class="m-actions"><button class="btn btn-primary" data-act="modal-close">Got it</button></div>');
+    '<div class="m-actions qs"><button class="btn btn-neutral" data-act="modal-close">Got it</button></div>');
 };
 ACTIONS['subj-soon'] = function (el) {
   var sj = byId(SUBJECTS, el.getAttribute('data-id') || '');
@@ -13831,7 +13847,7 @@ SCREENS.summary = function () {
           : '<button type="button" class="btn btn-neutral" data-act="start" data-topic="' + nx.id + '">Start</button>') + '</div></div>';
     return html;
   }
-  return html + '<div class="sm-dock' + (k === 'xp' ? ' end-two' : '') + '">' + (k === 'xp' ? '<button type="button" class="btn btn-line" data-act="review">Review answers</button>' : '') + '<button type="button" class="btn btn-neutral end-go" data-act="end-go"' + (calm || S.endReady ? '' : ' disabled') + '>Continue</button></div></div>';
+  return html + '<div class="sm-dock end-ck' + (k === 'xp' ? ' end-two' : '') + '">' + (k === 'xp' ? '<button type="button" class="btn btn-line" data-act="review">Review answers</button>' : '') + '<button type="button" class="btn btn-neutral end-go" data-act="end-go"' + (calm || S.endReady ? '' : ' disabled') + '>Continue</button></div></div>';
 };
 ACTIONS['end-go'] = function () {
   if (!S || !S.done) return;
@@ -14037,8 +14053,8 @@ SCREENS.paper = function (p) {
 };
 function startPaper(id, resume) {
   var u = user, t = topicById(id), qs = t ? BANK[id] : null, sv = resume ? savedPaper(id) : null, lockedBefore = {}, lim;
-  if (!u || !t || !t.mock || !qs || !qs.length) { toast('This paper is not available.'); return; }
-  if (topicsOf(u).indexOf(t) < 0) { toast('That paper is not part of your course.'); return; }
+  if (!u || !t || !t.mock || !qs || !qs.length) { toast('Paper not available.'); return; }
+  if (topicsOf(u).indexOf(t) < 0) { toast('Not in your course.'); return; }
   if (!sv) dropPaper(u.id);                       // a fresh start: what was left of an earlier try goes
   closeModal();
   TOPICS.forEach(function (x) { lockedBefore[x.id] = isLocked(u, x); });
@@ -14186,7 +14202,7 @@ function submitPaper(auto) {
   stack[stack.length - 1] = { s: 'paperres' };
   paint();
   sense('complete');
-  if (auto) toast('Time is up. Your paper was submitted.');
+  if (auto) toast('Time is up. Paper submitted.');
 }
 /* ── the marks: out of the paper, against the pass mark, by part; then every question with its answer ── */
 SCREENS.paperres = function () {
@@ -14204,7 +14220,7 @@ SCREENS.paperres = function () {
       : '<span>' + (need - got) + ' more to reach the pass mark (' + need + ')</span>') + '</div>' +
     '<div class="stat-grid"><div class="stat-box"><div class="stat-val num">' + S.correct + '</div><div class="stat-lbl">right</div></div>' +
     '<div class="stat-box"><div class="stat-val num">' + S.wrong + '</div><div class="stat-lbl">wrong</div></div>' +
-    '<div class="stat-box"><div class="stat-val num">' + S.skipped + '</div><div class="stat-lbl">not answered</div></div>' +
+    '<div class="stat-box"><div class="stat-val num">' + S.skipped + '</div><div class="stat-lbl">skipped</div></div>' +
     '<div class="stat-box"><div class="stat-val num">' + fmtTime(S.elapsed) + '</div><div class="stat-lbl">time</div></div></div>';
   if (order.length > 1) {
     html += '<div class="sum-sec">Each part</div><div class="card pr-parts">' + order.map(function (k) {
@@ -14212,9 +14228,10 @@ SCREENS.paperres = function () {
       return '<div class="pr-part"><div class="mrow"><div class="mrow-name" lang="hi">' + k + '</div><div class="mrow-val num">' + p.c + '/' + p.n + '</div></div><div class="pbar thin"><i style="width:' + pct(p.c, p.n) + '%"></i></div></div>';
     }).join('') + '</div>';
   }
-  html += '<button class="btn btn-primary" data-act="review">Review every answer</button>' +
-    '<button class="btn btn-sec" data-act="share-paper">' + li('share', 18) + '<span>Share the marks</span></button>' +
-    '<div class="center"><button class="link" data-act="paper-done">Done</button></div>';
+  /* 3.321.0 (the owner) as a set's end: the main one where every Continue stands, the other just above it */
+  html += '<div class="sm-dock end-two end-ck"><button type="button" class="link" data-act="paper-done">Done</button>' +
+    '<button type="button" class="btn btn-line" data-act="share-paper">' + li('share', 18) + '<span>Share the marks</span></button>' +
+    '<button type="button" class="btn btn-neutral" data-act="review">Review every answer</button></div>';
   return html + '</div>';
 };
 ACTIONS['paper-go'] = function (el) { startPaper(el.getAttribute('data-topic'), el.getAttribute('data-resume') === '1'); };
@@ -15090,7 +15107,7 @@ SCREENS.account = function () {
   if (u.guest || !a) {
     return html + '<div class="card"><div class="card-title">Guest mode</div>' +
       '<div class="small muted">Your progress is only on this phone. If the phone is lost or reset, it can’t be brought back.</div>' +
-      '<button class="btn btn-primary" data-act="adopt" data-to="signup">Create account &amp; back up</button>' +
+      '<button class="btn btn-neutral" data-act="adopt" data-to="signup">Create account &amp; back up</button>' +
       '<div class="center"><button class="link acc" data-act="adopt" data-to="login">I already have an account</button></div></div>' +
       grp(menuRow('data-act="edit-name"', 'pencil', 'Edit name', esc(firstName(u.name))) + legalRows()) +
       '<div class="tier-label">Danger zone</div>' +
@@ -15119,7 +15136,7 @@ SCREENS.goals = function () {
       '<div class="cd-cell"><div class="cd-num">' + Math.floor(left / 30) + '</div><div class="cd-lbl">months</div></div></div>'
     : '<div class="goal-countdown"><div class="cd-cell"><div class="cd-num">' + (left === 0 ? 'Today' : 'Passed') + '</div><div class="cd-lbl">' +
       (left === 0 ? 'All the best' : 'Set a new target below') + '</div></div></div>';
-  return '<div class="page bg-profile">' + subHead('My Goals') +
+  return '<div class="page bg-profile low">' + subHead('My Goals') + '<div class="lo-sp x2"></div><div class="lo-in">' +   // 3.321.0 as every page behind You: 24 px from panel to panel (row 52), low in the thumb's reach
     '<div class="goal-card"><div class="goal-exam">' + esc(goalOf(u).exam) + '</div><div class="goal-date">' + fmtDate(parseDay(goalOf(u).date)) + '</div>' + cd + '</div>' +
     (u.goal.custom ? '' : '<div class="alert info">' + esc(courseGoal(courseOf(u)).note) + '</div>') +
     '<button class="btn btn-sec" data-act="goal-edit">Change exam and date</button>' +
@@ -15128,7 +15145,7 @@ SCREENS.goals = function () {
     '<button class="step-btn" data-act="daily-step" data-d="5" aria-label="Increase daily target">' + li('plus', 20) + '</button></div>' +
     '<div class="row between small"><span class="muted">Today</span><b class="num">' + td.n + '/' + u.goal.daily + '</b></div>' +
     '<div class="pbar"><i style="width:' + Math.min(100, pct(td.n, u.goal.daily)) + '%' + (td.n >= u.goal.daily ? ';background:var(--green)' : '') + '"></i></div>' +
-    '<div class="small muted">Target met on ' + met + ' of the last 7 days.</div></div></div>';
+    '<div class="small muted">Target met on ' + met + ' of the last 7 days.</div></div></div><div class="lo-sp"></div></div>';
 };
 
 SCREENS.achievements = function () {
@@ -15245,34 +15262,34 @@ function showLocked(t) {
           '<span class="topic-info"><span class="topic-row-name ch-name" lang="hi">' + esc(chapterOf(x).hi || chapterOf(x).name) + '</span><span class="ch-kick">M' + x.mark + '</span>' + passBar(user, x) + '</span>' +
           '<span class="topic-right"><span class="ch-st play">' + li('play', 16) + '</span></span></button>';
       }).join('') + '</div>' +
-      '<div class="m-actions col"><button class="btn btn-primary" data-act="start" data-topic="' + w[0].id + '">Continue ' + esc(chapterOf(w[0]).name) + '</button>' +
-      '<button class="link block" data-act="modal-close">Close</button></div>');
+      '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Close</button>' +
+      '<button class="btn btn-neutral" data-act="start" data-topic="' + w[0].id + '">Continue ' + esc(chapterOf(w[0]).name) + '</button></div>');
     return;
   }
   if (lk) {
     bs = lk.by ? topicStats(user, lk.by) : null;
-    showModal('<div class="m-icon">' + chIcon(t.ch, 72, 'dim') + '<span class="m-lock">' + li('lock', 16) + '</span></div><div class="m-title center">' +
+    showModal('<div class="m-icon">' + chIcon(t.ch, 72, 'dim') + '<span class="m-lock">' + li('lock', 16) + '</span></div><div class="m-title">' +
       esc(chapterOf(t).name) + ', Mark ' + t.mark + ' is locked</div>' +
-      '<div class="m-text center">' + (lk.kind === 'pass'
+      '<div class="m-text">' + (lk.kind === 'pass'
         ? 'First pass <b>' + esc(chapterOf(lk.by).name) + ', Mark ' + lk.by.mark + '</b>: answer ' + passNeed(lk.by) + ' of its ' + bs.total + ' questions right. You have ' + bs.mastered + ' so far.'
         : 'It opens after you pass Mark ' + (t.mark - 1) + ' of ' + plural(lk.need, 'more chapter') + '. This gap is on purpose: coming back to a chapter a few days later fixes it in memory.') + '</div>' +
-      '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Close</button>' +
-      (lk.by ? '<button class="btn btn-primary" data-act="start" data-topic="' + lk.by.id + '">Practice it</button>' : '') + '</div>');
+      '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Close</button>' +
+      (lk.by ? '<button class="btn btn-neutral" data-act="start" data-topic="' + lk.by.id + '">Practice it</button>' : '') + '</div>');
     return;
   }
   if (!t.req) return;
   var rt = topicById(t.req.topic), st = topicStats(user, rt), need = Math.ceil(t.req.pct * st.total / 100);
-  showModal('<div class="m-emoji">' + li('lock', 40) + '</div><div class="m-title center">' + t.name + ' is locked</div>' +
-    '<div class="m-text center">Master ' + need + ' of the ' + st.total + ' questions in <b>' + rt.name + '</b> to unlock it. You have mastered ' + st.mastered + ' so far.</div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Close</button>' +
-    '<button class="btn btn-primary" data-act="start" data-topic="' + rt.id + '">Practice it</button></div>');
+  showModal('<div class="m-title">' + t.name + ' is locked</div>' +
+    '<div class="m-text">Master ' + need + ' of the ' + st.total + ' questions in <b>' + rt.name + '</b> to unlock it. You have mastered ' + st.mastered + ' so far.</div>' +
+    '<div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Close</button>' +
+    '<button class="btn btn-neutral" data-act="start" data-topic="' + rt.id + '">Practice it</button></div>');
 }
 function startSession(topicId) {
   var u = user, t = topicById(topicId), lockedBefore = {}, qs;
-  if (!u || !t || !BANK[t.id] || !BANK[t.id].length) { toast('This topic has no questions yet.'); return; }
-  if (t.mock) { if (topicsOf(u).indexOf(t) >= 0) { closeModal(); go('paper', { topic: t.id }); } else toast('That paper is not part of your course.'); return; }   // 3.9.6 a full paper: its page first
+  if (!u || !t || !BANK[t.id] || !BANK[t.id].length) { toast('No questions yet.'); return; }
+  if (t.mock) { if (topicsOf(u).indexOf(t) >= 0) { closeModal(); go('paper', { topic: t.id }); } else toast('Not in your course.'); return; }   // 3.9.6 a full paper: its page first
   if (!courseOf(u)) { reset('home'); return; }                 // no course (any more): the question comes first
-  if (topicsOf(u).indexOf(t) < 0) { toast('That topic is not part of your course.'); return; }
+  if (topicsOf(u).indexOf(t) < 0) { toast('Not in your course.'); return; }
   if (isLocked(u, t)) { showLocked(t); return; }
   closeModal();
   TOPICS.forEach(function (x) { lockedBefore[x.id] = isLocked(u, x); });
@@ -15297,7 +15314,7 @@ function startSession(topicId) {
 function noteAch(silent) {
   var fresh = checkAch(user);
   fresh.forEach(function (a) { if (S && S.newAch.indexOf(a.id) < 0) S.newAch.push(a.id); });
-  if (fresh.length && !silent) toast('Achievement unlocked: ' + fresh[0].n + (fresh.length > 1 ? ' +' + (fresh.length - 1) + ' more' : ''), li('star', 18));   // a gold star (3.10.0)
+  if (fresh.length && !silent) toast(fresh.length > 1 ? fresh.length + ' achievements unlocked' : fresh[0].n + ' unlocked', li('star', 18));   // a gold star (3.10.0)
 }
 function finishSession() {
   var u = user, n = S.items.length;
@@ -15521,7 +15538,7 @@ function quitNow() {
 }
 function askQuit() {
   if (S && S.exam && !S.done) {
-    confirmModal({ title: 'Leave the paper?', text: 'Your answers and time are saved. Open the paper to go on.', no: 'Stay', yes: 'Leave', act: 'quit-yes' });
+    confirmModal({ title: 'Leave the paper?', text: 'Your answers and time are saved. Open the paper to go on.', no: 'Stay', yes: 'Leave', act: 'quit-yes', stay: true });
     return;
   }
   if (!S || S.done || S.train || S.learn) { quitNow(); return; }   // (3.211.0 a Training level done is kept the moment it is done)
@@ -15762,7 +15779,7 @@ ACTIONS['verify-skip'] = function () {
   if (p.fresh || stack.length < 2) reset('welcome'); else appBack();
 };
 ACTIONS['verify-wrong'] = function () {
-  confirmModal({ emoji: '✉', title: 'Use another email?', text: 'You create a new account with the right address. Your progress moves into it, and the unconfirmed sign-up for <b>' + esc(db.auth.email) + '</b> is then removed.', yes: 'Continue', act: 'verify-restart' });
+  confirmModal({ title: 'Use another email?', text: 'You create a new account with the right address. Your progress moves into it, and the unconfirmed sign-up for <b>' + esc(db.auth.email) + '</b> is then removed.', yes: 'Continue', act: 'verify-restart' });
 };
 /* Typed the wrong address. 1) Ask the server whether the address really is unconfirmed (it may have been confirmed on
    another phone — then there is nothing to correct). 2) Open the sign-up form, still signed in: going back changes nothing.
@@ -15845,8 +15862,8 @@ ACTIONS['sync-now'] = function () {
 /* Asks the real server six questions and shows the answers: is each backup really locked to its owner? */
 ACTIONS['sec-check'] = function () {
   var gen = authGen, uid, other, out = [], i = 0, tests;
-  if (!syncAllowed()) return toast('Sign in and confirm your email first.');
-  if (mailWait('sec')) return toast('Wait a minute before checking again.');
+  if (!syncAllowed()) return toast('Sign in and confirm your email.');
+  if (mailWait('sec')) return toast('Wait a minute, then try again.');
   mailSent('sec');
   uid = user.id; other = 'check' + uid.slice(0, 20);
   busy('Checking cloud security…');
@@ -15875,10 +15892,10 @@ ACTIONS['sec-check'] = function () {
       if (i < tests.length) return tests[i][1](function (ok, st) { out.push({ t: tests[i][0], ok: ok, st: st }); i++; next(); });
       idle();
       bad = out.filter(function (r) { return !r.ok; });
-      html = '<div class="m-emoji">' + (bad.length ? '⚠️' : '🔐') + '</div><div class="m-title center">' + (bad.length ? 'Security check failed' : 'Your backup is locked to you') + '</div><div class="m-list">';
+      html = '<div class="m-title">' + (bad.length ? 'Security check failed' : 'Your backup is locked to you') + '</div><div class="m-list">';
       out.forEach(function (r) { html += '<div class="m-list-item"><b>' + (r.ok ? li('check', 14) + ' ' : li('wrong', 14) + ' ') + r.t + '</b>' + (r.ok ? '' : 'Server answered: ' + esc(r.st)) + '</div>'; });
       html += '</div>' + (bad.length ? '<div class="m-text">' + (bad[0].st === 'offline' ? 'There is no internet connection. Try again when you are online.' : 'Take a screenshot of this and send it to the developer.') + '</div>' : '') +
-        '<div class="m-actions"><button class="btn btn-primary" data-act="modal-close">OK</button></div>';
+        '<div class="m-actions qs"><button class="btn btn-neutral" data-act="modal-close">OK</button></div>';
       showModal(html);
     }
     next();
@@ -16242,7 +16259,7 @@ ACTIONS['report-save'] = function (el) {
   }
   user.reports.push({ t: Date.now(), q: it.q.id, r: el.getAttribute('data-reason') });
   if (user.reports.length > 50) user.reports = user.reports.slice(-50);
-  save(); closeModal(); toast('Reported. See it in Help → Reported questions.');
+  save(); closeModal(); toast('Reported. It is in Help.');
 };
 
 /* ── goals ── */
@@ -16262,7 +16279,7 @@ ACTIONS['goal-edit'] = function () {
 };
 ACTIONS['goal-auto'] = function () {
   if (user.goal.custom) { user.goal.custom = false; touchPrefs(); save(); }
-  repaint(); toast('Your exam target follows your course again.');
+  repaint(); toast('Exam target set by your course.');
 };
 ACTIONS['goal-save'] = function () {
   var exam = val('g-exam').replace(/\s+/g, ' ').slice(0, 28), date = val('g-date'), fe = $('g-exam'), fd = $('g-date');
@@ -16282,10 +16299,10 @@ ACTIONS.ach = function (el) {
   var id = el.getAttribute('data-id'), a = ACH.filter(function (x) { return x.id === id; })[0], when, v;
   if (!a) return;
   when = user.ach[a.id]; v = Math.min(a.val(user), a.goal);
-  showModal('<div class="m-emoji ach-big' + (when ? '' : ' off') + '">' + achIcon(a, 72) + '</div><div class="m-title center">' + a.n + '</div><div class="m-text center">' + a.d + '.</div>' +
+  showModal('<div class="m-emoji ach-big' + (when ? '' : ' off') + '">' + achIcon(a, 72) + '</div><div class="m-title">' + a.n + '</div><div class="m-text">' + a.d + '.</div>' +
     (when ? '<div class="badge-line center">Unlocked on ' + fmtDate(new Date(when)) + '</div>'
           : '<div><div class="row between small"><span class="muted">Progress</span><b class="num">' + v + '/' + a.goal + '</b></div><div class="pbar thin"><i style="width:' + pct(v, a.goal) + '%"></i></div></div>') +
-    '<div class="m-actions"><button class="btn btn-primary" data-act="modal-close">OK</button></div>');
+    '<div class="m-actions qs"><button class="btn btn-neutral" data-act="modal-close">OK</button></div>');
 };
 
 /* ── notifications + settings ── */
@@ -16338,7 +16355,7 @@ function photoPick(then) {
   var inp = document.createElement('input');
   inp.type = 'file'; inp.accept = 'image/*';
   inp.onchange = function () { var f = inp.files && inp.files[0]; if (f) photoRead(f, then); };
-  try { inp.click(); } catch (e) { toast('This phone could not open its photos.'); }
+  try { inp.click(); } catch (e) { toast('Photos did not open.'); }
 };
 ACTIONS['photo-remove'] = function () { PSRC.drop(user.id); user.photo = ''; touchPrefs(); save(); closeModal(); repaint(); toast('Picture removed.'); };
 function photoRead(f, then) {
@@ -16488,7 +16505,7 @@ function coverUse() {
   PSRC.put('cover:' + id, { src: d, from: C.src, w: C.w, h: C.h, ix: C.ix, iy: C.iy, z: C.z }, function (ok) {
     C.busy = false;
     if (!user || user.id !== id) return;
-    if (!ok) { toast('This phone could not keep the picture.'); return; }
+    if (!ok) { toast('Picture not saved.'); return; }
     coverSet(id, d, function () { if (!user || user.id !== id || CROP !== C) return; CROP = null; if (top() && top().s === 'photo-crop') appBack(); toast('Cover saved.'); });
   });
 }
@@ -16533,10 +16550,10 @@ ACTIONS['bio-save'] = function () {
    account's handleOf/ points to it, and the old name is let go, all or nothing. The rules check the shape, the owner, the 14 days. */
 ACTIONS['handle-edit'] = function () {
   var u = user, a = db.auth, wait = u.handle && u.handleAt ? u.handleAt + HANDLE_GAP_MS - Date.now() : 0;
-  if (u.guest || !a) return showModal('<div class="m-title center">Create an account first</div><div class="m-text">An IOPET ID belongs to an account. Create one (it also backs up your progress), then choose your ID.</div>' +
-    '<div class="m-col"><button class="btn btn-primary" data-act="adopt" data-to="signup">Create account</button></div><button class="link block" data-act="modal-close">Cancel</button>');
-  if (!a.verified) return showModal('<div class="m-emoji">✉</div><div class="m-title center">Confirm your email first</div><div class="m-text">Open the link we sent to ' + esc(a.email) + ', then choose your IOPET ID.</div>' +
-    '<div class="m-actions"><button class="btn btn-primary" data-act="modal-close">OK</button></div>');
+  if (u.guest || !a) return showModal('<div class="m-title">Create an account first</div><div class="m-text">An IOPET ID belongs to an account. Create one (it also backs up your progress), then choose your ID.</div>' +
+    mBtns(['Cancel', 'modal-close'], ['Create account', 'adopt', ' data-to="signup"']));
+  if (!a.verified) return showModal('<div class="m-title">Confirm your email first</div><div class="m-text">Open the link we sent to ' + esc(a.email) + ', then choose your IOPET ID.</div>' +
+    '<div class="m-actions qs"><button class="btn btn-neutral" data-act="modal-close">OK</button></div>');
   showModal('<div class="m-title">IP ID</div><div class="fld"><div class="input-wrap"><span class="input-icon">' + li('at', 20) + '</span><input id="m-handle" type="text" maxlength="20" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="IOPET ID" placeholder="yourname" value="' + esc(u.handle) + '"></div>' +
     '<span class="fld-lbl" aria-hidden="true">IOPET ID</span><div class="m-err" id="m-err" role="alert"></div></div>' +
     '<div class="m-text">Your own name on IOPET: a–z, 0–9, dot and _. ' + (wait > 0 ? 'Next change: ' + fmtDate(new Date(Date.now() + wait)) + '.' : 'Change it once in 14 days.') + '</div>' +   // 3.295.2 (the owner) short
@@ -16621,7 +16638,7 @@ ACTIONS['pass-save'] = function () {
     idp('update', { idToken: j.idToken, password: newP, returnSecureToken: true }, function (e2, k) {
       if (gen !== authGen) { idle(); return; }
       if (e2) { idle(); return modalErr(e2 === 'NETWORK' ? 'The connection dropped at the last step, so it is not known whether the password changed. When you next sign in, try the new password first.' : authMsg(e2)); }
-      function done() { idle(); closeModal(); toast('Password changed. Other phones are signed out.'); }
+      function done() { idle(); closeModal(); toast('Password changed. Other phones signed out.'); }
       if (k && typeof k.idToken === 'string' && typeof k.refreshToken === 'string' && k.refreshToken && setTokens(k.idToken, k.refreshToken, k.expiresIn)) return done();
       idp('signInWithPassword', { email: a.email, password: newP, returnSecureToken: true }, function (e3, m) {      // no new tokens came back: sign in with the new password
         if (gen !== authGen) { idle(); return; }
@@ -16633,14 +16650,14 @@ ACTIONS['pass-save'] = function () {
 };
 ACTIONS['reset-ask'] = function () {
   if (user.guest || !db.auth) {
-    confirmModal({ emoji: '🔄', title: 'Reset all progress?', text: 'XP, streak, topic progress and achievements go back to zero. Your settings stay. This cannot be undone.', yes: 'Reset', act: 'reset-yes', danger: true });
+    confirmModal({ title: 'Reset all progress?', text: 'XP, streak, topic progress and achievements go back to zero. Your settings stay. This cannot be undone.', yes: 'Reset', act: 'reset-yes', danger: true });
     return;
   }
-  showModal('<div class="m-emoji">🔄</div><div class="m-title center">Reset all progress?</div>' +
+  showModal('<div class="m-title">Reset all progress?</div>' +
     '<div class="m-text">XP, streak, topic progress and achievements go back to zero, on this phone and in your cloud backup. Your account and settings stay. This cannot be undone. Enter your password to confirm.</div>' +
     passField('m-pass', 'Password', 'current-password', false) +
     '<div class="m-err" id="m-err" role="alert"></div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-danger" data-act="reset-yes">Reset</button></div>', 'reset-yes');
+    '<div class="m-actions qs"><button class="btn btn-sec bad" data-act="reset-yes">Reset</button><button class="btn btn-neutral" data-act="modal-close">Cancel</button></div>', 'reset-yes');
 };
 /* An account's progress is wiped everywhere (cloud and every phone), so the owner proves it is him: the password is checked
    by the server, as for "Delete account". A guest has no password; his progress lives on this phone only. */
@@ -16660,14 +16677,14 @@ ACTIONS['reset-yes'] = function () {
 };
 ACTIONS['delete-ask'] = function () {
   if (user.guest || !db.auth) {
-    confirmModal({ emoji: '❌', title: 'Delete guest data?', text: 'The guest progress is removed from this device. This cannot be undone.', yes: 'Delete', act: 'delete-yes', danger: true });
+    confirmModal({ title: 'Delete guest data?', text: 'The guest progress is removed from this device. This cannot be undone.', yes: 'Delete', act: 'delete-yes', danger: true });
     return;
   }
-  showModal('<div class="m-emoji">❌</div><div class="m-title center">Delete this account?</div>' +
+  showModal('<div class="m-title">Delete this account?</div>' +
     '<div class="m-text">Your login, backup and the data on this phone will be deleted for good. Enter your password to confirm.</div>' +
     passField('m-pass', 'Password', 'current-password', false) +
     '<div class="m-err" id="m-err" role="alert"></div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-danger" data-act="delete-yes">Delete for ever</button></div>', 'delete-yes');
+    '<div class="m-actions qs"><button class="btn btn-sec bad" data-act="delete-yes">Delete for ever</button><button class="btn btn-neutral" data-act="modal-close">Cancel</button></div>', 'delete-yes');
 };
 /* Order matters: 1) prove it is the owner (password); 2) replace the cloud record by an empty "being deleted" marker,
    so that no other phone can write there any more; 3) delete the login; 4) wipe the phone.
@@ -16679,7 +16696,7 @@ ACTIONS['delete-yes'] = function () {
     delete db.users.guest; dropPaper('guest'); PSRC.drop('guest'); coverDrop('guest');
     try { window.localStorage.removeItem(ASK_KEY); } catch (e0) { /* */ }
     db.session = null; user = null; S = null; saveSignedOut(); applyPrefs(); closeModal();
-    reset('hi'); toast('Guest data deleted from this device.');
+    reset('hi'); toast('Guest data deleted.');
     return;
   }
   pw = rawVal('m-pass'); uid = a.uid;
@@ -16778,7 +16795,7 @@ ACTIONS['feedback-send'] = function () {
   }
   if (navigator.share) {
     try {
-      navigator.share({ title: 'IOPET feedback', text: msg }).then(function () { toast('Thanks for the feedback!'); }, function () { toast('Feedback saved on this device.'); });
+      navigator.share({ title: 'IOPET feedback', text: msg }).then(function () { toast('Thanks for the feedback!'); }, function () { toast('Saved on this phone.'); });
       return;
     } catch (e) { /* fall through to copy */ }
   }
@@ -16793,8 +16810,8 @@ function reportsText() {
 ACTIONS.reports = function () {
   var list = user.reports.slice().reverse(), html;
   if (!list.length) {
-    showModal('<div class="m-emoji">🚩</div><div class="m-title center">No reports yet</div><div class="m-text center">Tap the flag on a question to report a problem.</div>' +
-      '<div class="m-actions"><button class="btn btn-primary" data-act="modal-close">OK</button></div>');
+    showModal('<div class="m-title">No reports yet</div><div class="m-text">Tap the flag on a question to report a problem.</div>' +
+      '<div class="m-actions qs"><button class="btn btn-neutral" data-act="modal-close">OK</button></div>');
     return;
   }
   html = '<div class="m-title">Reported questions</div><div class="m-list">';
@@ -16802,11 +16819,10 @@ ACTIONS.reports = function () {
     var q = findQuestion(r.q), text = q ? figPlain(q.q) : 'Question ' + esc(r.q);
     html += '<div class="m-list-item"><b>' + esc(r.r) + ' · ' + fmtShort(r.t) + '</b>' + (text.length > 90 ? text.slice(0, 90) + '…' : text) + '</div>';
   });
-  showModal(html + '</div><div class="m-actions"><button class="btn btn-sec" data-act="reports-clear">Clear</button><button class="btn btn-primary" data-act="reports-copy">Copy list</button></div>' +
-    '<button class="link block" data-act="modal-close">Close</button>');
+  showModal(html + '</div><div class="m-actions qs"><button class="btn btn-sec" data-act="modal-close">Close</button><button class="btn btn-sec" data-act="reports-clear">Clear</button><button class="btn btn-neutral" data-act="reports-copy">Copy list</button></div>');
 };
 ACTIONS['reports-copy'] = function () {
-  copyText('IOPET reported questions\n\n' + reportsText(), function (ok) { toast(ok ? 'Copied. Paste it in WhatsApp or email.' : 'Could not copy on this device.'); });
+  copyText('IOPET reported questions\n\n' + reportsText(), function (ok) { toast(ok ? 'Copied. Now paste it.' : 'Could not copy.'); });
 };
 ACTIONS['reports-clear'] = function () { user.reports = []; user.rc = Date.now(); save(); repaint(); toast('Reports cleared.'); };
 
@@ -16819,7 +16835,7 @@ function run(name, el, ev) {
   try { fn(el, ev); }
   catch (err) {
     if (window.console) console.error('IOPET action "' + name + '" failed', err);
-    toast('Something went wrong. Please try again.');
+    toast('Something went wrong. Try again.');
   }
 }
 /* 3.318.0 when the finger came down: a panel that rests under it is down already, and its tap then waits for nothing */
@@ -17047,7 +17063,7 @@ function enterApp() {
   askSave();
   if (user && user.settings.calm && !user.flags.calmnote && !note) {      // told once: the opening logo now plays even with "Reduce animations" on
     user.flags.calmnote = 1; save();
-    toast('The opening logo now always plays. Other animations stay off.');
+    toast('Opening logo on. Other motion off.');
   }
   if (note) {
     db.note = ''; saveLocal();
@@ -17565,7 +17581,7 @@ SCREENS.pack = function (p) {
   if (canSeePack(u, k.id)) return html + '<div class="alert info">You have this pack. Its papers are on the Topics page.</div></div>';
   if (!signedUser(u)) {
     return html + '<div class="alert info">' + REDEEM_MSG.guest + '</div>' +
-      '<button class="btn btn-primary" data-act="adopt" data-to="signup">Create account</button></div>';
+      '<button class="btn btn-neutral" data-act="adopt" data-to="signup">Create account</button></div>';
   }
   html += '<div class="tier-label">How to unlock</div><div class="card pay-steps">';
   if (pay.upi) {
@@ -17619,7 +17635,7 @@ function codeDock() { return '<div class="sm-dock"><button type="button" class="
 SCREENS.redeem = function (p) {
   var html = '<div class="page bg-profile">' + subHead('Redeem a code');
   if (PLAY) return html + '<div class="empty"><div class="empty-t">Not available in this app.</div></div></div>';     // 3.9.7
-  if (!signedUser(user)) return html + '<div class="alert info">' + REDEEM_MSG.guest + '</div><button class="btn btn-primary" data-act="adopt" data-to="signup">Create account</button></div>';
+  if (!signedUser(user)) return html.replace('bg-profile"', 'bg-profile low"') + '<div class="lo-sp x2"></div><div class="lo-in"><div class="alert info">' + REDEEM_MSG.guest + '</div><button class="btn btn-neutral" data-act="adopt" data-to="signup">Create account</button></div><div class="lo-sp"></div></div>';   // 3.321.0 as My Goals
   return html.replace('class="page bg-profile"', 'class="page bg-profile err-page"') + '<div class="sub">Enter the code from your teacher.</div><div class="card">' + codeForm(p) + '</div>' +
     (db.auth.verified ? '' : '<div class="alert">' + REDEEM_MSG.verify + '</div>') + codeDock() + '</div>';
 };
@@ -17636,7 +17652,7 @@ ACTIONS.redeem = function () {
 };
 ACTIONS.copy = function (el) {
   var text = el.getAttribute('data-text') || '';
-  copyText(text, function (ok) { toast(ok ? 'Copied: ' + text : 'Could not copy. Select it and copy by hand.'); });
+  copyText(text, function (ok) { toast(ok ? 'Copied: ' + text : 'Could not copy. Do it by hand.'); });
 };
 
 /* ── Admin ── only for an account the database itself lists as admin ── */
@@ -17751,7 +17767,7 @@ ACTIONS['adm-drop'] = function (el) {
   var code = el.getAttribute('data-code') || '';
   if (!CODE_RE.test(code)) return;
   showModal('<div class="m-title">Withdraw ' + showCode(code) + '?</div><div class="m-text">Nobody will be able to use it. (A code that was already used cannot be withdrawn.)</div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-danger" data-act="adm-drop-yes" data-code="' + code + '">Withdraw</button></div>');
+    '<div class="m-actions qs"><button class="btn btn-sec bad" data-act="adm-drop-yes" data-code="' + code + '">Withdraw</button><button class="btn btn-neutral" data-act="modal-close">Cancel</button></div>');
 };
 ACTIONS['adm-drop-yes'] = function (el) {
   var code = el.getAttribute('data-code') || '', e = top();
@@ -17800,7 +17816,7 @@ ACTIONS['adm-gdrop'] = function (el) {
   var email = grantKey(el.getAttribute('data-email')), k = packById(admTop().p.pack) || PACKS[0];
   if (!email) return;
   showModal('<div class="m-title">Remove ' + esc(k.name) + '?</div><div class="m-text"><b>' + esc(email) + '</b> will no longer have it (the next time the app checks).</div>' +
-    '<div class="m-actions"><button class="btn btn-sec" data-act="modal-close">Cancel</button><button class="btn btn-danger" data-act="adm-gdrop-yes" data-email="' + esc(email) + '">Remove</button></div>');
+    '<div class="m-actions qs"><button class="btn btn-sec bad" data-act="adm-gdrop-yes" data-email="' + esc(email) + '">Remove</button><button class="btn btn-neutral" data-act="modal-close">Cancel</button></div>');
 };
 ACTIONS['adm-gdrop-yes'] = function (el) {
   var email = grantKey(el.getAttribute('data-email')), e = top(), k = packById(e.p && e.p.pack) || PACKS[0];
