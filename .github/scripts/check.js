@@ -493,6 +493,12 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (!html.includes('--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;')) e.push('day panels must use --edge lines and no shadow');
         return e;
       } }
+    ,{ what: 'the night ground is #141414, as dark as Brilliant\'s, one colour in the whole app and every course (row 57)', since: '3.324.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const k of ['--bg', '--bg-deep', '--surface', '--nav', '--pn', '--bar']) if (!new RegExp('(?:^|;)\\s*' + k + ':#141414;').test(root)) e.push('night: ' + k + ' must be #141414');
+        if (!html.includes("BAR = { dark: '#141414'") || !html.includes("BAR_FRAMED = { dark: '#141414'")) e.push('night: the phone\'s top bar (BAR, BAR_FRAMED) must be #141414');
+        return e;
+      } }
     ,{ what: 'a panel\'s inside is the page\'s own colour, by day and at night: its border alone shows it (row 34)', since: '3.30.0, back 3.300.1', status: 'FINAL, the owner, 22 Dec 2026',
       test: () => { const e = [], v = (b, k) => (new RegExp('(?:^|;)' + k + ':([^;]+);').exec(b) || [])[1];
         for (const [n, b] of [['night', root], ['day', light]]) { const g = v(b, '--bg');
