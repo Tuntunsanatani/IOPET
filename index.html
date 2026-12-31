@@ -1289,7 +1289,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .nav-ic{position:relative;display:flex;align-items:center;justify-content:center;width:70px;height:40px;border-radius:var(--r-pill)}
 .nav-ic:before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;border-radius:var(--r-pill);background:var(--navsel);opacity:0;transform:scaleX(.6);transition:opacity var(--t-quick) var(--ease-quick),transform var(--t-quick) var(--ease-quick)}
 .nav-item svg{position:relative;display:block;width:35px;height:35px}
-.nav-item .nav-hm{width:36px}   /* 3.316.0 (the owner's drawing) Home: a true pentagon with a door cut out (tools/icon-kit/settings/marks.js). 36 wide, so that its middle is the pill's on a whole pixel and the door's edges are sharp */
+.nav-item .nav-hm{width:36px}   /* 3.316.0 (the owner's drawing) Home: a true pentagon with a door cut out (tools/icon-kit/settings/marks.js). 36 wide, so that its middle is the pill's on a whole pixel and the door's edges are sharp; 3.325.0 Progress and You (his drawings) the same */
 .nav-lbl{display:block;font-size:var(--fs-lg);font-weight:400;line-height:1.2;margin-top:4px}   /* 3.12.0 (was 24px: bigger than the page titles) */
 .nav-item.active{color:var(--ink)}
 .nav-item.active .nav-ic:before{opacity:1;transform:none}
@@ -2516,11 +2516,11 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
           <span class="nav-lbl">Topics</span>
         </button>
         <button class="nav-item" data-act="tab" data-tab="progress">
-          <span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></span>
+          <span class="nav-ic"><svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M4 31V15H11V31zM14 31V7H22V31zM25 31V15H32V31z"/></svg></span>
           <span class="nav-lbl">Progress</span>
         </button>
         <button class="nav-item" data-act="tab" data-tab="profile">
-          <span class="nav-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg></span>
+          <span class="nav-ic"><svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M14 3H22L24 8L23 12L20 15H16L13 12L12 8zM5 31V19L9 14H12.1716L15.1716 17H20.8284L23.8284 14H27L31 19V31z"/></svg></span>
           <span class="nav-lbl">You</span>
         </button>
       </div>
@@ -10052,7 +10052,7 @@ var LI_PATHS = {
   sync: '<path d="M19 9a7 7 0 0 0-12.5-2.5M5 15a7 7 0 0 0 12.5 2.5"/><path d="M6 3.5v3.2h3.2M18 20.5v-3.2h-3.2"/>',
   flag: '<path transform="scale(1.090909)" fill="currentColor" fill-rule="evenodd" stroke="none" d="' + SHARP.flag + '"/>',   /* 3.314.0; one shape, so no stroke lies over another in a see-through colour (3.291.3) */
   logout: '<path d="M14 4.5H6.5v15H14"/><path d="M10.5 12h9M16.5 8.5L20 12l-3.5 3.5"/>',
-  chart: '<path d="M5 20V11M12 20V4M19 20v-6"/>',
+  chart: '<path transform="scale(.705882) translate(-1 -2)" fill="currentColor" stroke="none" d="M4 31V15H11V31zM14 31V7H22V31zM25 31V15H32V31z"/>',   /* 3.325.0 the bar's Progress (marks.js), at 34 px one unit is one pixel */
   plus: '<path d="M12 5v14M5 12h14"/>',                                 /* 3.29.0 the stepper, which wrote "+" and "−" as letters */
   minus: '<path d="M5 12h14"/>',
   up: '<path d="M12 19V5M6 11l6-6 6 6"/>',                               /* 3.29.0 week on week (was the letter ▲) */
