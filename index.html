@@ -99,7 +99,7 @@
   --done-bg:#261E15;--new-ink:#FFFFFF;--path-done:#261E15;--veil:rgba(28,28,28,.5);--fld-note:#4A4A4A;--veil-c:28,28,28;--done-line:#FF8D23;--lip:6px;
   --win:#2DCC5A;--miss-sheet:#2E2E2E;--off:#222222;   /* 3.32.0 a right answer, as vivid as Brilliant's (measured: sheet #00350D, button #22B14C); a miss is neutral; not ready lies faint */
   --right:#2FEB64;--right-opt:var(--right);--right-opt-ink:var(--right);--right-lip:#25B84E;--right-sheet:#0E4520;--right-opt-bg:#0A2914;--right-ink:#6CF294;--on-right:#FFFFFF;   /* 3.42.0 a right answer: Brilliant's green one step brighter (the owner, back from the leaf of 3.41.0, which looked dull on the phone). Same hue (137°) and saturation as 3.40's #2DCC5A, more light: brighter colours are felt as more pleasant, saturated ones as more exciting (Valdez & Mehrabian 1994), so it keeps both. White words (1.6:1 dark, 1.8:1 light, the owner's choice); the ✓ white on the deeper green (FINAL 7). --win stays for the set's dots (FINAL 4) */
-  --edge:#363636;--bw-edge:2px;--edge-in:inset 0 0 0 .34px var(--edge);   /* 3.30.0 Brilliant's rule, measured on the owner's phone: the panel IS the ground and its border
+  --edge:#363636;--bw-edge:2px;--edge-in:inset 0 0 0 0 transparent;   /* 3.30.0 Brilliant's rule, measured on the owner's phone: the panel IS the ground and its border
      shows it (#2C2C2C on #141414; #E5E5E5 on white), 7 px at 3x = 2.33 px. A browser floors a border to whole px, so the border is
      2 px and --edge-in, the same colour inside it, adds the last .34 px (7 px exactly at 3x) */
   --line:#363636;--outline:#757575;--ok-tint:rgba(47,211,154,.10);--field-bad:#C8574F;--bad-tint:rgba(255,69,58,.06);--line-2:#474747;--lip:transparent;--fill:rgba(255,255,255,.06);--dot-ring:rgba(255,255,255,.05);--fill-2:rgba(255,255,255,.11);--ink-skip:rgba(242,242,242,.75);   /* 3.33.3 Skip's word: the ink at 75 % (§0) */
@@ -141,7 +141,7 @@
   --warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);   /* a warning or an info box has no hue of its own; 3.29.0 a panel like any other */
   --info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);
   --pur-bg:var(--primary-soft);--pur-line:var(--line-2);
-  --nav:#1C1C1C;--nav-0:rgba(28,28,28,0);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#303030;--pn:#1C1C1C;--bar-track:#494949;--pn-line:#333333;--pn-shade:none;--pn-en:#6C6C6C;
+  --nav:#1C1C1C;--nav-0:rgba(28,28,28,0);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#303030;--pn:#1C1C1C;--bar-track:#494949;--pn-line:var(--edge);--pn-shade:none;--pn-en:#6C6C6C;
   --pn-on:#241D12;--pn-on-line:#4A3A1F;   /* a chapter on the go or passed: a faint warmth of the flame on its panel */
   --tap-line:var(--primary);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--cv-gl:rgba(40,40,40,.68);--cv-gl-on:rgba(54,54,54,.76);   /* a touch on a chapter: the course colour (green is for "right") */
   --modal:var(--surface);--scrim:rgba(0,0,0,.66);--toast:#323232;--shadow:rgba(0,0,0,.5);
@@ -176,7 +176,7 @@
        motion    --t-press a finger down · --t-state one thing changes colour (focus, right, wrong, ready) · --t-fade a
                  thing appears or goes in place; --ease-swift what answers a touch, --ease-std a fade or a two-way move */
   --outline-on:#A0A0A0;--ctl-on:#303030;
-  --bw:1px;--bw-in:var(--bw);--bw-ctl:1.5px;--ring:1px;--bw-opt:1.6px;   /* 3.169.0 (the owner): an option's and a typed answer's line, 20 % under the 2 px edge, the same in every state */
+  --bw:var(--bw-edge);--bw-in:var(--bw-edge);--bw-ctl:var(--bw-edge);--ring:0px;--bw-opt:var(--bw-edge);   /* 3.322.0 (the owner, 30 Dec 2026, Brilliant's measure) one border in the whole app: 2 px in --edge, options, fields, buttons and panels alike; a state changes its colour, never its width */
   --h-ctl:56px;--h-btn:48px;--h-row:48px;--tap:44px;--ic:24px;--ic-sm:20px;--ic-xs:16px;
   --sp-icon:8px;--sp-rel:8px;--sp-in:16px;--sp-grp:16px;--sp-sec:24px;
   --t-press:120ms;--t-state:180ms;--t-fade:200ms;--t-q-out:200ms;--t-q-in:220ms;--t-q-in-o:130ms;--ease-q-out:cubic-bezier(.4,0,1,1);--q-out-x:-8%;--q-in-x:50%;--ease-std:cubic-bezier(.4,0,.2,1);--t-show:640ms;--t-rp:1600ms;--t-rp-tap:500ms;--t-tick:140ms;--t-away:360ms;--t-xfade:500ms;--t-snap:1ms;--ease-show:cubic-bezier(.45,0,.2,1);
@@ -209,7 +209,7 @@
   --cta:#FF8D23;--on-cta:#000000;--on-mark:#141414;
   --gold:#8A5A00;--gold-ink:#8A5A00;--gold-fill:#FFC400;--gold-soft:#FFF6D6;
   --wrong:#D92D20;--wrong-soft:#FDECEA;--wrong-ink:#B42318;--on-wrong:#FFFFFF;--skel-hi:rgba(255,255,255,.8);   /* 3.13.0 the wrong-answer panel: a soft pink (ink 16:1) */
-  --g-line:var(--outline);--scrim-soft:rgba(20,20,20,.40);--logo-flame:#F29A0B;--outline-on:#5E5E5E;--ctl-on:#FFFFFF;
+  --g-line:var(--edge);--scrim-soft:rgba(20,20,20,.40);--logo-flame:#F29A0B;--outline-on:#5E5E5E;--ctl-on:#FFFFFF;
   --good:#0B9468;--good-soft:#E3F7EF;--good-ink:#0E7C5A;--good-lip:#087553;--neutral:#363636;--on-neutral:#FFFFFF;--neutral-lip:#000000;
   --haze:rgba(0,0,0,0);--haze-2:rgba(0,0,0,0);--hero-1:var(--surface);--hero-2:var(--surface);--hero-3:var(--surface);
   --chart:#E3E3E3;--track:rgba(20,20,20,.08);--glow:rgba(20,20,20,.04);
@@ -249,7 +249,7 @@ sub,sup{font-size:.72em;line-height:0}
    set by zoomSet()). Lying (landscape, 900 px and wider): a set or a paper uses the width (.phone.wide, below); every other
    page stays the phone's column. On a phone nothing here applies (--k is 1). */
 @media (min-width:500px) and (min-height:560px){
-  .phone{width:412px;height:100%;max-height:none;border-radius:0;box-shadow:0 0 0 1px var(--line);zoom:var(--k,1)}
+  .phone{width:412px;height:100%;max-height:none;border-radius:0;box-shadow:0 0 0 1px var(--edge);zoom:var(--k,1)}
 }
 @media (min-width:500px) and (min-height:560px) and (orientation:portrait){
   .qz .qr-text{max-height:55vh}   /* a tall screen: the reason (Why?) gets more of it */
@@ -339,7 +339,7 @@ sub,sup{font-size:.72em;line-height:0}
 .num{font-family:var(--font-display);font-weight:700;font-variant-numeric:tabular-nums}
 .muted{color:var(--ink2)}
 .small{font-size:var(--fs-xs);line-height:1.5;letter-spacing:var(--ls-xs)}
-.card{background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:20px}
+.card{background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:20px}
 .card>*+*{margin-top:12px}
 /* BUTTONS: one primary per screen — the ink pill (white in dark); others are a white pill or a text link. A press sinks 2px, no bounce. */
 /* 3.22.0 ONE BUTTON FAMILY (DESIGN.md §5, §1c). Every button is 56 px (--h-ctl) with its words in its middle; they were
@@ -352,10 +352,10 @@ sub,sup{font-size:.72em;line-height:0}
 .btn:not([disabled]):active,.btn.prs{transition-duration:var(--t-press-dn)}   /* 3.250.0 (the owner, 14 Dec 2026): every tap, light or firm, presses the button fully (it is down in 90 ms, quick from the start) and works at once; 3.248.0's rule that a light tap does nothing is gone (a tired or gentle finger is a real press) */
 .btn-primary{background:var(--cta);color:var(--on-cta);box-shadow:var(--shadow-cta)}
 .btn-primary:active,.btn-primary.prs{transform:translateY(4px);box-shadow:0 0 0 var(--purple-dark)}   /* 3.10.0 pressed: it sits down on its edge */
-.btn-sec,.btn-line,.q-skip{background:transparent;border:var(--bw-ctl) solid var(--outline);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);box-shadow:none}
+.btn-sec,.btn-line,.q-skip{background:transparent;border:var(--bw-ctl) solid var(--edge);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);box-shadow:none}
 .btn-sec,.btn-line{color:var(--ink)}
 .q-skip{color:var(--ink-skip)}   /* 3.33.1 Skip: its word a quarter fainter (the owner, §0): it must never call louder than Check. 3.33.3 the owner's pick: the ink at exactly 75 % */
-.btn-danger{background:var(--bad-bg);border:1px solid var(--bad-line);color:var(--bad-ink)}
+.btn-danger{background:var(--bad-bg);border:var(--bw-edge) solid var(--bad-line);color:var(--bad-ink)}
 .link{display:inline-block;color:var(--ink2);font-size:var(--fs-md);font-weight:600;padding:12px 8px;letter-spacing:var(--ls-md);transition:opacity var(--t-quick) var(--ease-quick)}   /* 3.24.0 one text action: grey, 15 px (orange was on Cancel, Close and Copy too); orange only where it moves you between accounts (.acc, the owner's "Create account") */
 .link.acc{color:var(--primary-ink)}
 .auth-switch .link{font-size:inherit;font-weight:700;padding:12px 4px}   /* inside a sentence: the sentence's size, bold; still 44 px to touch (3.22.0) */
@@ -364,7 +364,7 @@ sub,sup{font-size:.72em;line-height:0}
 .li.trend{margin:-2px 4px 0 0}   /* 3.29.0 the week-on-week arrow before its words */
 .pbar>i{display:block;height:100%;border-radius:var(--r-pill);background:var(--primary)}
 .pbar.thin{height:6px;margin-top:8px}
-.icon-btn{flex:none;width:var(--tap);height:var(--tap);border-radius:50%;background:var(--surface);border:var(--bw) solid var(--line-2);font-size:17px;line-height:1;text-align:center;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);transition:background-color var(--t-quick) var(--ease-quick)}
+.icon-btn{flex:none;width:var(--tap);height:var(--tap);border-radius:50%;background:var(--surface);border:var(--bw) solid var(--edge);font-size:17px;line-height:1;text-align:center;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);transition:background-color var(--t-quick) var(--ease-quick)}
 .icon-btn svg{width:22px;height:22px}
 .icon-btn[data-act=back]{border:0;background:none;color:var(--ink-x);position:relative;top:-22px;left:-12px}   /* 3.37.0 the owner: every Back is an arrow (←) in the X's place (§12.18): no circle, its grey, 12 px up and left */
 .icon-btn[data-act=back]:active{background:var(--fill)}
@@ -378,9 +378,9 @@ sub,sup{font-size:.72em;line-height:0}
 .paper .q-header .icon-btn[data-act=quit]:active,.sm-top .icon-btn[data-act=home]:active{background:var(--fill)}
 .rv-nav .icon-btn .li{width:30px;height:30px;stroke-width:1.4}
 .icon-btn:active{background:var(--surface-2)}
-.alert{background:var(--warn-bg);border:var(--bw-edge) solid var(--pg-line,var(--warn-line));border-radius:var(--r-md);padding:12px 16px;font-size:var(--fs-xs);font-weight:600;color:var(--warn-ink);line-height:1.5;box-shadow:var(--edge-in);letter-spacing:var(--ls-xs)}
+.alert{background:var(--warn-bg);border:var(--bw-edge) solid var(--edge);border-radius:var(--r-md);padding:12px 16px;font-size:var(--fs-xs);font-weight:600;color:var(--warn-ink);line-height:1.5;box-shadow:var(--edge-in);letter-spacing:var(--ls-xs)}
 .alert.warn{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad-ink)}
-.alert.info{background:var(--info-bg);border-color:var(--pg-line,var(--info-line));color:var(--info-ink)}
+.alert.info{background:var(--info-bg);border-color:var(--edge);color:var(--info-ink)}
 .empty{text-align:center;padding:24px 16px}
 .empty-ico{font-size:34px;color:var(--ink3)}
 .empty-t{font-size:var(--fs-lg);font-weight:600;margin-top:8px;letter-spacing:var(--ls-lg)}
@@ -395,7 +395,7 @@ sub,sup{font-size:.72em;line-height:0}
 .cp.g{background:var(--good-soft);border-color:transparent;color:var(--good-ink)}
 .cp.y{background:var(--gold-soft);border-color:transparent;color:var(--gold)}   /* 3.10.0 a reward (XP earned) is gold */
 /* the Mark of a card: a neutral chip (3.10.0) — white is only for the one button to press */
-.cp.lvl{background:transparent;border-color:var(--line);color:var(--ink2);font-weight:600;letter-spacing:.3px}   /* 3.10.0 a label: outlined grey, below the violet state chip */
+.cp.lvl{background:transparent;border-color:var(--edge);color:var(--ink2);font-weight:600;letter-spacing:.3px}   /* 3.10.0 a label: outlined grey, below the violet state chip */
 /* a line icon (24px grid, 2px stroke) — every UI icon of the app is one of these, never a picture */
 .li{display:inline-block;flex:none;width:24px;height:24px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .li-q{fill-opacity:.4}   /* 3.311.0 (the owner) the grey card behind, in the Course mark: the front one's own colour, fainter, so it is grey on any ground */
@@ -405,13 +405,13 @@ sub,sup{font-size:.72em;line-height:0}
    are the sign-in field now: no fill of their own, a line that can be seen (--outline, 3:1), 56 px, the button's
    corners; in use --outline-on with a 1 px ring and the inside one step lighter. They were a filled grey box with a
    faint line that turned orange in use (orange is the button's). "Show" is the same eye as on the sign-in page. */
-.input-wrap{display:flex;align-items:center;min-height:var(--h-ctl);background:transparent;border:var(--bw-ctl) solid var(--outline);border-radius:var(--r-btn);padding:0 var(--sp-in);transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift),box-shadow var(--t-state) var(--ease-swift)}
+.input-wrap{display:flex;align-items:center;min-height:var(--h-ctl);background:transparent;border:var(--bw-ctl) solid var(--edge);border-radius:var(--r-btn);padding:0 var(--sp-in);transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift),box-shadow var(--t-state) var(--ease-swift)}
 .input-wrap:focus-within,textarea.ta:focus{border-color:var(--outline-on);background:var(--ctl-on);box-shadow:0 0 0 var(--ring) var(--outline-on)}
 .input-wrap input{flex:1;min-width:0;width:100%;padding:12px 4px;font-size:var(--fs-in)}
 .input-wrap .au-eye{margin-right:-8px}
 .input-icon{flex:none;width:var(--ic);display:flex;justify-content:center;color:var(--ink3);font-size:var(--fs-md);letter-spacing:var(--ls-md)}
 .field-lbl{display:block;font-size:var(--fs-xs);font-weight:600;color:var(--ink2);letter-spacing:var(--ls-xs);margin-bottom:8px}
-textarea.ta{display:block;width:100%;min-height:110px;resize:none;background:transparent;border:var(--bw-ctl) solid var(--outline);border-radius:var(--r-btn);padding:12px var(--sp-in);font-size:var(--fs-in);line-height:1.45;transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift),box-shadow var(--t-state) var(--ease-swift)}
+textarea.ta{display:block;width:100%;min-height:110px;resize:none;background:transparent;border:var(--bw-ctl) solid var(--edge);border-radius:var(--r-btn);padding:12px var(--sp-in);font-size:var(--fs-in);line-height:1.45;transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift),box-shadow var(--t-state) var(--ease-swift)}
 input[type=date]{color-scheme:inherit}
 
 /* ── SPLASH (3.9.2; 3.297.0 the owner: the lamp first, then it goes to the left and IOPET comes in, letter by letter) ──
@@ -465,7 +465,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 
 /* ── AUTH ── */
 .auth-sub{font-size:var(--fs-xs);color:var(--cream60);margin-top:4px !important;letter-spacing:var(--ls-xs)}
-.auth-error{display:none;background:var(--bad-bg);border:1px solid var(--bad-line);border-radius:var(--r-md);padding:8px 12px;font-size:var(--fs-xs);font-weight:600;color:var(--bad-ink);line-height:1.45;letter-spacing:var(--ls-xs)}
+.auth-error{display:none;background:var(--bad-bg);border:var(--bw-edge) solid var(--bad-line);border-radius:var(--r-md);padding:8px 12px;font-size:var(--fs-xs);font-weight:600;color:var(--bad-ink);line-height:1.45;letter-spacing:var(--ls-xs)}
 .auth-error.show{display:block}
 .auth-switch{text-align:center;font-size:var(--fs-xs);color:var(--cream40);letter-spacing:var(--ls-xs)}
 .strength{height:4px;background:transparent;border-radius:var(--r-pill);overflow:hidden;margin-top:8px !important;transition:background-color var(--t-state) var(--ease-swift)}
@@ -565,7 +565,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
    3.21.0 (the owner: no aggressive white outlines) in use the border goes two steps up, not to ink: --outline-on with a
    1 px ring of the same (2.5 px of line at 6.4 : 1; it was 3.5 px of white), the inside one step lighter (--ctl-on), the
    icon in ink, and it still pops out 1.5 % and back (onAuFocus). Its corners are the button's (16; they were 14). */
-.au-iw{display:flex;align-items:center;min-height:var(--h-ctl);background:transparent;border:var(--bw-ctl) solid var(--outline);border-radius:var(--r-btn);padding:0 8px 0 var(--sp-in);transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift),box-shadow var(--t-state) var(--ease-swift)}
+.au-iw{display:flex;align-items:center;min-height:var(--h-ctl);background:transparent;border:var(--bw-ctl) solid var(--edge);border-radius:var(--r-btn);padding:0 8px 0 var(--sp-in);transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift),box-shadow var(--t-state) var(--ease-swift)}
 .au-iw>.li{width:var(--ic-sm);height:var(--ic-sm);color:var(--ink3);flex:none;transition:color var(--t-state) var(--ease-swift)}
 .au-iw input{flex:1;min-width:0;height:calc(var(--h-ctl) - 2 * var(--bw-ctl));margin-left:var(--sp-icon);padding:0;background:none;border:0;outline:0;font:inherit;font-size:var(--fs-in);color:var(--ink)}
 .au-iw input::placeholder{color:var(--ink3)}
@@ -709,14 +709,14 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .q-level .chi{margin-right:8px}
 .q-text{font-size:var(--fs-xl);font-weight:var(--fw-q);line-height:1.6}
 .opts>.opt-btn+.opt-btn{margin-top:8px}
-.opt-btn{display:flex;align-items:center;width:100%;min-height:58px;background:var(--surface);border:var(--bw-ctl) solid var(--line-2);box-shadow:var(--shadow-1);border-radius:var(--r-md);padding:12px 16px;font-size:var(--fs-lg);font-weight:600;line-height:1.4;text-align:left;transition:transform var(--t-press) var(--ease-swift),border-color var(--t-press) var(--ease-swift),background-color var(--t-press) var(--ease-swift)}
+.opt-btn{display:flex;align-items:center;width:100%;min-height:58px;background:var(--surface);border:var(--bw-ctl) solid var(--edge);box-shadow:var(--shadow-1);border-radius:var(--r-md);padding:12px 16px;font-size:var(--fs-lg);font-weight:600;line-height:1.4;text-align:left;transition:transform var(--t-press) var(--ease-swift),border-color var(--t-press) var(--ease-swift),background-color var(--t-press) var(--ease-swift)}
 .opt-btn:active{transform:scale(.98)}
 .opt-btn[disabled],.opt-btn[aria-disabled=true]{cursor:default;transform:none}
 /* 3.10.0 right: filled green; wrong: a vermilion outline with only a trace of fill — fill against outline tells them apart without colour */
-.opt-btn.correct{background:var(--good-soft);border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}   /* 3.10.0 the right answer is filled, */
-.opt-btn.wrong{background:var(--surface);border-color:var(--wrong);box-shadow:inset 0 0 0 1px var(--wrong)}   /* the wrong pick only outlined */
+.opt-btn.correct{background:var(--good-soft);border-color:var(--good);box-shadow:none}   /* 3.10.0 the right answer is filled, */
+.opt-btn.wrong{background:var(--surface);border-color:var(--wrong);box-shadow:none}   /* the wrong pick only outlined */
 .opt-btn.dim{opacity:.55;box-shadow:none}
-.opt-key{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;font-size:var(--fs-xs);font-weight:700;color:var(--ink2);margin-right:12px}
+.opt-key{flex:none;width:28px;height:28px;border-radius:50%;border:var(--bw-edge) solid var(--edge);display:flex;align-items:center;justify-content:center;font-size:var(--fs-xs);font-weight:700;color:var(--ink2);margin-right:12px}
 .opt-key .li{stroke-width:3}
 .opt-btn.correct .opt-key{background:var(--good);border-color:var(--good);color:var(--on-mark)}
 .opt-btn.wrong .opt-key{background:var(--wrong);border-color:var(--wrong);color:var(--on-wrong)}
@@ -842,14 +842,14 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pi-kick{font-size:var(--fs-xs);font-weight:700;letter-spacing:var(--ls-cap);text-transform:uppercase;color:var(--primary)}
 .pi-name{font-family:var(--font-display);font-size:var(--fs-2xl);font-weight:700;line-height:1.25;margin-top:4px;letter-spacing:var(--ls-2xl)}
 .pi-facts{display:flex}
-.pi-fact{flex:1;min-width:0;background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:12px 8px;text-align:center}
+.pi-fact{flex:1;min-width:0;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:12px 8px;text-align:center}
 .pi-fact+.pi-fact{margin-left:12px}
 .pi-fact b{display:block;font-size:var(--fs-2xl);line-height:1.2;letter-spacing:var(--ls-2xl)}
 .pi-fact span{font-size:var(--fs-xs);color:var(--ink2);letter-spacing:var(--ls-xs)}
 .pi-rule{display:flex;align-items:flex-start;font-size:var(--fs-md);line-height:1.5;letter-spacing:var(--ls-md)}
 .pi-rule+.pi-rule{margin-top:8px}
 .pi-rule .li{flex:none;margin:2px 8px 0 0;color:var(--green);stroke-width:3}
-.pi-pass{margin-top:16px;padding-top:12px;border-top:var(--bw-in) solid var(--pg-line,var(--line))}
+.pi-pass{margin-top:16px;padding-top:12px;border-top:var(--bw-in) solid var(--edge)}
 .paper-intro .btn-primary{margin-top:24px}
 .pr-score{text-align:center;margin-top:8px !important}
 .pr-big{font-size:64px;font-weight:700;line-height:1}
@@ -870,7 +870,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .sum-head .chi{margin:0 auto 8px}
 .summary-label{font-size:var(--fs-md);color:var(--ink2);margin-top:4px;letter-spacing:var(--ls-md)}
 .stat-grid{display:flex}
-.stat-box{flex:1;min-width:0;background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:12px 8px;text-align:center}
+.stat-box{flex:1;min-width:0;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:12px 8px;text-align:center}
 .stat-box+.stat-box{margin-left:12px}
 .stat-box .chi{margin:0 auto}
 .stat-val{font-size:var(--fs-2xl);line-height:1.2;margin-top:8px;letter-spacing:var(--ls-2xl)}
@@ -941,7 +941,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .sk-t{font-size:var(--fs-xl);font-weight:700;margin-top:8px;animation:rise .4s ease-out .35s both;letter-spacing:var(--ls-xl)}
 .sk-week{display:flex;justify-content:center;margin-top:24px}
 .sk-d{display:flex;flex-direction:column;align-items:center;width:40px;font-size:var(--fs-xs);font-weight:600;color:var(--ink3);animation:rise .35s ease-out both;animation-delay:calc(.45s + var(--i) * 60ms);letter-spacing:var(--ls-xs)}
-.sk-d i{width:32px;height:32px;margin-bottom:4px;border-radius:50%;border:2px solid var(--line-2);display:flex;align-items:center;justify-content:center;color:var(--on-mark)}
+.sk-d i{width:32px;height:32px;margin-bottom:4px;border-radius:50%;border:var(--bw-edge) solid var(--edge);display:flex;align-items:center;justify-content:center;color:var(--on-mark)}
 .sk-d.on i{background:var(--gold);border-color:var(--gold)}
 [data-theme="light"] .sk-d.on i{background:var(--gold-fill);border-color:var(--gold-fill)}
 .sk-d i .li{width:16px;height:16px;fill:currentColor;stroke:none}
@@ -993,7 +993,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .rv-chip.bad{background:var(--wrong-soft);color:var(--wrong-ink)}
 .rv-chip.skip{background:var(--surface-2);color:var(--ink2)}
 .m-card .rv-q{margin-top:16px}
-.m-card .rv-x{color:var(--ink);font-size:var(--fs-md);line-height:1.7;margin-top:16px;padding-top:16px;border-top:1px solid var(--line);letter-spacing:var(--ls-md)}
+.m-card .rv-x{color:var(--ink);font-size:var(--fs-md);line-height:1.7;margin-top:16px;padding-top:16px;border-top:var(--bw-edge) solid var(--edge);letter-spacing:var(--ls-md)}
 .rv-nav{display:flex;align-items:center;justify-content:space-between;margin-top:20px !important}
 .rv-nav .btn{flex:1;min-width:0;margin:0 12px}
 .rv-nav .icon-btn[disabled]{background:var(--off);border-color:var(--off);color:var(--ink-off)}   /* 3.32.1 the same not-ready look */
@@ -1009,17 +1009,17 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .card-sub{font-size:var(--fs-xs);color:var(--ink3);margin-top:4px !important;letter-spacing:var(--ls-xs)}
 .mk{font-size:var(--fs-xs);font-weight:600;color:var(--ink3);margin-left:8px;letter-spacing:var(--ls-xs)}   /* a chapter's Mark: a quiet tag after its name, never joined with a dot */
 .mt-sep{margin-left:16px;color:var(--ink3)}   /* a second fact on the same line: space apart, quieter */
-.trow{display:grid;grid-template-columns:1fr 80px 64px;align-items:center;padding:12px 0;border-top:var(--bw-in) solid var(--pg-line,var(--line));font-size:var(--fs-sm);letter-spacing:var(--ls-sm)}
+.trow{display:grid;grid-template-columns:1fr 80px 64px;align-items:center;padding:12px 0;border-top:var(--bw-in) solid var(--edge);font-size:var(--fs-sm);letter-spacing:var(--ls-sm)}
 .trow b{text-align:right;font-weight:600;font-size:var(--fs-md);letter-spacing:var(--ls-md)}
 .trow.thead{border-top:0;padding:4px 0 0;font-size:var(--fs-xs);color:var(--ink3);letter-spacing:var(--ls-xs)}
 .trow.thead span{text-align:right}
-.sess{display:flex;align-items:center;padding:12px 0;border-top:var(--bw-in) solid var(--pg-line,var(--line))}
+.sess{display:flex;align-items:center;padding:12px 0;border-top:var(--bw-in) solid var(--edge)}
 .sess-t{font-size:var(--fs-md);font-weight:600;letter-spacing:var(--ls-md)}
 .sess-s{font-size:var(--fs-xs);color:var(--ink3);margin-top:4px;letter-spacing:var(--ls-xs)}
 .sess-r{text-align:right;margin-left:12px}
 .sess-v{font-size:var(--fs-md);font-weight:600;letter-spacing:var(--ls-md)}
 .prog-grid{display:grid;grid-template-columns:1fr 1fr;grid-gap:12px;gap:12px}
-.prog-stat{background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:16px}
+.prog-stat{background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:16px}
 .prog-stat .chi{display:block;margin-bottom:8px}
 .prog-stat-val{font-size:var(--fs-3xl);line-height:1.1;letter-spacing:var(--ls-3xl)}
 .prog-stat-lbl{font-size:var(--fs-sm);font-weight:600;margin-top:2px;letter-spacing:var(--ls-sm)}
@@ -1037,7 +1037,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .mrow-name{flex:1;min-width:0;font-size:var(--fs-sm);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:var(--ls-sm)}
 .mrow.locked .mrow-name{color:var(--ink3);font-weight:400}   /* 3.10.0 shade = state, as on Topics */
 .mrow-val{flex:none;font-size:var(--fs-xs);font-weight:600;color:var(--ink2);margin-left:8px;display:flex;letter-spacing:var(--ls-xs)}
-.srow{display:flex;align-items:center;justify-content:space-between;font-size:var(--fs-sm);padding-top:8px;border-top:1px solid var(--line);letter-spacing:var(--ls-sm)}
+.srow{display:flex;align-items:center;justify-content:space-between;font-size:var(--fs-sm);padding-top:8px;border-top:var(--bw-edge) solid var(--edge);letter-spacing:var(--ls-sm)}
 .srow b{font-family:var(--font-display);font-weight:700}
 
 /* ── PROFILE + SUB-SCREENS ── */
@@ -1124,16 +1124,16 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .crop-zoom input::-moz-range-track,.de-rw input::-moz-range-track{height:4px;border-radius:var(--r-pill);background:var(--mark-off)}
 .crop-zoom input::-webkit-slider-thumb,.de-rw input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border:0;border-radius:50%;background:var(--knob);box-shadow:var(--knob-shadow)}
 .crop-zoom input::-moz-range-thumb,.de-rw input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--knob);box-shadow:var(--knob-shadow)}
-.ach-strip{transition:background-color var(--t-quick) var(--ease-quick);display:flex;align-items:center;width:100%;background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:8px 16px;text-align:left}   /* 3.310.0 (the owner) a thin tile: the star and the name in its middle, no count */
+.ach-strip{transition:background-color var(--t-quick) var(--ease-quick);display:flex;align-items:center;width:100%;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:8px 16px;text-align:left}   /* 3.310.0 (the owner) a thin tile: the star and the name in its middle, no count */
 .ach-strip .chi{margin-right:12px}
 .ach-strip-t{display:block;font-size:var(--fs-lg);font-weight:600;letter-spacing:var(--ls-lg)}
 .ach-strip .menu-arrow{margin-left:8px}
-.bg-profile,.bg-progress,.paper-intro{--pg-line:var(--fld-note);--bw-edge:var(--bw-opt);--bw-in:var(--bw-opt);--edge-in:inset 0 0 0 0 transparent}   /* 3.309.0 (the owner, 24 Dec 2026) one line on a page of panels: 3.310.0 (the owner) and one quiet colour, the row's value's: border, rules, value and ›. A panel's border and the rules inside it are as thick as each other (an option's 1.6 px; they were 2.33 and 1). The Topics path and the quiz keep their FINAL lines */
-.menu-group{background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));box-shadow:var(--edge-in);border-radius:var(--r-lg);overflow:hidden}
+.bg-profile,.bg-progress,.paper-intro{--pg-line:var(--fld-note)}   /* 3.309.0 (the owner, 24 Dec 2026) one line on a page of panels: 3.310.0 (the owner) and one quiet colour, the row's value's: border, rules, value and ›. A panel's border and the rules inside it are as thick as each other (an option's 1.6 px; they were 2.33 and 1). The Topics path and the quiz keep their FINAL lines */
+.menu-group{background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-lg);overflow:hidden}
 .menu-group>*{margin:0 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important}
-.menu-group>*+*{border-top:var(--bw-in) solid var(--pg-line,var(--line)) !important}
+.menu-group>*+*{border-top:var(--bw-in) solid var(--edge) !important}
 .menu-group>.card{padding:12px 16px}   /* 3.24.0 a control in a group keeps the rows' edges */
-.menu-item{display:flex;align-items:center;width:100%;min-height:64px;background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));box-shadow:var(--edge-in);border-radius:var(--r-md);padding:12px 16px;margin-top:8px !important;text-align:left;transition:background-color var(--t-quick) var(--ease-quick)}
+.menu-item{display:flex;align-items:center;width:100%;min-height:64px;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-md);padding:12px 16px;margin-top:8px !important;text-align:left;transition:background-color var(--t-quick) var(--ease-quick)}
 .menu-group>.menu-item,.menu-group>.toggle-row{margin-top:0 !important;min-height:72px;padding-top:16px;padding-bottom:16px}.menu-group>.faq-item{margin-top:0 !important;padding:4px 0}   /* 3.145.3 a row in a group has no gap above it (the 8 px gap showed the group's edge as a step, the owner); the 8 px goes inside the row, half above and half below, so the rows stay where they were */
 .menu-item:active,.menu-item.press,.ach-strip:active,.ach-strip.press{background:var(--surface-2)}   /* 3.295.8 (the owner) a row or tile greys under the finger, and stays grey while the sheet it opened is up */
 .menu-ico{flex:none;width:40px;height:40px;display:flex;align-items:center;justify-content:center;margin-right:12px}
@@ -1145,7 +1145,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .li.li-go{display:block;width:20px;height:20px;color:var(--pg-line,var(--edge))}.co-row .li-go{color:var(--line-2)}   /* 3.308.0 (the owner) a row's ›: as large as the Back's head, in the 20 px place it had, so no word moves (rowGo); as faint as its own panel's border */
 .menu-item.wrap .menu-meta{white-space:normal;text-align:right;line-height:1.35}
 .menu-item.danger .menu-lbl{color:var(--wrong-ink)}
-.sign-out{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--h-btn);padding:8px 16px;background:transparent;border:var(--bw-ctl) solid var(--outline);border-radius:var(--r-pill);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);color:var(--ink2);margin-top:24px !important;transition:transform var(--t-press) var(--ease-swift)}
+.sign-out{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--h-btn);padding:8px 16px;background:transparent;border:var(--bw-ctl) solid var(--edge);border-radius:var(--r-pill);font-weight:var(--fw-btn);letter-spacing:var(--ls-btn);color:var(--ink2);margin-top:24px !important;transition:transform var(--t-press) var(--ease-swift)}
 .sign-out .mi{margin-right:8px}
 .sign-out:active{transform:scale(.98)}
 .sub-header{display:flex;align-items:center}
@@ -1154,7 +1154,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .sub-header.titled .icon-btn[data-act=back]{top:-16px;align-self:flex-start}   /* 3.217.0 (the owner, 12 Dec 2026): every Back on the quiz X's line, its centre 24 px down (3.199.0) */
 .sub-header.titled .sub-title{margin-left:0;align-self:flex-start;position:relative;top:-7.5px}   /* 3.320.0 (the owner) on the arrow's line, 24 px down; the page under it stays where it was */
 .sub-header.titled+.sub{margin-top:-12px !important;padding-bottom:12px}   /* 3.320.0 a line under the title stays close to it */
-.toggle-row{display:flex;align-items:center;min-height:64px;background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));box-shadow:var(--edge-in);border-radius:var(--r-md);padding:12px 16px;margin-top:8px !important}
+.toggle-row{display:flex;align-items:center;min-height:64px;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-md);padding:12px 16px;margin-top:8px !important}
 .toggle-info{flex:1;min-width:0;padding-right:12px}
 .toggle-label{font-size:var(--fs-md);font-weight:600;letter-spacing:var(--ls-md)}
 .toggle-desc{font-size:var(--fs-xs);color:var(--cream60);margin-top:2px;line-height:1.45;letter-spacing:var(--ls-xs)}
@@ -1165,13 +1165,13 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .toggle.on:after{transform:translateX(20px)}
 .seg{display:flex;background:var(--fill);border-radius:var(--r-md);padding:4px}
 .seg-btn{flex:1;display:flex;align-items:center;justify-content:center;min-height:var(--tap);padding:0 4px;border-radius:calc(var(--r-md) - 4px);font-size:var(--fs-xs);font-weight:600;text-align:center;color:var(--ink2);transition:background-color var(--t-state) var(--ease-swift),box-shadow var(--t-state) var(--ease-swift),color var(--t-state) var(--ease-swift);letter-spacing:var(--ls-xs)}   /* 3.22.0 44 px to touch (it was 37) */
-.seg-btn.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}   /* 3.29.0 the chosen part: a panel's own line, not a shadow */
+.seg-btn.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-edge) var(--edge)}   /* 3.29.0 the chosen part: a panel's own line, not a shadow */
 .stepper{display:flex;align-items:center}
-.step-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);border-radius:50%;background:var(--surface);border:var(--bw) solid var(--line-2);color:var(--ink);transition:background-color var(--t-quick) var(--ease-quick)}
+.step-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);border-radius:50%;background:var(--surface);border:var(--bw) solid var(--edge);color:var(--ink);transition:background-color var(--t-quick) var(--ease-quick)}
 .step-btn:active{background:var(--surface-2)}
 .step-val{flex:1;text-align:center;font-family:var(--font-display);font-size:var(--fs-2xl);font-weight:700;letter-spacing:var(--ls-2xl)}
 .step-val small{display:block;font-family:var(--font-body);font-size:var(--fs-xs);font-weight:600;color:var(--cream60);letter-spacing:var(--ls-xs)}
-.goal-card{background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));border-radius:var(--r-lg);padding:20px;box-shadow:var(--edge-in)}
+.goal-card{background:var(--surface);border:var(--bw-edge) solid var(--edge);border-radius:var(--r-lg);padding:20px;box-shadow:var(--edge-in)}
 .goal-exam{font-family:var(--font-display);font-size:var(--fs-xl);font-weight:700;word-break:break-word;letter-spacing:var(--ls-xl)}
 .goal-date{font-size:var(--fs-xs);color:var(--cream60);margin-top:4px;letter-spacing:var(--ls-xs)}
 .goal-countdown{display:flex;background:var(--fill);border-radius:var(--r-md);padding:12px 8px;margin-top:16px}
@@ -1179,7 +1179,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .cd-num{font-family:var(--font-display);font-size:var(--fs-2xl);font-weight:700;line-height:1;letter-spacing:var(--ls-2xl)}
 .cd-lbl{font-size:var(--fs-xs);font-weight:600;color:var(--cream60);margin-top:4px;letter-spacing:var(--ls-xs)}
 .ach-grid{display:grid;grid-template-columns:1fr 1fr;grid-gap:12px;gap:12px}
-.ach-card{display:flex;flex-direction:column;justify-content:flex-start;background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:16px 8px;text-align:center;transition:transform var(--t-press) var(--ease-swift)}
+.ach-card{display:flex;flex-direction:column;justify-content:flex-start;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:16px 8px;text-align:center;transition:transform var(--t-press) var(--ease-swift)}
 .ach-card:active{transform:scale(.98)}
 .ach-card.earned{background:var(--surface)}   /* 3.10.0 earned: the icon in full colour and an ink name; no violet frame */
 .ach-card.locked .ach-name{color:var(--ink3);font-weight:400}
@@ -1195,7 +1195,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .ach-desc{font-size:var(--fs-xs);color:var(--cream60);margin-top:4px;line-height:1.35;letter-spacing:var(--ls-xs)}
 .ach-card .pbar{margin-top:auto}   /* 3.29.0 the bars of a row on one line, at the foot */
 .ach-card.locked .ach-desc{margin-bottom:8px}
-.faq-item{background:var(--surface);border:var(--bw-edge) solid var(--pg-line,var(--edge));border-radius:var(--r-md);margin-top:8px !important;overflow:hidden;box-shadow:var(--edge-in)}
+.faq-item{background:var(--surface);border:var(--bw-edge) solid var(--edge);border-radius:var(--r-md);margin-top:8px !important;overflow:hidden;box-shadow:var(--edge-in)}
 .faq-q{transition:background-color var(--t-quick) var(--ease-quick);display:flex;align-items:center;justify-content:space-between;width:100%;min-height:var(--h-row);padding:12px 16px;font-size:var(--fs-xs);font-weight:600;line-height:1.4;letter-spacing:var(--ls-xs)}
 .faq-chev{flex:none;margin-left:8px;transition:transform var(--t-state) var(--ease-swift)}
 .faq-chev .li{transform:rotate(90deg)}
@@ -1228,10 +1228,10 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .nm-art img{position:absolute;right:2px;bottom:0;height:90%;width:auto}
 @media (max-width:340px){.nm-card{--fs-prize:32px}.nm-art img{height:82%}.nm-sun{right:-37%;bottom:-69%}}
 @media (min-width:400px){.nm-card{--fs-prize:40px}}
-.co-row{display:flex;align-items:center;width:100%;background:var(--surface);border:var(--bw-ctl) solid var(--line-2);box-shadow:var(--shadow-1);border-radius:var(--r-lg);padding:12px 16px;margin-top:12px !important;transition:transform var(--t-press) var(--ease-swift)}
+.co-row{display:flex;align-items:center;width:100%;background:var(--surface);border:var(--bw-ctl) solid var(--edge);box-shadow:var(--shadow-1);border-radius:var(--r-lg);padding:12px 16px;margin-top:12px !important;transition:transform var(--t-press) var(--ease-swift)}
 .co-row:active{transform:scale(.98)}
 .co-row.big{padding:16px;margin-top:12px !important}
-.co-row.current{border-color:var(--primary);box-shadow:inset 0 0 0 1px var(--primary),var(--shadow-1)}   /* 3.10.0 your course is the selected one: violet, like every selection */
+.co-row.current{border-color:var(--primary);box-shadow:var(--shadow-1)}   /* 3.10.0 your course is the selected one: violet, like every selection */
 .co-row.locked:active{transform:none}
 .co-row.locked .co-ico{opacity:.55;filter:grayscale(1)}
 .co-row.locked .co-name,.co-row.locked .co-sub{color:var(--ink3)}
@@ -1253,7 +1253,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .co-right{flex:none;display:flex;align-items:center;margin-left:8px}
 .co-soon{font-size:var(--fs-xs);font-weight:600;letter-spacing:var(--ls-xs);color:var(--ink3);background:none;border:var(--bw-edge) solid var(--edge);border-radius:var(--r-pill);padding:4px 8px;white-space:nowrap;box-shadow:var(--edge-in)}
 .co-cur{font-size:var(--fs-xs);font-weight:600;color:var(--primary-ink);margin-right:8px;white-space:nowrap;letter-spacing:var(--ls-xs)}
-.course-pill{position:relative;flex:none;max-width:100%;display:inline-flex;align-items:center;background:var(--surface);border:var(--bw) solid var(--line-2);border-radius:var(--r-pill);padding:8px 12px;font-size:var(--fs-xs);font-weight:600;white-space:nowrap;letter-spacing:var(--ls-xs)}
+.course-pill{position:relative;flex:none;max-width:100%;display:inline-flex;align-items:center;background:var(--surface);border:var(--bw) solid var(--edge);border-radius:var(--r-pill);padding:8px 12px;font-size:var(--fs-xs);font-weight:600;white-space:nowrap;letter-spacing:var(--ls-xs)}
 .course-pill:before{content:'';position:absolute;top:-8px;right:0;bottom:-8px;left:0}   /* a taller tap area for the small pill */
 .course-pill span{min-width:0;overflow:hidden;text-overflow:ellipsis;margin-right:4px}
 .course-pill:after{content:'';flex:none;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid currentColor}
@@ -1264,14 +1264,14 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .auth-error,.auth-sub,.auth-switch,.m-text,.m-err,.m-list-item,.au-note,.au-fine,.au-steps,.alert,.nudge,.toast>span,.busy-t,.small{word-wrap:break-word;word-break:break-word;overflow-wrap:anywhere}
 
 /* ── ACCOUNT & BACKUP ── */
-.nudge{display:flex;align-items:flex-start;width:100%;text-align:left;background:var(--info-bg);border:var(--bw-edge) solid var(--info-line);border-radius:var(--r-md);padding:12px 16px;font-size:var(--fs-xs);font-weight:600;color:var(--info-ink);line-height:1.5;box-shadow:var(--edge-in);letter-spacing:var(--ls-xs);transition:transform var(--t-quick) var(--ease-quick)}
+.nudge{display:flex;align-items:flex-start;width:100%;text-align:left;background:var(--info-bg);border:var(--bw-edge) solid var(--edge);border-radius:var(--r-md);padding:12px 16px;font-size:var(--fs-xs);font-weight:600;color:var(--info-ink);line-height:1.5;box-shadow:var(--edge-in);letter-spacing:var(--ls-xs);transition:transform var(--t-quick) var(--ease-quick)}
 .nudge .li{margin:0 8px 0 0}
 .nudge .li.nudge-go{margin:0 0 0 auto;align-self:center}   /* 3.31.0 the row is the button: a chevron instead of "Tap here" */
 .nudge:active{transform:scale(.98)}
 .acct-email{font-size:var(--fs-md);font-weight:600;word-break:break-all;margin-top:4px !important;letter-spacing:var(--ls-md)}
 .chip{display:inline-block;border-radius:var(--r-pill);padding:4px 8px;font-size:var(--fs-cap);font-weight:700;letter-spacing:var(--ls-cap);text-transform:uppercase}   /* 3.11.0 a small label: CAPS, spaced */
-.chip.ok{background:var(--ok-bg);border:1px solid var(--ok-line);color:var(--ok-ink)}
-.chip.warn{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-ink)}
+.chip.ok{background:var(--ok-bg);border:var(--bw-edge) solid var(--ok-line);color:var(--ok-ink)}
+.chip.warn{background:var(--warn-bg);border:var(--bw-edge) solid var(--edge);color:var(--warn-ink)}
 .detail{color:var(--cream40);word-break:break-word;margin-top:4px !important}
 .detail:empty{display:none}
 .btn[disabled]{opacity:1;background:var(--off);color:var(--ink-off);border-color:var(--off);box-shadow:none}   /* 3.32.1 every button that cannot be pressed, of any kind, wears the one not-ready look (it was half see-through) */
@@ -1341,7 +1341,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .fld+.m-text{margin-top:16px}   /* 3.295.3 (the owner, told it reads about 1.5 : 1) the note under the field 10 % stronger than Cancel's line: --edge a tenth of the way to --ink */
 .fld .input-wrap,.modal .input-wrap{border:0;box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}.fld .input-wrap:focus-within,.modal .input-wrap:focus-within{background:transparent;box-shadow:inset 0 0 0 var(--bw-opt) var(--outline-on)}   /* 3.295.8 every sheet's field so, and its quiet note (the password sheet) */   /* 3.295.3 (the owner) the field's line as Cancel's: --bw-opt in --edge */
 .m-list{max-height:230px;max-height:54vh;overflow-y:auto;-webkit-overflow-scrolling:touch}
-.m-list-item{font-size:var(--fs-xs);line-height:1.5;padding:8px 0;border-top:1px solid var(--line);letter-spacing:var(--ls-xs)}
+.m-list-item{font-size:var(--fs-xs);line-height:1.5;padding:8px 0;border-top:var(--bw-edge) solid var(--edge);letter-spacing:var(--ls-xs)}
 .m-list-item:first-child{border-top:0}
 .m-list-item b{display:block;font-size:var(--fs-xs);letter-spacing:var(--ls-xs)}
 .toast{position:absolute;left:0;right:0;bottom:132px;text-align:center;pointer-events:none;visibility:hidden;transition:visibility var(--t-fade) var(--ease-std);z-index:70}
@@ -1357,7 +1357,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .busy.show{display:flex;animation:scr-in var(--t-fade) var(--ease-std) var(--t-state) backwards}
 .busy.show.out{opacity:0;pointer-events:none;animation:none;transition:opacity var(--t-out) var(--ease-leave)}
 .calm .busy.show{animation-duration:var(--q-flat)}@media (prefers-reduced-motion:reduce){.busy.show{animation-duration:var(--q-flat)}.busy.show.out{transition:none}}
-.busy-card{min-width:150px;max-width:260px;background:var(--modal);border:1px solid var(--line-2);border-radius:var(--r-lg);padding:20px 24px;text-align:center;box-shadow:0 20px 60px var(--shadow)}
+.busy-card{min-width:150px;max-width:260px;background:var(--modal);border:var(--bw-edge) solid var(--edge);border-radius:var(--r-lg);padding:20px 24px;text-align:center;box-shadow:0 20px 60px var(--shadow)}
 .busy .spin{width:26px;height:26px;margin:0 auto;border:2.5px solid var(--fill-2);border-top-color:var(--purple);border-radius:50%;animation:spin .8s linear infinite}
 .busy-t{font-size:var(--fs-xs);font-weight:600;line-height:1.4;margin-top:12px;letter-spacing:var(--ls-xs)}
 
@@ -1394,7 +1394,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .gv-l{font-family:var(--font-body);font-weight:500;letter-spacing:.02em;pointer-events:none;opacity:.85}.gv-l0,.fig .gv-l0{fill:var(--gv-h0)}.gv-l1,.fig .gv-l1{fill:var(--gv-h1)}.gv-l2,.fig .gv-l2{fill:var(--gv-h2)}.fig .gv-l{font-family:var(--font-body);font-weight:500}
 .fig-hub{fill:var(--fill-2);stroke:var(--ink2);stroke-width:1.25;vector-effect:non-scaling-stroke}
 .fig-grid{border-collapse:collapse;margin:0 auto}
-.fig-grid td{min-width:40px;height:36px;padding:2px 8px;border:1.5px solid var(--line-2);text-align:center;font-family:var(--font-display);font-size:var(--fs-md);font-weight:600}   /* 3.60.0 its numbers lighter (the table keeps its size: nothing moves) */
+.fig-grid td{min-width:40px;height:36px;padding:2px 8px;border:var(--bw-edge) solid var(--edge);text-align:center;font-family:var(--font-display);font-size:var(--fs-md);font-weight:600}   /* 3.60.0 its numbers lighter (the table keeps its size: nothing moves) */
 .opt-txt .figs{margin:0;text-align:left}
 .opt-txt .fig{margin:0}
 .rv-q .figs,.rv-line .figs,.rv-x .figs{margin:8px 0 2px}
@@ -1458,15 +1458,15 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .subj-tr{flex:none;display:flex;padding:4px 24px 28px}
 .subj{position:relative;flex:none;width:92px;margin-right:12px;display:flex;flex-direction:column;align-items:center;padding:0;background:none;border:0;color:var(--ink)}
 .subj-ico{position:relative;width:92px;height:60px;border-radius:var(--r-md);border:var(--bw-edge) solid var(--edge);background:var(--surface);display:flex;align-items:center;justify-content:center;box-shadow:var(--edge-in)}
-.subj.soon .subj-ico{border-color:var(--off);box-shadow:inset 0 0 0 .34px var(--off)}   /* 3.130.0 (the owner, Brilliant's tiles) a tile not yet open has a very light line that melts into the bar */
-.subj-ico{border-radius:var(--r-btn)}.subj-ico:before{content:'';position:absolute;top:-2px;right:-2px;bottom:-2px;left:-2px;border:2px solid var(--primary);border-radius:var(--r-btn);background:var(--path-done);box-shadow:inset 0 0 0 .34px var(--primary);opacity:0;transition:opacity var(--t-quick) var(--ease-quick)}.subj.on .subj-ico:before{opacity:1}.subj-ico .chi{position:relative}   /* 3.131.0 (the owner, Brilliant measured on his phone) tiles with 16 px corners and 14 px names; the open subject as a passed panel: its colour and ground, its line as thick as the others' (3.132.0, the owner: a thinner line broke the sameness) */
+.subj.soon .subj-ico{border-color:var(--off);box-shadow:none}   /* 3.130.0 (the owner, Brilliant's tiles) a tile not yet open has a very light line that melts into the bar */
+.subj-ico{border-radius:var(--r-btn)}.subj-ico:before{content:'';position:absolute;top:-2px;right:-2px;bottom:-2px;left:-2px;border:2px solid var(--primary);border-radius:var(--r-btn);background:var(--path-done);box-shadow:none;opacity:0;transition:opacity var(--t-quick) var(--ease-quick)}.subj.on .subj-ico:before{opacity:1}.subj-ico .chi{position:relative}   /* 3.131.0 (the owner, Brilliant measured on his phone) tiles with 16 px corners and 14 px names; the open subject as a passed panel: its colour and ground, its line as thick as the others' (3.132.0, the owner: a thinner line broke the sameness) */
 .phone.bar-top::after{display:none;opacity:0;transition:opacity var(--t-soft) var(--ease-soft),display var(--t-soft) allow-discrete}   /* 3.131.0 under the pinned subject bar the top fade has nothing to blend, and it dimmed the tiles' top line; 3.320.0 it goes and comes with the page (it was one picture) */
 @starting-style{.phone::after{opacity:0}}
 .subj-t{font-family:'IOPET Label',var(--font-display);font-size:var(--fs-sm);font-weight:700;margin-top:8px;line-height:1.2;white-space:nowrap;letter-spacing:var(--ls-2xl)}   /* 3.120.0 (the owner, Brilliant's bar) the subjects in English, bold and close-set, in Inter */
 .subj.on .subj-t{color:var(--ink);font-weight:700}
 .subj.soon .subj-ico .chi{opacity:.45;filter:grayscale(.85)}
 .subj.soon .subj-t{color:var(--ink3)}
-.subj-clock{position:absolute;right:-4px;top:-4px;width:20px;height:20px;border-radius:50%;background:var(--surface);border:1px solid var(--line-2);color:var(--ink2);display:flex;align-items:center;justify-content:center}
+.subj-clock{position:absolute;right:-4px;top:-4px;width:20px;height:20px;border-radius:50%;background:var(--surface);border:var(--bw-edge) solid var(--edge);color:var(--ink2);display:flex;align-items:center;justify-content:center}
 .subj.soon:active .subj-ico{transform:scale(.98)}
 .ch-tile{flex:none;width:54px;height:54px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;margin-right:12px}
 .ch-list .topic-row{margin-top:12px !important}
@@ -1529,7 +1529,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
   .chp-art .chi{width:88px;height:88px}.chp-en{margin-top:12px}.chapter>.mp{margin-top:24px}}
 .sheet-list .topic-row{box-shadow:none}
 .m-icon{position:relative;width:72px;height:72px}
-.m-lock{position:absolute;right:-6px;bottom:-4px;width:30px;height:30px;border-radius:50%;background:var(--modal);border:2px solid var(--line-2);color:var(--ink2);display:flex;align-items:center;justify-content:center}
+.m-lock{position:absolute;right:-6px;bottom:-4px;width:30px;height:30px;border-radius:50%;background:var(--modal);border:var(--bw-edge) solid var(--edge);color:var(--ink2);display:flex;align-items:center;justify-content:center}
 
 /* the practice button: no hop any more (3.9.0) — the calm hero card asks for it */
 .btn-cta{position:relative}
@@ -1600,7 +1600,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 }
 
 /* ── CHOOSE, THEN CHECK (3.6.0) ── the chosen option: a violet ring, a soft fill, a tick; CHECK wakes up only when something is chosen */
-.opt-btn.sel{border-color:var(--ink2);background:var(--ctl-on);box-shadow:0 0 0 var(--bw-ctl) var(--ink2)}   /* 3.24.0 the owner's choice C: a neutral grey ring, 3 px in all (orange is the Check button's) */
+.opt-btn.sel{border-color:var(--ink2);background:var(--ctl-on)}   /* 3.24.0 the owner's choice C: a neutral grey (orange is the Check button's); 3.322.0 the same 2 px as every line */
 .opt-btn.sel .opt-key{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 
 /* ── NON-VERBAL FIGURES ── ink on paper, like the exam; colour only in the explanation patches (H1–H4) */
@@ -1710,7 +1710,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .opts .opt-btn{font-size:var(--fs-in)}.qz .opts.grid.short .opt-btn{min-height:60px;font-size:var(--fs-in)}   /* 3.158.0 (the owner, Brilliant measured on his phone) an option as Brilliant's: 60 px tall, its words 16 px (a capital 11.7 px, ours was 12.7) */
 .qz .opt-mk{position:absolute;top:-5.5px;right:-5.5px;z-index:1;width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .qz .opt-mk .li{width:14px;height:14px;stroke-width:3.2}
-.qz .opt-btn.sel{border-color:var(--neutral);background:var(--off);box-shadow:inset 0 0 0 .34px var(--neutral);color:var(--neutral)}   /* 3.168.0 (the owner, 9 Dec 2026: a student took the flame for "wrong"): the choice in Check's charcoal, its border and words alike, on a light grey */   /* the student's choice: the flame, its border and its words alike (3.56.0, Brilliant's, the owner) */
+.qz .opt-btn.sel{border-color:var(--neutral);background:var(--off);box-shadow:none;color:var(--neutral)}   /* 3.168.0 (the owner, 9 Dec 2026: a student took the flame for "wrong"): the choice in Check's charcoal, its border and words alike, on a light grey */   /* the student's choice: the flame, its border and its words alike (3.56.0, Brilliant's, the owner) */
 .qz .opt-btn.sel-in{animation:q-sel var(--t-state) var(--ease-swift)}
 .qz .opts.held-o .opt-btn:not(.sel):not(.wrong):not(.out){opacity:.65}   /* 3.240.0 (the owner, 14 Dec 2026) the chosen option stands out: the others at 65 %, as in Training; the one already found wrong stays at its 40 % (3.320.0: it came back to 65) */
 .qz .opts.held-in .opt-btn:not(.sel):not(.out){animation:q-dimo var(--t-state) var(--ease-std)}
@@ -1745,10 +1745,10 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 @keyframes q-try-in-r{from{opacity:1;background:var(--off);color:var(--neutral);box-shadow:inset 0 0 0 var(--bw-opt) var(--neutral)}to{opacity:1;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--try-sheet)}}
 @keyframes q-try-in-g{from{opacity:1;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}to{opacity:1;background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 var(--bw-opt) var(--try-sheet)}}
 @keyframes q-sel{from{border-color:var(--edge);background-color:var(--surface);color:var(--ink)}}
-.qz .opt-btn.correct{border-color:var(--right-opt);background:var(--right-opt-bg);box-shadow:inset 0 0 0 .34px var(--right-opt);opacity:1;color:var(--right-opt-ink)}   /* 3.41.0 the right option in the sheet's colours (the owner: one family); 3.56.0 its border, words and mark in one green (Brilliant's, the owner) */
+.qz .opt-btn.correct{border-color:var(--right-opt);background:var(--right-opt-bg);box-shadow:none;opacity:1;color:var(--right-opt-ink)}   /* 3.41.0 the right option in the sheet's colours (the owner: one family); 3.56.0 its border, words and mark in one green (Brilliant's, the owner) */
 .qz .opt-btn.correct .opt-mk{background:var(--right-opt);color:var(--bg)}   /* FINAL 7, changed at the owner's request (26 Nov 2026, Brilliant's): the mark in the right border's own green, its ✓ black on the dark look and white on the light (--bg) */
 .qz .opt-btn.ok-in{animation:q-ok var(--t-fade) var(--ease-std) var(--q-ans) backwards}   /* 3.56.0 the student's own answer: from the flame to the green, its colours only, with the mark (Brilliant's, the owner: the spring, the ring of light and the sparks are gone) */
-@keyframes q-ok{from{border-color:var(--neutral);background-color:var(--off);box-shadow:inset 0 0 0 .34px var(--neutral);color:var(--neutral)}}
+@keyframes q-ok{from{border-color:var(--neutral);background-color:var(--off);box-shadow:none;color:var(--neutral)}}
 .qz .opt-btn.ok-show{animation:q-show var(--t-state) var(--ease-std) var(--q-show) backwards}   /* the right one shown after a miss: it lights after the miss */
 @keyframes q-show{from{opacity:var(--o0,1);border-color:var(--edge);background-color:var(--surface);color:var(--ink)}}
 .qz .opt-btn.ok-in .opt-mk,.qz .opt-btn.ok-show .opt-mk,.qz .opt-btn.shake .opt-mk,.qz .opt-btn.fade .opt-mk{animation:q-mk-in var(--t-fade) var(--ease-std) var(--q-mark) backwards}   /* 3.55.0 Brilliant's (the owner, his recording): the ✓ or ✗ is there at once, its disc fades in round it; nothing grows */
@@ -1761,7 +1761,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .opt-btn.wrong,.qz .opt-btn.out{opacity:.4;border-color:var(--edge);background:var(--surface);box-shadow:var(--edge-in)}   /* 3.56.0 a wrong answer fades, its border and its words (Brilliant's, the owner): no red, nothing shakes; the sheet says it */
 .qz .opt-btn.wrong .opt-mk,.qz .opt-btn.out .opt-mk{background:var(--edge);color:var(--bg)}   /* 3.57.0 its cross on a disc the colour of its own border (Brilliant's: merged, very little contrast); 3.59.0 the owner: the cross in the page's own colour (white on the light look) */
 .qz .opt-btn.wrong.shake,.qz .opt-btn.wrong.fade{animation:q-bad var(--t-fade) var(--ease-std) var(--q-ans) backwards}   /* (the class names are the old ones: the last wrong answer, a first miss) from the flame to faded, its colours only */
-@keyframes q-bad{from{opacity:1;border-color:var(--neutral);background-color:var(--off);box-shadow:inset 0 0 0 .34px var(--neutral);color:var(--neutral)}}
+@keyframes q-bad{from{opacity:1;border-color:var(--neutral);background-color:var(--off);box-shadow:none;color:var(--neutral)}}
 .qz .q-dock .q-skip{border:var(--bw-edge) solid var(--edge);color:var(--ink-skip);font-weight:var(--fw-btn);box-shadow:0 2px 0 var(--edge),var(--edge-in)}   /* Skip: a quiet panel with a lip; 3.33.1/3.33.3 its word the ink at 75 % (--ink-skip), fainter than Check's (the owner, §0) */
 .qz .q-dock .q-skip:active,.qz .q-dock .q-skip.prs{transform:translateY(2px);box-shadow:var(--edge-in)}
 .qz .q-dock .btn-check:not([disabled]){background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}   /* Check: neutral ink, not the flame */
@@ -1828,7 +1828,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
   transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift)}
 .gm-card[aria-disabled="true"]{cursor:default}
 .gm-card .gm-txt{flex:1;min-width:0}
-.gm-card.sel{border-color:var(--neutral);background:var(--off);box-shadow:inset 0 0 0 .34px var(--neutral)}   /* picked up: the flame */
+.gm-card.sel{border-color:var(--neutral);background:var(--off);box-shadow:none}   /* picked up: the flame */
 .gm-card.sel-in{animation:q-sel var(--t-state) var(--ease-swift)}
 .gm-card.drag{z-index:4;border-color:var(--primary);background:var(--done-bg)}
 .gm-card.drop{border-color:var(--primary);background:var(--done-bg)}   /* the card it would swap with */
@@ -1845,7 +1845,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 /* num: the answer, and the app's own keys */
 .gm-field{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;padding:8px 16px;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-md);
   font-size:var(--fs-xl);font-weight:600;line-height:1.2;transition:border-color var(--t-state) var(--ease-swift),background-color var(--t-state) var(--ease-swift)}   /* 3.53.0 one step over the keys (it was 28 px) */
-.gm-field.has{border-color:var(--neutral);background:var(--off);box-shadow:inset 0 0 0 .34px var(--neutral);color:var(--neutral)}   /* what the student typed: the flame */
+.gm-field.has{border-color:var(--neutral);background:var(--off);box-shadow:none;color:var(--neutral)}   /* what the student typed: the flame */
 .gm-caret{display:block;width:2px;height:24px;margin-left:4px;border-radius:var(--r-pill);background:var(--primary);animation:gm-blink var(--t-blink) steps(1) infinite}
 @keyframes gm-blink{50%{opacity:0}}
 .gm-was{margin-right:12px;font-size:var(--fs-lg);font-weight:600;color:var(--ink3);text-decoration:line-through}   /* the number already found wrong */
@@ -1860,13 +1860,13 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .gm.over-in .gm-key{animation:q-dim var(--t-fade) var(--ease-std) var(--q-dim) backwards}   /* 3.320.0 as the options do (in one picture before: the page is drawn anew, so their transition never ran) */
 @media (max-height:720px){.qz>.gm{margin-top:32px}.gm-keys{margin-top:8px}}   /* a short screen: the game a little closer together */
 /* checked: as an option speaks (§12.15) */
-.gm .ok{border-color:var(--right);background:var(--right-opt-bg);box-shadow:inset 0 0 0 .34px var(--right)}   /* 3.41.0 a game's right answer: the same family */
+.gm .ok{border-color:var(--right);background:var(--right-opt-bg);box-shadow:none}   /* 3.41.0 a game's right answer: the same family */
 .gm .bad{opacity:.4;border-color:var(--edge);background:var(--surface);box-shadow:var(--edge-in)}   /* 3.102.0 (the owner: one rule) a game's wrong piece speaks as a wrong option: faded, no red; the sheet says it */
 .qz.q-try .opt-btn.wrong.fade,.qz.q-try .gm .bad.shake{animation:q-try-out var(--t-fade) var(--ease-std) 1s backwards}   /* 3.143.0 (the owner) a first miss wears the Try-again sheet's colour as it is checked, then after 1 s fades to the grey of any wrong answer, so the next choice is made over a quiet page; drawn again (Try again tapped) it is grey at once. Options and games alike */
 .qz.q-try .opt-btn.wrong.fade .opt-mk,.qz.q-try .gm .bad.shake .opt-mk{animation:q-try-mk var(--t-fade) var(--ease-std) 1s backwards}
 .qz.q-try .opts .opt-btn.wrong.fade .opt-mk,.qz.q-try .gm-order .bad.shake .opt-mk{animation:q-try-mk var(--t-fade) var(--ease-std) var(--q-try) backwards,q-try-mk-in var(--t-rise) var(--ease-std) backwards}
 @keyframes q-try-mk-in{from{opacity:0;background:var(--try-sheet);color:var(--bg)}to{opacity:1;background:var(--try-sheet);color:var(--bg)}}   /* (the whole mark: its light cross alone cut the corner out of the dark line) */
-@keyframes q-try-out{from{opacity:1;background:var(--surface);border-color:var(--try-sheet);box-shadow:inset 0 0 0 .34px var(--try-sheet);color:var(--ink)}}
+@keyframes q-try-out{from{opacity:1;background:var(--surface);border-color:var(--try-sheet);box-shadow:none;color:var(--ink)}}
 @keyframes q-try-mk{from{background:var(--try-sheet);color:var(--bg)}}
 .gm .ok-in{animation:gm-ok var(--t-fade) var(--ease-std) calc(var(--q-ans) + var(--i,0) * var(--q-step)) backwards}   /* the student's own answer: right, place by place */
 @keyframes gm-ok{from{border-color:var(--edge);background-color:var(--surface);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge)}}   /* 3.56.0 colours only: the piece no longer swells (Brilliant's, the owner) */
@@ -1988,7 +1988,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .sk-said{margin-top:4px}
 .sk-days{display:flex;gap:12px;justify-content:center;margin-top:24px}
 .sk-day{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:var(--fs-xs);font-weight:600;color:var(--ink3)}
-.sk-day i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px var(--line-2);color:var(--on-mark)}
+.sk-day i{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px var(--edge);color:var(--on-mark)}
 .sk-day i .li{width:16px;height:16px;fill:currentColor;stroke:none;opacity:0}
 .sk-day.on i{background:var(--primary);box-shadow:none}.sk-day.on i .li{opacity:1}
 .sk-day.now{color:var(--ink);font-weight:700}
@@ -2010,7 +2010,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 @keyframes sk-ring{from{opacity:.9;transform:scale(.2)}to{opacity:0;transform:scale(1.5)}}
 @keyframes sk-icon{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 @keyframes sk-was{0%,59%{color:var(--ink)}60%,96%{color:var(--primary);opacity:1}100%{opacity:0}}
-@keyframes sk-now{from{background:transparent;box-shadow:inset 0 0 0 2px var(--line-2);transform:scale(1)}50%{transform:scale(1.25)}to{background:var(--primary);box-shadow:none;transform:none}}
+@keyframes sk-now{from{background:transparent;box-shadow:inset 0 0 0 2px var(--edge);transform:scale(1)}50%{transform:scale(1.25)}to{background:var(--primary);box-shadow:none;transform:none}}
 @keyframes sk-now-i{from{opacity:0}}
 .end-wins{gap:12px;align-items:stretch}
 .end-win{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:var(--r-btn);box-shadow:inset 0 0 0 var(--bw-opt) var(--edge);font-size:var(--fs-lg);font-weight:600;text-align:left}
@@ -2029,7 +2029,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 /* ── 3.8.0 PAID PACKS: the pack on the Topics page, its unlock page, the code box, the admin page ── */
 .pay-or{margin:8px 2px 0}.adm-sub{margin-top:16px}
 .pack-card{display:flex;align-items:center;width:100%;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-lg);padding:16px;margin-top:12px !important;text-align:left}
-.pack-card.own{border-style:solid;border-color:var(--line)}
+.pack-card.own{border-style:solid;border-color:var(--edge)}
 .pack-card{border-bottom-width:var(--lip)}
 .pack-card:active{transform:translateY(4px);border-bottom-width:2px;margin-bottom:4px}
 .pack-ico{flex:none;margin-right:12px;width:42px;height:42px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;font-size:21px;background:var(--pur-bg);color:var(--purple)}
@@ -2053,8 +2053,8 @@ b.sel,.adm-code.sel{-webkit-user-select:all;user-select:all}   /* 3.320.0 only w
 .seg.wrap{flex-wrap:wrap}
 .seg.wrap .seg-btn{flex:1 1 100%;margin:2px 0}
 .adm-lbl{margin-top:12px !important;margin-bottom:8px}
-.adm-made{margin-top:12px !important;border-top:var(--bw-in) solid var(--pg-line,var(--line))}
-.adm-row{display:flex;align-items:center;padding:8px 0;border-bottom:var(--bw-in) solid var(--pg-line,var(--line))}
+.adm-made{margin-top:12px !important;border-top:var(--bw-in) solid var(--edge)}
+.adm-row{display:flex;align-items:center;padding:8px 0;border-bottom:var(--bw-in) solid var(--edge)}
 .adm-row:last-child{border-bottom:0}
 .adm-row>*+*{margin-left:8px}
 .pack-card .chip{margin-left:8px}
@@ -2063,7 +2063,7 @@ b.sel,.adm-code.sel{-webkit-user-select:all;user-select:all}   /* 3.320.0 only w
 a.link{text-decoration:none}
 .adm-file{position:relative;overflow:hidden;margin-top:12px !important}
 .adm-file input{position:absolute;top:0;left:0;right:0;bottom:0;opacity:0;width:100%;height:100%;cursor:pointer}
-.pay-qr{display:block;width:176px;margin:12px 0 8px;border-radius:var(--r-sm);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.pay-qr{display:block;width:176px;margin:12px 0 8px;border-radius:var(--r-sm);overflow:hidden;box-shadow:0 0 0 1px var(--edge)}
 .pay-qr svg{display:block}
 .pay-how{display:block}
 .pay-id{display:flex;align-items:center;flex-wrap:wrap;margin-top:8px;font-size:var(--fs-sm);letter-spacing:var(--ls-sm)}
@@ -6468,7 +6468,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.321.0',
+  VERSION: '3.322.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
