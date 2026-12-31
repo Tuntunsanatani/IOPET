@@ -626,6 +626,12 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: 'the DP is Settings\' hexagon in every place and every course (row 55; its shape measured as "3.319.0" on the You tab, Edit profile, the DP editor and the cover\'s page)', since: '3.319.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["--hex:polygon(0 50%,25% 6.66667%,75% 6.66667%,100% 50%,75% 93.33333%,25% 93.33333%);", "--dp:180px;--dh:156px;--dr:189.23px}", ".dpv,.pf-dp,.pe-pic,.pf-shape i:after,.de-gr{-webkit-clip-path:var(--hex);clip-path:var(--hex)}", ".dp-fly{position:absolute;z-index:45;-webkit-clip-path:var(--hex);clip-path:var(--hex);", ".pf-dp:after,.pe-pic:after{border:0;background:var(--rc);-webkit-clip-path:polygon(evenodd,0 50%,25% 6.66667%,75% 6.66667%,100% 50%,", "var DP_LOW = 114, DP_IN = 75, DP_MIN = 13, DP_MAX = 34, DP_ARC = 'M25 136Q90 168 155 136';"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
