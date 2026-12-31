@@ -198,7 +198,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
       test: () => {
         const e = [];
         if (rule('.qz .opt-btn.correct .opt-mk') !== 'background:var(--right-opt);color:var(--bg)') e.push('.qz .opt-btn.correct .opt-mk must be exactly background:var(--right-opt);color:var(--bg) (the green of the right option\'s border)');
-        if (!/(^|;)--bg:#1C1C1C(;|$)/.test(root) || !/(^|;)--bg:#FFFFFF(;|$)/.test(light)) e.push('--bg must be #1C1C1C (dark; 3.297.0, the owner: one ground in the whole app) and #FFFFFF (light): the tick is black on the dark look, white on the light');
+        if (!/(^|;)--bg:#141414(;|$)/.test(root) || !/(^|;)--bg:#FFFFFF(;|$)/.test(light)) e.push('--bg must be #141414 (dark; 3.324.0, the owner, 31 Dec 2026: Brilliant\'s; one ground in the whole app) and #FFFFFF (light): the tick is black on the dark look, white on the light');
         if (!rule('.qz .opt-mk').includes('width:19px;height:19px;border-radius:50%')) e.push('.qz .opt-mk must stay a 19 px circle (3.144.0, the owner)');
         if (!rule('.qz .opt-mk .li').includes('width:14px;height:14px;stroke-width:3.2')) e.push('.qz .opt-mk .li must stay 14 px, stroke 3.2');
         if (!rule('.qz .opt-btn.ok-in .opt-mk,.qz .opt-btn.ok-show .opt-mk,.qz .opt-btn.shake .opt-mk,.qz .opt-btn.fade .opt-mk').includes('animation:q-mk-invar(--t-fade)var(--ease-std)var(--q-mark)backwards')) e.push('the marks must come in by q-mk-in (--t-fade, --ease-std, after --q-mark)');
@@ -340,8 +340,8 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         has('.qz .q-result.open .qr-head', 'display:none');
         has('.qz.why>:not(.q-dock)', 'pointer-events:none'); has('.qz.why>.q-dock::before', '--vo:1');   // 3.97.0 one veil under the sheet, faded in (the owner: no flick)
         if (!rule('.qz>.q-dock::before').includes('--vo:0;background:rgba(var(--veil-c),calc(.5*var(--vo)));-webkit-backdrop-filter:blur(calc(5.2px*var(--vo)))saturate(calc(1-.5*var(--vo)));backdrop-filter:blur(calc(5.2px*var(--vo)))saturate(calc(1-.5*var(--vo)));transition:background-colorvar(--t-sheet)var(--ease-sheet),-webkit-backdrop-filtervar(--t-sheet)var(--ease-sheet),backdrop-filtervar(--t-sheet)var(--ease-sheet)')) e.push('the veil must blur 5.2 px, half the colour, over --veil, its blur growing from 0 on --t-sheet / --ease-sheet (3.293.0, the owner: never a faded blur)');
-        if (!/(^|;)--veil-c:28,28,28(;|$)/.test(root) || !/(^|;)--veil-c:255,255,255(;|$)/.test(light)) e.push('--veil-c must be the ground of --veil (dark 28,28,28, light 255,255,255)');
-        if (!/(^|;)--veil:rgba\(28,28,28,\.5\)(;|$)/.test(root) || !/(^|;)--veil:rgba\(255,255,255,\.5\)(;|$)/.test(light)) e.push('--veil must be the ground at 50 % (dark rgba(28,28,28,.5), light rgba(255,255,255,.5))');
+        if (!/(^|;)--veil-c:20,20,20(;|$)/.test(root) || !/(^|;)--veil-c:255,255,255(;|$)/.test(light)) e.push('--veil-c must be the ground of --veil (dark 20,20,20, light 255,255,255)');
+        if (!/(^|;)--veil:rgba\(20,20,20,\.5\)(;|$)/.test(root) || !/(^|;)--veil:rgba\(255,255,255,\.5\)(;|$)/.test(light)) e.push('--veil must be the ground at 50 % (dark rgba(20,20,20,.5), light rgba(255,255,255,.5))');
         if (!rule('.qz .qr-why.hint').includes('animation:qr-hintvar(--t-hint)linearvar(--t-sheet)infiniteboth') || !rule('.qz .qr-why.hint .qr-q').includes('animation:qr-swingvar(--t-hint)linearvar(--t-sheet)infiniteboth') || !scripts.join('').includes('function qHintFelt(')) e.push('an answered question looked at again: its circle grows a little and its ? swings once (qr-hint, qr-swing), the reason is not opened by itself');
         if (/class="page bg-practice practice qz peek why"/.test(js)) e.push('the peek must not open its reason by itself');
         if (!rule('.calm .qz>.q-dock::before').includes('transition:none')) e.push('with the app\'s Reduce animations the blur must come at once');
@@ -487,9 +487,9 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         for (const f of ['rs-400.woff2','tinos-700.woff2']) if (!fs.existsSync(path.join(ROOT, f))) e.push(f + ' must be in the repo');
         return e;
       } }
-    ,{ what: 'the Topics panels as Brilliant\'s: night #1C1C1C inside, day white; line and lip --edge, as every border (3.322.0, the owner, 30 Dec 2026; #333333 at night before); no shadow', since: '3.187.0-3.191.0', status: 'FINAL, the owner, 11 Dec 2026',
+    ,{ what: 'the Topics panels as Brilliant\'s: night #141414 inside, the page\'s own (3.324.0, the owner, 31 Dec 2026; #1C1C1C before), day white; line and lip --edge, as every border (3.322.0, the owner, 30 Dec 2026; #333333 at night before); no shadow', since: '3.187.0-3.191.0', status: 'FINAL, the owner, 11 Dec 2026',
       test: () => { const e = [];
-        if (!html.includes('--pn:#1C1C1C;--bar-track:#494949;--pn-line:var(--edge);--pn-shade:none;')) e.push('night panels must be --pn #1C1C1C, --pn-line --edge, no shadow');
+        if (!html.includes('--pn:#141414;--bar-track:#494949;--pn-line:var(--edge);--pn-shade:none;')) e.push('night panels must be --pn #141414, --pn-line --edge, no shadow');
         if (!html.includes('--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;')) e.push('day panels must use --edge lines and no shadow');
         return e;
       } }
@@ -497,6 +497,8 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
       test: () => { const e = [], v = (b, k) => (new RegExp('(?:^|;)' + k + ':([^;]+);').exec(b) || [])[1];
         for (const [n, b] of [['night', root], ['day', light]]) { const g = v(b, '--bg');
           if (!g || v(b, '--surface') !== g) e.push(n + ': --surface (every panel, option, sheet) must be --bg ' + g + ', it is ' + v(b, '--surface')); }
+        for (const k of ['--bg-deep', '--nav', '--bar']) if (v(root, k) !== v(root, '--bg')) e.push('night: ' + k + ' must be --bg, one ground');
+        if (!html.includes("BAR = { dark: '" + v(root, '--bg') + "'")) e.push('night: the phone\'s top bar (BAR) must be --bg');
         if (v(root, '--pn') !== v(root, '--bg')) e.push('night: the Topics panels (--pn) must be --bg');
         if (v(root, '--off') !== '#222222') e.push('night: a not-ready or chosen control (--off) lies faint on the ground: #222222');
         return e;

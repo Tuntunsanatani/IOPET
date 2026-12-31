@@ -88,19 +88,19 @@
        no hue                    info, warnings, hints, the timer (ink2); locked and inactive (ink3, --mark-off for marks)
      Shade ranks the rest: the state you are in is bright and bold, the next or locked one grey and regular; a warning that
      matters (the streak ends tonight) is said by weight and words. A card is lifted by a lighter grey, not a shadow.
-     3.297.0 (the owner): one ground in the whole app, #1C1C1C (page, bars; the splash is black since 3.300.0), and since 3.300.1 a panel's
+     3.324.0 (the owner, 31 Dec 2026, on Brilliant's beside ours) one ground in the whole app, #141414 (#1C1C1C from 3.297.0; page, bars; the splash is black since 3.300.0), and since 3.300.1 a panel's
      inside is that ground again, told by its border alone (FINAL row 34, the owner; 3.297.0 to 3.300.0 had it lighter, #262626).
-     Why these greys: #1C1C1C, not black — on OLED screens black smears when scrolling and bright text on it blooms for the
+     Why these greys: #141414, not black — on OLED screens black smears when scrolling and bright text on it blooms for the
      many eyes with astigmatism; off-white text (#F2F2F2) for the same reason. One exception: the coloured patches inside a
      question's figure (.fv-h1..h4) are part of the question, not of the UI.
      The old names (--cream60, --pur-bg, --flame …) stay as aliases, so every rule keeps working. */
   --hl1:#FFD60A;--hl1-e:#FFD60A;--hl2:#38BDF8;--hl2-e:#38BDF8;--hl3:#F472B6;--hl3-e:#F472B6;--hl4:#4ADE80;--hl4-e:#4ADE80;   /* 3.65.0 a reason's coloured parts: bright on the dark panel */
-  --bg:#1C1C1C;--bg-deep:#1C1C1C;--surface:#1C1C1C;--surface-2:#303030;--surface-3:#3A3A3A;
-  --done-bg:#261E15;--new-ink:#FFFFFF;--path-done:#261E15;--veil:rgba(28,28,28,.5);--fld-note:#4A4A4A;--veil-c:28,28,28;--done-line:#FF8D23;--lip:6px;
+  --bg:#141414;--bg-deep:#141414;--surface:#141414;--surface-2:#303030;--surface-3:#3A3A3A;
+  --done-bg:#261E15;--new-ink:#FFFFFF;--path-done:#261E15;--veil:rgba(20,20,20,.5);--fld-note:#4A4A4A;--veil-c:20,20,20;--done-line:#FF8D23;--lip:6px;
   --win:#2DCC5A;--miss-sheet:#2E2E2E;--off:#222222;   /* 3.32.0 a right answer, as vivid as Brilliant's (measured: sheet #00350D, button #22B14C); a miss is neutral; not ready lies faint */
   --right:#2FEB64;--right-opt:var(--right);--right-opt-ink:var(--right);--right-lip:#25B84E;--right-sheet:#0E4520;--right-opt-bg:#0A2914;--right-ink:#6CF294;--on-right:#FFFFFF;   /* 3.42.0 a right answer: Brilliant's green one step brighter (the owner, back from the leaf of 3.41.0, which looked dull on the phone). Same hue (137°) and saturation as 3.40's #2DCC5A, more light: brighter colours are felt as more pleasant, saturated ones as more exciting (Valdez & Mehrabian 1994), so it keeps both. White words (1.6:1 dark, 1.8:1 light, the owner's choice); the ✓ white on the deeper green (FINAL 7). --win stays for the set's dots (FINAL 4) */
   --edge:#363636;--bw-edge:2px;--edge-in:inset 0 0 0 0 transparent;   /* 3.30.0 Brilliant's rule, measured on the owner's phone: the panel IS the ground and its border
-     shows it (#2C2C2C on #141414; #E5E5E5 on white), 7 px at 3x = 2.33 px. A browser floors a border to whole px, so the border is
+     shows it (Brilliant's #2C2C2C on #141414; ours #363636; #E5E5E5 on white), 7 px at 3x = 2.33 px. A browser floors a border to whole px, so the border is
      2 px and --edge-in, the same colour inside it, adds the last .34 px (7 px exactly at 3x) */
   --line:#363636;--outline:#757575;--ok-tint:rgba(47,211,154,.10);--field-bad:#C8574F;--bad-tint:rgba(255,69,58,.06);--line-2:#474747;--lip:transparent;--fill:rgba(255,255,255,.06);--dot-ring:rgba(255,255,255,.05);--fill-2:rgba(255,255,255,.11);--ink-skip:rgba(242,242,242,.75);   /* 3.33.3 Skip's word: the ink at 75 % (§0) */
   --ink:#F2F2F2;--ink2:#B4B4B4;--ink3:#8F8F8F;--ink-deco:#5C5C5C;--ink-off:#444444;--ink-x:#5C5C5C;--flag:rgba(255,255,255,.34);   /* 14.9, 8.0 and 5.2:1 on a card; ink3 never on surface-3 (4.0:1): words on that grey block are --ink-off (4.9:1) */
@@ -141,13 +141,13 @@
   --warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);   /* a warning or an info box has no hue of its own; 3.29.0 a panel like any other */
   --info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);
   --pur-bg:var(--primary-soft);--pur-line:var(--line-2);
-  --nav:#1C1C1C;--nav-0:rgba(28,28,28,0);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#303030;--pn:#1C1C1C;--bar-track:#494949;--pn-line:var(--edge);--pn-shade:none;--pn-en:#6C6C6C;
+  --nav:#141414;--nav-0:rgba(20,20,20,0);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#303030;--pn:#141414;--bar-track:#494949;--pn-line:var(--edge);--pn-shade:none;--pn-en:#6C6C6C;
   --pn-on:#241D12;--pn-on-line:#4A3A1F;   /* a chapter on the go or passed: a faint warmth of the flame on its panel */
   --tap-line:var(--primary);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--cv-gl:rgba(40,40,40,.68);--cv-gl-on:rgba(54,54,54,.76);   /* a touch on a chapter: the course colour (green is for "right") */
   --modal:var(--surface);--scrim:rgba(0,0,0,.66);--toast:#323232;--shadow:rgba(0,0,0,.5);
   --photo-veil:rgba(0,0,0,.45);--shade-near:rgba(0,0,0,.3);--shade-far:rgba(0,0,0,.5);   /* 3.302.0 on a photo, alike in both themes: the veil outside the cover's band, the sheet's shadow */
   --glow-a:rgba(255,159,10,.20);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.12);   /* only the celebration glows (--glow-a) */
-  --bar:#1C1C1C;                    /* the phone's top bar (BAR in app.js, the same value) = the page colour */
+  --bar:#141414;                    /* the phone's top bar (BAR in app.js, the same value) = the page colour */
   --ic-p:#FFF8E7;--ic-ps:#CFC8B6;--ic-pes:#A39C8C;--ic-pef:#E6DFCC;--ic-pedge:transparent;   /* the drawings' paper: the cream of the diya's bowl */
   --r-sm:12px;--word-shadow:0 1px 2px rgba(0,0,0,.2);--word-halo:0 0 4px rgba(0,0,0,.25);--bar-shade:0 6px 10px -4px var(--shadow);--opt-shade:inset 0 1px 2px var(--bw-opt) rgba(0,0,0,.2),0 1px 2px rgba(0,0,0,.2);--r-md:18px;--r-lg:24px;--r-xl:32px;--r-pill:999px;--r-btn:16px;
   --hex:polygon(0 50%,25% 6.66667%,75% 6.66667%,100% 50%,75% 93.33333%,25% 93.33333%);   /* 3.319.0 (the owner, 30 Dec 2026) the DP: Settings' hexagon, flat side up, in a square box as wide as it is; 13 / 15 of that high, so its level sides lie on whole pixels */
@@ -6468,7 +6468,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.323.0',
+  VERSION: '3.324.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -7534,7 +7534,7 @@ var barStart = false;                     // 3.304.2 the installed app has just 
    dark ground, the manifest's theme_color = its background_color, 3.7.3) to the last screen.
    On a tablet or a computer the app is a column in the middle of the screen (3.58.0; a phone-sized frame before), so the bar
    meets the ground beside it, not the app: there it keeps the plain ground colours it always had. */
-var BAR = { dark: '#1C1C1C', light: '#FFFFFF' }, BAR_FRAMED = { dark: '#1C1C1C', light: '#E6E6E6' }, FRAME_MQ = '(min-width:500px) and (min-height:560px)', frameMq = null;
+var BAR = { dark: '#141414', light: '#FFFFFF' }, BAR_FRAMED = { dark: '#141414', light: '#E6E6E6' }, FRAME_MQ = '(min-width:500px) and (min-height:560px)', frameMq = null;
 function framed() {
   try { if (!frameMq && window.matchMedia) frameMq = window.matchMedia(FRAME_MQ); } catch (e) { frameMq = null; }
   return !!(frameMq && frameMq.matches);
