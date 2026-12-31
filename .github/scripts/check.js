@@ -493,6 +493,12 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (!html.includes('--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;')) e.push('day panels must use --edge lines and no shadow');
         return e;
       } }
+    ,{ what: 'the night ground is #141414, as dark as Brilliant\'s, one colour in the whole app and every course (row 57)', since: '3.324.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const k of ['--bg', '--bg-deep', '--surface', '--nav', '--pn', '--bar']) if (!new RegExp('(?:^|;)\\s*' + k + ':#141414;').test(root)) e.push('night: ' + k + ' must be #141414');
+        if (!html.includes("BAR = { dark: '#141414'") || !html.includes("BAR_FRAMED = { dark: '#141414'")) e.push('night: the phone\'s top bar (BAR, BAR_FRAMED) must be #141414');
+        return e;
+      } }
     ,{ what: 'a panel\'s inside is the page\'s own colour, by day and at night: its border alone shows it (row 34)', since: '3.30.0, back 3.300.1', status: 'FINAL, the owner, 22 Dec 2026',
       test: () => { const e = [], v = (b, k) => (new RegExp('(?:^|;)' + k + ':([^;]+);').exec(b) || [])[1];
         for (const [n, b] of [['night', root], ['day', light]]) { const g = v(b, '--bg');
@@ -642,7 +648,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (/<div class="m-actions[^\n]*btn-(primary|danger)/.test(html)) e.push('a sheet has an orange or a filled red button again');
         return e;
       } }
-    ,{ what: 'a message is the cover\'s glass, small, with no line and no shadow (row 57; measured in "messages in glass")', since: '3.321.0', status: 'FINAL, the owner, 31 Dec 2026',
+    ,{ what: 'a message is the cover\'s glass, small, with no line and no shadow (row 58; measured in "messages in glass")', since: '3.321.0', status: 'FINAL, the owner, 31 Dec 2026',
       test: () => { const e = [];
         for (const line of [".toast{position:absolute;left:0;right:0;bottom:132px;text-align:center;pointer-events:none;visibility:hidden;transition:visibility var(--t-fade) var(--ease-std);z-index:70}", ".toast.show{visibility:visible}.toast.show>span{opacity:1}", ".toast.at-top{bottom:auto;top:56px;top:calc(56px + env(safe-area-inset-top))}", ".toast>span{display:inline-block;max-width:86%;opacity:0;transition:opacity var(--t-fade) var(--ease-std);background:var(--bg);color:var(--ink);border-radius:var(--r-pill);padding:8px 16px;font-size:var(--fs-sm);font-weight:600;line-height:1.4;letter-spacing:var(--ls-sm)}", "@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.toast>span{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}}", ".toast .li{margin:-2px 8px 0 -4px;color:var(--toast-star)}", "if (elToast.classList.contains('show') && elToast.firstChild && elToast.textContent !== msg) over(elToast.firstChild, put); else put();", "toastTimer = setTimeout(function () { elToast.classList.remove('show'); }, 2400);", "--cv-gl:rgba(40,40,40,.68);", "--cv-gl:rgba(255,255,255,.52);"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
