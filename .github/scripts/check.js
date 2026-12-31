@@ -311,6 +311,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         inc('.gm-pad .gm-key', 'position:relative;width:auto;height:34px;border-radius:var(--r-key);background:none;box-shadow:none;font-size:var(--fs-in);font-weight:600');   // 3.263.0 (the owner, 15 Dec 2026): Brilliant's keypad
         inc('.gm-pad .gm-key::before', 'top:2px;right:0;bottom:-2px;left:0;border-radius:inherit;background:var(--kp-lip);will-change:transform');
         inc('.gm-pad .kf', 'background:var(--kp-key);will-change:transform;transition:transformvar(--t-key)var(--ease-swift)'); inc('.gm-pad .prs .kf', 'transform:translateY(2px);transition:none'); inc('.gm-pad .gm-pad-top .gm-key', 'width:42px;height:32px');
+        if (!html.includes(', T_KEY = 40, textOn')) e.push('a text under a finger fades at a key\'s speed: T_KEY and --t-key are one (3.327.0, the owner)');
         if (!root.includes('--r-key:4px;--t-key:40ms;')) e.push('a key\'s corners are 4 px and it comes up in 40 ms (3.317.0, the owner)');
         for (const r of rules) if (/\.(gm-key|gm-pad|gm-bank|kf)\b[^,]*:active/.test(r.sel)) e.push(r.sel + ': a key is down by .prs alone; a phone keeps :active on for about 150 ms after the finger has gone, and the keys hung (3.317.0)');
         const many = re => (scripts.join('\n').match(re) || []).length;
@@ -2242,6 +2243,49 @@ const server = http.createServer((req, res) => {
     } catch (e) { errs.push(String(e.message).split('\n')[0]); }
     await ctx.close(); if (errs.length) bad(label + ' — ' + errs.slice(0, 5).join('; ')); else ok(label);
   }));
+  /* 3.327.0 (the owner, 31 Dec 2026: "on every such text of the app, Cancel, Quit, Edit profile, and smooth") A TEXT UNDER A FINGER fades into the ground with the touch and comes straight back as the finger lifts, as fast as a key of
+     the keypad (gone for PAD_MIN, 50 ms, at least; T_KEY, 40 ms, each way), in more than one picture each way where there is time for it, whether the tap is light or long, or turns into something else; of a sheet's line button the words
+     alone. Nothing moves, and its work does not wait. Motion off (the app's or the phone's): no fade. And no page or sheet that is opened here holds a bare text to tap that does not do so */
+  await Promise.all(COURSES.flatMap(([cname, path4], c) => ['', "the phone's", "the app's"].map(async (off, m) => {
+    const scheme = ['dark', 'light'][(c + m) % 2], w = [320, 412, 360][(c + m) % 3], label = 'a text fades under the finger: ' + cname + ', ' + scheme + ', ' + w + ' px' + (off ? ', ' + off + ' motion off' : ''), errs = [], list = /var TEXTS = '([^']+)', WORDS = '([^']+)'/.exec(html) || [];
+    const ctx = await browser.newContext({ viewport: { width: w, height: 792 }, hasTouch: true, isMobile: true, colorScheme: scheme, serviceWorkers: 'block', reducedMotion: m === 1 ? 'reduce' : 'no-preference' }), page = await ctx.newPage(); page.setDefaultTimeout(12000);
+    const wait = ms => page.waitForTimeout(ms), seen = q => page.locator(q).filter({ visible: true }).first(), tap = async (q, ms) => { await seen(q).click(); await wait(ms || 700); }, back = () => tap('.screen [data-act=back]');
+    const bare = async where => { const l = await page.evaluate(([a, b]) => [...document.querySelectorAll('.screen button, .screen a, .modal.open button, .modal.open a')].filter(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return t && e.contains(t) && e.textContent.trim() && !e.matches(a + ',' + b) && e.dataset.act && !e.matches('.topic-row') && c.backgroundColor === 'rgba(0, 0, 0, 0)' && c.backgroundImage === 'none' && !parseFloat(c.borderTopWidth) && c.boxShadow === 'none' && !e.querySelector('svg, img') && e.childElementCount < 2; }).map(e => e.className + ' "' + e.textContent.trim().slice(0, 30) + '"'), list.slice(1)); if (l.length) errs.push(where + ': a bare text that does not fade: ' + l.join(', ')); };
+    try {
+      const cdp = await ctx.newCDPSession(page);
+      // every picture from the touch on: [ms since the touch, how much of the text is seen, where it stands]
+      const press = async (name, q, ms, end) => {
+        const l = seen(q); await l.waitFor(); await l.scrollIntoViewIfNeeded(); await wait(60); const words = await l.evaluate((e, b) => e.matches(b), list[2]), b = await l.boundingBox(), p = await l.elementHandle();
+        const film = page.evaluate(([e, words]) => new Promise(done => { const at = () => { const c = getComputedStyle(e), k = c.webkitTextFillColor, a = /\/ ?([\d.]+)\)$/.exec(k) || /^rgba\(.*, ?([\d.]+)\)$/.exec(k); return words ? (a ? +a[1] : 1) : +c.opacity; }, o = at(), r = e.getBoundingClientRect(), F = []; let t0 = 0, up = 0; addEventListener('pointerdown', () => { t0 = performance.now(); }, { capture: true, once: true });
+            for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { up = up || performance.now() - t0; }, { capture: true, once: true });
+            const from = performance.now(), go = () => { const t = performance.now(), b = e.getBoundingClientRect(); if (t0 && e.isConnected) F.push([Math.round(t - t0), +(at() / o).toFixed(2), +(b.top - r.top).toFixed(2)]); if (up && t - t0 - up > 420 || t - from > 4000) done({ F, up: Math.round(up) }); else requestAnimationFrame(go); }; requestAnimationFrame(go); }), [p, words]);
+        await wait(90); const send = (type, on) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: on ? [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }] : [] }); await send('touchStart', true); if (ms) await wait(ms); await send(end || 'touchEnd', false); const { F, up } = await film;
+        const low = Math.min(...F.map(f => f[1])), late = (F.filter(f => f[1] < 1).pop() || [0])[0], say = JSON.stringify({ up, F: F.slice(0, 20) }); if (process.env.FILM) console.log('FILM', label, '|', name, say);
+        if (!F.length) { errs.push(name + ': not seen'); return; }
+        if (off ? low < .5 : low > .02) errs.push(name + (off ? ': it fades though motion is off ' : ': it does not go ') + say);
+        if (!end) return;                                       // (a real tap: its page or its sheet may already be going)
+        if (F[F.length - 1][1] !== 1) errs.push(name + ': it does not come back ' + say); if (F.some(f => f[2])) errs.push(name + ': it moves ' + say);
+        if (!off && late > Math.max(PAD_MS, up) + 40 + 70) errs.push(name + ': slower than a key, back after ' + late + ' ms ' + say);   // (70: two pictures, and a machine under load)
+      };
+      const PAD_MS = 50, x = 'touchCancel';
+      page.on('pageerror', e => errs.push('script error: ' + e.message));
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 15000 }); await wait(700);
+      if (m < 2) { await press('I have an account', '.au-ghost', 0, x); await bare('the first page'); await tap('[data-act=have-acc]'); await press('Terms of Service', '.au-tos', 0, x); await tap('[data-act=au-open]', 900); await press('Forgot password?', '.au-fgt button', 0, x); await press('Create account', '.au-alt button', 60, x); await bare('sign in'); await tap('.au-alt button', 900); await press('PRIVACY', '.au-priv', 0, x); await bare('Create account'); await page.reload(); await page.locator('.splash').waitFor({ state: 'detached', timeout: 15000 }); await wait(500); }
+      await enter(page, path4); await page.reload(); await page.locator('.screen[data-screen=home]').waitFor(); await wait(900); await bare('Home');
+      if (m === 2) { await tap('[data-act=tab][data-tab=profile]'); await tap('[data-act=go][data-to=settings]'); await tap('[data-key=calm]'); await back(); } else { await tap('[data-act=tab][data-tab=topics]'); await bare('Topics'); await tap('[data-act=tab][data-tab=profile]'); }
+      await bare('You'); await press('Edit profile', '.prof-edit[data-act]', 0, x); await press('Edit profile, held', '.prof-edit[data-act]', 260, x);
+      if (!off) { const b = await seen('.prof-edit[data-act]').boundingBox(), at = d => [{ x: b.x + b.width / 2, y: b.y + b.height / 2 + d }], see = () => seen('.prof-edit[data-act]').evaluate(e => +getComputedStyle(e).opacity), go = (type, d) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: d === null ? [] : at(d) });
+        await go('touchStart', 0); await wait(120); const gone = await see(); await go('touchMove', 8); await go('touchMove', 30); await wait(200); const kept = await see(); await go('touchMove', 0); await go('touchCancel', null); await wait(700); if (gone > .02 || kept !== 1) errs.push('Edit profile, dragged: gone under the finger ' + gone + ', back while it drags ' + kept); }
+      await press('Edit profile, a tap', '.prof-edit[data-act]', 40); await wait(700); if (!await seen('.pe-pic[data-act]').isVisible()) errs.push('Edit profile does not open its page'); await bare('Edit profile');
+      await press('Add a picture', '.pe-head .link', 0, x); await tap('.pe-pic[data-act]'); await bare('the sheet of the photo'); await press('Choose a photo', '.modal .sh-b', 0, x); await press('Cancel', '.modal .link', 60, x);
+      const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=photo-pick]').click()]); await fc.setFiles(path.join(ROOT, 'icon-512-e.png')); await page.locator('.de-box .crop-win').waitFor(); await wait(900); await bare('the DP editor');
+      const q = '.de-st .link[data-act=photo-pick]'; await press('Choose another photo, let go', q, 60, x);
+      for (const [name, ms] of [['Choose another photo, a light tap', 0], ['a long press on it', 350]]) { const open = page.waitForEvent('filechooser', { timeout: 3000 }).catch(() => null); await press(name, q, ms); if (!await open) errs.push(name + ": the phone's pictures do not open"); }
+      await page.reload(); await page.locator('.screen[data-screen=home]').waitFor(); await wait(900); await tap('.hm-card .btn', 1200); await page.evaluate(() => { window.__iopetQz.s().wrong = 1; }); await tap('.q-header [data-act=quit]', 600); await bare('End the session?'); await press('Quit', '.modal [data-act=quit-yes]', 60, x); await press('Quit, a tap', '.modal [data-act=quit-yes]', 40); await wait(700); if (await page.locator('.modal.open').count()) errs.push('Quit does not work');
+    } catch (e) { errs.push(String(e.message).split('\n').slice(0, 4).join(' ')); }
+    await ctx.close(); if (errs.length) bad(label + ' — ' + errs.slice(0, 4).join('; ')); else ok(label);
+  })));
   /* 3.326.0 (the owner, 31 Dec 2026: "the quality of both must be exactly as perfect as the original photo's, whatever happens") THE PHOTO AS SHARP AS IT WAS, on a phone of three points to the pixel. A photo as a phone's camera leaves it
      is chosen as the cover, and the app closed at once; then as the DP. What is kept is the photo's own file, without where it was taken, and a cut of exactly this phone's points that holds the photo's fine detail; what is seen on the
      screen is that cut, point by point, and it is made once only. The backup's small picture stays under its limit and knows of no cover; taken away while the cut is still made, neither comes back */
