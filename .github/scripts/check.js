@@ -224,10 +224,10 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         has('.qz .q-result.ok', 'background:var(--right-sheet)');
         has('.qz .qr-go.ok', 'background:var(--right);color:var(--on-right);box-shadow:04px0var(--right-lip)');
         has('.qz .qr-go.ok:active', 'box-shadow:000var(--right-lip)');   /* 3.253.0 (the owner) fully down on its edge */
-        has('.qz .opt-btn.correct', 'border-color:var(--right-opt);background:var(--right-opt-bg);box-shadow:inset000.34pxvar(--right-opt);opacity:1;color:var(--right-opt-ink)');
+        has('.qz .opt-btn.correct', 'border-color:var(--right-opt);background:var(--right-opt-bg);box-shadow:none;opacity:1;color:var(--right-opt-ink)');
         if (!/(^|;)--right-opt-ink:var\(--right\)(;|$)/.test(root) || !/(^|;)--right-opt-ink:var\(--right-lip\)(;|$)/.test(light)) e.push('the right option\'s words: --right on the dark look, --right-lip on the light (3.155.1)');
         if (!/(^|;)--right-opt:var\(--right\)(;|$)/.test(root) || !/(^|;)--right-opt:var\(--right\)(;|$)/.test(light)) e.push('--right-opt must be var(--right) on the dark look and var(--right-lip) on the light (the right option\'s border, words and mark in one green)');
-        has('.gm .ok', 'border-color:var(--right);background:var(--right-opt-bg);box-shadow:inset000.34pxvar(--right)');
+        has('.gm .ok', 'border-color:var(--right);background:var(--right-opt-bg);box-shadow:none');
         if (!rule('.qz .fb-xp').includes('color:var(--right-ink)')) e.push('.qz .fb-xp must be color:var(--right-ink)');
         return e;
       } },
@@ -242,7 +242,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         has('.pd.at.on i', 'background:var(--primary)');
         has('.p-timer', 'display:inline-flex;align-items:center;height:36px;font-family:var(--font-display);font-size:var(--fs-xl);font-weight:700;line-height:1;color:var(--ink);opacity:.65;letter-spacing:var(--ls-xl);font-variant-numeric:tabular-nums');
         if (/background|border-radius|padding/.test(rule('.p-timer'))) e.push('.p-timer must have no capsule (no background, corners or padding)');
-        has('.qz.paper .p-timer', 'position:relative;top:-12px');
+        has('.qz.paper .p-timer', 'position:relative;top:-6px');
         has('.tm-d i.out', 'animation:tm-out var(--t-pop) var(--ease-std) forwards');
         has('.tm-d i.in', 'animation:tm-in var(--t-pop) var(--ease-pop)');
         has('.qz .q-result.p-end', 'background:var(--miss-sheet)');
@@ -279,7 +279,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
     { what: 'an option answers in colour only, as Brilliant\'s: chosen in Check\'s charcoal (border and words, 3.168.0), right in one green, wrong faded with its cross merged into its border; nothing swells, springs, sparkles or shakes', since: '3.56.0, 3.57.0; the cross\'s colour 3.59.0', status: 'FINAL, the owner, 26 Nov 2026; the cross\'s colour changed at the owner\'s request 26 Nov 2026; the chosen border thinner (1.5 px) at the owner\'s request 27 Nov 2026; the chosen border 1 px with the words still (3.167.0) FINAL (9 Dec 2026); a drawn option\'s lines in its colour (3.81.0) FINAL 28 Nov 2026; Continue\'s shadow on the chosen, the right and the last (fully) wrong pick, not on a try-again miss (3.192.0 to 3.194.0, FINAL, the owner, 11 Dec 2026; which wrong pick goes without it corrected at the owner\'s request, 3.205.0, 12 Dec 2026)',
       test: () => {
         const e = [], js = scripts.join('\n'), has = (sel, body) => { if (rule(sel) !== body) e.push(sel + ' must be exactly ' + body); };
-        has('.qz .opt-btn.sel', 'border-color:var(--neutral);background:var(--off);box-shadow:inset000.34pxvar(--neutral);color:var(--neutral)');   // 3.168.0 (the owner): Check's charcoal, not the flame
+        has('.qz .opt-btn.sel', 'border-color:var(--neutral);background:var(--off);box-shadow:none;color:var(--neutral)');   // 3.168.0 (the owner): Check's charcoal, not the flame
         has('.qz .opt-btn:active', 'transform:none');
         has('.qz .opt-btn.sel-in', 'animation:q-selvar(--t-state)var(--ease-swift)');
         has('.qz .opts .opt-btn,.qz .opts .opt-btn.sel,.gm .gm-field,.gm .gm-field.has', 'border-width:0');   // 3.169.0 (the owner): the line is drawn inside, --bw-opt in every state
@@ -418,7 +418,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
     { what: 'the Topics path (every course): Brilliant-tall panels with a thin line and a 4 px lip, a press that goes down over the lip, one sharp 3 px line behind them, the English label in grey Inter bold, Title Case, over the Hindi name 12 px under it (3.121.0, the owner, 4 Dec 2026), the words in the panel\'s middle with the bar under them, a passed chapter faded with only a grey tick, a locked one built as the others', since: '3.84.0 to 3.95.1, 3.106.0', status: 'FINAL, the owner, 29 Nov 2026; on the go plain, passed warmed, locked black and white at the owner\'s request 3 Dec 2026; the order of the student\'s work (3.109.0) FINAL 3 Dec 2026; the words centred, 8 px apart, at the owner\'s request 3 Dec 2026 (3.111.0); the line sharp again (3.112.0); a locked chapter\'s picture is a big lock with running stripes (3.113.0), the mock papers\' panel too (3.114.0); the lip as the panel\'s own border, joined smoothly, a passed panel\'s line as thick as the others (3.122.0, FINAL, the owner, 4 Dec 2026); the English label in small spaced capitals, 8 px over the Hindi (3.123.0, the owner, 4 Dec 2026), Inter 800 at 80 % (3.124.0), 6 px over the Hindi (3.125.0); the glow under the bar short and full (3.126.0, FINAL, the owner, 5 Dec 2026); a press instant and nothing below moves (3.127.0); panels and subject tiles as Brilliant\'s, the header\'s words, the English name in Title Case (3.128.0 to 3.133.0, FINAL, the owner, 5 Dec 2026); the English name back (3.135.0, the owner), in the quiet grey --ink3 at full strength (3.163.0, the owner: the 25 % ink of 3.135.0 was a bug, 1.7 : 1 in light); in the panel\'s own line grey --pn-line, on every panel, the Mock papers panel\'s too (3.292.0, changed at the owner\'s request, 21 Dec 2026); a quarter of the way from that line to the ink, --pn-en (3.295.6, changed at the owner\'s request, 22 Dec 2026); the words 10 % smaller (3.137.0), a passed name as bold as the others (3.136.0, the owner); the words 12 px further from the picture, 28 px (3.138.0); 3.135.0 to 3.138.0 FINAL, the owner, 5 Dec 2026; the words 5 % bigger again, Hindi and English (3.139.0, the owner); every tick and every wrong cross drawn as Brilliant\'s, flat-cut ends and a sharp elbow (3.141.0 to 3.142.0, FINAL, the owner, 6 Dec 2026; the bigger panel words, 3.139.0, FINAL, the owner, 6 Dec 2026; a panel\'s line 2 px with no inner .34 px line, the tick\'s disc 20 px and 8 px from the corner, as Brilliant\'s (3.146.0, the owner, 6 Dec 2026); panels 112 px tall as Brilliant\'s (3.147.0, the owner, 6 Dec 2026)); a panel in two layers that goes down over its lip on the quick spring, a locked one too, with no light, ring or colour, and the tile that slides under a line that stands still (3.318.0, changed at the owner\'s request, 25 Dec 2026, his pick "as Brilliant\'s"; it was instant, 3.127.0)',
       test: () => {
         const e = [], inc = (sel, body) => { if (!rule(sel).includes(body)) e.push(sel + ' must hold ' + body); };
-        inc('.mh-desc','margin-top:8px;font-family:var(--font-body);font-size:var(--fs-in);font-weight:400;line-height:1.5;letter-spacing:0;text-transform:none;opacity:1;color:var(--ink3)'); inc('.mh-title','margin-top:0;font-size:var(--fs-2xl);font-weight:800;line-height:1.2;letter-spacing:var(--ls-2xl)'); inc('.mh-art .chi','width:64px;height:64px'); inc('.subj-t','font-size:var(--fs-sm)'); inc('.subj-ico','border-radius:var(--r-btn)'); inc('.subj-ico:before','border:2pxsolidvar(--primary);border-radius:var(--r-btn);background:var(--path-done)'); inc('.subj.on .subj-ico:before','opacity:1'); inc('.phone.bar-top::after','display:none'); inc('.subj-ind','left:33px;bottom:0;width:74px;height:3px'); if (/transition|transform/.test(rule('.subj-ind'))) e.push('the line under the open subject stands still, the tile comes to it (3.318.0)'); inc('.subj.soon .subj-ico','border-color:var(--off);box-shadow:inset000.34pxvar(--off)');
+        inc('.mh-desc','margin-top:8px;font-family:var(--font-body);font-size:var(--fs-in);font-weight:400;line-height:1.5;letter-spacing:0;text-transform:none;opacity:1;color:var(--ink3)'); inc('.mh-title','margin-top:0;font-size:var(--fs-2xl);font-weight:800;line-height:1.2;letter-spacing:var(--ls-2xl)'); inc('.mh-art .chi','width:64px;height:64px'); inc('.subj-t','font-size:var(--fs-sm)'); inc('.subj-ico','border-radius:var(--r-btn)'); inc('.subj-ico:before','border:2pxsolidvar(--primary);border-radius:var(--r-btn);background:var(--path-done)'); inc('.subj.on .subj-ico:before','opacity:1'); inc('.phone.bar-top::after','display:none'); inc('.subj-ind','left:33px;bottom:0;width:74px;height:3px'); if (/transition|transform/.test(rule('.subj-ind'))) e.push('the line under the open subject stands still, the tile comes to it (3.318.0)'); inc('.subj.soon .subj-ico','border-color:var(--off);box-shadow:none');
         // 3.318.0 (the owner, 25 Dec 2026, "as Brilliant's") a panel in two layers: the lip lies still, the face goes down over it on the quick spring, a locked one too; no light, no ring, no colour
         inc('.path .ch-panel', '--pl:var(--pn-line);--pf:var(--pn)'); inc('.path .ch-panel', 'min-height:112px;margin-top:20px!important;padding:004px;border:0;border-radius:var(--r-btn);background:none;box-shadow:none;transform:none;transition:none'); inc('.path .ch-panel:before', 'top:4px;right:0;bottom:0;left:0;border-radius:var(--r-btn);background:var(--pl)');
         inc('.chp-f', 'min-height:108px;padding:16px20px;border:2pxsolidvar(--pl);border-radius:var(--r-btn);background:var(--pf);box-shadow:var(--pn-shade);transition:transformvar(--t-quick)var(--ease-quick)'); inc('.path .ch-panel:active .chp-f,.path .ch-panel.press .chp-f', 'transform:translateY(4px)');
@@ -487,9 +487,9 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         for (const f of ['rs-400.woff2','tinos-700.woff2']) if (!fs.existsSync(path.join(ROOT, f))) e.push(f + ' must be in the repo');
         return e;
       } }
-    ,{ what: 'the Topics panels as Brilliant\'s: night #1C1C1C inside, #333333 line and lip (back since 3.300.1, the owner); day white with --edge lines; no shadow', since: '3.187.0-3.191.0', status: 'FINAL, the owner, 11 Dec 2026',
+    ,{ what: 'the Topics panels as Brilliant\'s: night #1C1C1C inside, day white; line and lip --edge, as every border (3.322.0, the owner, 30 Dec 2026; #333333 at night before); no shadow', since: '3.187.0-3.191.0', status: 'FINAL, the owner, 11 Dec 2026',
       test: () => { const e = [];
-        if (!html.includes('--pn:#1C1C1C;--bar-track:#494949;--pn-line:#333333;--pn-shade:none;')) e.push('night panels must be --pn #1C1C1C, --pn-line #333333, no shadow');
+        if (!html.includes('--pn:#1C1C1C;--bar-track:#494949;--pn-line:var(--edge);--pn-shade:none;')) e.push('night panels must be --pn #1C1C1C, --pn-line --edge, no shadow');
         if (!html.includes('--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;')) e.push('day panels must use --edge lines and no shadow');
         return e;
       } }
@@ -570,9 +570,9 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: 'a page of panels has two contrasts: the name and its icon in ink; the value, the ›, the border and the rules in one quiet grey (row 46; measured in "every course alike")', since: '3.310.0', status: 'FINAL, the owner, 24 Dec 2026',
+    ,{ what: 'a page of panels has two contrasts: the name and its icon in ink; the value and the › in one quiet grey; the border and the rules --edge, as every border (3.322.0, the owner, 30 Dec 2026) (row 46; measured in "every course alike")', since: '3.310.0', status: 'FINAL, the owner, 24 Dec 2026',
       test: () => { const e = [];
-        for (const line of ['.bg-profile,.bg-progress,.paper-intro{--pg-line:var(--fld-note);', '.li.li-go{display:block;width:20px;height:20px;color:var(--pg-line,var(--edge))}'])
+        for (const line of ['.bg-profile,.bg-progress,.paper-intro{--pg-line:var(--fld-note)}', '.li.li-go{display:block;width:20px;height:20px;color:var(--pg-line,var(--edge))}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         if (!/(^|;)--fld-note:#4A4A4A(;|$)/.test(root) || !/(^|;)--fld-note:#D0D0D0(;|$)/.test(light)) e.push('--fld-note must be #4A4A4A (dark) and #D0D0D0 (light)');
         return e;
@@ -585,7 +585,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
       } }
     ,{ what: "the marks on the open cover are glass: Back, Edit profile and Settings (row 48; measured in \"every course alike\")", since: '3.312.0', status: 'FINAL, the owner, 24 Dec 2026',
       test: () => { const e = [];
-        for (const line of ["--cv-gl:rgba(40,40,40,.68);--cv-gl-on:rgba(54,54,54,.76);", "--cv-gl:rgba(255,255,255,.52);--cv-gl-on:rgba(255,255,255,.76);", ".pf .icon-btn.pf-bk,.pf .icon-btn.prof-gear,.pf-me{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}}", ".pf .icon-btn.pf-bk:active,.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--cv-gl-on)}"])
+        for (const line of [".toast>span{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}", "--cv-gl:rgba(40,40,40,.68);--cv-gl-on:rgba(54,54,54,.76);", "--cv-gl:rgba(255,255,255,.52);--cv-gl-on:rgba(255,255,255,.76);", ".pf .icon-btn.pf-bk,.pf .icon-btn.prof-gear,.pf-me{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}}", ".pf .icon-btn.pf-bk:active,.pf .icon-btn.prof-gear:active,.pf-me:active{background:var(--cv-gl-on)}"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
@@ -595,11 +595,11 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: 'a page of panels: its border and the rules inside are one 1.6 px line, a row\'s value is short (row 50; measured in "every course alike")', since: '3.309.0', status: 'FINAL, the owner, 24 Dec 2026',
+    ,{ what: 'a page of panels: its border and the rules inside are one line, 2 px as every border (3.322.0, the owner, 30 Dec 2026; 1.6 px before), a row\'s value is short (row 50; measured in "every course alike")', since: '3.309.0', status: 'FINAL, the owner, 24 Dec 2026',
       test: () => { const e = [];
-        for (const line of ["--bw-edge:var(--bw-opt);--bw-in:var(--bw-opt);--edge-in:inset 0 0 0 0 transparent}", "function courseBrief(id) { var c = courseInfo(id); return !c ? '' : c.exam ? c.exam.name : 'Class ' + c.cls + ', ' + (c.board.short || c.board.name); }", "'cards', 'Course', esc(courseBrief(courseOf(u)))", ".menu-meta{flex:0 1 auto;max-width:52%;white-space:nowrap;"])
+        for (const line of ["function courseBrief(id) { var c = courseInfo(id); return !c ? '' : c.exam ? c.exam.name : 'Class ' + c.cls + ', ' + (c.board.short || c.board.name); }", "'cards', 'Course', esc(courseBrief(courseOf(u)))", ".menu-meta{flex:0 1 auto;max-width:52%;white-space:nowrap;"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
-        if (!/(^|;)--bw-opt:1\.6px(;|$)/.test(root)) e.push('--bw-opt must be 1.6px');
+        if (!/(^|;)--bw-in:var\(--bw-edge\)(;|$)/.test(root) || !/(^|;)--bw-edge:2px(;|$)/.test(root)) e.push('a panel\'s border and its rules must be --bw-edge, 2px');
         return e;
       } }
     ,{ what: 'the marks of the Course (also Topics) and of Edit, straight edges only, and the thin Achievements tile (row 51; the shapes in step 2e, the rest measured in "every course alike")', since: '3.310.0-3.311.0', status: 'FINAL, the owner, 24 Dec 2026',
@@ -608,9 +608,9 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: 'the panels of a short page stand 24 px apart, a card and a notice too (row 52; measured in "the pages behind the You tab")', since: '3.312.1', status: 'FINAL, the owner, 24 Dec 2026',
+    ,{ what: 'the panels of a short page stand 24 px apart, a card and a notice too (row 52; measured in "the pages behind the You tab")', since: '3.312.1', status: 'FINAL, the owner, 24 Dec 2026; My Goals and Redeem too at the owner\'s request, 30 Dec 2026',
       test: () => { const e = [];
-        for (const line of [".lo-in>.menu-group+.menu-group,.lo-in>.card+*,.lo-in>.alert+*{margin-top:24px}"])
+        for (const line of [".lo-in>.menu-group+.menu-group,.lo-in>.card+*,.lo-in>.alert+*,.lo-in>.goal-card+*,.lo-in>.btn+*{margin-top:24px}"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
@@ -647,21 +647,21 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (/[}\n]\.spin\{/.test(html) || /classList\.add\('spin'\)/.test(html)) e.push('the replay tap must not wear the busy spinner (3.259.0, FINAL)');
         return e;
       } }
-    ,{ what: 'A button presses as a real one, everywhere (row 31)', since: '3.248.0-3.253.0, Check 3.280.0, speed 3.282.0', status: 'FINAL, the owner, 14 Dec 2026; Check\'s sink the owner\'s pick S3, 18 Dec 2026; speed (pick A: no rest, Check 100 ms with a ring, Continue at once, a key on Try again kept) at the owner\'s request, 18 Dec 2026; Check still under the finger, grey as it lifts (3.283.0, Brilliant\'s Submit) at the owner\'s request, 18 Dec 2026',
+    ,{ what: 'A button presses as a real one, everywhere (row 31)', since: '3.248.0-3.253.0, Check 3.280.0, speed 3.282.0', status: 'FINAL, the owner, 14 Dec 2026; Check\'s sink the owner\'s pick S3, 18 Dec 2026; speed (pick A: no rest, Check 100 ms with a ring, Continue at once, a key on Try again kept) at the owner\'s request, 18 Dec 2026; Check still under the finger, grey as it lifts (3.283.0, Brilliant\'s Submit) at the owner\'s request, 18 Dec 2026; the main button of a sheet and of an end page as Check at the owner\'s request, 30 Dec 2026 (3.321.0)',
       test: () => { const e = [];
         for (const line of ['--t-press-dn:90ms;', '.btn:not([disabled]):active,.btn.prs{transition-duration:var(--t-press-dn)}', 'var PRESS_DN = 90, PRESS_WAIT = 0, pressEl = null, pressT0 = 0;',
                             "ev.target.closest('.btn') : null;", "elPhone.addEventListener('pointerdown', pressDown, true);", "elPhone.addEventListener('click', pressClick, true);",
-                            'w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;', 'var pressPass = null, padT = 0, sinkOn = false, CHECK_SINK = 100;', "if (b.classList.contains('btn-check')) { checkSink(b, 0); return; }",
+                            'w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;', 'var pressPass = null, padT = 0, sinkOn = false, CHECK_SINK = 100;', "if (asCheck(b)) { checkSink(b, 0); return; }", "return b.classList.contains('btn-check') || !!((b.classList.contains('btn-neutral') || b.classList.contains('plain')) && b.closest('.m-actions.qs,.m-col,.end-ck'));",
                             '.btn-check.sink:after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;', "key = act && act.getAttribute('data-act') === 'gk' ? act.getAttribute('data-k') : null;", 'ACTIONS.retry = function (pos, key) {', 'function checkSink(b, w) {', '.sinking>.btn:not(.sink){opacity:.35;pointer-events:none;',
                             '.btn-primary:active,.btn-primary.prs{transform:translateY(4px);box-shadow:0 0 0 var(--purple-dark)}',
-                            '.qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{transform:none;box-shadow:0 4px 0 var(--neutral-lip)}', '@keyframes ck-sink{from{transform:none;box-shadow:0 4px 0 var(--neutral-lip)}}', '.qz .q-dock .q-ghost .btn.btn.btn,.btn.btn.btn.btn[disabled]{background-image:none;text-shadow:none}', "if (pressEl && !pressEl.classList.contains('btn-check')) pressEl.classList.add('prs');",
+                            '.qz .q-dock .btn-check:not([disabled]):active,.qz .q-dock .btn-check.prs{transform:none;box-shadow:0 4px 0 var(--neutral-lip)}', '@keyframes ck-sink{from{transform:none;box-shadow:0 4px 0 var(--neutral-lip)}}', '.qz .q-dock .q-ghost .btn.btn.btn,.btn.btn.btn.btn[disabled]{background-image:none;text-shadow:none}', "if (pressEl && !asCheck(pressEl)) pressEl.classList.add('prs');",
                             '.qr-go.ok:active,.qr-go.ok.prs{transform:translateY(4px);box-shadow:0 0 0 var(--good-lip)}',
                             '.qz .q-dock .q-skip:active,.qz .q-dock .q-skip.prs{transform:translateY(2px);box-shadow:var(--edge-in)}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         if (html.includes('PRESS_MIN') || /translateY\(3px\);box-shadow:0 1px 0/.test(html)) e.push('a light tap must press, and a press must go its whole edge');
         return e;
       } }
-    ,{ what: 'The XP coin\'s and the keypad\'s sounds, and Continue that moves one step (row 32)', since: '3.264.12-3.264.19, key 3.278.0, soft 3.317.0, a real key 3.321.0', status: 'FINAL, the owner, 16 Dec 2026; the key the owner\'s pick A (Tactile), 17 Dec 2026, made soft at the owner\'s request, 25 Dec 2026, a real key, smooth and louder, at the owner\'s request, 29 and 30 Dec 2026',
+    ,{ what: 'The XP coin\'s and the keypad\'s sounds, and Continue that moves one step (row 32)', since: '3.264.12-3.264.19, key 3.278.0, soft 3.317.0, a real key 3.323.0', status: 'FINAL, the owner, 16 Dec 2026; the key the owner\'s pick A (Tactile), 17 Dec 2026, made soft at the owner\'s request, 25 Dec 2026, a real key, short, a little heavy and quiet, at the owner\'s request, 29 to 31 Dec 2026',
       test: () => { const e = [];
         for (const line of ["tone(988, 0, 0.11, 0.06, 'sine', 0.002); tone(1976, 0, 0.06, 0.012, 'sine', 0.002); tone(494, 0, 0.1, 0.03, 'sine', 0.003);",
                             "tone(1319, 0.075, 0.5, 0.065, 'sine', 0.002); tone(2638, 0.075, 0.22, 0.012, 'sine', 0.002); tone(3957, 0.075, 0.1, 0.004, 'sine', 0.002);",
@@ -671,29 +671,30 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         const coin = (html.match(/kind === 'coin'\) \{[\s\S]*?\n    \}/) || [''])[0];
         if (!coin || /hiss\(|5340/.test(coin)) e.push('the XP coin has no noise and no metal ring (3.264.19, the owner)');
-        /* 3.321.0 (the owner, 29 Dec 2026: "sweet, but not a keypad: a drum, or artificial; and a little too quiet"; 30 Dec 2026: "very sharp", then "no. 3, smoother, no
-           knock-knock, a little louder") the key is a real key's recording. Here the app's own code unpacks and plays it, and it is listened to: the locked recording; its voice between
-           .8 and 4 kHz, nearly nothing over 2 kHz (what the owner called very sharp had 55 % there); one smooth fall after the hit, no second knock; the key's own release
-           only a breath, 80 ms after it; loud enough, and never cut, however two thumbs land on one another; never the same twice running */
+        /* 3.323.0 (the owner, 29 Dec 2026: "sweet, but not a keypad: a drum, or artificial"; 30 Dec: "very sharp", "no knock-knock"; 31 Dec, on a key he finds sweet: "in that manner, a little
+           heavier; its loudness is right, no more") Here the app's own code unpacks and plays the key, and it is listened to: the locked recording; a tick at once and a tock 7 ms after it, one
+           press to an ear; its body from 400 to 1,200 Hz; as quiet as it was asked for; over in 30 ms, no way up after it; a new key hushes the last at once, and two thumbs in one
+           moment are 20 ms apart; never the same twice running */
         const a = html.indexOf('var KEY_RATE = '), z = html.indexOf('function tone(freq,'), played = [], box = { Math, window: { atob: s => Buffer.from(s, 'base64').toString('latin1') } };
         if (a < 0 || z < a) return e.concat('the key\'s sound was not found');
         box.actx = { currentTime: 0, destination: {}, createBuffer: (n, len, rate) => { const d = new Float32Array(len); return { rate, d, getChannelData: () => d }; },
           createBufferSource: () => { const s = { connect: g => { s.g = g; }, start: t => { s.at = Math.max(t, box.actx.currentTime); played.push(s); } }; return s; },
           createGain: () => { const g = { ev: [], connect: d => { g.out = d; }, gain: { setValueAtTime: (v, t) => g.ev.push([t, v]), linearRampToValueAtTime: (v, t) => g.ev.push([t, v]) } }; return g; } };
         try { require('vm').runInNewContext(html.slice(a, z) + '\nkeyLoad(); this.keys = KEYS; this.data = KEY_DATA; this.play = playKey;', box); box.actx.currentTime = .5; box.play(); box.play(); } catch (x) { return e.concat('the key\'s sound cannot be played: ' + x.message); }
-        if (box.keys.length !== 5 || require('crypto').createHash('sha256').update(box.data.join('')).digest('hex') !== '7d76365bcf8dc3ac464984691ec4b65c8f5aad12282f884e08c2d063757e35a1') e.push('the key is not the five recordings that were locked (KEY_DATA)');
-        box.keys.forEach((b, i) => { const d = Array.from(b.d), N = 2048, P = [], abs = d.map(Math.abs), top = Math.max(...abs), at = f => f * b.rate / 1000, peak = (f, t) => Math.max(...abs.slice(at(f), at(t)));
+        if (box.keys.length !== 5 || require('crypto').createHash('sha256').update(box.data.join('')).digest('hex') !== '7faec1191a1f74d5906449726e997350ca7842e62b3bdf6852ab978fa7ac0527') e.push('the key is not the five recordings that were locked (KEY_DATA)');
+        box.keys.forEach((b, i) => { const d = Array.from(b.d), N = 4096, P = [], abs = d.map(Math.abs), top = Math.max(...abs), at = f => Math.round(f * b.rate / 1000), peak = (f, t) => Math.max(0, ...abs.slice(at(f), at(t))) / top;
           for (let k = 1; k < N / 2; k++) { const c = 2 * Math.cos(2 * Math.PI * k / N); let u = 0, v = 0; for (const x of d) { const t = x + c * u - v; v = u; u = t; } P.push([k * b.rate / N, u * u + v * v - c * u * v]); }   // (its spectrum, a line every 12 Hz)
-          const all = P.reduce((t, x) => t + x[1], 0), part = (f, t) => P.reduce((q, x) => q + (x[0] >= f && x[0] < t ? x[1] : 0), 0) / all, hit = abs.indexOf(top) / at(1), up = peak(68, 111) / top, falls = [peak(0, 10), peak(10, 20), peak(20, 30), peak(30, 50)].every((v, k, a) => !k || v < .75 * a[k - 1]), loud = Math.sqrt(d.slice(0, at(10)).reduce((q, x) => q + x * x, 0) / at(10)),
-            say = 'key ' + (i + 1) + ': top ' + top.toFixed(3) + ' at ' + hit.toFixed(1) + ' ms, first 10 ms ' + loud.toFixed(3) + ', .8 to 4 kHz ' + (100 * part(800, 4000)).toFixed(0) + ' %, over 2 kHz ' + (100 * part(2000, 12000)).toFixed(2) + ' %, release ' + up.toFixed(2);
-          if (!(top > .85 && top <= .901 && hit < 6.5 && loud > .35 && part(800, 4000) > .78 && part(2000, 12000) < .003 && falls && up > .06 && up < .1 && peak(50, 68) < .01 * top && d[0] === 0 && Math.abs(d[d.length - 1]) < .001)) e.push(say + '; it must stay smooth: not sharp, loud, one fall without a second knock, its release a breath (row 32)'); });
+          const all = P.reduce((t, x) => t + x[1], 0), part = (f, t) => P.reduce((q, x) => q + (x[0] >= f && x[0] < t ? x[1] : 0), 0) / all, tock = abs.indexOf(top) / at(1),
+            say = 'key ' + (i + 1) + ': top ' + top.toFixed(3) + ' at ' + tock.toFixed(1) + ' ms, its tick ' + peak(0, 2.5).toFixed(2) + ', from 12 ms on ' + peak(12, 99).toFixed(2) + ', from 18 ms on ' + peak(18, 99).toFixed(2) + ', body ' + (100 * part(400, 1200)).toFixed(0) + ' %, over 4 kHz ' + (100 * part(4000, 24000)).toFixed(0) + ' %';
+          if (!(b.rate === 48000 && top > .11 && top < .125 && tock > 7.9 && tock < 8.9 && peak(0, 2.5) > .45 && peak(0, 2.5) < .65 && peak(5, 6.5) < .12 && peak(12, 18) < .35 && peak(18, 99) < .06 && peak(30, 99) < .03 && part(400, 1200) > .5 && part(400, 1200) < .65 && part(4000, 24000) < .22 && d[0] === 0 && d[d.length - 1] === 0)) e.push(say + '; it must stay a tick and a tock, short, a little heavy, quiet (row 32)'); });
         if (played.length !== 2 || played[0].at !== .5 || Math.abs(played[1].at - .52) > 1e-9) e.push('a key sounds in its own moment, and of two thumbs at once the second 20 ms after the first: ' + played.map(s => s.at).join(', '));
+        const hush = played[0] && played[0].g.ev; if (!hush || hush.length !== 2 || hush[1][1] !== 0 || Math.abs(hush[0][0] - .52) > 1e-9 || hush[1][0] - hush[0][0] > .0011) e.push('a new key hushes the last one within 1 ms');
         for (const gaps of [[0, 0, 200], [1], [3], [8], [15], [30], [66], [71], [90], [140], [0, 40, 5, 70, 20, 1, 110]]) {   // two thumbs at every distance: what the phone is given, added up
           played.length = 0; box.actx.currentTime = 1; for (let k = 0; k < 40; k++) { box.play(); box.actx.currentTime += gaps[k % gaps.length] / 1000; }
           const sum = new Float64Array(48000 * 7); let same = 0;
-          played.forEach((s, k) => { const d = s.buffer.d, n = Math.floor(d.length * 2); if (k && s.buffer === played[k - 1].buffer) same++; if (s.g.out !== box.actx.destination) same += 100;
-            for (let i = 0, o = Math.round((s.at - 1) * 48000); i < n; i++) { const t = s.at + i / 48000, q = s.g.ev, g = q.length < 2 || t <= q[0][0] ? 1 : t >= q[1][0] ? q[1][1] : q[0][1] + (q[1][1] - q[0][1]) * (t - q[0][0]) / (q[1][0] - q[0][0]), j = i >> 1; sum[o + i] += g * (i % 2 ? (d[j] + (d[j + 1] || 0)) / 2 : d[j]); } });
-          const top = sum.reduce((q, x) => Math.max(q, Math.abs(x)), 0); if (top > .91 || same) e.push('keys ' + gaps.join(', ') + ' ms apart: ' + (same ? 'the same key twice running, or not straight to the phone' : 'together ' + top.toFixed(2) + ' of full scale, so they are cut')); }
+          played.forEach((s, k) => { const d = s.buffer.d, n = d.length; if (k && s.buffer === played[k - 1].buffer) same++; if (s.g.out !== box.actx.destination) same += 100;
+            for (let i = 0, o = Math.round((s.at - 1) * 48000); i < n; i++) { const t = s.at + i / 48000, q = s.g.ev, g = q.length < 2 || t <= q[0][0] ? 1 : t >= q[1][0] ? q[1][1] : q[0][1] + (q[1][1] - q[0][1]) * (t - q[0][0]) / (q[1][0] - q[0][0]); sum[o + i] += g * d[i]; } });
+          const top = sum.reduce((q, x) => Math.max(q, Math.abs(x)), 0); if (top > .14 || same) e.push('keys ' + gaps.join(', ') + ' ms apart: ' + (same ? 'the same key twice running, or not straight to the phone' : 'together ' + top.toFixed(2) + ' of full scale, louder than one key')); }
         if (/keyBurst|thock\(|hiss\(/.test(scripts.join('\n'))) e.push('the harsh key of 3.278.0 stays gone (keyBurst, thock, hiss)');
         return e;
       } }
@@ -739,13 +740,26 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
     ['the "please wait" veil comes softly and late', '.busy.show{display:flex;animation:scr-in var(--t-fade) var(--ease-std) var(--t-state) backwards}', '.busy.show.out{opacity:0;'],
     ["a paper's Submit sheet comes over its buttons and goes down", "paperEnd('ck');", 'function paperShut(old, sc) {', 'paperShut('],
     ['the celebration fades out', "c.classList.add('off'); setTimeout(gone, 240);"],
-    ['another message goes over the one that is shown', "if (elToast.classList.contains('show') && elToast.textContent !== msg) over(elToast, put); else put();"],
+    ['another message goes over the one that is shown', "if (elToast.classList.contains('show') && elToast.firstChild && elToast.textContent !== msg) over(elToast.firstChild, put); else put();"],
     ["Admin's rows of choices", "segAnew('adm-pack'); };", "segAnew('adm-n'); };"],
     ["the DP editor's words go over from step to step, not as it opens", 'if (D.seen && !calmMotion())'],
     ["a game's pieces go on from what was seen", 'gFly(before); gGoOn(looks);'],
     ["a Training's figure goes on from what was seen; what gives its place up glides home", 'var m = trSeen(); paint(true); trOn(m);', 'flyHome(p, was[k]);', 'goHome(old, was);'],
   ]) for (const l of lines) if (!html.includes(l)) e.push(what + ': ' + l);
   if (e.length) bad('no small glitch: gone from the app: ' + e.join('; ')); else ok('no small glitch: what makes each change go on from what is seen is in its place'); }
+
+// 2h. ONE BORDER (3.322.0, the owner, 30 Dec 2026, DESIGN.md §2 "One border"): every border at rest is --bw-edge (2 px) in --edge. A border may take a colour that says something (chosen, right, wrong, in use), never another width
+{ const css = ((html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '').replace(/\/\*[\s\S]*?\*\//g, ''), e = [];
+  if (!css.includes('--edge:#363636;--bw-edge:2px;') || !/--edge:#E5E5E5;/.test(css)) e.push('--edge must be #363636 (dark) and #E5E5E5 (light), --bw-edge 2px');
+  if (css.includes('--g-line:var(--outline)')) e.push('the sign-in buttons by day must be --edge');
+  if (!css.includes('--bw:var(--bw-edge);--bw-in:var(--bw-edge);--bw-ctl:var(--bw-edge);--ring:0px;--bw-opt:var(--bw-edge);')) e.push('every other width must be --bw-edge');
+  // not borders: glass rims, a spinner, a gap in the page's colour, an icon's own dot, a drawing's dashed line, the line on a photo, an arrow made of borders
+  const not = /^(\.phone$|\.cele-badge$|\.toast>span|\.busy \.spin|\.pe-ed$|\.co-state:before|\.course-pill:after|\.trm-mline|\.trm-mfig|\.crop-dp|\.btn-check\.sink:after|\.qz \.q-dock \.q-ghost\.ck)/;
+  for (const m of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) { const n = m[1].trim(); if (not.test(n)) continue; for (const d of m[2].split(';').map(x => x.trim())) {
+    const b = /^border(?:-top|-right|-bottom|-left)?:(.+)$/.exec(d); if (b && !/^(0|none)( !important)?$/.test(b[1]) && !/^var\(--bw-(edge|in|ctl|opt)\) |^var\(--bw\) |^2px solid |^4px solid var\(--rl\)/.test(b[1])) e.push(n + ': ' + d);
+    if (/^(border|box-shadow)/.test(d) && /var\(--(line|line-2|outline|pg-line)[),]/.test(d)) e.push(n + ': a line that is not --edge: ' + d);
+    if (/^box-shadow/.test(d) && /inset 0 0 0 (\.34|1|1\.5|1\.6)px var\(--(edge|good|wrong|right|neutral|primary)/.test(d)) e.push(n + ': another width: ' + d); } }
+  if (e.length) bad('one border: ' + e.join('; ')); else ok('one border: every border is 2 px, and --edge at rest'); }
 
 // 2f. ONE HEADING (3.320.0, the owner, DESIGN.md §3 "One heading"): the name of every page and every sheet takes its font, size and weight from one rule, and no other rule gives a heading its own
 { const css = ((html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '').replace(/\/\*[\s\S]*?\*\//g, ''), e = [], H = '.h1,.sub-title,.m-title,.au-title,.auth-title,.sum-title,.hi-t:not([aria-label]),.mh-title:not([lang])';
@@ -895,8 +909,8 @@ const server = http.createServer((req, res) => {
     var back = root.querySelector('.sub-header [data-act=back], .au-top [data-act=back], .sm-top [data-act=home]');
     if (back && shown(back)) { var br = back.getBoundingClientRect(); if (Math.round(br.left) !== 12 || Math.round(br.top) !== 2) out.push('the top-left mark stands at ' + Math.round(br.left) + ',' + Math.round(br.top) + ', not 12,2 (the place of the quiz X, 3.217.0)'); }
     var sh = root.querySelector('.sub-header');
-    if (sh && shown(sh)) { var n = sh.nextElementSibling; while (n && !shown(n)) n = n.nextElementSibling;
-      if (n && !n.classList.contains('sub')) { var gap = Math.round(n.getBoundingClientRect().top - sh.getBoundingClientRect().bottom); if (gap !== 16) out.push('the header is ' + gap + ' px over the first block, not 16'); } }
+    if (sh && shown(sh)) { var n = sh.nextElementSibling, air = 0; while (n && !shown(n)) { if (n.classList.contains('lo-sp')) air += n.getBoundingClientRect().height; n = n.nextElementSibling; }   // 3.322.0 a page's free room (.lo-sp) under 2 px high is not seen as a block: it is no part of the 16 px
+      if (n && !n.classList.contains('sub')) { var gap = Math.round(n.getBoundingClientRect().top - sh.getBoundingClientRect().bottom - air); if (gap !== 16) out.push('the header is ' + gap + ' px over the first block, not 16'); } }
     var chk = root.querySelector('.btn-check[disabled]');
     if (chk && shown(chk)) { var t = document.createElement('i'); t.style.background = 'var(--off)'; document.body.appendChild(t);
       var want = cs(t).backgroundColor; t.remove(); if (cs(chk).backgroundColor !== want) out.push('the not-ready Check is ' + cs(chk).backgroundColor + ', not the one not-ready grey ' + want); }
@@ -1048,7 +1062,7 @@ const server = http.createServer((req, res) => {
         let s = await cov(); if (!near(s.y, s.half) || s.u !== 0) no('a tap on the cover did not open it part of the way, blurred toward the foot', s);
         // 3.313.0 (the owner: Edit profile with "0 % lag") at rest the sheet's blur lies ready drawn (the live fogs are computed anew in every picture, which held Edit profile's motion up): three steps, lying on its rows, out of a screen reader's way. A finger on the sheet brings the fogs back, and it looks the same
         const fogs = () => page.evaluate(() => { const b = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(); }, L = [...document.querySelectorAll('.pf-still[aria-hidden=true] .pf-in')], i = document.querySelector('.pf-in'); return [document.querySelectorAll('.pf-fog.on').length, L.length, L.every(e => b(e) === b(i)), document.querySelectorAll('.pf-still').length].join(); });
-        await page.waitForFunction(() => { const t = document.querySelector('.toast'); return !t || (!t.classList.contains('show') && +getComputedStyle(t).opacity < .01); }, null, { timeout: 6000 });   // ("Cover saved." has gone)
+        await page.waitForFunction(() => { const t = document.querySelector('.toast'); return !t || (!t.classList.contains('show') && (!t.firstChild || +getComputedStyle(t.firstChild).opacity < .01)); }, null, { timeout: 6000 });   // ("Cover saved." has gone)
         const f0 = await fogs(), p0 = (await page.screenshot()).toString('base64'); await page.mouse.move(195, 640); await page.mouse.down(); await page.waitForTimeout(200); const f1 = await fogs(), p1 = (await page.screenshot()).toString('base64'); await page.mouse.up(); await page.waitForTimeout(1100);
         if (f0 !== '0,3,true,1' || f1 !== '3,0,true,0') no("3.313.0 the resting sheet's blur is not drawn once, or the finger does not bring the live one back", [f0, f1]);
         const df = await page.evaluate(async L => { const D = []; for (const u of L) { const i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); D.push(x.getImageData(0, 0, i.width, i.height).data); } let most = 0, n = 0; D[0].forEach((v, i) => { const d = Math.abs(v - D[1][i]); if (d > most) most = d; if (d > 6) n++; }); return { most: most, over6: n, of: D[0].length }; }, [p0, p1]);
@@ -1443,14 +1457,14 @@ const server = http.createServer((req, res) => {
           else { const x = n.getAttribute('d').split('z').slice(0, 2).map(s => Math.abs(parseFloat(s.slice(1)) - 32)); if (Math.abs(x[1] / x[0] - .5) > .01) o.push(q + ': the hole is not half the hexagon'); if (Math.round(e.querySelector('.mi').getBoundingClientRect().width) !== 22) o.push(q + ': not 22 px'); } }
         // 3.311.0 (the owner's drawing) the Course: a card in ink before one in the page's quiet grey, the grey of its border; in the bar the same two in the tab's own colour, the back one fainter
         const cq = document.querySelector('.menu-item[data-to=course]'); if (cq) { const f = e => getComputedStyle(e).fill, p = cq.querySelectorAll('.mi path'), t = document.querySelectorAll('.nav-item[data-tab=topics] svg path'), tc = getComputedStyle(document.querySelector('.nav-item[data-tab=topics]')).color;
-          if (p.length !== 2 || f(p[0]) !== getComputedStyle(cq.closest('.menu-group')).borderLeftColor || f(p[1]) !== want) o.push('Course: not a card in ink before a grey one'); if (t.length !== 2 || f(t[0]) !== tc || f(t[1]) !== tc || [...t].map(e => getComputedStyle(e).fillOpacity).join() !== '0.4,1') o.push("the bar's Topics tab: not the two cards in its own colour"); }
+          if (p.length !== 2 || f(p[0]) !== getComputedStyle(cq.querySelector('.menu-arrow svg')).color || f(p[1]) !== want) o.push('Course: not a card in ink before a grey one'); if (t.length !== 2 || f(t[0]) !== tc || f(t[1]) !== tc || [...t].map(e => getComputedStyle(e).fillOpacity).join() !== '0.4,1') o.push("the bar's Topics tab: not the two cards in its own colour"); }
         // 3.316.0 (the owner's drawing) Home in the bar: one solid pentagon with its door cut out, in the tab's own colour, in the middle of its pill, on the line Topics' cards stand on
         const hm = document.querySelectorAll('.nav-item[data-tab=home] svg path'), tp = document.querySelector('.nav-item[data-tab=topics] svg path:last-child'); if (hm.length !== 1) o.push("the bar's Home: not one shape"); else { const g = hm[0].getBoundingClientRect(), i = hm[0].closest('.nav-ic').getBoundingClientRect(), t = tp.getBoundingClientRect(), c = getComputedStyle(hm[0]);
           if (c.fill !== getComputedStyle(hm[0].closest('.nav-item')).color || c.stroke !== 'none') o.push("the bar's Home: not solid in its own colour"); if (Math.abs(g.left + g.width / 2 - i.left - i.width / 2) > .05) o.push("the bar's Home: not in the middle of its pill");
           if (Math.abs(g.bottom - t.bottom) > .05) o.push("the bar's Home: not on the line of Topics' mark"); if (Math.abs(g.width / t.width - 29.1246 / 21) > .01) o.push("the bar's Home: not as large as worked out beside Topics' mark"); }
         // 3.308.0 (the owner) a row's › is the Back arrow's head turned round, as faint as its panel's border, all in one column and in the middle of their rows
         const col = new Set(); for (const v of document.querySelectorAll('.menu-arrow svg')) { const h = v.querySelector('path'), g = h.getBoundingClientRect(), w = v.closest('button'), q = w.getBoundingClientRect(), c = getComputedStyle(h), bt = parseFloat(getComputedStyle(w).borderTopWidth) - parseFloat(getComputedStyle(w).borderBottomWidth), n = "a row's ›, " + w.textContent.trim().slice(0, 16) + ': ';
-          if (h.getAttribute('d') !== 'M9.86 7.71L14.15 12L9.86 16.29' || v.getAttribute('viewBox') !== '4 4 16 16' || v.getBoundingClientRect().width !== 20 || [c.strokeWidth, c.strokeLinecap, c.strokeLinejoin].join() !== '2px,butt,miter') o.push(n + "not the arrow's head"); if (c.stroke !== getComputedStyle(v.closest('.menu-group, .ach-strip')).borderLeftColor) o.push(n + "not its panel's border colour");
+          if (h.getAttribute('d') !== 'M9.86 7.71L14.15 12L9.86 16.29' || v.getAttribute('viewBox') !== '4 4 16 16' || v.getBoundingClientRect().width !== 20 || [c.strokeWidth, c.strokeLinecap, c.strokeLinejoin].join() !== '2px,butt,miter') o.push(n + "not the arrow's head"); 
           if (Math.abs(g.top + g.height / 2 - q.top - q.height / 2 - bt / 2) > .1) o.push(n + 'not in the middle of its row'); col.add(Math.round((g.left + g.width / 2) * 10)); } if (col.size !== 1) o.push("the rows' › do not stand in one column: " + [...col]);
         const so = document.querySelector('.sign-out .mi'); if (so && Math.round(so.getBoundingClientRect().width) !== 20) o.push('Sign out: not 20 px');
         return o; });
@@ -1458,7 +1472,7 @@ const server = http.createServer((req, res) => {
       const lines = async at => { const e = await page.evaluate(() => { const o = [], cs = getComputedStyle, w = getComputedStyle(document.querySelector('.menu-group')), seen = e => e.offsetWidth;
         for (const g of [...document.querySelectorAll('.menu-group, .ach-strip')].filter(seen)) { if (cs(g).borderTopWidth !== w.borderTopWidth || /(^|[^.\d])0?\.34px/.test(cs(g).boxShadow)) o.push('a panel has another border'); for (const r of [...g.children].slice(1)) if (g.matches('.menu-group') && (cs(r).borderTopWidth !== cs(g).borderTopWidth || cs(r).borderTopColor !== cs(g).borderTopColor)) o.push('a rule of ' + cs(r).borderTopWidth + ' in a border of ' + cs(g).borderTopWidth); }
         const two = v => { const t = document.createElement('i'); t.style.color = v; document.querySelector('.menu-group').appendChild(t); const q = cs(t).color; t.remove(); return q; }, quiet = two('var(--fld-note)'), ink = two('var(--ink)');
-        for (const g of [...document.querySelectorAll('.menu-group, .ach-strip')].filter(seen)) if (cs(g).borderLeftColor !== quiet) o.push('a border not in the quiet grey'); for (const g of [...document.querySelectorAll('.menu-arrow svg')].filter(x => x.getBoundingClientRect().width)) if (cs(g).color !== quiet) o.push('a › not in the quiet grey');
+        for (const g of [...document.querySelectorAll('.menu-group, .ach-strip')].filter(seen)) if (cs(g).borderLeftColor !== two('var(--edge)') || cs(g).borderLeftWidth !== '2px') o.push('a border not 2 px in --edge'); for (const g of [...document.querySelectorAll('.menu-arrow svg')].filter(x => x.getBoundingClientRect().width)) if (cs(g).color !== quiet) o.push('a › not in the quiet grey');
         for (const g of [...document.querySelectorAll('.menu-item:not(.danger) .menu-lbl, .ach-strip-t')].filter(seen)) if (cs(g).color !== ink) o.push(g.textContent + ': not in ink');
         const st = document.querySelector('.ach-strip'); if (st && seen(st)) { const b = st.getBoundingClientRect(), mid = q => { const z = st.querySelector(q).getBoundingClientRect(); return Math.abs(z.top + z.height / 2 - b.top - b.height / 2); }; if (st.textContent.trim() !== 'Achievements' || b.height > 60 || mid('.chi') > .6 || mid('.ach-strip-t') > .6) o.push('the Achievements tile: ' + st.textContent + ', ' + b.height + ' px'); }
         for (const m of [...document.querySelectorAll('.menu-meta')].filter(seen)) { const t = document.createElement('i'); t.style.color = 'var(--fld-note)'; m.parentNode.appendChild(t); const q = cs(t).color; t.remove(); if (cs(m).color !== q) o.push(m.textContent + ': not in the quiet grey (--fld-note)'); if (m.offsetHeight > 24) o.push(m.textContent + ': on two lines'); }
@@ -1717,6 +1731,43 @@ const server = http.createServer((req, res) => {
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
   }
+  /* 3.321.0 (the owner, 30 Dec 2026: "End the session? is perfect; all the panels follow it") every sheet's buttons: the main one in Continue's grey
+     where Continue stands, the other above it; it goes down as Check does; the panels of My Goals and Redeem 24 px apart; a message in the cover's glass */
+  await Promise.all(COURSES.map(async ([cname, path3], c) => { for (const reduce of [false, true]) {
+    const W = c ? 320 : 412, scheme = reduce ? 'light' : 'dark', ctx = await browser.newContext({ viewport: { width: W, height: 792 }, hasTouch: true, colorScheme: scheme, serviceWorkers: 'block', reducedMotion: reduce ? 'reduce' : 'no-preference' });
+    const page = await ctx.newPage(), label = 'every sheet as the Quit sheet, its press as Check, equal gaps, messages in glass: ' + cname + (reduce ? ', motion reduced' : '');
+    try {
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 }); await enter(page, path3);
+      const go = async list => { for (let i = 0; i < 4 && !(await page.locator('[data-act=tab][data-tab=profile]').first().isVisible()); i++) { await page.locator('#screens > .screen:not(.scr-rdy) [data-act=back]').first().click(); await page.waitForTimeout(700); } await page.locator('[data-act=tab][data-tab=profile]').first().click(); await page.waitForTimeout(500); for (const x of list) { await page.locator('#screens > .screen:not(.scr-rdy) [data-act=go][data-to=' + x + ']').first().click(); await page.waitForTimeout(700); } };
+      const sheet = async (act, words) => {
+        await page.locator('#screens > .screen:not(.scr-rdy) [data-act=' + act + ']').first().click(); await page.waitForTimeout(500);
+        const m = await page.evaluate(() => { const l = [...document.querySelectorAll('#modal .btn')].map(b => { const r = b.getBoundingClientRect(), s = getComputedStyle(b); return { w: b.textContent, at: [r.left, innerWidth - r.right, innerHeight - r.bottom, r.height].map(Math.round).join(), n: b.classList.contains('btn-neutral'), s: s.fontSize }; }); return { l: l, link: document.querySelectorAll('#modal .link, #modal .btn-primary, #modal .btn-danger').length, emoji: document.querySelectorAll('#modal .m-emoji').length, a: getComputedStyle(document.querySelector('#modal .m-title')).textAlign, c: getComputedStyle(document.querySelector('#modal .m-text')).color }; });
+        const z = m.l[m.l.length - 1];
+        if (m.l.map(x => x.w).join('|') !== words) throw new Error(act + ': ' + m.l.map(x => x.w).join('|'));
+        if (z.at !== '16,16,20,48' || !z.n || m.l.length > 1 && (m.l[0].at !== '16,16,80,48' || m.l[0].n || m.l[0].s !== z.s)) throw new Error(act + ' is not laid out as the Quit sheet: ' + JSON.stringify(m.l));
+        if (m.c !== (reduce ? 'rgb(208, 208, 208)' : 'rgb(74, 74, 74)')) throw new Error(act + ': its words are ' + m.c + ', not as quiet as Cancel\'s line, 10 % stronger');
+        if (m.link || m.emoji || m.a === 'center') throw new Error(act + ': a link, an orange or red button, a picture, or a heading in the middle');
+      };
+      const shut = async () => { await page.keyboard.press('Escape'); await page.waitForFunction(() => !document.querySelector('#modal.open'), null, { timeout: 3000 }); };
+      await go(['settings']); await sheet('signout-ask', 'Cancel|Sign out'); await shut(); await sheet('reset-ask', 'Reset|Cancel');
+      const F = await page.evaluate(async () => { const b = document.querySelector('#modal .btn-neutral'), r = b.getBoundingClientRect(), o = { bubbles: true, cancelable: true, isPrimary: true, clientX: r.left + 9, clientY: r.top + 9, detail: 1 }, F = [];
+        b.dispatchEvent(new PointerEvent('pointerdown', o)); b.dispatchEvent(new PointerEvent('pointerup', o)); b.dispatchEvent(new MouseEvent('click', o)); const t = performance.now();
+        while (performance.now() - t < 700) { if (b.isConnected) { const s = getComputedStyle(b); F.push({ s: b.classList.contains('sink'), g: b.classList.contains('gone'), y: new DOMMatrix(s.transform).m42, o: +s.opacity, out: !!document.querySelector('#modal [data-out]') }); } await new Promise(requestAnimationFrame); } return { F: F, open: document.querySelector('#modal').classList.contains('open') }; });
+      if (F.open) throw new Error('Cancel does not close its sheet');
+      if (!reduce) {
+        const f = F.F, a = f.findIndex(x => x.s), z = f.findIndex(x => x.out);
+        if (a < 0 || z <= a || f.slice(a, z).some(x => !x.s) || f[z].y < 3.9) throw new Error('the grey button does not go down as Check does, before its sheet goes');
+        if (f.slice(z).some(x => !x.g) || f[f.length - 1].o > .05) throw new Error('the pressed button comes up again on a sheet that goes');
+      } else if (F.F.some(x => x.s)) throw new Error('with motion reduced the button must work at once');
+      await go(['profile-edit']); await sheet('handle-edit', 'Cancel|Create account'); await shut();
+      await go(['goals']);
+      const gap = () => page.evaluate(() => { const l = [...document.querySelectorAll('#screens > .screen:not(.scr-rdy) .lo-in > *')].map(e => e.getBoundingClientRect()); return l.slice(1).map((r, i) => Math.round(r.top - l[i].bottom)).join(); });
+      const g = await gap(); if (!g || g.split(',').some(x => x !== '24')) throw new Error('My Goals: the panels stand ' + g + ' px apart, not 24');
+      await go(['settings', 'redeem']); const g2 = await gap(); if (g2 !== '24') throw new Error('Redeem a code: ' + g2 + ' px, not 24');
+      ok(label);
+    } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
+    await ctx.close();
+  } }));
   /* 3.205.0 (the owner, 12 Dec 2026) a wrong option's shadow, every course: Continue's shadow is on the right option and on the
      last, fully wrong pick; a try-again miss (the first wrong pick, under the Try-again sheet, once Try again is tapped, and on the
      result) keeps its plain line with no shadow. Measured in a real browser: a first miss, Try again, a second miss. */
