@@ -667,27 +667,40 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (html.includes('PRESS_MIN') || /translateY\(3px\);box-shadow:0 1px 0/.test(html)) e.push('a light tap must press, and a press must go its whole edge');
         return e;
       } }
-    ,{ what: 'The XP coin\'s and the keypad\'s sounds, and Continue that moves one step (row 32)', since: '3.264.12-3.264.19, key 3.278.0, soft 3.317.0', status: 'FINAL, the owner, 16 Dec 2026; the key the owner\'s pick A (Tactile), 17 Dec 2026, made soft at the owner\'s request, 25 Dec 2026',
+    ,{ what: 'The XP coin\'s and the keypad\'s sounds, and Continue that moves one step (row 32)', since: '3.264.12-3.264.19, key 3.278.0, soft 3.317.0, a real key 3.323.0', status: 'FINAL, the owner, 16 Dec 2026; the key the owner\'s pick A (Tactile), 17 Dec 2026, made soft at the owner\'s request, 25 Dec 2026, a real key, short, a little heavy and quiet, at the owner\'s request, 29 to 31 Dec 2026; this key FINAL, the owner, 31 Dec 2026',
       test: () => { const e = [];
         for (const line of ["tone(988, 0, 0.11, 0.06, 'sine', 0.002); tone(1976, 0, 0.06, 0.012, 'sine', 0.002); tone(494, 0, 0.1, 0.03, 'sine', 0.003);",
                             "tone(1319, 0.075, 0.5, 0.065, 'sine', 0.002); tone(2638, 0.075, 0.22, 0.012, 'sine', 0.002); tone(3957, 0.075, 0.1, 0.004, 'sine', 0.002);",
                             "tone(659, 0.075, 0.42, 0.04, 'sine', 0.004); tone(330, 0.075, 0.34, 0.035, 'sine', 0.006);",
-                            'var KEY_F = [225, 365, 540, 790, 1150, 1700], KEY_A = [0.88, 0.8, 0.72, 0.53, 0.34, 0.2], KEY_T = [0.013, 0.0105, 0.008, 0.0058, 0.004, 0.0026],', 'KEY_MS = 60, KEY_TOP = 0.66, KEY_N = 5,', 's.connect(g); g.connect(actx.destination); s.start(0);', "else if (kind === 'key') playKey();",
+                            "else if (kind === 'key') playKey();", 'loadSounds(); setTimeout(keyLoad, 200);',
                             'Q_LOCK_MS: 100,', "lock(Math.max(e.s === 'practice' ? CONFIG.Q_LOCK_MS : CONFIG.NAV_LOCK_MS, offMs));"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         const coin = (html.match(/kind === 'coin'\) \{[\s\S]*?\n    \}/) || [''])[0];
         if (!coin || /hiss\(|5340/.test(coin)) e.push('the XP coin has no noise and no metal ring (3.264.19, the owner)');
-        /* 3.317.0 (the owner, 25 Dec 2026: "it was not this harsh; smooth, the ears free") the key's five sounds are drawn here by the app's own code and listened to: never at full
-           scale (3.278.0's was cut there at every press, which rasps), not even two at once; the sharp part, over 2 and over 5 kHz, far under the rest (3.278.0: -18 and -22 dB); over in
-           30 ms or so; in and out without a snap; and no two the same */
-        const a = html.indexOf('var KEY_F = ['), z = html.indexOf('function keyWarm()'), box = { Math, actx: { sampleRate: 48000, createBuffer: (c, n) => { const d = new Float32Array(n); return { d, getChannelData: () => d }; } } }, heard = [];
+        /* 3.323.0 (the owner, 29 Dec 2026: "sweet, but not a keypad: a drum, or artificial"; 30 Dec: "very sharp", "no knock-knock"; 31 Dec, on a key he finds sweet: "in that manner, a little
+           heavier; its loudness is right, no more") Here the app's own code unpacks and plays the key, and it is listened to: the locked recording; a tick at once and a tock 7 ms after it, one
+           press to an ear; its body from 400 to 1,200 Hz; as quiet as it was asked for; over in 30 ms, no way up after it; a new key hushes the last at once, and two thumbs in one
+           moment are 20 ms apart; never the same twice running */
+        const a = html.indexOf('var KEY_RATE = '), z = html.indexOf('function tone(freq,'), played = [], box = { Math, window: { atob: s => Buffer.from(s, 'base64').toString('latin1') } };
         if (a < 0 || z < a) return e.concat('the key\'s sound was not found');
-        try { require('vm').runInNewContext(html.slice(a, z) + '\nthis.draw = keyDraw; this.n = KEY_N;', box); for (let i = 0; i < box.n; i++) heard.push(Array.from(box.draw(i).d)); } catch (x) { return e.concat('the key\'s sound cannot be drawn: ' + x.message); }
-        heard.forEach((d, i) => { const N = 4096, P = []; for (let k = 1; k < N / 2; k += 3) { const w = 2 * Math.PI * k / N, c = 2 * Math.cos(w); let u = 0, v = 0; for (const x of d) { const t = x + c * u - v; v = u; u = t; } P.push([k * 48000 / N, u * u + v * v - c * u * v]); }   // (its spectrum, a line every 35 Hz)
-          const over = f => 10 * Math.log10(P.reduce((t, x) => t + (x[0] >= f ? x[1] : 0), 0) / P.reduce((t, x) => t + x[1], 0)), top = Math.max(...d.map(Math.abs)); let last = 0; for (let t = 0; t + 96 < d.length; t += 24) if (Math.sqrt(d.slice(t, t + 96).reduce((q, x) => q + x * x, 0) / 96) > top * .07) last = t / 48;
-          const say = 'key sound ' + (i + 1) + ': peak ' + top.toFixed(3) + ', over 2 kHz ' + over(2000).toFixed(1) + ' dB, over 5 kHz ' + over(5000).toFixed(1) + ' dB, ' + last.toFixed(0) + ' ms';
-          if (!(top <= .661 && over(2000) < -30 && over(5000) < -40 && last > 15 && last < 35 && Math.abs(d[0]) < .001 && Math.abs(d[d.length - 1]) < .001)) e.push(say + '; it must stay soft (peak .66, under -30 and -40 dB, about 30 ms, no snap)'); });
-        if (heard.length !== 5 || new Set(heard.map(d => d.join())).size !== 5) e.push('the key has five sounds, a little apart');
+        box.actx = { currentTime: 0, destination: {}, createBuffer: (n, len, rate) => { const d = new Float32Array(len); return { rate, d, getChannelData: () => d }; },
+          createBufferSource: () => { const s = { connect: g => { s.g = g; }, start: t => { s.at = Math.max(t, box.actx.currentTime); played.push(s); } }; return s; },
+          createGain: () => { const g = { ev: [], connect: d => { g.out = d; }, gain: { setValueAtTime: (v, t) => g.ev.push([t, v]), linearRampToValueAtTime: (v, t) => g.ev.push([t, v]) } }; return g; } };
+        try { require('vm').runInNewContext(html.slice(a, z) + '\nkeyLoad(); this.keys = KEYS; this.data = KEY_DATA; this.play = playKey;', box); box.actx.currentTime = .5; box.play(); box.play(); } catch (x) { return e.concat('the key\'s sound cannot be played: ' + x.message); }
+        if (box.keys.length !== 5 || require('crypto').createHash('sha256').update(box.data.join('')).digest('hex') !== '7faec1191a1f74d5906449726e997350ca7842e62b3bdf6852ab978fa7ac0527') e.push('the key is not the five recordings that were locked (KEY_DATA)');
+        box.keys.forEach((b, i) => { const d = Array.from(b.d), N = 4096, P = [], abs = d.map(Math.abs), top = Math.max(...abs), at = f => Math.round(f * b.rate / 1000), peak = (f, t) => Math.max(0, ...abs.slice(at(f), at(t))) / top;
+          for (let k = 1; k < N / 2; k++) { const c = 2 * Math.cos(2 * Math.PI * k / N); let u = 0, v = 0; for (const x of d) { const t = x + c * u - v; v = u; u = t; } P.push([k * b.rate / N, u * u + v * v - c * u * v]); }   // (its spectrum, a line every 12 Hz)
+          const all = P.reduce((t, x) => t + x[1], 0), part = (f, t) => P.reduce((q, x) => q + (x[0] >= f && x[0] < t ? x[1] : 0), 0) / all, tock = abs.indexOf(top) / at(1),
+            say = 'key ' + (i + 1) + ': top ' + top.toFixed(3) + ' at ' + tock.toFixed(1) + ' ms, its tick ' + peak(0, 2.5).toFixed(2) + ', from 12 ms on ' + peak(12, 99).toFixed(2) + ', from 18 ms on ' + peak(18, 99).toFixed(2) + ', body ' + (100 * part(400, 1200)).toFixed(0) + ' %, over 4 kHz ' + (100 * part(4000, 24000)).toFixed(0) + ' %';
+          if (!(b.rate === 48000 && top > .11 && top < .125 && tock > 7.9 && tock < 8.9 && peak(0, 2.5) > .45 && peak(0, 2.5) < .65 && peak(5, 6.5) < .12 && peak(12, 18) < .35 && peak(18, 99) < .06 && peak(30, 99) < .03 && part(400, 1200) > .5 && part(400, 1200) < .65 && part(4000, 24000) < .22 && d[0] === 0 && d[d.length - 1] === 0)) e.push(say + '; it must stay a tick and a tock, short, a little heavy, quiet (row 32)'); });
+        if (played.length !== 2 || played[0].at !== .5 || Math.abs(played[1].at - .52) > 1e-9) e.push('a key sounds in its own moment, and of two thumbs at once the second 20 ms after the first: ' + played.map(s => s.at).join(', '));
+        const hush = played[0] && played[0].g.ev; if (!hush || hush.length !== 2 || hush[1][1] !== 0 || Math.abs(hush[0][0] - .52) > 1e-9 || hush[1][0] - hush[0][0] > .0011) e.push('a new key hushes the last one within 1 ms');
+        for (const gaps of [[0, 0, 200], [1], [3], [8], [15], [30], [66], [71], [90], [140], [0, 40, 5, 70, 20, 1, 110]]) {   // two thumbs at every distance: what the phone is given, added up
+          played.length = 0; box.actx.currentTime = 1; for (let k = 0; k < 40; k++) { box.play(); box.actx.currentTime += gaps[k % gaps.length] / 1000; }
+          const sum = new Float64Array(48000 * 7); let same = 0;
+          played.forEach((s, k) => { const d = s.buffer.d, n = d.length; if (k && s.buffer === played[k - 1].buffer) same++; if (s.g.out !== box.actx.destination) same += 100;
+            for (let i = 0, o = Math.round((s.at - 1) * 48000); i < n; i++) { const t = s.at + i / 48000, q = s.g.ev, g = q.length < 2 || t <= q[0][0] ? 1 : t >= q[1][0] ? q[1][1] : q[0][1] + (q[1][1] - q[0][1]) * (t - q[0][0]) / (q[1][0] - q[0][0]); sum[o + i] += g * d[i]; } });
+          const top = sum.reduce((q, x) => Math.max(q, Math.abs(x)), 0); if (top > .14 || same) e.push('keys ' + gaps.join(', ') + ' ms apart: ' + (same ? 'the same key twice running, or not straight to the phone' : 'together ' + top.toFixed(2) + ' of full scale, louder than one key')); }
         if (/keyBurst|thock\(|hiss\(/.test(scripts.join('\n'))) e.push('the harsh key of 3.278.0 stays gone (keyBurst, thock, hiss)');
         return e;
       } }
