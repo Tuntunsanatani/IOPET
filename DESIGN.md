@@ -629,7 +629,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
 - **Card**: `--surface`, 1 px `--line`, radius 24. The current item gets an orange border and a deep orange
   tint. A done item gets a green tick, and its label stays at full ink. A locked item is dimmed with a lock.
 - **Chips**: small CAPS labels, used for state only (TODAY'S PRACTICE, NEW).
-- **Nav**: 4 tabs, labels at `--fs-lg`; Home and Topics have the owner's solid marks (§12.13, "Sharp edges"), Progress and You outline icons until he draws them. The active tab has its icon on a grey pill and a bold label.
+- **Nav**: 4 tabs, labels at `--fs-lg`; all four have the owner's solid marks (§12.13, "Sharp edges"). The active tab has its icon on a grey pill and a bold label.
 
 ## 7. Motion
 
@@ -1296,9 +1296,9 @@ lines kept faint, on every page.
    has its own: flag, pencil, trophy, bolt, target, crown, flame, torch, star, medal, sun, moon. The pack is a drawing
    (papers with a passed mark), not the 📝 emoji.
 
-**Line icons** (`li()`, the bottom bar): 24 grid, 2 units of stroke, round ends and joins, at 24 / 20 / 16 px. Fixed:
+**Line icons** (`li()`; the bottom bar has solid marks since 3.325.0): 24 grid, 2 units of stroke, round ends and joins, at 24 / 20 / 16 px. Fixed:
 Settings showed rays round a ring (it read as the sun, the Light look), now a six-tooth cog; the book read as a tablet,
-now a closed book with its pages (since 3.311.0 only the Learning step's: the Course and the Topics tab have the owner's two cards, below); the Progress tab's bars were 2.4, now 2; the ticket's
+now a closed book with its pages (since 3.311.0 only the Learning step's: the Course and the Topics tab have the owner's two cards, below); the Progress tab's bars were 2.4, then 2 (solid since 3.325.0, below); the ticket's
 dotted line was noise at 16 px. Letters used as icons are line icons now: the stepper's − and +, the week's ▲ ▼, the
 serif italic "i" on Topics.
 
@@ -1318,7 +1318,7 @@ Under a finger it grows to 1.15 with its patch, and its page opens out of it and
 A row's name keeps its longest word whole and its value gives way, so they never lie over each other, from 320 px (3.304.1).
 
 **Sharp edges** (3.311.0, the owner, 24 Dec 2026: "all the edges sharp, not curved, made of line segments, as Settings'"): an icon the owner has drawn
-anew is solid and made of straight edges only: no curve, no round corner, no line of its own. So far five: Settings' hexagon and the four marks below.
+anew is solid and made of straight edges only: no curve, no round corner, no line of its own. So far seven: Settings' hexagon and the six marks below.
 The others are changed one by one, each when the owner gives its drawing; until then they stay as they are.
 **The Course, which is also Topics** (the owner's drawing on a board; the idea from Brilliant's Topics icon): two cards of one size, fanned as two bank cards in
 the hand. A card is a square with its upper left corner cut at the hexagon's 60°, a third of the side down; the back one is the same card turned 30° about
@@ -1334,7 +1334,12 @@ Reported questions; the small solid flag at the end of a Mark's bar has its pole
 **Home** (3.316.0, the owner's drawing on a board: "a pentagon, and a part in the shape of a home's door cut out of it"): a true pentagon, five equal sides and
 angles, solid; the ground shows through the door. The door is a third of the foot, so the foot is three equal parts, wall, door, wall, and half a side tall.
 Only in the bar's Home tab: a side is 18 px (29 × 28 px in all, as large to the eye as Topics' cards), it stands on the cards' line and in the middle of its pill.
-All four are worked out in `tools/icon-kit/settings/marks.js` (check.js compares the app with it); the straight edges lie on whole pixels at 2x and 3x. The achievement
+**Progress** (3.325.0, the owner's drawing): three solid bars on one line, 7, 8 and 7 px wide, 3 px apart; the middle one 24 px tall, the outer two 16. In the bar and,
+at 34 px, on the Progress page that is still empty.
+**You** (3.325.0, the owner's drawing: "straight lines on both sides, the head cut as Iron Man's, plain on top"; "the cut in the body must go along the chin"): a head
+of eight corners and a body with upright sides and cut shoulders, 26 × 28 px. The body's neck runs along the jaw and the chin, 2 px from them everywhere, as between
+Topics' cards. Only in the bar's You tab. Both stand on the cards' line and in the middle of their pills.
+All six are worked out in `tools/icon-kit/settings/marks.js` (check.js compares the app with it); the straight edges lie on whole pixels at 2x and 3x. The achievement
 "pencil" is a coloured picture, not this icon. Learning keeps the book: one drawing, one meaning.
 
 **Consistency is for the eye** (3.314.0, the owner, 24 Dec 2026: "consistency does not mean that everything has the same boldness, size or darkness; the user must
@@ -2043,3 +2048,4 @@ One page, one job; nothing on it that does not serve that job, and what the app 
 - 3.323.0 (the owner, 29 to 31 Dec 2026) The keypad's key is a real keyboard's, recorded, not a drawn one. **3.317.0** was sweet but "a drum, or artificial": it took 6 ms to its top and nearly all of it lay under 800 Hz. Real keys, as loud as a phone can play them, were "very sharp", then "knock-knock" (none of them was released). Then the owner sent a recording of a key he finds sweet, to be followed in its manner and loudness, only a little heavier. Measured, that key is a tick and a tock 7 ms apart, over in 20 ms, without a way up, and far quieter than ours: 2.8 sone through a model of a phone's speaker, 3.317.0 has 5.9, the sharp ones had 10. **What made a key harsh was how loud its sharp part was, not its share.** Ours now: the same build, from our own open recording (`LICENSE-kbsim.txt`), 2.8 sone; the part under 1 kHz four times as strong, the sharp part a fifth less. Risk: in a noisy room it is quieter than before; there is room to make it louder. The owner heard three weights of it on the app's own keypad, took this one (the middle) and locked it: FINAL, 31 Dec 2026. Two thumbs in one moment are both heard, one 20 ms after the other (before, the second at half). Row 32 changed at the owner's request.
 - 31 Dec 2026 (the owner): every sheet's buttons as of 3.321.0 are FINAL (§0 row 56). The app is not changed.
 - 3.324.0 (the owner, 31 Dec 2026, on a picture of Brilliant beside ours: "ours has a bluish or reddish tint; as dark as theirs, exactly so") The night ground is `#141414`, Brilliant's (measured 20, 20, 20), no longer `#1C1C1C`: the page, panels, options, sheets, the bars, in every course. Neither has a tint in the code; ours was only lighter, and a phone's screen may add one to a dark grey. The borders stay `#363636` and are a little clearer (1.5 : 1, was 1.4). The day look is as it was. §0 rows 7, 22, 27 and 34 follow at the owner's request; the veil behind an open explanation, which must be the ground at 50 %, follows it.
+- 3.325.0 (the owner's own drawings, 31 Dec 2026) The Progress and You tabs' icons are solid and sharp as Home and Topics (§12.13, "Sharp edges"): three bars; a head and a body whose neck follows the chin. They were thin outlines. The empty Progress page has the same three bars.
