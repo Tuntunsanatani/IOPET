@@ -2242,6 +2242,35 @@ const server = http.createServer((req, res) => {
     } catch (e) { errs.push(String(e.message).split('\n')[0]); }
     await ctx.close(); if (errs.length) bad(label + ' — ' + errs.slice(0, 5).join('; ')); else ok(label);
   }));
+  /* 3.327.0 (the owner, 31 Dec 2026) "CHOOSE ANOTHER PHOTO" UNDER A FINGER: it fades into the ground with the touch and comes straight back as the finger lifts, as fast as a key of the keypad (gone for PAD_MIN, 50 ms, at least; 40 ms each
+     way), whether the tap is light or long, or turns into something else; the phone's pictures open all the same, and nothing else moves. Motion off (the app's or the phone's): no fade, it only dims */
+  await Promise.all(COURSES.flatMap(([cname, path4], c) => ['', "the phone's", "the app's"].map(async (off, m) => {
+    const scheme = ['dark', 'light'][(c + m) % 2], w = [320, 412, 360][(c + m) % 3], label = 'a text that fades under the finger: ' + cname + ', ' + scheme + ', ' + w + ' px' + (off ? ', ' + off + ' motion off' : ''), errs = [];
+    const ctx = await browser.newContext({ viewport: { width: w, height: 792 }, hasTouch: true, isMobile: true, colorScheme: scheme, serviceWorkers: 'block', reducedMotion: m === 1 ? 'reduce' : 'no-preference' }), page = await ctx.newPage(); page.setDefaultTimeout(12000);
+    const wait = ms => page.waitForTimeout(ms), tap = async (q, ms) => { await page.locator(q).filter({ visible: true }).first().click(); await wait(ms || 800); };
+    try {
+      page.on('pageerror', e => errs.push('script error: ' + e.message));
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 15000 }); await enter(page, path4); await page.reload(); await page.locator('.screen[data-screen=home]').waitFor(); await wait(900);
+      await tap('[data-act=tab][data-tab=profile]'); if (m === 2) { await tap('[data-act=go][data-to=settings]'); await tap('[data-key=calm]'); await tap('.screen [data-act=back]'); }
+      await tap('.prof-edit[data-act]'); await tap('.pe-pic[data-act]');
+      const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=photo-pick]').click()]); await fc.setFiles(path.join(ROOT, 'icon-512-e.png')); await page.locator('.de-box .crop-win').waitFor(); await wait(900);
+      const q = '.de-st .link[data-act=photo-pick]', b = await page.locator(q).boundingBox(), cdp = await ctx.newCDPSession(page), send = (type, on) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: on ? [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }] : [] });
+      // every picture from the touch on: [ms since the touch, how much of the text is seen, where it stands]
+      const press = async (ms, end) => { const see = page.evaluate(q => new Promise(done => { const e = document.querySelector(q), y = e.getBoundingClientRect().top, F = []; let t0 = 0, up = 0; addEventListener('pointerdown', () => { t0 = performance.now(); }, { capture: true, once: true });
+          for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { up = up || performance.now() - t0; }, { capture: true, once: true });
+          const from = performance.now(), go = () => { const t = performance.now(); if (t0) F.push([Math.round(t - t0), +(+getComputedStyle(e).opacity).toFixed(2), e.getBoundingClientRect().top - y]); if (up && t - t0 - up > 500 || t - from > 5000) done({ F, up: Math.round(up) }); else requestAnimationFrame(go); }; requestAnimationFrame(go); }), q);
+        await wait(120); await send('touchStart', true); if (ms) await wait(ms); await send(end || 'touchEnd', false); return see; };
+      for (const [name, ms, end] of [['a light tap', 0], ['a tap', 90], ['a long press', 350], ['a touch that turns into a scroll', 60, 'touchCancel']]) {
+        const open = end ? null : page.waitForEvent('filechooser', { timeout: 3000 }).catch(() => null), { F, up } = await press(ms, end), low = Math.min(...F.map(f => f[1])), back = (F.filter(f => f[1] < 1).pop() || [0])[0], say = JSON.stringify({ up, F: F.slice(0, 26) });
+        if (open && !await open) errs.push(name + ": the phone's pictures do not open");
+        if (!F.length || F[F.length - 1][1] !== 1) errs.push(name + ': it does not come back ' + say);
+        if (F.some(f => f[2])) errs.push(name + ': it moves ' + say);
+        if (off ? low < .5 : low > .02) errs.push(name + (off ? ': it fades though motion is off ' : ': it does not go ') + say);
+        if (!off && back > Math.max(50, up) + 40 + 60) errs.push(name + ': slower than a key, back after ' + back + ' ms ' + say);   // (60: a machine under load)
+      }
+    } catch (e) { errs.push(String(e.message).split('\n').slice(0, 4).join(' ')); }
+    await ctx.close(); if (errs.length) bad(label + ' — ' + errs.slice(0, 4).join('; ')); else ok(label);
+  })));
   /* 3.326.0 (the owner, 31 Dec 2026: "the quality of both must be exactly as perfect as the original photo's, whatever happens") THE PHOTO AS SHARP AS IT WAS, on a phone of three points to the pixel. A photo as a phone's camera leaves it
      is chosen as the cover, and the app closed at once; then as the DP. What is kept is the photo's own file, without where it was taken, and a cut of exactly this phone's points that holds the photo's fine detail; what is seen on the
      screen is that cut, point by point, and it is made once only. The backup's small picture stays under its limit and knows of no cover; taken away while the cut is still made, neither comes back */

@@ -1409,6 +1409,8 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .calm .opt-btn.pop,.calm .q-progress>i.grow,.calm .modal.open::before,.calm .modal.open .m-card{animation:none}
 @media (prefers-reduced-motion:reduce){.opt-btn.pop,.q-progress>i.grow,.modal.open::before,.modal.open .m-card{animation:none}}
 .link:active{opacity:.55}
+.link.fd{transition:opacity var(--t-key) var(--ease-swift)}.link.fd:active{opacity:1}.link.fd.prs{opacity:0}.calm .link.fd:active{opacity:.55}   /* 3.327.0 (the owner, 31 Dec 2026) "Choose another photo" under a finger fades into the ground and comes straight back, at a keypad key's speed (textDown). Motion off: it dims, as every text */
+@media (prefers-reduced-motion:reduce){.link.fd{transition:none}.link.fd:active{opacity:.55}}
 .faq-q:active{background:var(--surface-2)}
 .seg-btn:active{background:var(--fill-2)}
 .seg-btn.on:active{background:var(--surface)}
@@ -6465,7 +6467,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.326.0',
+  VERSION: '3.327.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -7089,6 +7091,7 @@ var lockUntil = 0;
    PRESS_WAIT (70 ms, 3.252.0, the owner chose it from 40/50/70/100 ms prototypes) and its work starts as it rises */
 var PRESS_DN = 90, PRESS_WAIT = 0, pressEl = null, pressT0 = 0;   // 3.282.0 (the owner's pick A, 18 Dec 2026: "everything became slow") no rest once a button is down: its work starts as it is down
 function pressDown(ev) {
+  textDown(ev);
   if (sinkOn) return;   // 3.280.0 a Check sinking: nothing else goes down
   var b = ev.target && ev.target.closest ? ev.target.closest('.btn') : null;   // every pressed button of the app (its own onclick too, as Training's)
   if (!b && ev.target && ev.target.closest) b = ev.target.closest('.gm-pad .gm-key');   // 3.263.1 (the owner): a keypad key goes down for real too
@@ -7112,6 +7115,19 @@ function padDown(b, ev) {
   pressPass = b; b.click(); pressPass = null;
   b = padKey(k);                           // (a page drawn anew has the same key again)
   if (b) b.classList.add('prs');
+}
+/* 3.327.0 (the owner, 31 Dec 2026) a text that fades under the finger (.link.fd): gone with the touch, back as the finger lifts, and
+   gone for PAD_MIN ms at least, as a key of the keypad. Its work does not wait for it: the click goes its own way */
+var textEl = null, textT = 0;
+function textDown(ev) {
+  var b = ev.target && ev.target.closest ? ev.target.closest('.link.fd') : null;
+  if (textEl) { textEl.classList.remove('prs'); textEl = null; }
+  if (!b || b.disabled || calmMotion()) return;
+  textEl = b; textT = Date.now(); b.classList.add('prs');
+}
+function textUp() {
+  var b = textEl, t = textT;
+  if (b) setTimeout(function () { if (textEl === b && textT === t) { b.classList.remove('prs'); textEl = null; } }, Math.max(0, PAD_MIN - (Date.now() - t)));
 }
 function padKey(k) { return elScreens.querySelector('.gm-pad [data-k="' + k + '"]'); }
 /* the key is down while its finger is on it and comes up the moment that finger lifts. 3.317.0 (the owner, 25 Dec 2026: "the keypad was faster,
@@ -14870,7 +14886,7 @@ function dpFly(a, to) {
 }
 function deRow(id, k, name, lo) { return '<div class="de-rw"><span>' + name + '</span><input type="range" step="any" id="de-' + id + '" data-k="' + k + '" min="' + (lo || 0) + '" max="100" aria-label="' + name + '"></div>'; }
 function deSeg() { return '<div class="seg"><button type="button" class="seg-btn" data-act="de-cv" data-v="1">Curved</button><button type="button" class="seg-btn" data-act="de-cv" data-v="0">Straight</button></div>'; }   // on DP name, and with Size and Bold (3.304.0, the owner)
-function deZoom() { return '<div class="crop-zoom">' + li('minus', 20) + '<input type="range" id="crop-z" min="0" max="1000" step="any" value="0" aria-label="Zoom">' + li('plus', 20) + '</div><button type="button" class="link" data-act="photo-pick">Choose another photo</button>'; }
+function deZoom() { return '<div class="crop-zoom">' + li('minus', 20) + '<input type="range" id="crop-z" min="0" max="1000" step="any" value="0" aria-label="Zoom">' + li('plus', 20) + '</div><button type="button" class="link fd" data-act="photo-pick">Choose another photo</button>'; }
 function deGrid(k) { return '<div class="crop-grid' + k + '" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'; }
 function deImg() { return '<img class="crop-img" alt="" draggable="false" decoding="sync" src="' + CROP.src + '">'; }
 function deWin() { return '<div class="crop-win">' + deImg() + '<div class="crop-ring"></div>' + deGrid('') + '</div>'; }
@@ -18154,7 +18170,7 @@ function boot() {
   elPhone.addEventListener('click', tap1Click, true);
   elPhone.addEventListener('click', pressClick, true);
   elPhone.addEventListener('pointerdown', tap1Down, true); document.addEventListener('pointerup', tap1Up, true); document.addEventListener('pointercancel', tap1Up, true);   // 3.312.0 one tap on a mark at the top is enough
-  window.addEventListener('pointerup', padUp, true); window.addEventListener('pointercancel', padUp, true);         // 3.251.0 a button fully down before its work
+  window.addEventListener('pointerup', padUp, true); window.addEventListener('pointercancel', padUp, true); window.addEventListener('pointerup', textUp, true); window.addEventListener('pointercancel', textUp, true);         // 3.251.0 a button fully down before its work
   elPhone.addEventListener('pointercancel', pressOff, true); elPhone.addEventListener('pointerup', pressOff, true);
   elPhone.addEventListener('animationstart', qHintFelt);             // 3.76.0
   elPhone.addEventListener('animationiteration', qHintFelt);                   // 3.72.0 a swipe turns the question
