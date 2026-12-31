@@ -14475,6 +14475,10 @@ AFTER.profile = function (sc) {
       n = box.appendChild(n.cloneNode(true)); if (s) n.style.webkitFilter = n.style.filter = 'blur(' + (s * l.b).toFixed(2) + 'px)';
       if (m) n.style.webkitMaskImage = n.style.maskImage = m;
       [].forEach.call(n.querySelectorAll('button'), function (x) { x.tabIndex = -1; x.removeAttribute('data-act'); x.removeAttribute('data-to'); });
+      [].forEach.call(n.querySelectorAll('[id]'), function (x) {   // the name's own shade and line (dpMake): no id stands twice, or a picture may take the colours of another
+        var a = x.id, w = a + l.k + l.i;
+        x.id = w; [['fill', 'url(#', ')'], ['href', '#', '']].forEach(function (p) { [].forEach.call(n.querySelectorAll('[' + p[0] + '="' + p[1] + a + p[2] + '"]'), function (e) { e.setAttribute(p[0], p[1] + w + p[2]); }); });
+      });
     }
     for (i = 0; i < lay.length && (lay[i].on || (kind && kind.indexOf(lay[i].k) < 0)); i++) { /* it is there */ }
     if (i === lay.length) return false;
