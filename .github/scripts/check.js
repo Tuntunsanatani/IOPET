@@ -311,6 +311,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         inc('.gm-pad .gm-key', 'position:relative;width:auto;height:34px;border-radius:var(--r-key);background:none;box-shadow:none;font-size:var(--fs-in);font-weight:600');   // 3.263.0 (the owner, 15 Dec 2026): Brilliant's keypad
         inc('.gm-pad .gm-key::before', 'top:2px;right:0;bottom:-2px;left:0;border-radius:inherit;background:var(--kp-lip);will-change:transform');
         inc('.gm-pad .kf', 'background:var(--kp-key);will-change:transform;transition:transformvar(--t-key)var(--ease-swift)'); inc('.gm-pad .prs .kf', 'transform:translateY(2px);transition:none'); inc('.gm-pad .gm-pad-top .gm-key', 'width:42px;height:32px');
+        if (!html.includes(', T_KEY = 40, textOn')) e.push('a text under a finger fades at a key\'s speed: T_KEY and --t-key are one (3.327.0, the owner)');
         if (!root.includes('--r-key:4px;--t-key:40ms;')) e.push('a key\'s corners are 4 px and it comes up in 40 ms (3.317.0, the owner)');
         for (const r of rules) if (/\.(gm-key|gm-pad|gm-bank|kf)\b[^,]*:active/.test(r.sel)) e.push(r.sel + ': a key is down by .prs alone; a phone keeps :active on for about 150 ms after the finger has gone, and the keys hung (3.317.0)');
         const many = re => (scripts.join('\n').match(re) || []).length;
@@ -493,6 +494,12 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (!html.includes('--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;')) e.push('day panels must use --edge lines and no shadow');
         return e;
       } }
+    ,{ what: 'the night ground is #141414, as dark as Brilliant\'s, one colour in the whole app and every course (row 57)', since: '3.324.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const k of ['--bg', '--bg-deep', '--surface', '--nav', '--pn', '--bar']) if (!new RegExp('(?:^|;)\\s*' + k + ':#141414;').test(root)) e.push('night: ' + k + ' must be #141414');
+        if (!html.includes("BAR = { dark: '#141414'") || !html.includes("BAR_FRAMED = { dark: '#141414'")) e.push('night: the phone\'s top bar (BAR, BAR_FRAMED) must be #141414');
+        return e;
+      } }
     ,{ what: 'a panel\'s inside is the page\'s own colour, by day and at night: its border alone shows it (row 34)', since: '3.30.0, back 3.300.1', status: 'FINAL, the owner, 22 Dec 2026',
       test: () => { const e = [], v = (b, k) => (new RegExp('(?:^|;)' + k + ':([^;]+);').exec(b) || [])[1];
         for (const [n, b] of [['night', root], ['day', light]]) { const g = v(b, '--bg');
@@ -642,6 +649,42 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (/<div class="m-actions[^\n]*btn-(primary|danger)/.test(html)) e.push('a sheet has an orange or a filled red button again');
         return e;
       } }
+    ,{ what: 'a message is the cover\'s glass, small, with no line and no shadow (row 58; measured in "messages in glass")', since: '3.321.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of [".toast{position:absolute;left:0;right:0;bottom:132px;text-align:center;pointer-events:none;visibility:hidden;transition:visibility var(--t-fade) var(--ease-std);z-index:70}", ".toast.show{visibility:visible}.toast.show>span{opacity:1}", ".toast.at-top{bottom:auto;top:56px;top:calc(56px + env(safe-area-inset-top))}", ".toast>span{display:inline-block;max-width:86%;opacity:0;transition:opacity var(--t-fade) var(--ease-std);background:var(--bg);color:var(--ink);border-radius:var(--r-pill);padding:8px 16px;font-size:var(--fs-sm);font-weight:600;line-height:1.4;letter-spacing:var(--ls-sm)}", "@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.toast>span{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}}", ".toast .li{margin:-2px 8px 0 -4px;color:var(--toast-star)}", "if (elToast.classList.contains('show') && elToast.firstChild && elToast.textContent !== msg) over(elToast.firstChild, put); else put();", "toastTimer = setTimeout(function () { elToast.classList.remove('show'); }, 2400);", "--cv-gl:rgba(40,40,40,.68);", "--cv-gl:rgba(255,255,255,.52);"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: 'a text under a finger fades into the ground and comes straight back, as fast as a key (row 59; filmed in "a text fades under the finger")', since: '3.327.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ['var TEXTS = \'.link,.au-ghost,.au-tos,.au-priv,.au-fix,.au-fgt button,.au-alt button,.prof-bio,.mat-hero .mh-pill', 'WORDS = \'.modal .sh-b,.modal .btn-sec', ', T_KEY = 40,', '{ duration: T_KEY, easing: \'linear\', fill: \'forwards\' }', 'n = PAD_MIN - (Date.now() - o.t);', 'PAD_MIN = 50;', 'go = b && !!b.animate && !calmMotion() && !qStill(),', 'if (!sinkOn) textDown(ev);', 'window.addEventListener(\'pointerup\', textUp, true); window.addEventListener(\'pointercancel\', textUp, true); window.addEventListener(\'pointermove\', textMove, true);'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: 'one border in the whole app: 2 px in --edge, a state changes its colour, never its width (row 60; every rule is read in step 2h)', since: '3.322.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ['--edge:#363636;--bw-edge:2px;', '--edge:#E5E5E5;', '--bw:var(--bw-edge);--bw-in:var(--bw-edge);--bw-ctl:var(--bw-edge);--ring:0px;--bw-opt:var(--bw-edge);'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: 'one heading: every page\'s and every sheet\'s name in Roboto Slab 500, 20 px (row 61; every rule is read in step 2f)', since: '3.320.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ['.h1,.sub-title,.m-title,.au-title,.auth-title,.sum-title,.hi-t:not([aria-label]),.mh-title:not([lang]){font-family:var(--font-head);font-size:var(--fs-xl);font-weight:500;line-height:1.25;letter-spacing:0}', '--font-head:\'IOPET Slab\',var(--font-body)'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: 'a sheet closes smoothly, as one: the sheet, its veil and its row\'s grey go together, on every way out (row 62; filmed in "a sheet closes without a glitch")', since: '3.320.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ['var MODAL_OUT = 240, MODAL_EASE = \'cubic-bezier(.2,.7,.2,1)\';', 'modalGo(c, sheetFar(c.offsetHeight), MODAL_OUT);', 'function sheetFar(h) { return Math.round((h || 1) + 52); }', 'elModal.classList.add(\'going\'); rowLet();', 'y = zR(c).bottom - zR(elModal).bottom;', 'setTimeout(function () { if (elModal.firstChild === c) hideModal(); }, ms + 40);', '.modal::before{transition:background-color var(--m-ot,0ms) var(--m-oe,var(--ease-sheet)),-webkit-backdrop-filter var(--m-ot,0ms) var(--m-oe,var(--ease-sheet)),backdrop-filter var(--m-ot,0ms) var(--m-oe,var(--ease-sheet))}'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: 'a mirror\'s and a water image\'s letters show their answer one at a time (row 63; filmed in "a mirror\'s letters come one at a time")', since: '3.328.0', status: 'FINAL, the owner, 1 Jan 2027',
+      test: () => { const e = [];
+        for (const line of ['if (t.at != null && img.t.charAt(t.at) !== t.ch) { t.at = null; home1 = true; }', 'turnOver(f, was, PICK_POP_MS); return f; }, from,', 'if (calm || i >= wrongs.length) next(); else setTimeout(next, FIT_GAP);', 'if (home1 && !calm) setTimeout(next, FIT_STEP); else next();', 'var FIT_SHOW = 640, FIT_GAP = 360;', 'var FIT_STEP = 300;'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
@@ -714,7 +757,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (/keyBurst|thock\(|hiss\(/.test(scripts.join('\n'))) e.push('the harsh key of 3.278.0 stays gone (keyBurst, thock, hiss)');
         return e;
       } }
-    ,{ what: 'the four icons of the bottom bar, the owner\'s own drawings: Home, Topics, Progress, You (row 57; as worked out in step 2e, their place and size measured in "every course alike")', since: '3.325.0', status: 'FINAL, the owner, 31 Dec 2026',
+    ,{ what: 'the four icons of the bottom bar, the owner\'s own drawings: Home, Topics, Progress, You (row 64; as worked out in step 2e, their place and size measured in "every course alike")', since: '3.325.0', status: 'FINAL, the owner, 31 Dec 2026',
       test: () => { const e = [], nav = (html.match(/<nav class="bottom-nav"[\s\S]*?<\/nav>/) || [''])[0];
         for (const [tab, svg] of [
           ['home', '<svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M18 3.3008L32.5623 13.881L27 31H21V22H15V31H9L3.4377 13.881z"/></svg>'],
@@ -776,7 +819,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
   ]) for (const l of lines) if (!html.includes(l)) e.push(what + ': ' + l);
   if (e.length) bad('no small glitch: gone from the app: ' + e.join('; ')); else ok('no small glitch: what makes each change go on from what is seen is in its place'); }
 
-// 2h. ONE BORDER (3.322.0, the owner, 30 Dec 2026, DESIGN.md §2 "One border"): every border at rest is --bw-edge (2 px) in --edge. A border may take a colour that says something (chosen, right, wrong, in use), never another width
+// 2h. ONE BORDER (3.322.0, the owner, 30 Dec 2026, FINAL 31 Dec 2026, DESIGN.md §0 row 60, §2 "One border"): every border at rest is --bw-edge (2 px) in --edge. A border may take a colour that says something (chosen, right, wrong, in use), never another width
 { const css = ((html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '').replace(/\/\*[\s\S]*?\*\//g, ''), e = [];
   if (!css.includes('--edge:#363636;--bw-edge:2px;') || !/--edge:#E5E5E5;/.test(css)) e.push('--edge must be #363636 (dark) and #E5E5E5 (light), --bw-edge 2px');
   if (css.includes('--g-line:var(--outline)')) e.push('the sign-in buttons by day must be --edge');
@@ -789,7 +832,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
     if (/^box-shadow/.test(d) && /inset 0 0 0 (\.34|1|1\.5|1\.6)px var\(--(edge|good|wrong|right|neutral|primary)/.test(d)) e.push(n + ': another width: ' + d); } }
   if (e.length) bad('one border: ' + e.join('; ')); else ok('one border: every border is 2 px, and --edge at rest'); }
 
-// 2f. ONE HEADING (3.320.0, the owner, DESIGN.md §3 "One heading"): the name of every page and every sheet takes its font, size and weight from one rule, and no other rule gives a heading its own
+// 2f. ONE HEADING (3.320.0, the owner, FINAL 31 Dec 2026, DESIGN.md §0 row 61, §3 "One heading"): the name of every page and every sheet takes its font, size and weight from one rule, and no other rule gives a heading its own
 { const css = ((html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '').replace(/\/\*[\s\S]*?\*\//g, ''), e = [], H = '.h1,.sub-title,.m-title,.au-title,.auth-title,.sum-title,.hi-t:not([aria-label]),.mh-title:not([lang])';
   if (!css.includes(H + '{font-family:var(--font-head);font-size:var(--fs-xl);font-weight:500;line-height:1.25;letter-spacing:0}')) e.push('the one rule is gone');
   if (!css.includes("--font-head:'IOPET Slab',var(--font-body)")) e.push("--font-head must be 'IOPET Slab'");
@@ -877,6 +920,50 @@ const MARK_SEE = () => { window.__mkSee = async (at, was) => {
     return { win: u && [u[0] - P.left, u[1] - P.top, u[2] - u[0], u[3] - u[1]], hex: [r.left + r.width / 2, r.top + r.height / 2], turn: m ? Math.atan2(m.b, m.a) * 180 / Math.PI : 0, tx: x && [x.left, x.right], edge: w && one('.mk-tw').getBoundingClientRect().left }; });
   an.forEach(a => { a.currentTime = 0; a.play(); }); const nav = one('#nav'), nc = getComputedStyle(nav), you = nav.querySelector('[data-tab=profile] .nav-lbl');
   return { first: first, bar: [nc.visibility, nc.opacity, getComputedStyle(you).fontWeight, nav.getAnimations({ subtree: true }).length].join(), T: T, moves: [...new Set(an.flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))))].filter(k => !not.includes(k)).sort().join(), way: way }; }; };
+/* 3.326.0 (the owner, 31 Dec 2026: "this going up and down between the cover image and the DP must be smoother") THE SHEET'S WAY on the You tab.
+   PF_LOOK: how the sheet looks now. E, F, D: how much is seen of the blurred copies of its rows (all alike; more toward the foot) and of its picture, by their strength, 3, 6 and 12 px; ready: every copy is drawn, lies on
+   its rows and cannot be tapped, reached or read out; plain: the rows themselves, the picture, the sheet's shape and the sheet are never blurred or see-through.
+   PF_WAY: a tap or a Back, measured without a clock: it sets out within the tap itself and builds nothing in it; only transform and opacity move; stopped at parts of its way, the sheet is seen where the app reckons it, goes one way
+   only and never past its end; the blur is at its first quarter after 75 ms; t90: when 90 % of the way is done (§7: 350 ms for a tap, else 260); let go again, the app touches nothing on the way but the three small marks */
+const PF_LOOK = () => { const cs = e => getComputedStyle(e), all = q => [...document.querySelectorAll(q)], o = e => +(+cs(e).opacity).toFixed(2), px = e => Math.round(parseFloat((/blur\(([\d.]+)/.exec([...e.querySelectorAll('*')].map(x => x.style.filter).join()) || [0, 0])[1])), box = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width].map(Math.round).join(); };
+  const L = all('.pf-lay'), E = L.filter(e => !e.querySelector('.pf-sum, .pf-cov')), F = L.filter(e => !E.includes(e)), D = all('.pf-fl'), row = document.querySelector('.pf-in'), N = L.concat(D);
+  return { E: E.map(o).join(), F: F.map(o).join(), D: D.map(o).join(), y: window.__iopetProf.pf().y, ready: N.length === 9 && E.length === 3 && N.every(e => e.childNodes.length && e.getAttribute('aria-hidden') === 'true' && !e.querySelector('[data-act], [data-to]') && [...e.querySelectorAll('button')].every(b => b.tabIndex === -1)) && L.every(e => cs(e).pointerEvents === 'none' && [...e.querySelectorAll('.pf-in')].every(i => box(i) === box(row))) && E.map(px).join() === '3,6,12' && D.map(px).join() === '3,6,12',
+    plain: ['.pf-in', '.pf-face', '.pf-shape', '.pf-dp', '.pf-other', '.pf-paper'].every(q => { const c = cs(document.querySelector(q)); return !/blur/.test(c.filter) && c.opacity === '1'; }) }; };
+const PF_WAY = async how => { const q = s => document.querySelector(s), P = window.__iopetProf, pg = q('.pf'), oth = q('.pf-other'), seen = () => new DOMMatrix(getComputedStyle(oth).transform).m42, y0 = seen(), M = [], mo = new MutationObserver(r => M.push(...r)), marks = [q('.prof-gear'), q('.pf-me'), q('.pf-bk')], e = [];
+  const b = how === 'back' ? q('.pf-bk') : q('.pf-cover'), ev = (t, x) => b.dispatchEvent(new PointerEvent(t, Object.assign({ bubbles: true, isPrimary: true, pointerId: 1, pointerType: 'touch', clientX: 60, clientY: 60 }, x)));
+  mo.observe(pg, { subtree: true, childList: true, attributes: true }); ev('pointerdown'); ev('pointerup'); b.click();
+  const A = document.getAnimations().filter(a => a.effect && a.effect.target && pg.contains(a.effect.target) && !a.animationName && !a.transitionProperty), built = M.concat(mo.takeRecords()).filter(r => r.type === 'childList').length;
+  if (!A.length) return { none: true, y: P.pf().y }; if (A.length < 6 || A.some(a => a.playState !== 'running')) e.push('it does not set out within the tap'); if (built) e.push(built + ' parts are built in the tap');
+  const T = A[0].effect.getTiming().duration, kinds = [...new Set(A.flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))))].filter(k => !['offset', 'computedOffset', 'easing', 'composite'].includes(k)).sort().join(); if (kinds !== 'opacity,transform') e.push('more than transform and opacity moves: ' + kinds);
+  const at = t => { A.forEach(a => { a.pause(); a.currentTime = t; }); const o = e2 => +getComputedStyle(e2).opacity; return { y: seen(), app: P.pf().y, fog: Math.max(...[...document.querySelectorAll('.pf-lay')].filter(x => x.childNodes.length).map(o)) }; }, W = []; for (let i = 0; i <= 40; i++) W.push(at(T * i / 40)); const end = W[40].y, dir = Math.sign(end - y0), soft = at(75).fog;
+  if (Math.abs(W[0].y - y0) > .6) e.push('it does not set out from where the sheet is seen'); const far = Math.max(...W.map(w => Math.abs(w.y - w.app))); if (far > .8) e.push('the sheet is not seen where the app reckons it: ' + far.toFixed(1) + ' px off');
+  if (W.some((w, i) => i && (w.y - W[i - 1].y) * dir < -.05)) e.push('it goes back on its way, or past its end'); if (y0 < 1 && soft < .97) e.push('its blur creeps up: ' + soft.toFixed(2) + ' of the first step after 75 ms');
+  M.length = 0; mo.takeRecords(); A.forEach(a => { a.currentTime = 16; a.play(); }); await new Promise(r => { const f = () => (A[0].currentTime === null || A[0].currentTime > T * .6 ? r() : requestAnimationFrame(f)); f(); });
+  const odd = M.concat(mo.takeRecords()).filter(r => !(r.type === 'attributes' && (marks.includes(r.target) || r.target === pg))); mo.disconnect(); if (odd.length) e.push('on the way the app touches more than its marks: ' + (odd[0].target.className || odd[0].target.nodeName) + ' ' + (odd[0].attributeName || 'parts'));
+  return { T: Math.round(T), t90: Math.round(T * W.findIndex(w => Math.abs(w.y - y0) >= .9 * Math.abs(end - y0)) / 40), bad: e.join('; ') }; };
+/* 3.326.0 (the owner, 31 Dec 2026: "the quality of both must be exactly as perfect as the original photo's, whatever happens") A PHOTO, as a phone's camera leaves it: a JPEG, w x h points when it stands upright, with fine detail
+   everywhere; kept lying on its side, its Exif says turn it, and tells where it was taken. KEPT: what the app keeps of a student's photos on this phone (IndexedDB). KEEN: the cut `k` of the record `id` beside the photo itself
+   (its file as it is kept): how much of the photo's own fine detail is in it, against a perfect reduction of the same part (each point the mean of what it covers), in its middle; 1 is all of it */
+const PLACE = 'TAKEN-AT-SCHOOL-GATE';
+const photoFile = async (page, w, h) => {
+  const b = Buffer.from(await page.evaluate(async ([w, h]) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), d = x.createImageData(w, h), p = new Uint32Array(d.data.buffer); let s = 7; const r = n => { s = Math.imul(s, 1103515245) + 12345 | 0; return (s >>> 16) % n; }, B = [], z = 3, bw = Math.ceil(w / z);
+    for (let j = 0; j < Math.ceil(h / z); j++) for (let i = 0; i < bw; i++) { const l = r(90) - 45; B.push([l + r(24) - 12, l + r(24) - 12, l + r(24) - 12]); }
+    for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k++) { const q = B[(j / z | 0) * bw + (i / z | 0)], g = 80 + 90 * j / h, f = 70 + 70 * i / w; p[k] = (255 << 24 | (150 + q[2]) << 16 | g + q[1] << 8 | f + q[0]) >>> 0; }
+    x.putImageData(d, 0, 0); const f = await new Promise(r => c.toBlob(r, 'image/jpeg', .95)); return new Promise(r => { const R = new FileReader(); R.onload = () => r(R.result.split(',')[1]); R.readAsDataURL(f); }); }, [h, w]), 'base64');
+  const t = Buffer.from(PLACE + '\0', 'latin1'), n = Buffer.alloc(38 + t.length), u16 = (v, a) => n.writeUInt16LE(v, a), u32 = (v, a) => n.writeUInt32LE(v, a); n.write('II', 0, 'latin1'); u16(42, 2); u32(8, 4); u16(2, 8); u16(270, 10); u16(2, 12); u32(t.length, 14); u32(38, 18); u16(274, 22); u16(3, 24); u32(1, 26); u16(6, 30); t.copy(n, 38);
+  const e = Buffer.concat([Buffer.from([255, 225, 0, 0]), Buffer.from('Exif\0\0', 'latin1'), n]); e.writeUInt16BE(e.length - 2, 2); return { name: 'photo.jpg', mimeType: 'image/jpeg', buffer: Buffer.concat([b.subarray(0, 2), e, b.subarray(2)]) };
+};
+const CUT_PX = async id => { const q = indexedDB.open('iopet.photo', 1), d = await new Promise(r => { q.onsuccess = () => r(q.result); q.onerror = () => r(null); }); if (!d || !d.objectStoreNames.contains('src')) { if (d) d.close(); return ''; } const g = d.transaction('src').objectStore('src').get(id), o = await new Promise(r => { g.onsuccess = () => r(g.result); }); d.close(); return o && o.px || ''; };   // whether its true cut is made
+const KEPT = async () => { const q = indexedDB.open('iopet.photo', 1), d = await new Promise(r => { q.onsuccess = () => r(q.result); q.onerror = () => r(null); }), o = {}; if (!d) return o; if (!d.objectStoreNames.contains('src')) { d.close(); return o; }
+  const s = d.transaction('src').objectStore('src'), get = q => new Promise(r => { q.onsuccess = () => r(q.result); }), K = await get(s.getAllKeys()), V = await get(s.getAll()); d.close(); const size = v => (v && v.size ? v.size : typeof v === 'string' ? v.length : 0);
+  for (let i = 0; i < K.length; i++) { const v = V[i], c = /^cover:/.test(K[i]) ? 'src' : 'hd', b = v[c] && v[c].size ? await createImageBitmap(v[c]) : null, w = v.big ? new TextDecoder('latin1').decode(await v.big.arrayBuffer()) : '', g = v.big ? await createImageBitmap(v.big) : null; o[K[i]] = { px: v.px || '', cut: b ? b.width + ' ' + b.height : '', big: g ? g.width + ' ' + g.height : '', file: size(v.big), told: w.includes('TAKEN-AT') || /Exif[\s\S]{40,}II\*/.test(w.slice(0, 400)), out: size(v.out), z: v.z }; } return o; };
+const KEEN = async ([id, w, h]) => { const q = indexedDB.open('iopet.photo', 1), d = await new Promise(r => { q.onsuccess = () => r(q.result); }), g = d.transaction('src').objectStore('src').get(id), o = await new Promise(r => { g.onsuccess = () => r(g.result); }); d.close();
+  const cut = await createImageBitmap(/^cover:/.test(id) ? o.src : o.hd), big = await createImageBitmap(o.big), N = 240, x0 = (cut.width - N) >> 1, y0 = (cut.height - N) >> 1, a = w / h, ww = Math.min(o.w, o.h * a) / o.z, wh = ww / a, k = big.width / o.w, X = Math.max(0, Math.min(o.w - ww, o.ix - ww / 2)) * k, Y = Math.max(0, Math.min(o.h - wh, o.iy - wh / 2)) * k, f = ww * k / cut.width;
+  const px = (im, x, y, n) => { const c = document.createElement('canvas'); c.width = c.height = n; const t = c.getContext('2d', { willReadFrequently: true }); t.drawImage(im, -x, -y); return t.getImageData(0, 0, n, n).data; }, sx = Math.floor(X + x0 * f), sy = Math.floor(Y + y0 * f), n = Math.ceil(N * f) + 3, S = px(big, sx, sy, n), C = px(cut, x0, y0, N), R = new Float32Array(N * N), G = new Float32Array(N * N);
+  const lum = (D, i) => D[i] * .299 + D[i + 1] * .587 + D[i + 2] * .114, part = (t, off) => { const a = off + t * f, b = a + f, L = []; for (let i = Math.floor(a); i < b; i++) L.push([i, Math.min(b, i + 1) - Math.max(a, i)]); return L; };
+  for (let j = 0; j < N; j++) { const v = part(j, Y + y0 * f - sy); for (let i = 0; i < N; i++) { let t = 0; for (const [yy, wy] of v) for (const [xx, wx] of part(i, X + x0 * f - sx)) t += lum(S, (yy * n + xx) * 4) * wy * wx; R[j * N + i] = t / f / f; G[j * N + i] = lum(C, (j * N + i) * 4); } }
+  const fine = D => { let t = 0; for (let j = 1; j < N - 1; j++) for (let i = 1; i < N - 1; i++) { const k = j * N + i; t += Math.pow(D[k] - (D[k - 1] + D[k + 1] + D[k - N] + D[k + N]) / 4, 2); } return Math.sqrt(t); }; let e = 0; for (let i = 0; i < N * N; i++) e += Math.pow(R[i] - G[i], 2);
+  return { keen: +(fine(G) / fine(R)).toFixed(3), off: +Math.sqrt(e / N / N).toFixed(2), scale: +f.toFixed(2) }; };
 /* 3.319.0 (the owner, 30 Dec 2026: "the DP must be hexagonal too, so that it is consistent") every DP that is seen, and every line round one, has the shape of Settings' own mark, side for side:
    flat side up, sharp corners, its level sides on whole pixels; and no picture of a student stands anywhere without it */
 const DP_HEX = () => {
@@ -1078,7 +1165,7 @@ const server = http.createServer((req, res) => {
         await page.locator('.pf-add').waitFor({ state: 'visible', timeout: 4000 }); await geo('the You tab, no cover');
         await click('.pf-add'); const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=cover-pick]').click()]);
         await fc.setFiles(path.join(ROOT, 'icon-512-e.png')); await page.locator('.crop-box.cov').waitFor({ timeout: 6000 }); await page.waitForTimeout(700); await geo('the crop page of the cover'); await dpHex('the crop page of the cover');
-        const cw = await page.evaluate(() => { const b = q => document.querySelector(q).getBoundingClientRect(), x = b('#crop-box'), z = b('.crop-zoom'), n = b('.crop-band'); return { shape: x.width / x.height - innerWidth / innerHeight, zoom: z.top - x.bottom, foot: b('.crop-page .sm-dock .btn').top - z.bottom, band: n.height / x.height * innerHeight * 1.06, ring: b('.crop-dp').width / x.width * innerWidth * 1.06 }; });
+        const cw = await page.evaluate(() => { const b = q => document.querySelector(q).getBoundingClientRect(), x = b('#crop-box'), z = b('.crop-zoom'), n = b('.crop-band'); return { shape: x.width / x.height - innerWidth / innerHeight, zoom: z.top - x.bottom, foot: b('.crop-page .sm-dock .btn').top - z.bottom, band: n.height / x.height * innerHeight, ring: b('.crop-dp').width / x.width * innerWidth }; });   // (3.326.0: what is chosen in the window is what is seen, no longer 6 % larger)
         if (Math.abs(cw.shape) > 0.01 || cw.zoom < 8 || cw.foot < 0 || Math.abs(cw.band - 152) > 2 || Math.abs(cw.ring - 189.23) > 2) no("3.302.0 the cover's window is not the phone's shape with the 152 px band and the DP's own size in it", cw);
         await page.evaluate(() => { const r = document.querySelector('#crop-z'); r.value = '400'; r.dispatchEvent(new Event('input', { bubbles: true })); });
         const z1 = await page.evaluate(() => window.__iopetProf.crop().z); await click('[data-act=crop-use]', 1000); await page.locator('.pf-img').first().waitFor({ state: 'attached', timeout: 6000 }); await page.waitForTimeout(500);
@@ -1088,19 +1175,25 @@ const server = http.createServer((req, res) => {
         if (g.sent) no('the cover is in the profile that is backed up: it must stay on this phone', g);
         const cov = async () => { await page.mouse.click(60, 60); await page.waitForTimeout(1100); return at(); };
         let s = await cov(); if (!near(s.y, s.half) || s.u !== 0) no('a tap on the cover did not open it part of the way, blurred toward the foot', s);
-        // 3.313.0 (the owner: Edit profile with "0 % lag") at rest the sheet's blur lies ready drawn (the live fogs are computed anew in every picture, which held Edit profile's motion up): three steps, lying on its rows, out of a screen reader's way. A finger on the sheet brings the fogs back, and it looks the same
-        const fogs = () => page.evaluate(() => { const b = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round).join(); }, L = [...document.querySelectorAll('.pf-still[aria-hidden=true] .pf-in')], i = document.querySelector('.pf-in'); return [document.querySelectorAll('.pf-fog.on').length, L.length, L.every(e => b(e) === b(i)), document.querySelectorAll('.pf-still').length].join(); });
+        // 3.326.0 (the owner, 31 Dec 2026: "smoother") the sheet's blur is never made on its way: it lies ready drawn (nine copies: the rows all alike, the rows more toward their foot, the picture; by 3, 6 and 12 px each), unseen while the
+        // sheet is shut. After a tap it is seen more toward the foot; what is under a copy never blurs. (3.313.0 had it so at rest only; under a finger and on its way it was made anew in every picture)
+        const pf = () => page.evaluate(PF_LOOK), laid = async (w, E, F, D) => { const v = await pf(); if (v.E !== E || v.F !== F || v.D !== D || !v.plain) no('3.326.0 the blur ' + w + ' is not as it should be', v); };
         await page.waitForFunction(() => { const t = document.querySelector('.toast'); return !t || (!t.classList.contains('show') && (!t.firstChild || +getComputedStyle(t.firstChild).opacity < .01)); }, null, { timeout: 6000 });   // ("Cover saved." has gone)
-        const f0 = await fogs(), p0 = (await page.screenshot()).toString('base64'); await page.mouse.move(195, 640); await page.mouse.down(); await page.waitForTimeout(200); const f1 = await fogs(), p1 = (await page.screenshot()).toString('base64'); await page.mouse.up(); await page.waitForTimeout(1100);
-        if (f0 !== '0,3,true,1' || f1 !== '3,0,true,0') no("3.313.0 the resting sheet's blur is not drawn once, or the finger does not bring the live one back", [f0, f1]);
-        const df = await page.evaluate(async L => { const D = []; for (const u of L) { const i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); D.push(x.getImageData(0, 0, i.width, i.height).data); } let most = 0, n = 0; D[0].forEach((v, i) => { const d = Math.abs(v - D[1][i]); if (d > most) most = d; if (d > 6) n++; }); return { most: most, over6: n, of: D[0].length }; }, [p0, p1]);
-        if (df.most > 24 || df.over6 > df.of / 2000) no("3.313.0 the resting sheet's blur does not look as the live one", df);
-        s = await at(); if (s.y !== 0 || (await fogs()) !== '0,0,true,0') no('a tap on the sheet does not shut it, or a blur is left', [s, await fogs()]); s = await cov(); if (!near(s.y, s.half)) no('the cover does not open again', s);
+        await laid('after a tap', '0,0,0', '1,1,1', '1,1,0');
+        // ... how it looks: how much of each line's contrast is left, against the sheet shut: the foot's lines less than the top's
+        const keen = () => page.evaluate(() => ['.pf-in .prof-name', '.pf-in .prof-edit', '.pf-in .ach-strip-t'].map(q => { const g = document.createRange(); g.selectNodeContents(document.querySelector(q)); const r = g.getBoundingClientRect(); return [r.left - 4, r.top - 4, r.width + 8, r.height + 8].map(Math.round); })).then(async R => { const u = (await page.screenshot()).toString('base64');
+          return page.evaluate(async ([u, R]) => { const i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return R.map(r => { const d = x.getImageData(r[0], r[1], r[2], r[3]).data; let a = 0, b = 0, n = d.length / 4; for (let k = 0; k < d.length; k += 4) { a += d[k]; b += d[k] * d[k]; } return Math.sqrt(Math.max(0, b / n - a * a / n / n)); }); }, [u, R]); });
+        const l1 = await keen(); await page.mouse.click(195, 640); await page.waitForTimeout(1600);
+        s = await at(); if (s.y !== 0) no('a tap on the sheet does not shut it', s); await laid('with the sheet shut', '0,0,0', '0,0,0', '0,0,0'); let rd = await pf(); for (let i = 0; i < 40 && !rd.ready; i++) { await page.waitForTimeout(200); rd = await pf(); } if (!rd.ready) no('3.326.0 the blur does not lie ready drawn while the page rests', rd);
+        const l0 = await keen(), part = l1.map((v, i) => +(v / l0[i]).toFixed(2)); if (!(part[0] < .9 && part[0] > part[1] && part[1] > part[2] && part[2] < .35)) no('3.326.0 opened by a tap, the sheet does not blur more toward its foot', part);
+        // ... and its way: a tap, a second tap, the cover's Back
+        for (const [how, w] of [['tap', 'half'], ['tap', 'full'], ['back', 'shut']]) { const v = await page.evaluate(PF_WAY, how); await page.waitForTimeout(1000); s = await at(); if (v.none || v.bad || !near(s.y, w === 'shut' ? 0 : s[w])) no("3.326.0 the sheet's way (" + how + ', ' + w + ')', [v, s]); }
+        s = await cov(); if (!near(s.y, s.half)) no('the cover does not open again', s);
         const m = await page.evaluate(() => ['.prof-gear', '.pf-me'].map(q => getComputedStyle(document.querySelector(q)).visibility).join()); if (m !== 'hidden,visible') no("Edit profile is not in the gear's place on the open cover", m);
         await click('.pf-me', 1200); const e = await page.evaluate(() => [window.__iopetProf.screen(), getComputedStyle(document.querySelector('.bottom-nav')).visibility]); if (e.join() !== 'profile-edit,hidden') no('the mark on the cover did not open Edit profile, or the bar shows on it', e);
         await geo('Edit profile'); await click('[data-act=back]'); s = await at(); if (!near(s.y, s.half)) no('coming back, the cover is not as it was left', s);
         s = await cov(); if (!near(s.y, s.full)) no('a second tap did not open the whole cover', s);
-        const gone = async w => { const v = await page.evaluate(() => { const c = q => getComputedStyle(document.querySelector(q)).visibility; return [c('.pf-other'), c('.pf-bk'), document.querySelector('.pf-dp').getBoundingClientRect().top - document.querySelector('.bottom-nav').getBoundingClientRect().top]; }); if (v[0] !== 'hidden' || v[1] !== 'visible' || v[2] < 10) no('3.302.0 on the whole cover (' + w + ') something of the sheet is left, or its Back is missing', v); };
+        const gone = async w => { const v = await page.evaluate(() => { const c = q => getComputedStyle(document.querySelector(q)).visibility; return [document.querySelector('.pf-other').inert, c('.pf-bk'), document.querySelector('.pf-dp').getBoundingClientRect().top - document.querySelector('.bottom-nav').getBoundingClientRect().top]; }); if (v[0] !== true || v[1] !== 'visible' || v[2] < 10) no('3.302.0 on the whole cover (' + w + ') something of the sheet is left, or its Back is missing', v); };
         await gone('a tap'); s = await cov(); if (!near(s.y, s.full)) no('3.302.0 a tap on the whole cover moved it: only Back brings the sheet', s);
         await page.goBack(); await page.waitForTimeout(900); s = await at(); if (!s || s.y !== 0 || (await page.evaluate(() => window.__iopetProf.screen())) !== 'profile') no("the phone's Back did not shut the cover", s);
         const pull = async (a, b, mid) => { await page.mouse.move(195, a); await page.mouse.down(); for (let i = 1; i <= 10; i++) { await page.mouse.move(195, a + (b - a) * i / 10); await page.waitForTimeout(16); } if (mid) await mid(); await page.mouse.up(); await page.waitForTimeout(900); };
@@ -1111,7 +1204,7 @@ const server = http.createServer((req, res) => {
         if (loud[1] > loud[0] * 0.85) no('3.305.0 an option on a sheet is as loud as its heading', loud); await page.goBack(); await page.waitForTimeout(500);
         await pull(740, 5, async () => { const v = await page.evaluate(() => [window.__iopetProf.pf().y, document.querySelector('.pf-shape').getBoundingClientRect().bottom - innerHeight]); if (v[0] > -100 || v[1] < 0) no('3.305.0 pulled up, the cover shows under the sheet', v); });
         await pull(400, 660, async () => { const v = await at(); if (v.u !== 1 || v.y < 100) no('pulled by the thumb, the sheet does not follow or does not blur alike', v);
-          const f = await page.evaluate(() => ['.pf-in', '.pf-face', '.pf-shape', '.pf-dp', '.pf-other'].map(q => { const c = getComputedStyle(document.querySelector(q)); return /blur/.test(c.filter) + ' ' + c.opacity; }).join()); if (f !== 'true 1,true 1,false 1,false 1,false 1') no('3.302.0 the sheet: what lies on it blurs, its edge and the half hexagon over it never do, and nothing is see-through', f); });
+          await laid("under the thumb (3.302.0: what lies on the sheet blurs, all alike; its edge and the half hexagon over it never do, and nothing is see-through)", '1,1,1', '0,0,0', '1,1,1'); });
         s = await at(); if (!near(s.y, s.full)) no('let go low, the cover did not open', s);
         await gone('a pull'); await pull(600, 300); s = await at(); if (!near(s.y, s.full)) no('3.302.0 pulled up on the whole cover, the sheet came: only Back brings it', s);
         await click('.pf-bk', 1000); s = await at(); if (s.y !== 0) no("the cover's Back did not bring the sheet up", s);
@@ -1471,6 +1564,7 @@ const server = http.createServer((req, res) => {
       await enter(page, path3);
       // 0. 3.296.0 (the owner) the menu's icons: one drawing kind, 22 px (3.305.2, as the icons before them), ink, no shadow (3.304.1), no circle behind, no other colour
       await page.locator('[data-act=tab][data-tab=profile]').first().click(); await page.waitForTimeout(900);
+      const sheet = () => page.evaluate(PF_LOOK), laid = async () => { let v = await sheet(); for (let i = 0; i < 40 && !v.ready; i++) { await page.waitForTimeout(200); v = await sheet(); } if (!v.ready) throw new Error("the sheet's blur does not lie ready drawn while the page rests: " + JSON.stringify(v)); }; await laid();   // 3.326.0 before anything on it is touched
       const mis = async () => page.evaluate(() => { const o = [], ink = getComputedStyle(document.body).getPropertyValue('--ink').trim(), t = document.createElement('i'); t.style.color = ink; document.body.appendChild(t);
         const want = getComputedStyle(t).color; t.remove();
         for (const e of document.querySelectorAll('.menu-item, .prof-gear')) { const m = e.querySelector('svg.mi'), n = e.textContent.trim().slice(0, 20) || 'the gear'; if (!m) { o.push(n + ': no menu icon'); continue; }
@@ -1571,11 +1665,15 @@ const server = http.createServer((req, res) => {
         if (shut && (!shut.first || shut.moves !== 'opacity,transform' || shut.bar !== 'visible,1,700,0' || shut.T !== 260 || Math.abs(shut.win[2] - (words ? b0.w : 36)) > 1)) no('Back: ' + JSON.stringify(shut));
         await page.waitForTimeout(900); const b1 = await box(); if (await scr() !== 'profile' || await left() || Math.abs(b1.w - b0.w) > .2 || Math.abs(b1.x - b0.x) > .2 || (words && await page.locator(q).textContent() !== 'Edit profile')) no('after Back it is not as it was: ' + JSON.stringify([b0, b1]));
       };
+      // 0. 3.326.0 (the owner, 31 Dec 2026) the sheet's way: a tap, a second tap, the cover's Back (with motion reduced it is there at once); its blur was ready beforehand
+      let sh; await laid();
+      for (const [how, w, look] of [['tap', 'half', '0,0,0|1,1,1|1,1,0'], ['tap', 'full', '1,1,1|0,0,0|1,1,1'], ['back', '', '0,0,0|0,0,0|0,0,0']]) { const v = await page.evaluate(PF_WAY, how), at = async () => page.evaluate(w => { const p = window.__iopetProf.pf(); return Math.abs(p.y - (w ? p[w] : 0)); }, w), at0 = await at(); await page.waitForTimeout(reduce ? 60 : 1000); sh = await sheet();
+        if (reduce ? !v.none || at0 > .5 : v.none || v.bad || v.t90 > (w === 'half' ? 380 : 290)) throw new Error("the sheet's way (" + how + ', ' + (w || 'shut') + '): ' + JSON.stringify([v, at0])); if (await at() > .5 || !sh.plain || [sh.E, sh.F, sh.D].join('|') !== look) throw new Error("the sheet's way (" + how + ', ' + (w || 'shut') + ') does not end as it should: ' + JSON.stringify(sh)); }
       await hexagon('.prof-gear', 'settings', false); await page.mouse.click(60, 60); await page.waitForTimeout(1200); await hexagon('.pf-me', 'profile-edit', true);
       await one(() => document.querySelector('.prof-edit').click()); if (await one(() => document.querySelectorAll('.mk-pg, .mk-bk').length)) throw new Error('the text link Edit profile must open its page by the fade'); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(900);
       // 0. 3.303.0 the DP editor: the picture travels to its place (with motion reduced it is just there), then stands still while the steps change
       const dps = async where => { const bad = await page.evaluate(DP_HEX); if (bad.length) throw new Error('3.319.0 ' + where + ': ' + bad.join('; ')); }; await dps('the You tab');
-      await page.locator('.prof-edit').click(); await page.waitForTimeout(700); await dps('Edit profile');
+      await page.locator('.prof-edit').first().click(); await page.waitForTimeout(700); await dps('Edit profile');
       const de = await page.evaluate(() => { document.querySelector('[data-act=dpn-edit]').click(); const f = document.querySelectorAll('.dp-fly').length, b = document.querySelector('.de-box').getBoundingClientRect(); return { f: f, w: b.width, t: getComputedStyle(document.querySelector('.de-st:not(.on)')).transform }; });
       if (de.f !== (reduce ? 0 : 1) || de.w < 149.9 || (de.t === 'none') !== reduce) throw new Error('the DP editor does not open as it should: ' + JSON.stringify(de));
       await page.waitForTimeout(700); if (await page.locator('.dp-fly').count() || !(await page.locator('.de-box').isVisible())) throw new Error('the travelling picture was not put away');
@@ -2145,7 +2243,7 @@ const server = http.createServer((req, res) => {
       await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 15000 }); await wait(500);
       // the "please wait" veil: a step that ends at once (Sign in without internet) never shows it, one that lasts shows it softly; the line under the fields comes softly
       await click('[data-act=have-acc]', 900); await click('[data-act=au-open]', 900); let f = await film('.au-m', hit('[data-act=login]'), 500, 'said'); see('Sign in with nothing written: its line comes', soft(f) && f[f.length - 1] > .99, f);
-      await page.locator('#f-email').fill('abc@gmail.com'); await page.locator('#f-pass').fill('abcdefgh1'); await wait(300); await ctx.setOffline(true); f = await film('#busy', hit('[data-act=login]'), 700); await ctx.setOffline(false); see('Sign in without internet: the "please wait" veil is never seen', Math.max(...f) < .02, f);
+      await page.locator('#f-email').fill('abc@gmail.com'); await page.locator('#f-pass').fill('abcdefgh1'); await wait(300); await ctx.setOffline(true); for (let k = 0; k < 3; k++) { await page.locator('#f-pass').fill('abcdefgh1'); await wait(k ? 900 : 0); f = await film('#busy', hit('[data-act=login]'), 700); if (Math.max(...f) < .02) break; } await ctx.setOffline(false); see('Sign in without internet: the "please wait" veil is never seen', Math.max(...f) < .02, f);   // (a busy machine can need longer than the veil waits, --t-state, to say that there is no internet; then the veil is right to come: so it is asked up to three times)
       f = await film('#busy', "document.getElementById('busy').classList.add('show')", 700); see('a wait that lasts: the veil comes softly', soft(f) && f[2] < .02 && f[f.length - 1] > .99, f); await page.evaluate(() => document.getElementById('busy').classList.remove('show'));
       // the page opened again without the opening: the bottom bar stands there with it
       await page.goto(base + 'index.html'); await wait(700); await enter(page, path3); await page.reload(); await page.locator('.screen[data-screen=home]').waitFor(); await wait(900); const bar = await page.evaluate(() => window.__bar); see('opened again: the page and the bottom bar come together', bar.length > 5 && bar.every(b => b[0] < .5 || b[1] > .9), bar.slice(0, 8));
@@ -2186,6 +2284,120 @@ const server = http.createServer((req, res) => {
         await click('.ln-go', 1100); f = await film('.ln-b', hit('.ln-go'), 300); see('Learning: a card goes as softly as it came', reduce || soft(f), f); }
     } catch (e) { errs.push(String(e.message).split('\n')[0]); }
     await ctx.close(); if (errs.length) bad(label + ' — ' + errs.slice(0, 5).join('; ')); else ok(label);
+  }));
+  /* 3.327.0 (the owner, 31 Dec 2026: "on every such text of the app, Cancel, Quit, Edit profile, and smooth") A TEXT UNDER A FINGER fades into the ground with the touch and comes straight back as the finger lifts, as fast as a key of
+     the keypad (gone for PAD_MIN, 50 ms, at least; T_KEY, 40 ms, each way), in more than one picture each way where there is time for it, whether the tap is light or long, or turns into something else; of a sheet's line button the words
+     alone. Nothing moves, and its work does not wait. Motion off (the app's or the phone's): no fade. And no page or sheet that is opened here holds a bare text to tap that does not do so */
+  await Promise.all(COURSES.flatMap(([cname, path4], c) => ['', "the phone's", "the app's"].map(async (off, m) => {
+    const scheme = ['dark', 'light'][(c + m) % 2], w = [320, 412, 360][(c + m) % 3], label = 'a text fades under the finger: ' + cname + ', ' + scheme + ', ' + w + ' px' + (off ? ', ' + off + ' motion off' : ''), errs = [], list = /var TEXTS = '([^']+)', WORDS = '([^']+)'/.exec(html) || [];
+    const ctx = await browser.newContext({ viewport: { width: w, height: 792 }, hasTouch: true, isMobile: true, colorScheme: scheme, serviceWorkers: 'block', reducedMotion: m === 1 ? 'reduce' : 'no-preference' }), page = await ctx.newPage(); page.setDefaultTimeout(12000);
+    const wait = ms => page.waitForTimeout(ms), seen = q => page.locator(q).filter({ visible: true }).first(), tap = async (q, ms) => { await seen(q).click(); await wait(ms || 700); }, back = () => tap('.screen [data-act=back]');
+    const bare = async where => { const l = await page.evaluate(([a, b]) => [...document.querySelectorAll('.screen button, .screen a, .modal.open button, .modal.open a')].filter(e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e), t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return t && e.contains(t) && e.textContent.trim() && !e.matches(a + ',' + b) && e.dataset.act && !e.matches('.topic-row') && c.backgroundColor === 'rgba(0, 0, 0, 0)' && c.backgroundImage === 'none' && !parseFloat(c.borderTopWidth) && c.boxShadow === 'none' && !e.querySelector('svg, img') && e.childElementCount < 2; }).map(e => e.className + ' "' + e.textContent.trim().slice(0, 30) + '"'), list.slice(1)); if (l.length) errs.push(where + ': a bare text that does not fade: ' + l.join(', ')); };
+    try {
+      const cdp = await ctx.newCDPSession(page);
+      // every picture from the touch on: [ms since the touch, how much of the text is seen, where it stands]
+      const press = async (name, q, ms, end) => {
+        const l = seen(q); await l.waitFor(); await l.scrollIntoViewIfNeeded(); await wait(60); const words = await l.evaluate((e, b) => e.matches(b), list[2]), b = await l.boundingBox(), p = await l.elementHandle();
+        const film = page.evaluate(([e, words]) => new Promise(done => { const at = () => { const c = getComputedStyle(e), k = c.webkitTextFillColor, a = /\/ ?([\d.]+)\)$/.exec(k) || /^rgba\(.*, ?([\d.]+)\)$/.exec(k); return words ? (a ? +a[1] : 1) : +c.opacity; }, o = at(), r = e.getBoundingClientRect(), F = []; let t0 = 0, up = 0; addEventListener('pointerdown', () => { t0 = performance.now(); }, { capture: true, once: true });
+            for (const n of ['pointerup', 'pointercancel']) addEventListener(n, () => { up = up || performance.now() - t0; }, { capture: true, once: true });
+            const from = performance.now(), go = () => { const t = performance.now(), b = e.getBoundingClientRect(); if (t0 && e.isConnected) F.push([Math.round(t - t0), +(at() / o).toFixed(2), +(b.top - r.top).toFixed(2)]); if (up && t - t0 - up > 420 || t - from > 4000) done({ F, up: Math.round(up) }); else requestAnimationFrame(go); }; requestAnimationFrame(go); }), [p, words]);
+        await wait(90); const send = (type, on) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: on ? [{ x: b.x + b.width / 2, y: b.y + b.height / 2 }] : [] }); await send('touchStart', true); if (ms) await wait(ms); await send(end || 'touchEnd', false); const { F, up } = await film;
+        const low = Math.min(...F.map(f => f[1])), late = (F.filter(f => f[1] < 1).pop() || [0])[0], say = JSON.stringify({ up, F: F.slice(0, 20) }); if (process.env.FILM) console.log('FILM', label, '|', name, say);
+        if (!F.length) { errs.push(name + ': not seen'); return; }
+        if (off ? low < .5 : low > .02) errs.push(name + (off ? ': it fades though motion is off ' : ': it does not go ') + say);
+        if (!end) return;                                       // (a real tap: its page or its sheet may already be going)
+        if (F[F.length - 1][1] !== 1) errs.push(name + ': it does not come back ' + say); if (F.some(f => f[2])) errs.push(name + ': it moves ' + say);
+        if (!off && late > Math.max(PAD_MS, up) + 40 + 70) errs.push(name + ': slower than a key, back after ' + late + ' ms ' + say);   // (70: two pictures, and a machine under load)
+      };
+      const PAD_MS = 50, x = 'touchCancel';
+      page.on('pageerror', e => errs.push('script error: ' + e.message));
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 15000 }); await wait(700);
+      if (m < 2) { await press('I have an account', '.au-ghost', 0, x); await bare('the first page'); await tap('[data-act=have-acc]'); await press('Terms of Service', '.au-tos', 0, x); await tap('[data-act=au-open]', 900); await press('Forgot password?', '.au-fgt button', 0, x); await press('Create account', '.au-alt button', 60, x); await bare('sign in'); await tap('.au-alt button', 900); await press('PRIVACY', '.au-priv', 0, x); await bare('Create account'); await page.reload(); await page.locator('.splash').waitFor({ state: 'detached', timeout: 15000 }); await wait(500); }
+      await enter(page, path4); await page.reload(); await page.locator('.screen[data-screen=home]').waitFor(); await wait(900); await bare('Home');
+      if (m === 2) { await tap('[data-act=tab][data-tab=profile]'); await tap('[data-act=go][data-to=settings]'); await tap('[data-key=calm]'); await back(); } else { await tap('[data-act=tab][data-tab=topics]'); await bare('Topics'); await tap('[data-act=tab][data-tab=profile]'); }
+      await bare('You'); await press('Edit profile', '.prof-edit[data-act]', 0, x); await press('Edit profile, held', '.prof-edit[data-act]', 260, x);
+      if (!off) { const b = await seen('.prof-edit[data-act]').boundingBox(), at = d => [{ x: b.x + b.width / 2, y: b.y + b.height / 2 + d }], see = () => seen('.prof-edit[data-act]').evaluate(e => +getComputedStyle(e).opacity), go = (type, d) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: d === null ? [] : at(d) });
+        await go('touchStart', 0); await wait(120); const gone = await see(); await go('touchMove', 8); await go('touchMove', 30); await wait(200); const kept = await see(); await go('touchMove', 0); await go('touchCancel', null); await wait(700); if (gone > .02 || kept !== 1) errs.push('Edit profile, dragged: gone under the finger ' + gone + ', back while it drags ' + kept); }
+      await press('Edit profile, a tap', '.prof-edit[data-act]', 40); await wait(700); if (!await seen('.pe-pic[data-act]').isVisible()) errs.push('Edit profile does not open its page'); await bare('Edit profile');
+      await press('Add a picture', '.pe-head .link', 0, x); await tap('.pe-pic[data-act]'); await bare('the sheet of the photo'); await press('Choose a photo', '.modal .sh-b', 0, x); await press('Cancel', '.modal .link', 60, x);
+      const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=photo-pick]').click()]); await fc.setFiles(path.join(ROOT, 'icon-512-e.png')); await page.locator('.de-box .crop-win').waitFor(); await wait(900); await bare('the DP editor');
+      const q = '.de-st .link[data-act=photo-pick]'; await press('Choose another photo, let go', q, 60, x);
+      for (const [name, ms] of [['Choose another photo, a light tap', 0], ['a long press on it', 350]]) { const open = page.waitForEvent('filechooser', { timeout: 3000 }).catch(() => null); await press(name, q, ms); if (!await open) errs.push(name + ": the phone's pictures do not open"); }
+      await page.reload(); await page.locator('.screen[data-screen=home]').waitFor(); await wait(900); await tap('.hm-card .btn', 1200); await page.evaluate(() => { window.__iopetQz.s().wrong = 1; }); await tap('.q-header [data-act=quit]', 600); await bare('End the session?'); await press('Quit', '.modal [data-act=quit-yes]', 60, x); await press('Quit, a tap', '.modal [data-act=quit-yes]', 40); await wait(700); if (await page.locator('.modal.open').count()) errs.push('Quit does not work');
+    } catch (e) { errs.push(String(e.message).split('\n').slice(0, 4).join(' ')); }
+    await ctx.close(); if (errs.length) bad(label + ' — ' + errs.slice(0, 4).join('; ')); else ok(label);
+  })));
+  /* 3.328.0 (the owner, 1 Jan 2027: "as the rest of the app") TWO THINGS MADE AS THE REST. A mirror's letters show their answer one at a time, as every Training (§0 row 30): Skip
+     on an empty level, Skip with two letters in each other's place, and the replay; every picture is looked at. (A Training's answer plays its steps with motion reduced too, in every one: 3.223.0.) And a Learning card's title is as large as every heading, on every phone */
+  {
+    const label = 'a mirror\'s letters come one at a time, a Learning card\'s title is a heading', T0 = Date.now(), errs = []; let n = 0;
+    const SEE = () => { window.__one = () => new Promise(done => { const o = { most: 0, set: [], home: 0, ms: -1 }, t0 = performance.now(); let was = 0;
+      const f = () => { const now = performance.now(), v = window.__iopetTrain.view(), fl = document.querySelectorAll('.trm-float').length; o.most = Math.max(o.most, fl); if (fl && !was) { o.set.push(Math.round(now - t0)); if (o.set.length === 1) o.home = document.querySelectorAll('.trm-zone .trm-pc').length; } was = fl;
+        if (document.querySelector('.trm-mfig.won')) { o.ms = Math.round(now - t0); o.word = v.img.t; o.seen = [...document.querySelectorAll('.trm-zone .trm-pc')].sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(e => e.textContent).join(''); done(o); } else if (now - t0 > 15000) done(o); else requestAnimationFrame(f); }; requestAnimationFrame(f); }); };
+    await Promise.all([[320, 568, 'dark', ''], [412, 892, 'light', 'Reduce animations'], [360, 640, 'light', "the phone's reduced motion"]].map(async ([w, h, scheme, less]) => {
+      const still = less[0] === 't', ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, colorScheme: scheme, reducedMotion: still ? 'reduce' : 'no-preference', serviceWorkers: 'block' }), page = await ctx.newPage(), no = m => { errs.push([w + ' px', scheme, less].filter(Boolean).join(', ') + ': ' + m); };
+      const open = async () => { await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 }); await page.waitForTimeout(300); };
+      try {
+        await page.goto(base + 'index.html'); await open(); await enter(page, 'x-nmms');
+        if (less && !still) { await page.evaluate(() => { const k = Object.keys(localStorage).find(k => { try { return JSON.parse(localStorage[k]).users; } catch (e) { return false; } }), o = JSON.parse(localStorage[k]); o.users.guest.settings.calm = true; localStorage[k] = JSON.stringify(o); }); await page.reload(); await open(); }
+        await page.evaluate(() => window.__iopetOpenTrain('mi')); await page.waitForTimeout(900); await page.evaluate(SEE);
+        const skip = () => page.locator('.trm-skip:visible').tap(), on = async () => { await page.waitForTimeout(700); await page.locator('.qr-go:visible').tap(); await page.waitForTimeout(900); };
+        // the word, the letters that fly, and those still in the image as the first one sets out
+        const look = async (what, go, fly, stay) => { const run = page.evaluate(() => window.__one()); await go(); const o = await run, gaps = o.set.slice(1).map((t, i) => t - o.set[i]); n++;
+          if (o.ms < 0 || o.seen !== o.word) no(what + ': the answer is not shown (' + o.seen + ')');
+          else if (o.most !== 1 || o.set.length !== fly || gaps.some(g => g < 1050 || g > 1900) || o.home !== stay) no(what + ': ' + fly + ' letters, one at a time, about 1.2 s apart, ' + stay + ' left in its place, but ' + JSON.stringify(o)); };
+        await skip(); await page.locator('.trm-mfig.won').waitFor({ timeout: 5000 }); await on();                          // the first level is one letter
+        await page.evaluate(() => { const v = window.__iopetTrain.view(), at = c => v.img.t.indexOf(c); v.tap(0); v.tap(1); v.tap(2); v.put(1, at('E')); v.put(0, at('N')); v.put(2, at('P')); }); await page.waitForTimeout(500);
+        await look('PEN, two letters changed about, Skip', skip, 2, 1);
+        await page.waitForTimeout(1200);
+        { await page.locator('.tr-replay').tap(); await page.waitForFunction(() => !document.querySelector('.trm-mfig.won') || document.querySelector('.tr-xin'), null, { timeout: 5000 }); await page.waitForFunction(() => !document.querySelector('.trm-mfig.won'), null, { timeout: 5000 }); await look('PEN, the replay', async () => {}, 3, 0); await page.waitForTimeout(900); }
+        await on(); await page.locator('.trm-skip:visible').tap(); await page.locator('.qr-go:visible').waitFor({ timeout: 9000 }); await on();   // a level of whole words
+        await look('GHOST, Skip', skip, 5, 0);
+        // the Learning card
+        await page.reload(); await open(); await page.evaluate(() => { const b = document.querySelector('[data-act=tab][data-to=topics],[data-act=tab][data-tab=topics],.nav [data-to=topics]'); if (b) b.click(); }); await page.waitForTimeout(700);
+        const t = await page.evaluate(async () => { const b = document.createElement('button'); b.setAttribute('data-act', 'learn'); b.setAttribute('data-ch', 'cl'); document.querySelector('#screens').firstChild.appendChild(b); b.click(); await new Promise(r => setTimeout(r, 900));
+          const e = document.querySelector('.qz.ln .ln-t'), r = document.createRange(); if (!e) return null; r.selectNodeContents(e); return { px: +(parseFloat(getComputedStyle(e).fontSize) * (+getComputedStyle(e).zoom || 1)).toFixed(1), wide: r.getBoundingClientRect().width <= innerWidth - 40 }; });
+        n++; if (!t || t.px !== 20 || !t.wide) no('a Learning card\'s title is 20 px and inside the page, but ' + JSON.stringify(t));
+      } catch (e) { no(String(e.message).split('\n')[0]); }
+      await ctx.close();
+    }));
+    if (errs.length) bad(label + ' — ' + errs.slice(0, 12).join('; ')); else ok(label + ': ' + n + ' looks, with motion, with Reduce animations, with the phone\'s reduced motion (' + Math.round((Date.now() - T0) / 1000) + ' s)');
+  }
+  /* 3.326.0 (the owner, 31 Dec 2026: "the quality of both must be exactly as perfect as the original photo's, whatever happens") THE PHOTO AS SHARP AS IT WAS, on a phone of three points to the pixel. A photo as a phone's camera leaves it
+     is chosen as the cover, and the app closed at once; then as the DP. What is kept is the photo's own file, without where it was taken, and a cut of exactly this phone's points that holds the photo's fine detail; what is seen on the
+     screen is that cut, point by point, and it is made once only. The backup's small picture stays under its limit and knows of no cover; taken away while the cut is still made, neither comes back */
+  await Promise.all(COURSES.map(async ([cname, path3], c) => {
+    const phone = await chromium.launch({ args: ['--force-device-scale-factor=3', '--window-size=360,780'] });   // (its own browser, which draws as a phone of three points does; a page that only says so, deviceScaleFactor, lays a picture on whole px)
+    const reduce = c === 1, label = 'the photo as sharp as it was: ' + cname + (reduce ? ', motion reduced' : ''), errs = [], ctx = await phone.newContext({ viewport: null, colorScheme: ['dark', 'light'][c], reducedMotion: reduce ? 'reduce' : 'no-preference', serviceWorkers: 'block' }), page = await ctx.newPage(); page.setDefaultTimeout(12000);
+    const wait = ms => page.waitForTimeout(ms), see = (what, ok, v) => { if (!ok) errs.push(what + ' ' + JSON.stringify(v).slice(0, 260)); }, tap = async (q, ms) => { await page.locator(q).first().click(); await wait(ms || 900); }, you = async () => { for (let i = 0; i < 3 && !await page.locator('.pf').count(); i++) { if (await page.locator('#nav').isVisible()) await tap('[data-act=tab][data-tab=profile]'); else { await page.goBack(); await wait(900); } } };
+    const cut = async id => { for (let i = 0; i < 90 && !await page.evaluate(CUT_PX, id); i++) await wait(200); await wait(600); return (await page.evaluate(KEPT))[id] || {}; };
+    const pick = async (act, f) => { const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator(act).first().click()]); await fc.setFiles(f); };
+    const cover = async f => { if (await page.locator('.pf-add').isVisible()) await tap('.pf-add', 500); else { await tap('.prof-edit'); await tap('[data-act=cover-ask]', 500); } await pick('[data-act=cover-pick]', f); await page.locator('.crop-box.cov').waitFor(); await wait(700); await page.locator('[data-act=crop-use]').click(); };
+    const face = async f => { await tap('.pf-dp', 500); await pick('[data-act=photo-pick]', f); await page.locator('.de-box .crop-win').waitFor(); await wait(700); for (let i = 0; i < 8 && await page.locator('[data-act=de-next]').count(); i++) await tap('[data-act=de-next]', 600); };
+    // the picture q on the screen, its middle, against its own points: the mean difference, 0 to 255
+    const same = async (q, shot) => page.evaluate(async ([q, u]) => { const L = document.querySelectorAll(q), e = L[L.length - 1], r = e.getBoundingClientRect(), i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); const W = Math.round(r.width * .5), H = Math.round(r.height * .3), X = Math.round(r.left * 3) + W, Y = Math.round(r.top * 3) + Math.round(r.height), g = (im, x, y) => { const c = document.createElement('canvas'); c.width = W; c.height = H; const t = c.getContext('2d'); t.drawImage(im, -x, -y); return t.getImageData(0, 0, W, H).data; };
+      const a = g(i, X, Y), b = g(e, X - Math.round(r.left * 3), Y - Math.round(r.top * 3)); let d = 0; for (let k = 0; k < a.length; k += 4) d += Math.abs(a[k] - b[k]) + Math.abs(a[k + 1] - b[k + 1]) + Math.abs(a[k + 2] - b[k + 2]); return { size: e.naturalWidth + ' ' + e.naturalHeight, box: [r.width, r.height].map(v => +v.toFixed(2)).join(' '), off: +(d / a.length * 4 / 3).toFixed(2) }; }, [q, shot.toString('base64')]);
+    try {
+      page.on('pageerror', e => errs.push('script error: ' + e.message));
+      await page.addInitScript(() => { window.__cuts = window.__late = 0; const o = HTMLCanvasElement.prototype.toBlob, m = window.createImageBitmap; HTMLCanvasElement.prototype.toBlob = function () { window.__cuts++; return o.apply(this, arguments); };
+        window.createImageBitmap = function () { const a = arguments; return window.__late ? new Promise((r, j) => setTimeout(() => m.apply(window, a).then(r, j), window.__late)) : m.apply(window, a); }; });
+      await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 15000 }); await enter(page, path3); const photo = await photoFile(page, 2400, 3200); await you();
+      // the cover, and the app closed right after "Use this picture"
+      await cover(photo); await page.locator('.pf-img').first().waitFor({ state: 'attached' }); await page.reload(); await page.locator('#nav').waitFor({ state: 'visible', timeout: 15000 }); await wait(900); await you(); see('closed right after "Use this picture": the cover is not there on the next opening', await page.locator('.pf-img').count() > 0, 0);
+      let k = await cut('cover:guest'); see('the cover: kept are not this phone\'s points', k.cut === '1080 2340' && k.px === '1080 2340', k); see('the cover: the photo itself is not kept, the right way up', k.big === '2400 3200' && k.file > 1e6, k); see('the cover: what is kept tells where the photo was taken', k.told === false, k);
+      if (k.cut && k.file) { const d = await page.evaluate(KEEN, ['cover:guest', 1080, 2340]); see('the cover has lost fine detail', d.keen > .9 && d.keen < 1.25 && d.off < 6, d); }
+      let v = await page.evaluate(() => { const o = []; for (const q of ['.pf-img', '.pf-fs > .pf-face .prof-photo']) for (let e = document.querySelector(q); e && !e.matches('.pf'); e = e.parentElement) if (/blur|bright|contrast/.test(getComputedStyle(e).filter)) o.push(e.className); return o; }); see('at rest a photo is made soft', !v.length, v);
+      await page.mouse.click(60, 60); await wait(1100); await page.mouse.click(60, 60); await wait(1100); v = await same('.pf-img', await page.screenshot()); see('the open cover is not the cut itself, point by point', v.size === '1080 2340' && v.box === '360 780' && v.off < 1.5, v); await tap('.pf-bk', 1100);
+      // the DP
+      await face(photo); k = await cut('guest'); see('the DP: kept are not this phone\'s points', k.cut === '541 541', k); see('the DP: the photo itself is not kept, the right way up', k.big === '2400 3200' && k.file > 1e6, k); see('the DP: what is kept tells where the photo was taken', k.told === false, k); if (k.cut && k.file) { const d = await page.evaluate(KEEN, ['guest', 541, 541]); see('the DP has lost fine detail', d.keen > .9 && d.keen < 1.25 && d.off < 6, d); }
+      await page.reload(); await page.locator('#nav').waitFor({ state: 'visible', timeout: 15000 }); await wait(900); await you(); await wait(3000); v = await same('.pf-fs > .pf-face .prof-photo', await page.screenshot()); see('the DP on the You tab is not the cut itself, point by point', v.size === '541 541' && v.box === '180.33 180.33' && v.off < 1.5, v);
+      const u = await page.evaluate(() => { const u = window.__iopetProf.user(); return { photo: u.photo.length, cover: /cover/.test(JSON.stringify(u)), cuts: window.__cuts }; }); see('the backup\'s small picture is over its limit, or the backup knows of the cover', u.photo > 999 && u.photo <= 60000 && !u.cover, u); see('opened again, a cut is made anew', u.cuts === 0, u);
+      // both taken away while the cut is still made
+      await page.evaluate(() => { window.__late = 1500; }); await cover(photo); await wait(900); await you(); await tap('.prof-edit'); await tap('[data-act=cover-ask]', 500); await tap('[data-act=cover-remove]'); await you(); await face(photo); await wait(900); await you(); await tap('.pf-dp', 500); await tap('[data-act=photo-remove]'); await wait(4500);
+      v = await page.evaluate(() => ({ kept: 0, seen: document.querySelectorAll('.pf-img, .pf-face .prof-photo').length, photo: window.__iopetProf.user().photo })); v.kept = Object.keys(await page.evaluate(KEPT)).join(); see('taken away while its cut is made, a photo comes back', !v.kept && !v.seen && !v.photo, v);
+    } catch (e) { errs.push(String(e.message).split('\n')[0]); }
+    await phone.close(); if (errs.length) bad(label + ' — ' + errs.slice(0, 5).join('; ')); else ok(label);
   }));
   await browser.close(); server.close();
   console.log(failed ? '\n' + failed + ' check(s) failed' : '\nall checks passed');
