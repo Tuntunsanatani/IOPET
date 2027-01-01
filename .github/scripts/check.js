@@ -655,19 +655,43 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: "the cover stays as sharp as the photo itself (row 59; measured in \"the photo as sharp as it was\")", since: '3.326.0', status: 'FINAL, the owner, 31 Dec 2026',
+    ,{ what: 'a text under a finger fades into the ground and comes straight back, as fast as a key (row 59; filmed in "a text fades under the finger")', since: '3.327.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ['var TEXTS = \'.link,.au-ghost,.au-tos,.au-priv,.au-fix,.au-fgt button,.au-alt button,.prof-bio,.mat-hero .mh-pill', 'WORDS = \'.modal .sh-b,.modal .btn-sec', ', T_KEY = 40,', '{ duration: T_KEY, easing: \'linear\', fill: \'forwards\' }', 'n = PAD_MIN - (Date.now() - o.t);', 'PAD_MIN = 50;', 'go = b && !!b.animate && !calmMotion() && !qStill(),', 'if (!sinkOn) textDown(ev);', 'window.addEventListener(\'pointerup\', textUp, true); window.addEventListener(\'pointercancel\', textUp, true); window.addEventListener(\'pointermove\', textMove, true);'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: 'one border in the whole app: 2 px in --edge, a state changes its colour, never its width (row 60; every rule is read in step 2h)', since: '3.322.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ['--edge:#363636;--bw-edge:2px;', '--edge:#E5E5E5;', '--bw:var(--bw-edge);--bw-in:var(--bw-edge);--bw-ctl:var(--bw-edge);--ring:0px;--bw-opt:var(--bw-edge);'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: 'one heading: every page\'s and every sheet\'s name in Roboto Slab 500, 20 px (row 61; every rule is read in step 2f)', since: '3.320.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ['.h1,.sub-title,.m-title,.au-title,.auth-title,.sum-title,.hi-t:not([aria-label]),.mh-title:not([lang]){font-family:var(--font-head);font-size:var(--fs-xl);font-weight:500;line-height:1.25;letter-spacing:0}', '--font-head:\'IOPET Slab\',var(--font-body)'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: 'a sheet closes smoothly, as one: the sheet, its veil and its row\'s grey go together, on every way out (row 62; filmed in "a sheet closes without a glitch")', since: '3.320.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ['var MODAL_OUT = 240, MODAL_EASE = \'cubic-bezier(.2,.7,.2,1)\';', 'modalGo(c, sheetFar(c.offsetHeight), MODAL_OUT);', 'function sheetFar(h) { return Math.round((h || 1) + 52); }', 'elModal.classList.add(\'going\'); rowLet();', 'y = zR(c).bottom - zR(elModal).bottom;', 'setTimeout(function () { if (elModal.firstChild === c) hideModal(); }, ms + 40);', '.modal::before{transition:background-color var(--m-ot,0ms) var(--m-oe,var(--ease-sheet)),-webkit-backdrop-filter var(--m-ot,0ms) var(--m-oe,var(--ease-sheet)),backdrop-filter var(--m-ot,0ms) var(--m-oe,var(--ease-sheet))}'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: "the cover stays as sharp as the photo itself (row 63; measured in \"the photo as sharp as it was\")", since: '3.326.0', status: 'FINAL, the owner, 31 Dec 2026',
       test: () => { const e = [];
         for (const line of ["function coverPx() { var r = zR(elPhone); return [Math.round(photoPx(r.width)), Math.round(photoPx(r.height))]; }", "go(COVER, 'cover:' + COVER.id, p[0], p[1], function (im) { coverPut(COVER, im, null); });", "photoJpg(d, 1, function (b) {", "K.b = K.b || o.big || null;", "photoTrue(cov ? o.from : o.src, K, photoArea(o, W / H), W, H, function (d) {", "var CROP_PX = 2560;"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: "the DP stays as sharp as the photo itself (row 60; measured in \"the photo as sharp as it was\")", since: '3.326.0', status: 'FINAL, the owner, 31 Dec 2026',
+    ,{ what: "the DP stays as sharp as the photo itself (row 64; measured in \"the photo as sharp as it was\")", since: '3.326.0', status: 'FINAL, the owner, 31 Dec 2026',
       test: () => { const e = [];
         for (const line of ["function dpPx() { return Math.ceil(photoPx(180) - 0.01) + 1; }", "go(HD, HD.id, S, S, function (im) { hdShow(im, null); });", "photoJpg(d, 1, function (b) {", "K.b = K.b || o.big || null;", "photoTrue(cov ? o.from : o.src, K, photoArea(o, W / H), W, H, function (d) {", "var CROP_PX = 2560;"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: "the sheet's way up and down between the cover and the DP (row 61; measured in \"every course alike\" and on the You tab)", since: '3.326.0', status: 'FINAL, the owner, 31 Dec 2026',
+    ,{ what: "the sheet's way up and down between the cover and the DP (row 65; measured in \"every course alike\" and on the You tab)", since: '3.326.0', status: 'FINAL, the owner, 31 Dec 2026',
       test: () => { const e = [];
         for (const line of ["PF_LV = [3, 6, 12]", "w = a === half && !tu ? 11 : 15,", "function pos(t) { return a + (x0 + k * t) * Math.exp(-w * t); }", "if (thumb) x.startTime = t0; else x.currentTime = 16;", ".pf.ls .z{opacity:.0015 !important}", "function plan(t) {"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
@@ -795,7 +819,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
   ]) for (const l of lines) if (!html.includes(l)) e.push(what + ': ' + l);
   if (e.length) bad('no small glitch: gone from the app: ' + e.join('; ')); else ok('no small glitch: what makes each change go on from what is seen is in its place'); }
 
-// 2h. ONE BORDER (3.322.0, the owner, 30 Dec 2026, DESIGN.md §2 "One border"): every border at rest is --bw-edge (2 px) in --edge. A border may take a colour that says something (chosen, right, wrong, in use), never another width
+// 2h. ONE BORDER (3.322.0, the owner, 30 Dec 2026, FINAL 31 Dec 2026, DESIGN.md §0 row 60, §2 "One border"): every border at rest is --bw-edge (2 px) in --edge. A border may take a colour that says something (chosen, right, wrong, in use), never another width
 { const css = ((html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '').replace(/\/\*[\s\S]*?\*\//g, ''), e = [];
   if (!css.includes('--edge:#363636;--bw-edge:2px;') || !/--edge:#E5E5E5;/.test(css)) e.push('--edge must be #363636 (dark) and #E5E5E5 (light), --bw-edge 2px');
   if (css.includes('--g-line:var(--outline)')) e.push('the sign-in buttons by day must be --edge');
@@ -808,7 +832,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
     if (/^box-shadow/.test(d) && /inset 0 0 0 (\.34|1|1\.5|1\.6)px var\(--(edge|good|wrong|right|neutral|primary)/.test(d)) e.push(n + ': another width: ' + d); } }
   if (e.length) bad('one border: ' + e.join('; ')); else ok('one border: every border is 2 px, and --edge at rest'); }
 
-// 2f. ONE HEADING (3.320.0, the owner, DESIGN.md §3 "One heading"): the name of every page and every sheet takes its font, size and weight from one rule, and no other rule gives a heading its own
+// 2f. ONE HEADING (3.320.0, the owner, FINAL 31 Dec 2026, DESIGN.md §0 row 61, §3 "One heading"): the name of every page and every sheet takes its font, size and weight from one rule, and no other rule gives a heading its own
 { const css = ((html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '').replace(/\/\*[\s\S]*?\*\//g, ''), e = [], H = '.h1,.sub-title,.m-title,.au-title,.auth-title,.sum-title,.hi-t:not([aria-label]),.mh-title:not([lang])';
   if (!css.includes(H + '{font-family:var(--font-head);font-size:var(--fs-xl);font-weight:500;line-height:1.25;letter-spacing:0}')) e.push('the one rule is gone');
   if (!css.includes("--font-head:'IOPET Slab',var(--font-body)")) e.push("--font-head must be 'IOPET Slab'");
