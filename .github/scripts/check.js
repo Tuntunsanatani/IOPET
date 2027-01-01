@@ -679,6 +679,12 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: 'a mirror\'s and a water image\'s letters show their answer one at a time (row 63; filmed in "a mirror\'s letters come one at a time")', since: '3.328.0', status: 'FINAL, the owner, 1 Jan 2027',
+      test: () => { const e = [];
+        for (const line of ['if (t.at != null && img.t.charAt(t.at) !== t.ch) { t.at = null; home1 = true; }', 'turnOver(f, was, PICK_POP_MS); return f; }, from,', 'if (calm || i >= wrongs.length) next(); else setTimeout(next, FIT_GAP);', 'if (home1 && !calm) setTimeout(next, FIT_STEP); else next();', 'var FIT_SHOW = 640, FIT_GAP = 360;', 'var FIT_STEP = 300;'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
