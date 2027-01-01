@@ -6466,7 +6466,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.327.0',
+  VERSION: '3.328.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -8903,6 +8903,7 @@ function vnFigFs(f) {
 }
 function qFit(sc) {
   var pg = sc.querySelector('.page.practice.qz'), it = S && S.items ? S.items[S.i] : null, f, ex, h, z, vnTz = 0;
+  if (pg && pg.classList.contains('ln')) return;   // 3.328.0 (the owner) a Learning card's title keeps the 20 px of every heading: it alone was made smaller, to 16, where the card is longer than the screen (it scrolls)
   if (pg && it) fpSize(pg, it);
   if (pg && it && elPhone && elPhone.classList.contains('wide')) { f = pg.querySelector('.q-text .figs'); if (f) vnFigFs(f); }   // 3.279.0 a lying tablet too
   if (!pg || !it || (elPhone && elPhone.classList.contains('wide'))) return;
@@ -12319,15 +12320,21 @@ function trmLevel(c, l) {
         bad.forEach(function (t) { t.st = 'bad'; }); render();
         later(function () { bad.forEach(function (t) { t.at = null; t.f = 'n'; t.st = 'tried'; }); render(); ready(false); cb(); });
       },
-      show: function (cb) {   /* every letter turns itself and moves to its own place */
-        var wrongs = tiles.filter(function (t) { return !right(t); }), zr = M.zone.getBoundingClientRect(), left = wrongs.length, from;
-        if (!left) { cb(); return; }
-        /* 3.320.0 each from where it stands, turning over as it sets out (one in a wrong place was back in the tray in one picture, and every one was turned at once) */
-        from = wrongs.map(function (t) { var e = mine(t), b = boxOf(e); b.ch = flipOf(e); return b; });
-        wrongs.forEach(function (t, i) {
-          var to = img.t.indexOf(t.ch), e = mine(t); t.f = FL; t.st = ''; t.at = null; t.fly = true; e.parentNode.removeChild(e);
-          glide(function () { var f = letter(t.ch, FL, s, 'trm-pc'); turnOver(f, from[i].ch, PICK_POP_MS); return f; }, from[i], { cx: zr.left + (to + 0.5) * s, cy: zr.top + zr.height / 2, w: s }, function () { t.at = to; t.fly = false; render(); if (--left === 0) cb(); });
-        });
+      show: function (cb) {
+        /* 3.328.0 (the owner, 1 Jan 2027: as every other Training, §0 row 30) the letters go one at a time, 360 ms apart; they all went at once.
+           First those in a wrong place glide home, as they stand there; then each turns over as it sets out and moves to its own place */
+        var wrongs = tiles.filter(function (t) { return !right(t); }), i = 0, home1 = false;
+        if (!wrongs.length) { cb(); return; }
+        wrongs.forEach(function (t) { t.st = ''; if (t.at != null && img.t.charAt(t.at) !== t.ch) { t.at = null; home1 = true; } });
+        render();
+        function next() {
+          if (i >= wrongs.length) { cb(); return; }
+          var t = wrongs[i++], e = mine(t), from = boxOf(e), was = flipOf(e), zr = M.zone.getBoundingClientRect(), to = img.t.indexOf(t.ch);
+          t.f = FL; t.at = null; t.fly = true; e.parentNode.removeChild(e);
+          glide(function () { var f = letter(t.ch, FL, s, 'trm-pc'); turnOver(f, was, PICK_POP_MS); return f; }, from, { cx: zr.left + (to + 0.5) * s, cy: zr.top + zr.height / 2, w: s },
+            function () { t.at = to; t.fly = false; render(); if (calm || i >= wrongs.length) next(); else setTimeout(next, FIT_GAP); });
+        }
+        if (home1 && !calm) setTimeout(next, FIT_STEP); else next();
       },
       green: function () { var go = looks(M.zone); M.fig.classList.add('won'); go(); }
     };

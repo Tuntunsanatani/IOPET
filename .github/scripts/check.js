@@ -2310,6 +2310,42 @@ const server = http.createServer((req, res) => {
     } catch (e) { errs.push(String(e.message).split('\n').slice(0, 4).join(' ')); }
     await ctx.close(); if (errs.length) bad(label + ' — ' + errs.slice(0, 4).join('; ')); else ok(label);
   })));
+  /* 3.328.0 (the owner, 1 Jan 2027: "as the rest of the app") TWO THINGS MADE AS THE REST. A mirror's letters show their answer one at a time, as every Training (§0 row 30): Skip
+     on an empty level, Skip with two letters in each other's place, and the replay; every picture is looked at. (A Training's answer plays its steps with motion reduced too, in every one: 3.223.0.) And a Learning card's title is as large as every heading, on every phone */
+  {
+    const label = 'a mirror\'s letters come one at a time, a Learning card\'s title is a heading', T0 = Date.now(), errs = []; let n = 0;
+    const SEE = () => { window.__one = () => new Promise(done => { const o = { most: 0, set: [], home: 0, ms: -1 }, t0 = performance.now(); let was = 0;
+      const f = () => { const now = performance.now(), v = window.__iopetTrain.view(), fl = document.querySelectorAll('.trm-float').length; o.most = Math.max(o.most, fl); if (fl && !was) { o.set.push(Math.round(now - t0)); if (o.set.length === 1) o.home = document.querySelectorAll('.trm-zone .trm-pc').length; } was = fl;
+        if (document.querySelector('.trm-mfig.won')) { o.ms = Math.round(now - t0); o.word = v.img.t; o.seen = [...document.querySelectorAll('.trm-zone .trm-pc')].sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(e => e.textContent).join(''); done(o); } else if (now - t0 > 15000) done(o); else requestAnimationFrame(f); }; requestAnimationFrame(f); }); };
+    await Promise.all([[320, 568, 'dark', ''], [412, 892, 'light', 'Reduce animations'], [360, 640, 'light', "the phone's reduced motion"]].map(async ([w, h, scheme, less]) => {
+      const still = less[0] === 't', ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, colorScheme: scheme, reducedMotion: still ? 'reduce' : 'no-preference', serviceWorkers: 'block' }), page = await ctx.newPage(), no = m => { errs.push([w + ' px', scheme, less].filter(Boolean).join(', ') + ': ' + m); };
+      const open = async () => { await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 }); await page.waitForTimeout(300); };
+      try {
+        await page.goto(base + 'index.html'); await open(); await enter(page, 'x-nmms');
+        if (less && !still) { await page.evaluate(() => { const k = Object.keys(localStorage).find(k => { try { return JSON.parse(localStorage[k]).users; } catch (e) { return false; } }), o = JSON.parse(localStorage[k]); o.users.guest.settings.calm = true; localStorage[k] = JSON.stringify(o); }); await page.reload(); await open(); }
+        await page.evaluate(() => window.__iopetOpenTrain('mi')); await page.waitForTimeout(900); await page.evaluate(SEE);
+        const skip = () => page.locator('.trm-skip:visible').tap(), on = async () => { await page.waitForTimeout(700); await page.locator('.qr-go:visible').tap(); await page.waitForTimeout(900); };
+        // the word, the letters that fly, and those still in the image as the first one sets out
+        const look = async (what, go, fly, stay) => { const run = page.evaluate(() => window.__one()); await go(); const o = await run, gaps = o.set.slice(1).map((t, i) => t - o.set[i]); n++;
+          if (o.ms < 0 || o.seen !== o.word) no(what + ': the answer is not shown (' + o.seen + ')');
+          else if (o.most !== 1 || o.set.length !== fly || gaps.some(g => g < 1050 || g > 1900) || o.home !== stay) no(what + ': ' + fly + ' letters, one at a time, about 1.2 s apart, ' + stay + ' left in its place, but ' + JSON.stringify(o)); };
+        await skip(); await page.locator('.trm-mfig.won').waitFor({ timeout: 5000 }); await on();                          // the first level is one letter
+        await page.evaluate(() => { const v = window.__iopetTrain.view(), at = c => v.img.t.indexOf(c); v.tap(0); v.tap(1); v.tap(2); v.put(1, at('E')); v.put(0, at('N')); v.put(2, at('P')); }); await page.waitForTimeout(500);
+        await look('PEN, two letters changed about, Skip', skip, 2, 1);
+        await page.waitForTimeout(1200);
+        { await page.locator('.tr-replay').tap(); await page.waitForFunction(() => !document.querySelector('.trm-mfig.won') || document.querySelector('.tr-xin'), null, { timeout: 5000 }); await page.waitForFunction(() => !document.querySelector('.trm-mfig.won'), null, { timeout: 5000 }); await look('PEN, the replay', async () => {}, 3, 0); await page.waitForTimeout(900); }
+        await on(); await page.locator('.trm-skip:visible').tap(); await page.locator('.qr-go:visible').waitFor({ timeout: 9000 }); await on();   // a level of whole words
+        await look('GHOST, Skip', skip, 5, 0);
+        // the Learning card
+        await page.reload(); await open(); await page.evaluate(() => { const b = document.querySelector('[data-act=tab][data-to=topics],[data-act=tab][data-tab=topics],.nav [data-to=topics]'); if (b) b.click(); }); await page.waitForTimeout(700);
+        const t = await page.evaluate(async () => { const b = document.createElement('button'); b.setAttribute('data-act', 'learn'); b.setAttribute('data-ch', 'cl'); document.querySelector('#screens').firstChild.appendChild(b); b.click(); await new Promise(r => setTimeout(r, 900));
+          const e = document.querySelector('.qz.ln .ln-t'), r = document.createRange(); if (!e) return null; r.selectNodeContents(e); return { px: +(parseFloat(getComputedStyle(e).fontSize) * (+getComputedStyle(e).zoom || 1)).toFixed(1), wide: r.getBoundingClientRect().width <= innerWidth - 40 }; });
+        n++; if (!t || t.px !== 20 || !t.wide) no('a Learning card\'s title is 20 px and inside the page, but ' + JSON.stringify(t));
+      } catch (e) { no(String(e.message).split('\n')[0]); }
+      await ctx.close();
+    }));
+    if (errs.length) bad(label + ' — ' + errs.slice(0, 12).join('; ')); else ok(label + ': ' + n + ' looks, with motion, with Reduce animations, with the phone\'s reduced motion (' + Math.round((Date.now() - T0) / 1000) + ' s)');
+  }
   /* 3.326.0 (the owner, 31 Dec 2026: "the quality of both must be exactly as perfect as the original photo's, whatever happens") THE PHOTO AS SHARP AS IT WAS, on a phone of three points to the pixel. A photo as a phone's camera leaves it
      is chosen as the cover, and the app closed at once; then as the DP. What is kept is the photo's own file, without where it was taken, and a cut of exactly this phone's points that holds the photo's fine detail; what is seen on the
      screen is that cut, point by point, and it is made once only. The backup's small picture stays under its limit and knows of no cover; taken away while the cut is still made, neither comes back */
