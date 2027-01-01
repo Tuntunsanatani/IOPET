@@ -679,21 +679,21 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: "the cover stays as sharp as the photo itself (row 63; measured in \"the photo as sharp as it was\")", since: '3.326.0', status: 'FINAL, the owner, 31 Dec 2026',
+    ,{ what: 'a mirror\'s and a water image\'s letters show their answer one at a time (row 63; filmed in "a mirror\'s letters come one at a time")', since: '3.328.0', status: 'FINAL, the owner, 1 Jan 2027',
+      test: () => { const e = [];
+        for (const line of ['if (t.at != null && img.t.charAt(t.at) !== t.ch) { t.at = null; home1 = true; }', 'turnOver(f, was, PICK_POP_MS); return f; }, from,', 'if (calm || i >= wrongs.length) next(); else setTimeout(next, FIT_GAP);', 'if (home1 && !calm) setTimeout(next, FIT_STEP); else next();', 'var FIT_SHOW = 640, FIT_GAP = 360;', 'var FIT_STEP = 300;'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: "the cover stays as sharp as the photo itself (row 65; measured in \"the photo as sharp as it was\")", since: '3.326.0', status: 'FINAL, the owner, 31 Dec 2026',
       test: () => { const e = [];
         for (const line of ["function coverPx() { var r = zR(elPhone); return [Math.round(photoPx(r.width)), Math.round(photoPx(r.height))]; }", "go(COVER, 'cover:' + COVER.id, p[0], p[1], function (im) { coverPut(COVER, im, null); });", "photoJpg(d, 1, function (b) {", "K.b = K.b || o.big || null;", "photoTrue(cov ? o.from : o.src, K, photoArea(o, W / H), W, H, function (d) {", "var CROP_PX = 2560;"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
-    ,{ what: "the DP stays as sharp as the photo itself (row 64; measured in \"the photo as sharp as it was\")", since: '3.326.0', status: 'FINAL, the owner, 31 Dec 2026',
+    ,{ what: "the DP stays as sharp as the photo itself (row 66; measured in \"the photo as sharp as it was\")", since: '3.326.0', status: 'FINAL, the owner, 31 Dec 2026',
       test: () => { const e = [];
         for (const line of ["function dpPx() { return Math.ceil(photoPx(180) - 0.01) + 1; }", "go(HD, HD.id, S, S, function (im) { hdShow(im, null); });", "photoJpg(d, 1, function (b) {", "K.b = K.b || o.big || null;", "photoTrue(cov ? o.from : o.src, K, photoArea(o, W / H), W, H, function (d) {", "var CROP_PX = 2560;"])
-          if (!html.includes(line)) e.push('the app must keep: ' + line);
-        return e;
-      } }
-    ,{ what: "the sheet's way up and down between the cover and the DP (row 65; measured in \"every course alike\" and on the You tab)", since: '3.326.0', status: 'FINAL, the owner, 31 Dec 2026',
-      test: () => { const e = [];
-        for (const line of ["PF_LV = [3, 6, 12]", "w = a === half && !tu ? 11 : 15,", "function pos(t) { return a + (x0 + k * t) * Math.exp(-w * t); }", "if (thumb) x.startTime = t0; else x.currentTime = 16;", ".pf.ls .z{opacity:.0015 !important}", "function plan(t) {"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
@@ -767,6 +767,18 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
             for (let i = 0, o = Math.round((s.at - 1) * 48000); i < n; i++) { const t = s.at + i / 48000, q = s.g.ev, g = q.length < 2 || t <= q[0][0] ? 1 : t >= q[1][0] ? q[1][1] : q[0][1] + (q[1][1] - q[0][1]) * (t - q[0][0]) / (q[1][0] - q[0][0]); sum[o + i] += g * d[i]; } });
           const top = sum.reduce((q, x) => Math.max(q, Math.abs(x)), 0); if (top > .14 || same) e.push('keys ' + gaps.join(', ') + ' ms apart: ' + (same ? 'the same key twice running, or not straight to the phone' : 'together ' + top.toFixed(2) + ' of full scale, louder than one key')); }
         if (/keyBurst|thock\(|hiss\(/.test(scripts.join('\n'))) e.push('the harsh key of 3.278.0 stays gone (keyBurst, thock, hiss)');
+        return e;
+      } }
+    ,{ what: 'the four icons of the bottom bar, the owner\'s own drawings: Home, Topics, Progress, You (row 64; as worked out in step 2e, their place and size measured in "every course alike")', since: '3.325.0, You cut below 3.329.0', status: 'FINAL, the owner, 31 Dec 2026; You cut below at the owner\'s request, 1 Jan 2027',
+      test: () => { const e = [], nav = (html.match(/<nav class="bottom-nav"[\s\S]*?<\/nav>/) || [''])[0];
+        for (const [tab, svg] of [
+          ['home', '<svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M18 3.3008L32.5623 13.881L27 31H21V22H15V31H9L3.4377 13.881z"/></svg>'],
+          ['topics', '<svg viewBox="0 0 35 35" fill="currentColor" aria-hidden="true"><path class="li-q" d="M3 18.8756V10.7927L17.6865 2.3135L20.9697 8H12.8868L8 16.4641V27.5359z"/><path d="M10 31V17L14.0415 10H31V31z"/></svg>'],
+          ['progress', '<svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M4 31V15H11V31zM14 31V7H22V31zM25 31V15H32V31z"/></svg>'],
+          ['profile', '<svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M14 3H22L24 8L23 12L20 15H16L13 12L12 8zM16 31L5 20V19L9 14H12.1716L15.1716 17H20.8284L23.8284 14H27L31 19V20L20 31z"/></svg>']])
+          if ((nav.match(new RegExp('data-tab="' + tab + '">\\s*<span class="nav-ic">(<svg[\\s\\S]*?<\\/svg>)<\\/span>')) || [])[1] !== svg) e.push('the bar\'s ' + tab + ' is not the icon that was locked');
+        for (const line of ['.nav-item svg{position:relative;display:block;width:35px;height:35px}', '.nav-item .nav-hm{width:36px}', '.nav-item svg{width:30px;height:30px}.nav-item .nav-hm{width:32px}'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
     ,{ what: 'A Venn of three in red, green and blue on a space-grey card, matte, the lit parts with one short shadow together (row 33)', since: '3.266.0, premium 3.268.0, refined 3.273.0, zero glow 3.274.0, one shadow 3.281.0', status: 'FINAL, the owner, 17 Dec 2026; refined at the owner\'s request, 17 Dec 2026 (3.273.0); one shadow at the owner\'s request, 18 Dec 2026 (3.281.0); the Training\'s Venn as a counting figure (no card, thin grey circles, bigger, the lit parts one shape with the ink edge and one shadow outside) at the owner\'s request, 20 Dec 2026 (3.291.0); its edge drawn on the circles\' own path, so it meets the grey lines clean, at the owner\'s request, 21 Dec 2026 (3.291.1)',
@@ -921,12 +933,12 @@ const MARK_SEE = () => { window.__mkSee = async (at, was) => {
   an.forEach(a => { a.currentTime = 0; a.play(); }); const nav = one('#nav'), nc = getComputedStyle(nav), you = nav.querySelector('[data-tab=profile] .nav-lbl');
   return { first: first, bar: [nc.visibility, nc.opacity, getComputedStyle(you).fontWeight, nav.getAnimations({ subtree: true }).length].join(), T: T, moves: [...new Set(an.flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))))].filter(k => !not.includes(k)).sort().join(), way: way }; }; };
 /* 3.326.0 (the owner, 31 Dec 2026: "this going up and down between the cover image and the DP must be smoother") THE SHEET'S WAY on the You tab.
-   PF_LOOK: how the sheet looks now. E, F, D: how much is seen of the blurred copies of its rows (all alike; more toward the foot) and of its picture, by their strength, 3, 6 and 12 px; ready: every copy is drawn, lies on
+   PF_LOOK: how the sheet looks now. E, F, D: how much is seen of the blurred copies of its rows (all alike; more toward the foot) and of its picture, by their strength, 2.5, 6 and 12 px; ready: every copy is drawn, lies on
    its rows and cannot be tapped, reached or read out; plain: the rows themselves, the picture, the sheet's shape and the sheet are never blurred or see-through.
    PF_WAY: a tap or a Back, measured without a clock: it sets out within the tap itself and builds nothing in it; only transform and opacity move; stopped at parts of its way, the sheet is seen where the app reckons it, goes one way
    only and never past its end; the blur is at its first quarter after 75 ms; t90: when 90 % of the way is done (§7: 350 ms for a tap, else 260); let go again, the app touches nothing on the way but the three small marks */
 const PF_LOOK = () => { const cs = e => getComputedStyle(e), all = q => [...document.querySelectorAll(q)], o = e => +(+cs(e).opacity).toFixed(2), px = e => Math.round(parseFloat((/blur\(([\d.]+)/.exec([...e.querySelectorAll('*')].map(x => x.style.filter).join()) || [0, 0])[1])), box = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width].map(Math.round).join(); };
-  const L = all('.pf-lay'), E = L.filter(e => !e.querySelector('.pf-sum, .pf-cov')), F = L.filter(e => !E.includes(e)), D = all('.pf-fl'), row = document.querySelector('.pf-in'), N = L.concat(D);
+  const L = all('.pf-lay'), E = L.filter(e => e.querySelector('.pf-in') && e.querySelector('.pf-in').style.filter), F = L.filter(e => !E.includes(e)), D = all('.pf-fl'), row = document.querySelector('.pf-in'), N = L.concat(D);
   return { E: E.map(o).join(), F: F.map(o).join(), D: D.map(o).join(), y: window.__iopetProf.pf().y, ready: N.length === 9 && E.length === 3 && N.every(e => e.childNodes.length && e.getAttribute('aria-hidden') === 'true' && !e.querySelector('[data-act], [data-to]') && [...e.querySelectorAll('button')].every(b => b.tabIndex === -1)) && L.every(e => cs(e).pointerEvents === 'none' && [...e.querySelectorAll('.pf-in')].every(i => box(i) === box(row))) && E.map(px).join() === '3,6,12' && D.map(px).join() === '3,6,12',
     plain: ['.pf-in', '.pf-face', '.pf-shape', '.pf-dp', '.pf-other', '.pf-paper'].every(q => { const c = cs(document.querySelector(q)); return !/blur/.test(c.filter) && c.opacity === '1'; }) }; };
 const PF_WAY = async how => { const q = s => document.querySelector(s), P = window.__iopetProf, pg = q('.pf'), oth = q('.pf-other'), seen = () => new DOMMatrix(getComputedStyle(oth).transform).m42, y0 = seen(), M = [], mo = new MutationObserver(r => M.push(...r)), marks = [q('.prof-gear'), q('.pf-me'), q('.pf-bk')], e = [];
@@ -1175,11 +1187,14 @@ const server = http.createServer((req, res) => {
         if (g.sent) no('the cover is in the profile that is backed up: it must stay on this phone', g);
         const cov = async () => { await page.mouse.click(60, 60); await page.waitForTimeout(1100); return at(); };
         let s = await cov(); if (!near(s.y, s.half) || s.u !== 0) no('a tap on the cover did not open it part of the way, blurred toward the foot', s);
-        // 3.326.0 (the owner, 31 Dec 2026: "smoother") the sheet's blur is never made on its way: it lies ready drawn (nine copies: the rows all alike, the rows more toward their foot, the picture; by 3, 6 and 12 px each), unseen while the
+        // 3.326.0 (the owner, 31 Dec 2026: "smoother") the sheet's blur is never made on its way: it lies ready drawn (nine copies: the rows all alike, the rows more toward their foot, the picture; by 2.5, 6 and 12 px each), unseen while the
         // sheet is shut. After a tap it is seen more toward the foot; what is under a copy never blurs. (3.313.0 had it so at rest only; under a finger and on its way it was made anew in every picture)
         const pf = () => page.evaluate(PF_LOOK), laid = async (w, E, F, D) => { const v = await pf(); if (v.E !== E || v.F !== F || v.D !== D || !v.plain) no('3.326.0 the blur ' + w + ' is not as it should be', v); };
         await page.waitForFunction(() => { const t = document.querySelector('.toast'); return !t || (!t.classList.contains('show') && (!t.firstChild || +getComputedStyle(t.firstChild).opacity < .01)); }, null, { timeout: 6000 });   // ("Cover saved." has gone)
-        await laid('after a tap', '0,0,0', '1,1,1', '1,1,0');
+        await laid('after a tap', '0,0,0', '1,1,1', '1,0,0');
+        // 3.330.0 (the owner, 1 Jan 2027: "this blur is not right", his pick of two) a clean blur: each thing has one blur of its own, more the lower it stands; nothing sharp lies under a blurred letter; the picture is blurred about as the name beside it
+        { const B = await page.evaluate(() => { const L = [...document.querySelectorAll('.pf-lay')].filter(e => e.querySelector('.pf-in') && !e.querySelector('.pf-in').style.filter), px = e => parseFloat((/blur\(([\d.]+)/.exec(e.style.filter) || [0, 0])[1]), l = L[2], solid = e => getComputedStyle(e).backgroundColor; return { one: L.every(e => e.querySelectorAll('.pf-in').length === 1), solid: l && solid(l) === solid(document.querySelector('.pf-shape')), px: l && [...l.querySelectorAll('.prof-header>*,.ach-strip,.menu-group')].map(px), dp: px(document.querySelector('.pf-fl>*')) }; });
+          if (!B.one || !B.solid || !(B.px.length > 2 && B.px.every((v, i) => v >= 2.9 && v <= 12 && (!i || v >= B.px[i - 1]))) || Math.abs(B.dp - B.px[0]) > 1) no('3.330.0 opened by a tap, the blur is not a clean one', B); }
         // ... how it looks: how much of each line's contrast is left, against the sheet shut: the foot's lines less than the top's
         const keen = () => page.evaluate(() => ['.pf-in .prof-name', '.pf-in .prof-edit', '.pf-in .ach-strip-t'].map(q => { const g = document.createRange(); g.selectNodeContents(document.querySelector(q)); const r = g.getBoundingClientRect(); return [r.left - 4, r.top - 4, r.width + 8, r.height + 8].map(Math.round); })).then(async R => { const u = (await page.screenshot()).toString('base64');
           return page.evaluate(async ([u, R]) => { const i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return R.map(r => { const d = x.getImageData(r[0], r[1], r[2], r[3]).data; let a = 0, b = 0, n = d.length / 4; for (let k = 0; k < d.length; k += 4) { a += d[k]; b += d[k] * d[k]; } return Math.sqrt(Math.max(0, b / n - a * a / n / n)); }); }, [u, R]); });
@@ -1667,7 +1682,7 @@ const server = http.createServer((req, res) => {
       };
       // 0. 3.326.0 (the owner, 31 Dec 2026) the sheet's way: a tap, a second tap, the cover's Back (with motion reduced it is there at once); its blur was ready beforehand
       let sh; await laid();
-      for (const [how, w, look] of [['tap', 'half', '0,0,0|1,1,1|1,1,0'], ['tap', 'full', '1,1,1|0,0,0|1,1,1'], ['back', '', '0,0,0|0,0,0|0,0,0']]) { const v = await page.evaluate(PF_WAY, how), at = async () => page.evaluate(w => { const p = window.__iopetProf.pf(); return Math.abs(p.y - (w ? p[w] : 0)); }, w), at0 = await at(); await page.waitForTimeout(reduce ? 60 : 1000); sh = await sheet();
+      for (const [how, w, look] of [['tap', 'half', '0,0,0|1,1,1|1,0,0'], ['tap', 'full', '1,1,1|0,0,0|1,1,1'], ['back', '', '0,0,0|0,0,0|0,0,0']]) { const v = await page.evaluate(PF_WAY, how), at = async () => page.evaluate(w => { const p = window.__iopetProf.pf(); return Math.abs(p.y - (w ? p[w] : 0)); }, w), at0 = await at(); await page.waitForTimeout(reduce ? 60 : 1000); sh = await sheet();
         if (reduce ? !v.none || at0 > .5 : v.none || v.bad || v.t90 > (w === 'half' ? 380 : 290)) throw new Error("the sheet's way (" + how + ', ' + (w || 'shut') + '): ' + JSON.stringify([v, at0])); if (await at() > .5 || !sh.plain || [sh.E, sh.F, sh.D].join('|') !== look) throw new Error("the sheet's way (" + how + ', ' + (w || 'shut') + ') does not end as it should: ' + JSON.stringify(sh)); }
       await hexagon('.prof-gear', 'settings', false); await page.mouse.click(60, 60); await page.waitForTimeout(1200); await hexagon('.pf-me', 'profile-edit', true);
       await one(() => document.querySelector('.prof-edit').click()); if (await one(() => document.querySelectorAll('.mk-pg, .mk-bk').length)) throw new Error('the text link Edit profile must open its page by the fade'); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(900);
@@ -2328,6 +2343,42 @@ const server = http.createServer((req, res) => {
     } catch (e) { errs.push(String(e.message).split('\n').slice(0, 4).join(' ')); }
     await ctx.close(); if (errs.length) bad(label + ' — ' + errs.slice(0, 4).join('; ')); else ok(label);
   })));
+  /* 3.328.0 (the owner, 1 Jan 2027: "as the rest of the app") TWO THINGS MADE AS THE REST. A mirror's letters show their answer one at a time, as every Training (§0 row 30): Skip
+     on an empty level, Skip with two letters in each other's place, and the replay; every picture is looked at. (A Training's answer plays its steps with motion reduced too, in every one: 3.223.0.) And a Learning card's title is as large as every heading, on every phone */
+  {
+    const label = 'a mirror\'s letters come one at a time, a Learning card\'s title is a heading', T0 = Date.now(), errs = []; let n = 0;
+    const SEE = () => { window.__one = () => new Promise(done => { const o = { most: 0, set: [], home: 0, ms: -1 }, t0 = performance.now(); let was = 0;
+      const f = () => { const now = performance.now(), v = window.__iopetTrain.view(), fl = document.querySelectorAll('.trm-float').length; o.most = Math.max(o.most, fl); if (fl && !was) { o.set.push(Math.round(now - t0)); if (o.set.length === 1) o.home = document.querySelectorAll('.trm-zone .trm-pc').length; } was = fl;
+        if (document.querySelector('.trm-mfig.won')) { o.ms = Math.round(now - t0); o.word = v.img.t; o.seen = [...document.querySelectorAll('.trm-zone .trm-pc')].sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left).map(e => e.textContent).join(''); done(o); } else if (now - t0 > 15000) done(o); else requestAnimationFrame(f); }; requestAnimationFrame(f); }); };
+    await Promise.all([[320, 568, 'dark', ''], [412, 892, 'light', 'Reduce animations'], [360, 640, 'light', "the phone's reduced motion"]].map(async ([w, h, scheme, less]) => {
+      const still = less[0] === 't', ctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, colorScheme: scheme, reducedMotion: still ? 'reduce' : 'no-preference', serviceWorkers: 'block' }), page = await ctx.newPage(), no = m => { errs.push([w + ' px', scheme, less].filter(Boolean).join(', ') + ': ' + m); };
+      const open = async () => { await page.locator('.splash').waitFor({ state: 'detached', timeout: 9000 }); await page.waitForTimeout(300); };
+      try {
+        await page.goto(base + 'index.html'); await open(); await enter(page, 'x-nmms');
+        if (less && !still) { await page.evaluate(() => { const k = Object.keys(localStorage).find(k => { try { return JSON.parse(localStorage[k]).users; } catch (e) { return false; } }), o = JSON.parse(localStorage[k]); o.users.guest.settings.calm = true; localStorage[k] = JSON.stringify(o); }); await page.reload(); await open(); }
+        await page.evaluate(() => window.__iopetOpenTrain('mi')); await page.waitForTimeout(900); await page.evaluate(SEE);
+        const skip = () => page.locator('.trm-skip:visible').tap(), on = async () => { await page.waitForTimeout(700); await page.locator('.qr-go:visible').tap(); await page.waitForTimeout(900); };
+        // the word, the letters that fly, and those still in the image as the first one sets out
+        const look = async (what, go, fly, stay) => { const run = page.evaluate(() => window.__one()); await go(); const o = await run, gaps = o.set.slice(1).map((t, i) => t - o.set[i]); n++;
+          if (o.ms < 0 || o.seen !== o.word) no(what + ': the answer is not shown (' + o.seen + ')');
+          else if (o.most !== 1 || o.set.length !== fly || gaps.some(g => g < 1050 || g > 1900) || o.home !== stay) no(what + ': ' + fly + ' letters, one at a time, about 1.2 s apart, ' + stay + ' left in its place, but ' + JSON.stringify(o)); };
+        await skip(); await page.locator('.trm-mfig.won').waitFor({ timeout: 5000 }); await on();                          // the first level is one letter
+        await page.evaluate(() => { const v = window.__iopetTrain.view(), at = c => v.img.t.indexOf(c); v.tap(0); v.tap(1); v.tap(2); v.put(1, at('E')); v.put(0, at('N')); v.put(2, at('P')); }); await page.waitForTimeout(500);
+        await look('PEN, two letters changed about, Skip', skip, 2, 1);
+        await page.waitForTimeout(1200);
+        { await page.locator('.tr-replay').tap(); await page.waitForFunction(() => !document.querySelector('.trm-mfig.won') || document.querySelector('.tr-xin'), null, { timeout: 5000 }); await page.waitForFunction(() => !document.querySelector('.trm-mfig.won'), null, { timeout: 5000 }); await look('PEN, the replay', async () => {}, 3, 0); await page.waitForTimeout(900); }
+        await on(); await page.locator('.trm-skip:visible').tap(); await page.locator('.qr-go:visible').waitFor({ timeout: 9000 }); await on();   // a level of whole words
+        await look('GHOST, Skip', skip, 5, 0);
+        // the Learning card
+        await page.reload(); await open(); await page.evaluate(() => { const b = document.querySelector('[data-act=tab][data-to=topics],[data-act=tab][data-tab=topics],.nav [data-to=topics]'); if (b) b.click(); }); await page.waitForTimeout(700);
+        const t = await page.evaluate(async () => { const b = document.createElement('button'); b.setAttribute('data-act', 'learn'); b.setAttribute('data-ch', 'cl'); document.querySelector('#screens').firstChild.appendChild(b); b.click(); await new Promise(r => setTimeout(r, 900));
+          const e = document.querySelector('.qz.ln .ln-t'), r = document.createRange(); if (!e) return null; r.selectNodeContents(e); return { px: +(parseFloat(getComputedStyle(e).fontSize) * (+getComputedStyle(e).zoom || 1)).toFixed(1), wide: r.getBoundingClientRect().width <= innerWidth - 40 }; });
+        n++; if (!t || t.px !== 20 || !t.wide) no('a Learning card\'s title is 20 px and inside the page, but ' + JSON.stringify(t));
+      } catch (e) { no(String(e.message).split('\n')[0]); }
+      await ctx.close();
+    }));
+    if (errs.length) bad(label + ' — ' + errs.slice(0, 12).join('; ')); else ok(label + ': ' + n + ' looks, with motion, with Reduce animations, with the phone\'s reduced motion (' + Math.round((Date.now() - T0) / 1000) + ' s)');
+  }
   /* 3.326.0 (the owner, 31 Dec 2026: "the quality of both must be exactly as perfect as the original photo's, whatever happens") THE PHOTO AS SHARP AS IT WAS, on a phone of three points to the pixel. A photo as a phone's camera leaves it
      is chosen as the cover, and the app closed at once; then as the DP. What is kept is the photo's own file, without where it was taken, and a cut of exactly this phone's points that holds the photo's fine detail; what is seen on the
      screen is that cut, point by point, and it is made once only. The backup's small picture stays under its limit and knows of no cover; taken away while the cut is still made, neither comes back */
