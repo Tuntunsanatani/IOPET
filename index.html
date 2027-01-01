@@ -1077,7 +1077,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .pf-face.dpv{position:absolute;--dv:var(--dp)}.pf-face.dpv .prof-avatar{font-size:var(--fs-end)}   /* 3.304.1 .dpv in it: the general rule below had taken it over, and the letter was small and at the top */
 .dpv{position:relative;display:block;overflow:hidden;background:var(--surface-3)}.dpv,.pf-dp,.pe-pic,.pf-shape i:after,.de-gr{-webkit-clip-path:var(--hex);clip-path:var(--hex)}.pf-face,.pe-pic .dpv{-webkit-clip-path:none;clip-path:none}.dpv>svg{position:absolute;top:0;left:0;width:100%;height:100%}.dpv .dp-t{overflow:visible;-webkit-transform-origin:0 0;transform-origin:0 0;pointer-events:none}.dpv .dp-t text{text-anchor:middle;stroke-linejoin:round;text-rendering:geometricPrecision}
 .dpv .prof-avatar{width:100%;height:100%;line-height:var(--dv);font-size:calc(var(--dv) * .36);-webkit-user-drag:none}.dpv .prof-avatar.named:not(.prof-photo){line-height:calc(var(--dv) * .8)}
-.pf-lay{position:absolute;top:0;right:40px;left:40px;overflow:hidden;background:var(--bg);pointer-events:none}.pf-lay .pf-in{position:absolute;top:0;right:-40px;left:-40px}.pf-sum,.pf-cov{position:absolute;top:0;right:0;bottom:0;left:0}.pf-sum{isolation:isolate}.pf-sum .pf-in{mix-blend-mode:plus-lighter}.pf-cov .pf-in{background:var(--bg)}
+.pf-lay{position:absolute;top:0;right:40px;left:40px;overflow:hidden;background:var(--bg);pointer-events:none}.pf-lay .pf-in{position:absolute;top:0;right:-40px;left:-40px}
 .pf-fs,.pf-fl{position:absolute;top:0;right:0;bottom:0;left:0;display:block}.pf-fs{will-change:transform}.pf-lay,.pf-fl{opacity:0;will-change:opacity}.pf.ls .z{opacity:.0015 !important}.scr-out .pf .z,.mk-un .pf .z,.mk-pg .pf .z{opacity:0 !important}
 .pf-shut{position:absolute;top:calc(var(--dh) / -2 - 4px);right:0;bottom:0;left:0;width:100%;display:none;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.pf.open .pf-shut{display:block}
 .pf .icon-btn.prof-gear,.pf-me{position:absolute;top:0;right:0;background:var(--surface)}
@@ -6466,7 +6466,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.329.0',
+  VERSION: '3.330.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -14469,10 +14469,10 @@ SCREENS.profile = function () {
    cover part of the way, a second tap all of it; the thumb pulls it as far as it likes, and it comes to rest open or shut. A tap on the
    sheet, a pull up or the phone's Back shuts it. Where it rests is kept with the page, so coming back from Edit profile finds it so. */
 /* 3.326.0 (the owner, 31 Dec 2026: "this going up and down must be smoother") NOTHING IS DRAWN WHILE THE SHEET MOVES. The blur was made anew in every picture the phone
-   showed, from five large layers, and pictures were missed. Now it lies ready: the rows and the picture blurred by 3, 6 and 12 px (PF_LV), drawn once while the page rests,
+   showed, from five large layers, and pictures were missed. Now it lies ready: the rows and the picture blurred by 2.5, 6 and 12 px (PF_LV), drawn once while the page rests,
    and two neighbours of these mixed look like the blur between them. What moves is a place and an opacity only; after a tap, or let go, the phone's own compositor
    plays the whole way by itself, so nothing the app does meanwhile can hold it up. The way is as it was: the same springs, the same blur at the same place */
-var PF = null, PF_BLUR = 12, PF_LV = [3, 6, 12], PF_FOG = [0, 0.45, 0.832, 1.302], PF_ADD = !!(window.CSS && CSS.supports && CSS.supports('mix-blend-mode', 'plus-lighter'));
+var PF = null, PF_BLUR = 12, PF_LV = [2.5, 6, 12];
 AFTER.profile = function (sc) {
   var pg = sc.querySelector('.pf'), pic, veil, add, oth, pap, inn, fs, face, gear, me, bk, topb, y = 0, u = 0, g = 0, vy = 0, gt = 0, gr = 0, H = 0, cv = 0, half = 1, full = 1, min = 0,
     d = null, due = false, mv = null, pre = null, ent = top(), self, parts = [], marks = [], lay = [], layT = 0;
@@ -14491,31 +14491,31 @@ AFTER.profile = function (sc) {
     min = dpx(H - cv - pap.offsetHeight); if (min > -8) min = 0;       // (a few px of nothing are not a scroll)
     if (was !== [H, cv, min].join()) { pre = null; wipe(); }
   }
-  /* THE BLUR, READY DRAWN. F: the rows, blurred more toward their foot (a tap): a sharp one and three blurred by PF_FOG of the whole, each with its share at every height, added up;
+  /* THE BLUR, READY DRAWN. F: the rows, blurred more toward their foot (a tap): each thing on the sheet has one blur of its own, by how low it stands (grow());
      E: the rows, all of them alike (the thumb); D: the picture in its hexagon. Each hides what is under it. One that is not wanted now (.z) is there all the same while the page lies still
      (.ls), at an opacity nobody sees: so the phone keeps it drawn; one that is hidden for a few seconds it forgets, and it would have to be drawn in the tap */
   ['F', 'D', 'E'].forEach(function (k) {
     PF_LV.forEach(function (b, i) { var e = document.createElement('div'); e.className = k === 'D' ? 'pf-fl' : 'pf-lay'; e.setAttribute('aria-hidden', 'true'); lay.push({ k: k, i: i, b: b, e: e, on: false }); });
   });
   [0, 6, 1, 7, 2, 8].forEach(function (i) { pap.insertBefore(lay[i].e, q('.pf-dp')); }); [3, 4, 5].forEach(function (i) { fs.appendChild(lay[i].e); });
-  function share(k) {                                              // the part of F's step k at each height, in %; where they cannot be added up, each covers the ones before it
-    var P = [0, 18, 20, 22, 25, 40, 42, 44, 46, 48, 75, 100];
-    return 'linear-gradient(' + P.map(function (v) {
-      var a = [1, cl(v / 25, 0, 1), cl((v - 18) / 30, 0, 1), cl((v - 40) / 35, 0, 1), 0], n = a[k], i;
-      if (PF_ADD) for (i = k + 1; i < 4; i++) n *= 1 - a[i];
-      return 'rgba(0,0,0,' + n.toFixed(4) + ') ' + v + '%';
-    }).join() + ')';
+  /* 3.330.0 (the owner, 1 Jan 2027, on a screenshot: "this blur is not right") a clean blur. Until then a sharp picture of the rows lay under the blurred ones, so the letters
+     stood in a haze of themselves, and the picture was far more blurred than the name beside it. Now nothing sharp lies under a blurred letter */
+  function grow(n, b) {
+    var T = inn.getBoundingClientRect(), A = [], B = [];
+    function of(r) { [].forEach.call(r.children, function (e) { if (/\bprof-header\b/.test(e.className)) [].push.apply(r === inn ? A : B, e.children); else (r === inn ? A : B).push(e); }); }
+    of(inn); of(n);
+    A.forEach(function (e, i) { var r = e.getBoundingClientRect(), t = (r.top + r.height / 2 - T.top) / zK / Math.max(1, H - cv); B[i].style.webkitFilter = B[i].style.filter = 'blur(' + (b * cl(0.06 + 1.1 * t, 0.25, 1)).toFixed(2) + 'px)'; });
   }
   function fill(kind) {                                            // the next one that is not there yet
-    var i, l, b;
-    function put(box, n, s, m) {
+    var i, l;
+    function put(box, n, s) {
       n = box.appendChild(n.cloneNode(true)); if (s) n.style.webkitFilter = n.style.filter = 'blur(' + (s * l.b).toFixed(2) + 'px)';
-      if (m) n.style.webkitMaskImage = n.style.maskImage = m;
       [].forEach.call(n.querySelectorAll('button'), function (x) { x.tabIndex = -1; x.removeAttribute('data-act'); x.removeAttribute('data-to'); });
       [].forEach.call(n.querySelectorAll('[id]'), function (x) {   // the name's own shade and line (dpMake): no id stands twice, or a picture may take the colours of another
         var a = x.id, w = a + l.k + l.i;
         x.id = w; [['fill', 'url(#', ')'], ['href', '#', '']].forEach(function (p) { [].forEach.call(n.querySelectorAll('[' + p[0] + '="' + p[1] + a + p[2] + '"]'), function (e) { e.setAttribute(p[0], p[1] + w + p[2]); }); });
       });
+      return n;
     }
     for (i = 0; i < lay.length && (lay[i].on || (kind && kind.indexOf(lay[i].k) < 0)); i++) { /* it is there */ }
     if (i === lay.length) return false;
@@ -14523,7 +14523,7 @@ AFTER.profile = function (sc) {
     if (l.k === 'D') { put(l.e, face, 1); return true; }
     l.e.style.height = (H - cv) + 'px';
     if (l.k === 'E') { put(l.e, inn, 1); return true; }
-    b = l.e.appendChild(document.createElement('div')); b.className = PF_ADD ? 'pf-sum' : 'pf-cov'; PF_FOG.forEach(function (s, k) { put(b, inn, s, share(k)); });
+    grow(put(l.e, inn, 0), l.b);
     return true;
   }
   function all(kind) { while (fill(kind)) { /* the next */ } }
@@ -14535,7 +14535,7 @@ AFTER.profile = function (sc) {
   /* what is seen where the sheet is at y: p how far it is to the whole cover, h how far to a tap's place, bl how much the rows blur, b the picture */
   function look(y, u, g) {
     var p = cl(y / full, 0, 1), h = cl(y / half, 0, 1), bl = PF_BLUR * g * (0.25 + 0.75 * h), mid = -(H - cl(cv + y, 0, H)) / 2 * (1 - p);
-    return { y: y, u: u, h: h, p: p, bl: bl, b: bl * (1 + u) / 2, mid: y === 0 || y === half ? dpx(mid) : mid };
+    return { y: y, u: u, h: h, p: p, bl: bl, b: bl * (2.5 + 9.5 * u) / 12, mid: y === 0 || y === half ? dpx(mid) : mid };
   }
   function part(l, b) { var a = l.i ? PF_LV[l.i - 1] : 0; return l.on ? cl((b * b - a * a) / (l.b * l.b - a * a), 0, 1) : 0; }   // (the squares of blurs add up)
   function ty(v) { return 'translate3d(0,' + v.toFixed(2) + 'px,0)'; }

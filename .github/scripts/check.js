@@ -685,6 +685,18 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
+    ,{ what: "the cover stays as sharp as the photo itself (row 65; measured in \"the photo as sharp as it was\")", since: '3.326.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["function coverPx() { var r = zR(elPhone); return [Math.round(photoPx(r.width)), Math.round(photoPx(r.height))]; }", "go(COVER, 'cover:' + COVER.id, p[0], p[1], function (im) { coverPut(COVER, im, null); });", "photoJpg(d, 1, function (b) {", "K.b = K.b || o.big || null;", "photoTrue(cov ? o.from : o.src, K, photoArea(o, W / H), W, H, function (d) {", "var CROP_PX = 2560;"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
+    ,{ what: "the DP stays as sharp as the photo itself (row 66; measured in \"the photo as sharp as it was\")", since: '3.326.0', status: 'FINAL, the owner, 31 Dec 2026',
+      test: () => { const e = [];
+        for (const line of ["function dpPx() { return Math.ceil(photoPx(180) - 0.01) + 1; }", "go(HD, HD.id, S, S, function (im) { hdShow(im, null); });", "photoJpg(d, 1, function (b) {", "K.b = K.b || o.big || null;", "photoTrue(cov ? o.from : o.src, K, photoArea(o, W / H), W, H, function (d) {", "var CROP_PX = 2560;"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        return e;
+      } }
     ,{ what: 'Training: a placed piece is dragged back out by touch as it is dragged in (row 28)', since: '3.228.0', status: 'FINAL, the owner, 13 Dec 2026',
       test: () => { const e = [];
         for (const line of ["area.style.touchAction = 'none';", "area.setPointerCapture(ev.pointerId)", "dragOut(Q.big, function (ev) {"])
@@ -921,12 +933,12 @@ const MARK_SEE = () => { window.__mkSee = async (at, was) => {
   an.forEach(a => { a.currentTime = 0; a.play(); }); const nav = one('#nav'), nc = getComputedStyle(nav), you = nav.querySelector('[data-tab=profile] .nav-lbl');
   return { first: first, bar: [nc.visibility, nc.opacity, getComputedStyle(you).fontWeight, nav.getAnimations({ subtree: true }).length].join(), T: T, moves: [...new Set(an.flatMap(a => a.effect.getKeyframes().flatMap(k => Object.keys(k))))].filter(k => !not.includes(k)).sort().join(), way: way }; }; };
 /* 3.326.0 (the owner, 31 Dec 2026: "this going up and down between the cover image and the DP must be smoother") THE SHEET'S WAY on the You tab.
-   PF_LOOK: how the sheet looks now. E, F, D: how much is seen of the blurred copies of its rows (all alike; more toward the foot) and of its picture, by their strength, 3, 6 and 12 px; ready: every copy is drawn, lies on
+   PF_LOOK: how the sheet looks now. E, F, D: how much is seen of the blurred copies of its rows (all alike; more toward the foot) and of its picture, by their strength, 2.5, 6 and 12 px; ready: every copy is drawn, lies on
    its rows and cannot be tapped, reached or read out; plain: the rows themselves, the picture, the sheet's shape and the sheet are never blurred or see-through.
    PF_WAY: a tap or a Back, measured without a clock: it sets out within the tap itself and builds nothing in it; only transform and opacity move; stopped at parts of its way, the sheet is seen where the app reckons it, goes one way
    only and never past its end; the blur is at its first quarter after 75 ms; t90: when 90 % of the way is done (§7: 350 ms for a tap, else 260); let go again, the app touches nothing on the way but the three small marks */
 const PF_LOOK = () => { const cs = e => getComputedStyle(e), all = q => [...document.querySelectorAll(q)], o = e => +(+cs(e).opacity).toFixed(2), px = e => Math.round(parseFloat((/blur\(([\d.]+)/.exec([...e.querySelectorAll('*')].map(x => x.style.filter).join()) || [0, 0])[1])), box = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width].map(Math.round).join(); };
-  const L = all('.pf-lay'), E = L.filter(e => !e.querySelector('.pf-sum, .pf-cov')), F = L.filter(e => !E.includes(e)), D = all('.pf-fl'), row = document.querySelector('.pf-in'), N = L.concat(D);
+  const L = all('.pf-lay'), E = L.filter(e => e.querySelector('.pf-in') && e.querySelector('.pf-in').style.filter), F = L.filter(e => !E.includes(e)), D = all('.pf-fl'), row = document.querySelector('.pf-in'), N = L.concat(D);
   return { E: E.map(o).join(), F: F.map(o).join(), D: D.map(o).join(), y: window.__iopetProf.pf().y, ready: N.length === 9 && E.length === 3 && N.every(e => e.childNodes.length && e.getAttribute('aria-hidden') === 'true' && !e.querySelector('[data-act], [data-to]') && [...e.querySelectorAll('button')].every(b => b.tabIndex === -1)) && L.every(e => cs(e).pointerEvents === 'none' && [...e.querySelectorAll('.pf-in')].every(i => box(i) === box(row))) && E.map(px).join() === '3,6,12' && D.map(px).join() === '3,6,12',
     plain: ['.pf-in', '.pf-face', '.pf-shape', '.pf-dp', '.pf-other', '.pf-paper'].every(q => { const c = cs(document.querySelector(q)); return !/blur/.test(c.filter) && c.opacity === '1'; }) }; };
 const PF_WAY = async how => { const q = s => document.querySelector(s), P = window.__iopetProf, pg = q('.pf'), oth = q('.pf-other'), seen = () => new DOMMatrix(getComputedStyle(oth).transform).m42, y0 = seen(), M = [], mo = new MutationObserver(r => M.push(...r)), marks = [q('.prof-gear'), q('.pf-me'), q('.pf-bk')], e = [];
@@ -1175,11 +1187,14 @@ const server = http.createServer((req, res) => {
         if (g.sent) no('the cover is in the profile that is backed up: it must stay on this phone', g);
         const cov = async () => { await page.mouse.click(60, 60); await page.waitForTimeout(1100); return at(); };
         let s = await cov(); if (!near(s.y, s.half) || s.u !== 0) no('a tap on the cover did not open it part of the way, blurred toward the foot', s);
-        // 3.326.0 (the owner, 31 Dec 2026: "smoother") the sheet's blur is never made on its way: it lies ready drawn (nine copies: the rows all alike, the rows more toward their foot, the picture; by 3, 6 and 12 px each), unseen while the
+        // 3.326.0 (the owner, 31 Dec 2026: "smoother") the sheet's blur is never made on its way: it lies ready drawn (nine copies: the rows all alike, the rows more toward their foot, the picture; by 2.5, 6 and 12 px each), unseen while the
         // sheet is shut. After a tap it is seen more toward the foot; what is under a copy never blurs. (3.313.0 had it so at rest only; under a finger and on its way it was made anew in every picture)
         const pf = () => page.evaluate(PF_LOOK), laid = async (w, E, F, D) => { const v = await pf(); if (v.E !== E || v.F !== F || v.D !== D || !v.plain) no('3.326.0 the blur ' + w + ' is not as it should be', v); };
         await page.waitForFunction(() => { const t = document.querySelector('.toast'); return !t || (!t.classList.contains('show') && (!t.firstChild || +getComputedStyle(t.firstChild).opacity < .01)); }, null, { timeout: 6000 });   // ("Cover saved." has gone)
-        await laid('after a tap', '0,0,0', '1,1,1', '1,1,0');
+        await laid('after a tap', '0,0,0', '1,1,1', '1,0,0');
+        // 3.330.0 (the owner, 1 Jan 2027: "this blur is not right", his pick of two) a clean blur: each thing has one blur of its own, more the lower it stands; nothing sharp lies under a blurred letter; the picture is blurred about as the name beside it
+        { const B = await page.evaluate(() => { const L = [...document.querySelectorAll('.pf-lay')].filter(e => e.querySelector('.pf-in') && !e.querySelector('.pf-in').style.filter), px = e => parseFloat((/blur\(([\d.]+)/.exec(e.style.filter) || [0, 0])[1]), l = L[2], solid = e => getComputedStyle(e).backgroundColor; return { one: L.every(e => e.querySelectorAll('.pf-in').length === 1), solid: l && solid(l) === solid(document.querySelector('.pf-shape')), px: l && [...l.querySelectorAll('.prof-header>*,.ach-strip,.menu-group')].map(px), dp: px(document.querySelector('.pf-fl>*')) }; });
+          if (!B.one || !B.solid || !(B.px.length > 2 && B.px.every((v, i) => v >= 2.9 && v <= 12 && (!i || v >= B.px[i - 1]))) || Math.abs(B.dp - B.px[0]) > 1) no('3.330.0 opened by a tap, the blur is not a clean one', B); }
         // ... how it looks: how much of each line's contrast is left, against the sheet shut: the foot's lines less than the top's
         const keen = () => page.evaluate(() => ['.pf-in .prof-name', '.pf-in .prof-edit', '.pf-in .ach-strip-t'].map(q => { const g = document.createRange(); g.selectNodeContents(document.querySelector(q)); const r = g.getBoundingClientRect(); return [r.left - 4, r.top - 4, r.width + 8, r.height + 8].map(Math.round); })).then(async R => { const u = (await page.screenshot()).toString('base64');
           return page.evaluate(async ([u, R]) => { const i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); return R.map(r => { const d = x.getImageData(r[0], r[1], r[2], r[3]).data; let a = 0, b = 0, n = d.length / 4; for (let k = 0; k < d.length; k += 4) { a += d[k]; b += d[k] * d[k]; } return Math.sqrt(Math.max(0, b / n - a * a / n / n)); }); }, [u, R]); });
@@ -1667,7 +1682,7 @@ const server = http.createServer((req, res) => {
       };
       // 0. 3.326.0 (the owner, 31 Dec 2026) the sheet's way: a tap, a second tap, the cover's Back (with motion reduced it is there at once); its blur was ready beforehand
       let sh; await laid();
-      for (const [how, w, look] of [['tap', 'half', '0,0,0|1,1,1|1,1,0'], ['tap', 'full', '1,1,1|0,0,0|1,1,1'], ['back', '', '0,0,0|0,0,0|0,0,0']]) { const v = await page.evaluate(PF_WAY, how), at = async () => page.evaluate(w => { const p = window.__iopetProf.pf(); return Math.abs(p.y - (w ? p[w] : 0)); }, w), at0 = await at(); await page.waitForTimeout(reduce ? 60 : 1000); sh = await sheet();
+      for (const [how, w, look] of [['tap', 'half', '0,0,0|1,1,1|1,0,0'], ['tap', 'full', '1,1,1|0,0,0|1,1,1'], ['back', '', '0,0,0|0,0,0|0,0,0']]) { const v = await page.evaluate(PF_WAY, how), at = async () => page.evaluate(w => { const p = window.__iopetProf.pf(); return Math.abs(p.y - (w ? p[w] : 0)); }, w), at0 = await at(); await page.waitForTimeout(reduce ? 60 : 1000); sh = await sheet();
         if (reduce ? !v.none || at0 > .5 : v.none || v.bad || v.t90 > (w === 'half' ? 380 : 290)) throw new Error("the sheet's way (" + how + ', ' + (w || 'shut') + '): ' + JSON.stringify([v, at0])); if (await at() > .5 || !sh.plain || [sh.E, sh.F, sh.D].join('|') !== look) throw new Error("the sheet's way (" + how + ', ' + (w || 'shut') + ') does not end as it should: ' + JSON.stringify(sh)); }
       await hexagon('.prof-gear', 'settings', false); await page.mouse.click(60, 60); await page.waitForTimeout(1200); await hexagon('.pf-me', 'profile-edit', true);
       await one(() => document.querySelector('.prof-edit').click()); if (await one(() => document.querySelectorAll('.mk-pg, .mk-bk').length)) throw new Error('the text link Edit profile must open its page by the fade'); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(700); await page.goBack(); await page.waitForTimeout(900);
