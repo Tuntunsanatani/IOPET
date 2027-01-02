@@ -6470,7 +6470,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.336.0',
+  VERSION: '3.338.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -7795,7 +7795,7 @@ function playKey() {
   s = actx.createBufferSource(); g = actx.createGain(); keyLast = i; keyAt = at; keyOut = g;
   s.buffer = KEYS[i]; s.connect(g); g.connect(actx.destination); s.start(at);
 }
-/* A SOUND OUT OF SHORT WAVES (3.336.0), for Continue and for a right answer. Each line: start, rise (ms), Hz, fall (ms), how strong, phase. Each wave is made of its own last
+/* A SOUND OUT OF SHORT WAVES (3.338.0), for Continue and for a right answer. Each line: start, rise (ms), Hz, fall (ms), how strong, phase. Each wave is made of its own last
    two samples, without a sine for each, so that a cheap phone draws it at once; once into memory, then straight to the phone: the limiter cuts so short a sound */
 function waveSnd(W, ms, loud) {
   var r = actx.sampleRate, n = Math.round(r * ms / 1000), snd = actx.createBuffer(1, n, r), d = snd.getChannelData(0), i, j, k, w, turn, fall, a, b, c, v, end;
@@ -7810,7 +7810,7 @@ function waveSnd(W, ms, loud) {
   return snd;
 }
 /* 3.331.0 (the owner, 2 Jan 2027, on a recording of a Continue he finds clear and clean: "exactly this sound, nothing extra"; a longer one with a metal note under it was "cheap"),
-   3.336.0 (the owner, the same day, on a recording of it once more: "copy exactly this sound, exactly, and a little louder") THE SOUND OF CONTINUE: the recording's whole tick, its
+   3.338.0 (the owner, the same day, on a recording of it once more: "copy exactly this sound, exactly, and a little louder") THE SOUND OF CONTINUE: the recording's whole tick, its
    two faint, higher touches, its 2 kHz knock and the quiet rest that dies away under it. Measured from the four recordings the owner sent and drawn here anew (not a recording
    itself): 99.9 % the same wave, as near to each of them as they are to each other. Nothing added, nothing left out. What else sounds steps back to .7 under it for 8 ms, so that
    the two together stay within full scale */
@@ -7829,7 +7829,7 @@ var GO_MS = 50, GO_LOUD = 1.6, GO_SND = null, GO_WAVES = [
   [36.086, 0.05, 1991.7, 1.776, 0.00115, -2.78], [38.785, 0.05, 366, 8.955, 0.0003, 2.342], [40.083, 0.05, 250, 21.837, 0.00075, -2.835], [44.084, 0.05, 2279.7, 1.672, 0.00175, -0.27], [44.328, 0.05, 250, 2.142, 0.0014, 0.428], [44.716, 0.05, 1752.7, 0.602, 0.00145, 2.203]
 ];
 function goLoad() { if (actx && !GO_SND) GO_SND = waveSnd(GO_WAVES, GO_MS, GO_LOUD); }
-/* 3.336.0 (the owner, 2 Jan 2027, on a recording of a right answer: "copy exactly this sound, nothing extra, 100 %; only a little louder, to suit our sounds") THE SOUND OF A RIGHT
+/* 3.338.0 (the owner, 2 Jan 2027, on a recording of a right answer: "copy exactly this sound, nothing extra, 100 %; only a little louder, to suit our sounds") THE SOUND OF A RIGHT
    ANSWER: a soft knock, then four pairs of notes that rise (D#3 F4, A#3 C5, D#4 G4, A#4 D5), one about every 90 ms, each with its tiny tick (the short waves over 1.2 kHz).
    Measured from the recording and drawn here anew (not the recording itself): 99.5 % the same wave. Its loudness is the owner's pick, B of three: 3.2 times the recording's */
 var OK_MS = 600, OK_LOUD = 3.2, OK_SND = null, OK_WAVES = [
@@ -7971,7 +7971,7 @@ function sfx(kind) {
     if (kind === 'key') padAwake(true);   // 3.277.0 the keys' sound kept awake while the keypad is in sight
     if (actx.state === 'suspended' && actx.resume) { p = actx.resume(); if (p && p.then) p.then(null, function () {}); }   // 3.276.0 (the owner: a key's sound late or missing) woken and played in the same tap, not only woken
     if (kind === 'bad' && SND.bad) playSnd(SND.bad);                                                    // 3.43.0 a soft low thud
-    else if (kind === 'ok') playOk();              // 3.336.0 a right answer: a knock and four pairs of notes that rise, as in the owner's recording
+    else if (kind === 'ok') playOk();              // 3.338.0 a right answer: a knock and four pairs of notes that rise, as in the owner's recording
     else if (kind === 'tick') {                    // 3.264.2 (the owner, 15 Dec 2026) the XP rolling up: a thin, dry click, as a big volume knob turned (made here)
       tone(3200, 0, 0.012, 0.03, 'square', 0.001); tone(1600, 0, 0.018, 0.04, 'triangle', 0.001);
     }
