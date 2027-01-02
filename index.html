@@ -143,7 +143,7 @@
   --pur-bg:var(--primary-soft);--pur-line:var(--line-2);
   --nav:#141414;--nav-0:rgba(20,20,20,0);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#303030;--pn:#141414;--bar-track:#494949;--pn-line:var(--edge);--pn-shade:none;--pn-en:#6C6C6C;
   --pn-on:#241D12;--pn-on-line:#4A3A1F;   /* a chapter on the go or passed: a faint warmth of the flame on its panel */
-  --tap-line:var(--primary);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--cv-gl:rgba(40,40,40,.68);--cv-gl-on:rgba(54,54,54,.76);   /* a touch on a chapter: the course colour (green is for "right") */
+  --tap-line:var(--primary);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--cv-gl:rgba(40,40,40,.68);--cv-gl-on:rgba(54,54,54,.76);--ms-gl:rgba(255,255,255,.16);   /* a touch on a chapter: the course colour (green is for "right") */
   --modal:var(--surface);--scrim:rgba(0,0,0,.66);--toast:#323232;--shadow:rgba(0,0,0,.5);
   --photo-veil:rgba(0,0,0,.45);--shade-near:rgba(0,0,0,.3);--shade-far:rgba(0,0,0,.5);   /* 3.302.0 on a photo, alike in both themes: the veil outside the cover's band, the sheet's shadow */
   --glow-a:rgba(255,159,10,.20);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.12);   /* only the celebration glows (--glow-a) */
@@ -222,7 +222,7 @@
   --green:var(--good-ink);--red:var(--wrong-ink);--blue:#1F58CC;--orange:var(--primary-ink);
   --ok-line:#B4E6D3;--bad-line:#F5C2BD;--warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);--info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);--pur-line:var(--line-2);
   --nav:#FFFFFF;--nav-0:rgba(255,255,255,0);--lock:#141414;--lock-hi:#FF8D23;--navsel:#E3E3E3;--pn:var(--surface);--bar-track:var(--fill-2);--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;--pn-en:#B1B1B1;--pn-on-line:#F5D3A3;
-  --tap-line:var(--primary);--glass:rgba(255,255,255,.5);--glass-hi:rgba(255,255,255,.95);--glass-edge:rgba(255,255,255,.6);--glass-sh:rgba(163,82,0,.14);--cv-gl:rgba(255,255,255,.52);--cv-gl-on:rgba(255,255,255,.76);--scrim:rgba(20,20,20,.40);--toast:#141414;--shadow:rgba(20,20,20,.14);
+  --tap-line:var(--primary);--glass:rgba(255,255,255,.5);--glass-hi:rgba(255,255,255,.95);--glass-edge:rgba(255,255,255,.6);--glass-sh:rgba(163,82,0,.14);--cv-gl:rgba(255,255,255,.52);--cv-gl-on:rgba(255,255,255,.76);--ms-gl:rgba(20,20,20,.08);--scrim:rgba(20,20,20,.40);--toast:#141414;--shadow:rgba(20,20,20,.14);
   --glow-a:rgba(255,159,10,.14);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.10);
   --bar:#FFFFFF;
   --ic-p:#FFFFFF;--ic-ps:#CFCFCF;--ic-pes:#8E8E8E;--ic-pef:#E4E4E4;--ic-pedge:#B5B5B5;   /* 3.29.0 neutral: the light look has no warm grey */
@@ -1346,6 +1346,8 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .toast.at-top{bottom:auto;top:56px;top:calc(56px + env(safe-area-inset-top))}   /* 3.12.0 in a quiz the bottom is the result panel: messages come under the header */
 .toast>span{display:inline-block;max-width:86%;opacity:0;transition:opacity var(--t-fade) var(--ease-std);background:var(--bg);color:var(--ink);border-radius:var(--r-pill);padding:8px 16px;font-size:var(--fs-sm);font-weight:600;line-height:1.4;letter-spacing:var(--ls-sm)}
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.toast>span{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}}   /* 3.321.0 (the owner, 30 Dec 2026) a message is the cover's glass, exactly as Back, Edit profile and Settings there (row 48): no line, no shadow, small and short. The fade is the glass's own: a parent that fades takes the blur away */
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.toast.clear>span{background:var(--ms-gl);-webkit-backdrop-filter:blur(10px) saturate(180%);backdrop-filter:blur(10px) saturate(180%)}}   /* 3.332.0 (the owner, 2 Jan 2027, on two pictures: "as clear as that, and the blur as much") on a plain page no photo shows through the glass: there it is clearer and lighter. Over a picture (TOAST_PIC, a picture scrolled under it) and over a sheet it stays the cover's, or its words could not be read */
+.toast.at-head{bottom:auto;top:40px;top:calc(40px + env(safe-area-inset-top))}   /* 3.332.0 (the owner) on a page with a heading a message stands in the free room under it, never on a row */
 .toast .li{margin:-2px 8px 0 -4px;color:var(--toast-star)}   /* 3.10.0 "Achievement unlocked": its star is gold (the toast is dark in both looks) */
 
 /* ── "PLEASE WAIT" (sign in, create account, delete account …) ── */
@@ -6466,7 +6468,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.331.0',
+  VERSION: '3.332.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -9266,12 +9268,14 @@ function formNote(msg) {
   toast(msg);
 }
 /* 3.21.0 where the bottom of a page is its buttons (a quiz, every sign-in page), a message comes at the top: it never lies over a button */
-var TOAST_TOP = { practice: 1, login: 1, signup: 1, forgot: 1, verify: 1, sent: 1, welcome: 1 };
+var TOAST_TOP = { practice: 1, login: 1, signup: 1, forgot: 1, verify: 1, sent: 1, welcome: 1 },
+  TOAST_HEAD = { 'profile-edit': 1, account: 1, goals: 1, achievements: 1, notifications: 1, settings: 1, help: 1, papers: 1, pack: 1, redeem: 1, admin: 1 }, TOAST_PIC = { home: 1, topics: 1, chapter: 1, 'photo-crop': 1, 'dp-edit': 1 };
 function toast(msg, ico) {                                         // ico: a line icon (li()) before the words, or nothing
   function put() {
     if (!elToast.firstChild) { elToast.innerHTML = '<span></span>'; void elToast.offsetWidth; }   // (stands there unseen first, so the first message fades in too)
     elToast.firstChild.innerHTML = (ico || '') + esc(msg);
-    elToast.classList.toggle('at-top', !!(stack.length && TOAST_TOP[top().s]));
+    var s = stack.length ? top().s : '', y;
+    elToast.classList.toggle('at-top', !!TOAST_TOP[s]); elToast.classList.toggle('at-head', !!TOAST_HEAD[s]); elToast.classList.toggle('clear', !(TOAST_PIC[s] || s === 'profile' && PF && PF.at().y > 1 || s === 'profile-edit' && (y = curScroll()) > 8 && y < 150 || elModal.classList.contains('open')));
   }
   if (elToast.classList.contains('show') && elToast.firstChild && elToast.textContent !== msg) over(elToast.firstChild, put); else put();   // 3.320.0 another message while one is shown: the old one goes out over it (its words and its width changed in one picture)
   elToast.classList.add('show');
