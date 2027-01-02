@@ -7754,7 +7754,7 @@ function outBus(made) {
   if (!BUS) {
     lim = actx.createDynamicsCompressor();
     lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.06;
-    out = actx.createGain(); lim.connect(out); out.connect(actx.destination);   // (3.331.0 out: 1, and .7 for the moment Continue is heard over another sound, playGo)
+    out = actx.createGain(); lim.connect(out); out.connect(actx.destination);   // (3.331.0 out: 1, and .85 for the moment Continue is heard over another sound, playGo)
     up = actx.createGain(); up.gain.value = 12.6; up.connect(lim);
     BUS = { lim: lim, up: up, out: out };
   }
@@ -7791,29 +7791,28 @@ function playKey() {
   s = actx.createBufferSource(); g = actx.createGain(); keyLast = i; keyAt = at; keyOut = g;
   s.buffer = KEYS[i]; s.connect(g); g.connect(actx.destination); s.start(at);
 }
-/* 3.331.0 (the owner, 2 Jan 2027, on a recording of a Continue he finds clear and clean: "this for every button that is as Continue, with a smooth metal finish;
-   not thin, no ringing, bold, a little loud, no vibration") THE SOUND OF CONTINUE: a soft tick in the recording's place (1.9 kHz, 3 ms) on the short note of a thick piece
-   of metal (620 Hz and the 2.76 and 5.4 times of a metal bar) over its own two octaves below, a little bass (the owner, the same day).
-   Each part falls within 16 ms, so nothing rings or booms; over in 70 ms. Made here, no one's recording;
-   it is drawn once into memory and played straight to the phone, as a key: the limiter cut so short a sound to a sixth. What else sounds steps back to .7 under it
-   for 50 ms, so that the two together never go over full scale. Each line: Hz, how strong, its fall and its rise in s */
-var GO_TOP = 0.282, GO_MS = 90, GO_PARTS = [[155, 0.34, 0.016, 0.0025], [310, 0.52, 0.015, 0.0016], [620, 0.62, 0.014, 0.0009], [1709, 0.42, 0.011, 0.0005], [3350, 0.042, 0.003, 0.0003], [1900, 1.5, 0.0011, 0.00035]], GO_SND = null;
+/* 3.331.0 (the owner, 2 Jan 2027, on a recording of a Continue he finds clear and clean: "exactly this sound, with a little bass, and nothing extra"; a longer one with a metal note
+   under it was "cheap") THE SOUND OF CONTINUE: the recording's tick, drawn here anew (not the recording itself): a 2.13 kHz wave that is gone in 2 ms, with the two faint, higher
+   touches before it; and under it one soft wave of 280 Hz, 9 ms long, GO_BASS strong. As loud as the recording; no note, no tail. Drawn once into memory and played straight to
+   the phone, as a key: the limiter cuts so short a sound. What else sounds steps back to .85 under it for 12 ms, so that the two together never go over full scale */
+var GO_MS = 12, GO_BASS = 0.07, GO_SND = null;
+function goWave(t) {                                                  // t: ms
+  var u = t - 0.36, x = 0;
+  if (u > 0) x = 0.57 * (1 - Math.exp(-u / 2.66)) / (1 + Math.exp((u - 1) / 0.255)) * Math.sin(2 * Math.PI * 2.13 * u + 1.33);
+  x += 0.062 * Math.exp(-Math.pow((t - 0.65) / 0.104, 2)) * Math.sin(2 * Math.PI * 3.52 * (t - 0.65) + 0.253);
+  x += 0.052 * Math.exp(-Math.pow((t - 0.22) / 0.073, 2)) * Math.sin(2 * Math.PI * 6.49 * (t - 0.22) + 2.75);
+  return t < 9 ? x + GO_BASS * Math.sin(2 * Math.PI * 0.28 * t) * Math.pow(Math.sin(Math.PI * t / 9), 2) : x;
+}
 function goLoad() {
-  var r, n, out, d, i, k, t, p, top = 0;
+  var r, d, i;
   if (!actx || GO_SND) return;
-  r = actx.sampleRate; n = Math.round(r * GO_MS / 1000); out = Math.round(r * 0.02); GO_SND = actx.createBuffer(1, n, r); d = GO_SND.getChannelData(0);
-  for (i = 0; i < n; i++) {
-    t = i / r; p = 0;
-    for (k = 0; k < GO_PARTS.length; k++) p += GO_PARTS[k][1] * Math.sin(2 * Math.PI * GO_PARTS[k][0] * t) * Math.exp(-t / GO_PARTS[k][2]) * (1 - Math.exp(-t / GO_PARTS[k][3]));
-    if (i >= n - out) p *= 0.5 + 0.5 * Math.cos(Math.PI * (i - n + out + 1) / out);
-    d[i] = p; top = Math.max(top, Math.abs(p));
-  }
-  for (i = 0; i < n; i++) d[i] *= GO_TOP / top;
+  r = actx.sampleRate; GO_SND = actx.createBuffer(1, Math.round(r * GO_MS / 1000), r); d = GO_SND.getChannelData(0);
+  for (i = 0; i < d.length; i++) d[i] = goWave(i / r * 1000);
 }
 function playGo() {
   var s, g, t = actx.currentTime;
   goLoad();
-  if (BUS) { g = BUS.out.gain; g.cancelScheduledValues(t); g.setValueAtTime(1, t); g.linearRampToValueAtTime(0.7, t + 0.001); g.setValueAtTime(0.7, t + 0.05); g.linearRampToValueAtTime(1, t + 0.11); }
+  if (BUS) { g = BUS.out.gain; g.cancelScheduledValues(t); g.setValueAtTime(1, t); g.linearRampToValueAtTime(0.85, t + 0.001); g.setValueAtTime(0.85, t + 0.012); g.linearRampToValueAtTime(1, t + 0.04); }
   s = actx.createBufferSource(); s.buffer = GO_SND; s.connect(actx.destination); s.start(t);
 }
 function tone(freq, start, dur, vol, type, att) {
