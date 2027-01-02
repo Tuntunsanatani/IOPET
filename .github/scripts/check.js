@@ -203,8 +203,8 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (!rule('.qz .opt-mk .li').includes('width:14px;height:14px;stroke-width:3.2')) e.push('.qz .opt-mk .li must stay 14 px, stroke 3.2');
         if (!rule('.qz .opt-btn.ok-in .opt-mk,.qz .opt-btn.ok-show .opt-mk,.qz .opt-btn.shake .opt-mk,.qz .opt-btn.fade .opt-mk').includes('animation:q-mk-invar(--t-fade)var(--ease-std)var(--q-mark)backwards')) e.push('the marks must come in by q-mk-in (--t-fade, --ease-std, after --q-mark)');
         if (!html.includes('.qz .opt-btn.ok-in .opt-mk path{stroke-dasharray:23;animation:q-tick var(--t-tick) linear calc(var(--q-mark) + var(--t-fade)) both}@keyframes q-tick{from{stroke-dashoffset:23}to{stroke-dashoffset:0}}')) e.push('the chosen right option\'s tick writes itself once its disc is in (3.260.0, the owner)');
-        if (/SND_DATA = \{ ok:/.test(html) || !html.includes("else if (kind === 'shown') {") || !html.includes("else if (kind === 'ok') playOk();") || !html.includes('OK_TOP = 0.36, OK_NOTES = [[0, 0.05, 174.6, 1, 261.6, 0.6], [0.085, 0.05, 220, 0.7, 523.3, 0.35], [0.17, 0.055, 349.2, 0.5, 440, 0.48], [0.255, 0.075, 523.3, 0.35, 659.3, 0.32]]') || !html.includes('  ok: 10,')) e.push('the right sound is four soft pairs of notes that rise (3.333.0, the owner), with one light touch, an answer shown by itself rings A; the old dham-dham stays gone (3.262.0, the owner)');
-        { const from = html.indexOf('var OK_MS = '), to = html.indexOf('function playOk()', from), r = 48000;   // 3.333.0 the sound itself, drawn by the app's own code and listened to
+        if (/SND_DATA = \{ ok:/.test(html) || !html.includes("else if (kind === 'shown') {") || !html.includes("else if (kind === 'ok') playOk();") || !html.includes('OK_TOP = 0.36, OK_NOTES = [[0, 0.05, 174.6, 1, 261.6, 0.6], [0.085, 0.05, 220, 0.7, 523.3, 0.35], [0.17, 0.055, 349.2, 0.5, 440, 0.48], [0.255, 0.075, 523.3, 0.35, 659.3, 0.32]]') || !html.includes('  ok: 10,')) e.push('the right sound is four soft pairs of notes that rise (3.334.0, the owner), with one light touch, an answer shown by itself rings A; the old dham-dham stays gone (3.262.0, the owner)');
+        { const from = html.indexOf('var OK_MS = '), to = html.indexOf('function playOk()', from), r = 48000;   // 3.334.0 the sound itself, drawn by the app's own code and listened to
           if (from < 0 || to < from) e.push('the sound of a right answer was not found');
           else { let d = []; const box = { Math, actx: { sampleRate: r, createBuffer: (c, n) => { d = new Float32Array(n); return { getChannelData: () => d }; } } };
             require('vm').runInNewContext(html.slice(from, to) + '\nokLoad();', box);
@@ -779,15 +779,15 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (/keyBurst|thock\(|hiss\(/.test(scripts.join('\n'))) e.push('the harsh key of 3.278.0 stays gone (keyBurst, thock, hiss)');
         return e;
       } }
-    ,{ what: 'the four icons of the bottom bar, the owner\'s own drawings: Home, Topics, Progress, You (row 64; as worked out in step 2e, their place and size measured in "every course alike")', since: '3.325.0, You cut below 3.329.0', status: 'FINAL, the owner, 31 Dec 2026; You cut below at the owner\'s request, 1 Jan 2027',
+    ,{ what: 'the four icons of the bottom bar, the owner\'s own drawings: Home, Topics, Progress, You (row 64; as worked out in step 2e, their place and size measured in "every course alike")', since: '3.325.0, You cut below 3.329.0, Brilliant\'s size 3.333.0', status: 'FINAL, the owner, 31 Dec 2026; You cut below at the owner\'s request, 1 Jan 2027; as large as Brilliant\'s at the owner\'s request, 2 Jan 2027',
       test: () => { const e = [], nav = (html.match(/<nav class="bottom-nav"[\s\S]*?<\/nav>/) || [''])[0];
         for (const [tab, svg] of [
-          ['home', '<svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M18 3.3008L32.5623 13.881L27 31H21V22H15V31H9L3.4377 13.881z"/></svg>'],
-          ['topics', '<svg viewBox="0 0 35 35" fill="currentColor" aria-hidden="true"><path class="li-q" d="M3 18.8756V10.7927L17.6865 2.3135L20.9697 8H12.8868L8 16.4641V27.5359z"/><path d="M10 31V17L14.0415 10H31V31z"/></svg>'],
-          ['progress', '<svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M4 31V15H11V31zM14 31V7H22V31zM25 31V15H32V31z"/></svg>'],
-          ['profile', '<svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M14 3H22L24 8L23 12L20 15H16L13 12L12 8zM16 31L5 20V19L9 14H12.1716L15.1716 17H20.8284L23.8284 14H27L31 19V20L20 31z"/></svg>']])
-          if ((nav.match(new RegExp('data-tab="' + tab + '">\\s*<span class="nav-ic">(<svg[\\s\\S]*?<\\/svg>)<\\/span>')) || [])[1] !== svg) e.push('the bar\'s ' + tab + ' is not the icon that was locked');
-        for (const line of ['.nav-item svg{position:relative;display:block;width:35px;height:35px}', '.nav-item .nav-hm{width:36px}', '.nav-item svg{width:30px;height:30px}.nav-item .nav-hm{width:32px}'])
+          ['home', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.097L23.8656 9.7178L19.3333 23.6667H14.3333V16.3333H9.6667V23.6667H4.6667L0.1344 9.7178z"/></svg>'],
+          ['topics', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="li-q" d="M0.3333 13.8517V7.3084L12.2224 0.4442L14.8527 5H8.3094L4.3333 11.8868V20.7799z"/><path d="M6 23.6667V12.3333L9.2717 6.6667H23V23.6667z"/></svg>'],
+          ['progress', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0.6667 23.6667V10.3333H6.3333V23.6667zM8.6667 23.6667V3.6667H15.3333V23.6667zM17.6667 23.6667V10.3333H23.3333V23.6667z"/></svg>'],
+          ['profile', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.7143 0.6667H15.2857L16.9286 4.7738L16.1071 8.2024L13.6429 10.6667H10.3571L7.8929 8.2024L7.0714 4.7738zM10.3571 23.6667L1.3333 14.6429V13.7738L4.6071 9.6667H7.0001L9.6668 12.3333H14.3332L16.9999 9.6667H19.3929L22.6667 13.7738V14.6429L13.6429 23.6667z"/></svg>']])
+          if ((nav.match(new RegExp('data-tab="' + tab + '">\\s*<span class="nav-ic"><i class="nv" aria-hidden="true"><i><b></b></i><i><b></b></i></i>(<svg[\\s\\S]*?<\\/svg>)<\\/span>')) || [])[1] !== svg) e.push('the bar\'s ' + tab + ' is not the icon that was locked');
+        for (const line of ['.nav-item svg{position:relative;display:block;width:24px;height:24px}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
@@ -811,17 +811,15 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (/gvps[^']*feMergeNode in="SourceGraphic"/.test(html) || /class="gv-r[^;]*filter="url\(#gvps\)"/.test(html)) e.push('one shadow under the whole figure, none on a part of its own (3.281.0, the owner)');
         return e;
       } }
-    ,{ what: 'the sound of Continue: the short, clean tick of the owner\'s recording with a little bass, nothing extra (row 67; touched and listened to in "Continue is heard")', since: '3.331.0', status: 'FINAL, the owner, 2 Jan 2027',
+    ,{ what: 'the sound of Continue: the short, clean tick of the owner\'s recording, smooth, without bass, nothing extra (row 67; touched and listened to in "Continue is heard")', since: '3.331.0, without bass, a little louder and smoother 3.334.0', status: 'FINAL, the owner, 2 Jan 2027; changed at the owner\'s request, 2 Jan 2027',
       test: () => { const e = [], a = html.indexOf('var GO_MS = '), z = html.indexOf('function playGo()', a), box = { Math };
-        for (const line of ['var GO_MS = 12, GO_BASS = 0.07, GO_SND = null;', 'for (i = 0; i < d.length; i++) d[i] = goWave(i / r * 1000);', 's = actx.createBufferSource(); s.buffer = GO_SND; s.connect(actx.destination); s.start(t);',
+        for (const line of ['var GO_MS = 12, GO_SND = null;', 'for (i = 0; i < d.length; i++) d[i] = goWave(i / r * 1000);', 's = actx.createBufferSource(); s.buffer = GO_SND; s.connect(actx.destination); s.start(t);',
                             "else if (kind === 'go') playGo();", "go:        { s: 'go' },", "if (b && on) { goHeard = true; sense('go'); }", 'function pressDown(ev) {\n  goDown(ev);'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         if (a < 0 || z < a) return e.concat('the sound of Continue was not found');
         try { require('vm').runInNewContext(html.slice(a, z) + '\nthis.wave = goWave;', box); } catch (x) { return e.concat('the sound of Continue cannot be made: ' + x.message); }
-        // the locked wave, written out here on its own: the tick, the two faint touches before it, the one soft wave of bass
-        const bump = (t, at, w) => Math.exp(-(((t - at) / w) ** 2)), turn = x => Math.sin(2 * Math.PI * x), lock = t => { const u = t - .36;
-          return (u > 0 ? .57 * (1 - Math.exp(-u / 2.66)) / (1 + Math.exp((u - 1) / .255)) * Math.sin(2 * Math.PI * 2.13 * u + 1.33) : 0) + .062 * bump(t, .65, .104) * Math.sin(2 * Math.PI * 3.52 * (t - .65) + .253)
-            + .052 * bump(t, .22, .073) * Math.sin(2 * Math.PI * 6.49 * (t - .22) + 2.75) + (t < 9 ? .07 * turn(.28 * t) * Math.sin(Math.PI * t / 9) ** 2 : 0); };
+        // the locked wave, written out here on its own: one tick, and nothing before, under or after it
+        const lock = t => 1.25 * (1 - Math.exp(-t / 2.66)) / (1 + Math.exp((t - 1) / .32)) * Math.sin(2 * Math.PI * 2.13 * t + 1.33);
         let off = 0; for (let i = 0; i < 576; i++) off = Math.max(off, Math.abs(box.wave(i / 48) - lock(i / 48)));
         if (!(off < .0005)) e.push('the sound of Continue is not the one that was locked: up to ' + off.toFixed(4) + ' of full scale away from it');
         return e;
@@ -835,7 +833,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
 
 // 2e. THE MARKS OF STRAIGHT EDGES (3.311.0, the owner's own drawings, DESIGN.md §12.13 "Sharp edges"): the Course, which is also Topics, and the pencil; the flag, and the replay's arrow (round, as it rolls), since 3.314.0; Home, since 3.316.0
 { const M = require(path.join(ROOT, 'tools', 'icon-kit', 'settings', 'marks.js')), e = [], one = (n, d) => { if (html.split(d).length !== 2) e.push(n + ': not in index.html exactly once as in marks.js'); if (/[^MLHVz\d. ]/.test(d)) e.push(n + ': not straight edges only'); };
-  one("a row's back card", M.row[0]); one("a row's front card", M.row[1]); one("the bar's back card", M.bar[0]); one("the bar's front card", M.bar[1]); one('the pencil', M.pen); one('the flag', M.flag); one('Home', M.home); one('You', M.you); if (html.split(M.bars).length !== 3) e.push('Progress: not in the bar and on its empty page as in marks.js');
+  one("a row's back card", M.row[0]); one("a row's front card", M.row[1]); one("the bar's back card", M.bar[0]); one("the bar's front card", M.bar[1]); one('the pencil', M.pen); one('the flag', M.flag); one('Home', M.home); one('You', M.you); one('Progress', M.barsNav); one('Progress on its empty page', M.bars);
   if (!html.includes('<path d="' + M.replay.arc + '" fill="none" stroke="currentColor" stroke-width="' + M.replay.line + '" stroke-linecap="butt"/><path d="' + M.replay.head + '" fill="currentColor"/>')) e.push("the replay's arrow is not as in marks.js");
   for (const line of ["cards: { q: SHARP.cards[0], n: SHARP.cards[1], t: SHARP_T }", "pencil: { n: SHARP.pen, t: SHARP_T }", "flag: { n: SHARP.flag, t: SHARP_T }", "fill-rule=\"evenodd\" stroke=\"none\" d=\"' + SHARP.flag + '\"/>'", 'justify-content:center;color:var(--flag)}', "'cards', 'Course',", ": 'cards', 22)", '.co-ico .li{color:var(--ink)}', '.li-q{fill-opacity:.4}']) if (!html.includes(line)) e.push('the app must keep: ' + line);
   if ((html.match(/li\('book'/g) || []).length !== 1 || (html.match(/M5 18\.5V6a2\.5/g) || []).length !== 1) e.push("the book is Learning's only; the Course and the Topics tab are the two cards");
@@ -1623,11 +1621,14 @@ const server = http.createServer((req, res) => {
         // 3.316.0 (the owner's drawing) Home in the bar: one solid pentagon with its door cut out, in the tab's own colour, in the middle of its pill, on the line Topics' cards stand on
         const hm = document.querySelectorAll('.nav-item[data-tab=home] svg path'), tp = document.querySelector('.nav-item[data-tab=topics] svg path:last-child'); if (hm.length !== 1) o.push("the bar's Home: not one shape"); else { const g = hm[0].getBoundingClientRect(), i = hm[0].closest('.nav-ic').getBoundingClientRect(), t = tp.getBoundingClientRect(), c = getComputedStyle(hm[0]);
           if (c.fill !== getComputedStyle(hm[0].closest('.nav-item')).color || c.stroke !== 'none') o.push("the bar's Home: not solid in its own colour"); if (Math.abs(g.left + g.width / 2 - i.left - i.width / 2) > .05) o.push("the bar's Home: not in the middle of its pill");
-          if (Math.abs(g.bottom - t.bottom) > .05) o.push("the bar's Home: not on the line of Topics' mark"); if (Math.abs(g.width / t.width - 29.1246 / 21) > .01) o.push("the bar's Home: not as large as worked out beside Topics' mark"); }
+          if (Math.abs(g.bottom - t.bottom) > .05) o.push("the bar's Home: not on the line of Topics' mark"); if (Math.abs(g.width - 23.731) > .05 || Math.abs(t.width - 17) > .05) o.push("the bar's Home: not as large as worked out, or not beside Topics' mark"); }
+        /* 3.333.0 (the owner: "100 % as Brilliant's") the bar by Brilliant's measure: four equal places 8 px apart, a pill 56 by 32, its top 71 px over the foot; one pace, 150 ms, for its two halves, its strength and the colours, which at rest are --ink3 on the bar's ground */
+        { const P = document.querySelector('#nav').getBoundingClientRect(), I = [...document.querySelectorAll('#nav .nav-item')].map(e => { const r = e.getBoundingClientRect(), n = e.querySelector('.nav-ic').getBoundingClientRect(), b = [...e.querySelectorAll('.nv b')], v = getComputedStyle(e.querySelector('.nv')), on = e.classList.contains('active'); return { w: r.width, l: r.left, n: [n.width, n.height, P.bottom - n.top, Math.abs(n.left + n.width / 2 - r.left - r.width / 2) < .05].join(), on: v.opacity === (on ? '1' : '0') && b.every((x, k) => getComputedStyle(x).transform === (on ? 'none' : 'matrix(1, 0, 0, 1, ' + (k ? -28 : 28) + ', 0)')), t: [e.querySelector('svg'), e.querySelector('.nav-lbl'), e.querySelector('.nv'), b[0], b[1]].map(x => getComputedStyle(x).transitionDuration).join(), c: [e.querySelector('svg'), e.querySelector('.nav-lbl')].every(x => { const s = getComputedStyle(x), R = getComputedStyle(document.documentElement), u = n => (R.getPropertyValue(n).match(/[0-9a-f]{2}/gi) || []).map(h => parseInt(h, 16)), I = u('--ink'), G = u('--nav'), W = on ? I : u('--ink3'); return W.length === 3 && W.every((w, k) => Math.abs(G[k] + s.opacity * (I[k] - G[k]) - w) < .5); }) }; });
+          if (P.height !== 83 || document.querySelector('#nav').scrollWidth > P.width || I.some((x, k) => Math.abs(x.w - (P.width - 24) / 4) > .05 || k && Math.abs(x.l - I[k - 1].l - x.w - 8) > .05 || x.n !== '56,32,71,true' || !x.on || !x.c || !/^(0\.15s(,0\.15s){4}|0s(,0s){4})$/.test(x.t))) o.push("the bottom bar: not by Brilliant's measure " + P.height + ' ' + JSON.stringify(I)); }
         // 3.325.0 (the owner's drawings) Progress and You the same: solid, in the tab's own colour, in the middle of their pills, on the same line, as wide as worked out
-        for (const [t, w] of [['progress', 28], ['profile', 26]]) { const p = document.querySelectorAll('.nav-item[data-tab=' + t + '] svg path'); if (p.length !== 1) { o.push("the bar's " + t + ': not one shape'); continue; } const g = p[0].getBoundingClientRect(), i = p[0].closest('.nav-ic').getBoundingClientRect(), l = tp.getBoundingClientRect(), c = getComputedStyle(p[0]);
+        for (const [t, w] of [['progress', 68 / 3], ['profile', 64 / 3]]) { const p = document.querySelectorAll('.nav-item[data-tab=' + t + '] svg path'); if (p.length !== 1) { o.push("the bar's " + t + ': not one shape'); continue; } const g = p[0].getBoundingClientRect(), i = p[0].closest('.nav-ic').getBoundingClientRect(), l = tp.getBoundingClientRect(), c = getComputedStyle(p[0]);
           if (c.fill !== getComputedStyle(p[0].closest('.nav-item')).color || c.stroke !== 'none') o.push("the bar's " + t + ': not solid in its own colour'); if (Math.abs(g.left + g.width / 2 - i.left - i.width / 2) > .05) o.push("the bar's " + t + ': not in the middle of its pill');
-          if (Math.abs(g.bottom - l.bottom) > .05) o.push("the bar's " + t + ": not on the line of Topics' mark"); if (Math.abs(g.width / l.width - w / 21) > .01) o.push("the bar's " + t + ': not as wide as worked out'); }
+          if (Math.abs(g.bottom - l.bottom) > .05) o.push("the bar's " + t + ": not on the line of Topics' mark"); if (Math.abs(g.width - w) > .05) o.push("the bar's " + t + ': not as wide as worked out'); }
         // 3.308.0 (the owner) a row's › is the Back arrow's head turned round, as faint as its panel's border, all in one column and in the middle of their rows
         const col = new Set(); for (const v of document.querySelectorAll('.menu-arrow svg')) { const h = v.querySelector('path'), g = h.getBoundingClientRect(), w = v.closest('button'), q = w.getBoundingClientRect(), c = getComputedStyle(h), bt = parseFloat(getComputedStyle(w).borderTopWidth) - parseFloat(getComputedStyle(w).borderBottomWidth), n = "a row's ›, " + w.textContent.trim().slice(0, 16) + ': ';
           if (h.getAttribute('d') !== 'M9.86 7.71L14.15 12L9.86 16.29' || v.getAttribute('viewBox') !== '4 4 16 16' || v.getBoundingClientRect().width !== 20 || [c.strokeWidth, c.strokeLinecap, c.strokeLinejoin].join() !== '2px,butt,miter') o.push(n + "not the arrow's head"); 
@@ -1865,6 +1866,12 @@ const server = http.createServer((req, res) => {
         const b = await page.locator('.nav-item[data-tab=home]').boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2; if (first) await swipe(...first);
         await th('touchStart', x, y); for (let i = 1; dy && i <= 4; i++) await th('touchMove', x, y + dy * i / 4); await page.waitForTimeout(50); await th('touchEnd'); await page.waitForTimeout(700);
         const got = [await scr(), await page.evaluate(() => window.__taps)].join(); if (got !== (want ? 'home,1' : from + ',0')) throw new Error((first ? (from === 'topics' ? 'the page still glides' : 'right after a pull on the You tab') : 'the finger slid ' + -dy + ' px') + ': ' + got); }
+      ok(label);
+      /* 3.333.0 tabs tapped quickly, each before the page of the one before has come: the bar answers each at once, the last one's page is there in the end, and one tap too many on the tab one is on changes nothing */
+      label = 'tabs tapped quickly, none is lost: ' + cname + (reduce ? ', motion reduced' : '');
+      for (const [ts, want] of [[['home', 'progress'], 'progress'], [['topics', 'home', 'profile'], 'profile'], [['progress', 'topics', 'home', 'topics'], 'topics'], [['home', 'progress', 'home'], 'home']]) {
+        await page.waitForTimeout(700); const got = await page.evaluate(ts => new Promise(r => { const o = []; let i = 0; const go = () => { if (i < ts.length) { document.querySelector('.nav-item[data-tab=' + ts[i] + ']').click(); o.push(document.querySelector('.nav-item.active').dataset.tab === ts[i] && document.querySelectorAll('.nav-item.active').length === 1); i++; setTimeout(go, 90); } else setTimeout(() => r([o.every(Boolean), document.querySelector('#screens > .screen').getAttribute('data-screen'), document.querySelector('.nav-item.active').dataset.tab].join()), 900); }; go(); }), ts);
+        if (got !== 'true,' + want + ',' + want) throw new Error(ts.join(' > ') + ': ' + got); }
       ok(label);
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
@@ -2152,7 +2159,7 @@ const server = http.createServer((req, res) => {
     if (errs.length) bad(label + ' — ' + errs.slice(0, 6).join('; ') + (errs.length > 6 ? ' and ' + (errs.length - 6) + ' more' : '')); else ok(label + ': ' + all.length + ' kinds of keypad in both courses, a key home ' + ups.join(', ') + ' ms after its finger, with motion, with Reduce animations, with the phone\'s reduced motion (' + Math.round((Date.now() - T0) / 1000) + ' s)');
   }
   /* 3.331.0 (the owner, 2 Jan 2027, on a recording of a Continue: "this sound for every button that is as Continue, on any page"; "exactly this
-     sound, with a little bass, nothing extra") CONTINUE IS HEARD, in every course, with motion on and off: once at every touch, as the finger comes down, never felt; before sign-in too; Check, Skip, Quit, an
+     sound, nothing extra"; 3.334.0, of the one without bass: "the best, only a little louder and smoother") CONTINUE IS HEARD, in every course, with motion on and off: once at every touch, as the finger comes down, never felt; before sign-in too; Check, Skip, Quit, an
      option and a button not ready keep silent; while the phone's sound still sleeps, once at the lift; not at all with Sound effects off. And the sound itself is listened to */
   {
     const label = 'Continue is heard: one sound for every button that is as Continue', errs = [], T0 = Date.now(); let said = '';
@@ -2177,7 +2184,7 @@ const server = http.createServer((req, res) => {
         if (!await plain()) no('no question with options in the first set');
         await wait(400); const off = await page.locator('.q-dock .btn-check').boundingBox(); await page.evaluate(() => { window.__goN = 0; }); await touch('touchStart', [{ x: off.x + 30, y: off.y + 20 }]); await wait(60); await touch('touchEnd', []); await wait(300); if (await page.evaluate(() => window.__goN)) no('a Check that is not ready sounded');
         await opt(true); await must('an option', '#goPick', '0+0', 300); await must('Check', '.q-dock .btn-check', '0+0', 1700);
-        { const k = await page.evaluate(() => window.__okN || 0); if (k !== 1) no('a right answer\'s own sound was heard ' + k + ' times, not once (3.333.0)'); }
+        { const k = await page.evaluate(() => window.__okN || 0); if (k !== 1) no('a right answer\'s own sound was heard ' + k + ' times, not once (3.334.0)'); }
         await must('Continue after a right answer', '.qr-go.ok', '1+0', 1200); if (await page.evaluate(() => window.__goV)) no('Continue was felt: it is heard, never felt');
         // the phone's sound asleep: a touch may not wake it, the lift does
         await must('Skip', '.q-dock .q-skip', '0+0', 400); await page.locator('.qr-go.plain').waitFor({ timeout: 20000 }); await wait(900); await page.evaluate(() => window.__goCtx.suspend());
@@ -2191,8 +2198,8 @@ const server = http.createServer((req, res) => {
         const s = await page.evaluate(() => window.__goSnd), d = s.d, N = 8192, P = [], abs = d.map(Math.abs), top = Math.max(...abs), at = f => Math.round(f * s.r / 1000), peak = (f, t) => Math.max(0, ...abs.slice(at(f), at(t))) / top;
         for (let k = 1; k < N / 2; k++) { const c = 2 * Math.cos(2 * Math.PI * k / N); let u = 0, v = 0; for (const x of d) { const t = x + c * u - v; v = u; u = t; } P.push([k * s.r / N, u * u + v * v - c * u * v]); }
         const all = P.reduce((t, x) => t + x[1], 0), part = (f, t) => P.reduce((q, x) => q + (x[0] >= f && x[0] < t ? x[1] : 0), 0) / all;
-        said = 'top ' + top.toFixed(3) + ' of full scale, from 9 ms on ' + peak(9, 99).toFixed(3) + ', its tick (1.5-3 kHz) ' + (100 * part(1500, 3000)).toFixed(0) + ' %, bass (80-500 Hz) ' + (100 * part(80, 500)).toFixed(0) + ' %, between them ' + (100 * part(500, 1200)).toFixed(0) + ' %';
-        if (!(top > .09 && top < .115 && abs.indexOf(top) < at(2) && peak(9, 99) < .01 && part(1500, 3000) > .27 && part(80, 500) > .55 && part(80, 500) < .7 && part(500, 1200) < .03)) no('the sound: ' + said + '; it must stay the short, clean tick with a little bass and nothing extra: no note, no tail (§7b)');
+        said = 'top ' + top.toFixed(3) + ' of full scale, from 4 ms on ' + peak(4, 99).toFixed(3) + ', its tick (1.5-3 kHz) ' + (100 * part(1500, 3000)).toFixed(1) + ' %, under it (to 1.2 kHz) ' + (100 * part(0, 1200)).toFixed(1) + ' %, sharp (from 4 kHz) ' + (100 * part(4000, 99999)).toFixed(2) + ' %';
+        if (!(top > .2 && top < .22 && abs.indexOf(top) < at(1.5) && peak(4, 99) < .01 && part(1500, 3000) > .93 && part(0, 1200) < .01 && part(4000, 99999) < .005)) no('the sound: ' + said + '; it must stay the short, clean, smooth tick and nothing extra: no bass, no note, no tail (§7b)');
       } catch (e) { no('at or after ' + now + ': ' + String(e.message).split('\n')[0]); }
       await ctx.close();
     }));
