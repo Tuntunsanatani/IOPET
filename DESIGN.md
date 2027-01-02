@@ -812,7 +812,10 @@ Every moment goes through one table, `SENSE`, and one call, `sense('…')`, so a
 **IOPET's (the owner chose it by ear, 20 Nov 2026, after three rounds):**
 - **Now (3.262.0, the owner chose by ear from a prototype, 14 Dec 2026): the 3.43.1 sound below felt aggressive, a horror "dham-dham"
   with its vibration, and is gone (its recording too).**
-  - Right, every right answer the student gives, everywhere (a set, every Training): B2, three soft rising notes G5 C6 E6 (80 ms
+  - **Right, since 3.333.0 (the owner, 2 Jan 2027, on a recording: "this one, a little louder, clear, a little smoother still, nothing extra"):** every right answer the
+    student gives, everywhere: four soft pairs of notes that rise, one every 85 ms, in the recording's manner but with our own notes (F C, A C, F A, C E; `OK_NOTES`). Plain
+    waves that swell in over 8 ms and fade; nothing over 1 kHz, no bell, no hum after it. Top .36 of full scale (the recording .25), straight to the phone. One light touch, as before.
+  - Right, 3.262.0 to 3.332.0: B2, three soft rising notes G5 C6 E6 (80 ms
     apart, a faint octave on the last) over one round low note that swells in once (C3 + C4 sine, 60 ms attack, ~650 ms); no
     pulses. Felt as one light touch (10 ms), no longer three.
   - Shown, every answer the app shows by itself as it turns green (a Skip, a second miss, the replay; a set and every
@@ -2119,3 +2122,4 @@ One page, one job; nothing on it that does not serve that job, and what the app 
 - 3.331.0 (the owner, 2 Jan 2027, on a recording of a Continue) Continue and every button that is as Continue is heard as the finger comes down on it: a short, clean tick with a little bass and nothing extra; never felt (§7b), in every course. New in `check.js`: "Continue is heard".
 - 2 Jan 2027 (the owner): the sound of Continue as of 3.331.0 is FINAL (§0 row 67).
 - 3.332.0 (the owner, 2 Jan 2027, on a screenshot of "Picture saved." in Edit profile: its glass could not be seen; of two pictures "as clear as that, and the blur as much"), in every course (§0 row 58): A message stands on a plain page in a clearer, lighter glass (`--ms-gl`: 16 % white in the dark, 8 % ink in the light, blur 10 px), for no photo shows through it there; over pictures (Home, Topics, a chapter, the open cover, the picture pages, the DP of Edit profile scrolled under it) and over a sheet it is the cover's glass. On a page with a heading beside Back it stands 40 px down, in the free room under the heading, never on a row of the page as it opens (it lay on "Cover photo"). Its size, its fade and its 2.4 s are as they were. New in `check.js`: "a message on a plain page".
+- 3.333.0 (the owner, 2 Jan 2027, on a recording of a right answer) A right answer sounds as four soft pairs of notes that rise, smooth and short, in every course (§7c); the three bells over a low note are gone.
