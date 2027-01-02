@@ -801,6 +801,21 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (/gvps[^']*feMergeNode in="SourceGraphic"/.test(html) || /class="gv-r[^;]*filter="url\(#gvps\)"/.test(html)) e.push('one shadow under the whole figure, none on a part of its own (3.281.0, the owner)');
         return e;
       } }
+    ,{ what: 'the sound of Continue: the short, clean tick of the owner\'s recording with a little bass, nothing extra (row 67; touched and listened to in "Continue is heard")', since: '3.331.0', status: 'FINAL, the owner, 2 Jan 2027',
+      test: () => { const e = [], a = html.indexOf('var GO_MS = '), z = html.indexOf('function playGo()', a), box = { Math };
+        for (const line of ['var GO_MS = 12, GO_BASS = 0.07, GO_SND = null;', 'for (i = 0; i < d.length; i++) d[i] = goWave(i / r * 1000);', 's = actx.createBufferSource(); s.buffer = GO_SND; s.connect(actx.destination); s.start(t);',
+                            "else if (kind === 'go') playGo();", "go:        { s: 'go' },", "if (b && on) { goHeard = true; sense('go'); }", 'function pressDown(ev) {\n  goDown(ev);'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        if (a < 0 || z < a) return e.concat('the sound of Continue was not found');
+        try { require('vm').runInNewContext(html.slice(a, z) + '\nthis.wave = goWave;', box); } catch (x) { return e.concat('the sound of Continue cannot be made: ' + x.message); }
+        // the locked wave, written out here on its own: the tick, the two faint touches before it, the one soft wave of bass
+        const bump = (t, at, w) => Math.exp(-(((t - at) / w) ** 2)), turn = x => Math.sin(2 * Math.PI * x), lock = t => { const u = t - .36;
+          return (u > 0 ? .57 * (1 - Math.exp(-u / 2.66)) / (1 + Math.exp((u - 1) / .255)) * Math.sin(2 * Math.PI * 2.13 * u + 1.33) : 0) + .062 * bump(t, .65, .104) * Math.sin(2 * Math.PI * 3.52 * (t - .65) + .253)
+            + .052 * bump(t, .22, .073) * Math.sin(2 * Math.PI * 6.49 * (t - .22) + 2.75) + (t < 9 ? .07 * turn(.28 * t) * Math.sin(Math.PI * t / 9) ** 2 : 0); };
+        let off = 0; for (let i = 0; i < 576; i++) off = Math.max(off, Math.abs(box.wave(i / 48) - lock(i / 48)));
+        if (!(off < .0005)) e.push('the sound of Continue is not the one that was locked: up to ' + off.toFixed(4) + ' of full scale away from it');
+        return e;
+      } }
   ];
   // 3.152.0 (the owner, 7 Dec 2026), every course: the page never moves when Check is pressed or Try again goes; the question from the top, the answers at the bottom
   { const P = '.phone:not(.wide) .page.practice.qz:not(.paper)';
