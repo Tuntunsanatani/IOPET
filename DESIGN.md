@@ -713,7 +713,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
     - **New data comes without a jump** (`paint('soft')`): from the cloud, or as the app is opened again. What has not changed is not touched: nothing is drawn, no motion begins again, a glide goes on.
       What has changed comes over the page that stands still under it, in the page change's time, at the same place. (Not on You, whose cover is one picture: there it is drawn at once.)
     - **The open tab tapped once more** (`pageTop()`): its page runs to the top as it runs to a part (below). It stood there in one picture before.
-    - From the finger's lift to the first picture, in NMMS on a processor slowed four times, the twelve ways from tab to tab: 124 ms on average before, the slowest 193; now 58, the slowest 101.
+    - From the finger's lift to the first picture, in NMMS on a processor slowed four times, the twelve ways from tab to tab, each four times: 133 ms on average before, the slowest way 211; now 64, the slowest 93.
     - One thing of Brilliant's is not taken: there a page opened from a tab sinks straight down at its Back. Here it fades: nothing may move from its place (§0 rows 17, 68, 69).
   - **One piece** (3.318.0, in place of "what matters comes first", 3.301.0, where a page's quiet parts came 120 ms after the rest): no part of a page
     comes by itself, so the eye has one thing to follow. Only out of the opening splash the old order stays, calmer: the list in the CSS under
