@@ -9275,7 +9275,7 @@ function toast(msg, ico) {                                         // ico: a lin
     if (!elToast.firstChild) { elToast.innerHTML = '<span></span>'; void elToast.offsetWidth; }   // (stands there unseen first, so the first message fades in too)
     elToast.firstChild.innerHTML = (ico || '') + esc(msg);
     var s = stack.length ? top().s : '', y;
-    elToast.classList.toggle('at-top', !!TOAST_TOP[s]); elToast.classList.toggle('at-head', !!TOAST_HEAD[s]); elToast.classList.toggle('clear', !(TOAST_PIC[s] || s === 'profile' && PF && PF.at().y > 1 || s === 'profile-edit' && (y = curScroll()) > 8 && y < 150 || elModal.classList.contains('open')));
+    elToast.classList.toggle('at-top', !!TOAST_TOP[s]); elToast.classList.toggle('at-head', !!TOAST_HEAD[s]); elToast.classList.toggle('clear', !(TOAST_PIC[s] || s === 'profile' && PF && PF.at().y > 1 || s === 'profile-edit' && (y = curScroll()) > 8 && y < 150 || elModal.classList.contains('open') && !elModal.classList.contains('going')));
   }
   if (elToast.classList.contains('show') && elToast.firstChild && elToast.textContent !== msg) over(elToast.firstChild, put); else put();   // 3.320.0 another message while one is shown: the old one goes out over it (its words and its width changed in one picture)
   elToast.classList.add('show');
