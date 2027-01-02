@@ -141,7 +141,7 @@
   --warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);   /* a warning or an info box has no hue of its own; 3.29.0 a panel like any other */
   --info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);
   --pur-bg:var(--primary-soft);--pur-line:var(--line-2);
-  --nav:#141414;--nav-0:rgba(20,20,20,0);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#303030;--pn:#141414;--bar-track:#494949;--pn-line:var(--edge);--pn-shade:none;--pn-en:#6C6C6C;
+  --nav:#141414;--nav-0:rgba(20,20,20,0);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#303030;--nav-off:.554;--pn:#141414;--bar-track:#494949;--pn-line:var(--edge);--pn-shade:none;--pn-en:#6C6C6C;
   --pn-on:#241D12;--pn-on-line:#4A3A1F;   /* a chapter on the go or passed: a faint warmth of the flame on its panel */
   --tap-line:var(--primary);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--cv-gl:rgba(40,40,40,.68);--cv-gl-on:rgba(54,54,54,.76);--ms-gl:rgba(255,255,255,.16);--ms-gl-on:rgba(255,255,255,.22);   /* a touch on a chapter: the course colour (green is for "right") */
   --modal:var(--surface);--scrim:rgba(0,0,0,.66);--toast:#323232;--shadow:rgba(0,0,0,.5);
@@ -187,7 +187,7 @@
   --q-ans:60ms;--q-ready:30ms;--q-flat:0ms;--t-rise:100ms;--q-dim:80ms;--q-mark:60ms;--q-sheet:60ms;--q-title:200ms;--q-show:240ms;--q-xp:1000ms;--q-try:1000ms;--q-go:340ms;   /* 3.261.0 (the owner, 14 Dec 2026) the XP, its coin and its count come on their own, once the right answer's sound (heard to ~900 ms on a phone) and its tick are over: --q-xp 1000 ms. 3.43.0 the right answer's beats follow its sound (the owner): the first soft pulse heard at ~60 ms (green, ✓, the sheet), the second at 200 ("Correct!"), E5 at 270 (the XP), the top note, its chord and the third pulse at 340 (Continue; the sparks until 3.56.0); a phone plays a sound about 60 ms late, so the eye and the ear meet */
   --t-xp:300ms;--ease-win:cubic-bezier(.34,1.7,.5,1);--q-step:40ms;--t-blink:1060ms;--t-dot:460ms;--t-dot-in:90ms;--ease-dot:cubic-bezier(.2,1.55,.36,1);   /* 3.33.0 a game's places light one after another; the caret blinks */
   /* what leaves goes evenly (--ease-leave), so it answers in its first frame and never jumps */
-  --t-quick:200ms;--ease-quick:cubic-bezier(.33,.6,.2,1);--t-soft:300ms;--ease-soft:cubic-bezier(.33,.6,.2,1);--ease-swift:cubic-bezier(.25,1,.5,1);--t-press-dn:90ms;--t-spin:800ms;--ease-leave:linear;--t-out:80ms;--t-in:200ms;--t-in-at:20ms;--t-late:200ms;--t-late-at:420ms;
+  --t-quick:200ms;--ease-quick:cubic-bezier(.33,.6,.2,1);--t-tab:150ms;--ease-tab:cubic-bezier(.4,.2,.6,1);--t-soft:300ms;--ease-soft:cubic-bezier(.33,.6,.2,1);--ease-swift:cubic-bezier(.25,1,.5,1);--t-press-dn:90ms;--t-spin:800ms;--ease-leave:linear;--t-out:80ms;--t-in:200ms;--t-in-at:20ms;--t-late:200ms;--t-late-at:420ms;
   --phone-r:0px;                   /* the phone's corners: none (3.58.0: a tablet has no phone frame any more; it was 40px) */
   --font-display:'IOPET Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;
   --font-body:'IOPET Sans',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Devanagari',sans-serif;--font-doc:'IOPET Slab','Roboto Slab',Georgia,serif;--font-head:'IOPET Slab',var(--font-body);
@@ -221,7 +221,7 @@
   --purple-dark:#CC6A0C;
   --green:var(--good-ink);--red:var(--wrong-ink);--blue:#1F58CC;--orange:var(--primary-ink);
   --ok-line:#B4E6D3;--bad-line:#F5C2BD;--warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);--info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);--pur-line:var(--line-2);
-  --nav:#FFFFFF;--nav-0:rgba(255,255,255,0);--lock:#141414;--lock-hi:#FF8D23;--navsel:#E3E3E3;--pn:var(--surface);--bar-track:var(--fill-2);--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;--pn-en:#B1B1B1;--pn-on-line:#F5D3A3;
+  --nav:#FFFFFF;--nav-0:rgba(255,255,255,0);--lock:#141414;--lock-hi:#FF8D23;--navsel:#E3E3E3;--nav-off:.634;--pn:var(--surface);--bar-track:var(--fill-2);--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;--pn-en:#B1B1B1;--pn-on-line:#F5D3A3;
   --tap-line:var(--primary);--glass:rgba(255,255,255,.5);--glass-hi:rgba(255,255,255,.95);--glass-edge:rgba(255,255,255,.6);--glass-sh:rgba(163,82,0,.14);--cv-gl:rgba(255,255,255,.52);--cv-gl-on:rgba(255,255,255,.76);--ms-gl:rgba(20,20,20,.08);--ms-gl-on:rgba(20,20,20,.13);--scrim:rgba(20,20,20,.40);--toast:#141414;--shadow:rgba(20,20,20,.14);
   --glow-a:rgba(255,159,10,.14);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.10);
   --bar:#FFFFFF;
@@ -320,7 +320,7 @@ sub,sup{font-size:.72em;line-height:0}
 
 /* CHANGE #9: top padding 24px (28px on auth screens) — the fake status bar is gone (CHANGE #1) */
 .page{min-height:100%;padding:24px 24px 32px}
-.page.nav-pad{padding-bottom:148px;padding-bottom:calc(148px + env(safe-area-inset-bottom))}
+.page.nav-pad{padding-bottom:140px;padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 .page>*+*{margin-top:12px}
 /* 3.9.0 every screen has the same ground: a soft haze at the top that fades into the page colour (3.10.0: in dark the haze is the
    page colour itself, so the ground is flat; light keeps its lavender haze) */
@@ -1281,22 +1281,26 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .bottom-nav{position:absolute;left:0;right:0;bottom:0;visibility:hidden;opacity:0;z-index:40;pointer-events:none;transition:opacity var(--t-soft) var(--ease-soft),visibility var(--t-soft) var(--ease-leave)}
 .bottom-nav.show{visibility:visible;opacity:1}   /* 3.298.0 it comes and goes with the page, evenly */
 .mk-bk~.bottom-nav{visibility:visible;opacity:1}.mk-bk~.bottom-nav,.mk-bk~.bottom-nav .nav-ic,.bottom-nav.mk-nt{transition:none}   /* 3.306.2 with a page out of its hexagon it lies under the veil as it is and goes and comes with the You tab: no fade of its own, which was painted in every picture */
-.mk-bk~.bottom-nav .nav-item,.mk-bk~.bottom-nav .nav-ic:before,.bottom-nav.mk-nt .nav-item,.bottom-nav.mk-nt .nav-ic:before,.bottom-nav.mo-still .nav-item,.bottom-nav.mo-still .nav-ic:before{transition:none}   /* 3.318.0 nor its tab's; and a bar that comes has its tab marked already (.mo-still) */
+.mk-bk~.bottom-nav .nav-item *,.bottom-nav.mk-nt .nav-item *,.bottom-nav.mo-still .nav-item *{transition:none}   /* 3.318.0 nor its tab's; and a bar that comes has its tab marked already (.mo-still) */
 .calm .bottom-nav,.phone.calm.calm::after,.scr-in.from-sp~.bottom-nav{transition:none}@media (prefers-reduced-motion:reduce){.bottom-nav,.phone.phone.phone::after{transition:none}}   /* (out of the opening it has its own way in: a second one under it blinked) */
 /* 3.9.1 the bar sits on the bottom edge, full width. No hard line on top: what scrolls under it fades into the bar over 28px —
    soft, yet the bar still reads as its own strip. A fade, not a blur: a blur behind the bar would make cheap phones stutter while scrolling. */
 .bottom-nav:before{content:'';position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(var(--nav-0),var(--nav));pointer-events:none}
-.nav-pill{display:flex;align-items:stretch;width:100%;padding:12px 0 16px;padding-bottom:calc(16px + env(safe-area-inset-bottom));background:var(--nav);pointer-events:auto}
-.nav-item{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:2px 0 0;text-align:center;color:var(--ink3);border-radius:var(--r-btn);transition:color var(--t-quick) var(--ease-quick)}   /* 3.318.0 (the owner, as Brilliant's) a tab tapped: its colours change and the pill opens from its middle; no ring, no flash */
-.nav-ic{position:relative;display:flex;align-items:center;justify-content:center;width:70px;height:40px;border-radius:var(--r-pill)}
-.nav-ic:before{content:'';position:absolute;top:0;right:0;bottom:0;left:0;border-radius:var(--r-pill);background:var(--navsel);opacity:0;transform:scaleX(.6);transition:opacity var(--t-quick) var(--ease-quick),transform var(--t-quick) var(--ease-quick)}
-.nav-item svg{position:relative;display:block;width:35px;height:35px}
-.nav-item .nav-hm{width:36px}   /* 3.316.0 (the owner's drawing) Home: a true pentagon with a door cut out (tools/icon-kit/settings/marks.js). 36 wide, so that its middle is the pill's on a whole pixel and the door's edges are sharp; 3.325.0 Progress and You (his drawings) the same */
-.nav-lbl{display:block;font-size:var(--fs-lg);font-weight:400;line-height:1.2;margin-top:4px}   /* 3.12.0 (was 24px: bigger than the page titles) */
-.nav-item.active{color:var(--ink)}
-.nav-item.active .nav-ic:before{opacity:1;transform:none}
+.nav-pill{display:flex;align-items:stretch;width:100%;padding:12px 0;padding-bottom:calc(12px + env(safe-area-inset-bottom));background:var(--nav);pointer-events:auto}   /* 3.333.0 (the owner: "size, place and motion 100 % as Brilliant's") measured on his screenshot and recording of Brilliant's bar: four equal places 8 px apart, the pill 56 by 32 and 12 px under the bar's top, a mark's box 24, the words' line 18 px over the foot */
+.nav-item{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;padding:0;text-align:center;color:var(--ink);border-radius:var(--r-btn)}
+.nav-item+.nav-item{margin-left:8px}
+.nav-item:after{content:'';position:absolute;top:-12px;right:-4px;bottom:-12px;left:-4px}.nav-item:first-child:after{left:0}.nav-item:last-child:after{right:0}   /* a finger is answered everywhere on the bar, between two tabs and over them too; never past the phone's edge, or the whole app could be pushed aside by as much */
+.nav-ic{position:relative;display:flex;align-items:center;justify-content:center;width:56px;height:32px;transition:opacity var(--t-state) linear var(--t-press)}   /* under a finger the mark is a tenth fainter, and is itself again once the pill has opened (Brilliant's ripple) */
+.nav-item:active .nav-ic{opacity:.9;transition:opacity var(--t-press-dn) linear}
+/* the pill opens from its middle to both sides, its ends round all the way: two halves, each seen through a window, slide out of the middle (only transform and opacity move). Its width, its strength and the colours go with one pace: 150 ms, as measured */
+.nv{position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;transition:opacity var(--t-tab) var(--ease-tab)}
+.nv i{position:absolute;top:0;bottom:0;left:0;width:29px;overflow:hidden}.nv i+i{left:27px}
+.nv b{position:absolute;top:0;left:0;width:56px;height:32px;border-radius:var(--r-pill);background:var(--navsel);transform:translateX(28px);transition:transform var(--t-tab) var(--ease-tab)}.nv i+i b{left:-27px;transform:translateX(-28px)}
+.nav-item.active .nv{opacity:1}.nav-item.active .nv b,.nav-item.active .nv i+i b{transform:none}
+.nav-item svg{position:relative;display:block;width:24px;height:24px}   /* the owner's four drawings (tools/icon-kit/settings/marks.js), in Brilliant's box */
+.nav-lbl{display:block;font-size:var(--fs-lg);font-weight:400;line-height:22px;margin:4px 0 1px}   /* 3.12.0 (was 24px: bigger than the page titles) */
+.nav-item svg,.nav-lbl{opacity:var(--nav-off);transition:opacity var(--t-tab) var(--ease-tab)}.nav-item.active svg,.nav-item.active .nav-lbl{opacity:1}   /* at rest the ink, so faint that on the bar's ground it is --ink3 to the number: its colour then changes on the compositor with the pill, and a page being built cannot hold it up */
 .nav-item.active .nav-lbl{font-weight:700}
-.nav-item:not(.active):active .nav-ic:before{opacity:.5;transform:scaleX(.8)}
 
 /* ── MODAL + TOAST (in-app, no browser confirm()/alert()) ── */
 .modal{position:absolute;top:0;right:0;bottom:0;left:0;display:none;align-items:flex-end;justify-content:center;z-index:60}
@@ -2207,11 +2211,8 @@ a.link{text-decoration:none}
 @keyframes lk-mv{from{transform:translate3d(-66.66667%,0,0)}to{transform:none}}
 .calm .lk-big.lk-big:before{animation:none}
 /* motion reduced: a finger's answer is simply there */
-.calm .chp-f,.calm .subj-ico:before,.calm .nav-item,.calm .nav-ic:before,.calm .hm-pill,.calm .nudge,.calm .icon-btn:not(.prof-gear):not(.pf-bk),.calm .menu-item,.calm .ach-strip,.calm .step-btn,.calm .faq-q,.calm .link,.calm .mh-pill,.calm .mi-f .mi-b,.calm .tr-x{transition:none}
-@media (prefers-reduced-motion:reduce){.lk-big.lk-big:before{animation:none}.chp-f,.subj-ico:before,.nav-item,.nav-ic:before,.hm-pill,.nudge,.icon-btn:not(.prof-gear):not(.pf-bk),.menu-item,.ach-strip,.step-btn,.faq-q,.link,.mh-pill,.mi-f .mi-b,.tr-x,.rv-card,.rvc-f{transition:none}}
-/* 3.9.1 the bar on small phones: the names step down so the longest one (Progress) never touches its neighbours, in any font */
-@media (max-width:370px){.nav-lbl{font-size:var(--fs-lg)}}
-@media (max-width:340px){.nav-ic{width:60px;height:36px}.nav-item svg{width:30px;height:30px}.nav-item .nav-hm{width:32px}.nav-lbl{font-size:var(--fs-md)}}
+.calm .chp-f,.calm .subj-ico:before,.calm .nav-item *,.calm .nav-item .nav-ic,.calm .hm-pill,.calm .nudge,.calm .icon-btn:not(.prof-gear):not(.pf-bk),.calm .menu-item,.calm .ach-strip,.calm .step-btn,.calm .faq-q,.calm .link,.calm .mh-pill,.calm .mi-f .mi-b,.calm .tr-x{transition:none}
+@media (prefers-reduced-motion:reduce){.lk-big.lk-big:before{animation:none}.chp-f,.subj-ico:before,.bottom-nav .nav-item *,.bottom-nav .nav-item .nav-ic,.hm-pill,.nudge,.icon-btn:not(.prof-gear):not(.pf-bk),.menu-item,.ach-strip,.step-btn,.faq-q,.link,.mh-pill,.mi-f .mi-b,.tr-x,.rv-card,.rvc-f{transition:none}}
 
 /* 3.44.0 TYPE v2 (the owner chose T3, 20 Nov 2026; DESIGN.md §3). With the spacing on each size (--ls-*) and 600 for words
    at 17 px and below: the page titles sit closer (line 1.2) and break in balanced lines; the card titles line 1.3; text that is
@@ -2512,19 +2513,19 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
     <nav class="bottom-nav" id="nav" aria-label="Main">
       <div class="nav-pill">
         <button class="nav-item" data-act="tab" data-tab="home">
-          <span class="nav-ic"><svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M18 3.3008L32.5623 13.881L27 31H21V22H15V31H9L3.4377 13.881z"/></svg></span>
+          <span class="nav-ic"><i class="nv" aria-hidden="true"><i><b></b></i><i><b></b></i></i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.097L23.8656 9.7178L19.3333 23.6667H14.3333V16.3333H9.6667V23.6667H4.6667L0.1344 9.7178z"/></svg></span>
           <span class="nav-lbl">Home</span>
         </button>
         <button class="nav-item" data-act="tab" data-tab="topics">
-          <span class="nav-ic"><svg viewBox="0 0 35 35" fill="currentColor" aria-hidden="true"><path class="li-q" d="M3 18.8756V10.7927L17.6865 2.3135L20.9697 8H12.8868L8 16.4641V27.5359z"/><path d="M10 31V17L14.0415 10H31V31z"/></svg></span>
+          <span class="nav-ic"><i class="nv" aria-hidden="true"><i><b></b></i><i><b></b></i></i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="li-q" d="M0.3333 13.8517V7.3084L12.2224 0.4442L14.8527 5H8.3094L4.3333 11.8868V20.7799z"/><path d="M6 23.6667V12.3333L9.2717 6.6667H23V23.6667z"/></svg></span>
           <span class="nav-lbl">Topics</span>
         </button>
         <button class="nav-item" data-act="tab" data-tab="progress">
-          <span class="nav-ic"><svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M4 31V15H11V31zM14 31V7H22V31zM25 31V15H32V31z"/></svg></span>
+          <span class="nav-ic"><i class="nv" aria-hidden="true"><i><b></b></i><i><b></b></i></i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0.6667 23.6667V10.3333H6.3333V23.6667zM8.6667 23.6667V3.6667H15.3333V23.6667zM17.6667 23.6667V10.3333H23.3333V23.6667z"/></svg></span>
           <span class="nav-lbl">Progress</span>
         </button>
         <button class="nav-item" data-act="tab" data-tab="profile">
-          <span class="nav-ic"><svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M14 3H22L24 8L23 12L20 15H16L13 12L12 8zM16 31L5 20V19L9 14H12.1716L15.1716 17H20.8284L23.8284 14H27L31 19V20L20 31z"/></svg></span>
+          <span class="nav-ic"><i class="nv" aria-hidden="true"><i><b></b></i><i><b></b></i></i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.7143 0.6667H15.2857L16.9286 4.7738L16.1071 8.2024L13.6429 10.6667H10.3571L7.8929 8.2024L7.0714 4.7738zM10.3571 23.6667L1.3333 14.6429V13.7738L4.6071 9.6667H7.0001L9.6668 12.3333H14.3332L16.9999 9.6667H19.3929L22.6667 13.7738V14.6429L13.6429 23.6667z"/></svg></span>
           <span class="nav-lbl">You</span>
         </button>
       </div>
@@ -9090,6 +9091,9 @@ function paintNav(screen) {
   elNav.classList.toggle('show', !!TABS[screen]); elNav.classList.remove('mk-nt');
   if (!TABS[screen]) return;                        // 3.318.0 the bar goes and comes as one piece: its tab stays marked while it goes (3.306.2 did so under a page out of its hexagon),
   if (!was) { elNav.classList.add('mo-still'); setTimeout(function () { elNav.classList.remove('mo-still'); }, 60); }   // and is marked already when it comes
+  navMark(screen);
+}
+function navMark(screen) {
   qsa('#nav .nav-item').forEach(function (b) {
     var on = b.getAttribute('data-tab') === screen;
     b.classList.toggle('active', on);
@@ -15797,6 +15801,21 @@ ACTIONS.tab = function (el) {
   }
   tabTo(t);
 };
+/* 3.333.0 a tab tapped while the page before it still changes (300 ms, the lock of CHANGE #5) was lost, though it was felt. Now the bar answers it
+   at once, as Brilliant's, and its page follows as soon as that change is over. Of several the last one counts; the tab one is on takes it back. */
+var tabWait = 0;
+function tabLater(el) {
+  var t = el.getAttribute('data-tab');
+  function here() { return user && stack.length === 1 && TABS[top().s] && !modalOpen && !busyOn; }
+  clearTimeout(tabWait);
+  if (!here()) return;
+  navMark(t);
+  if (t === top().s) return;
+  tabWait = setTimeout(function later() {
+    if (here() && locked()) { tabWait = setTimeout(later, 20); return; }
+    if (here() && t !== top().s) run('tab', el); else if (stack.length) paintNav(top().s);
+  }, Math.max(0, lockUntil - window.performance.now()) + 1);
+}
 /* A TAB SWITCH. The bar shows the new tab at the tap (it is never redrawn, only its classes change); the page changes as every
    page does (3.298.0, pageOut). Each tab keeps its place: coming back to Topics opens it where it was left (a second tap on
    the tab goes to the top). */
@@ -17296,6 +17315,7 @@ function onClick(ev) {
   el = upTo(t, 'data-act');
   if (!el || el.disabled || qSettling(el)) return;                 // 3.40.2 (the second tap of a double tap, on the dock)
   if (el.classList && el.classList.contains('nav-item')) sense('select');   // 3.16.0 a tab: felt, never heard
+  if (el.getAttribute('data-act') === 'tab' && locked() && !busyOn) { tabLater(el); return; }
   if (locked() || busyOn) return;                                   // CHANGE #5: navigation lock; nothing is tappable during a network step
   if (/(^| )(btn-primary|ch-card|topic-card-btn|seg-btn|opt-btn|gm-card|gm-tile|gm-slot|gm-key)( |$)/.test(el.className) && !/(^| )btn-check( |$)/.test(el.className) && !(el.closest && el.closest('.gm-pad'))) sense('select');   // 3.264.4 (the owner) the keypad's keys and letters: heard, not felt   // (CHECK has its own rhythm: right or wrong)   // the big buttons answer the finger (an answer has its own rhythm)
   if (el.classList && (el.classList.contains('menu-item') || el.classList.contains('ach-strip'))) {   // 3.295.8 (the owner) the grey is always seen, whatever the tap opens
