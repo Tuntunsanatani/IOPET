@@ -7809,23 +7809,43 @@ function goLoad() {
   r = actx.sampleRate; GO_SND = actx.createBuffer(1, Math.round(r * GO_MS / 1000), r); d = GO_SND.getChannelData(0);
   for (i = 0; i < d.length; i++) d[i] = goWave(i / r * 1000);
 }
-/* 3.334.0 (the owner, 2 Jan 2027, on a recording of a right answer he finds smooth: "this one, a little louder, clear, a little smoother still, nothing extra") THE SOUND OF A RIGHT
-   ANSWER: four soft pairs of notes that rise, one every 85 ms, in the recording's manner, each a plain wave that swells in over 8 ms and fades; no bell, no noise, no low hum after it.
-   The notes are our own (F C, A C, F A, C E), not the recording's. Drawn once into memory, straight to the phone. Each line: its start and its fall in s, then Hz and how strong, twice */
-var OK_MS = 600, OK_TOP = 0.36, OK_NOTES = [[0, 0.05, 174.6, 1, 261.6, 0.6], [0.085, 0.05, 220, 0.7, 523.3, 0.35], [0.17, 0.055, 349.2, 0.5, 440, 0.48], [0.255, 0.075, 523.3, 0.35, 659.3, 0.32]], OK_SND = null;
+/* 3.334.0 (the owner, 2 Jan 2027, on a recording of a right answer: "copy exactly this sound, nothing extra, 100 %; only a little louder, to suit our sounds") THE SOUND OF A RIGHT
+   ANSWER: a soft knock, then four pairs of notes that rise (D#3 F4, A#3 C5, D#4 G4, A#4 D5), one about every 90 ms, each with its tiny tick (the short waves over 1.2 kHz). Measured from the recording and drawn
+   here anew (not the recording itself): 99 % the same wave, twice as strong. Each line: start, rise (ms), Hz, fall (ms), how strong, phase. Each wave is made of its own last two
+   samples, without a sine for each, so that a cheap phone draws it at once; once into memory, then straight to the phone */
+var OK_MS = 600, OK_LOUD = 2, OK_SND = null, OK_WAVES = [
+  [0.357, 93.02, 55.7, 25.78, 0.2225, -1.11], [0.358, 93.02, 206.5, 6.02, 0.5303, -2.23], [0.359, 93.02, 135.8, 5.59, 1.4494, 2.95], [0.362, 93.02, 87.8, 4.81, 1.6518, 1.14], [6.686, 0.05, 12273.8, 0.12, 0.064, 2.35],
+  [6.78, 0.05, 389, 3.26, 0.0162, -1.26], [7.542, 0.05, 4029.7, 5.19, 0.0049, -0.3], [8.663, 0.05, 4603.1, 4.33, 0.0076, -0.39], [8.792, 0.05, 4346.2, 3.49, 0.0079, 1.16], [9.597, 0.05, 2335.4, 2.69, 0.0083, 2.33],
+  [9.722, 0.05, 7798.8, 0.75, 0.076, 0.71], [9.742, 0.05, 5383.3, 1.34, 0.048, 1], [10.083, 0.05, 6132.6, 0.95, 0.0347, 1.73], [10.5, 0.05, 2799.6, 1.71, 0.0185, -1.28], [10.729, 0.05, 3546.4, 1.15, 0.034, -1.99],
+  [47.239, 0.05, 204.1, 64.2, 0.0045, 2.35], [47.826, 0.05, 2549, 3.03, 0.0181, -1.37], [47.958, 0.05, 12165, 0.81, 0.0136, -1.07], [48.168, 0.05, 1627.5, 1.53, 0.0486, 2.68], [48.237, 0.05, 8011.6, 1.3, 0.0101, -2.75],
+  [48.537, 0.05, 4333.6, 0.46, 0.0397, 0.83], [48.708, 0.05, 9463.5, 0.99, 0.0406, 1.94], [48.745, 0.05, 14389.5, 0.29, 0.0333, 1.58], [48.986, 0.05, 13032, 2.36, 0.018, 0.36], [49.006, 0.05, 10404.4, 0.86, 0.0424, -2.55],
+  [49.271, 0.05, 8514.4, 5.87, 0.0046, -2.58], [49.373, 0.09, 309, 42.2, 0.0068, -0.6], [49.382, 0.09, 154.9, 41.36, 0.1459, -1.53], [49.413, 0.09, 608.2, 4.54, 0.0368, 1.87], [49.418, 0.09, 347.9, 36.34, 0.0908, 2.94],
+  [49.604, 0.05, 4482.9, 0.67, 0.0525, 1.62], [49.75, 0.05, 93.6, 10.37, 0.037, 0.53], [49.75, 0.05, 236.8, 24.83, 0.0076, 1.77], [49.882, 0.05, 12819.3, 0.14, 0.0978, 0.59], [50.042, 0.05, 2163.9, 1.56, 0.0141, -2.11],
+  [50.146, 0.05, 5941.5, 0.71, 0.0167, 1.68], [50.208, 0.05, 8679.3, 0.2, 0.0723, 2.41], [50.489, 0.05, 3902.4, 1.57, 0.0213, 1.98], [50.545, 0.05, 13466.3, 0.77, 0.026, 0.11], [51.308, 0.05, 10298.7, 0.43, 0.0276, -0.16],
+  [51.558, 0.05, 3414.5, 1.77, 0.0088, -2.23], [51.917, 0.05, 11532.4, 2.12, 0.0068, -2.1], [52.108, 0.05, 1472.3, 0.83, 0.022, 1.82], [54.196, 0.05, 134.6, 39.45, 0.0084, 1.02], [55.33, 0.05, 698.5, 45.39, 0.004, -0.86],
+  [130.167, 0.05, 459.8, 25.29, 0.0048, 2.88], [130.215, 1.53, 522.1, 44.15, 0.0476, 3.07], [130.528, 1.53, 1047.4, 45.25, 0.0032, 2.52], [130.815, 1.53, 232.4, 38.04, 0.0814, -0.92], [131.646, 0.05, 11484.4, 1.33, 0.014, 2.63],
+  [131.75, 0.05, 8793.1, 0.32, 0.0211, -0.6], [132.029, 0.05, 7610.8, 0.85, 0.0125, -2.25], [132.042, 0.05, 4153.5, 0.67, 0.0328, 1.71], [132.292, 0.05, 1909.2, 0.77, 0.0124, 0.52], [132.458, 0.05, 13349.1, 0.63, 0.0157, -0.58],
+  [132.686, 0.05, 137.8, 13.07, 0.0196, 2.86], [133.007, 0.05, 10748.8, 2.18, 0.0081, 1.12], [134.099, 0.05, 4036.2, 0.99, 0.0137, 1.94], [230.097, 0.05, 1471.6, 5.15, 0.007, 0.55], [230.998, 0.05, 391.5, 38.35, 0.0872, -2.29],
+  [230.999, 0.05, 783.2, 43.98, 0.0051, 2.84], [231, 0.05, 621.3, 42.92, 0.0047, -1.14], [231.015, 0.05, 311.5, 41.77, 0.0793, 1.53], [231.021, 0.05, 13819.8, 1.32, 0.0132, -0.42], [231.147, 0.05, 151.8, 5.23, 0.0273, -0.84],
+  [231.396, 0.05, 3521.9, 1.94, 0.0213, -1.59], [231.583, 0.05, 8676.1, 1.61, 0.0147, 1.36], [231.607, 0.05, 332.1, 43.03, 0.0044, -0.72], [231.63, 0.05, 7343.7, 0.86, 0.0141, -2.15], [231.729, 0.05, 13065.5, 0.85, 0.0128, 1.31],
+  [231.75, 0.05, 6046, 1.4, 0.0349, 2.8], [231.854, 0.05, 4277, 1.59, 0.009, 2.63], [231.864, 0.05, 10112.8, 0.8, 0.0499, 0.51], [232.311, 0.05, 1496, 0.76, 0.0552, -2.09], [232.958, 0.05, 9014.5, 2.03, 0.0091, -2.17],
+  [233.251, 0.05, 6649.1, 0.32, 0.0206, -1.29], [233.354, 0.05, 13014.4, 1.11, 0.0208, -0.44], [233.438, 0.05, 12424.6, 3.15, 0.006, -0.42], [233.625, 0.05, 4669.8, 1.46, 0.0091, -2.65], [233.687, 0.05, 235.6, 80, 0.0033, 1.14],
+  [234.034, 0.05, 10718.6, 0.41, 0.0207, 2.29], [236.236, 0.05, 4040.2, 0.76, 0.0128, -0.39], [313.406, 0.57, 587.1, 36.33, 0.0416, 0.18], [313.504, 0.57, 932.5, 39.44, 0.0023, -0.61], [313.563, 0.57, 1174.4, 32.55, 0.0034, 3.06],
+  [313.868, 0.57, 466.1, 38.04, 0.038, -0.05], [313.979, 0.05, 2617.5, 1.1, 0.011, 0.7], [314.622, 0.05, 172.2, 5.72, 0.0245, -2.66], [314.74, 0.05, 2045.5, 1.13, 0.028, -0.88], [314.758, 0.05, 3563.3, 1.74, 0.0138, -2.23],
+  [315.274, 0.05, 11563.8, 0.62, 0.0194, 2.26], [315.452, 0.05, 8312.3, 0.34, 0.0194, 1.44], [316.396, 0.05, 4797.7, 0.55, 0.0165, -2.35]
+];
 function okLoad() {
-  var r, n, d, i, k, o, t, e, top = 0;
+  var r, n, d, i, j, k, w, turn, fall, a, b, c, v, end;
   if (!actx || OK_SND) return;
   r = actx.sampleRate; n = Math.round(r * OK_MS / 1000); OK_SND = actx.createBuffer(1, n, r); d = OK_SND.getChannelData(0);
-  for (k = 0; k < OK_NOTES.length; k++) {
-    o = OK_NOTES[k];
-    for (i = Math.ceil(o[0] * r); i < n; i++) {
-      t = i / r - o[0]; e = Math.exp(-t / o[1]) * (t < 0.008 ? 0.5 - 0.5 * Math.cos(Math.PI * t / 0.008) : 1) * Math.min(1, (n - 1 - i) / (0.05 * r));
-      d[i] += e * (o[3] * Math.sin(2 * Math.PI * o[2] * t) + o[5] * Math.sin(2 * Math.PI * o[4] * t));
-    }
+  for (k = 0; k < OK_WAVES.length; k++) for (j = 0; j < 2; j++) {        // (a wave that rises is one that falls slowly less one that falls fast)
+    w = OK_WAVES[k]; i = Math.ceil(w[0] * r / 1000); v = i * 1000 / r - w[0]; turn = 2 * Math.PI * w[2] / 1000;
+    fall = j ? 1 / w[3] + 1 / w[1] : 1 / w[3]; end = Math.min(n, i + Math.ceil(12 / fall * r / 1000));
+    a = (j ? -1 : 1) * OK_LOUD * w[4] * Math.exp(-v * fall) * Math.sin(turn * v + w[5]); v += 1000 / r;
+    b = (j ? -1 : 1) * OK_LOUD * w[4] * Math.exp(-v * fall) * Math.sin(turn * v + w[5]);
+    fall = Math.exp(-fall * 1000 / r); turn = 2 * fall * Math.cos(turn * 1000 / r); fall *= fall;
+    for (; i < end; i++) { d[i] += a; c = turn * b - fall * a; a = b; b = c; }
   }
-  for (i = 0; i < n; i++) top = Math.max(top, Math.abs(d[i]));
-  for (i = 0; i < n; i++) d[i] *= OK_TOP / top;
 }
 function playOk() { var s; okLoad(); s = actx.createBufferSource(); s.buffer = OK_SND; s.connect(actx.destination); s.start(actx.currentTime); }
 function playGo() {
@@ -7944,7 +7964,7 @@ function sfx(kind) {
     if (kind === 'key') padAwake(true);   // 3.277.0 the keys' sound kept awake while the keypad is in sight
     if (actx.state === 'suspended' && actx.resume) { p = actx.resume(); if (p && p.then) p.then(null, function () {}); }   // 3.276.0 (the owner: a key's sound late or missing) woken and played in the same tap, not only woken
     if (kind === 'bad' && SND.bad) playSnd(SND.bad);                                                    // 3.43.0 a soft low thud
-    else if (kind === 'ok') playOk();              // 3.334.0 a right answer: four soft pairs of notes that rise
+    else if (kind === 'ok') playOk();              // 3.334.0 a right answer: a knock and four pairs of notes that rise, as in the owner's recording
     else if (kind === 'tick') {                    // 3.264.2 (the owner, 15 Dec 2026) the XP rolling up: a thin, dry click, as a big volume knob turned (made here)
       tone(3200, 0, 0.012, 0.03, 'square', 0.001); tone(1600, 0, 0.018, 0.04, 'triangle', 0.001);
     }
