@@ -165,15 +165,14 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (/class="q-counter/.test(js.slice(js.indexOf('SCREENS.practice = function'), js.indexOf('function qStage(')))) e.push('the practice bar must not show a count again');
         return e;
       } },
-    { what: 'the practice X: the Back arrow\'s twin (its line, its square ends, its height: 12.5 px, as small as Brilliant\'s), faint (--ink-x), on the dots\' line, 12 px further left', since: '3.34.2, 3.51.0, 3.307.1', status: 'FINAL, the owner, 18 Nov 2026; size and line changed at the owner\'s request 25 Nov and 24 Dec 2026',
+    { what: 'the practice X: the Back arrow\'s twin (its line, its square ends, its height: 12.5 px, as small as Brilliant\'s), in --ink in its round glass patch (row 69), on the dots\' line, 12 px further left', since: '3.34.2, 3.51.0, 3.307.1, 3.334.0', status: 'FINAL, the owner, 18 Nov 2026; size and line changed at the owner\'s request 25 Nov and 24 Dec 2026, its patch and colour 2 Jan 2027',
       test: () => {
         const e = [];
-        if (!rule('.qz .q-header .icon-btn').includes('border:0;background:none;color:var(--ink-x);position:relative;top:0;left:-12px')) e.push('.qz .q-header .icon-btn must be color:var(--ink-x);position:relative;top:0;left:-12px');
+        if (!rule('.qz .q-header .icon-btn').includes('position:relative;top:0;left:-12px')) e.push('.qz .q-header .icon-btn must be position:relative;top:0;left:-12px');
         if (rule('.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li') !== 'width:30px;height:30px') e.push('the X and the Back must be drawn 30 px, by one rule (.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li; 3.307.1)');
         const G = '<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter">', js = scripts.join('\n');
         if (!js.includes("close: '" + G + '<path d="M16.29 7.71L12 12L16.29 16.29"/><path d="M7.71 7.71L12 12"/><path d="M7.71 16.29L12 12"/></g>\'')) e.push('the X must be drawn of the arrow\'s own arms (LI_PATHS.close, 3.307.1)');
         if (!js.includes("arrow: '" + G + '<path d="M11 7.71L6.71 12L11 16.29"/><path d="M6.71 12H18.7"/></g>\'')) e.push('the Back must be drawn as in 3.305.3 (LI_PATHS.arrow)');
-        if (!/(^|;)--ink-x:#5C5C5C(;|$)/.test(root) || !/(^|;)--ink-x:#A3A3A3(;|$)/.test(light)) e.push('--ink-x must be #5C5C5C (dark) and #A3A3A3 (light)');
         return e;
       } },
     { what: 'the question\'s words at 450 (--fw-q), its Hindi in Tiro Devanagari Hindi (tiro-hi, one weight; 3.145.0, the owner, 6 Dec 2026)', since: '3.38.3', status: 'FINAL, the owner, 19 Nov 2026; Tiro Devanagari Hindi (3.145.0) FINAL, the owner, 6 Dec 2026',
@@ -373,9 +372,9 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
     { what: 'the practice X, its dots and every Back on one line: their centres 40 px down', since: '3.71.0', status: 'FINAL, the owner, 27 Nov 2026',
       test: () => {
         const e = [], has = (sel, body) => { if (rule(sel) !== body) e.push(sel + ' must be exactly ' + body); };
-        has('.qz:not(.paper)>.q-header', 'padding-top:2px');   // 3.198.0 (the owner): the bar is pinned. 3.307.1 padding, not a line: a line is cut to whole screen pixels, and the X stood one pixel off the arrow on many phones
-        has('.page.tr>.tr-top', 'padding-left:4px;padding-right:4px'); if (!rule('.tr-top').includes('height:56px;padding:012px8px')) e.push('.tr-top must hold height:56px;padding:0 12px 8px: Training\'s X with the others (3.307.1)');
-        if (!rule('.icon-btn[data-act=back]').includes('position:relative;top:-22px;left:-12px')) e.push('.icon-btn[data-act=back] must stand top:-22px;left:-12px (3.217.0: on the quiz X\'s line)');
+        has('.qz:not(.paper)>.q-header', 'padding-top:12px;padding-bottom:0;margin-bottom:-2px');   // 3.198.0 (the owner): the bar is pinned. 3.307.1 padding, not a line: a line is cut to whole screen pixels, and the X stood one pixel off the arrow on many phones
+        has('.page.tr>.tr-top', 'padding-left:4px;padding-right:4px'); if (!rule('.tr-top').includes('height:56px;padding:12px12px0')) e.push('.tr-top must hold height:56px;padding:12px 12px 0: Training\'s X with the others (3.307.1)');
+        if (!rule('.icon-btn[data-act=back]').includes('position:relative;top:-12px;left:-12px')) e.push('.icon-btn[data-act=back] must stand top:-12px;left:-12px (3.334.0: on the quiz X\'s line)');
         has('.sub-header.titled', 'margin-top:-6px');
         return e;
       } },
@@ -651,7 +650,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
       } }
     ,{ what: 'a message is the cover\'s glass, clearer on a plain page, small, with no line and no shadow (row 58; measured in "messages in glass")', since: '3.321.0, 3.332.0', status: 'FINAL, the owner, 31 Dec 2026; the clearer glass 2 Jan 2027',
       test: () => { const e = [];
-        for (const line of [".toast{position:absolute;left:0;right:0;bottom:132px;text-align:center;pointer-events:none;visibility:hidden;transition:visibility var(--t-fade) var(--ease-std);z-index:70}", ".toast.show{visibility:visible}.toast.show>span{opacity:1}", ".toast.at-top{bottom:auto;top:56px;top:calc(56px + env(safe-area-inset-top))}", ".toast>span{display:inline-block;max-width:86%;opacity:0;transition:opacity var(--t-fade) var(--ease-std);background:var(--bg);color:var(--ink);border-radius:var(--r-pill);padding:8px 16px;font-size:var(--fs-sm);font-weight:600;line-height:1.4;letter-spacing:var(--ls-sm)}", "@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.toast>span{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}}", ".toast .li{margin:-2px 8px 0 -4px;color:var(--toast-star)}", "if (elToast.classList.contains('show') && elToast.firstChild && elToast.textContent !== msg) over(elToast.firstChild, put); else put();", "toastTimer = setTimeout(function () { elToast.classList.remove('show'); }, 2400);", ".toast.clear>span{background:var(--ms-gl);-webkit-backdrop-filter:blur(10px) saturate(180%);backdrop-filter:blur(10px) saturate(180%)}", ".toast.at-head{bottom:auto;top:40px;top:calc(40px + env(safe-area-inset-top))}", "--ms-gl:rgba(255,255,255,.16);", "--ms-gl:rgba(20,20,20,.08);", "--cv-gl:rgba(40,40,40,.68);", "--cv-gl:rgba(255,255,255,.52);"])
+        for (const line of [".toast{position:absolute;left:0;right:0;bottom:132px;text-align:center;pointer-events:none;visibility:hidden;transition:visibility var(--t-fade) var(--ease-std);z-index:70}", ".toast.show{visibility:visible}.toast.show>span{opacity:1}", ".toast.at-top{bottom:auto;top:56px;top:calc(56px + env(safe-area-inset-top))}", ".toast>span{display:inline-block;max-width:86%;opacity:0;transition:opacity var(--t-fade) var(--ease-std);background:var(--bg);color:var(--ink);border-radius:var(--r-pill);padding:8px 16px;font-size:var(--fs-sm);font-weight:600;line-height:1.4;letter-spacing:var(--ls-sm)}", "@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.toast>span{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}}", ".toast .li{margin:-2px 8px 0 -4px;color:var(--toast-star)}", "if (elToast.classList.contains('show') && elToast.firstChild && elToast.textContent !== msg) over(elToast.firstChild, put); else put();", "toastTimer = setTimeout(function () { elToast.classList.remove('show'); }, 2400);", ".toast.clear>span{background:var(--ms-gl);-webkit-backdrop-filter:blur(10px) saturate(180%);backdrop-filter:blur(10px) saturate(180%)}", ".toast.at-head{bottom:auto;top:52px;top:calc(52px + env(safe-area-inset-top))}", "--ms-gl:rgba(255,255,255,.16);", "--ms-gl:rgba(20,20,20,.08);", "--cv-gl:rgba(40,40,40,.68);", "--cv-gl:rgba(255,255,255,.52);"])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
@@ -769,7 +768,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (/keyBurst|thock\(|hiss\(/.test(scripts.join('\n'))) e.push('the harsh key of 3.278.0 stays gone (keyBurst, thock, hiss)');
         return e;
       } }
-    ,{ what: 'the four icons of the bottom bar, the owner\'s own drawings: Home, Topics, Progress, You (row 64; as worked out in step 2e, their place and size measured in "every course alike")', since: '3.325.0, You cut below 3.329.0, Brilliant\'s size 3.333.0, You\'s cut 3.334.0', status: 'FINAL, the owner, 31 Dec 2026; You cut below at the owner\'s request, 1 Jan 2027, in the shape he picked, 2 Jan 2027; as large as Brilliant\'s at the owner\'s request, 2 Jan 2027',
+    ,{ what: 'the four icons of the bottom bar, the owner\'s own drawings: Home, Topics, Progress, You (row 64; as worked out in step 2e, their place and size measured in "every course alike")', since: '3.325.0, You cut below 3.329.0, Brilliant\'s size 3.333.0, You\'s cut 3.335.0', status: 'FINAL, the owner, 31 Dec 2026; You cut below at the owner\'s request, 1 Jan 2027, in the shape he picked, 2 Jan 2027; as large as Brilliant\'s at the owner\'s request, 2 Jan 2027',
       test: () => { const e = [], nav = (html.match(/<nav class="bottom-nav"[\s\S]*?<\/nav>/) || [''])[0];
         for (const [tab, svg] of [
           ['home', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.097L23.8656 9.7178L19.3333 23.6667H14.3333V16.3333H9.6667V23.6667H4.6667L0.1344 9.7178z"/></svg>'],
@@ -814,6 +813,23 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
             + .052 * bump(t, .22, .073) * Math.sin(2 * Math.PI * 6.49 * (t - .22) + 2.75) + (t < 9 ? .07 * turn(.28 * t) * Math.sin(Math.PI * t / 9) ** 2 : 0); };
         let off = 0; for (let i = 0; i < 576; i++) off = Math.max(off, Math.abs(box.wave(i / 48) - lock(i / 48)));
         if (!(off < .0005)) e.push('the sound of Continue is not the one that was locked: up to ' + off.toFixed(4) + ' of full scale away from it');
+        return e;
+      } }
+    ,{ what: 'the Back\'s arrow, and its change into the X and back: its strokes only slide, 300 ms (row 68; the drawing, the motion and the hand-over to the pixel measured in "every course alike")', since: '3.305.3, 3.307.1', status: 'FINAL, the owner, 2 Jan 2027',
+      test: () => { const e = [];
+        for (const line of ['arrow: \'<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M11 7.71L6.71 12L11 16.29"/><path d="M6.71 12H18.7"/></g>\'',
+                            "var NAV_MS = 300, NAV_EASE = 'cubic-bezier(.35,.1,.55,1)';", 't = { duration: NAV_MS, easing: NAV_EASE, fill: \'both\' };',
+                            "var NAV_PART = [['M16.29 7.71L12 12L16.29 16.29', -5.29, 0], ['M7.71 7.71L12 12', -1, 4.29], ['M7.71 16.29L12 12', -1, -4.29]], NAV_SHAFT = ['M6.71 12H18.7', 6.71, 5.29, 11.99];",
+                            'end = box.animate([{ opacity: 1 }, { opacity: 1 }], { duration: ms });', 'if (svg) btn.animate([{ opacity: 0 }, { opacity: 0 }], { duration: ms });', 'ms = fly ? TR_RP_MS * 0.44 : NAV_MS;', 'if (nav) { navMorph(nav);'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        if (rule('.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li') !== 'width:30px;height:30px') e.push('the Back must be drawn 30 px, by one rule with the X');
+        return e;
+      } }
+    ,{ what: 'every Back and every X stands in the cover\'s round patch, in the same place, and moves as the cover\'s Back (row 69; place, size, colour and motion measured in "every course alike")', since: '3.334.0', status: 'FINAL, the owner, 2 Jan 2027',
+      test: () => { const e = [], M = '.icon-btn[data-act=back],.icon-btn[data-act=quit],.tr-x,.sm-top .icon-btn[data-act=home]';
+        if (!html.includes(M + '{border:0;background:var(--ms-gl);color:var(--ink);transition:transform calc(.22 * var(--t-rp-tap)) var(--ease-std)}')) e.push('every Back and X must take its patch and its ink from one rule: ' + M);
+        if (rule('.icon-btn[data-act=back].sw,.icon-btn[data-act=quit].sw,.tr-x.sw,.sm-top .icon-btn[data-act=home].sw') !== 'transform:scale(1.15)') e.push('under the finger they must grow to 1.15, as the cover\'s');
+        for (const line of ["elPhone.addEventListener('pointerdown', navSwell, true);", 'ACTIONS.back = function (el) { navTapped(el); appBack(); };', 'ACTIONS.quit = function (el) { navTapped(el); askQuit(); };', "{ transform: 'translate3d(-40px,0,0)' }], { duration: ms, easing: 'cubic-bezier(.4,0,1,1)', fill: 'both' }"]) if (!html.includes(line)) e.push('the app must keep: ' + line);
         return e;
       } }
   ];
@@ -1049,7 +1065,7 @@ const server = http.createServer((req, res) => {
       if (l !== 24 || g !== 24) out.push(String(e.className).split(' ')[0] + ' ' + name(e) + ' stands ' + l + ' / ' + g + ' px from the sides, not 24');
     });
     var back = root.querySelector('.sub-header [data-act=back], .au-top [data-act=back], .sm-top [data-act=home]');
-    if (back && shown(back)) { var br = back.getBoundingClientRect(); if (Math.round(br.left) !== 12 || Math.round(br.top) !== 2) out.push('the top-left mark stands at ' + Math.round(br.left) + ',' + Math.round(br.top) + ', not 12,2 (the place of the quiz X, 3.217.0)'); }
+    if (back && shown(back)) { var br = back.getBoundingClientRect(); if (Math.round(br.left) !== 12 || Math.round(br.top) !== 12) out.push('the top-left mark stands at ' + Math.round(br.left) + ',' + Math.round(br.top) + ', not 12,12 (the place of the quiz X, 3.334.0)'); }
     var sh = root.querySelector('.sub-header');
     if (sh && shown(sh)) { var n = sh.nextElementSibling, air = 0; while (n && !shown(n)) { if (n.classList.contains('lo-sp')) air += n.getBoundingClientRect().height; n = n.nextElementSibling; }   // 3.322.0 a page's free room (.lo-sp) under 2 px high is not seen as a block: it is no part of the 16 px
       if (n && !n.classList.contains('sub')) { var gap = Math.round(n.getBoundingClientRect().top - sh.getBoundingClientRect().bottom - air); if (gap !== 16) out.push('the header is ' + gap + ' px over the first block, not 16'); } }
@@ -1642,11 +1658,12 @@ const server = http.createServer((req, res) => {
       await lines('Settings');
       if (mb.length) throw new Error("the menu's icons: " + mb.slice(0, 4).join('; '));
       // 0. 3.305.3, 3.307.1 (the owner: "100 % consistent") the X and the Back are twins, everywhere: one line, square ends, a sharp point, one grey, as tall as each other, in one place to the pixel
-      const twin = (arrow, at) => page.evaluate(([arrow, at]) => { const o = [], t = document.createElement('i'), P = document.querySelector('.phone').getBoundingClientRect(); t.style.color = 'var(--ink-x)'; document.body.appendChild(t); const x = getComputedStyle(t).color; t.remove();
+      const twin = (arrow, at) => page.evaluate(([arrow, at]) => { const o = [], t = document.createElement('i'), P = document.querySelector('.phone').getBoundingClientRect(); t.style.color = 'var(--ink)'; document.body.appendChild(t); const x = getComputedStyle(t).color; t.remove();
         const L = [...document.querySelectorAll(at)].filter(e => e.offsetWidth); if (L.length !== 1) o.push(L.length + ' marks'); for (const e of L) { const v = e.querySelector('.li'), b = v.querySelector('g').getBBox(), r = v.getBoundingClientRect(), cover = e.matches('.pf-bk');
           for (const p of v.querySelectorAll('path')) { const c = getComputedStyle(p); if (c.strokeWidth !== '2px' || c.strokeLinecap !== 'butt' || c.strokeLinejoin !== 'miter' || (!cover && c.stroke !== x)) o.push('its line, ends or grey: ' + [c.strokeWidth, c.strokeLinecap, c.strokeLinejoin, c.stroke]); }
           if (Math.abs(b.height - 8.58) > .02 || Math.abs(b.width - (arrow ? 11.99 : 8.58)) > .02) o.push('its size: ' + b.width + ' x ' + b.height);
-          if (!cover && [r.left - P.left, r.top - P.top, r.width, r.height].join() !== '19,9,30,30') o.push('its place: ' + [r.left - P.left, r.top - P.top, r.width, r.height]); } return o.join('; '); }, [arrow, at]);
+          if (!cover && [r.left - P.left, r.top - P.top, r.width, r.height].join() !== '19,19,30,30') o.push('its place: ' + [r.left - P.left, r.top - P.top, r.width, r.height]);
+          const B = e.getBoundingClientRect(), C = getComputedStyle(e), k = document.documentElement.getAttribute('data-theme') === 'light' ? 'rgba(20, 20, 20, 0.08)' : 'rgba(255, 255, 255, 0.16)'; if (!cover && ([B.left - P.left, B.top - P.top, B.width, B.height].join() !== '12,12,44,44' || C.borderRadius !== '50%' || C.borderTopWidth !== '0px' || C.backgroundColor !== k)) o.push('its patch (row 69): ' + [B.left - P.left, B.top - P.top, B.width, B.height, C.borderRadius, C.backgroundColor]); } return o.join('; '); }, [arrow, at]);
       const same = async (n, arrow, at) => { const e = await twin(arrow, at); if (e) throw new Error(n + ': ' + e); };
       /* the change from the one to the other: only slides and fades (the graphics chip's own work: it goes on while the page is busy), and when the real mark takes over not one pixel changes */
       const carry = async (n, q) => {
@@ -1654,7 +1671,7 @@ const server = http.createServer((req, res) => {
           A.forEach(x => { x.effect.getKeyframes().forEach(f => Object.keys(f).forEach(y => k.add(y))); x.pause(); x.currentTime = x.effect.getComputedTiming().endTime - .01; }); document.getAnimations().forEach(x => { if (!A.includes(x) && x.effect.getComputedTiming().endTime < 1e5) x.finish(); });
           return document.querySelectorAll('.nav-morph svg').length + ' ' + [...k].filter(y => !/^(offset|easing|composite|computedOffset)$/.test(y)).sort(); }, q);
         if (m !== (reduce ? '0 ' : '4 opacity,transform')) throw new Error(n + ', its motion: ' + m);
-        await page.waitForTimeout(200); const clip = { x: 12, y: 2, width: 44, height: 44 }, a = (await page.screenshot({ clip })).toString('base64');
+        await page.waitForTimeout(200); const clip = { x: 8, y: 8, width: 52, height: 52 }, a = (await page.screenshot({ clip })).toString('base64');
         await page.evaluate(() => window.__nav.forEach(x => x.finish())); await page.waitForTimeout(500); const b = (await page.screenshot({ clip })).toString('base64');
         const d = await page.evaluate(async L => { const D = []; for (const u of L) { const i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d'); x.drawImage(i, 0, 0); D.push(x.getImageData(0, 0, i.width, i.height).data); }
           return D[0].filter((v, i) => Math.abs(v - D[1][i]) > 3).length + ' ' + document.querySelectorAll('.nav-morph').length; }, [a, b]);
@@ -1666,7 +1683,14 @@ const server = http.createServer((req, res) => {
         const b = await page.evaluate(q => { const e = [...document.querySelectorAll(q)].find(e => e.offsetWidth), r = e.getBoundingClientRect(); window.__tap1 = 0; if (!e.__tap1) { e.__tap1 = true; e.addEventListener('click', () => window.__tap1++); } return [r.left + r.width / 2, r.top + r.height / 2]; }, q);
         await th('touchStart', b[0], b[1]); for (let i = 1; i <= 4; i++) await th('touchMove', b[0] + dx * i / 4, b[1] + dy * i / 4); await th('touchEnd'); await page.waitForTimeout(want ? 900 : 300);
         const got = await page.evaluate(() => window.__tap1); if (got !== want) throw new Error(n + ', the finger slid ' + dy + ' px: tapped ' + got + ' times, not ' + want); } };
-      await same("Settings' Back", true, '#screens .icon-btn[data-act=back]'); await slidTap("Settings' Back", '#screens .icon-btn[data-act=back]'); await same("the open cover's Back", true, '.pf-bk');
+      await same("Settings' Back", true, '#screens .icon-btn[data-act=back]');
+      // 3.334.0 (row 69) under the finger the patch grows to 1.15; tapped, the mark flies 40 px on, out of it, in 220 ms; with motion reduced neither
+      await th('touchStart', 34, 34); await page.waitForTimeout(250); const grown = await page.evaluate(() => (document.querySelector('#screens .icon-btn[data-act=back]').getBoundingClientRect().width / 44).toFixed(2));
+      await page.evaluate(() => { window.__fly = ''; const o = new MutationObserver(() => { const b = document.querySelector('.nav-morph'); if (!b || window.__fly) return; window.__fly = document.getAnimations().filter(a => a.effect.target && a.effect.target.closest('.nav-morph .nm-p')).map(a => a.effect.getComputedTiming().duration + ' ' + a.effect.getKeyframes().slice(-1)[0].transform).join(); }); o.observe(document.querySelector('.phone'), { childList: true }); window.__flyO = o; });
+      await th('touchEnd'); await page.waitForTimeout(900); const fly = await page.evaluate(() => { window.__flyO.disconnect(); return window.__fly + ' ' + document.querySelectorAll('.nav-morph').length; });
+      if (grown + ' ' + fly !== (reduce ? '1.00  0' : '1.15 220 translate3d(-40px, 0px, 0px) 0')) throw new Error("Settings' Back, its motion: " + grown + ' ' + fly);
+      await page.locator('.prof-gear').click(); await page.waitForTimeout(1100);
+      await slidTap("Settings' Back", '#screens .icon-btn[data-act=back]'); await same("the open cover's Back", true, '.pf-bk');
       // 3.307.3 (the owner) on the open cover the arrow is as large as every other Back (30 px drawn, see same() above), in the middle of its 44 px round, no line round that
       const cb = await page.evaluate(() => { const o = [], k = document.querySelector('.pf-bk .li').getBoundingClientRect(), y = document.querySelector('.pf-bk'), z = y.getBoundingClientRect(), g = k.width - 30;
         if (Math.abs(g) > .05) o.push('not as large as every other Back: ' + g.toFixed(2) + ' px'); if (Math.abs(k.left + k.width / 2 - z.left - z.width / 2) > .1 || Math.abs(k.top + k.height / 2 - z.top - z.height / 2) > .1) o.push('not in the middle'); if (getComputedStyle(y).borderTopWidth !== '0px' || Math.abs(z.width - 44) > .1 || Math.abs(z.height - 44) > .1) o.push('a line round it, or not 44 px'); return o.join('; '); });
@@ -1937,7 +1961,7 @@ const server = http.createServer((req, res) => {
       await go(['profile-edit']); await page.locator('#screens > .screen:not(.scr-rdy) [data-act=edit-name]').first().click(); await page.waitForTimeout(500); await page.locator('#modal input').first().fill('Test name'); await page.locator('#modal .btn-neutral').last().click();
       await page.waitForFunction(() => { const s = document.querySelector('.toast.show>span'); return s && s.textContent === 'Name updated.' && +getComputedStyle(s).opacity > .99; }, null, { timeout: 3000 });
       const T = await page.evaluate(() => { const s = document.querySelector('.toast>span'), c = getComputedStyle(s), r = s.getBoundingClientRect(); return { b: c.backgroundColor, f: c.backdropFilter || c.webkitBackdropFilter, top: Math.round(r.top), h: Math.round(r.height), on: [...document.querySelectorAll('#screens > .screen:not(.scr-rdy) [data-act], #screens > .screen:not(.scr-rdy) .sub-title')].filter(e => { const q = e.getBoundingClientRect(); return q.width && q.top < r.bottom - .5 && q.bottom > r.top + .5 && q.left < r.right && q.right > r.left; }).length }; });
-      if (T.b !== (reduce ? 'rgba(20, 20, 20, 0.08)' : 'rgba(255, 255, 255, 0.16)') || !/blur\(10px\)/.test(T.f) || T.top !== 40 || T.h !== 36 || T.on) throw new Error('3.332.0 a message on a plain page: ' + JSON.stringify(T));
+      if (T.b !== (reduce ? 'rgba(20, 20, 20, 0.08)' : 'rgba(255, 255, 255, 0.16)') || !/blur\(10px\)/.test(T.f) || T.top !== 52 || T.h !== 36 || T.on) throw new Error('3.332.0 a message on a plain page: ' + JSON.stringify(T));
       ok(label);
     } catch (e) { bad(label + ' — ' + String(e.message).split('\n')[0]); }
     await ctx.close();
