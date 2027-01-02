@@ -6473,7 +6473,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.339.0',
+  VERSION: '3.340.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -7798,7 +7798,7 @@ function playKey() {
   s = actx.createBufferSource(); g = actx.createGain(); keyLast = i; keyAt = at; keyOut = g;
   s.buffer = KEYS[i]; s.connect(g); g.connect(actx.destination); s.start(at);
 }
-/* A SOUND OUT OF SHORT WAVES (3.338.0), for Continue and for a right answer. Each line: start, rise (ms), Hz, fall (ms), how strong, phase. Each wave is made of its own last
+/* A SOUND OUT OF SHORT WAVES (3.338.0), for Continue, a right answer and a drag's steps. Each line: start, rise (ms), Hz, fall (ms), how strong, phase. Each wave is made of its own last
    two samples, without a sine for each, so that a cheap phone draws it at once; once into memory, then straight to the phone: the limiter cuts so short a sound */
 function waveSnd(W, ms, loud) {
   var r = actx.sampleRate, n = Math.round(r * ms / 1000), snd = actx.createBuffer(1, n, r), d = snd.getChannelData(0), i, j, k, w, turn, fall, a, b, c, v, end;
@@ -7864,6 +7864,41 @@ function playGo() {
   if (BUS) { g = BUS.out.gain; g.cancelScheduledValues(t); g.setValueAtTime(1, t); g.linearRampToValueAtTime(0.7, t + 0.002); g.setValueAtTime(0.7, t + 0.008); g.linearRampToValueAtTime(1, t + 0.05); }
   s = actx.createBufferSource(); s.buffer = GO_SND; s.connect(actx.destination); s.start(t);
 }
+/* 3.340.0 (the owner, 2 Jan 2027, on a recording of a handle drawn along a line, step by step: "now copy the drag's tick exactly too") THE TICK OF A DRAG: heard as what is under
+   the finger goes over to its next step, as there. Measured from the recording's ticks (22, all one and the same) and drawn here anew (not the recording itself): 99.97 % the same wave,
+   nothing added and nothing left out. A finger that goes over several steps in one moment is heard once (there it is that many times as loud), and no sooner than STEP_GAP after the
+   last, about as close as in the recording; so a sound still asleep wakes with one tick, not with a row of them */
+var STEP_MS = 82, STEP_LOUD = 1.6, STEP_GAP = 0.025, STEP_SND = null, stepAt = -1, STEP_WAVES = [
+  [0.038, 0.05, 9994.8, 1.09, 0.00053, -2.933], [0.073, 0.05, 10631.5, 6.45, 0.00067, -0.107], [0.166, 0.05, 131.2, 24.937, 0.00016, 1.417],
+  [0.181, 0.05, 8228.8, 0.359, 0.00332, 0.58], [0.197, 0.05, 11910.1, 2.272, 0.00082, -1.364], [0.243, 0.05, 8733, 8.73, 0.0003, -0.909],
+  [0.416, 0.05, 13127, 13.632, 0.00015, -1.299], [0.589, 0.05, 13565.4, 5.141, 0.0003, -1.422], [0.751, 0.05, 12581.7, 3.489, 0.00024, -2.177],
+  [0.937, 0.05, 7091.3, 0.586, 0.00131, 0.638], [1.146, 0.05, 13999.4, 4.094, 0.00041, 2.039], [1.679, 0.05, 9508.4, 3.854, 0.00061, -0.25],
+  [1.83, 0.05, 6241.4, 5.316, 0.0004, -1.889], [1.937, 0.05, 7875.2, 1.831, 0.00097, -2.264], [2.125, 0.05, 5333.2, 4.883, 0.00036, 1.063],
+  [2.897, 0.05, 7200.1, 0.516, 0.00423, -2.973], [3.126, 0.05, 11175.4, 4.213, 0.00072, -1.278], [3.14, 0.05, 9191.8, 0.255, 0.00773, 2.234],
+  [3.449, 0.05, 117, 50.873, 0.00017, -1.888], [3.739, 0.05, 12693, 0.33, 0.00209, -1.338], [3.979, 0.05, 9393.5, 7.85, 0.00046, 2.209],
+  [4.438, 0.05, 9230.6, 5.083, 0.00049, 1.037], [4.553, 0.05, 13463.4, 3.864, 0.00044, -2.126], [4.786, 0.05, 6088.9, 2.611, 0.00068, -3.084],
+  [4.984, 0.05, 6598.4, 2.603, 0.00062, -2.37], [5.679, 0.05, 1325.8, 0.261, 0.01269, 1.661], [5.748, 0.05, 11980.5, 0.129, 0.05537, 2.069],
+  [5.8, 0.05, 6550, 0.162, 0.13811, -1.561], [5.844, 0.05, 90, 1.478, 0.03706, 2.9], [5.894, 0.05, 19000, 0.05, 0.11271, 0.688],
+  [5.931, 0.05, 9787.7, 0.139, 0.36754, -2.195], [5.931, 0.05, 30, 0.989, 0.13768, -0.046], [6.024, 0.05, 14199.3, 0.136, 0.1385, 3.066],
+  [6.096, 0.05, 12134.3, 0.238, 0.14285, 1.85], [6.28, 0.05, 1933.8, 1.365, 0.00484, 0.913], [6.292, 0.05, 5382.9, 0.415, 0.01093, -1.813],
+  [6.299, 0.05, 8823.7, 0.258, 0.05717, 1.041], [6.57, 0.05, 11392.7, 0.517, 0.00232, 0.309], [6.75, 0.05, 7537.9, 1.521, 0.00064, 1.911],
+  [7.459, 0.05, 8967.8, 0.847, 0.002, -1.74], [7.512, 0.05, 210.1, 11.643, 0.00105, 2.69], [8.145, 0.05, 12149.8, 1.362, 0.00044, 0.795],
+  [8.332, 0.05, 10157.4, 1.399, 0.00044, -1.615], [9.823, 0.05, 9888.3, 2.224, 0.0005, 3.007], [10.509, 0.05, 11698.7, 4.742, 0.00032, 0.51],
+  [11.872, 0.05, 12476.7, 2.204, 0.00052, -0.964], [11.896, 0.05, 7373.7, 5.317, 0.00016, -0.83], [13.016, 0.05, 10940.7, 2.342, 0.00052, 2.202],
+  [13.159, 0.05, 1206, 0.157, 0.0018, -1.832], [13.268, 0.05, 9950.3, 0.369, 0.00199, -1.416], [13.297, 0.05, 236, 8.322, 0.0012, -2.571],
+  [13.769, 0.05, 8936.3, 1.727, 0.00036, 1.861], [13.774, 0.05, 12301.1, 2.012, 0.0005, 1.257], [15.131, 0.05, 30.1, 11.723, 0.00417, 0.123],
+  [15.459, 0.05, 270.2, 10.074, 0.00038, -1.178], [17.55, 0.05, 10342.2, 0.61, 0.00059, 1.522], [20.139, 0.05, 831.2, 2.387, 0.00034, -0.228],
+  [20.614, 0.05, 11795.9, 0.29, 0.00154, -2.331], [21.086, 0.05, 31.9, 4.741, 0.0193, 3.134], [22.285, 0.05, 47.5, 11.254, 0.01658, -1.722],
+  [22.285, 0.05, 30, 3.628, 0.0174, 1.214], [48.164, 0.05, 177.5, 18.367, 0.00011, -2.724], [68.678, 0.05, 60.1, 60, 0.00014, 1.893],
+  [69.668, 0.05, 416, 15.568, 0.00004, -2.283]
+];
+function stepLoad() { if (actx && !STEP_SND) STEP_SND = waveSnd(STEP_WAVES, STEP_MS, STEP_LOUD); }
+function playStep() {
+  var s, t = actx.currentTime;
+  if (t - stepAt < STEP_GAP) return;
+  stepAt = t; stepLoad();
+  s = actx.createBufferSource(); s.buffer = STEP_SND; s.connect(actx.destination); s.start(t);
+}
 function tone(freq, start, dur, vol, type, att) {
   var o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + start;
   o.type = type || 'sine'; o.frequency.value = freq;
@@ -7878,7 +7913,7 @@ function tone(freq, start, dur, vol, type, att) {
 function warmAudio() {
   if (actx || (user && !user.settings.sound)) return;               // (3.331.0 before sign-in the default, on, as the vibration's)
   try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); } catch (e) { /* no audio */ }
-  loadSounds(); setTimeout(keyLoad, 200); setTimeout(goLoad, 100); setTimeout(okLoad, 400);
+  loadSounds(); setTimeout(keyLoad, 200); setTimeout(goLoad, 100); setTimeout(okLoad, 400); setTimeout(stepLoad, 500);
 }
 /* 3.43.0 THE OWNER'S SOUNDS (approved 20 Nov 2026, softened in 3.43.1), kept inside the app as 16 kHz WAV (the sound has nothing above 7 kHz):
    right — a sweet rising run E4 G4 C5 E5 G5 (70 ms apart) that ends on a soft C major chord, over three soft low pulses
@@ -7938,8 +7973,8 @@ function pop(el, by) {                                              // by: how f
   try { el.animate([{ transform: 'scale(1)', easing: 'cubic-bezier(.2,0,0,1)' }, { transform: 'scale(' + (1 + (by || 0.03)) + ')', offset: 0.3, easing: EASE.pop }, { transform: 'scale(1)' }], { duration: MOTION.pop.ms }); } catch (e) { /* */ }
 }
 /* 3.16.0 SENSES — what each moment sounds and feels like, in one table. Code calls sense('…'), so a moment is changed in one
-   place. Sound and vibration each have their switch in Settings. Only learning moments and the
-   buttons that are as Continue (3.331.0, goBtn) make a sound (never a tab or a menu); phones without the Vibration API (iPhones) simply stay still. */
+   place. Sound and vibration each have their switch in Settings. Only learning moments, the
+   buttons that are as Continue (3.331.0, goBtn) and a drag's steps (3.340.0) make a sound (never a tab or a menu); phones without the Vibration API (iPhones) simply stay still. */
 var SENSE = {
   select:    { h: 'tap' },                  // an option chosen, a tab or a menu chip changed
   correct:   { s: 'ok', h: 'ok' },          // Check: right — the owner's sound (3.43.1): a sweet run over soft pulses that grow, felt on each
@@ -7949,6 +7984,7 @@ var SENSE = {
   refuse:    { h: 'no' },                   // a locked chapter; Sign in before the form is right
   fail:      { h: 'fail' },                 // the network failed during something the student started
   go:        { s: 'go' },                   // 3.331.0 Continue and every button that is as Continue: heard, never felt (the owner)
+  step:      { s: 'step' },                 // 3.340.0 what a finger drags goes over to its next step: heard (the owner); what is felt there is each place's own
   confirm:   { h: 'yes' }                   // a pack unlocked, a pack given (admin)
 };
 function sense(ev) { var e = has(SENSE, ev) ? SENSE[ev] : null; if (!e) return; if (e.s) sfx(e.s); if (e.h) feel(e.h); }
@@ -7980,6 +8016,7 @@ function sfx(kind) {
     }
     else if (kind === 'key') playKey();            // 3.323.0 a tick and a tock, recorded
     else if (kind === 'go') playGo();   // 3.331.0 Continue and every button that is as Continue
+    else if (kind === 'step') playStep();          // 3.340.0 a drag's steps
     else if (kind === 'shown') {                   // 3.262.0 (the owner's pick A) an answer the app shows by itself turns green: two soft bells (C6 E6)
       tone(1047, 0, 0.32, 0.07); tone(2094, 0, 0.18, 0.012); tone(1319, 0.09, 0.38, 0.07); tone(2638, 0.09, 0.2, 0.012);
     }
@@ -12581,7 +12618,7 @@ function trmLevel(c, l) {
       function set(i) { if (mode) on[i] = 1; else delete on[i]; c.buzz(4); paint(); }
       set(f);
       try { if (s.setPointerCapture && ev.pointerId !== undefined) s.setPointerCapture(ev.pointerId); } catch (e) {}
-      function mv(e) { var i = where(e); if (i >= 0 && !!on[i] !== mode) set(i); }
+      function mv(e) { var i = where(e); if (i >= 0 && !!on[i] !== mode) { set(i); c.sense('step'); } }   // (3.340.0 a drag's tick at each part it comes to)
       function up() { s.removeEventListener('pointermove', mv); s.removeEventListener('pointerup', up); s.removeEventListener('pointercancel', up); }
       s.addEventListener('pointermove', mv); s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up);
     });
@@ -13295,6 +13332,7 @@ function dSafeTop() {   // the phone's own bar over the page (0 where there is n
 function dTick(d) {
   var t = Date.now(), dt = d.lt ? t - d.lt : 999, ms = dt > 160 ? 12 : dt > 80 ? 7 : dt > 40 ? 3 : 0;
   d.lt = t;
+  sense('step');                                   // 3.340.0 (the owner) and heard: a drag's tick
   if (ms) buzz(ms);
 }
 /* 3.72.0 (the owner) A SWIPE turns the question: slid left, the next; slid right, the one before. A set goes back over the
@@ -13879,7 +13917,7 @@ function gMove(ev) {
   }
   if (over !== d.over) {
     if (d.over >= 0 && cards[d.over]) cards[d.over].classList.remove('drop');
-    if (over >= 0) { cards[over].classList.add('drop'); sense('select'); }
+    if (over >= 0) { cards[over].classList.add('drop'); sense('select'); sense('step'); }   // (3.340.0 heard too: a drag's tick)
     d.over = over;
   }
 }
@@ -15090,7 +15128,7 @@ AFTER['dp-edit'] = function (sc) {
       st.visibility = Math.abs(t) > 1.2 ? 'hidden' : ''; st.opacity = (1 - 0.45 * d).toFixed(3);
       st.transform = st.webkitTransform = 'translate3d(' + (DE_R * Math.sin(t)).toFixed(2) + 'px,' + (24 + DE_R * (1 - Math.cos(t))).toFixed(2) + 'px,0) rotate(' + (t * 0.5).toFixed(3) + 'rad) scale(' + (1.18 - 0.34 * d).toFixed(3) + ')';
     }
-    if (n !== shown) { if (shown >= 0) buzz(4); shown = n; K[dpKey(K)] = L[n][0]; dpPut(Q, K); q('.de-fn').textContent = L[n][1]; }
+    if (n !== shown) { if (shown >= 0) { buzz(4); sense('step'); } shown = n; K[dpKey(K)] = L[n][0]; dpPut(Q, K); q('.de-fn').textContent = L[n][1]; }
   }
   function to(n, v) {                              // the ring runs out from the thumb's own speed, with no kick and no swing back
     var x0, t0 = 0, w = 14, k;
