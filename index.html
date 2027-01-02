@@ -6469,7 +6469,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.334.0',
+  VERSION: '3.336.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -7795,7 +7795,7 @@ function playKey() {
   s.buffer = KEYS[i]; s.connect(g); g.connect(actx.destination); s.start(at);
 }
 /* 3.331.0 (the owner, 2 Jan 2027, on a recording of a Continue he finds clear and clean: "exactly this sound, nothing extra"; a longer one with a metal note under it was "cheap"),
-   3.334.0 (the owner, the same day, on that tick without bass: "this was the best one, only a little louder and smoother") THE SOUND OF CONTINUE: the recording's tick, drawn here
+   3.336.0 (the owner, the same day, on that tick without bass: "this was the best one, only a little louder and smoother") THE SOUND OF CONTINUE: the recording's tick, drawn here
    anew (not the recording itself): one 2.13 kHz wave that is gone in 3 ms. No bass, no note, no tail, and none of the two faint, higher touches the recording has before it: they
    were its sharp part. Drawn once into memory and played straight to the phone, as a key: the limiter cuts so short a sound. What else sounds steps back to .75 under it for 4 ms,
    so that the two together are never higher than that sound alone */
@@ -7809,7 +7809,7 @@ function goLoad() {
   r = actx.sampleRate; GO_SND = actx.createBuffer(1, Math.round(r * GO_MS / 1000), r); d = GO_SND.getChannelData(0);
   for (i = 0; i < d.length; i++) d[i] = goWave(i / r * 1000);
 }
-/* 3.334.0 (the owner, 2 Jan 2027, on a recording of a right answer: "copy exactly this sound, nothing extra, 100 %; only a little louder, to suit our sounds") THE SOUND OF A RIGHT
+/* 3.336.0 (the owner, 2 Jan 2027, on a recording of a right answer: "copy exactly this sound, nothing extra, 100 %; only a little louder, to suit our sounds") THE SOUND OF A RIGHT
    ANSWER: a soft knock, then four pairs of notes that rise (D#3 F4, A#3 C5, D#4 G4, A#4 D5), one about every 90 ms, each with its tiny tick (the short waves over 1.2 kHz). Measured from the recording and drawn
    here anew (not the recording itself): 99 % the same wave, twice as strong. Each line: start, rise (ms), Hz, fall (ms), how strong, phase. Each wave is made of its own last two
    samples, without a sine for each, so that a cheap phone draws it at once; once into memory, then straight to the phone */
@@ -7964,7 +7964,7 @@ function sfx(kind) {
     if (kind === 'key') padAwake(true);   // 3.277.0 the keys' sound kept awake while the keypad is in sight
     if (actx.state === 'suspended' && actx.resume) { p = actx.resume(); if (p && p.then) p.then(null, function () {}); }   // 3.276.0 (the owner: a key's sound late or missing) woken and played in the same tap, not only woken
     if (kind === 'bad' && SND.bad) playSnd(SND.bad);                                                    // 3.43.0 a soft low thud
-    else if (kind === 'ok') playOk();              // 3.334.0 a right answer: a knock and four pairs of notes that rise, as in the owner's recording
+    else if (kind === 'ok') playOk();              // 3.336.0 a right answer: a knock and four pairs of notes that rise, as in the owner's recording
     else if (kind === 'tick') {                    // 3.264.2 (the owner, 15 Dec 2026) the XP rolling up: a thin, dry click, as a big volume knob turned (made here)
       tone(3200, 0, 0.012, 0.03, 'square', 0.001); tone(1600, 0, 0.018, 0.04, 'triangle', 0.001);
     }

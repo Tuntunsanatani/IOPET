@@ -203,8 +203,8 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (!rule('.qz .opt-mk .li').includes('width:14px;height:14px;stroke-width:3.2')) e.push('.qz .opt-mk .li must stay 14 px, stroke 3.2');
         if (!rule('.qz .opt-btn.ok-in .opt-mk,.qz .opt-btn.ok-show .opt-mk,.qz .opt-btn.shake .opt-mk,.qz .opt-btn.fade .opt-mk').includes('animation:q-mk-invar(--t-fade)var(--ease-std)var(--q-mark)backwards')) e.push('the marks must come in by q-mk-in (--t-fade, --ease-std, after --q-mark)');
         if (!html.includes('.qz .opt-btn.ok-in .opt-mk path{stroke-dasharray:23;animation:q-tick var(--t-tick) linear calc(var(--q-mark) + var(--t-fade)) both}@keyframes q-tick{from{stroke-dashoffset:23}to{stroke-dashoffset:0}}')) e.push('the chosen right option\'s tick writes itself once its disc is in (3.260.0, the owner)');
-        if (/SND_DATA = \{ ok:/.test(html) || !html.includes("else if (kind === 'shown') {") || !html.includes("else if (kind === 'ok') playOk();") || !html.includes('var OK_MS = 600, OK_LOUD = 2, OK_SND = null, OK_WAVES = [') || !html.includes('  ok: 10,')) e.push('the right sound is the one of the owner\'s recording, a knock and four pairs of notes that rise (3.334.0, the owner), with one light touch, an answer shown by itself rings A; the old dham-dham stays gone (3.262.0, the owner)');
-        { const from = html.indexOf('var OK_MS = '), to = html.indexOf('function playOk()', from), r = 48000;   // 3.334.0 the sound itself, drawn by the app's own code and listened to
+        if (/SND_DATA = \{ ok:/.test(html) || !html.includes("else if (kind === 'shown') {") || !html.includes("else if (kind === 'ok') playOk();") || !html.includes('var OK_MS = 600, OK_LOUD = 2, OK_SND = null, OK_WAVES = [') || !html.includes('  ok: 10,')) e.push('the right sound is the one of the owner\'s recording, a knock and four pairs of notes that rise (3.336.0, the owner), with one light touch, an answer shown by itself rings A; the old dham-dham stays gone (3.262.0, the owner)');
+        { const from = html.indexOf('var OK_MS = '), to = html.indexOf('function playOk()', from), r = 48000;   // 3.336.0 the sound itself, drawn by the app's own code and listened to
           if (from < 0 || to < from) e.push('the sound of a right answer was not found');
           else { let d = []; const box = { Math, actx: { sampleRate: r, createBuffer: (c, n) => { d = new Float32Array(n); return { getChannelData: () => d }; } } };
             require('vm').runInNewContext(html.slice(from, to) + '\nokLoad();', box);
@@ -813,7 +813,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (/gvps[^']*feMergeNode in="SourceGraphic"/.test(html) || /class="gv-r[^;]*filter="url\(#gvps\)"/.test(html)) e.push('one shadow under the whole figure, none on a part of its own (3.281.0, the owner)');
         return e;
       } }
-    ,{ what: 'the sound of Continue: the short, clean tick of the owner\'s recording, smooth, without bass, nothing extra (row 67; touched and listened to in "Continue is heard")', since: '3.331.0, without bass, a little louder and smoother 3.334.0', status: 'FINAL, the owner, 2 Jan 2027; changed at the owner\'s request, 2 Jan 2027',
+    ,{ what: 'the sound of Continue: the short, clean tick of the owner\'s recording, smooth, without bass, nothing extra (row 67; touched and listened to in "Continue is heard")', since: '3.331.0, without bass, a little louder and smoother 3.336.0', status: 'FINAL, the owner, 2 Jan 2027; changed at the owner\'s request, 2 Jan 2027',
       test: () => { const e = [], a = html.indexOf('var GO_MS = '), z = html.indexOf('function playGo()', a), box = { Math };
         for (const line of ['var GO_MS = 12, GO_SND = null;', 'for (i = 0; i < d.length; i++) d[i] = goWave(i / r * 1000);', 's = actx.createBufferSource(); s.buffer = GO_SND; s.connect(actx.destination); s.start(t);',
                             "else if (kind === 'go') playGo();", "go:        { s: 'go' },", "if (b && on) { goHeard = true; sense('go'); }", 'function pressDown(ev) {\n  goDown(ev);'])
@@ -2161,7 +2161,7 @@ const server = http.createServer((req, res) => {
     if (errs.length) bad(label + ' — ' + errs.slice(0, 6).join('; ') + (errs.length > 6 ? ' and ' + (errs.length - 6) + ' more' : '')); else ok(label + ': ' + all.length + ' kinds of keypad in both courses, a key home ' + ups.join(', ') + ' ms after its finger, with motion, with Reduce animations, with the phone\'s reduced motion (' + Math.round((Date.now() - T0) / 1000) + ' s)');
   }
   /* 3.331.0 (the owner, 2 Jan 2027, on a recording of a Continue: "this sound for every button that is as Continue, on any page"; "exactly this
-     sound, nothing extra"; 3.334.0, of the one without bass: "the best, only a little louder and smoother") CONTINUE IS HEARD, in every course, with motion on and off: once at every touch, as the finger comes down, never felt; before sign-in too; Check, Skip, Quit, an
+     sound, nothing extra"; 3.336.0, of the one without bass: "the best, only a little louder and smoother") CONTINUE IS HEARD, in every course, with motion on and off: once at every touch, as the finger comes down, never felt; before sign-in too; Check, Skip, Quit, an
      option and a button not ready keep silent; while the phone's sound still sleeps, once at the lift; not at all with Sound effects off. And the sound itself is listened to */
   {
     const label = 'Continue is heard: one sound for every button that is as Continue', errs = [], T0 = Date.now(); let said = '';
@@ -2186,7 +2186,7 @@ const server = http.createServer((req, res) => {
         if (!await plain()) no('no question with options in the first set');
         await wait(400); const off = await page.locator('.q-dock .btn-check').boundingBox(); await page.evaluate(() => { window.__goN = 0; }); await touch('touchStart', [{ x: off.x + 30, y: off.y + 20 }]); await wait(60); await touch('touchEnd', []); await wait(300); if (await page.evaluate(() => window.__goN)) no('a Check that is not ready sounded');
         await opt(true); await must('an option', '#goPick', '0+0', 300); await must('Check', '.q-dock .btn-check', '0+0', 1700);
-        { const k = await page.evaluate(() => window.__okN || 0); if (k !== 1) no('a right answer\'s own sound was heard ' + k + ' times, not once (3.334.0)'); }
+        { const k = await page.evaluate(() => window.__okN || 0); if (k !== 1) no('a right answer\'s own sound was heard ' + k + ' times, not once (3.336.0)'); }
         await must('Continue after a right answer', '.qr-go.ok', '1+0', 1200); if (await page.evaluate(() => window.__goV)) no('Continue was felt: it is heard, never felt');
         // the phone's sound asleep: a touch may not wake it, the lift does
         await must('Skip', '.q-dock .q-skip', '0+0', 400); await page.locator('.qr-go.plain').waitFor({ timeout: 20000 }); await wait(900); await page.evaluate(() => window.__goCtx.suspend());
