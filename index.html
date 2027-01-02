@@ -103,7 +103,7 @@
      shows it (Brilliant's #2C2C2C on #141414; ours #363636; #E5E5E5 on white), 7 px at 3x = 2.33 px. A browser floors a border to whole px, so the border is
      2 px and --edge-in, the same colour inside it, adds the last .34 px (7 px exactly at 3x) */
   --line:#363636;--outline:#757575;--ok-tint:rgba(47,211,154,.10);--field-bad:#C8574F;--bad-tint:rgba(255,69,58,.06);--line-2:#474747;--lip:transparent;--fill:rgba(255,255,255,.06);--dot-ring:rgba(255,255,255,.05);--fill-2:rgba(255,255,255,.11);--ink-skip:rgba(242,242,242,.75);   /* 3.33.3 Skip's word: the ink at 75 % (§0) */
-  --ink:#F2F2F2;--ink2:#B4B4B4;--ink3:#8F8F8F;--ink-deco:#5C5C5C;--ink-off:#444444;--ink-x:#5C5C5C;--flag:rgba(255,255,255,.34);   /* 14.9, 8.0 and 5.2:1 on a card; ink3 never on surface-3 (4.0:1): words on that grey block are --ink-off (4.9:1) */
+  --ink:#F2F2F2;--ink2:#B4B4B4;--ink3:#8F8F8F;--ink-deco:#5C5C5C;--ink-off:#444444;--flag:rgba(255,255,255,.34);   /* 14.9, 8.0 and 5.2:1 on a card; ink3 never on surface-3 (4.0:1): words on that grey block are --ink-off (4.9:1) */
   --fv3-n0:#7A1219;--fv3-n1:#0B5A34;--fv3-n2:#12307A;--fv3-n3:#6B5208;--fv3-n4:#0A5A66;--fv3-n5:#6E1563;--fv3-n6:#4A4A5A;   /* 3.266.0 (the owner) a Venn's numbers, each a dark shade of its part (§0 row 33) */
   --gv-l0:#EE3B45;--gv-l1:#4CB85A;--gv-l2:#3F63D8;--gv-l3:#F5D547;--gv-l4:#3FC4E0;--gv-l5:#C452C0;--gv-l6:#FFFFFF;--gv-h0:#EE3B45;--gv-h1:#4CB85A;--gv-h2:#3F63D8;--gv-h3:#F5D547;--gv-h4:#3FC4E0;--gv-h5:#C452C0;--gv-h6:#FFFFFF;--gv-d0:#5C3339;--gv-d1:#35513E;--gv-d2:#323C5C;--gv-d3:#5E5839;--gv-d4:#32545E;--gv-d5:#523856;--gv-d6:#606265;--gv-c1:#33353A;--gv-c2:#2A2C30;--gv-tx:#000000;--gv-tl:#E4E5E8;   /* 3.267.0 (the owner: "premium, not a cheap AI look") the Venn training: each part's light (red + green yellow, green + blue cyan, blue + red magenta, all three white), its brighter heart, the same dim before a tap, and the card's soft black */
   --kp-pad:#262626;--kp-key:#363636;--kp-lip:#1A1A1A;--kp-key2:#424242;--kp-key2-lip:#202020;--kp-blue:#F2F2F2;--kp-bkey:#E8E8E8;--kp-bkey-lip:#B0B0B0;--kp-line:rgba(255,255,255,.08);--kp-on:#141414;--r-key:4px;--t-key:40ms;--r-box:4px;--r-ans:10px;--fs-box:18px;   /* 3.263.0 (the owner, 15 Dec 2026) the keypad, as Brilliant's: a blue-grey panel, keys with a lip */
@@ -143,7 +143,7 @@
   --pur-bg:var(--primary-soft);--pur-line:var(--line-2);
   --nav:#141414;--nav-0:rgba(20,20,20,0);--lock:#B4B4B4;--lock-hi:#FFFFFF;--navsel:#303030;--nav-off:.554;--pn:#141414;--bar-track:#494949;--pn-line:var(--edge);--pn-shade:none;--pn-en:#6C6C6C;
   --pn-on:#241D12;--pn-on-line:#4A3A1F;   /* a chapter on the go or passed: a faint warmth of the flame on its panel */
-  --tap-line:var(--primary);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--cv-gl:rgba(40,40,40,.68);--cv-gl-on:rgba(54,54,54,.76);--ms-gl:rgba(255,255,255,.16);   /* a touch on a chapter: the course colour (green is for "right") */
+  --tap-line:var(--primary);--glass:rgba(255,255,255,.08);--glass-hi:rgba(255,255,255,.22);--glass-edge:rgba(255,255,255,.12);--glass-sh:rgba(0,0,0,.3);--cv-gl:rgba(40,40,40,.68);--cv-gl-on:rgba(54,54,54,.76);--ms-gl:rgba(255,255,255,.16);--ms-gl-on:rgba(255,255,255,.22);   /* a touch on a chapter: the course colour (green is for "right") */
   --modal:var(--surface);--scrim:rgba(0,0,0,.66);--toast:#323232;--shadow:rgba(0,0,0,.5);
   --photo-veil:rgba(0,0,0,.45);--shade-near:rgba(0,0,0,.3);--shade-far:rgba(0,0,0,.5);   /* 3.302.0 on a photo, alike in both themes: the veil outside the cover's band, the sheet's shadow */
   --glow-a:rgba(255,159,10,.20);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.12);   /* only the celebration glows (--glow-a) */
@@ -155,7 +155,7 @@
   --tr-drop:drop-shadow(0 1px 3px rgba(92,92,92,.9));   /* 3.209.0 Training: a piece touched and a figure done; 3.285.0 (the owner, 20 Dec 2026: "on dark a shadow is grey, charcoal, so it is seen") on dark the charcoal of --ink-deco, as on light the black */
   /* 3.49.0 the NMMS card (the owner): light mint in both looks; the name in the dark of the boy's bag; WIN in green; the
      prize in steel, raised, a glint crossing it; the orange disc behind the boy reaches under the prize's last figures */
-  --nm-bg:linear-gradient(170deg,#EAF8F1 0%,#D5F1E4 100%);--nm-ink:#2A2530;--nm-win:#0E8A4E;--nm-steel-flat:#4E585E;
+  --nm-bg:linear-gradient(170deg,#EAF8F1 0%,#D5F1E4 100%);--nm-ink:#2A2530;--nm-gl:rgba(20,20,20,.08);--nm-win:#0E8A4E;--nm-steel-flat:#4E585E;
   --nm-steel:linear-gradient(180deg,#9AA4AA 0%,#6C767C 40%,#2F363B 50%,#4C565C 58%,#7D878D 100%);
   --nm-glint:linear-gradient(105deg,transparent 0%,transparent 34%,rgba(255,255,255,.85) 40%,transparent 46%,transparent 52%,rgba(255,255,255,.7) 56%,transparent 61%,transparent 100%);
   --nm-raise:drop-shadow(0 -1px 0 rgba(255,255,255,.95)) drop-shadow(0 2px 0 rgba(20,18,24,.35)) drop-shadow(0 4px 5px rgba(20,18,24,.22));
@@ -202,7 +202,7 @@
   --bg:#FFFFFF;--bg-deep:#E6E6E6;--surface:#FFFFFF;--surface-2:#F7F7F7;--surface-3:#EDEDED;
   --edge:#E5E5E5;--done-bg:#F7F0E8;--new-ink:#0E4520;--path-done:#F7F0E8;--veil:rgba(255,255,255,.5);--fld-note:#D0D0D0;--veil-c:255,255,255;--win:#29CC57;--miss-sheet:#EBEBEB;--off:#F5F5F5;--right:#2DE060;--right-opt:var(--right);--right-opt-ink:var(--right-lip);--right-lip:#18B348;--right-sheet:#CFF8DB;--right-opt-bg:#EFFCF3;--right-ink:#0E7C3A;   /* 3.32.0 Brilliant's, measured: sheet #D3F5DD, button #29CC57 on #15B440; not ready #F2F2F2 with #C2C2C2 */   /* 3.30.0 Brilliant's rule: white panel on the white page, a #E5E5E5 border */
   --line:#E5E5E5;--outline:#8A8A8A;--ok-tint:rgba(11,148,104,.08);--field-bad:#C9584E;--bad-tint:rgba(217,45,32,.04);--line-2:#C7C7C7;--fill:rgba(20,20,20,.05);--dot-ring:rgba(20,20,20,.04);--fill-2:rgba(20,20,20,.09);--ink-skip:rgba(20,20,20,.75);
-  --ink:#141414;--ink2:#4D4D4D;--ink3:#6A6A6A;--ink-deco:#A3A3A3;--ink-off:#D2D2D2;--ink-x:#A3A3A3;--flag:rgba(20,20,20,.4);   /* 18.4, 8.4 and 5.4:1 on white (3.22.0: secondary was #5E5E5E, 6.5:1, one small step from tertiary; dark has 14.9 / 8.0 / 5.2) */
+  --ink:#141414;--ink2:#4D4D4D;--ink3:#6A6A6A;--ink-deco:#A3A3A3;--ink-off:#D2D2D2;--flag:rgba(20,20,20,.4);   /* 18.4, 8.4 and 5.4:1 on white (3.22.0: secondary was #5E5E5E, 6.5:1, one small step from tertiary; dark has 14.9 / 8.0 / 5.2) */
   --kp-pad:#EDEDED;--kp-key:#FFFFFF;--kp-lip:#CFCFCF;--kp-key2:#DCDCDC;--kp-key2-lip:#BDBDBD;--kp-blue:#141414;--kp-bkey:#2E2E2E;--kp-bkey-lip:#0A0A0A;--kp-line:rgba(255,255,255,.7);--kp-on:#FFFFFF;
   --mark-off:#858585;
   --primary:#FF8D23;--primary-2:#FF8D23;--primary-soft:#F7F7F7;--primary-ink:#A3520A;
@@ -222,7 +222,7 @@
   --green:var(--good-ink);--red:var(--wrong-ink);--blue:#1F58CC;--orange:var(--primary-ink);
   --ok-line:#B4E6D3;--bad-line:#F5C2BD;--warn-bg:var(--surface);--warn-line:var(--edge);--warn-ink:var(--ink);--info-bg:var(--surface);--info-line:var(--edge);--info-ink:var(--ink2);--pur-line:var(--line-2);
   --nav:#FFFFFF;--nav-0:rgba(255,255,255,0);--lock:#141414;--lock-hi:#FF8D23;--navsel:#E3E3E3;--nav-off:.634;--pn:var(--surface);--bar-track:var(--fill-2);--pn-line:var(--edge);--pn-on:#FEF4EA;--pn-shade:none;--pn-en:#B1B1B1;--pn-on-line:#F5D3A3;
-  --tap-line:var(--primary);--glass:rgba(255,255,255,.5);--glass-hi:rgba(255,255,255,.95);--glass-edge:rgba(255,255,255,.6);--glass-sh:rgba(163,82,0,.14);--cv-gl:rgba(255,255,255,.52);--cv-gl-on:rgba(255,255,255,.76);--ms-gl:rgba(20,20,20,.08);--scrim:rgba(20,20,20,.40);--toast:#141414;--shadow:rgba(20,20,20,.14);
+  --tap-line:var(--primary);--glass:rgba(255,255,255,.5);--glass-hi:rgba(255,255,255,.95);--glass-edge:rgba(255,255,255,.6);--glass-sh:rgba(163,82,0,.14);--cv-gl:rgba(255,255,255,.52);--cv-gl-on:rgba(255,255,255,.76);--ms-gl:rgba(20,20,20,.08);--ms-gl-on:rgba(20,20,20,.13);--scrim:rgba(20,20,20,.40);--toast:#141414;--shadow:rgba(20,20,20,.14);
   --glow-a:rgba(255,159,10,.14);--glow-b:rgba(255,216,77,.12);--glow-c:rgba(255,159,10,.10);
   --bar:#FFFFFF;
   --ic-p:#FFFFFF;--ic-ps:#CFCFCF;--ic-pes:#8E8E8E;--ic-pef:#E4E4E4;--ic-pedge:#B5B5B5;   /* 3.29.0 neutral: the light look has no warm grey */
@@ -366,16 +366,18 @@ sub,sup{font-size:.72em;line-height:0}
 .pbar.thin{height:6px;margin-top:8px}
 .icon-btn{flex:none;width:var(--tap);height:var(--tap);border-radius:50%;background:var(--surface);border:var(--bw) solid var(--edge);font-size:17px;line-height:1;text-align:center;display:inline-flex;align-items:center;justify-content:center;color:var(--ink);transition:background-color var(--t-quick) var(--ease-quick)}
 .icon-btn svg{width:22px;height:22px}
-.icon-btn[data-act=back]{border:0;background:none;color:var(--ink-x);position:relative;top:-22px;left:-12px}   /* 3.37.0 the owner: every Back is an arrow (←) in the X's place (§12.18): no circle, its grey, 12 px up and left */
-.icon-btn[data-act=back]:active{background:var(--fill)}
+.icon-btn[data-act=back]{position:relative;top:-12px;left:-12px}   /* 3.37.0 the owner: every Back is an arrow (←) in the X's place (§12.18): no circle, its grey, 12 px up and left */
 .icon-btn[data-act=back],.icon-btn[data-act=quit],.tr-x,.sm-top .icon-btn[data-act=home],.nav-item{touch-action:none}   /* 3.312.0 a finger that slides a little on a mark is a tap, not a scroll (tap1); 3.315.0 on a tab too */
+.icon-btn[data-act=back],.icon-btn[data-act=quit],.tr-x,.sm-top .icon-btn[data-act=home]{border:0;background:var(--ms-gl);color:var(--ink);transition:transform calc(.22 * var(--t-rp-tap)) var(--ease-std)}   /* 3.334.0 (the owner, 2 Jan 2027: "this arrow's patch everywhere in the app, in the quiz too, exactly this size, with this animation, and the X just the same") every Back and X stands in the cover's round patch: 44 px, the mark in ink in its middle. The ground there is plain, so its glass is the clear one of a message on such a page (§0 row 58): the cover's own could not be seen on it */
+.icon-btn[data-act=back]:active,.icon-btn[data-act=quit]:active,.tr-x:active,.sm-top .icon-btn[data-act=home]:active{background:var(--ms-gl-on)}
+.icon-btn[data-act=back].sw,.icon-btn[data-act=quit].sw,.tr-x.sw,.sm-top .icon-btn[data-act=home].sw{transform:scale(1.15)}   /* under the finger it grows as the cover's does (swell) */
 .icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li{width:30px;height:30px}   /* 3.307.1 (the owner) the X and the arrow in one box, whole pixels: a 23 px X stood half a pixel to the right and down */
 .nav-morph{position:absolute;z-index:59;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}   /* 3.35.0 the X ↔ ← morph (§12.18) */
+.nav-morph .nm-p,.nav-morph .nm-g{position:absolute}.nav-morph .nm-g{top:0;left:0;width:100%;height:100%;will-change:transform}.nav-morph .nm-p{border-radius:50%;overflow:hidden;will-change:opacity}   /* 3.334.0 its patch, and what grows back with it */
 .nav-morph .nm-s{position:absolute;top:0;left:0;width:100%;height:100%;will-change:transform,opacity}.nav-morph .nm-c{overflow:hidden}.nav-morph .li{display:block;width:100%;height:100%}
-/* 3.36.0 one mark everywhere (§12.18): every X is the practice X (no circle, --ink-x, 30 px, 12 px up and left of its place);
+/* 3.36.0 one mark everywhere (§12.18): every X is the practice X (3.334.0 in its round patch, --ink, 30 px, 12 px up and left of its place);
    3.37.0 every Back is its twin (above). The review's ‹ › (a pair that steps through questions) are drawn at the mark's size */
-.paper .q-header .icon-btn[data-act=quit]{border:0;background:none;color:var(--ink-x);position:relative;top:-6px;left:-12px}.sm-top .icon-btn[data-act=home]{border:0;background:none;color:var(--ink-x);position:relative;top:-22px;left:-12px}
-.paper .q-header .icon-btn[data-act=quit]:active,.sm-top .icon-btn[data-act=home]:active{background:var(--fill)}
+.paper .q-header .icon-btn[data-act=quit]{position:relative;top:0;left:-12px}.sm-top .icon-btn[data-act=home]{position:relative;top:-12px;left:-12px}
 .rv-nav .icon-btn .li{width:30px;height:30px;stroke-width:1.4}
 .icon-btn:active{background:var(--surface-2)}
 .alert{background:var(--warn-bg);border:var(--bw-edge) solid var(--edge);border-radius:var(--r-md);padding:12px 16px;font-size:var(--fs-xs);font-weight:600;color:var(--warn-ink);line-height:1.5;box-shadow:var(--edge-in);letter-spacing:var(--ls-xs)}
@@ -491,7 +493,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .hi-pic img{position:absolute;right:24px;bottom:0;height:88%;width:auto;max-width:88%;object-fit:contain;object-position:right bottom}
 .hi-pic .lg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);--ink:var(--nm-ink)}
 .hi .au-top{position:absolute;top:24px;left:24px;z-index:1;margin:0}
-.hi .au-top .icon-btn{color:var(--nm-ink)}
+.hi .au-top .icon-btn{color:var(--nm-ink);background:var(--nm-gl)}
 .hi-t{margin:24px 0 0}.hi-t[aria-label]{font-size:var(--fs-3xl);font-weight:700;line-height:1.2;letter-spacing:var(--ls-3xl)}   /* the Welcome with the brand's name in it keeps its own size */
 .page.hi>.hi-t{margin-top:24px;white-space:nowrap}
 .hi-br{display:inline-block;height:.7276em;width:auto;vertical-align:-.0103em;overflow:visible}
@@ -1100,7 +1102,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .lo-sp+.pe-head,.pe-head+.lo-sp{margin-top:0}   /* 3.302.0 an empty spacer adds no gap of its own: 16 under the header on a short phone too, and one more row fits with no scroll */
 .pe-note{margin-top:24px;color:var(--fld-note)}   /* 3.295.5 (the owner) a step away from the box, and only a tenth louder than its line */
 .pe-pw{position:relative;z-index:1;height:92px}.pe-ed{position:absolute;right:1.077px;bottom:-6px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:3px solid var(--bg);border-radius:50%;background:var(--neutral);color:var(--on-neutral);cursor:pointer;-webkit-tap-highlight-color:transparent}.pe-ed:after{content:'';position:absolute;top:-9px;right:-9px;bottom:-9px;left:-9px}   /* 3.295.5 (the owner) the picture opened again where it was cut: Continue's colours, 48 px to touch */
-.page.low{display:flex;flex-direction:column}.lo-sp{flex:1 1 0;min-height:0}.lo-in>.menu-group+.menu-group,.lo-in>.card+*,.lo-in>.alert+*,.lo-in>.goal-card+*,.lo-in>.btn+*{margin-top:24px}.lo-sp.x2{flex-grow:2}.page.low>.sub-header+.lo-sp+.lo-in>:first-child{margin-top:0 !important}   /* 3.295.5 (the owner) a short page of tiles stands low, in the thumb's reach; a tall one is as before. 3.312.1 (the owner) a card or a notice stands as far from the next panel as two panels do; on Account and Notifications they touched */
+.page.low{display:flex;flex-direction:column}.lo-sp{flex:1 1 0;min-height:0}.sub-header+.lo-sp{min-height:12px}.lo-in>.menu-group+.menu-group,.lo-in>.card+*,.lo-in>.alert+*,.lo-in>.goal-card+*,.lo-in>.btn+*{margin-top:24px}.lo-sp.x2{flex-grow:2}.page.low>.sub-header+.lo-sp+.lo-in>:first-child{margin-top:0 !important}   /* 3.295.5 (the owner) a short page of tiles stands low, in the thumb's reach; a tall one is as before. 3.312.1 (the owner) a card or a notice stands as far from the next panel as two panels do; on Account and Notifications they touched */
 /* 3.295.0 (the owner: "zoom in, zoom out, and the part I choose goes on the DP") the picture is moved and zoomed under a round window */
 .err-page{display:flex;flex-direction:column}   /* a page whose button stands in the dock at its foot (3.295.4; Unlock 3.295.8) */.crop-page{display:flex;flex-direction:column}.crop-mid{flex:1;display:flex;flex-direction:column;padding:0 0 16px}.crop-mid:before{content:'';flex:2}.crop-mid:after{content:'';flex:1}.crop-page .sm-dock{margin-top:0 !important}   /* 3.295.1 (the owner) the picture and its slider low, near the thumb, two thirds of the way down from the title to Use this picture */
 .crop-box{position:relative;width:100%;max-width:360px;margin:0 auto;overflow:hidden;border-radius:var(--r-md);background:var(--surface-3);touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
@@ -1148,9 +1150,9 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .sub-header{display:flex;align-items:center}
 .sub-title{margin-left:12px}
 .sub-header.titled{margin-top:-6px}   /* 3.37.0 the Back stands in the X's place, 12 px up and left; a title stays on its line, beside it, and the page under it keeps its 16 */
-.sub-header.titled .icon-btn[data-act=back]{top:-16px;align-self:flex-start}   /* 3.217.0 (the owner, 12 Dec 2026): every Back on the quiz X's line, its centre 24 px down (3.199.0) */
-.sub-header.titled .sub-title{margin-left:0;align-self:flex-start;position:relative;top:-7.5px}   /* 3.320.0 (the owner) on the arrow's line, 24 px down; the page under it stays where it was */
-.sub-header.titled+.sub{margin-top:-12px !important;padding-bottom:12px}   /* 3.320.0 a line under the title stays close to it */
+.sub-header.titled .icon-btn[data-act=back]{top:-6px;align-self:flex-start}   /* 3.217.0 (the owner, 12 Dec 2026): every Back on the quiz X's line, its centre 24 px down (3.199.0) */
+.sub-header.titled .sub-title{margin-left:0;align-self:flex-start;position:relative;top:2.5px}   /* 3.320.0 (the owner) on the arrow's line, 24 px down; the page under it stays where it was */
+.sub-header.titled+.sub{margin-top:4px !important;padding-bottom:12px}   /* 3.320.0 a line under the title stays close to it */
 .toggle-row{display:flex;align-items:center;min-height:64px;background:var(--surface);border:var(--bw-edge) solid var(--edge);box-shadow:var(--edge-in);border-radius:var(--r-md);padding:12px 16px;margin-top:8px !important}
 .toggle-info{flex:1;min-width:0;padding-right:12px}
 .toggle-label{font-size:var(--fs-md);font-weight:600;letter-spacing:var(--ls-md)}
@@ -1351,7 +1353,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .toast>span{display:inline-block;max-width:86%;opacity:0;transition:opacity var(--t-fade) var(--ease-std);background:var(--bg);color:var(--ink);border-radius:var(--r-pill);padding:8px 16px;font-size:var(--fs-sm);font-weight:600;line-height:1.4;letter-spacing:var(--ls-sm)}
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.toast>span{background:var(--cv-gl);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%)}}   /* 3.321.0 (the owner, 30 Dec 2026) a message is the cover's glass, exactly as Back, Edit profile and Settings there (row 48): no line, no shadow, small and short. The fade is the glass's own: a parent that fades takes the blur away */
 @supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.toast.clear>span{background:var(--ms-gl);-webkit-backdrop-filter:blur(10px) saturate(180%);backdrop-filter:blur(10px) saturate(180%)}}   /* 3.332.0 (the owner, 2 Jan 2027, on two pictures: "as clear as that, and the blur as much") on a plain page no photo shows through the glass: there it is clearer and lighter. Over a picture (TOAST_PIC, a picture scrolled under it) and over a sheet it stays the cover's, or its words could not be read */
-.toast.at-head{bottom:auto;top:40px;top:calc(40px + env(safe-area-inset-top))}   /* 3.332.0 (the owner) on a page with a heading a message stands in the free room under it, never on a row */
+.toast.at-head{bottom:auto;top:52px;top:calc(52px + env(safe-area-inset-top))}   /* 3.332.0 (the owner) on a page with a heading a message stands in the free room under it, never on a row */
 .toast .li{margin:-2px 8px 0 -4px;color:var(--toast-star)}   /* 3.10.0 "Achievement unlocked": its star is gold (the toast is dark in both looks) */
 
 /* ── "PLEASE WAIT" (sign in, create account, delete account …) ── */
@@ -1572,7 +1574,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
    (a question box) but under the messages and the "please wait" card; the celebration brings its own. On a tablet or a computer
    (the page's column, 3.58.0) there is no such edge, so nothing changes there. */
 @media not all and (min-width:500px) and (min-height:560px){
-  .phone::after{content:'';position:absolute;top:0;left:0;right:0;height:16px;background:linear-gradient(var(--bar),var(--bar) 2px,transparent);pointer-events:none;z-index:65;transition:opacity var(--t-soft) var(--ease-soft)}   /* 3.307.1 16 px (24 before): it lay over the upper half of the X, of the ← and of a page's title, and dimmed it */
+  .phone::after{content:'';position:absolute;top:0;left:0;right:0;height:12px;background:linear-gradient(var(--bar),var(--bar) 2px,transparent);pointer-events:none;z-index:65;transition:opacity var(--t-soft) var(--ease-soft)}   /* 3.307.1 16 px (24 before): it lay over the upper half of the X, of the ← and of a page's title, and dimmed it */
   .cele{background:linear-gradient(var(--bar),transparent 24px),radial-gradient(90% 55% at 50% 38%,var(--glow-a),transparent 75%),var(--bg)}
 }
 .cele canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
@@ -1635,8 +1637,7 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
    takes its colour at once (here one --t-state); Check rises 60 ms after the first choice; on Check the answer itself changes
    first (~140 ms: its colour, then its corner mark), the sheet comes up at ~220 ms over 280 ms, its button lights and the XP
    rises at ~400-500 ms; a first wrong option fades at ~550 ms over 250 ms. Practice only (.qz): a full paper keeps its look. */
-.qz .q-header .icon-btn{border:0;background:none;color:var(--ink-x);position:relative;top:0;left:-12px}   /* 3.34.0 the X stays findable without calling to the eye (the owner). 3.34.2 the owner: higher and further left than the dots' line, so the two never read as one row (12 px each way; the place to tap moves with it) */
-.qz .q-header .icon-btn:active{background:var(--fill)}
+.qz .q-header .icon-btn{position:relative;top:0;left:-12px}   /* 3.34.0 the X stays findable without calling to the eye (the owner). 3.34.2 the owner: higher and further left than the dots' line, so the two never read as one row (12 px each way; the place to tap moves with it) */
 /* 3.34.0 THE SET'S DOTS (DESIGN.md §12.17), measured on the owner's Brilliant screenshot: dots 3.5 % of the screen wide with
    two thirds of a dot between them; the open question's dot a light grey (#CCC there) inside a 2 px ring of the faintest grey
    (#F2F2F2), 3 px from it; a right answer green, a wrong one or a skip dark grey (#666), the rest the faintest grey. */
@@ -1690,8 +1691,8 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
    room starts 40 px under the dots and the page scrolls, as before. The two shares are the page's own ::before / ::after. */
 .qz>.q-header{order:-2}
 .qz>.q-header{position:sticky;top:0;z-index:5;margin:-24px -24px 0;padding:24px 24px 8px;background:var(--bg)}   /* 3.198.0 (the owner) the X and the dots are the top bar: pinned while the page scrolls, over the bg, with no line under them (3.200.0, the owner) */
-.qz:not(.paper)>.q-header{padding-top:2px}   /* 3.199.0 (the owner, as Brilliant's) the X and the dots centred 24 px down, the bar's line 16 px higher */
-.qz.paper>.q-header{padding-top:8px}   /* 3.71.0 (the owner) the X, the dots and every Back on one line, 40 px down (the centre): the X and the dots 6 px up, the Back 6 px down, so nothing jumps from page to page */
+.qz:not(.paper)>.q-header{padding-top:12px;padding-bottom:0;margin-bottom:-2px}   /* 3.199.0 (the owner, as Brilliant's) the X and the dots centred 24 px down, the bar's line 16 px higher */
+.qz.paper>.q-header{padding-top:12px;padding-bottom:4px}   /* 3.71.0 (the owner) the X, the dots and every Back on one line, 40 px down (the centre): the X and the dots 6 px up, the Back 6 px down, so nothing jumps from page to page */
 .page.practice.qz::before{content:'';order:-1;flex:2 1 0}
 .page.practice.qz::after{content:'';order:1;flex:1 1 0}
 .qz>.q-dock{order:2}
@@ -2240,9 +2241,9 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .doc-mk .hm-tick{left:2.183em;top:-.366em;width:.845em;height:.588em}   /* where his tick sat on the loop's corner */
 /* 3.209.0 TRAINING (the owner, 12 Dec 2026): a chapter's playful step between Mark 1 and Mark 2, with no words (DESIGN.md §12.26) */
 .page.tr{position:relative;display:flex;flex-direction:column;padding:0}
-.tr-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:56px;padding:0 12px 8px;margin-top:env(safe-area-inset-top)}   /* 3.307.1 (the owner) its X where every X and every ← stands, its dots on that line (it stood 4 px to the left and down) */
+.tr-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;height:56px;padding:12px 12px 0;margin-top:env(safe-area-inset-top)}   /* 3.307.1 (the owner) its X where every X and every ← stands, its dots on that line (it stood 4 px to the left and down) */
 .tr-top{position:sticky;top:0;z-index:5;background:var(--bg)}   /* 3.214.0 (the owner) the X and the dots stay at the top while the page scrolls, as in the quiz (3.198.0) */
-.tr-x{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink-x);transition:background-color var(--t-quick) var(--ease-quick)}.tr-x:active{background:var(--fill)}
+.tr-x{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 .tr-dots{display:flex;justify-content:center;align-items:center;gap:8px}
 .tr-dot{position:relative;width:12px;height:12px;border-radius:var(--r-pill);background:var(--fill)}
 .tr-dot::before{content:'';position:absolute;top:-16px;bottom:-16px;left:-4px;right:-4px}
@@ -6469,7 +6470,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.333.0',
+  VERSION: '3.334.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -14779,7 +14780,7 @@ AFTER.profile = function (sc) {
 function swell(el) {
   var t0 = 0, tm = 0;
   function off() { if (!t0) return; clearTimeout(tm); tm = setTimeout(function () { el.classList.remove('sw'); }, Math.max(0, TR_RP_MS * 0.78 - (Date.now() - t0))); t0 = 0; }
-  el.addEventListener('pointerdown', function (ev) { if (!ev.isPrimary || (ev.pointerType === 'mouse' && ev.button !== 0) || calmMotion()) return; clearTimeout(tm); t0 = Date.now(); el.classList.add('sw'); });
+  el.addEventListener('pointerdown', function (ev) { if (!ev.isPrimary || (ev.pointerType === 'mouse' && ev.button !== 0) || calmMotion() || qStill()) return; clearTimeout(tm); t0 = Date.now(); el.classList.add('sw'); });
   el.addEventListener('pointermove', function (ev) { var r = t0 ? el.getBoundingClientRect() : null; if (r && (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom)) off(); });   // the finger has gone off it: no tap comes
   ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { el.addEventListener(n, off); });
 }
@@ -15633,7 +15634,7 @@ function tap1Click(ev) {
    the arrow's head; the two left half-strokes come to lie on its arms. The shaft, as it lies in the arrow: where it begins (the point),
    how far right of there the point is in the X, and its length, which in the X is all still inside the point. */
 var NAV_PART = [['M16.29 7.71L12 12L16.29 16.29', -5.29, 0], ['M7.71 7.71L12 12', -1, 4.29], ['M7.71 16.29L12 12', -1, -4.29]], NAV_SHAFT = ['M6.71 12H18.7', 6.71, 5.29, 11.99];
-var navEl = null;
+var navEl = null, navTap = null;                                     // navTap: the mark just tapped
 function navFind() {                                               // the mark of the screen now drawn (the first in its top-left corner)
   var all = elScreens.querySelectorAll(NAV_SEL), p = zR(elPhone), i, r;
   for (i = 0; i < all.length; i++) {
@@ -15644,11 +15645,15 @@ function navFind() {                                               // the mark o
 }
 function navBox(el) { var r = zR(el), p = zR(elPhone); return { left: r.left - p.left, top: r.top - p.top, width: r.width, height: r.height }; }   // from the phone's own corner, in its own px: the moving mark is drawn inside it, under the same fade, as the real one is
 function navState(btn, rect) {                                     // all that is needed to draw a mark: where, which state, its colour
-  var svg = btn.querySelector('.li'), r = rect || (svg && navBox(svg));
+  var svg = btn.querySelector('.li'), r = rect || (svg && navBox(svg)), g = btn.offsetWidth ? zR(btn).width / btn.offsetWidth : 1, w;   // g: how far it is grown under the finger
   if (!svg || !r || !r.width) return null;
-  return { el: btn, r: r, arrow: btn.getAttribute('data-act') === 'back' && !btn.classList.contains('tr-x'), c: window.getComputedStyle(svg).color };   // (Training's X goes back)
+  if (!rect && g > 1.001) { w = r.width / g; r = { left: r.left + (r.width - w) / 2, top: r.top + (r.height - w) / 2, width: w, height: w }; }
+  return { el: btn, r: r, g: rect ? 1 : g, pad: (btn.offsetWidth - r.width) / 2, bg: window.getComputedStyle(btn).backgroundColor, arrow: btn.getAttribute('data-act') === 'back' && !btn.classList.contains('tr-x'), c: window.getComputedStyle(svg).color };   // (Training's X goes back)
 }
-function navCapture() { var b = calmMotion() ? null : navFind(); return b ? navState(b) : null; }
+function navCapture() {
+  var b = calmMotion() ? null : navFind();
+  return b && navTap && navTap.el === b && navTap.st ? navTap.st : b ? navState(b) : null;   // (just tapped: as it stood then; its page may be closing already)
+}
 function navSettled(el) {                                          // where the new screen's mark will rest once the screen has come in
   var sc = elScreens.firstChild, an = sc && sc.getAnimations ? sc.getAnimations() : [], was = [], r;
   an.forEach(function (a) { was.push(a.currentTime); try { a.currentTime = a.effect.getComputedTiming().endTime; } catch (e) { /* */ } });
@@ -15656,14 +15661,21 @@ function navSettled(el) {                                          // where the 
   an.forEach(function (a, i) { try { a.currentTime = was[i]; } catch (e) { /* */ } });
   return r;
 }
+function navTapped(el) { navTap = el && el.matches && el.matches(NAV_SEL) ? { el: el, t: Date.now(), st: navState(el) } : null; }
+function navSwell(ev) {                                            // 3.334.0 every Back and X grows under the finger as the cover's (its listeners are put on with its first touch)
+  var el = ev.target && ev.target.closest ? ev.target.closest(NAV_SEL) : null;
+  if (el && !el._sw) { el._sw = 1; swell(el); }
+}
 function navStop() { if (navEl && navEl.parentNode) navEl.parentNode.removeChild(navEl); navEl = null; }
 function navMorph(from) {
-  var btn, svg, to, r, p, k, px, box, end, dx, dy, cut, el, x, t = { duration: NAV_MS, easing: NAV_EASE, fill: 'both' };
+  var btn, svg, to, r, p, k, px, box, grp, disc, end, dx, dy, cut, el, x, fly, ms, t = { duration: NAV_MS, easing: NAV_EASE, fill: 'both' };
   navStop();
   if (!from || calmMotion() || !elPhone || !elPhone.animate) return;
   btn = navFind(); svg = btn && btn.querySelector('.li');
-  if (!svg) return;
-  to = navState(btn, navSettled(svg));
+  fly = navTap && navTap.el === from.el && Date.now() - navTap.t < 500 && !qStill(); navTap = null;
+  if (!svg && !fly) return;
+  to = svg ? navState(btn, navSettled(svg)) : from;
+  fly = fly && (!svg || (to && to.arrow === from.arrow)); ms = fly ? TR_RP_MS * 0.44 : NAV_MS;
   if (!to || (from.arrow !== to.arrow && (motionOff() || (user && user.settings.calm)))) return;
   r = to.r; k = r.width / 24; px = zK * (window.devicePixelRatio || 1); p = zR(elPhone);
   function whole(v) { return Math.round(v * px) / px; }            // on the screen's own pixels, as the phone draws the real mark
@@ -15677,25 +15689,40 @@ function navMorph(from) {
     var a = { transform: 'translate(' + x * k + 'px,' + y * k + 'px)' }, b = { transform: 'translate(0px,0px)' };
     el.animate(back ? [b, a] : [a, b], t);
   }
-  box = document.createElement('div');
+  function patch(bg) {                                             // 3.334.0 the round patch the mark stands in
+    var d = document.createElement('div');
+    d.className = 'nm-p'; d.style.top = d.style.left = d.style.right = d.style.bottom = -to.pad + 'px'; d.style.background = bg;
+    grp.appendChild(d); return d;
+  }
+  function mark(at, html, off) { var d = document.createElement('div'); d.className = 'nm-s'; if (off) { d.style.left = d.style.top = off + 'px'; d.style.width = d.style.height = r.width + 'px'; } d.innerHTML = '<svg class="li" viewBox="0 0 24 24">' + html + '</svg>'; at.appendChild(d); return d; }
+  box = document.createElement('div'); grp = document.createElement('div'); grp.className = 'nm-g'; box.appendChild(grp);
   box.className = 'nav-morph'; box.setAttribute('aria-hidden', 'true');
   box.style.left = (whole(p.left + r.left) - p.left) + 'px'; box.style.top = (whole(p.top + r.top) - p.top) + 'px'; box.style.width = r.width + 'px'; box.style.height = r.height + 'px'; box.style.color = to.c;
   try {
     dx = from.r.left - r.left; dy = from.r.top - r.top;            // the same place, unless the page it leaves was scrolled
     if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) box.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px)' }, { transform: 'none' }], t);
     if (from.c !== to.c) box.animate([{ color: from.c }, { color: to.c }], { duration: MOTION.soft.ms, easing: EASE.soft });   // 3.320.0 another colour there (the sign-in picture's black arrow): it changes with the page, it was the new one at once, unseen on the old page
-    if (from.arrow === to.arrow) box.innerHTML = '<div class="nm-s"><svg class="li" viewBox="0 0 24 24">' + svg.innerHTML + '</svg></div>';   // the same state: the mark itself, held still
+    if (from.g > 1.001) grp.animate([{ transform: 'scale(' + from.g + ')' }, { transform: 'scale(1)' }], { duration: TR_RP_MS * 0.22, easing: 'cubic-bezier(.4,0,.2,1)' });
+    disc = patch(to.bg);
+    if (from.bg !== to.bg) { disc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms }); patch(from.bg).animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, fill: 'both' }); }
+    if (fly) {
+      /* 3.334.0 (the owner) tapped, the mark flies off as the cover's does: 40 px on, out of its patch. The patch fades behind it; where the
+         next page has the same mark it stays, and that one comes up in it */
+      mark(patch('none'), from.el.querySelector('.li').innerHTML, to.pad).animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(-40px,0,0)' }], { duration: ms, easing: 'cubic-bezier(.4,0,1,1)', fill: 'both' });
+      if (svg) mark(grp, svg.innerHTML).animate([{ opacity: 0 }, { opacity: 0, offset: 0.45 }, { opacity: 1 }], { duration: ms });
+      else grp.animate([{ opacity: 1 }, { opacity: 1, offset: 0.45 }, { opacity: 0 }], { duration: ms, fill: 'both' });
+    } else if (from.arrow === to.arrow) mark(grp, svg.innerHTML);   // the same state: the mark itself, held still
     else {
       /* each stroke is drawn once, where it will end, and only slides there from its place in the old mark: the graphics chip moves it by itself */
       NAV_PART.forEach(function (m, i) {
-        var ar = to.arrow, el = draw(box, m[0], ar ? m[1] : 0, ar ? m[2] : 0);
+        var ar = to.arrow, el = draw(grp, m[0], ar ? m[1] : 0, ar ? m[2] : 0);
         slide(el, ar ? -m[1] : m[1], ar ? -m[2] : m[2]);
         /* a left half-stroke and an arm of the head are one straight line all the way, sliding into each other. Lying on each other they
            would be drawn twice (a hair heavier): there the half-stroke is let go, and taken up again as it leaves */
         if (i) el.animate(ar ? [{ opacity: 1 }, { opacity: 1, offset: 0.8 }, { opacity: 0, offset: 0.95 }, { opacity: 0 }] : [{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1 }], { duration: NAV_MS, fill: 'both' });
       });
       /* the shaft comes out of the point as the point moves: a window that begins at the point goes with it, and the shaft slides out in it */
-      cut = document.createElement('div'); cut.className = 'nm-s nm-c'; x = whole(NAV_SHAFT[1] * k); cut.style.left = x + 'px'; box.appendChild(cut);
+      cut = document.createElement('div'); cut.className = 'nm-s nm-c'; x = whole(NAV_SHAFT[1] * k); cut.style.left = x + 'px'; grp.appendChild(cut);
       slide(cut, NAV_SHAFT[2], 0, !to.arrow);
       el = draw(cut, NAV_SHAFT[0], 0, 0); el.style.left = -x + 'px'; el.style.width = r.width + 'px'; slide(el, -NAV_SHAFT[3], 0, !to.arrow);
     }
@@ -15703,8 +15730,8 @@ function navMorph(from) {
     /* the hand-over: the drawing and the real mark are the same geometry, so they change places in one frame (two animations
        started together end together). A crossfade of two copies would lighten the mark while both are half there. */
     box.style.opacity = '0';
-    end = box.animate([{ opacity: 1 }, { opacity: 1 }], { duration: NAV_MS });
-    btn.animate([{ opacity: 0 }, { opacity: 0 }], { duration: NAV_MS });
+    end = box.animate([{ opacity: 1 }, { opacity: 1 }], { duration: ms });
+    if (svg) btn.animate([{ opacity: 0 }, { opacity: 0 }], { duration: ms });
     end.onfinish = function () { if (navEl === box) navStop(); };
   } catch (e) { navStop(); }
 }
@@ -15759,7 +15786,7 @@ ACTIONS.go = function (el) {
   if ((el.classList.contains('prof-gear') || el.classList.contains('pf-me')) && markOk()) { markTap(el, to); return; }   // 3.306.0
   go(to);
 };
-ACTIONS.back = function () { appBack(); };
+ACTIONS.back = function (el) { navTapped(el); appBack(); };
 ACTIONS['modal-close'] = function (el) { if (!grabClickAfterDrag(el)) closeModal(); };
 ACTIONS.recover = function () { S = null; reset(user ? 'home' : 'hi'); };
 ACTIONS.home = function () { reset('home'); };
@@ -16430,7 +16457,7 @@ ACTIONS.why = function (el) {                    // 3.12.0 the result panel's "W
   if (it.why) qNudge(box, it);
   el.setAttribute('aria-expanded', it.why ? 'true' : 'false');
 };
-ACTIONS.quit = function () { askQuit(); };
+ACTIONS.quit = function (el) { navTapped(el); askQuit(); };
 ACTIONS['quit-yes'] = function () { quitNow(); };
 ACTIONS.review = function () { if (S && S.done) go('review'); };
 ACTIONS.again = function () { if (S) startSession(S.topic); else reset('home'); };
@@ -18262,7 +18289,7 @@ function boot() {
   elPhone.addEventListener('pointerdown', rpDown, true); elPhone.addEventListener('pointerdown', markDown, true); window.addEventListener('pointerup', markUp, true); window.addEventListener('pointercancel', markUp, true);             // 3.313.0 the replay's patch grows under the finger
   elPhone.addEventListener('click', tap1Click, true);
   elPhone.addEventListener('click', pressClick, true);
-  elPhone.addEventListener('pointerdown', tap1Down, true); document.addEventListener('pointerup', tap1Up, true); document.addEventListener('pointercancel', tap1Up, true);   // 3.312.0 one tap on a mark at the top is enough
+  elPhone.addEventListener('pointerdown', navSwell, true); elPhone.addEventListener('pointerdown', tap1Down, true); document.addEventListener('pointerup', tap1Up, true); document.addEventListener('pointercancel', tap1Up, true);   // 3.312.0 one tap on a mark at the top is enough
   window.addEventListener('pointerup', padUp, true); window.addEventListener('pointercancel', padUp, true); window.addEventListener('pointerup', textUp, true); window.addEventListener('pointercancel', textUp, true); window.addEventListener('pointermove', textMove, true);         // 3.251.0 a button fully down before its work
   elPhone.addEventListener('pointercancel', pressOff, true); elPhone.addEventListener('pointerup', pressOff, true);
   elPhone.addEventListener('animationstart', qHintFelt);             // 3.76.0
