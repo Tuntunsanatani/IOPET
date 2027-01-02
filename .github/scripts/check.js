@@ -2122,7 +2122,7 @@ const server = http.createServer((req, res) => {
     if (errs.length) bad(label + ' — ' + errs.slice(0, 6).join('; ') + (errs.length > 6 ? ' and ' + (errs.length - 6) + ' more' : '')); else ok(label + ': ' + all.length + ' kinds of keypad in both courses, a key home ' + ups.join(', ') + ' ms after its finger, with motion, with Reduce animations, with the phone\'s reduced motion (' + Math.round((Date.now() - T0) / 1000) + ' s)');
   }
   /* 3.331.0 (the owner, 2 Jan 2027, on a recording of a Continue: "this sound for every button that is as Continue, on any page; a smooth metal finish, not thin, no ringing, bold, a little
-     loud, no vibration") CONTINUE IS HEARD, in every course, with motion on and off: once at every touch, as the finger comes down, never felt; before sign-in too; Check, Skip, Quit, an
+     loud, no vibration"; the same day: "a little bass too") CONTINUE IS HEARD, in every course, with motion on and off: once at every touch, as the finger comes down, never felt; before sign-in too; Check, Skip, Quit, an
      option and a button not ready keep silent; while the phone's sound still sleeps, once at the lift; not at all with Sound effects off. And the sound itself is listened to */
   {
     const label = 'Continue is heard: one sound for every button that is as Continue', errs = [], T0 = Date.now(); let said = '';
@@ -2160,8 +2160,8 @@ const server = http.createServer((req, res) => {
         const s = await page.evaluate(() => window.__goSnd), d = s.d, N = 8192, P = [], abs = d.map(Math.abs), top = Math.max(...abs), at = f => Math.round(f * s.r / 1000), peak = (f, t) => Math.max(0, ...abs.slice(at(f), at(t))) / top;
         for (let k = 1; k < N / 2; k++) { const c = 2 * Math.cos(2 * Math.PI * k / N); let u = 0, v = 0; for (const x of d) { const t = x + c * u - v; v = u; u = t; } P.push([k * s.r / N, u * u + v * v - c * u * v]); }
         const all = P.reduce((t, x) => t + x[1], 0), part = (f, t) => P.reduce((q, x) => q + (x[0] >= f && x[0] < t ? x[1] : 0), 0) / all;
-        said = 'top ' + top.toFixed(2) + ' of full scale, from 35 ms on ' + peak(35, 99).toFixed(2) + ', from 65 ms on ' + peak(65, 99).toFixed(3) + ', 200-1,200 Hz ' + (100 * part(200, 1200)).toFixed(0) + ' %, over 3 kHz ' + (100 * part(3000, 24000)).toFixed(1) + ' %';
-        if (!(top > .25 && top < .27 && peak(35, 99) < .1 && peak(65, 99) < .01 && part(200, 1200) > .6 && part(1200, 3000) > .15 && part(3000, 24000) < .03 && Math.abs(d[0]) < .001 && Math.abs(d[d.length - 1]) < .001)) no('the sound: ' + said + '; it must stay a soft tick on a short, full note: not thin, no ringing (§7b)');
+        said = 'top ' + top.toFixed(2) + ' of full scale, from 35 ms on ' + peak(35, 99).toFixed(2) + ', from 70 ms on ' + peak(70, 99).toFixed(3) + ', bass (80-400 Hz) ' + (100 * part(80, 400)).toFixed(0) + ' %, 400-1,200 Hz ' + (100 * part(400, 1200)).toFixed(0) + ' %, over 3 kHz ' + (100 * part(3000, 24000)).toFixed(1) + ' %';
+        if (!(top > .27 && top < .295 && peak(35, 99) < .1 && peak(70, 99) < .01 && part(80, 400) > .25 && part(80, 400) < .45 && part(1200, 3000) > .15 && part(3000, 24000) < .03 && Math.abs(d[0]) < .001 && Math.abs(d[d.length - 1]) < .001)) no('the sound: ' + said + '; it must stay a soft tick on a short, full note with a little bass: not thin, no ringing, no boom (§7b)');
       } catch (e) { no('at or after ' + now + ': ' + String(e.message).split('\n')[0]); }
       await ctx.close();
     }));
