@@ -94,6 +94,7 @@ in the pull request. `CLAUDE.md` (read by every Claude chat on this repo) points
 | 64 | The four icons of the bottom bar (the owner's own drawings) | Solid, straight edges only (§12.13, "Sharp edges"), all on one line and in the tab's own colour: Home a true pentagon with a door cut out; Topics the two fanned cards (row 51); Progress three bars, the middle one taller and a little wider; You a head with a flat top and a body whose neck follows the chin, 2 px from it everywhere, cut below on both sides at 45° down to a foot as wide as the chin (3.329.0). 35 px high in the bar (30 at 340 px and narrower), Home, Progress and You in the middle of their pills. The bar's colours, its pill, words and motion are not part of it | 3.311.0, 3.316.0, 3.325.0, 3.329.0 | **FINAL** (the owner, 31 Dec 2026; You cut below at the owner's request, 1 Jan 2027) |
 | 65 | The cover stays as sharp as the photo itself (the owner: "exactly as perfect as the original photo's, whatever happens") | What is seen is cut once, out of the photo itself, at exactly the points of this phone's screen (`coverPx()`), JPEG quality 1: one point of the cut on one point of the screen, nothing drawn larger again, no blur at rest. The photo itself is kept on this phone, without the place and the time in its file, so that moved anew it is cut anew out of it. App shut, phone short of room, photo changed meanwhile: §12.2 "A photo stays as sharp as it was". Every course. The cover's dimness at rest is not part of it; nor is another phone, which has no cover | 3.326.0 | **FINAL** (the owner, 31 Dec 2026) |
 | 66 | The DP stays as sharp as the photo itself (the owner, as row 65) | The same on You and Edit profile: its own true cut (`dpPx()`, the hexagon's box in the screen's points), out of the kept photo, no blur at rest. Every course. The backup's DP is a small one (512 px wide at most, 60,000 letters), and another phone shows that; it is not part of this row | 3.326.0 | **FINAL** (the owner, 31 Dec 2026) |
+| 67 | The sound of Continue (the owner, on a recording of a Continue: "exactly this sound, with a little bass, nothing extra"; his pick, no. 1 of three) | The recording's short, clean tick, drawn by the app (`goWave`; the recording itself is not in it): a 2.13 kHz wave gone in 2 ms with two faint, higher touches before it, and under it one soft wave of 280 Hz, 9 ms long, .07 strong. No note, no tail. Top .1 of full scale, straight to the phone. Heard once, as the finger comes down on Continue and every button that is as Continue; never felt. Every course. Which buttons are as Continue is not part of it (§7b) | 3.331.0 | **FINAL** (the owner, 2 Jan 2027) |
 
 - **3.152.0 (the owner, 7 Dec 2026), every course:** in a set the question starts at the top, 40 px under the dots, and grows down; the answers (options or a game) stand at the bottom, over Skip and Check, so answers of one kind are in the same place in every question. The dock keeps Skip and Check's height in every state and a result sheet of any height comes over it, so nothing moves when Check is pressed or Try again goes (a question too long for the screen still scrolls to show its answers). 3.154.0: the answers stand 24 px above the tallest sheet, so no sheet touches an option or a key. This replaces 3.39.0's block in the middle (§12.19).
 
@@ -776,10 +777,22 @@ Every moment goes through one table, `SENSE`, and one call, `sense('…')`, so a
 | refuse: a locked chapter, Sign in too early | none | `[28, 40, 28]` |
 | fail: the network fails during a step the student started | none | one 60 ms pulse (never for a background sync) |
 | confirm: a pack unlocked or given | none | `[16, 70, 28]` |
+| go: Continue and every button that is as Continue, as the finger comes down (3.331.0, the owner) | a short, clean tick with a little bass | none |
 
 - The right and the wrong sound are the owner's, kept inside the app as 16 kHz WAV (42 KB together, decoded once when a
   set opens). A keypad key is a recording too (3.323.0, 29 KB; §0 row 32). The others are made by the app (Web Audio
-  oscillators). Only learning moments make a sound, never navigation.
+  oscillators). Only learning moments and Continue (below) make a sound; a tab, a
+  row, a menu and a Back never do.
+- **Continue is heard (3.331.0, the owner, 2 Jan 2027, on a recording of a Continue he finds clear and clean: "for every button that is as Continue, on any page";
+  "exactly this sound, with a little bass, nothing extra").** Every course, every page and sheet.
+  - Which: the one button that takes the student on, in Continue's place or look: Continue, Finish, Start, Practice, Done, Next set, Save, OK, Keep going, a paper's Next, the
+    sign-in's own (`GO_BTNS`). Not Check (its answer has its own sound), Skip, a second button (Quit, Reset), an option, or a button that is not ready.
+  - When: as the finger comes down, as in the recording; once. Only while the phone's sound still sleeps (the first tap of all) is it heard at the lift. Before sign-in too.
+  - What (`goWave`): the recording's own tick and a little bass, nothing else (the owner, the same day, on a first, longer one with a metal note under it: "the extra tone makes it
+    cheap; exactly this sound, with a little bass"). Drawn by the app, the recording itself is not in it: a 2.13 kHz wave gone in 2 ms with two faint, higher touches before it
+    (97 % the recording's wave, as loud to 0.2 dB), and under it one soft wave of 280 Hz, 9 ms long, 6 to 7 dB quieter to the ear. Nothing after 9 ms. Top .1 of full scale.
+    Straight to the phone, as a key (the limiter cuts so short a sound); what else sounds steps back to .85 under it for 12 ms, so the two never go over full scale.
+  - `check.js`, "Continue is heard", touches the buttons in every course and listens to the sound.
 - "Sound effects" and "Vibration" in Settings switch them off. Before sign-in the defaults (on) apply.
 - iPhones have no vibration in the browser; a cheap phone's motor may not feel 10 ms (test on the phone).
 - **Skeleton**: where content is on its way (a new phone's first backup; a pack's papers downloading), grey blocks in its
@@ -2102,3 +2115,5 @@ One page, one job; nothing on it that does not serve that job, and what the app 
 - 3.329.0 (the owner, 1 Jan 2027, two lines drawn on a picture: "cut it a little here") The You tab's icon: its body is cut below on both sides at 45°, as the jaw, down to a foot as wide as the chin; it was a square block (§12.13, §0 row 64).
 - 31 Dec 2026 (the owner): the cover's and the DP's sharpness, as of 3.326.0, are FINAL (§0 rows 65, 66). The app is not changed.
 - 3.330.0 (the owner, 1 Jan 2027, on a screenshot of the You tab after one tap on the cover: "this blur is not right"; of two pictures he picked the clean blur that grows toward the foot), in every course (§12.2, the You tab): each thing on the sheet has one blur of its own; no sharp letters under blurred ones; the picture is blurred as little as the name beside it (2.5 px, it was 6). The way, its springs and its speed are as they were. New in `check.js`: "a clean blur" on the You tab.
+- 3.331.0 (the owner, 2 Jan 2027, on a recording of a Continue) Continue and every button that is as Continue is heard as the finger comes down on it: a short, clean tick with a little bass and nothing extra; never felt (§7b), in every course. New in `check.js`: "Continue is heard".
+- 2 Jan 2027 (the owner): the sound of Continue as of 3.331.0 is FINAL (§0 row 67).
