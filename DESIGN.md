@@ -537,10 +537,10 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
   by the middle of their capitals; so do the flag and the replay's arrow. Each line of letters is held by its foot (`.qr-head .fb-title:before`,
   a strut of .85em in a box of 1em), not by the line's own box: a phone rounds that box its own way, and it set the XP .5 px, the + 1 px and,
   on a 2x phone, the ? .8 px too high. The + is .05em over the number's foot, its middle on the figures' middle, and close to them, as one word.
-  A Mark's number stands on its round the same way (`.mp-no`). The XP is whole from its first picture on, with motion and without (3.339.0; it counted up from +0 before).
+  A Mark's number stands on its round the same way (`.mp-no`). The XP is whole from its first picture on, with motion and without (3.340.0; it counted up from +0 before).
 - **The animation** was already Brilliant's: Check greys at once; about 120 ms later the sheet rises in about 250 ms
   (IOPET 280); Continue or Try again stands exactly where Check stood. The ghost Skip / Check the sheet slides over now
-  stands exactly on the real ones at every width (on a 320 px phone it stood 8 px off since 3.32). 3.339.0 (the owner, on a newer
+  stands exactly on the real ones at every width (on a 320 px phone it stood 8 px off since 3.32). 3.340.0 (the owner, on a newer
   recording of Brilliant): the button does not come with the sheet any more, it stands where Check stood and the sheet comes behind it
   (§7c, "The panel in motion").
 - **Contrast, the owner's choice**: white on the green is 2.1:1 (Brilliant's too), under the 3:1 asked of large words.
@@ -664,8 +664,8 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
 | quick (`--t-quick`, `--ease-quick`) | 200 ms, 90 % in the first 100 | spring k 1500, c 77.5: critically damped, no bounce | 3.318.0 (the owner, "as Brilliant's"): what the finger touches: a chapter panel, a review card, a row, a tile, a round or word button. `run` is the same spring with a longer end (280 ms), for a subject's page |
 | tab (`--t-tab`, `--ease-tab`) | 150 ms | `cubic-bezier(.4,.2,.6,1)`, fitted to ten taps in the owner's recording of Brilliant | 3.333.0: a tab of the bottom bar: its pill's width and strength and both tabs' colours, one pace for all (§12.13, "The bottom bar") |
 | page change (`pageOut()`; soft: `--t-soft`, `--ease-soft`) | 300 ms, 90 % in the first 200 | spring k 400, c 40: critically damped, no bounce; both pages from the tap on | every page to every page, the four tabs too (below) |
-| one question to the next (`qTurn()`; `--t-soft`, `--ease-soft`) | 300 ms, 90 % in the first 200 | the page change's spring | 3.339.0: the next one slides in from the right over the one that is left, which gives way a tenth to the left (§7c, "The panel in motion") |
-| an answer's panel (`qRise()`, `qReason()`, `qGo()`) | comes, and goes to its other height, in 280 ms (`--t-sheet`); goes in 200 (`--t-fade`) | the sheet's spring; going, leave (even) | 3.339.0: behind its button, which stands still (§7c, "The panel in motion") |
+| one question to the next (`qTurn()`; `--t-soft`, `--ease-soft`) | 300 ms, 90 % in the first 200 | the page change's spring | 3.340.0: the next one slides in from the right over the one that is left, which gives way a tenth to the left (§7c, "The panel in motion") |
+| an answer's panel (`qRise()`, `qReason()`, `qGo()`) | comes, and goes to its other height, in 280 ms (`--t-sheet`); goes in 200 (`--t-fade`) | the sheet's spring; going, leave (even) | 3.340.0: behind its button, which stands still (§7c, "The panel in motion") |
 | a page out of its mark (`markMove()`; `MARK_IN`, `MARK_OUT`) | 300 ms open, 260 ms shut (400 and 340 until 3.306.1) | `markPace()`: up to speed in the first fifth, then even, a soft stop, no bounce | Settings and Edit profile, out of their hexagon on the You tab and into it again (3.306.0, below) |
 | a mark grows (`swell()`; 22 % of `--t-rp-tap`) | 110 ms | standard | the You tab's two hexagons under a finger: to 1.15, as the Training's replay button (3.306.0); the open cover's Back too (3.312.0) |
 | the replay's round (`rpRoll()`; `TR_RP_MS`) | 500 ms, 640 at the most | `rpPace()`: the hexagons' pace, from the speed the arrow already has | a Training's replay tapped: its patch grows under the finger, its arrow goes once round, then the panel goes down and the answer plays (3.313.0, §0 row 30) |
@@ -699,9 +699,25 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
     - One thing is not as it was: opened far down, Topics has its subjects' row in its place at once (it slid there while the page came).
     - One tap on a tab is enough (§12.18): also while the page still glides, right after a pull on the You tab, and though the finger slides a little.
     - A long page added to the tabs later goes on the list (`RDY_TABS`). At rest the app does nothing at all: a new page may not break that.
+  - **The tabs in motion** (3.341.0, the owner, 2 Jan 2027, on a recording of Brilliant's tabs: "how smoothly each page comes as its icon is tapped: no lag, no flicker, no flinch; every
+    tactic, made to fit our application"). How a page comes, the one fade, is as it was (measured once more, it is Brilliant's own curve). What lies round it is new, in every course:
+    - **Ready under the finger** (`upDown()`, `upMake()`, `.scr-up`). The finger that comes down on a tab, or on a Back that leads to one, has its page made ready and drawn, over the page that
+      is seen, at an opacity nobody sees; it takes no touch. The mark under the finger answers first: the page begins after that picture. As the finger lifts the page is only let be seen. A finger that slides off leaves nothing behind, and it is never an old page (as above).
+    - **Heard as the finger lifts** (`tap1Up()`), not at the phone's own click a picture later: the four tabs and every mark at the top.
+    - **A change turns round half-way** (`pageOut()`, `--o-at`). Between tabs nothing is waited for: each tap sets its page out at once, from what is seen just then. The page that was coming goes,
+      one that was going comes back in its own place, others go on by themselves, each at its own strength; they lie on one another in the order they came. The last tap counts. The phone's Back in
+      the middle of a change does the same. (Until then a tab tapped within 300 ms waited, its page was left out if another tap came, and a change cut short ended in one picture.)
+    - **A page that only comes or goes has no work inside it.** No rule may reach into a page by the class of its box (`.scr-in`, `.scr-out`): the browser would look at each of its 2,900 parts again, in
+      the tap. What moves inside has a class of its own (`.qi`, `.qo`, `.from-sp`, `.pf-go`). The page that is left is not laid out again (only with a phone's keyboard open, or from one question to
+      the next), and the ground of every page is one plain colour: a see-through gradient that nobody saw lay over it, and was drawn over the whole length of a long page.
+    - **New data comes without a jump** (`paint('soft')`): from the cloud, or as the app is opened again. What has not changed is not touched: nothing is drawn, no motion begins again, a glide goes on.
+      What has changed comes over the page that stands still under it, in the page change's time, at the same place. (Not on You, whose cover is one picture: there it is drawn at once.)
+    - **The open tab tapped once more** (`pageTop()`): its page runs to the top as it runs to a part (below). It stood there in one picture before.
+    - From the finger's lift to the first picture, in NMMS on a processor slowed four times, the twelve ways from tab to tab: 124 ms on average before, the slowest 193; now 58, the slowest 101.
+    - One thing of Brilliant's is not taken: there a page opened from a tab sinks straight down at its Back. Here it fades: nothing may move from its place (§0 rows 17, 68, 69).
   - **One piece** (3.318.0, in place of "what matters comes first", 3.301.0, where a page's quiet parts came 120 ms after the rest): no part of a page
     comes by itself, so the eye has one thing to follow. Only out of the opening splash the old order stays, calmer: the list in the CSS under
-    `.scr-in.from-sp`. The bottom bar goes and comes as one piece too: its tab stays marked while it goes and is marked already when it comes.
+    `.from-sp`. The bottom bar goes and comes as one piece too: its tab stays marked while it goes and is marked already when it comes.
   - **Only what the finger touches answers** (3.318.0, the owner: "only the thing the animation is for reacts; as little movement as possible"). Under a finger a
     thing glides, on the quick spring, never jumps, and nothing outside it moves. A chapter panel and a review card go down in two layers over a foot that
     lies still. A tab: the colours change and the pill opens from its middle, the old one shuts into its own (3.333.0, 150 ms, §12.13 "The bottom bar"); no ring, no flash. Not changed: the big buttons (row 25 and the press
@@ -734,14 +750,14 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
     - A page that did not come out of its mark (the text link "Edit profile" under the name) comes and goes by the one fade.
     - Reduce animations or the phone's reduce-motion: nothing grows, rolls, slides or opens; the page just changes. On a phone whose browser is
       from before mid-2020 (no `KeyframeEffect`) both pages come and go by the one fade.
-  - Opacity only, on the compositor. The page left keeps its scroll and its size, takes no taps, and is gone at
+  - Opacity only, on the compositor. The page left keeps its scroll, takes no taps, and is gone at
     the end (Topics and Progress stay ready as they were left, 3.315.0). It needs no View Transitions, so old phones get the same.
   - The bottom bar stays as it is between two tabs; it goes and comes with the page, in the page's own times, its tab marked all the way. The soft edge at the
     top of a page (`.phone::after`; Topics and You have none) goes and comes the same way (3.320.0, it was one picture). The app opened again without its opening shows the bar together with the page. With a page out of its mark it has no fade
     of its own: it lies under the veil as it is, its tab marked, and goes and comes with the You tab (3.306.2). The mark at the top left
-    carries over as before (§12.18). One question to the next has a way of its own (3.339.0; §7c, "The panel in motion").
-  - Each tab keeps its place (per profile): coming back to Topics opens it where it was left; a second tap on the tab goes
-    to the top. Taps wait 300 ms, as on every screen.
+    carries over as before (§12.18). One question to the next has a way of its own (3.340.0; §7c, "The panel in motion").
+  - Each tab keeps its place (per profile): coming back to Topics opens it where it was left; a second tap on the tab runs
+    to the top. Taps wait 300 ms, as on every screen; a tap on a tab waits for no other tab's page (3.341.0).
   - With "Reduce animations" or the phone's reduce-motion the page just changes.
 - Anything that answers a touch is done in 300 ms or less.
 - Only `transform` and `opacity` animate, except colour transitions on one element.
@@ -761,7 +777,7 @@ a premium screen needs. Copy Brilliant, learn why, then make it our own.
   - **With motion reduced** (the app's switch or the phone's) nothing of this moves, and all of it ends whole; a colour may still fade. The question's own motion stays as §0 and 3.223.0 have it.
   - **Left at once, on purpose**, so not to be "repaired": a finger down on anything; the word and the icon of the tab that is tapped; the press of a Topics panel (§0 row 22); the
     question a finger on the dots opens, and a paper's Next (§0 row 18); Check's face as its answer comes (§0 row 31) and its colour as it gets ready, before it rises (§0 row 29);
-    a number counting; Review's Correct / Wrong filter. (Until 3.339.0 also the ?'s words and the sheet's new height as a reason opens or folds: at the owner's request they go softly now, §7c.)
+    a number counting; Review's Correct / Wrong filter. (Until 3.340.0 also the ?'s words and the sheet's new height as a reason opens or folds: at the owner's request they go softly now, §7c.)
   - `check.js` looks at the most of it in the browser, in both courses, with motion on and reduced ("no small glitch", "a sheet closes without a glitch"). A glitch found later gets its look there.
     Not filmed: what needs the real server (signing in, the lists of Admin), and a phone's own keyboard. All of it was filmed in a computer's browser, not on a phone.
 - One thing shakes, asked for by the owner: a sign-in field that turns wrong is nudged 4 px once (3.19.0). A wrong quiz
@@ -834,7 +850,7 @@ Every moment goes through one table, `SENSE`, and one call, `sense('…')`, so a
   - Shown, every answer the app shows by itself as it turns green (a Skip, a second miss, the replay; a set and every
     Training): A, two soft bells C6 then E6 (90 ms apart, ~450 ms), no vibration. After a second miss on options it waits
     500 ms, for the miss's own sound to end.
-  - The XP's coin comes after either: as the XP lands, 540 ms after the answer is drawn (3.339.0: `--q-xp` + `XP_LANDS`; 1000 ms from 3.261.0 on). The right answer's sound has faded by
+  - The XP's coin comes after either: as the XP lands, 540 ms after the answer is drawn (3.340.0: `--q-xp` + `XP_LANDS`; 1000 ms from 3.261.0 on). The right answer's sound has faded by
     then (−49 dB and less from about 550 ms on), so the two do not mix (measured in the app's own sound, not judged by ear).
 - Before (3.43.1 to 3.261.0):
 - Right (3.43.1): a sweet rising run, E4 G4 C5 E5 G5, 70 ms apart, that ends on a soft C major chord (the win), over
@@ -860,12 +876,12 @@ heard):
 | T | heard | seen |
 |---|---|---|
 | 60 ms (`--q-ans`) | pulse 1 | the card's border and words go from the flame to the green (`--t-fade` 200 ms, colours only; 3.56.0, Brilliant's: the spring from 96 %, the ring of light and the sparks are gone); the ✓ is drawn and its disc fades in round it (`--q-mark`, `--t-fade`; Brilliant's, 3.55.0); the sheet starts to rise (`--q-sheet`) |
-| 60 ms (`--q-sheet`) | pulse 2 | the panel sets out and rises behind the button, "Correct!", the ? and the flag on it (280 ms). The button is a grey Continue from now on, in Check's grey and in its place; Skip fades and takes no tap (3.339.0; from 3.263.0 on the sheet came whole, a lit Continue with it) |
-| 260 ms (`--q-go`) | | the panel has come: its button lights and rises 4 px, as a Check that gets ready (`--t-rise` 100 ms); from now on it takes a tap (3.339.0) |
-| 340 ms (`--q-xp`) | its own coin, as it lands | the XP rises 24 px to its place (`--t-xp` 300 ms on the soft spring), whole, without a bounce (3.339.0; at 1000 ms from 3.261.0 on, where it popped and counted from +0 to +10 in six steps). All is over about 640 ms after the answer is drawn |
+| 60 ms (`--q-sheet`) | pulse 2 | the panel sets out and rises behind the button, "Correct!", the ? and the flag on it (280 ms). The button is a grey Continue from now on, in Check's grey and in its place; Skip fades and takes no tap (3.340.0; from 3.263.0 on the sheet came whole, a lit Continue with it) |
+| 260 ms (`--q-go`) | | the panel has come: its button lights and rises 4 px, as a Check that gets ready (`--t-rise` 100 ms); from now on it takes a tap (3.340.0) |
+| 340 ms (`--q-xp`) | its own coin, as it lands | the XP rises 24 px to its place (`--t-xp` 300 ms on the soft spring), whole, without a bounce (3.340.0; at 1000 ms from 3.261.0 on, where it popped and counted from +0 to +10 in six steps). All is over about 640 ms after the answer is drawn |
 | 1000 ms (`--q-try`) | | a first miss only: the answer tried, which took the Try-again colour at once (over `--t-rise`, 100 ms), lets it go and fades to grey (§0 row 23) |
 
-**The panel in motion** (3.339.0, the owner, 2 Jan 2027, on a recording of Brilliant: "that smoothness, that hierarchy; not exactly as theirs, but as premium. In my app everything comes
+**The panel in motion** (3.340.0, the owner, 2 Jan 2027, on a recording of Brilliant: "that smoothness, that hierarchy; not exactly as theirs, but as premium. In my app everything comes
 with a bang"). In every course, a set's questions, games, Learning cards and every Training alike.
 
 - **Why it felt like a bang**, measured picture by picture: the brightest thing, the green button, flew up with the panel; all of it came in one moment, then nothing for 700 ms, then
@@ -900,7 +916,7 @@ with a bang"). In every course, a set's questions, games, Learning cards and eve
   number (a question's own motion, its panel's too, stays on with Reduce animations since 3.223.0). Sound and Vibration have their own switches.
 - A wrong answer keeps its calm: the soft thud and the knock; the option fades, nothing moves.
 - The set's dots (§0 4, FINAL) are untouched: `--q-ans` stays 60 ms. 3.40's beats were Brilliant's (`--q-mark` 140,
-  `--q-sheet` 220, `--q-go` 460, `--q-xp` 500 ms); 3.339.0 has that order again, sooner.
+  `--q-sheet` 220, `--q-go` 460, `--q-xp` 500 ms); 3.340.0 has that order again, sooner.
 - What research says, and what it does not: dopamine neurons ramp up while a reward is uncertain (Fiorillo, Tobler and
   Schultz 2003, in monkeys; still debated). Feedback tied to success raises motivation; more feedback for its own sake
   lowered it (Kao et al. 2024). Rising pitch and major chords are felt as positive. Which sound moves students most is
@@ -1443,7 +1459,7 @@ All six are worked out in `tools/icon-kit/settings/marks.js` (check.js compares 
 - The bar is 83 px tall: 12 px, the pill 56 × 32 px, 4 px, the word (16 px on a line of 22), 13 px and the phone's own foot. Four equal places, 8 px apart; a finger is answered everywhere on the bar, in between too.
 - A tap: the word's weight changes at once. Then, in one pace of 150 ms (`--t-tab`), the pill opens from its middle to both sides, its ends round all the way, from nothing to full strength; the old one shuts into its middle the same way; the two marks and words change colour. Nothing else moves. The pill is two halves that slide out from under two windows, so only `transform` and `opacity` move it; the grey of a mark and a word is the ink at `--nav-off` of its strength (`--ink3` to the number on the bar's ground), so its colour too runs on the compositor and keeps pace with the pill while the page is being built.
 - Under the finger the mark is a tenth fainter, no pill yet; it is itself again 300 ms after the finger lifts.
-- A tab tapped while the page before it still changes (300 ms) is not lost: the bar answers at once, its page follows as soon as that change is over. Of several the last one counts.
+- A tab tapped while the page before it still changes is not lost: the bar answers at once and, since 3.341.0, so does its page, from what is seen just then (§7, "The tabs in motion"). Only while a page opens out of its hexagon, or the app itself opens, does it follow as soon as that is over. Of several the last one counts.
 - Its colours are IOPET's. With motion reduced it changes at once.
 
 **Consistency is for the eye** (3.314.0, the owner, 24 Dec 2026: "consistency does not mean that everything has the same boldness, size or darkness; the user must
@@ -1555,11 +1571,11 @@ press, a grey choice, letters and a clock). Those rules are changed here, not on
 | The choice | blue border and tint, at once | the flame's border and tint, in one `--t-state` |
 | Check | not ready: `#F2F2F2` / `#C2C2C2`, flat; ready: charcoal `#383838` with a 4 px edge | `--off` / `--ink-off`, flat; ready: `--neutral` (light `#363636`, dark `#E5E5E5`) rising in 180 ms |
 | Skip | 2 px border and a 2 px lip | the same, `--edge` |
-| After Check | the answer changes at ~140 ms, the sheet comes up at ~220 ms (280 ms), its button lights and the XP rises at ~500 ms | the same order; since 3.43.0 on the beats of IOPET's own sound (§7c): `--q-ans` 60, `--q-mark` 60, `--q-sheet` 60, and since 3.339.0 `--q-go` 260, `--q-xp` 340 ms |
+| After Check | the answer changes at ~140 ms, the sheet comes up at ~220 ms (280 ms), its button lights and the XP rises at ~500 ms | the same order; since 3.43.0 on the beats of IOPET's own sound (§7c): `--q-ans` 60, `--q-mark` 60, `--q-sheet` 60, and since 3.340.0 `--q-go` 260, `--q-xp` 340 ms |
 | The mark | a ✓ or ✕ on the card's top-right corner | the same (`.opt-mk`); since 3.55.0 it comes in as Brilliant's (the tick at once, the disc fading in) |
 | Right | the sheet `#D3F5DD` / `#00350D`, button `#29CC57`, "+15 XP" as green words | Brilliant's green one step brighter since 3.42.0 (§2): `--right-sheet`, `--right` on `--right-lip` with white `--on-right` words; the right option in `--right-sheet` / `--right` with a white ✓ on `--right-lip` (§0 7), the XP as words in `--right-ink` (no pill), no icon by "Correct!" |
 | Wrong | "Not quite", Try again; the wrong option fades at ~550 ms (250 ms) and keeps a grey ✕ | the same; a neutral sheet; since 3.56.0 the option fades at once, from the flame, with a grey ✕ (no red, no shake; the owner) |
-| The sheet's place | it covers the buttons; nothing on the page moves | the dock is as tall as the sheet (`padding-top:88px`, 76 on a short phone, §5b); the sheet slides up inside it, over Skip and behind the button, which stays (3.339.0, §7c) |
+| The sheet's place | it covers the buttons; nothing on the page moves | the dock is as tall as the sheet (`padding-top:88px`, 76 on a short phone, §5b); the sheet slides up inside it, over Skip and behind the button, which stays (3.340.0, §7c) |
 
 **Where a motion ends is the rule itself** (3.33.2, the owner's bug): the faded wrong option's grey line and grey ✕ are
 written in its rule; the motion only leads there from the red. A look held by an animation (`forwards`) is lost when
@@ -1572,12 +1588,12 @@ the review. Counting the second try would let two guesses out of four pass a Mar
 
 **The sheet** is one height in every state (the explanation is one tap away, "Why?", on a right, a final wrong or a
 skip), so the answers never move when it comes; the page never scrolls under it. Opening "Why?" takes it to another height, on the
-student's own tap (gliding since 3.339.0, its button still).
+student's own tap (gliding since 3.340.0, its button still).
 
 **No step in one picture** (3.320.0, the owner: "every small glitch"). A choice changes the options that stand there (`optsPick()`; the page is not drawn anew): the line and the words of
 the chosen one go over in `--t-state`, the others step back to their 65 % in the same tap and stay there when the choice changes, and Check alone gets ready and rises.
 After Check every option sets out from what it showed: the others from their 65 %, the one chosen from its charcoal, the one already found wrong at its 40 % all the time.
-Under the coming sheet Skip and Check turn grey out of what they showed, the ring in Check into its word (3.339.0: so at the Try again sheet; at every other one Check's grey
+Under the coming sheet Skip and Check turn grey out of what they showed, the ring in Check into its word (3.340.0: so at the Try again sheet; at every other one Check's grey
 stays in front of it, the ring turns into the word Continue, and Skip fades). At Try again the page under the sheet turns while the sheet goes down (`qBack()`), not after it.
 
 **Not taken**: Brilliant's mascot and its help chat; the progress dots (a set of 12 keeps its line); amber for a miss
@@ -1698,7 +1714,7 @@ X and ← is smooth.
   cover, is tapped when the finger is let go on it (up to 8 px beside it), though it slid meanwhile, and also right after a swipe or a pull;
   never twice; gone off it, not at all (`tap1Down`, `tap1Up`, `tap1Click`; `touch-action:none` on them, so the phone does not take the slide for a
   scroll). The end of a swipe is still not a tap (§0 19). 3.315.0: the four tabs of the bottom bar the same; there a tap was lost as well while the page still
-  glided, as the phone only stops the glide with it.
+  glided, as the phone only stops the glide with it. 3.341.0: all of them are heard as the finger lifts (until then the phone's own click was waited for, 50 ms at the most).
 
 **The morph (in place).**
 - **X → ←** (starting from the chapter page, Review, the paper page, Training; or the other way): the X is three strokes: its
@@ -1839,7 +1855,7 @@ the buttons, and the eye had to travel a long way down to find them. Tiring, and
   Continue, Try again → Skip | Check), its buttons wait 300 ms (the same wait as after a new screen), so the second tap of
   a quick double tap cannot press the button that has just come into the same place. Before, with motion off, Check
   tapped twice went on to the next question unseen, Skip twice did the same, and Try again twice gave up the second try.
-  The options and the page answer at once; a tap after the wait is taken. 3.339.0: a button that comes grey answers as it lights (Continue, 260 ms after the answer is drawn). After Continue the next
+  The options and the page answer at once; a tap after the wait is taken. 3.340.0: a button that comes grey answers as it lights (Continue, 260 ms after the answer is drawn). After Continue the next
   question's options answer after 300 ms, as before, its Skip and Check after 450: a second tap on Continue, however quick, neither skips that question nor goes two steps on.
 - **Measured on IOPET's questions** (light and dark, 320 x 568 to 412 x 915):
 
@@ -2040,8 +2056,8 @@ may have a **Training** step between Mark 1 and Mark 2 (`TRAIN` in `index.html`;
   three misses with Try again, one answer shown after two misses, and that no level shows words.
 
 - **No step in one picture (3.320.0, the owner, 25 Dec 2026: "every small glitch, find it and take it out").** All that rows 28 to 30 of §0 lock is as it was; these were steps between them:
-  - Continue turns the page as a set's does, and the X and the dots stand still (3.339.0: the next level slides in over this one, §7c; it went in 200 ms and the next one came). A level opened gets its ring, and a level solved
-    by hand its green, as a set's dot does (`dots()`); the sheet comes behind the button, as a set's (3.339.0, §7c). For that Skip, Check and Continue
+  - Continue turns the page as a set's does, and the X and the dots stand still (3.340.0: the next level slides in over this one, §7c; it went in 200 ms and the next one came). A level opened gets its ring, and a level solved
+    by hand its green, as a set's dot does (`dots()`); the sheet comes behind the button, as a set's (3.340.0, §7c). For that Skip, Check and Continue
     stand on a set's line in every Training, 20 px over the foot (in the four Trainings with a screen of their own Skip and Check stood 8 px higher, Continue 4).
   - What gives its place up goes home by gliding (300 ms, `FIT_STEP`): the option or the mark that was in the figure, from there, as big as it stood. An answer that is shown
     first lets what stands in a wrong place glide home, as it stands there, and then takes its steps.
@@ -2178,4 +2194,5 @@ One page, one job; nothing on it that does not serve that job, and what the app 
 - 3.338.0 (the owner, 2 Jan 2027, on a recording of a right answer) A right answer sounds as in the owner's recording, louder (his pick, B), in every course (§7c): a knock and four pairs of notes that rise; the three bells over a low note are gone.
 - 3.338.0 (the owner, 2 Jan 2027, on a recording of a Continue once more: "copy exactly this sound, exactly, and a little louder") The sound of Continue, in every course (§0 row 67, changed at the owner's request; §7b): the recording's whole tick, a little louder; the little bass of 3.331.0 is gone.
 - 2 Jan 2027 (the owner): the sound of Continue (§0 row 67) and the sound of a right answer (§0 row 70), as of 3.338.0, are FINAL.
-- 3.339.0 (the owner, 2 Jan 2027, on a recording of Brilliant: "that smoothness, that hierarchy, according to our application; in mine everything comes with a bang"), in every course: the panel of an answer, its ? and the way to the next question move in Brilliant's order (§7c, "The panel in motion"). The button stands still where Check stood, grey, and lights when the panel has come up behind it; the XP comes last, whole. At the ? the panel glides to its other height. At Continue it goes back as it came, and the next question slides in over the one that is left; no empty page between them. Changed by it, each once the owner's choice: the lit Continue that came with the sheet (3.263.0), the XP and its coin after a second and the XP's count from +0 (3.261.0), the question's 200 ms out and the empty 150 ms after it (3.160.0). No row of §0 changed. New in `check.js`: "the panel comes and goes in its order".
+- 3.340.0 (the owner, 2 Jan 2027, on a recording of Brilliant: "that smoothness, that hierarchy, according to our application; in mine everything comes with a bang"), in every course: the panel of an answer, its ? and the way to the next question move in Brilliant's order (§7c, "The panel in motion"). The button stands still where Check stood, grey, and lights when the panel has come up behind it; the XP comes last, whole. At the ? the panel glides to its other height. At Continue it goes back as it came, and the next question slides in over the one that is left; no empty page between them. Changed by it, each once the owner's choice: the lit Continue that came with the sheet (3.263.0), the XP and its coin after a second and the XP's count from +0 (3.261.0), the question's 200 ms out and the empty 150 ms after it (3.160.0). No row of §0 changed. New in `check.js`: "the panel comes and goes in its order".
+- 3.341.0 (the owner, 2 Jan 2027, on a recording of Brilliant's tabs: "how smoothly each page comes as its icon is tapped: no lag, no flicker, no flinch; copy every tactic and make it fit our application"), in every course (§7, "The tabs in motion"; §12.13, "The bottom bar"; §12.18): a tab's page is made ready and drawn while the finger is down, and comes as it lifts; tabs tapped quickly wait for nothing, each page goes on from what is seen and turns round half-way, and so does the phone's Back; the open tab tapped once more runs to the top (it stood there in one picture); new data comes over the page that stands still, and what has not changed is not touched; every mark at the top is heard as the finger lifts. The fade itself, its time and its curve are as they were, and so is every page at rest, pixel for pixel.
