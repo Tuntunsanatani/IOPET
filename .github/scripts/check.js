@@ -2043,7 +2043,7 @@ const server = http.createServer((req, res) => {
       await enter(page, path3); await words('Home'); await grows('Home');
       await page.locator('[data-act=start-smart]').first().click(); await page.waitForTimeout(900); await words('a question');
       let right = 0, wrong = 0;
-      for (let n = 0; n < 8 && !(right && wrong); n++) {
+      for (let n = 0; n < 24 && !(right && wrong); n++) {   // 3.335.0 through the whole set, not its first 8 questions: a set is made by chance, and games can come first
         const p = await page.evaluate(() => { const S = window.__iopetQz.s(), it = S.items[S.i], r = []; if (!it || it.card || !document.querySelector('.qz .opts .opt-btn')) return null; it.order.forEach((o, i) => { if (typeof o === 'number') r[o === it.q.a ? 'unshift' : 'push'](i); }); return r; });
         if (!p) { const k = page.locator('button.q-skip:visible, .ln-go:visible').first(); await k.click(); await page.waitForTimeout(900); }
         else for (const i of right ? p.slice(1, 3) : p.slice(0, 1)) { const again = page.locator('[data-act=retry]'); if (await again.count()) { await again.first().click(); await page.waitForTimeout(1000); }
