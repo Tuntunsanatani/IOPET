@@ -2121,6 +2121,52 @@ const server = http.createServer((req, res) => {
     }));
     if (errs.length) bad(label + ' — ' + errs.slice(0, 6).join('; ') + (errs.length > 6 ? ' and ' + (errs.length - 6) + ' more' : '')); else ok(label + ': ' + all.length + ' kinds of keypad in both courses, a key home ' + ups.join(', ') + ' ms after its finger, with motion, with Reduce animations, with the phone\'s reduced motion (' + Math.round((Date.now() - T0) / 1000) + ' s)');
   }
+  /* 3.331.0 (the owner, 2 Jan 2027, on a recording of a Continue: "this sound for every button that is as Continue, on any page; a smooth metal finish, not thin, no ringing, bold, a little
+     loud, no vibration") CONTINUE IS HEARD, in every course, with motion on and off: once at every touch, as the finger comes down, never felt; before sign-in too; Check, Skip, Quit, an
+     option and a button not ready keep silent; while the phone's sound still sleeps, once at the lift; not at all with Sound effects off. And the sound itself is listened to */
+  {
+    const label = 'Continue is heard: one sound for every button that is as Continue', errs = [], T0 = Date.now(); let said = '';
+    await Promise.all([['nmms', 'x-nmms', 360, 'dark', ''], ['neet', 'x-neet', 412, 'light', 'Reduce animations'], ['nmms', 'x-nmms', 320, 'light', "the phone's reduced motion"]].map(async ([cname, id, w, scheme, less]) => {
+      const ctx = await browser.newContext({ viewport: { width: w, height: 780 }, hasTouch: true, isMobile: true, colorScheme: scheme, reducedMotion: less[0] === 't' ? 'reduce' : 'no-preference', serviceWorkers: 'block' }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page); page.setDefaultTimeout(9000);
+      let now = 'Start'; const no = m => { errs.push([cname, w + ' px', scheme, less].filter(Boolean).join(', ') + ': ' + m); }, wait = ms => page.waitForTimeout(ms); page.on('pageerror', e => no('error in the page: ' + e.message));
+      const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
+      /* one touch: how often Continue's sound came while the finger was down, and after it */
+      const tap = async (sel, rest) => { await page.locator(sel).last().waitFor(); const r = await page.locator(sel).last().boundingBox(), n = () => page.evaluate(() => window.__goN); await page.evaluate(() => { window.__goN = 0; window.__goV = 0; });
+        await touch('touchStart', [{ x: r.x + r.width / 2, y: r.y + r.height / 2 }]); await wait(70); const d = await n(); await touch('touchEnd', []); await wait(rest || 700); return d + '+' + (await n() - d); };
+      const must = async (what, sel, n, rest) => { now = what; const g = await tap(sel, rest); if (g !== n) no(what + ' sounded ' + g + ' times (at the touch + after it), not ' + n); };
+      try {
+        await page.addInitScript(() => { window.__goN = 0; const V = navigator.vibrate; navigator.vibrate = function () { window.__goV++; return true; }; const st = AudioBufferSourceNode.prototype.start;
+          AudioBufferSourceNode.prototype.start = function () { const b = this.buffer; if (!this.loop && Math.abs(b.duration - .09) < .001) { window.__goN++; window.__goSnd = { r: b.sampleRate, d: Array.from(b.getChannelData(0)) }; window.__goCtx = this.context; window.__goTo = this.__to === this.context.destination; } return st.apply(this, arguments); }; const cn = AudioNode.prototype.connect; AudioNode.prototype.connect = function (to) { this.__to = to; return cn.apply(this, arguments); }; });
+        await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 15000 }); await wait(1400);
+        let g = await tap('[data-act=guest]', 900); if (g !== '1+0' && g !== '0+1') no('Start, before sign-in, sounded ' + g + ' times');   // (the browser may keep the sound asleep until the lift)
+        await must('an exam chosen', '[data-act=course-open][data-id=' + id + ']', '0+0', 100); await page.locator('.screen[data-screen=practice]').waitFor(); await wait(900);
+        if (less[0] === 'R') { await page.evaluate(() => { __iopetProf.user().settings.calm = true; __iopetQz.repaint(); }); await wait(300); }
+        const opt = ok => page.evaluate(ok => { const S = __iopetQz.s(), it = S.items[S.i]; const e = [...document.querySelectorAll('.qz .opts .opt-btn')]; const i = it.order.findIndex(o => typeof o === 'number' && (o === it.q.a) === ok); e.forEach(x => x.removeAttribute('id')); e[i].id = 'goPick'; }, ok);
+        // the first plain question with options: a right answer, then a wrong one twice
+        const plain = () => page.evaluate(() => { const S = __iopetQz.s(), i = S.items.findIndex((x, i) => i >= S.i && !x.g && !x.card && x.order && !x.done && i < S.items.length - 1); if (i < 0) return false; const a = S.items[i]; S.items[i] = S.items[S.i]; S.items[S.i] = a; __iopetQz.repaint(); return true; });
+        if (!await plain()) no('no question with options in the first set');
+        await wait(400); const off = await page.locator('.q-dock .btn-check').boundingBox(); await page.evaluate(() => { window.__goN = 0; }); await touch('touchStart', [{ x: off.x + 30, y: off.y + 20 }]); await wait(60); await touch('touchEnd', []); await wait(300); if (await page.evaluate(() => window.__goN)) no('a Check that is not ready sounded');
+        await opt(true); await must('an option', '#goPick', '0+0', 300); await must('Check', '.q-dock .btn-check', '0+0', 1700);
+        await must('Continue after a right answer', '.qr-go.ok', '1+0', 1200); if (await page.evaluate(() => window.__goV)) no('Continue was felt: it is heard, never felt');
+        // the phone's sound asleep: a touch may not wake it, the lift does
+        await must('Skip', '.q-dock .q-skip', '0+0', 400); await page.locator('.qr-go.plain').waitFor({ timeout: 20000 }); await wait(900); await page.evaluate(() => window.__goCtx.suspend());
+        await must("Continue after a Skip, the phone's sound asleep", '.qr-go.plain', '0+1', 1200);
+        await tap('#screens [data-act=quit]', 900);
+        if (await page.locator('.modal .qr-go.plain').count()) { await must('Keep going', '.modal .qr-go.plain', '1+0', 900); await tap('#screens [data-act=quit]', 900); await must('Quit', '.modal [data-act=quit-yes]', '0+0', 1200); }
+        else no('the Quit sheet did not open');
+        await page.locator('.screen[data-screen=home]').waitFor(); await must("Home's button", '.hm-card .btn-primary', '1+0', 1200);
+        await page.evaluate(() => { __iopetProf.user().settings.sound = false; }); await page.locator('.screen[data-screen=practice]').waitFor(); await tap('#screens [data-act=quit]', 1200); if (await page.locator('.modal [data-act=quit-yes]').count()) await must('Keep going, Sound effects off', '.modal .qr-go.plain', '0+0', 900); else await must("Home's button, Sound effects off", '.hm-card .btn-primary', '0+0', 900);
+        if (!await page.evaluate(() => window.__goTo)) no('Continue must go straight to the phone: the limiter cuts so short a sound to a sixth');
+        const s = await page.evaluate(() => window.__goSnd), d = s.d, N = 8192, P = [], abs = d.map(Math.abs), top = Math.max(...abs), at = f => Math.round(f * s.r / 1000), peak = (f, t) => Math.max(0, ...abs.slice(at(f), at(t))) / top;
+        for (let k = 1; k < N / 2; k++) { const c = 2 * Math.cos(2 * Math.PI * k / N); let u = 0, v = 0; for (const x of d) { const t = x + c * u - v; v = u; u = t; } P.push([k * s.r / N, u * u + v * v - c * u * v]); }
+        const all = P.reduce((t, x) => t + x[1], 0), part = (f, t) => P.reduce((q, x) => q + (x[0] >= f && x[0] < t ? x[1] : 0), 0) / all;
+        said = 'top ' + top.toFixed(2) + ' of full scale, from 35 ms on ' + peak(35, 99).toFixed(2) + ', from 65 ms on ' + peak(65, 99).toFixed(3) + ', 200-1,200 Hz ' + (100 * part(200, 1200)).toFixed(0) + ' %, over 3 kHz ' + (100 * part(3000, 24000)).toFixed(1) + ' %';
+        if (!(top > .25 && top < .27 && peak(35, 99) < .1 && peak(65, 99) < .01 && part(200, 1200) > .6 && part(1200, 3000) > .15 && part(3000, 24000) < .03 && Math.abs(d[0]) < .001 && Math.abs(d[d.length - 1]) < .001)) no('the sound: ' + said + '; it must stay a soft tick on a short, full note: not thin, no ringing (§7b)');
+      } catch (e) { no('at or after ' + now + ': ' + String(e.message).split('\n')[0]); }
+      await ctx.close();
+    }));
+    if (errs.length) bad(label + ' — ' + errs.slice(0, 6).join('; ') + (errs.length > 6 ? ' and ' + (errs.length - 6) + ' more' : '')); else ok(label + ', at the touch, once, never felt, in both courses, with motion on and off; ' + said + ' (' + Math.round((Date.now() - T0) / 1000) + ' s)');
+  }
   /* 3.313.0 (the owner, 24 Dec 2026: "its patch grew once, its arrow went once round, and then the solution came; now the solution comes at once")
      A TRAINING'S REPLAY, AS IT IS SEEN. Row 30 was FINAL, but only its code was read here: in 3.287.0 the panel was made to go down in the very
      moment the roll began, and nothing said that the roll could no longer be seen. So a finger taps the button in every Training, and every

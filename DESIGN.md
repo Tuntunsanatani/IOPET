@@ -776,10 +776,22 @@ Every moment goes through one table, `SENSE`, and one call, `sense('…')`, so a
 | refuse: a locked chapter, Sign in too early | none | `[28, 40, 28]` |
 | fail: the network fails during a step the student started | none | one 60 ms pulse (never for a background sync) |
 | confirm: a pack unlocked or given | none | `[16, 70, 28]` |
+| go: Continue and every button that is as Continue, as the finger comes down (3.331.0, the owner) | a soft tick on a short, full note of thick metal | none |
 
 - The right and the wrong sound are the owner's, kept inside the app as 16 kHz WAV (42 KB together, decoded once when a
   set opens). A keypad key is a recording too (3.323.0, 29 KB; §0 row 32). The others are made by the app (Web Audio
-  oscillators). Only learning moments make a sound, never navigation.
+  oscillators). Only learning moments and Continue (below) make a sound; a tab, a
+  row, a menu and a Back never do.
+- **Continue is heard (3.331.0, the owner, 2 Jan 2027, on a recording of a Continue he finds clear and clean: "for every button that is as Continue, on any page; a smooth
+  metal finish, not thin, no ringing, bold, a little loud, no vibration").** Every course, every page and sheet.
+  - Which: the one button that takes the student on, in Continue's place or look: Continue, Finish, Start, Practice, Done, Next set, Save, OK, Keep going, a paper's Next, the
+    sign-in's own (`GO_BTNS`). Not Check (its answer has its own sound), Skip, a second button (Quit, Reset), an option, or a button that is not ready.
+  - When: as the finger comes down, as in the recording; once. Only while the phone's sound still sleeps (the first tap of all) is it heard at the lift. Before sign-in too.
+  - What (`GO_PARTS`, made by the app; no one's recording is in it): the recording's tick (1.9 kHz, 3 ms) on 620 Hz with a metal bar's 2.76 and 5.4 times of it, and the octave
+    below for weight. Every part falls within 15 ms, so nothing rings: under a tenth of its top after 35 ms, gone after 65 ms. 64 % of it lies from 200 to 1,200 Hz (the
+    recording: none), next to nothing over 3 kHz. Top .26 of full scale: about 10 dB over a keypad's key. Straight to the phone, as a key (the
+    limiter cuts so short a sound to a sixth); what else sounds steps back to .7 under it for 50 ms, so the two never go over full scale.
+  - `check.js`, "Continue is heard", touches the buttons in every course and listens to the sound.
 - "Sound effects" and "Vibration" in Settings switch them off. Before sign-in the defaults (on) apply.
 - iPhones have no vibration in the browser; a cheap phone's motor may not feel 10 ms (test on the phone).
 - **Skeleton**: where content is on its way (a new phone's first backup; a pack's papers downloading), grey blocks in its
@@ -2102,3 +2114,4 @@ One page, one job; nothing on it that does not serve that job, and what the app 
 - 3.329.0 (the owner, 1 Jan 2027, two lines drawn on a picture: "cut it a little here") The You tab's icon: its body is cut below on both sides at 45°, as the jaw, down to a foot as wide as the chin; it was a square block (§12.13, §0 row 64).
 - 31 Dec 2026 (the owner): the cover's and the DP's sharpness, as of 3.326.0, are FINAL (§0 rows 65, 66). The app is not changed.
 - 3.330.0 (the owner, 1 Jan 2027, on a screenshot of the You tab after one tap on the cover: "this blur is not right"; of two pictures he picked the clean blur that grows toward the foot), in every course (§12.2, the You tab): each thing on the sheet has one blur of its own; no sharp letters under blurred ones; the picture is blurred as little as the name beside it (2.5 px, it was 6). The way, its springs and its speed are as they were. New in `check.js`: "a clean blur" on the You tab.
+- 3.331.0 (the owner, 2 Jan 2027, on a recording of a Continue) Continue and every button that is as Continue is heard as the finger comes down on it: a soft tick on a short, full note of thick metal; never felt, never ringing (§7b), in every course. New in `check.js`: "Continue is heard".

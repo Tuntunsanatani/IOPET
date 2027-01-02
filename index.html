@@ -6466,7 +6466,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.330.0',
+  VERSION: '3.331.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -7089,7 +7089,28 @@ var lockUntil = 0;
    that leaves sooner keeps it down (.prs, the same look as :active) until --t-press-dn has passed; then, held down, it waits
    PRESS_WAIT (70 ms, 3.252.0, the owner chose it from 40/50/70/100 ms prototypes) and its work starts as it rises */
 var PRESS_DN = 90, PRESS_WAIT = 0, pressEl = null, pressT0 = 0;   // 3.282.0 (the owner's pick A, 18 Dec 2026: "everything became slow") no rest once a button is down: its work starts as it is down
+/* 3.331.0 (the owner, 2 Jan 2027) EVERY BUTTON THAT IS AS CONTINUE is heard as the finger comes down on it, as in his recording: the one that takes the student on, on
+   any page or sheet, in every course. Not Check (its answer has its own sound), not Skip, a second button or a choice, and none that is not ready. While the phone's sound
+   still sleeps (the first tap of all) a touch may not wake it, the lift may: then it is heard at the lift, never twice. A click the app makes itself is silent */
+var GO_BTNS = '.btn-neutral,.btn-primary:not(.btn-check),.qr-go.ok,.qr-go.plain,.au-g,.au-go.on,.btn-check[data-act="p-next"]', goHeard = false;
+function goBtn(ev) {
+  var b = ev.target && ev.target.closest ? ev.target.closest('.btn') : null;
+  return b && !b.disabled && b.getAttribute('aria-disabled') !== 'true' && b.matches(GO_BTNS) && !sinkOn && !busyOn && !locked() && !qSettling(b) ? b : null;
+}
+function goDown(ev) {
+  var b = ev.isPrimary === false || ev.button > 0 ? null : goBtn(ev), on = !!actx && actx.state === 'running';
+  if (ev.isPrimary !== false) goHeard = false;
+  if (b && on) { goHeard = true; sense('go'); }
+}
+function goClick(ev) {
+  var h = goHeard && ev.detail > 0, p;
+  if (!ev.isTrusted) return;
+  goHeard = false;
+  if (!h && goBtn(ev)) sense('go');
+  else if (actx && actx.state === 'suspended' && actx.resume) { p = actx.resume(); if (p && p.then) p.then(null, function () {}); }   // (any first tap wakes the sound, so that no Continue and no key waits for it)
+}
 function pressDown(ev) {
+  goDown(ev);
   if (!sinkOn) textDown(ev);
   if (sinkOn) return;   // 3.280.0 a Check sinking: nothing else goes down
   var b = ev.target && ev.target.closest ? ev.target.closest('.btn') : null;   // every pressed button of the app (its own onclick too, as Training's)
@@ -7189,6 +7210,7 @@ function pressClick(ev) {                                             // (captur
   var b = pressEl, w;
   if (sinkOn && pressPass === null) { ev.stopPropagation(); ev.preventDefault(); return; }   // 3.280.0 while a Check sinks, no other tap
   if (ev.detail > 0 && Date.now() - padT < 1500) {   /* 3.276.0 (the owner: "something else gets tapped") the click after a key's touch is let go wherever it lands, as the page drawn anew can put another button under the finger */ ev.stopPropagation(); ev.preventDefault(); return; }   // the key already typed on touch
+  goClick(ev);
   if (!b || pressPass === b || !b.contains(ev.target)) return;
   pressEl = null; w = Math.max(0, PRESS_DN - (Date.now() - pressT0)) + PRESS_WAIT;   // 3.252.0 (the owner's pick of four prototypes): fully down, then 70 ms, then its work
   ev.stopPropagation(); ev.preventDefault();
@@ -7728,13 +7750,13 @@ function applyMerged(u, M) {
    phone keeps for itself. 3.317.0 the key alone no longer passes here: so short a sound was over before the limiter had hold of it, and was cut (playKey) */
 var BUS = null;
 function outBus(made) {
-  var lim, up;
+  var lim, up, out;
   if (!BUS) {
     lim = actx.createDynamicsCompressor();
     lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.06;
-    lim.connect(actx.destination);
+    out = actx.createGain(); lim.connect(out); out.connect(actx.destination);   // (3.331.0 out: 1, and .7 for the moment Continue is heard over another sound, playGo)
     up = actx.createGain(); up.gain.value = 12.6; up.connect(lim);
-    BUS = { lim: lim, up: up };
+    BUS = { lim: lim, up: up, out: out };
   }
   return made ? BUS.up : BUS.lim;
 }
@@ -7769,6 +7791,30 @@ function playKey() {
   s = actx.createBufferSource(); g = actx.createGain(); keyLast = i; keyAt = at; keyOut = g;
   s.buffer = KEYS[i]; s.connect(g); g.connect(actx.destination); s.start(at);
 }
+/* 3.331.0 (the owner, 2 Jan 2027, on a recording of a Continue he finds clear and clean: "this for every button that is as Continue, with a smooth metal finish;
+   not thin, no ringing, bold, a little loud, no vibration") THE SOUND OF CONTINUE: a soft tick in the recording's place (1.9 kHz, 3 ms) on the short note of a thick piece
+   of metal (620 Hz and the 2.76 and 5.4 times of a metal bar) over its own octave below. Each part falls within 15 ms, so nothing rings; over in 65 ms. Made here, no one's recording;
+   it is drawn once into memory and played straight to the phone, as a key: the limiter cut so short a sound to a sixth. What else sounds steps back to .7 under it
+   for 50 ms, so that the two together never go over full scale. Each line: Hz, how strong, its fall and its rise in s */
+var GO_TOP = 0.26, GO_MS = 90, GO_PARTS = [[310, 0.31, 0.013, 0.0014], [620, 0.62, 0.014, 0.0009], [1709, 0.42, 0.011, 0.0005], [3350, 0.042, 0.003, 0.0003], [1900, 1.5, 0.0011, 0.00035]], GO_SND = null;
+function goLoad() {
+  var r, n, out, d, i, k, t, p, top = 0;
+  if (!actx || GO_SND) return;
+  r = actx.sampleRate; n = Math.round(r * GO_MS / 1000); out = Math.round(r * 0.02); GO_SND = actx.createBuffer(1, n, r); d = GO_SND.getChannelData(0);
+  for (i = 0; i < n; i++) {
+    t = i / r; p = 0;
+    for (k = 0; k < GO_PARTS.length; k++) p += GO_PARTS[k][1] * Math.sin(2 * Math.PI * GO_PARTS[k][0] * t) * Math.exp(-t / GO_PARTS[k][2]) * (1 - Math.exp(-t / GO_PARTS[k][3]));
+    if (i >= n - out) p *= 0.5 + 0.5 * Math.cos(Math.PI * (i - n + out + 1) / out);
+    d[i] = p; top = Math.max(top, Math.abs(p));
+  }
+  for (i = 0; i < n; i++) d[i] *= GO_TOP / top;
+}
+function playGo() {
+  var s, g, t = actx.currentTime;
+  goLoad();
+  if (BUS) { g = BUS.out.gain; g.cancelScheduledValues(t); g.setValueAtTime(1, t); g.linearRampToValueAtTime(0.7, t + 0.001); g.setValueAtTime(0.7, t + 0.05); g.linearRampToValueAtTime(1, t + 0.11); }
+  s = actx.createBufferSource(); s.buffer = GO_SND; s.connect(actx.destination); s.start(t);
+}
 function tone(freq, start, dur, vol, type, att) {
   var o = actx.createOscillator(), g = actx.createGain(), t0 = actx.currentTime + start;
   o.type = type || 'sine'; o.frequency.value = freq;
@@ -7781,9 +7827,9 @@ function tone(freq, start, dur, vol, type, att) {
 /* Creating an AudioContext is slow on cheap phones (it stalls the first answer), so it is
    created quietly just after a practice screen appears, while the question is being read. */
 function warmAudio() {
-  if (actx || !user || !user.settings.sound) return;
+  if (actx || (user && !user.settings.sound)) return;               // (3.331.0 before sign-in the default, on, as the vibration's)
   try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); } catch (e) { /* no audio */ }
-  loadSounds(); setTimeout(keyLoad, 200);
+  loadSounds(); setTimeout(keyLoad, 200); setTimeout(goLoad, 100);
 }
 /* 3.43.0 THE OWNER'S SOUNDS (approved 20 Nov 2026, softened in 3.43.1), kept inside the app as 16 kHz WAV (the sound has nothing above 7 kHz):
    right — a sweet rising run E4 G4 C5 E5 G5 (70 ms apart) that ends on a soft C major chord, over three soft low pulses
@@ -7843,8 +7889,8 @@ function pop(el, by) {                                              // by: how f
   try { el.animate([{ transform: 'scale(1)', easing: 'cubic-bezier(.2,0,0,1)' }, { transform: 'scale(' + (1 + (by || 0.03)) + ')', offset: 0.3, easing: EASE.pop }, { transform: 'scale(1)' }], { duration: MOTION.pop.ms }); } catch (e) { /* */ }
 }
 /* 3.16.0 SENSES — what each moment sounds and feels like, in one table. Code calls sense('…'), so a moment is changed in one
-   place. Sound and vibration each have their switch in Settings. Only learning moments make a sound (never a tab or a
-   menu); phones without the Vibration API (iPhones) simply stay still. */
+   place. Sound and vibration each have their switch in Settings. Only learning moments and the
+   buttons that are as Continue (3.331.0, goBtn) make a sound (never a tab or a menu); phones without the Vibration API (iPhones) simply stay still. */
 var SENSE = {
   select:    { h: 'tap' },                  // an option chosen, a tab or a menu chip changed
   correct:   { s: 'ok', h: 'ok' },          // Check: right — the owner's sound (3.43.1): a sweet run over soft pulses that grow, felt on each
@@ -7853,6 +7899,7 @@ var SENSE = {
   milestone: { s: 'win', h: 'win' },        // a Mark passed, timed with its celebration
   refuse:    { h: 'no' },                   // a locked chapter; Sign in before the form is right
   fail:      { h: 'fail' },                 // the network failed during something the student started
+  go:        { s: 'go' },                   // 3.331.0 Continue and every button that is as Continue: heard, never felt (the owner)
   confirm:   { h: 'yes' }                   // a pack unlocked, a pack given (admin)
 };
 function sense(ev) { var e = has(SENSE, ev) ? SENSE[ev] : null; if (!e) return; if (e.s) sfx(e.s); if (e.h) feel(e.h); }
@@ -7870,7 +7917,7 @@ function padAwake(on) {
   } catch (e2) { AWAKE = null; }
 }
 function sfx(kind) {
-  if (!user || !user.settings.sound) return;
+  if (user ? !user.settings.sound : kind !== 'go') return;           // (3.331.0 Continue is heard before sign-in too: on, as the switch's default)
   var p;
   try {
     warmAudio();
@@ -7886,6 +7933,7 @@ function sfx(kind) {
       tone(3200, 0, 0.012, 0.03, 'square', 0.001); tone(1600, 0, 0.018, 0.04, 'triangle', 0.001);
     }
     else if (kind === 'key') playKey();            // 3.323.0 a tick and a tock, recorded
+    else if (kind === 'go') playGo();   // 3.331.0 Continue and every button that is as Continue
     else if (kind === 'shown') {                   // 3.262.0 (the owner's pick A) an answer the app shows by itself turns green: two soft bells (C6 E6)
       tone(1047, 0, 0.32, 0.07); tone(2094, 0, 0.18, 0.012); tone(1319, 0.09, 0.38, 0.07); tone(2638, 0.09, 0.2, 0.012);
     }
@@ -18223,6 +18271,7 @@ function boot() {
   loadPacks();                                                      // 3.8.0 packs downloaded earlier (shown only to who may see them)
   barStart = splashGeom().app;
   applyTheme(); watchTheme();                                       // light or dark before anything is drawn
+  setTimeout(warmAudio, CONFIG.SPLASH_MS + 600);                    // 3.331.0 made ready before the first Continue, which must not wait for it
   setTimeout(registerHelper, CONFIG.SPLASH_MS + 1000);              // (after the first screens: they come first)
   if (db.session && has(db.users, db.session) && db.users[db.session].settings.calm) elPhone.classList.add('calm');   // "Reduce animations": no screen fades (the logo itself still lights up)
   if (splashSeen()) { enterApp(); elNav.classList.add('mk-nt'); return; }         // 3.9.2 a reload in the same session: straight in, no splash; 3.320.0 its bottom bar with it (it faded in after the page)
