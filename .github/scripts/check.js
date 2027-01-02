@@ -769,13 +769,13 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (/keyBurst|thock\(|hiss\(/.test(scripts.join('\n'))) e.push('the harsh key of 3.278.0 stays gone (keyBurst, thock, hiss)');
         return e;
       } }
-    ,{ what: 'the four icons of the bottom bar, the owner\'s own drawings: Home, Topics, Progress, You (row 64; as worked out in step 2e, their place and size measured in "every course alike")', since: '3.325.0, You cut below 3.329.0, Brilliant\'s size 3.333.0', status: 'FINAL, the owner, 31 Dec 2026; You cut below at the owner\'s request, 1 Jan 2027; as large as Brilliant\'s at the owner\'s request, 2 Jan 2027',
+    ,{ what: 'the four icons of the bottom bar, the owner\'s own drawings: Home, Topics, Progress, You (row 64; as worked out in step 2e, their place and size measured in "every course alike")', since: '3.325.0, You cut below 3.329.0, Brilliant\'s size 3.333.0, You\'s cut 3.335.0', status: 'FINAL, the owner, 31 Dec 2026; You cut below at the owner\'s request, 1 Jan 2027, in the shape he picked, 2 Jan 2027; as large as Brilliant\'s at the owner\'s request, 2 Jan 2027',
       test: () => { const e = [], nav = (html.match(/<nav class="bottom-nav"[\s\S]*?<\/nav>/) || [''])[0];
         for (const [tab, svg] of [
           ['home', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.097L23.8656 9.7178L19.3333 23.6667H14.3333V16.3333H9.6667V23.6667H4.6667L0.1344 9.7178z"/></svg>'],
           ['topics', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path class="li-q" d="M0.3333 13.8517V7.3084L12.2224 0.4442L14.8527 5H8.3094L4.3333 11.8868V20.7799z"/><path d="M6 23.6667V12.3333L9.2717 6.6667H23V23.6667z"/></svg>'],
           ['progress', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0.6667 23.6667V10.3333H6.3333V23.6667zM8.6667 23.6667V3.6667H15.3333V23.6667zM17.6667 23.6667V10.3333H23.3333V23.6667z"/></svg>'],
-          ['profile', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.7143 0.6667H15.2857L16.9286 4.7738L16.1071 8.2024L13.6429 10.6667H10.3571L7.8929 8.2024L7.0714 4.7738zM10.3571 23.6667L1.3333 14.6429V13.7738L4.6071 9.6667H7.0001L9.6668 12.3333H14.3332L16.9999 9.6667H19.3929L22.6667 13.7738V14.6429L13.6429 23.6667z"/></svg>']])
+          ['profile', '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.7143 0.6667H15.2857L16.9286 4.7738L16.1071 8.2024L13.6429 10.6667H10.3571L7.8929 8.2024L7.0714 4.7738zM9.5357 23.6667L1.3333 15.4643V13.7738L4.6071 9.6667H7.0001L9.6668 12.3333H14.3332L16.9999 9.6667H19.3929L22.6667 13.7738V15.4643L14.4643 23.6667z"/></svg>']])
           if ((nav.match(new RegExp('data-tab="' + tab + '">\\s*<span class="nav-ic"><i class="nv" aria-hidden="true"><i><b></b></i><i><b></b></i></i>(<svg[\\s\\S]*?<\\/svg>)<\\/span>')) || [])[1] !== svg) e.push('the bar\'s ' + tab + ' is not the icon that was locked');
         for (const line of ['.nav-item svg{position:relative;display:block;width:24px;height:24px}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);
@@ -2045,7 +2045,7 @@ const server = http.createServer((req, res) => {
       await enter(page, path3); await words('Home'); await grows('Home');
       await page.locator('[data-act=start-smart]').first().click(); await page.waitForTimeout(900); await words('a question');
       let right = 0, wrong = 0;
-      for (let n = 0; n < 8 && !(right && wrong); n++) {
+      for (let n = 0; n < 24 && !(right && wrong); n++) {   // 3.335.0 through the whole set, not its first 8 questions: a set is made by chance, and games can come first
         const p = await page.evaluate(() => { const S = window.__iopetQz.s(), it = S.items[S.i], r = []; if (!it || it.card || !document.querySelector('.qz .opts .opt-btn')) return null; it.order.forEach((o, i) => { if (typeof o === 'number') r[o === it.q.a ? 'unshift' : 'push'](i); }); return r; });
         if (!p) { const k = page.locator('button.q-skip:visible, .ln-go:visible').first(); await k.click(); await page.waitForTimeout(900); }
         else for (const i of right ? p.slice(1, 3) : p.slice(0, 1)) { const again = page.locator('[data-act=retry]'); if (await again.count()) { await again.first().click(); await page.waitForTimeout(1000); }
