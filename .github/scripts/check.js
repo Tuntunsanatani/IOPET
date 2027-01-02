@@ -769,13 +769,13 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (/keyBurst|thock\(|hiss\(/.test(scripts.join('\n'))) e.push('the harsh key of 3.278.0 stays gone (keyBurst, thock, hiss)');
         return e;
       } }
-    ,{ what: 'the four icons of the bottom bar, the owner\'s own drawings: Home, Topics, Progress, You (row 64; as worked out in step 2e, their place and size measured in "every course alike")', since: '3.325.0, You cut below 3.329.0', status: 'FINAL, the owner, 31 Dec 2026; You cut below at the owner\'s request, 1 Jan 2027',
+    ,{ what: 'the four icons of the bottom bar, the owner\'s own drawings: Home, Topics, Progress, You (row 64; as worked out in step 2e, their place and size measured in "every course alike")', since: '3.325.0, You cut below 3.329.0, 3.334.0', status: 'FINAL, the owner, 31 Dec 2026; You cut below at the owner\'s request, 1 Jan 2027, in the shape he picked, 2 Jan 2027',
       test: () => { const e = [], nav = (html.match(/<nav class="bottom-nav"[\s\S]*?<\/nav>/) || [''])[0];
         for (const [tab, svg] of [
           ['home', '<svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M18 3.3008L32.5623 13.881L27 31H21V22H15V31H9L3.4377 13.881z"/></svg>'],
           ['topics', '<svg viewBox="0 0 35 35" fill="currentColor" aria-hidden="true"><path class="li-q" d="M3 18.8756V10.7927L17.6865 2.3135L20.9697 8H12.8868L8 16.4641V27.5359z"/><path d="M10 31V17L14.0415 10H31V31z"/></svg>'],
           ['progress', '<svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M4 31V15H11V31zM14 31V7H22V31zM25 31V15H32V31z"/></svg>'],
-          ['profile', '<svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M14 3H22L24 8L23 12L20 15H16L13 12L12 8zM16 31L5 20V19L9 14H12.1716L15.1716 17H20.8284L23.8284 14H27L31 19V20L20 31z"/></svg>']])
+          ['profile', '<svg class="nav-hm" viewBox="0 0 36 35" fill="currentColor" aria-hidden="true"><path d="M14 3H22L24 8L23 12L20 15H16L13 12L12 8zM15 31L5 21V19L9 14H12.1716L15.1716 17H20.8284L23.8284 14H27L31 19V21L21 31z"/></svg>']])
           if ((nav.match(new RegExp('data-tab="' + tab + '">\\s*<span class="nav-ic">(<svg[\\s\\S]*?<\\/svg>)<\\/span>')) || [])[1] !== svg) e.push('the bar\'s ' + tab + ' is not the icon that was locked');
         for (const line of ['.nav-item svg{position:relative;display:block;width:35px;height:35px}', '.nav-item .nav-hm{width:36px}', '.nav-item svg{width:30px;height:30px}.nav-item .nav-hm{width:32px}'])
           if (!html.includes(line)) e.push('the app must keep: ' + line);

@@ -11,7 +11,7 @@
    A side is 18, so each part is 6 and the door 9: every level and upright edge lies on whole pixels. It stands on the line the cards stand on.
    PROGRESS (3.325.0), in the bar: three solid bars on one line, the middle one a little wider and the tallest, the outer two alike and two thirds as tall.
    YOU (3.325.0), in the bar: a head of eight corners, flat on top, widest above its middle, its jaw cut at 45 to a flat chin; a body with cut
-   shoulders, cut below at 45 as the jaw (3.329.0), down to a foot as wide as the chin. The body's neck runs along the jaw and the chin, 2 px from them everywhere, as the line between the Course's cards.
+   shoulders, cut below at 45 as the jaw (3.329.0), down to a foot of 6 px, its sides upright for 2 px (the owner's pick, 3.334.0). The body's neck runs along the jaw and the chin, 2 px from them everywhere, as the line between the Course's cards.
    THE FLAG, report a question (3.314.0): an outline 2 px thick, 12 x 16, every corner sharp, the cloth's notch cut at 60; its middle is the middle of its box.
    THE REPLAY of a Training (3.314.0): round, as it rolls; its ring's middle is the button's, so it never wobbles. As large as the owner's own of 3.244.0; its line is
    the X's and the Back's (2.5 px at the 20 px it is drawn), as heavy to the eye as the "?" that stands in its place elsewhere; the arc goes on under the head, so no
@@ -45,7 +45,7 @@ function bars(x, y, side, gap, mid, h) {                  /* x: the middle; y: t
 function you(x, y, g) {                                  /* x: its middle; y: the line it stands on; g: the even line of the ground between the chin and the body */
   var top = y - 28, jaw = top + 9, chin = top + 12, neck = chin + g, sh = top + 11, a = 2 + g * Math.tan(22.5 * R), b = a + neck - sh;   /* the jaw is at 45, so its parallel at g meets the neck's floor g x tan 22.5 further out */
   return path([[x - 4, top], [x + 4, top], [x + 6, top + 5], [x + 5, jaw], [x + 2, chin], [x - 2, chin], [x - 5, jaw], [x - 6, top + 5]]) +
-    path([[x - 2, y], [x - 13, y - 11], [x - 13, sh + 5], [x - 9, sh], [x - b, sh], [x - a, neck], [x + a, neck], [x + b, sh], [x + 9, sh], [x + 13, sh + 5], [x + 13, y - 11], [x + 2, y]]);
+    path([[x - 3, y], [x - 13, y - 10], [x - 13, sh + 5], [x - 9, sh], [x - b, sh], [x - a, neck], [x + a, neck], [x + b, sh], [x + 9, sh], [x + 13, sh + 5], [x + 13, y - 10], [x + 3, y]]);
 }
 function flag(x, y, w, h, cloth, s) {                    /* x, y: its upper left corner; s: how thick its line is */
   var t = Math.tan(30 * R), c = Math.cos(30 * R), mid = y + cloth / 2, notch = x + w - cloth / 2 * t, top = y + s, low = y + cloth - s;
