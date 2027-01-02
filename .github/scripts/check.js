@@ -816,6 +816,17 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
         if (!(off < .0005)) e.push('the sound of Continue is not the one that was locked: up to ' + off.toFixed(4) + ' of full scale away from it');
         return e;
       } }
+    ,{ what: 'the Back\'s arrow, and its change into the X and back: its strokes only slide, 300 ms (row 68; the drawing, the motion and the hand-over to the pixel measured in "every course alike")', since: '3.305.3, 3.307.1', status: 'FINAL, the owner, 2 Jan 2027',
+      test: () => { const e = [];
+        for (const line of ['arrow: \'<g stroke-width="2" stroke-linecap="butt" stroke-linejoin="miter"><path d="M11 7.71L6.71 12L11 16.29"/><path d="M6.71 12H18.7"/></g>\'',
+                            "var NAV_MS = 300, NAV_EASE = 'cubic-bezier(.35,.1,.55,1)';", 't = { duration: NAV_MS, easing: NAV_EASE, fill: \'both\' };',
+                            "var NAV_PART = [['M16.29 7.71L12 12L16.29 16.29', -5.29, 0], ['M7.71 7.71L12 12', -1, 4.29], ['M7.71 16.29L12 12', -1, -4.29]], NAV_SHAFT = ['M6.71 12H18.7', 6.71, 5.29, 11.99];",
+                            'end = box.animate([{ opacity: 1 }, { opacity: 1 }], { duration: NAV_MS });', 'btn.animate([{ opacity: 0 }, { opacity: 0 }], { duration: NAV_MS });', 'if (nav) { navMorph(nav);'])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        if (rule('.icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li') !== 'width:30px;height:30px') e.push('the Back must be drawn 30 px, by one rule with the X');
+        if (!rule('.icon-btn[data-act=back]').includes('color:var(--ink-x)')) e.push('the Back must be in --ink-x');
+        return e;
+      } }
   ];
   // 3.152.0 (the owner, 7 Dec 2026), every course: the page never moves when Check is pressed or Try again goes; the question from the top, the answers at the bottom
   { const P = '.phone:not(.wide) .page.practice.qz:not(.paper)';
