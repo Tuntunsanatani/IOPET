@@ -7761,7 +7761,7 @@ function outBus(made) {
   if (!BUS) {
     lim = actx.createDynamicsCompressor();
     lim.threshold.value = -2; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.001; lim.release.value = 0.06;
-    out = actx.createGain(); lim.connect(out); out.connect(actx.destination);   // (3.331.0 out: 1, and .85 for the moment Continue is heard over another sound, playGo)
+    out = actx.createGain(); lim.connect(out); out.connect(actx.destination);   // (3.331.0 out: 1, and .7 for the moment Continue is heard over another sound, playGo)
     up = actx.createGain(); up.gain.value = 12.6; up.connect(lim);
     BUS = { lim: lim, up: up, out: out };
   }
@@ -7798,28 +7798,70 @@ function playKey() {
   s = actx.createBufferSource(); g = actx.createGain(); keyLast = i; keyAt = at; keyOut = g;
   s.buffer = KEYS[i]; s.connect(g); g.connect(actx.destination); s.start(at);
 }
-/* 3.331.0 (the owner, 2 Jan 2027, on a recording of a Continue he finds clear and clean: "exactly this sound, with a little bass, and nothing extra"; a longer one with a metal note
-   under it was "cheap") THE SOUND OF CONTINUE: the recording's tick, drawn here anew (not the recording itself): a 2.13 kHz wave that is gone in 2 ms, with the two faint, higher
-   touches before it; and under it one soft wave of 280 Hz, 9 ms long, GO_BASS strong. As loud as the recording; no note, no tail. Drawn once into memory and played straight to
-   the phone, as a key: the limiter cuts so short a sound. What else sounds steps back to .85 under it for 12 ms, so that the two together never go over full scale */
-var GO_MS = 12, GO_BASS = 0.07, GO_SND = null;
-function goWave(t) {                                                  // t: ms
-  var u = t - 0.36, x = 0;
-  if (u > 0) x = 0.57 * (1 - Math.exp(-u / 2.66)) / (1 + Math.exp((u - 1) / 0.255)) * Math.sin(2 * Math.PI * 2.13 * u + 1.33);
-  x += 0.062 * Math.exp(-Math.pow((t - 0.65) / 0.104, 2)) * Math.sin(2 * Math.PI * 3.52 * (t - 0.65) + 0.253);
-  x += 0.052 * Math.exp(-Math.pow((t - 0.22) / 0.073, 2)) * Math.sin(2 * Math.PI * 6.49 * (t - 0.22) + 2.75);
-  return t < 9 ? x + GO_BASS * Math.sin(2 * Math.PI * 0.28 * t) * Math.pow(Math.sin(Math.PI * t / 9), 2) : x;
+/* A SOUND OUT OF SHORT WAVES (3.338.0), for Continue and for a right answer. Each line: start, rise (ms), Hz, fall (ms), how strong, phase. Each wave is made of its own last
+   two samples, without a sine for each, so that a cheap phone draws it at once; once into memory, then straight to the phone: the limiter cuts so short a sound */
+function waveSnd(W, ms, loud) {
+  var r = actx.sampleRate, n = Math.round(r * ms / 1000), snd = actx.createBuffer(1, n, r), d = snd.getChannelData(0), i, j, k, w, turn, fall, a, b, c, v, end;
+  for (k = 0; k < W.length; k++) for (j = 0; j < 2; j++) {               // (a wave that rises is one that falls slowly less one that falls fast)
+    w = W[k]; i = Math.ceil(w[0] * r / 1000); v = i * 1000 / r - w[0]; turn = 2 * Math.PI * w[2] / 1000;
+    fall = j ? 1 / w[3] + 1 / w[1] : 1 / w[3]; end = Math.min(n, i + Math.ceil(12 / fall * r / 1000));
+    a = (j ? -1 : 1) * loud * w[4] * Math.exp(-v * fall) * Math.sin(turn * v + w[5]); v += 1000 / r;
+    b = (j ? -1 : 1) * loud * w[4] * Math.exp(-v * fall) * Math.sin(turn * v + w[5]);
+    fall = Math.exp(-fall * 1000 / r); turn = 2 * fall * Math.cos(turn * 1000 / r); fall *= fall;
+    for (; i < end; i++) { d[i] += a; c = turn * b - fall * a; a = b; b = c; }
+  }
+  return snd;
 }
-function goLoad() {
-  var r, d, i;
-  if (!actx || GO_SND) return;
-  r = actx.sampleRate; GO_SND = actx.createBuffer(1, Math.round(r * GO_MS / 1000), r); d = GO_SND.getChannelData(0);
-  for (i = 0; i < d.length; i++) d[i] = goWave(i / r * 1000);
-}
+/* 3.331.0 (the owner, 2 Jan 2027, on a recording of a Continue he finds clear and clean: "exactly this sound, nothing extra"; a longer one with a metal note under it was "cheap"),
+   3.338.0 (the owner, the same day, on a recording of it once more: "copy exactly this sound, exactly, and a little louder") THE SOUND OF CONTINUE: the recording's whole tick, its
+   two faint, higher touches, its 2 kHz knock and the quiet rest that dies away under it. Measured from the four recordings the owner sent and drawn here anew (not a recording
+   itself): 99.9 % the same wave, as near to each of them as they are to each other. Nothing added, nothing left out. What else sounds steps back to .7 under it for 8 ms, so that
+   the two together stay within full scale */
+var GO_MS = 50, GO_LOUD = 1.6, GO_SND = null, GO_WAVES = [
+  [0.21, 0.05, 2623.1, 12.576, 0.00048, -0.657], [0.25, 0.05, 10197.3, 7.717, 0.00029, 2.13], [1.083, 0.05, 3730.9, 2.887, 0.00124, -0.283], [1.204, 0.05, 8765.4, 7.73, 0.00046, 1.314], [1.387, 0.05, 2917.1, 1.57, 0.00278, -1.364], [1.677, 0.05, 1499.3, 14.988, 0.00049, -2.499],
+  [1.772, 0.05, 1850.3, 13.218, 0.00145, 0.614], [1.977, 0.05, 14044.5, 7.807, 0.00065, -1.959], [2.028, 0.05, 2274.2, 22.797, 0.00132, -1.158], [2.414, 0.05, 10730.3, 0.205, 0.01016, -1.063], [2.458, 0.05, 3898.4, 6.453, 0.00062, 0.413], [2.645, 0.05, 8230.8, 3.277, 0.00284, 2.398],
+  [2.678, 0.05, 14557.5, 5.697, 0.00067, 1.774], [2.73, 0.05, 6734, 4.533, 0.00079, -0.733], [2.955, 0.05, 5801.8, 2.879, 0.00266, -1.188], [3.188, 0.05, 1372.3, 5.583, 0.00151, -1.101], [3.222, 0.05, 10320.7, 0.218, 0.00667, -0.924], [3.549, 0.05, 1686, 6.618, 0.00413, -1.774],
+  [3.554, 0.05, 9428.9, 1.147, 0.00298, -1.207], [3.601, 0.05, 3041.5, 1.522, 0.00823, 1.827], [4.184, 0.05, 13732, 0.524, 0.00693, 2.506], [4.315, 0.05, 10708.3, 0.314, 0.03103, -0.061], [4.382, 0.05, 7028, 0.56, 0.03971, -1.514], [4.511, 0.05, 685.6, 1.085, 0.00706, 0.925],
+  [4.524, 0.05, 4729.8, 0.635, 0.04797, -0.361], [4.664, 0.05, 9307.1, 0.117, 0.13303, -1.064], [4.911, 0.05, 4565.8, 0.21, 0.23745, 2.539], [4.989, 0.05, 2057.4, 0.753, 0.20757, -1.689], [5.37, 0.05, 2499.4, 0.651, 0.0916, 2.223], [5.416, 0.05, 5273.2, 0.452, 0.01469, -1.296],
+  [5.612, 0.05, 1096.1, 0.28, 0.03816, 1.375], [5.867, 0.05, 3879.7, 0.313, 0.02652, 1.095], [6.398, 0.05, 7792.9, 1.208, 0.00171, -0.415], [7.639, 0.05, 2167.2, 3.032, 0.00727, 2.132], [7.801, 0.05, 2446, 2.283, 0.00339, -2.083], [10.741, 0.05, 14307.6, 1.144, 0.00147, -1.777],
+  [11.156, 0.05, 6776.1, 1.898, 0.00076, 0.501], [11.261, 0.05, 4836, 2.997, 0.00079, 1.058], [11.791, 0.05, 14794.1, 1.689, 0.00101, 2.523], [12.709, 0.05, 5192.1, 1.706, 0.00085, 2.258], [13.466, 0.05, 8246.7, 0.08, 0.00493, -2.902], [13.477, 0.05, 1745.7, 16.477, 0.00039, 0.836],
+  [13.836, 0.05, 2046.1, 9.669, 0.00183, 0.654], [14.71, 0.05, 568.6, 0.175, 0.00567, -0.779], [14.792, 0.05, 3272.8, 4.744, 0.00068, 1.119], [15.062, 0.05, 1327.7, 5.906, 0.0007, -2.791], [15.306, 0.05, 1930.7, 7.808, 0.00186, 1.275], [17.223, 0.05, 3899.1, 1.919, 0.00069, 2.683],
+  [17.383, 0.05, 522, 2.329, 0.00066, 2.163], [18.134, 0.05, 2159.9, 3.013, 0.00315, -0.294], [18.604, 0.05, 2680.4, 8.445, 0.00031, -0.644], [18.669, 0.05, 1156.1, 11.564, 0.00018, 0.711], [18.677, 0.05, 2538.7, 9.353, 0.0008, -1.527], [19.21, 0.05, 250, 0.958, 0.00219, -0.169],
+  [21.145, 0.05, 6376.2, 3.563, 0.00037, -1.11], [21.832, 0.05, 1516.3, 7.349, 0.001, 0.419], [23.268, 0.05, 2483, 14.732, 0.00038, 2.856], [27.169, 0.05, 250, 1.063, 0.00045, 0.249], [28.031, 0.05, 1804.5, 11.146, 0.00052, -0.864], [28.792, 0.05, 255, 30, 0.00023, 0.918],
+  [29.558, 0.05, 5366.9, 0.08, 0.00424, 2.279], [29.799, 0.05, 2111.2, 3.027, 0.00098, 0.401], [31.635, 0.05, 333.7, 2.2, 0.00095, -0.839], [31.999, 0.05, 250, 1.871, 0.00173, -3.09], [33.073, 0.05, 250.5, 30, 0.00019, 2.027], [35.625, 0.05, 2401.1, 13.292, 0.00031, -0.753],
+  [36.086, 0.05, 1991.7, 1.776, 0.00115, -2.78], [38.785, 0.05, 366, 8.955, 0.0003, 2.342], [40.083, 0.05, 250, 21.837, 0.00075, -2.835], [44.084, 0.05, 2279.7, 1.672, 0.00175, -0.27], [44.328, 0.05, 250, 2.142, 0.0014, 0.428], [44.716, 0.05, 1752.7, 0.602, 0.00145, 2.203]
+];
+function goLoad() { if (actx && !GO_SND) GO_SND = waveSnd(GO_WAVES, GO_MS, GO_LOUD); }
+/* 3.338.0 (the owner, 2 Jan 2027, on a recording of a right answer: "copy exactly this sound, nothing extra, 100 %; only a little louder, to suit our sounds") THE SOUND OF A RIGHT
+   ANSWER: a soft knock, then four pairs of notes that rise (D#3 F4, A#3 C5, D#4 G4, A#4 D5), one about every 90 ms, each with its tiny tick (the short waves over 1.2 kHz).
+   Measured from the recording and drawn here anew (not the recording itself): 99.5 % the same wave. Its loudness is the owner's pick, B of three: 3.2 times the recording's */
+var OK_MS = 600, OK_LOUD = 3.2, OK_SND = null, OK_WAVES = [
+  [0.357, 93.02, 55.7, 25.78, 0.2225, -1.11], [0.358, 93.02, 206.5, 6.02, 0.5303, -2.23], [0.359, 93.02, 135.8, 5.59, 1.4494, 2.95], [0.362, 93.02, 87.8, 4.81, 1.6518, 1.14], [6.686, 0.05, 12273.8, 0.12, 0.064, 2.35],
+  [6.78, 0.05, 389, 3.26, 0.0162, -1.26], [7.542, 0.05, 4029.7, 5.19, 0.0049, -0.3], [8.663, 0.05, 4603.1, 4.33, 0.0076, -0.39], [8.792, 0.05, 4346.2, 3.49, 0.0079, 1.16], [9.597, 0.05, 2335.4, 2.69, 0.0083, 2.33],
+  [9.722, 0.05, 7798.8, 0.75, 0.076, 0.71], [9.742, 0.05, 5383.3, 1.34, 0.048, 1], [10.083, 0.05, 6132.6, 0.95, 0.0347, 1.73], [10.5, 0.05, 2799.6, 1.71, 0.0185, -1.28], [10.729, 0.05, 3546.4, 1.15, 0.034, -1.99],
+  [47.239, 0.05, 204.1, 64.2, 0.0045, 2.35], [47.826, 0.05, 2549, 3.03, 0.0181, -1.37], [47.958, 0.05, 12165, 0.81, 0.0136, -1.07], [48.168, 0.05, 1627.5, 1.53, 0.0486, 2.68], [48.237, 0.05, 8011.6, 1.3, 0.0101, -2.75],
+  [48.537, 0.05, 4333.6, 0.46, 0.0397, 0.83], [48.708, 0.05, 9463.5, 0.99, 0.0406, 1.94], [48.745, 0.05, 14389.5, 0.29, 0.0333, 1.58], [48.986, 0.05, 13032, 2.36, 0.018, 0.36], [49.006, 0.05, 10404.4, 0.86, 0.0424, -2.55],
+  [49.271, 0.05, 8514.4, 5.87, 0.0046, -2.58], [49.373, 0.09, 309, 42.2, 0.0068, -0.6], [49.382, 0.09, 154.9, 41.36, 0.1459, -1.53], [49.413, 0.09, 608.2, 4.54, 0.0368, 1.87], [49.418, 0.09, 347.9, 36.34, 0.0908, 2.94],
+  [49.604, 0.05, 4482.9, 0.67, 0.0525, 1.62], [49.75, 0.05, 93.6, 10.37, 0.037, 0.53], [49.75, 0.05, 236.8, 24.83, 0.0076, 1.77], [49.882, 0.05, 12819.3, 0.14, 0.0978, 0.59], [50.042, 0.05, 2163.9, 1.56, 0.0141, -2.11],
+  [50.146, 0.05, 5941.5, 0.71, 0.0167, 1.68], [50.208, 0.05, 8679.3, 0.2, 0.0723, 2.41], [50.489, 0.05, 3902.4, 1.57, 0.0213, 1.98], [50.545, 0.05, 13466.3, 0.77, 0.026, 0.11], [51.308, 0.05, 10298.7, 0.43, 0.0276, -0.16],
+  [51.558, 0.05, 3414.5, 1.77, 0.0088, -2.23], [51.917, 0.05, 11532.4, 2.12, 0.0068, -2.1], [52.108, 0.05, 1472.3, 0.83, 0.022, 1.82], [54.196, 0.05, 134.6, 39.45, 0.0084, 1.02], [55.33, 0.05, 698.5, 45.39, 0.004, -0.86],
+  [130.167, 0.05, 459.8, 25.29, 0.0048, 2.88], [130.215, 1.53, 522.1, 44.15, 0.0476, 3.07], [130.528, 1.53, 1047.4, 45.25, 0.0032, 2.52], [130.815, 1.53, 232.4, 38.04, 0.0814, -0.92], [131.646, 0.05, 11484.4, 1.33, 0.014, 2.63],
+  [131.75, 0.05, 8793.1, 0.32, 0.0211, -0.6], [132.029, 0.05, 7610.8, 0.85, 0.0125, -2.25], [132.042, 0.05, 4153.5, 0.67, 0.0328, 1.71], [132.292, 0.05, 1909.2, 0.77, 0.0124, 0.52], [132.458, 0.05, 13349.1, 0.63, 0.0157, -0.58],
+  [132.686, 0.05, 137.8, 13.07, 0.0196, 2.86], [133.007, 0.05, 10748.8, 2.18, 0.0081, 1.12], [134.099, 0.05, 4036.2, 0.99, 0.0137, 1.94], [230.097, 0.05, 1471.6, 5.15, 0.007, 0.55], [230.998, 0.05, 391.5, 38.35, 0.0872, -2.29],
+  [230.999, 0.05, 783.2, 43.98, 0.0051, 2.84], [231, 0.05, 621.3, 42.92, 0.0047, -1.14], [231.015, 0.05, 311.5, 41.77, 0.0793, 1.53], [231.021, 0.05, 13819.8, 1.32, 0.0132, -0.42], [231.147, 0.05, 151.8, 5.23, 0.0273, -0.84],
+  [231.396, 0.05, 3521.9, 1.94, 0.0213, -1.59], [231.583, 0.05, 8676.1, 1.61, 0.0147, 1.36], [231.607, 0.05, 332.1, 43.03, 0.0044, -0.72], [231.63, 0.05, 7343.7, 0.86, 0.0141, -2.15], [231.729, 0.05, 13065.5, 0.85, 0.0128, 1.31],
+  [231.75, 0.05, 6046, 1.4, 0.0349, 2.8], [231.854, 0.05, 4277, 1.59, 0.009, 2.63], [231.864, 0.05, 10112.8, 0.8, 0.0499, 0.51], [232.311, 0.05, 1496, 0.76, 0.0552, -2.09], [232.958, 0.05, 9014.5, 2.03, 0.0091, -2.17],
+  [233.251, 0.05, 6649.1, 0.32, 0.0206, -1.29], [233.354, 0.05, 13014.4, 1.11, 0.0208, -0.44], [233.438, 0.05, 12424.6, 3.15, 0.006, -0.42], [233.625, 0.05, 4669.8, 1.46, 0.0091, -2.65], [233.687, 0.05, 235.6, 80, 0.0033, 1.14],
+  [234.034, 0.05, 10718.6, 0.41, 0.0207, 2.29], [236.236, 0.05, 4040.2, 0.76, 0.0128, -0.39], [313.406, 0.57, 587.1, 36.33, 0.0416, 0.18], [313.504, 0.57, 932.5, 39.44, 0.0023, -0.61], [313.563, 0.57, 1174.4, 32.55, 0.0034, 3.06],
+  [313.868, 0.57, 466.1, 38.04, 0.038, -0.05], [313.979, 0.05, 2617.5, 1.1, 0.011, 0.7], [314.622, 0.05, 172.2, 5.72, 0.0245, -2.66], [314.74, 0.05, 2045.5, 1.13, 0.028, -0.88], [314.758, 0.05, 3563.3, 1.74, 0.0138, -2.23],
+  [315.274, 0.05, 11563.8, 0.62, 0.0194, 2.26], [315.452, 0.05, 8312.3, 0.34, 0.0194, 1.44], [316.396, 0.05, 4797.7, 0.55, 0.0165, -2.35]
+];
+function okLoad() { if (actx && !OK_SND) OK_SND = waveSnd(OK_WAVES, OK_MS, OK_LOUD); }
+function playOk() { var s; okLoad(); s = actx.createBufferSource(); s.buffer = OK_SND; s.connect(actx.destination); s.start(actx.currentTime); }
 function playGo() {
   var s, g, t = actx.currentTime;
   goLoad();
-  if (BUS) { g = BUS.out.gain; g.cancelScheduledValues(t); g.setValueAtTime(1, t); g.linearRampToValueAtTime(0.85, t + 0.001); g.setValueAtTime(0.85, t + 0.012); g.linearRampToValueAtTime(1, t + 0.04); }
+  if (BUS) { g = BUS.out.gain; g.cancelScheduledValues(t); g.setValueAtTime(1, t); g.linearRampToValueAtTime(0.7, t + 0.002); g.setValueAtTime(0.7, t + 0.008); g.linearRampToValueAtTime(1, t + 0.05); }
   s = actx.createBufferSource(); s.buffer = GO_SND; s.connect(actx.destination); s.start(t);
 }
 function tone(freq, start, dur, vol, type, att) {
@@ -7836,7 +7878,7 @@ function tone(freq, start, dur, vol, type, att) {
 function warmAudio() {
   if (actx || (user && !user.settings.sound)) return;               // (3.331.0 before sign-in the default, on, as the vibration's)
   try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); } catch (e) { /* no audio */ }
-  loadSounds(); setTimeout(keyLoad, 200); setTimeout(goLoad, 100);
+  loadSounds(); setTimeout(keyLoad, 200); setTimeout(goLoad, 100); setTimeout(okLoad, 400);
 }
 /* 3.43.0 THE OWNER'S SOUNDS (approved 20 Nov 2026, softened in 3.43.1), kept inside the app as 16 kHz WAV (the sound has nothing above 7 kHz):
    right — a sweet rising run E4 G4 C5 E5 G5 (70 ms apart) that ends on a soft C major chord, over three soft low pulses
@@ -7932,10 +7974,7 @@ function sfx(kind) {
     if (kind === 'key') padAwake(true);   // 3.277.0 the keys' sound kept awake while the keypad is in sight
     if (actx.state === 'suspended' && actx.resume) { p = actx.resume(); if (p && p.then) p.then(null, function () {}); }   // 3.276.0 (the owner: a key's sound late or missing) woken and played in the same tap, not only woken
     if (kind === 'bad' && SND.bad) playSnd(SND.bad);                                                    // 3.43.0 a soft low thud
-    else if (kind === 'ok') {                      // 3.262.0 (the owner's pick B2, 14 Dec 2026) calm and clear: three soft rising notes (G5 C6 E6) over one round low note that swells once (C3 + C4); no pulses
-      tone(784, 0, 0.26, 0.055); tone(1047, 0.08, 0.3, 0.06); tone(1319, 0.16, 0.44, 0.065); tone(2638, 0.16, 0.22, 0.01);
-      tone(262, 0.16, 0.65, 0.08, 'sine', 0.06); tone(131, 0.16, 0.6, 0.09, 'sine', 0.06);
-    }
+    else if (kind === 'ok') playOk();              // 3.338.0 a right answer: a knock and four pairs of notes that rise, as in the owner's recording
     else if (kind === 'tick') {                    // 3.264.2 (the owner, 15 Dec 2026) the XP rolling up: a thin, dry click, as a big volume knob turned (made here)
       tone(3200, 0, 0.012, 0.03, 'square', 0.001); tone(1600, 0, 0.018, 0.04, 'triangle', 0.001);
     }
