@@ -368,14 +368,14 @@ sub,sup{font-size:.72em;line-height:0}
 .icon-btn svg{width:22px;height:22px}
 .icon-btn[data-act=back]{position:relative;top:-12px;left:-12px}   /* 3.37.0 the owner: every Back is an arrow (←) in the X's place (§12.18): no circle, its grey, 12 px up and left */
 .icon-btn[data-act=back],.icon-btn[data-act=quit],.tr-x,.sm-top .icon-btn[data-act=home],.nav-item{touch-action:none}   /* 3.312.0 a finger that slides a little on a mark is a tap, not a scroll (tap1); 3.315.0 on a tab too */
-.icon-btn[data-act=back],.icon-btn[data-act=quit],.tr-x,.sm-top .icon-btn[data-act=home]{border:0;background:var(--ms-gl);color:var(--ink);transition:transform calc(.22 * var(--t-rp-tap)) var(--ease-std)}   /* 3.333.0 (the owner, 2 Jan 2027: "this arrow's patch everywhere in the app, in the quiz too, exactly this size, with this animation, and the X just the same") every Back and X stands in the cover's round patch: 44 px, the mark in ink in its middle. The ground there is plain, so its glass is the clear one of a message on such a page (§0 row 58): the cover's own could not be seen on it */
+.icon-btn[data-act=back],.icon-btn[data-act=quit],.tr-x,.sm-top .icon-btn[data-act=home]{border:0;background:var(--ms-gl);color:var(--ink);transition:transform calc(.22 * var(--t-rp-tap)) var(--ease-std)}   /* 3.334.0 (the owner, 2 Jan 2027: "this arrow's patch everywhere in the app, in the quiz too, exactly this size, with this animation, and the X just the same") every Back and X stands in the cover's round patch: 44 px, the mark in ink in its middle. The ground there is plain, so its glass is the clear one of a message on such a page (§0 row 58): the cover's own could not be seen on it */
 .icon-btn[data-act=back]:active,.icon-btn[data-act=quit]:active,.tr-x:active,.sm-top .icon-btn[data-act=home]:active{background:var(--ms-gl-on)}
 .icon-btn[data-act=back].sw,.icon-btn[data-act=quit].sw,.tr-x.sw,.sm-top .icon-btn[data-act=home].sw{transform:scale(1.15)}   /* under the finger it grows as the cover's does (swell) */
 .icon-btn[data-act=back] .li,.icon-btn[data-act=quit] .li,.tr-x .li{width:30px;height:30px}   /* 3.307.1 (the owner) the X and the arrow in one box, whole pixels: a 23 px X stood half a pixel to the right and down */
 .nav-morph{position:absolute;z-index:59;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}   /* 3.35.0 the X ↔ ← morph (§12.18) */
-.nav-morph .nm-p,.nav-morph .nm-g{position:absolute}.nav-morph .nm-g{top:0;left:0;width:100%;height:100%;will-change:transform}.nav-morph .nm-p{border-radius:50%;overflow:hidden;will-change:opacity}   /* 3.333.0 its patch, and what grows back with it */
+.nav-morph .nm-p,.nav-morph .nm-g{position:absolute}.nav-morph .nm-g{top:0;left:0;width:100%;height:100%;will-change:transform}.nav-morph .nm-p{border-radius:50%;overflow:hidden;will-change:opacity}   /* 3.334.0 its patch, and what grows back with it */
 .nav-morph .nm-s{position:absolute;top:0;left:0;width:100%;height:100%;will-change:transform,opacity}.nav-morph .nm-c{overflow:hidden}.nav-morph .li{display:block;width:100%;height:100%}
-/* 3.36.0 one mark everywhere (§12.18): every X is the practice X (3.333.0 in its round patch, --ink, 30 px, 12 px up and left of its place);
+/* 3.36.0 one mark everywhere (§12.18): every X is the practice X (3.334.0 in its round patch, --ink, 30 px, 12 px up and left of its place);
    3.37.0 every Back is its twin (above). The review's ‹ › (a pair that steps through questions) are drawn at the mark's size */
 .paper .q-header .icon-btn[data-act=quit]{position:relative;top:0;left:-12px}.sm-top .icon-btn[data-act=home]{position:relative;top:-12px;left:-12px}
 .rv-nav .icon-btn .li{width:30px;height:30px;stroke-width:1.4}
@@ -6469,7 +6469,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.333.0',
+  VERSION: '3.334.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -15658,7 +15658,7 @@ function navSettled(el) {                                          // where the 
   return r;
 }
 function navTapped(el) { navTap = el && el.matches && el.matches(NAV_SEL) ? { el: el, t: Date.now(), st: navState(el) } : null; }
-function navSwell(ev) {                                            // 3.333.0 every Back and X grows under the finger as the cover's (its listeners are put on with its first touch)
+function navSwell(ev) {                                            // 3.334.0 every Back and X grows under the finger as the cover's (its listeners are put on with its first touch)
   var el = ev.target && ev.target.closest ? ev.target.closest(NAV_SEL) : null;
   if (el && !el._sw) { el._sw = 1; swell(el); }
 }
@@ -15685,7 +15685,7 @@ function navMorph(from) {
     var a = { transform: 'translate(' + x * k + 'px,' + y * k + 'px)' }, b = { transform: 'translate(0px,0px)' };
     el.animate(back ? [b, a] : [a, b], t);
   }
-  function patch(bg) {                                             // 3.333.0 the round patch the mark stands in
+  function patch(bg) {                                             // 3.334.0 the round patch the mark stands in
     var d = document.createElement('div');
     d.className = 'nm-p'; d.style.top = d.style.left = d.style.right = d.style.bottom = -to.pad + 'px'; d.style.background = bg;
     grp.appendChild(d); return d;
@@ -15702,7 +15702,7 @@ function navMorph(from) {
     disc = patch(to.bg);
     if (from.bg !== to.bg) { disc.animate([{ opacity: 0 }, { opacity: 1 }], { duration: ms }); patch(from.bg).animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms, fill: 'both' }); }
     if (fly) {
-      /* 3.333.0 (the owner) tapped, the mark flies off as the cover's does: 40 px on, out of its patch. The patch fades behind it; where the
+      /* 3.334.0 (the owner) tapped, the mark flies off as the cover's does: 40 px on, out of its patch. The patch fades behind it; where the
          next page has the same mark it stays, and that one comes up in it */
       mark(patch('none'), from.el.querySelector('.li').innerHTML, to.pad).animate([{ transform: 'translate3d(0,0,0)' }, { transform: 'translate3d(-40px,0,0)' }], { duration: ms, easing: 'cubic-bezier(.4,0,1,1)', fill: 'both' });
       if (svg) mark(grp, svg.innerHTML).animate([{ opacity: 0 }, { opacity: 0, offset: 0.45 }, { opacity: 1 }], { duration: ms });
