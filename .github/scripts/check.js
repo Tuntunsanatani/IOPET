@@ -41,7 +41,7 @@ try {
 //   right: the order the cards end in, the word the letters make, the number typed must each BE the question's right option
 //   (and no first order may be the answer already). A question written later that would make a wrong game fails here.
 const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank brings (figures, figures and a point, a word of n places from so many letters), for the browser below
-let ORDERQ = null;   // 3.339.0 and its first question of things to put in order
+let ORDERQ = null;   // 3.340.0 and its first question of things to put in order
 (function games() {
   const vm = require('vm'), a = html.indexOf('var TOPICS = ['), b = html.indexOf('var BANK = {'), c = html.indexOf('\n};', b),
     g0 = html.indexOf('var GAME_NUM_CH'), g1 = html.indexOf('/* the tiles that changed place glide');
@@ -834,6 +834,20 @@ let ORDERQ = null;   // 3.339.0 and its first question of things to put in order
             if (top(0, .0003) > .016 || top(.5, 1) > .016 || Math.abs(d[d.length - 1]) > .0016) e.push('the sound of a right answer starts from silence and is over after half a second');
             const sha = soundSha('var OK_MS = ', 'function playOk()'); if (sha !== 'bb50703b0e7c3e165f8e08120f57948c189be2a9cd25466f247b3fc50a7894d3') e.push('the sound of a right answer is not the one that was matched to the owner\'s recording');
           } }
+        return e;
+      } }
+    ,{ what: 'the tick of a drag: the owner\'s recording, exactly, a little louder; one tick a step (row 71; a finger is led over every place that has steps, and it is listened to, in "a drag is heard step by step")', since: '3.340.0', status: 'FINAL, the owner, 2 Jan 2027',
+      test: () => { const e = [], a = html.indexOf('function waveSnd('), z = html.indexOf('function playStep()', a), r = 48000;
+        for (const line of ['var STEP_MS = 82, STEP_LOUD = 1.6, STEP_GAP = 0.025, STEP_SND = null, stepAt = -1, STEP_WAVES = [', 'function stepLoad() { if (actx && !STEP_SND) STEP_SND = waveSnd(STEP_WAVES, STEP_MS, STEP_LOUD); }',
+                            's = actx.createBufferSource(); s.buffer = STEP_SND; s.connect(actx.destination); s.start(t);', "else if (kind === 'step') playStep();", "step:      { s: 'step' },"])
+          if (!html.includes(line)) e.push('the app must keep: ' + line);
+        { const n = (html.match(/sense\('step'\)/g) || []).length; if (n < 4) e.push('a drag must be heard at the dots, an order question\'s cards, a counting figure\'s parts and the DP name\'s fonts: sense(\'step\') stands in ' + n + ' places, not 4'); }
+        if (a < 0 || z < a) return e.concat('the tick of a drag was not found');
+        let d = []; try { require('vm').runInNewContext(html.slice(a, z) + '\nstepLoad();', { Math, actx: { sampleRate: r, createBuffer: (c, n) => { d = new Float32Array(n); return { getChannelData: () => d }; } } }); } catch (x) { return e.concat('the tick of a drag cannot be made: ' + x.message); }
+        // what the 22 ticks of the owner's recording have in common, measured: how high it goes in each of its first 20 ms (at the app's loudness, 1.6 times theirs)
+        const rec = [.005, .003, .004, .007, .003, .164, .283, .011, .007, .005, .002, .003, .002, .004, .004, .005, .006, .005, .003, .005];
+        rec.forEach((v, i) => { let m = 0; for (let k = i * 48; k < i * 48 + 48; k++) m = Math.max(m, Math.abs(d[k])); if (!(Math.abs(m - v) <= .004)) e.push('the tick of a drag is not the recording\'s: ' + m.toFixed(3) + ' of full scale in its ms ' + (i + 1) + ', the recording has ' + v); });
+        if (soundSha('var STEP_MS = ', 'function tone(') !== 'b29b02fa865b733f35bb7f1613d7a09fe72ce38f97b2a2917a0c166d7c734c87') e.push('the tick of a drag is not the one that was locked');
         return e;
       } }
     ,{ what: 'the Back\'s arrow, and its change into the X and back: its strokes only slide, 300 ms (row 68; the drawing, the motion and the hand-over to the pixel measured in "every course alike")', since: '3.305.3, 3.307.1', status: 'FINAL, the owner, 2 Jan 2027',
@@ -2248,7 +2262,7 @@ const server = http.createServer((req, res) => {
     }));
     if (errs.length) bad(label + ' — ' + errs.slice(0, 6).join('; ') + (errs.length > 6 ? ' and ' + (errs.length - 6) + ' more' : '')); else ok(label + ', at the touch, once, never felt, in both courses, with motion on and off; ' + said + ' (' + Math.round((Date.now() - T0) / 1000) + ' s)');
   }
-  /* 3.339.0 (the owner, 2 Jan 2027, on a recording of a handle drawn along a line, step by step: "now copy the drag's tick exactly too") A DRAG IS HEARD STEP BY STEP, in every
+  /* 3.340.0 (the owner, 2 Jan 2027, on a recording of a handle drawn along a line, step by step: "now copy the drag's tick exactly too") A DRAG IS HEARD STEP BY STEP, in every
      course, with motion on and off: one tick each time what is under the finger goes over to the next one (the dots of a set and of a paper, an order question's cards, the parts
      of a counting figure, the DP name's wheel of fonts). None at the touch itself, at a tap, within one step or at a swipe; several steps in one moment are one tick, and a
      quick finger never brings two closer than 25 ms; what was felt there is felt as before; silent with Sound effects off. And the sound itself is listened to */

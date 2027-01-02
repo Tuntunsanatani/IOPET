@@ -6473,7 +6473,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.339.0',
+  VERSION: '3.340.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -7864,7 +7864,7 @@ function playGo() {
   if (BUS) { g = BUS.out.gain; g.cancelScheduledValues(t); g.setValueAtTime(1, t); g.linearRampToValueAtTime(0.7, t + 0.002); g.setValueAtTime(0.7, t + 0.008); g.linearRampToValueAtTime(1, t + 0.05); }
   s = actx.createBufferSource(); s.buffer = GO_SND; s.connect(actx.destination); s.start(t);
 }
-/* 3.339.0 (the owner, 2 Jan 2027, on a recording of a handle drawn along a line, step by step: "now copy the drag's tick exactly too") THE TICK OF A DRAG: heard as what is under
+/* 3.340.0 (the owner, 2 Jan 2027, on a recording of a handle drawn along a line, step by step: "now copy the drag's tick exactly too") THE TICK OF A DRAG: heard as what is under
    the finger goes over to its next step, as there. Measured from the recording's ticks (22, all one and the same) and drawn here anew (not the recording itself): 99.97 % the same wave,
    nothing added and nothing left out. A finger that goes over several steps in one moment is heard once (there it is that many times as loud), and no sooner than STEP_GAP after the
    last, about as close as in the recording; so a sound still asleep wakes with one tick, not with a row of them */
@@ -7974,7 +7974,7 @@ function pop(el, by) {                                              // by: how f
 }
 /* 3.16.0 SENSES — what each moment sounds and feels like, in one table. Code calls sense('…'), so a moment is changed in one
    place. Sound and vibration each have their switch in Settings. Only learning moments, the
-   buttons that are as Continue (3.331.0, goBtn) and a drag's steps (3.339.0) make a sound (never a tab or a menu); phones without the Vibration API (iPhones) simply stay still. */
+   buttons that are as Continue (3.331.0, goBtn) and a drag's steps (3.340.0) make a sound (never a tab or a menu); phones without the Vibration API (iPhones) simply stay still. */
 var SENSE = {
   select:    { h: 'tap' },                  // an option chosen, a tab or a menu chip changed
   correct:   { s: 'ok', h: 'ok' },          // Check: right — the owner's sound (3.43.1): a sweet run over soft pulses that grow, felt on each
@@ -7984,7 +7984,7 @@ var SENSE = {
   refuse:    { h: 'no' },                   // a locked chapter; Sign in before the form is right
   fail:      { h: 'fail' },                 // the network failed during something the student started
   go:        { s: 'go' },                   // 3.331.0 Continue and every button that is as Continue: heard, never felt (the owner)
-  step:      { s: 'step' },                 // 3.339.0 what a finger drags goes over to its next step: heard (the owner); what is felt there is each place's own
+  step:      { s: 'step' },                 // 3.340.0 what a finger drags goes over to its next step: heard (the owner); what is felt there is each place's own
   confirm:   { h: 'yes' }                   // a pack unlocked, a pack given (admin)
 };
 function sense(ev) { var e = has(SENSE, ev) ? SENSE[ev] : null; if (!e) return; if (e.s) sfx(e.s); if (e.h) feel(e.h); }
@@ -8016,7 +8016,7 @@ function sfx(kind) {
     }
     else if (kind === 'key') playKey();            // 3.323.0 a tick and a tock, recorded
     else if (kind === 'go') playGo();   // 3.331.0 Continue and every button that is as Continue
-    else if (kind === 'step') playStep();          // 3.339.0 a drag's steps
+    else if (kind === 'step') playStep();          // 3.340.0 a drag's steps
     else if (kind === 'shown') {                   // 3.262.0 (the owner's pick A) an answer the app shows by itself turns green: two soft bells (C6 E6)
       tone(1047, 0, 0.32, 0.07); tone(2094, 0, 0.18, 0.012); tone(1319, 0.09, 0.38, 0.07); tone(2638, 0.09, 0.2, 0.012);
     }
@@ -12618,7 +12618,7 @@ function trmLevel(c, l) {
       function set(i) { if (mode) on[i] = 1; else delete on[i]; c.buzz(4); paint(); }
       set(f);
       try { if (s.setPointerCapture && ev.pointerId !== undefined) s.setPointerCapture(ev.pointerId); } catch (e) {}
-      function mv(e) { var i = where(e); if (i >= 0 && !!on[i] !== mode) { set(i); c.sense('step'); } }   // (3.339.0 a drag's tick at each part it comes to)
+      function mv(e) { var i = where(e); if (i >= 0 && !!on[i] !== mode) { set(i); c.sense('step'); } }   // (3.340.0 a drag's tick at each part it comes to)
       function up() { s.removeEventListener('pointermove', mv); s.removeEventListener('pointerup', up); s.removeEventListener('pointercancel', up); }
       s.addEventListener('pointermove', mv); s.addEventListener('pointerup', up); s.addEventListener('pointercancel', up);
     });
@@ -13332,7 +13332,7 @@ function dSafeTop() {   // the phone's own bar over the page (0 where there is n
 function dTick(d) {
   var t = Date.now(), dt = d.lt ? t - d.lt : 999, ms = dt > 160 ? 12 : dt > 80 ? 7 : dt > 40 ? 3 : 0;
   d.lt = t;
-  sense('step');                                   // 3.339.0 (the owner) and heard: a drag's tick
+  sense('step');                                   // 3.340.0 (the owner) and heard: a drag's tick
   if (ms) buzz(ms);
 }
 /* 3.72.0 (the owner) A SWIPE turns the question: slid left, the next; slid right, the one before. A set goes back over the
@@ -13917,7 +13917,7 @@ function gMove(ev) {
   }
   if (over !== d.over) {
     if (d.over >= 0 && cards[d.over]) cards[d.over].classList.remove('drop');
-    if (over >= 0) { cards[over].classList.add('drop'); sense('select'); sense('step'); }   // (3.339.0 heard too: a drag's tick)
+    if (over >= 0) { cards[over].classList.add('drop'); sense('select'); sense('step'); }   // (3.340.0 heard too: a drag's tick)
     d.over = over;
   }
 }
