@@ -179,12 +179,12 @@
   --bw:var(--bw-edge);--bw-in:var(--bw-edge);--bw-ctl:var(--bw-edge);--ring:0px;--bw-opt:var(--bw-edge);   /* 3.322.0 (the owner, 30 Dec 2026, Brilliant's measure) one border in the whole app: 2 px in --edge, options, fields, buttons and panels alike; a state changes its colour, never its width */
   --h-ctl:56px;--h-btn:48px;--h-row:48px;--tap:44px;--ic:24px;--ic-sm:20px;--ic-xs:16px;
   --sp-icon:8px;--sp-rel:8px;--sp-in:16px;--sp-grp:16px;--sp-sec:24px;
-  --t-press:120ms;--t-state:180ms;--t-fade:200ms;--t-q-out:200ms;--t-q-in:220ms;--t-q-in-o:130ms;--ease-q-out:cubic-bezier(.4,0,1,1);--q-out-x:-8%;--q-in-x:50%;--ease-std:cubic-bezier(.4,0,.2,1);--t-show:640ms;--t-rp:1600ms;--t-rp-tap:500ms;--t-tick:140ms;--t-away:360ms;--t-xfade:500ms;--t-snap:1ms;--ease-show:cubic-bezier(.45,0,.2,1);
+  --t-press:120ms;--t-state:180ms;--t-fade:200ms;--t-q-in:220ms;--ease-q-out:cubic-bezier(.4,0,1,1);--ease-std:cubic-bezier(.4,0,.2,1);--t-show:640ms;--t-rp:1600ms;--t-rp-tap:500ms;--t-tick:140ms;--t-away:360ms;--t-xfade:500ms;--t-snap:1ms;--ease-show:cubic-bezier(.45,0,.2,1);
   /* 3.16.0 MOTION TOKENS (DESIGN.md §7): two springs, written over at start by applyEase() as the real spring curves
      (CSS linear()); these cubic curves are what an old browser keeps. pop: small things, a little overshoot; sheet: no bounce. */
   --try-sheet:#3A3218;--try-ink:#FFDB70;--try-ink2:#D8C79A;--try-x:rgba(255,255,255,.4);--t-pop:250ms;--t-sheet:280ms;--t-nudge:1200ms;--t-hint:1510ms;--ease-pop:cubic-bezier(.34,1.3,.64,1);--ease-sheet:cubic-bezier(.05,.7,.1,1);--skel-hi:rgba(255,255,255,.07);
   /* 3.32.0 THE ANSWER'S TIMELINE, measured on Brilliant's recordings (DESIGN.md §12.15): what changes when, after Check */
-  --q-ans:60ms;--q-ready:30ms;--q-flat:0ms;--t-rise:100ms;--q-dim:80ms;--q-mark:60ms;--q-sheet:60ms;--q-title:200ms;--q-show:240ms;--q-xp:1000ms;--q-try:1000ms;--q-go:340ms;   /* 3.261.0 (the owner, 14 Dec 2026) the XP, its coin and its count come on their own, once the right answer's sound (heard to ~900 ms on a phone) and its tick are over: --q-xp 1000 ms. 3.43.0 the right answer's beats follow its sound (the owner): the first soft pulse heard at ~60 ms (green, ✓, the sheet), the second at 200 ("Correct!"), E5 at 270 (the XP), the top note, its chord and the third pulse at 340 (Continue; the sparks until 3.56.0); a phone plays a sound about 60 ms late, so the eye and the ear meet */
+  --q-ans:60ms;--q-ready:30ms;--q-flat:0ms;--t-rise:100ms;--q-dim:80ms;--q-mark:60ms;--q-sheet:60ms;--q-title:200ms;--q-show:240ms;--q-xp:340ms;--q-try:1000ms;--q-go:260ms;--qt-w:100ms;--qt-go:160ms;   /* 3.336.0 THE PANEL'S BEATS (DESIGN.md §7c): it comes at --q-sheet, its button lights at --q-go as it lands, the XP rises at --q-xp; on Continue the button's word goes at --qt-w, its grey at --qt-go. Before: the XP at 1000 ms, after a second of nothing (3.261.0); the button lit from the first (3.263.0) */
   --t-xp:300ms;--ease-win:cubic-bezier(.34,1.7,.5,1);--q-step:40ms;--t-blink:1060ms;--t-dot:460ms;--t-dot-in:90ms;--ease-dot:cubic-bezier(.2,1.55,.36,1);   /* 3.33.0 a game's places light one after another; the caret blinks */
   /* what leaves goes evenly (--ease-leave), so it answers in its first frame and never jumps */
   --t-quick:200ms;--ease-quick:cubic-bezier(.33,.6,.2,1);--t-tab:150ms;--ease-tab:cubic-bezier(.4,.2,.6,1);--t-soft:300ms;--ease-soft:cubic-bezier(.33,.6,.2,1);--ease-swift:cubic-bezier(.25,1,.5,1);--t-press-dn:90ms;--t-spin:800ms;--ease-leave:linear;--t-out:80ms;--t-in:200ms;--t-in-at:20ms;--t-late:200ms;--t-late-at:420ms;
@@ -279,6 +279,17 @@ sub,sup{font-size:.72em;line-height:0}
 #screens,.scr-rdy,.scr-out,.mk-pg,.mk-un,.screen{position:absolute;top:0;right:0;bottom:0;left:0}
 .screen{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
+/* 3.336.0 ONE QUESTION TO THE NEXT (qTurn; the owner, 2 Jan 2027, as Brilliant's): the next one slides in over the one that is left, which gives way a tenth. The two boxes are one picture then (their z-index: auto), so the panel that goes down lies over both. Only transform and opacity */
+.scr-in.qt,.scr-out.qt{z-index:auto;will-change:auto;animation:none}.scr-in.qt>.screen{overflow:clip}   /* (clip: what waits at the right is no page to scroll to, or all of it is painted anew in every picture) */
+.scr-in.qt>.screen::before{content:'';position:absolute;z-index:2;top:0;right:0;bottom:0;left:0;background:var(--bg)}.scr-in.qt .page{background:none}   /* (the ground it comes on) */
+.scr-in.qt .qz>.q-body,.scr-in.qt .qz>.opts,.scr-in.qt .qz>.gm,.scr-in.qt .tr-stage{z-index:2;pointer-events:none}   /* (a piece touched on its way would be measured where it is not) */
+.scr-in.qt>.screen::after{content:'';position:absolute;z-index:1;right:0;bottom:0;left:0;height:88px;height:calc(88px + env(safe-area-inset-bottom));background:var(--bg);animation:q-fi var(--t-out) linear backwards}   /* (behind the buttons the words that are left go first, or they would be read through them) */
+.scr-in.qt>.screen::before,.scr-in.qt .qz>.q-body,.scr-in.qt .qz>.opts,.scr-in.qt .qz>.gm,.scr-in.qt .tr-stage{animation:qt-in var(--t-soft) var(--ease-soft) backwards}@keyframes qt-in{from{transform:translateX(var(--q-w))}}
+.scr-out.qt .qz>.q-body,.scr-out.qt .qz>.opts,.scr-out.qt .qz>.gm,.scr-out.qt .tr-stage{animation:qt-out var(--t-soft) var(--ease-soft) forwards}@keyframes qt-out{to{transform:translateX(calc(-.1 * var(--q-w)))}}
+.scr-in.qt .q-header,.scr-in.qt .tr-top{z-index:4}.scr-out.qt .q-header,.scr-out.qt .tr-top{animation:q-melt var(--t-out) linear forwards}@keyframes q-melt{to{opacity:0}}   /* (the dots turn in place; the X lies on the X) */
+.scr-out.qt .qz>.q-dock,.scr-out.qt .tr-dock{z-index:6}.scr-out.qt .tr-dock{background:none}.scr-out.qt .qz>.q-dock:not(.out),.scr-out.qt .tr-dock:not(.out){animation:q-melt var(--t-rise) linear forwards}
+.scr-in.qg .qz>.q-dock .btn:not(.btn-check),.scr-in.qg .tr-dock .btn:not(.btn-check){animation:q-fi var(--t-out) linear var(--qt-go) backwards}   /* (out of the grey of the panel's button) */
+.phone.wide .scr-in.qt .qz:not(.ln)>.q-dock{animation:q-fi var(--t-out) linear var(--t-rise) backwards}   /* (across a tablet the panel lies elsewhere: the buttons come when it is gone) */
 /* 3.298.0 ONE PAGE TO THE NEXT (the owner, 22 Dec 2026: nothing may shift, no wait, as smooth as iOS). Every page, a tab's too,
    changes the same way. 3.318.0 (the owner, 25 Dec 2026, his pick of three, "as Brilliant's"): the new page, whole and in its
    place, comes in one piece over the one that goes, both on the soft spring (300 ms, 90 % of it in the first 200). So no
@@ -296,7 +307,6 @@ sub,sup{font-size:.72em;line-height:0}
 .scr-in.from-sp .progress>.card:not(.empty),.scr-in.from-sp .page>.alert.info,.scr-in.from-sp~.bottom-nav{animation:scr-in var(--t-late) var(--ease-swift) var(--t-late-at) both}
 @keyframes scr-out{to{opacity:0}}
 @keyframes scr-in{from{opacity:0}}
-.screen.qn{animation:none}.screen.qn .qz>:not(.q-header){animation:qn-o var(--t-q-in-o) var(--ease-std) both}.screen.qn .qz>.q-body,.screen.qn .qz>.opts,.screen.qn .qz>.gm{animation:qn-o var(--t-q-in-o) var(--ease-std) both,qn-x var(--t-q-in) var(--ease-std) both}.qz.qn-out>:not(.q-header){opacity:0;transition:opacity var(--t-q-out) var(--ease-std),transform var(--t-q-out) var(--ease-q-out)}.qz.qn-out>.q-body,.qz.qn-out>.opts,.qz.qn-out>.gm{transform:translateX(var(--q-out-x))}.page.tr.qn-out>:not(.tr-top){opacity:0;transition:opacity var(--t-q-out) var(--ease-std),transform var(--t-q-out) var(--ease-q-out)}.page.tr.qn-out>.tr-stage{transform:translateX(var(--q-out-x))}.page.tr.qn-in>:not(.tr-top){animation:qn-o var(--t-q-in-o) var(--ease-std) both}.page.tr.qn-in>.tr-stage{animation:qn-o var(--t-q-in-o) var(--ease-std) both,qn-x var(--t-q-in) var(--ease-std) both}@keyframes qn-o{from{opacity:0}}@keyframes qn-x{from{transform:translateX(var(--q-in-x))}}   /* 3.160.0 (the owner, on Brilliant's) one question to the next: a calm fade out and in, in place; the X and the dots stay */
 ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none}
 ::view-transition-old(*){opacity:0}                 /* no still copy of what does not move: only the live one shows */
 /* 3.20.0 THE LOOK CHANGES (light ↔ dark; themeSet, themeFade). Some parts fade their own colours (a field's border in
@@ -1786,10 +1796,9 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .qr-go.ok:active{box-shadow:0 0 0 var(--right-lip)}
 .qz .qr-go.ok.prs{box-shadow:0 0 0 var(--right-lip)}   /* 3.251.0 the same, held down by a light tap (row 8's rule above stays as locked) */
 .qz .q-result.fresh{animation:qr-in var(--t-sheet) var(--ease-sheet) var(--q-sheet) backwards}
-/* 3.263.0 (the owner, 15 Dec 2026, Brilliant): the sheet comes whole: its word, ? and a lit Continue arrive with it; only the XP comes later */
 .btn-check[disabled],.btn-check[disabled]:active{transform:translateY(4px)}   /* 3.246.0 (the owner, as Brilliant's) a Check not ready lies flat where its lip will be; ready, it rises */
-.qz .q-result.fresh .fb-xp{animation:q-xp var(--t-xp) var(--ease-win) var(--q-xp) backwards}   /* E5: the XP pops in and counts up */
-@keyframes q-xp{from{opacity:0;transform:translateY(14px) scale(.85)}}   /* 3.82.0 (the owner) it rises from below and pops in place, on the coin's note */
+.qz .q-result.fresh .fb-xp{animation:q-xp var(--t-xp) var(--ease-soft) var(--q-xp) backwards}
+@keyframes q-xp{from{opacity:0;transform:translateY(24px)}}   /* 3.82.0 (the owner) it rises from below and lands on the coin's note; 3.336.0 whole and without a bounce, as Brilliant's */
 .qz .q-result.leave{transform:translateY(100%);transition:transform var(--t-fade) var(--ease-std)}
 .qz>.q-dock.res{overflow:hidden}   /* the sheet slides up inside the dock's own place: the page never grows or scrolls under it */
 .qz .q-result{position:relative;z-index:1}
@@ -1812,6 +1821,30 @@ html.on-splash[data-theme="light"]{--bg:#D9D9D9;--bg-deep:#D9D9D9;--bar:#D9D9D9}
 .qz .q-dock .q-ghost.up .btn-check{animation:gh-up var(--t-state) var(--ease-std)}@keyframes gh-up{from{background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}}
 .qz .q-dock .q-ghost.ck .btn-check,.trm-bar.ck .btn-check{position:relative;animation:gh-word var(--t-state) var(--ease-std)}@keyframes gh-word{from{color:transparent}}
 .qz .q-dock .q-ghost.ck .btn-check::after,.trm-bar.ck .btn-check::after{content:"";position:absolute;inset:0;margin:auto;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink3);border-top-color:var(--neutral);opacity:0;animation:gh-ring var(--t-state) var(--ease-std)}@keyframes gh-ring{from{opacity:1}}
+/* 3.336.0 (the owner, 2 Jan 2027, on Brilliant's, picture by picture) THE PANEL IN MOTION (qRise, qReason, qGo; DESIGN.md §7c). The button never moves from its place; the panel goes behind it, its ground then a part of its own. Only transform and opacity */
+.qz .q-result.mv.mv{background:none;animation:none}.qz .q-result.mv.ok{--sh:var(--right-sheet)}.qz .q-result.mv.bad{--sh:var(--miss-sheet)}
+.qz .q-result.mv::before{content:'';position:absolute;z-index:-1;top:0;right:0;bottom:calc(-1 * var(--q-x, 0px));left:0;border-radius:inherit;background:var(--sh)}
+.qz .q-result.mv .qr-head,.qz .q-result.mv .qr-text{position:relative;z-index:-1}.qz .q-result.mv .qr-go{position:relative;z-index:1}
+/* it comes */
+.qz .q-result.stay::before,.qz .q-result.stay .qr-head{animation:qr-up var(--t-sheet) var(--ease-sheet) var(--q-sheet) backwards}@keyframes qr-up{from{transform:translateY(var(--q-h))}}
+.qz .q-result.stay .qr-go{animation:q-lit var(--t-rise) var(--ease-swift) var(--q-go) backwards}@keyframes q-lit{from{opacity:0;transform:translateY(4px)}}@keyframes q-fi{from{opacity:0}}
+.qz .q-ghost .gh-go{position:absolute;right:0;bottom:0;left:0;width:auto;margin:0;transform:translateY(4px);background:var(--off);color:var(--ink-off);box-shadow:none;animation:q-fi var(--t-out) linear backwards}
+.qz .q-ghost .gh-go i{font-style:normal;animation:q-fi var(--t-out) linear var(--q-sheet) backwards}
+@media (min-width:341px){.qz .q-result .gh-go{right:-4px;left:-4px}}
+.qz .q-result.stay .q-ghost .q-skip,.qz .q-result.stay .q-ghost.up .btn-check,.trm-bar.melt .trm-skip{opacity:0;animation:gh-off var(--t-out) linear}@keyframes gh-off{from{opacity:var(--o,1);transform:var(--at,none)}}
+.qz .q-result.stay .q-ghost .q-skip,.trm-bar.melt .trm-skip{background:transparent;color:var(--ink-skip);border-color:var(--edge);box-shadow:0 2px 0 var(--edge),var(--edge-in)}.qz .q-result.stay .q-ghost.ck .q-skip,.trm-bar.melt .trm-skip{--o:.35}
+.qz .q-result.stay .q-ghost.sk .q-skip{--at:translateY(2px);transform:translateY(2px);box-shadow:var(--edge-in)}
+.qz .q-result.stay .q-ghost.up .btn-check{transform:translateY(4px);background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip)}
+.qz .q-result.stay .q-ghost.ck .btn-check,.trm-bar.melt .btn-check{color:transparent}   /* (the ring goes; the word that comes is Continue) */
+/* its reason comes and goes: the ground to its other height (--q-d) with what it holds */
+.qz .q-result.rs::before{animation:q-rs var(--t-sheet) var(--ease-sheet) backwards}@keyframes q-rs{from{transform:translateY(var(--q-d))}}
+.qz .q-result.rs.open .qr-text,.qz .q-result.rs:not(.open) .qr-head{animation:q-rs var(--t-sheet) var(--ease-sheet) backwards,q-rs-i var(--t-state) linear var(--t-out) backwards}@keyframes q-rs-i{from{opacity:var(--q-i)}}
+.qz .q-result.rs.open .qr-head,.qz .q-result.rs:not(.open) .qr-text{position:absolute;right:16px;bottom:var(--q-b);left:16px;pointer-events:none;animation:q-rs-o var(--t-sheet) var(--ease-sheet) both,q-rs-x var(--t-out) linear both}@keyframes q-rs-o{to{transform:translateY(calc(-1 * var(--q-d)))}}@keyframes q-rs-x{from{opacity:var(--q-o)}to{opacity:0}}
+.qz .q-result.rs .fb-xp{opacity:var(--q-xo);transform:var(--q-xt);animation:none}.qz .q-result.rs.open .qr-head{display:flex}.qz .q-result.rs:not(.open) .qr-text{display:block}
+/* it goes, at Continue */
+.qz .q-result.out::before,.qz .q-result.out .qr-head,.qz .q-result.out .qr-text{animation:qr-dn var(--t-fade) var(--ease-leave) var(--t-in-at) both}@keyframes qr-dn{from{transform:translateY(var(--q-at))}to{transform:translateY(var(--q-h))}}
+.qz .q-result.out .qr-go,.qz.ln .out .ln-go{animation:q-dim-out var(--t-out) linear both}@keyframes q-dim-out{from{transform:translateY(4px)}to{opacity:0;transform:translateY(4px)}}
+.qz .out>.q-ghost .gh-go{animation:q-melt var(--t-out) linear var(--qt-go) both}.qz .out>.q-ghost .gh-go i{animation:q-melt var(--t-out) linear var(--qt-w) both}
 .calm .qz .q-ghost *,.calm .qz .q-ghost *::after{animation:none !important}@media (prefers-reduced-motion:reduce){.qz .q-ghost *,.qz .q-ghost *::after,.trm-bar.ck .btn,.trm-bar.ck .btn::after{animation:none !important}}
 .calm .qz .opt-btn,.calm .qz .opt-btn::before,.calm .qz .opt-btn::after,.calm .qz .opt-mk,.calm .qz .q-result,.calm .qz .qr-go,.calm .qz .fb-xp,.calm .qz .fb-title,.calm .qz .btn-check{animation:none !important;transition:none !important}
 @media (prefers-reduced-motion:reduce){.qz .opt-btn,.qz .opt-btn::before,.qz .opt-btn::after,.qz .opt-mk,.qz .q-result,.qz .qr-go,.qz .fb-xp,.qz .fb-title,.qz .btn-check{animation:none !important;transition:none !important}}
@@ -2291,7 +2324,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .tr-wl .tr-o{stroke:var(--right-opt);stroke-opacity:.8}
 .tr-wl.tr-wo .tr-c{stroke-opacity:0}
 .tr-wl.tr-wo .tr-o{stroke-opacity:1}
-.tr-dock{position:sticky;bottom:0;z-index:5;min-height:88px;padding:12px 16px;padding-bottom:calc(20px + env(safe-area-inset-bottom));background:var(--bg)}
+.tr-dock{position:sticky;bottom:0;z-index:5;min-height:88px;padding:20px 16px;padding-bottom:calc(20px + env(safe-area-inset-bottom));background:var(--bg)}
 .tr-dock>.btn{margin:0}
 .btn.tr-check{background:var(--neutral);color:var(--on-neutral);box-shadow:0 4px 0 var(--neutral-lip);animation:tr-rise var(--t-state) var(--ease-swift)}
 .btn.tr-check:active,.btn.tr-check.prs{transform:translateY(4px);box-shadow:0 0 0 var(--neutral-lip)}
@@ -2302,6 +2335,7 @@ svg{letter-spacing:normal}   /* the drawings keep their letters as drawn */
 .btn.tr-plain:active,.btn.tr-plain.prs{transform:translateY(4px);box-shadow:0 0 0 var(--neutral-lip)}
 .tr-sheet{position:absolute;left:0;right:0;bottom:0;z-index:20;border-radius:var(--r-lg) var(--r-lg) 0 0;animation:tr-up var(--t-sheet) var(--ease-sheet)}
 @keyframes tr-up{from{transform:translateY(100%)}}
+.tr-res .btn.qr-go{margin:20px 0 0 !important}@media (max-height:720px){.tr-res .btn.qr-go{margin-top:16px !important}}   /* 3.336.0 Skip, Check and Continue stand on a set's own line, 20 px over the foot (they stood 28 and 24 over it), so the button stays where it is from Check to Continue to the next level */
 .tr-res{position:absolute;left:0;right:0;bottom:0;z-index:20}   /* 3.242.0 (the owner) solved by hand: a set's result panel, over the dock as Try again is */
 .tr-replay[disabled]{opacity:1}
 .tr-res.tr-try{pointer-events:none}.tr-res.tr-try .q-result{pointer-events:auto;cursor:pointer}   /* 3.284.4 the sheet takes its own tap (Try again); the room round it stays the page's */
@@ -6470,7 +6504,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    CONFIG — the knobs you are most likely to change
    ════════════════════════════════════════════════════════════════════ */
 var CONFIG = {
-  VERSION: '3.334.0',
+  VERSION: '3.336.0',
   SPLASH_MS: 2500,                             // 3.300.0 (the owner: calm, not in a hurry) how long the splash shows at a fresh start: lamp, name, and a moment to read it
   SPLASH_RM_MS: 1000,                          // ... when the phone asks for no animations: lamp and name only fade in
   SPLASH_MAX_MS: 1500,                         // 3.9.2 the most it waits for the app to be ready (the first screen's letters)
@@ -7123,7 +7157,7 @@ function pressDown(ev) {
   if (b && !b.disabled && b.closest('.gm-pad') && (ev.isPrimary !== false || ev.pointerType !== 'mouse')) { padDown(b, ev); return; }   // 3.264.5 (the owner)
   padT = 0;   // 3.276.0 a touch off the keys: its own click is its own, never taken for a key's
   if (pressEl) pressEl.classList.remove('prs');
-  pressEl = b && !b.disabled && !b.classList.contains('au-go') && !calmMotion() ? b : null; pressT0 = Date.now();
+  pressEl = b && !b.disabled && !b.classList.contains('au-go') && !calmMotion() && !qSettling(b) ? b : null; pressT0 = Date.now();
   if (pressEl && !asCheck(pressEl)) pressEl.classList.add('prs');   // 3.283.0 Check does not move under the finger (Brilliant's Submit)
 }
 function pressOff() { if (pressEl) { var b = pressEl; setTimeout(function () { if (pressEl !== b) b.classList.remove('prs'); else if (Date.now() - pressT0 > 400) { b.classList.remove('prs'); pressEl = null; } }, 420); } }
@@ -7213,6 +7247,7 @@ function checkSink(b, w) {
 function pressClick(ev) {                                             // (capture: before onClick and a Training button's own onclick)
   var b = pressEl, w;
   if (sinkOn && pressPass === null) { ev.stopPropagation(); ev.preventDefault(); return; }   // 3.280.0 while a Check sinks, no other tap
+  if (ev.detail > 0 && qSettling(ev.target)) { ev.stopPropagation(); ev.preventDefault(); pressEl = null; return; }   // 3.336.0 a button that has just come under the finger takes no tap yet, a Training's own neither
   if (ev.detail > 0 && Date.now() - padT < 1500) {   /* 3.276.0 (the owner: "something else gets tapped") the click after a key's touch is let go wherever it lands, as the page drawn anew can put another button under the finger */ ev.stopPropagation(); ev.preventDefault(); return; }   // the key already typed on touch
   goClick(ev);
   if (!b || pressPass === b || !b.contains(ev.target)) return;
@@ -8568,7 +8603,7 @@ function boxesMake() {
     o = document.createElement('div'); o.className = 'scr-off'; o.setAttribute('aria-hidden', 'true');
     elPhone.insertBefore(o, boxes[i].nextSibling); boxes.push(o);
   }
-  boxes.forEach(function (o) { o.addEventListener('animationend', function (ev) { if (ev.target === o && outEl === o && ev.animationName === 'scr-out') outGone(); }); });
+  boxes.forEach(function (o) { o.addEventListener('animationend', function (ev) { if (outEl === o && (ev.animationName === 'qt-out' || ev.target === o && ev.animationName === 'scr-out')) outGone(); }); });
 }
 function boxFor(s) { var o = rdyBox(s); return o && o.className === 'scr-off' ? o : boxes[0].className === 'scr-off' ? boxes[0] : boxes[1]; }   // an empty one for this page
 function boxFree(o) { o.innerHTML = o.words = o.key = ''; o.removeAttribute('style'); o.className = 'scr-off'; }
@@ -8578,6 +8613,7 @@ function outGone() {
   var o = outEl, t;
   clearTimeout(outT); outEl = null;
   if (!o) return;
+  if (/ qt/.test(o.className)) inStop();
   t = o.firstChild ? o.firstChild.getAttribute('data-screen') : '';
   if (!rdyCan || !o.key || o !== rdyBox(t) || t === top().s || !rdyMay() || o.querySelector('.press')) { boxFree(o); return; }
   o.at = o.firstChild.scrollTop; o.removeAttribute('style'); o.className = 'scr-rdy';   // 3.315.0 a long tab stays ready as it was left (not with a panel still pressed: it opened a chapter)
@@ -8585,16 +8621,17 @@ function outGone() {
 function outStop() {
   markStop(); outGone(); inStop();
 }
-function pageOut(n) {                                             // n: the box of the new page: empty, or with the page that stands ready
+function pageOut(n, t) {                                          // n: the box of the new page: empty, or with the page that stands ready; t: one question to the next, its classes (qTurnIn)
   var o = elScreens, a = document.activeElement, h = o.offsetHeight;
   o.removeAttribute('id'); o.setAttribute('aria-hidden', 'true');
   o.style.height = h + 'px'; o.style.bottom = 'auto';
-  n.id = 'screens'; n.removeAttribute('aria-hidden'); n.className = 'scr-in';
-  elScreens = n; outEl = o; o.className = 'scr-out';
+  n.id = 'screens'; n.removeAttribute('aria-hidden'); n.className = 'scr-in' + t;
+  elScreens = n; outEl = o; o.className = 'scr-out' + t;
+  if (t) [o, n].forEach(function (b) { b.style.setProperty('--q-w', o.clientWidth + 'px'); });
   if (a && a.blur && o.contains(a)) a.blur();
-  markPic(function () { if (outEl === o && !markNow) o.className = 'scr-out mk-off'; });   // 3.315.0 it takes no touch: said just after the first picture, as each of its parts is then looked at again
-  outT = setTimeout(function () { if (outEl === o) outGone(); }, 1000);   // (should the phone never say that it ended)
-  inFor(450);
+  markPic(function () { if (outEl === o && !markNow) o.className = 'scr-out mk-off' + t; });   // 3.315.0 it takes no touch: said just after the first picture, as each of its parts is then looked at again
+  outT = setTimeout(function () { if (outEl === o) outGone(); }, t ? 500 : 1000);   // (should the phone never say that it ended)
+  inFor(t ? 600 : 450);                               // (a turn ends in both boxes at once, in outGone)
 }
 /* 3.315.0 (the owner, 24 Dec 2026: the bottom bar answered late, so the change of a tab felt less fine than Brilliant's) THE TWO LONG TABS STAND READY. Topics (some 2,900 parts)
    and Progress took a phone up to a quarter of a second to write and lay out, and the bar waited for it. Now they are built beforehand, while nothing goes on (rdyRun), each
@@ -8839,7 +8876,8 @@ function markAt() { var m = markNow; return m && !m.out ? m.at(m.all[0].currentT
 function paint(quiet) {
   if (markWait) { if (quiet) markDue(); else { markDrop(markWait.g); clearTimeout(markWait.t); markWait = null; } }   // 3.313.0 (something else is drawn while a page is on its way)
   markUnset();
-  var nav = quiet ? null : navCapture();            // 3.36.0 the mark at the top left, carried over to the next screen (§12.18)
+  var turn = quiet ? '' : qTurnIn, nav = quiet || turn ? null : navCapture();   // 3.36.0 the mark at the top left, carried over to the next screen (§12.18); 3.336.0 from one question to the next it stands in both, in one place
+  qTurnIn = '';
   navStop();                                        // 3.35.0 (a morph still going ends with any new drawing)
   var keep = quiet ? curScroll() : 0, was = stack.length ? top() : null, e, html, sc, rd = null, old = elScreens.firstChild, off, offMs = 0, wide, mq, mk = quiet ? null : markFrom;
   refreshDue = false;                               // this paint shows everything as it is now
@@ -8863,24 +8901,25 @@ function paint(quiet) {
   }
   if (!quiet) {
     mq = markAt(); outStop();
-    if (old && !off && !qTurnIn) {                  // (one question to the next has its own way)
-      rd = rdyTake(e.s, html); pageOut(rd || boxFor(e.s));
+    if (old && !off) {
+      rd = rdyTake(e.s, html); pageOut(rd || boxFor(e.s), turn);
       if (motionOff() || (user && user.settings.calm) || document.hidden) outStop();   // no motion: the same change, at once
     }
     if (off && !motionOff() && !(user && user.settings.calm)) { elScreens.className = 'scr-in from-sp'; inFor(900); }   // 3.301.0 out of the opening: what matters first
-  } else inStop();                                  // (a redraw shows all of it at once: nothing comes in twice)
+  } else { if (qTurning()) outGone(); inStop(); }   // (a redraw shows all of it at once: nothing comes in twice)
   if (rdyBox(e.s)) { elScreens.words = html; elScreens.key = rdyKey(); } else elScreens.words = elScreens.key = '';
   sc = rd ? rd.firstChild : pageIn(elScreens, e.s, html, off ? ' still' : '');
-  if (qTurnIn) { qTurnIn = false; if (e.s === 'practice' && !motionOff() && !(user && user.settings.calm)) sc.classList.add('qn'); }   // 3.161.0 never with Reduce animations or the phone's reduce-motion   // 3.160.0 the next question fades in, nothing moves
   if (elPhone) elPhone.classList.toggle('bar-top', !!sc.querySelector('.subj-row, .hi-pic, .pf, .splash'));   // 3.131.0 the subject bar is pinned at the top: no fade over it (nor over the splash, 3.300.2: by day it showed grey on the first black)
   wide = !!sc.querySelector('.page.qz') && wideNow();
   if (elPhone && elPhone.classList.contains('wide') !== wide) { outStop(); elPhone.classList.toggle('wide', wide); }   // 3.58.0 a lying tablet: a set or a paper across the screen
   if (AWAKE && (!sc.querySelector('.gm-pad') || !user || !user.settings.sound)) padAwake(false);   // 3.277.0 the keypad gone: its sound sleeps
   qFit(sc);
+  qRise(sc);
   if (quiet) { rowAgain(); if (S && S.exam) paperShut(old, sc); }
   if (quiet) sc.scrollTop = keep; else if (rd ? rd.at !== (e.scroll || 0) : e.scroll) sc.scrollTop = e.scroll || 0;
   paintNav(e.s);
   if (!quiet) lock(Math.max(e.s === 'practice' ? CONFIG.Q_LOCK_MS : CONFIG.NAV_LOCK_MS, offMs));   // (3.9.5 after the splash: until its light has opened onto the screen)
+  if (turn) { lock(QT_IN + CONFIG.Q_LOCK_MS); qDockAt = window.performance.now() + QT_DOCK - CONFIG.Q_LOCK_MS; }   // 3.336.0 taps wait as long as ever, from when the next question is in
   if (AFTER[e.s] && !rd) { try { AFTER[e.s](sc); } catch (err2) { if (window.console) console.error(err2); } }
   if (nav) { navMorph(nav); if (navEl && outEl) nav.el.style.visibility = 'hidden'; }   // (the mark is carried over: not a second one in the page that fades)
   if (!quiet && outEl) markPlan(e.s, old.getAttribute('data-screen'), mk, mq);   // 3.306.0 the You tab's hexagons
@@ -10724,10 +10763,10 @@ function trMount(root, ch, p) {
   function h(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function sv(tag, at) { var e = document.createElementNS(NS, tag), k; for (k in at) if (has(at, k)) e.setAttribute(k, at[k]); return e; }
   function button(cls, label, fn) { var b = h('button', 'btn ' + cls, label); b.type = 'button'; b.onclick = fn; return b; }
-  function clear() { var gh = root.querySelector('.tr-ghost'); if (gh) gh.parentNode.removeChild(gh); $stage.classList.remove('tr-xin', 'tr-lay'); $stage.style.transitionDelay = ''; $stage.innerHTML = ''; $dock.innerHTML = ''; $stage.scrollTop = 0; root.classList.remove('qn-out'); }   // (left in the middle of a replay: nothing of it stays)
+  function clear() { var gh = root.querySelector('.tr-ghost'); if (gh) gh.parentNode.removeChild(gh); $stage.classList.remove('tr-xin', 'tr-lay'); $stage.style.transitionDelay = ''; $stage.innerHTML = ''; $dock.innerHTML = ''; $stage.scrollTop = 0; }   // (left in the middle of a replay: nothing of it stays)
   $stage.addEventListener('click', function () { var t = $dock.querySelector('.tr-try'); if (t && t._fold) t._fold(); });   // 3.284.4 a tap on the page above Try again is Try again
   function contentW() { return Math.min(root.clientWidth || window.innerWidth, 412) - 48; }
-  var seen = {}, dotAt = -1;
+  var seen = p.seen || {}, dotAt = p.seen ? p.dotAt : -1;
   function dots(on, right) {   // 3.320.0 as a set's: the ring comes in when a level opens, the green (right: solved by hand, just now) grows out of the dot
     $dots.innerHTML = '';
     LV.forEach(function (l, i) {
@@ -10739,23 +10778,18 @@ function trMount(root, ch, p) {
     dotAt = on;
   }
   function pass(own) { var was = seen[cur]; seen[cur] = own === false ? 0 : 1; if (!user.flags[trKey(ch, cur)]) { user.flags[trKey(ch, cur)] = 1; save(); } dots(cur, own !== false && was !== 1); }
-  function next() { turn(function () { if (cur + 1 >= LV.length) finish(); else play(cur + 1); }); }
-  /* 3.320.0 (the owner: every small glitch) Continue: one level goes and the next one comes as a set's questions do (qTurn): out in 200 ms, 150 ms of rest, in; the X and
-     the dots stay. The whole page changed in one picture. A dot or a swipe takes you there as before */
-  function turning() { return root.classList.contains('qn-out'); }
-  function turn(go) {
-    var g;
+  /* 3.320.0 (the owner: every small glitch) Continue: one level goes and the next one comes as a set's questions do (qTurn): the X and the dots stay. 3.336.0 on a page of its own, so
+     that it can slide in over this one; what this play has seen goes with it. A dot or a swipe takes you there as before */
+  function turning() { return qTurning(); }
+  function next() {
+    var on = cur + 1 < LV.length;
     if (turning()) return;
-    if (motionOff() || user.settings.calm) { go(); return; }
-    g = ++gen; lock(350); trHurry(root); $stage.style.transition = $stage.style.transform = $stage.style.opacity = '';
-    root.classList.remove('qn-in'); root.classList.add('qn-out');
-    setTimeout(function () {
-      if (g !== gen || !document.body.contains(root)) return;
-      root.classList.add('qn-in'); go();
-      setTimeout(function () { root.classList.remove('qn-in'); }, 240);
-    }, 350);
+    if (motionOff() || user.settings.calm) { if (on) play(cur + 1); else finish(); return; }
+    gen++; p.seen = seen; p.dotAt = dotAt; $stage.style.transition = $stage.style.transform = $stage.style.opacity = '';
+    if (on) p.lv = cur + 1; else p.fin = 1;
+    qTurn(paint);
   }
-  function play(i) { cur = i; p.lv = i; gen++; demo = false; demoFn = null; clear(); dots(i); view = null; level(LV[i]); }
+  function play(i) { cur = i; p.lv = i; p.fin = 0; gen++; demo = false; demoFn = null; clear(); dots(i); view = null; level(LV[i]); }
   /* 3.260.0 (the owner, 14 Dec 2026): as in a set, a sideways swipe takes you to the level before or after (those its dots reach);
      a press on a piece is the piece's (it drags), so the swipe starts only off the pieces. The same give and the same entry as a set's */
   function reach(i) { return i >= 0 && i < LV.length && (i === 0 || trDone(user, ch, i - 1) || trDone(user, ch, i)); }
@@ -10812,21 +10846,21 @@ function trMount(root, ch, p) {
      does. A tap on it takes the figure back to the start and shows the answer again, step by step. Shown by itself: Continue only */
   var gen = 0, demo = false, demoFn = null;
   function endDock(own, tried, sk) {
-    var again = tried || !!user.flags[trKey(ch, cur)], bar = $dock.querySelector('.trm-bar.ghost,.trm-bar.out');
+    var again = tried || !!user.flags[trKey(ch, cur)], bar = $dock.querySelector('.trm-bar.ghost,.trm-bar.out'), stay = qStays();   // 3.336.0 as a set's: the button stands still, the panel comes behind it (qRise)
     pass(own !== false);
     /* 3.320.0 (the owner: every small glitch) solved by hand: the sheet comes over Skip and Check, grey and out of reach as in a set (they were gone before it came) */
     [].slice.call($dock.children).forEach(function (e) { if (e !== bar) $dock.removeChild(e); });
-    if (bar) setTimeout(function () { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 400);
+    if (bar) { if (stay) bar.classList.add('melt'); setTimeout(function () { if (bar.parentNode) bar.parentNode.removeChild(bar); }, 400); }
     /* 3.243.0 (the owner) every Training alike: shown by itself, the panel says Not quite, as in a figure's Training */
-    var w = h('div', 'qz tr-res'), r = h('div', 'q-result tr-lay ' + (own ? 'ok' : 'bad') + ' fresh'), hd = h('div', 'qr-head'), rb = h('button', 'qr-why hint tr-replay', '<span class="qr-q">' + trRpIcon() + '</span>');
+    var w = h('div', 'qz tr-res'), r = h('div', 'q-result tr-lay ' + (own ? 'ok' : 'bad') + ' fresh' + (stay ? ' mv stay' : ''), stay ? qGhost('', 'Continue') : ''), hd = h('div', 'qr-head'), rb = h('button', 'qr-why hint tr-replay', '<span class="qr-q">' + trRpIcon() + '</span>');
     rb.type = 'button'; rb.setAttribute('aria-label', 'See the answer again, step by step');
     rb.onclick = function () { replay(w, rb); };
     hd.appendChild(h('span', 'fb-title', !own ? (sk ? 'Skipped' : 'Not quite') : again ? 'Well done!' : 'Nice!')); hd.appendChild(rb); hd.appendChild(h('span', 'qr-sp'));
-    r.appendChild(hd); r.appendChild(button('qr-go ' + (own ? 'ok' : 'plain'), 'Continue', next)); w.appendChild(r); $dock.appendChild(w); $stage.classList.add('tr-lay');
+    r.appendChild(hd); r.appendChild(button('qr-go ' + (own ? 'ok' : 'plain'), 'Continue', next)); w.appendChild(r); $dock.appendChild(w); $stage.classList.add('tr-lay'); qRise(w); qSettle();
   }
   function replay(w, rb) {
     if (demo) return;
-    demo = true; w.firstChild.classList.remove('fresh'); w.firstChild.classList.remove('tr-back');   // 3.255.0 its coming-back animation would play again when the panel is put back during the replay
+    demo = true; qLanded(w.firstChild); w.firstChild.classList.remove('fresh'); w.firstChild.classList.remove('tr-back');   // 3.255.0 its coming-back animation would play again when the panel is put back during the replay
     var g = ++gen;
     /* 3.313.0 the figure at its start; the level's own bar (Skip, Check) it draws too is not needed. The panel is not touched: its button still rolls */
     trReplay(rb, w.firstChild, function () { return $stage; }, function () {
@@ -10846,7 +10880,8 @@ function trMount(root, ch, p) {
     if (!calm) for (k = 0; k < 12; k++) { var sp = h('i', 'tr-spark'); sp.style.cssText = '--a:' + (k * 30) + 'deg;--sc:' + TR_COL[k % 4]; m.appendChild(sp); }
     hero.appendChild(m); $stage.appendChild(hero);
     $dock.appendChild(button('btn-neutral', 'Continue', function () { appBack(); }));   // 3.313.0 (the owner) every Continue alike; it was orange
-    sense('milestone');
+    if (p.fin !== 2) setTimeout(function () { sense('milestone'); }, qTurning() ? QT_IN : 0);   // as the medal arrives; drawn again it is not heard twice
+    p.fin = 2;
   }
   /* a figure drawn as the exam draws it: thin lines between the cells, the outline heavier */
   function drawCells(svg, cells, s, cls) {
@@ -11097,7 +11132,7 @@ function trMount(root, ch, p) {
         return { id: v.pieces[0].id, z: l.ans === 0 ? 1 : 0 };
       } };
   }
-  play(cur);
+  if (p.fin) finish(); else play(cur);
 }
 /* 3.211.0 TRAINING IN THE QUIZ (the owner, 12 Dec 2026: "follow the actual app's structure… look at the app's Check button").
    Training is a set of the app's own quiz: the X and one dot a level on top, Skip and Check below, the result sheet (Correct!,
@@ -11288,6 +11323,7 @@ function rpRoll(rb) {
 /* rb: the button, r: its panel; fig() the figure now on the page; build() draws it at its start; here() is it still this level's replay;
    play() the answer, step by step; left() the student went on meanwhile */
 function trReplay(rb, r, fig, build, here, play, left) {
+  qLanded(r);
   var roll = rpMoves(rb) ? rpRoll(rb) : null;
   function go() {
     var end = roll ? roll.effect.getComputedTiming().endTime : 0, at = roll ? Math.max(0, end - (roll.currentTime || 0)) : 0, el = fig(), gh, ne;
@@ -11343,7 +11379,7 @@ function trQzReplay(it, sel, start, steps) {
   trReplay(elScreens.querySelector('.qz .tr-replay'), document.getElementById('fb'), fig, function () {
     var el = fig(), t = document.createElement('div');
     t.innerHTML = start(); el.parentNode.replaceChild(t.firstChild, el);
-  }, function () { return !!S && !S.done && S.items[S.i] === it && it.demo && typeof S.peek !== 'number' && top().s === 'practice' && !elScreens.querySelector('.qn-out'); }, steps, function () { trLeft(it); });
+  }, function () { return !!S && !S.done && S.items[S.i] === it && it.demo && typeof S.peek !== 'number' && top().s === 'practice'; }, steps, function () { trLeft(it); });
 }
 function trLeft(it) { if (it.demo) { it.demo = false; gSolve(it); } }   // 3.313.0 the student went on in the middle of a replay: looked at again, the level is solved, as it was
 /* 3.267.0 THE VENN TRAINING (the owner, 17 Dec 2026): three circles of red, green and blue light on a black card, each of its
@@ -13073,17 +13109,18 @@ SCREENS.practice = function () {
       '<button type="button" class="btn btn-primary btn-check' + (S.ckRise && ready ? ' rise' : '') + '" data-act="check"' + (ready ? '' : ' disabled') + '>Check</button></div>';
   } else {
     ok = latest === q.a;
+    var stay = fresh && stage === 'done' && !it.demo && !it.trBack && qStays(), go = last ? 'Finish' : 'Continue', gh = fresh ? qGhost(latest !== -1 ? 'ck' : S.ghUp ? 'sk up' : 'sk', stay && go) : '';   // 3.336.0 the button stands still, the panel comes behind it (qRise)
     /* the result sheet (3.12.0; 3.32.0 one height in every state, so nothing on the page moves when it comes; the way to the
        answer is one tap away, "Why?", once the answer is shown) */
-    html += '<div class="q-dock res' + (stage === 'done' && it.why ? ' why' : '') + '">' + (fresh ? '<div class="q-ghost' + (latest !== -1 ? ' ck' : S.ghUp ? ' sk up' : ' sk') + '" aria-hidden="true"><span class="btn q-skip">Skip</span><span class="btn btn-check">Check</span></div>' : '') + '<div class="q-result ' + (ok ? 'ok' : 'bad') + (stage === 'miss' ? ' try' : '') + (it.why ? ' open' : '') + (fresh ? ' fresh' : '') + (it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '') + (S.train ? ' tr-lay' : '') +
-      '" id="fb" role="status"><div class="qr-head"><span class="fb-title">' + (ok ? (S.train ? (it.retry || S.trAll0 ? 'Well done!' : 'Nice!') : 'Correct!') : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
+    html += '<div class="q-dock res' + (stage === 'done' && it.why ? ' why' : '') + '">' + (stay ? '' : gh) + '<div class="q-result ' + (ok ? 'ok' : 'bad') + (stage === 'miss' ? ' try' : '') + (it.why ? ' open' : '') + (fresh ? ' fresh' : '') + (stay ? ' mv stay' : '') + (it.demo ? ' tr-away' : it.trBack ? ' tr-back' : '') + (S.train ? ' tr-lay' : '') +
+      '" id="fb" role="status">' + (stay ? gh : '') + '<div class="qr-head"><span class="fb-title">' + (ok ? (S.train ? (it.retry || S.trAll0 ? 'Well done!' : 'Nice!') : 'Correct!') : latest === -1 ? 'Skipped' : 'Not quite') + '</span>' +
       (stage === 'done' && S.train && it.g && (it.g.t === 'fit' || it.g.t === 'vn') ? '<button type="button" class="qr-why tr-replay' + (it.replaySeen ? '' : ' hint') + '" data-act="tr-replay" aria-label="See the answer again, step by step"' + (it.demo ? ' aria-disabled="true"' : '') + '><span class="qr-q">' + trRpIcon() + '</span></button>' : '') +   // 3.243.0 (the owner) every Training
       (stage === 'done' && !S.train ? '<button type="button" class="qr-why' + (it.why || it.whySeen ? '' : ' hint') + '" data-act="why" aria-label="Why? Show the explanation" aria-expanded="' + (it.why ? 'true' : 'false') + '"><span class="qr-q">?</span></button>' : '') +   // 3.62.0 (the owner) a ? right by the result's word
       (ok && it.pick === q.a && it.xp ? '<span class="fb-xp num"><span class="xp-p">+</span>' + it.xp + ' XP</span>' : '') + '<span class="qr-sp"></span>' +
       (S.train || S.learn ? '' : '<button type="button" class="qr-flag" data-act="report" aria-label="Report a problem with this question">' + li('flag') + '</button>') + '</div>' +
       (stage === 'done' && !S.train ? '<div class="qr-text"><div class="qr-in">' + figHtml(explainOf(q), true) + '</div></div>' : '') +
       (stage === 'miss' ? '<div class="qr-go qr-try" data-act="retry"><span>Try again</span></div>'   /* 3.78.0 (the owner) not a button: the student taps an option again */
-        : '<button type="button" class="btn qr-go ' + (ok ? 'ok' : 'plain') + '" data-act="next">' + (last ? 'Finish' : 'Continue') + '</button>') + '</div></div>';
+        : '<button type="button" class="btn qr-go ' + (ok ? 'ok' : 'plain') + '" data-act="next">' + go + '</button>') + '</div></div>';
   }
   return html + '</div>';
 };
@@ -13275,7 +13312,7 @@ function swTarget(dir) {                            // dir +1 the next question,
 }
 function swDown(ev) {
   var t = ev.target, pg = elScreens && elScreens.querySelector('.page.qz');
-  if (!pg || !S || S.done || dScrub || (ev.pointerType === 'mouse' && ev.button !== 0) || !t || !t.closest || !pg.contains(t)) return;
+  if (!pg || !S || S.done || dScrub || qTurning() || (ev.pointerType === 'mouse' && ev.button !== 0) || !t || !t.closest || !pg.contains(t)) return;
   if (t.closest('.q-header, .p-dots, .q-dots, .q-dock, input, textarea') || pg.classList.contains('why')) return;   // 3.105.0 (the owner) a game too: sideways is the question's, up and down a card's
   if (pg.querySelector('.tr-ghost')) return;         // 3.313.0 not while a replay's roll and fade play (under a second)
   if (t.closest('.gm-pad')) return;                  // 3.264.9 the keypad is only typed on: two thumbs at once are two keys, never a swipe
@@ -16262,7 +16299,7 @@ function checkNow() {
   if (it.g && it.g.t !== 'fit' && it.g.t !== 'vn') { before = gRects(); looks = gLooks(); }
   repaint(); revealEnd(); if (looks) { gFly(before); gGoOn(looks, 60); } qSettle();   // show the result first, then sound and vibration (60: --q-ans)
   sense(ok ? 'correct' : 'wrong');
-  if (ok) xpCount();
+  if (ok) xpCoin();
   if (it.g && !ok && stage === 'ask2') gFixSoon(it);   // 3.33.0 a second miss: then the answer settles into place
   if (!it.g && !ok && stage === 'ask2' && !S.exam) setTimeout(function () { if (S && S.items[S.i] === it) sfx('shown'); }, SHOWN_AFTER_MISS);   // 3.262.0 the right option shown: its bells once the miss's own sound is over
 }
@@ -16285,29 +16322,75 @@ ACTIONS.skip = function () {
   if (steps) { if (it.g.t === 'vn') vnSteps(it); else { S.fresh = true; fitSteps(it); } } else if (!S.exam) sfx('shown');   // (fresh again: the first step draws the page anew, and the sheet was there without its rise, 3.320.0)
     // 3.262.0 (the owner) the answer shown by itself: its bells
 };
-/* 3.43.0 the XP counts up on its note (E5, --q-xp), six steps in about a sixth of a second. Seen, not heard: a screen reader
-   is given the final number once, when the count is done. Not with Reduce animations. */
-function xpCount() {
-  var el = elScreens.querySelector('.q-result.fresh .fb-xp'), n, k = 0, at;
-  if (!el) return;
-  n = parseInt(el.textContent.replace(/[^0-9]/g, ''), 10);
-  if (!n) return;
-  at = parseInt(window.getComputedStyle(document.documentElement).getPropertyValue('--q-xp'), 10) || 0;
-  setTimeout(function () { if (el.parentNode) sfx('coin'); }, at);   // 3.82.0 (the owner) the XP lands with a coin: heard once the right answer's own sound is done
-  if (calmMotion() || window.getComputedStyle(el).animationName === 'none') return;   // 3.314.0 it does not pop in (Reduce animations): the whole number at once, it stood at "+0 XP" for a second
-  el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<span class="xp-p">+</span>0 XP';
-  setTimeout(function step() {
-    if (!el.parentNode) return;
-    k++; el.innerHTML = '<span class="xp-p">+</span>' + Math.round(n * k / 6) + ' XP';
-    if (k < 6) setTimeout(step, 28); else el.removeAttribute('aria-hidden');
-  }, at);
+/* 3.336.0 (the owner, 2 Jan 2027, on a recording of Brilliant: "smooth, one thing leading to the next; here everything comes with a bang") THE PANEL IN MOTION (DESIGN.md §7c).
+   The button is the still point: it stands where Check stood, and the panel only moves behind it. So while the panel moves (.mv) its ground is a part of its own, under its button.
+   It comes (.stay): the grey Check becomes a grey Continue in its place, the panel rises behind it with its word on it, and as it lands the button lights; the XP last. Until it is
+   lit the button takes no tap. It was all in one piece, its bright button too, over the grey ones; then 700 ms of nothing, then the XP popped and counted.
+   Not with the phone's reduce-motion, nor across a lying tablet, where the panel lies beside the question */
+var QR_LIT = 260, QR_LANDED = 1200, XP_LANDS = 200;   // --q-go; all of it is over; the XP is 90 % up
+function qStays() { return !motionOff() && !qMotionOff() && !!elPhone && !elPhone.classList.contains('wide'); }
+function qPill(go) { return '<span class="btn gh-go"><i>' + go + '</i></span>'; }   // the grey button that stays in front of the panel
+function qGhost(cls, go) {                          // the buttons the panel comes over; go: the word of the one that stays (qPill)
+  return '<div class="q-ghost ' + cls + '" aria-hidden="true">' + (cls ? '<span class="btn q-skip">Skip</span><span class="btn btn-check">Check</span>' : '') + (go ? qPill(go) : '') + '</div>';
+}
+function qRise(sc) {
+  var sh = sc.querySelector('.q-result.stay');
+  if (!sh) return;
+  sh.style.setProperty('--q-h', sh.offsetHeight + 'px');
+  setTimeout(function () { qLanded(sh); }, QR_LANDED);
+}
+function qLanded(sh) {                              // all stands: the panel is one piece again, and nothing is seen to change
+  if (!sh.classList.contains('stay')) return;
+  sh.removeChild(sh.querySelector('.q-ghost')); ['mv', 'stay', 'fresh'].forEach(function (c) { sh.classList.remove(c); });
+}
+/* The reason comes and goes the same way (the ?): the button stays, the panel's ground goes to its other height with what it holds, on the veil's own curve; what goes is out before
+   what comes is in. Its height and its words changed in one picture. put: turns the panel to its other state */
+var QR_MOVED = 340;                                // --t-sheet, and a little more for the picture it sets out in
+function qAt(sh) {                                  // how far from its place the ground is seen
+  var m = sh.classList.contains('mv') && /matrix\(([^)]*)\)/.exec(window.getComputedStyle(sh, '::before').transform);
+  return m ? +m[1].split(',')[5] : 0;
+}
+function qUnghost(sh) { var g = sh.querySelector('.q-ghost'); if (g) sh.removeChild(g); sh.classList.remove('stay'); }
+function qReason(sh, put) {
+  var hd = sh.querySelector('.qr-head'), tx = sh.querySelector('.qr-text'), on = sh.classList.contains('open'), go = on ? tx : hd, come = on ? hd : tx, xp = !on && sh.querySelector('.fb-xp'), h, d, v, k;
+  if (!qStays() || !hd || !tx) { sh.classList.remove('fresh'); put(); return; }
+  h = sh.offsetHeight - qAt(sh); xp = xp && window.getComputedStyle(xp);
+  v = { '--q-b': zR(sh).bottom - zR(go).bottom + 'px', '--q-o': window.getComputedStyle(go).opacity, '--q-i': sh.classList.contains('rs') ? window.getComputedStyle(come).opacity : 0,
+    '--q-xo': xp ? xp.opacity : 1, '--q-xt': xp ? xp.transform : 'none' };   // (the XP still on its way goes out from where it is seen)
+  put(); qUnghost(sh); sh.classList.remove('rs');
+  d = sh.offsetHeight - h; v['--q-d'] = d + 'px'; v['--q-x'] = Math.max(0, -d) + 'px';
+  for (k in v) sh.style.setProperty(k, v[k]);
+  sh.classList.add('mv'); sh.classList.add('rs');
+  clearTimeout(sh.rsT); sh.rsT = setTimeout(function () { ['mv', 'rs', 'fresh'].forEach(function (c) { sh.classList.remove(c); }); }, QR_MOVED);
+}
+/* It goes, at Continue, as it came: the button turns grey where it stands, the panel goes down behind it, and out of its grey come the next question's buttons */
+function qGo(pg) {
+  var sh = pg.querySelector('.q-dock.res>.q-result,.tr-res>.q-result,.ln>.q-dock'), b = sh && sh.querySelector('.btn.qr-go,.ln-go'), at;
+  if (!b || !qStays()) return '';
+  if (b.classList.contains('ln-go')) {              // a Learning card: only its button (the next card has the same one: it stays)
+    if (S.items[S.i + 1].card) return '';
+    sh.insertAdjacentHTML('afterbegin', qGhost('', b.textContent)); sh.classList.add('out');
+    return ' qg';
+  }
+  at = qAt(sh); clearTimeout(sh.rsT); qUnghost(sh); sh.classList.remove('rs');
+  sh.insertAdjacentHTML('afterbegin', qGhost('', b.textContent));
+  sh.style.setProperty('--q-at', at + 'px'); sh.style.setProperty('--q-h', sh.offsetHeight + 'px');
+  sh.removeAttribute('id'); sh.classList.add('mv'); sh.classList.add('out'); (sh.closest('.tr-dock') || sh.parentNode).classList.add('out'); pg.classList.remove('why');
+  return ' qg';
+}
+/* 3.82.0 (the owner) the XP lands with a coin. 3.336.0 whole, as it lands: it popped in and counted up from +0 after a second's wait. By then (540 ms) the right answer's own
+   sound can no longer be heard, so the two never mix, as before */
+function xpCoin() {
+  var el = elScreens.querySelector('.q-result.fresh .fb-xp');
+  if (el) setTimeout(function () { if (el.parentNode) sfx('coin'); }, (parseInt(window.getComputedStyle(document.documentElement).getPropertyValue('--q-xp'), 10) || 0) + XP_LANDS);
 }
 /* 3.40.2 the dock changed under the finger (Check -> Continue, Skip -> Continue, Try again -> Skip | Check): the second tap of
    a quick double tap must not press the button that has just come into the same place. The dock's buttons wait as long as
    taps wait after a new screen; the options and the page answer at once. */
 var qDockAt = -1e9;
-function qSettle() { qDockAt = window.performance.now(); }
-function qSettling(el) { return window.performance.now() - qDockAt < CONFIG.Q_LOCK_MS && !!el.closest && !!el.closest('.qz>.q-dock'); }
+function qSettle() { qDockAt = window.performance.now() + (elScreens.querySelector('.q-result.stay') ? QR_LIT - CONFIG.Q_LOCK_MS : 0); }   // (3.336.0 a button not lit yet is not there yet)
+function qTurning() { return !!outEl && / qt/.test(outEl.className); }   // one question is giving way to the next
+function qSettling(el) { return window.performance.now() - qDockAt < CONFIG.Q_LOCK_MS && !!el.closest && !!el.closest('.qz>.q-dock,.tr-dock'); }
 /* 3.32.0 one more try after a first wrong answer: the sheet goes down, the wrong option stays out (faded, with its cross) */
 /* 3.320.0 (the owner: every small glitch) as the sheet goes, what it lies over turns, out of what it shows, to how it will be drawn once the
    sheet is gone: the keys and the wrong cards come back, the strikes go, an option just found wrong is out. It was one picture, 200 ms late */
@@ -16354,7 +16437,7 @@ ACTIONS.next = function () {
   it = S.items[S.i];
   if (it && it.card) it.pick = 0;                  // 3.213.0 a card is read when it is left
   if (!it || qStage(it) !== 'done') return;
-  if (S.i < S.items.length - 1) { qTurn(function () { S.i++; qTurnIn = true; paint(); }); }
+  if (S.i < S.items.length - 1) qTurn(function () { S.i++; paint(); });
   else if (S.train) trEnd();
   else if (S.learn) { if (user && !user.flags['ln' + S.learn]) { user.flags['ln' + S.learn] = 1; save(); } quitNow(); sense('complete'); }   // 3.212.0 Learning done: back to the chapter, its tick kept (3.218.0)
   else {
@@ -16366,19 +16449,16 @@ ACTIONS.next = function () {
 /* 3.39.0 the room above the question block is held at its size, so a longer result sheet (Why?) takes the room below the
    block instead of lifting the question away from the eye. Only if the sheet would then cover the answers is the block
    lifted, and only as far as it must (16 px clear of the sheet), in the same frame. */
-/* 3.160.0 / 3.161.0 (the owner, on Brilliant's, measured frame by frame from its video) from one question to the next: the
-   question and its answers slide a little to the left (8 %) as they fade out (200 ms), the page rests white for 150 ms, and the
-   next ones come in from the right as they fade in (220 ms; their fade is done in 130 ms), like turning a page. The sheet and the
-   buttons only fade. The X and the dots stay; nothing moves up or down. With Reduce animations, or the phone's reduce-motion, the
-   next question is simply there. */
-var qTurnIn = false;
+/* 3.160.0 (the owner, on Brilliant's) ONE QUESTION TO THE NEXT. 3.336.0 (the owner, 2 Jan 2027, its newer recording, picture by picture: "ours comes with a bang") the next one is written in
+   the tap itself and slides in from the right over the one that is left, which gives way a tenth to the left: 300 ms on the soft spring, 90 % of it in the first 200. Nothing fades to an empty
+   page and waits for the next (200 ms, and 150 more of white) any more. The X, the dots and the buttons stay in their places. Each of the two lies in a box of its own, as two pages do (pageOut). With Reduce animations, or the phone's
+   reduce-motion, the next question is simply there.
+   qTurnIn: the classes of the two boxes: qt, and qg if the panel's button went grey */
+var qTurnIn = '', QT_IN = 200, QT_DOCK = 450;       // the next one is in (taps answer Q_LOCK_MS later); its buttons answer from here on, so a second tap on Continue never skips it
 function qTurn(go) {
-  var pg = elScreens.querySelector('.page.qz');
-  if (!pg || motionOff() || (user && user.settings.calm)) { go(); return; }
-  lock(350); trHurry(pg);
-  if (pg.parentNode.classList.contains('qn')) { [].forEach.call(pg.children, function (x) { x.style.animation = 'none'; }); void pg.offsetWidth; }   // 3.320.0 a Learning card that came in so and was not drawn anew since: its way in still held it, and it was gone in one picture
-  pg.classList.add('qn-out');
-  setTimeout(go, 350);   // 3.161.0 200 ms out, then 150 ms of white: the pause before the next question (Brilliant's, measured frame by frame)
+  var pg = elScreens.querySelector('.page.qz,.page.tr');
+  if (pg && !motionOff() && !(user && user.settings.calm)) { trHurry(pg); qTurnIn = ' qt' + qGo(pg); }
+  go();
 }
 function qHold(box, fit) {
   var pg = box && box.closest ? box.closest('.qz') : null, it = S && S.items[S.i], hd, bd, ans, over, v;
@@ -16439,7 +16519,7 @@ ACTIONS.why = function (el) {                    // 3.12.0 the result panel's "W
     pg = elScreens.querySelector('.page.qz.peek'); dock = pg && pg.querySelector('.q-dock'); box = dock && dock.querySelector('.q-result');
     if (!box) return;
     S.peekWhy = !S.peekWhy; S.items[S.peek].whySeen = true;
-    box.classList.toggle('open', S.peekWhy); dock.classList.toggle('why', S.peekWhy); pg.classList.toggle('why', S.peekWhy);
+    qReason(box, function () { box.classList.toggle('open', S.peekWhy); dock.classList.toggle('why', S.peekWhy); pg.classList.toggle('why', S.peekWhy); });
     if (S.peekWhy) qNudge(box, S.items[S.peek]);
     b = pg.querySelector('.qr-why');
     if (b) { b.classList.remove('hint'); b.setAttribute('aria-expanded', S.peekWhy ? 'true' : 'false'); }
@@ -16448,11 +16528,13 @@ ACTIONS.why = function (el) {                    // 3.12.0 the result panel's "W
   if (!it || qStage(it) !== 'done' || !box) return;
   it.why = !it.why; it.whySeen = true;
   if (el && el.classList) el.classList.remove('hint');
-  if (it.why) qHold(box);                        // 3.39.0 the question and its answers stay where they are read (§12.19)
-  else qFree(box, it);                           // 3.40.2 folded: everything goes back where it was before Why? (the keys by the thumb)
-  box.classList.toggle('open', !!it.why);
-  if (box.parentNode && box.parentNode.classList) box.parentNode.classList.toggle('why', !!it.why);   // 3.58.0 a lying tablet: the reason as a panel
-  if (box.closest && box.closest('.qz')) box.closest('.qz').classList.toggle('why', !!it.why);
+  qReason(box, function () {
+    if (it.why) qHold(box);                      // 3.39.0 the question and its answers stay where they are read (§12.19)
+    else qFree(box, it);                         // 3.40.2 folded: everything goes back where it was before Why? (the keys by the thumb)
+    box.classList.toggle('open', !!it.why);
+    if (box.parentNode && box.parentNode.classList) box.parentNode.classList.toggle('why', !!it.why);   // 3.58.0 a lying tablet: the reason as a panel
+    if (box.closest && box.closest('.qz')) box.closest('.qz').classList.toggle('why', !!it.why);
+  });
   // 3.96.0 (the owner) the question no longer lifts with the reason: since 3.70.0 it steps back blurred behind the sheet, so it stays where it is
   if (it.why) qNudge(box, it);
   el.setAttribute('aria-expanded', it.why ? 'true' : 'false');
