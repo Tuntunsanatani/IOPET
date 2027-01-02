@@ -41,6 +41,7 @@ try {
 //   right: the order the cards end in, the word the letters make, the number typed must each BE the question's right option
 //   (and no first order may be the answer already). A question written later that would make a wrong game fails here.
 const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank brings (figures, figures and a point, a word of n places from so many letters), for the browser below
+let ORDERQ = null;   // 3.339.0 and its first question of things to put in order
 (function games() {
   const vm = require('vm'), a = html.indexOf('var TOPICS = ['), b = html.indexOf('var BANK = {'), c = html.indexOf('\n};', b),
     g0 = html.indexOf('var GAME_NUM_CH'), g1 = html.indexOf('/* the tiles that changed place glide');
@@ -54,6 +55,7 @@ const KEYPADS = {};   // 3.317.0 one question for every kind of keypad the bank 
     if (!g) return;
     n[g.t]++; box.gStart(it, t);
     if (g.t !== 'order') { const kind = g.t === 'num' ? 'figures' + (g.key ? ' and ' + g.key : '') : 'a word of ' + g.n + ' from ' + it.bank.length + ' letters'; KEYPADS[kind] = KEYPADS[kind] || { id: q.id, topic: t.id, it: JSON.stringify(Object.assign({}, it, { q: undefined })) }; }
+    if (g.t === 'order' && !ORDERQ) ORDERQ = { id: q.id, topic: t.id, it: JSON.stringify(Object.assign({}, it, { q: undefined })) };
     if (g.t === 'order' && it.at.join() === g.ans.join()) wrong.push(q.id + ' starts in its right order');
     if (g.t === 'num') it.typed = g.ans; else if (g.t === 'order') { it.at = g.ans.slice(); it.moved = true; } else box.gSolve(it);
     const r = box.gAnswer(it);
@@ -2245,6 +2247,70 @@ const server = http.createServer((req, res) => {
       await ctx.close();
     }));
     if (errs.length) bad(label + ' — ' + errs.slice(0, 6).join('; ') + (errs.length > 6 ? ' and ' + (errs.length - 6) + ' more' : '')); else ok(label + ', at the touch, once, never felt, in both courses, with motion on and off; ' + said + ' (' + Math.round((Date.now() - T0) / 1000) + ' s)');
+  }
+  /* 3.339.0 (the owner, 2 Jan 2027, on a recording of a handle drawn along a line, step by step: "now copy the drag's tick exactly too") A DRAG IS HEARD STEP BY STEP, in every
+     course, with motion on and off: one tick each time what is under the finger goes over to the next one (the dots of a set and of a paper, an order question's cards, the parts
+     of a counting figure, the DP name's wheel of fonts). None at the touch itself, at a tap, within one step or at a swipe; several steps in one moment are one tick, and a
+     quick finger never brings two closer than 25 ms; what was felt there is felt as before; silent with Sound effects off. And the sound itself is listened to */
+  {
+    const label = 'a drag is heard step by step', errs = [], T0 = Date.now(); let said = '', steps = 0;
+    if (!ORDERQ) errs.push('the bank brings no order question');
+    await Promise.all([['nmms', 'x-nmms', 360, 'dark', ''], ['neet', 'x-neet', 412, 'light', 'Reduce animations'], ['nmms', 'x-nmms', 320, 'light', "the phone's reduced motion"]].map(async ([cname, id, w, scheme, less]) => {
+      const ctx = await browser.newContext({ viewport: { width: w, height: 780 }, hasTouch: true, isMobile: true, colorScheme: scheme, reducedMotion: less[0] === 't' ? 'reduce' : 'no-preference', serviceWorkers: 'block' }), page = await ctx.newPage(), cdp = await ctx.newCDPSession(page); page.setDefaultTimeout(9000);
+      let now = 'Start'; const no = m => { errs.push([cname, w + ' px', scheme, less].filter(Boolean).join(', ') + ': ' + m); }, wait = ms => page.waitForTimeout(ms); page.on('pageerror', e => no('error in the page: ' + e.message));
+      const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts }), tap = async (sel, ms) => { now = sel; await page.locator(sel).last().tap(); await wait(ms || 600); };
+      const mids = sel => page.evaluate(sel => [...document.querySelectorAll(sel)].filter(e => e.closest('#screens')).map(e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }), sel), count = () => page.evaluate(() => [window.__st.length, window.__stV]);
+      /* a finger down on the first place and led over the others, each ms apart: how many ticks there were after each (the touch itself first), and how many after it had lifted */
+      const lead = async (pts, ms, hold) => { await page.evaluate(() => { window.__st = []; window.__stV = 0; }); const o = []; await touch('touchStart', [{ x: pts[0][0], y: pts[0][1] }]); if (ms) { await wait(ms); o.push((await count())[0]); }
+        for (const p of pts.slice(1)) { await touch('touchMove', [{ x: p[0], y: p[1] }]); if (ms) { await wait(ms); o.push((await count())[0]); } } if (hold) await hold(); await touch('touchEnd', []); await wait(ms ? 400 : 250); const c = await count(); o.push(c[0]); o.felt = c[1]; return o; };
+      const must = (what, got, want) => { now = what; if (got.join() !== want.join()) no(what + ': ticks after each place ' + got.join(' ') + ', not ' + want.join(' ')); steps += want[want.length - 1]; };
+      const close = async what => { const g = await page.evaluate(() => window.__st.slice(1).map((t, i) => t - window.__st[i])); if (g.some(x => x < .0245)) no(what + ': two ticks only ' + Math.round(Math.min(...g) * 1000) + ' ms apart'); return g.length + 1; };
+      try {
+        await page.addInitScript(() => { window.__st = []; window.__stV = 0; navigator.vibrate = function (ms) { if (ms === 12 || ms === 7 || ms === 3) window.__stV++; return true; }; const st = AudioBufferSourceNode.prototype.start, cn = AudioNode.prototype.connect; AudioNode.prototype.connect = function (to) { this.__to = to; return cn.apply(this, arguments); };
+          AudioBufferSourceNode.prototype.start = function (t) { const b = this.buffer; if (!this.loop && Math.abs(b.duration - .082) < .0005) { window.__st.push(t); window.__stSnd = { r: b.sampleRate, d: Array.from(b.getChannelData(0)) }; window.__stTo = this.__to === this.context.destination; } return st.apply(this, arguments); }; });
+        await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 15000 }); await wait(700); await tap('[data-act=guest]'); await tap('[data-act=course-open][data-id=' + id + ']', 100); await page.locator('.screen[data-screen=practice]').waitFor(); await wait(900);
+        if (less[0] === 'R') { await page.evaluate(() => { __iopetProf.user().settings.calm = true; __iopetQz.repaint(); }); await wait(300); }
+        // a set's dots: five answered, the sixth open
+        await page.evaluate(() => { const S = __iopetQz.s(), Q = Object.values(__iopetQz.bank()).flat().filter(q => q.o && q.o.length === 4 && !/</.test(q.q)); while (S.items.length < 8) S.items.push(Object.assign({}, S.items[0], { q: Q[S.items.length] }));
+          for (let k = 0; k < 5; k++) { S.items[k].pick = S.items[k].q.a; S.items[k].done = true; } S.i = 5; __iopetQz.repaint(); }); await wait(500);
+        let d = await mids('.q-dots .qd-b'); if (d.length !== 6) no('the set shows ' + d.length + ' dots, not 6');
+        let g = await lead([d[5], d[4], [d[4][0] - 2, d[4][1]], d[3], d[2], d[3]], 180); must("a set's dots, to the left and back again", g, [0, 1, 1, 2, 3, 4, 4]); if (g.felt !== 4) no("a set's dots: " + g.felt + ' of 4 steps felt');
+        must("a set's dots, over four at once", await lead([d[5], [d[5][0] - 7, d[5][1]], d[1]], 120), [0, 0, 1, 1]); must('a tap on a dot', await lead([d[2]], 90), [0, 0]);
+        await lead([d[5], ...Array.from({ length: 20 }, (_, k) => [d[5][0] + (d[0][0] - d[5][0]) * (k < 10 ? k / 9 : (19 - k) / 9), d[5][1]])], 0); { const k = await close("a set's dots, a quick finger"); if (k < 2) no('a quick finger over the dots and back is heard ' + k + ' times'); }
+        { const y = 420; must('a swipe of the question', await lead([[w - 60, y], [w - 110, y], [w - 170, y], [w - 220, y]], 30), [0, 0, 0, 0, 0]); await wait(500); }
+        // an order question's cards: one lit under the one in the hand is one tick, the gap between two is none
+        await page.evaluate(k => { const S = __iopetQz.s(), B = __iopetQz.bank(), q = Object.values(B).flat().find(q => q.id === k.id), it = Object.assign({}, S.items[6]); for (const x of ['pick2', 'given', 'given2', 'fixed', 'fz', 'tz', 'why', 'sel', 'card', 'done']) delete it[x];
+          S.peek = null; S.i = 6; S.items[6] = Object.assign(it, { pick: null, retry: false, was: '' }, JSON.parse(k.it), { q, t: k.topic }); S.leaving = false; __iopetQz.repaint(); }, ORDERQ); await wait(500);
+        d = await mids('.gm-card'); if (d.length < 3) no('the order question shows ' + d.length + ' cards'); await page.evaluate(() => { document.querySelector('.screen[data-screen=practice] .page').scrollTop = 0; });
+        must("an order question's cards", await lead([d[0], [d[0][0], d[0][1] + 12], d[1], [d[1][0], d[1][1] + 3], d[2], d[1], d[0]], 90), [0, 0, 1, 1, 2, 3, 3, 3]); must('a tap on a card', await lead([d[2]], 90), [0, 0]);
+        // a paper's row, which scrolls: three dots on, then held at its end, where it moves on by itself
+        await page.evaluate(() => { const S = __iopetQz.s(), one = S.items[0]; S.items = Array.from({ length: 60 }, () => ({ q: one.q, order: [0, 1, 2, 3], pick: null, sel: null, xp: 0 })); S.exam = true; S.limit = 36e5; S.elapsed = 0; S.tick0 = Date.now(); S.i = 0; __iopetQz.repaint(); }); await wait(500);
+        d = await mids('.p-dots .pd'); must("a paper's dots", await lead([d[1], d[2], d[3], d[4]], 120), [0, 1, 2, 3, 3]); await wait(500);
+        d = await mids('.p-dots .pd'); const on = d.filter(x => x[0] > 24 && x[0] < w - 24), lbl = () => page.evaluate(() => +document.querySelector('.dot-lbl').textContent);
+        { let a = 0, b = 0; now = "a paper's row held at its end"; await lead([on[on.length - 3], [on[on.length - 3][0] + 8, on[0][1]]], 60, async () => { a = await lbl(); await touch('touchMove', [{ x: w - 6, y: on[0][1] }]); await wait(900); await touch('touchMove', [{ x: w / 2, y: on[0][1] }]); await wait(120); b = await lbl(); }); const k = await close(now); if (!(b > a && k >= 6)) no(now + ': from dot ' + a + ' to ' + b + ' with ' + k + ' ticks'); steps += k; }
+        // a counting figure's parts, one after the other under the finger (NMMS has the Training)
+        if (cname === 'nmms') { await page.evaluate(() => window.__iopetOpenTrain('cf')); await page.locator('.trm-cfig').first().waitFor(); await wait(900); const b = await page.locator('.trm-cfig').first().boundingBox(), parts = () => page.evaluate(() => { const g = [...document.querySelectorAll('.trm-cfill')].pop(); return g ? (g.getAttribute('d').match(/Z/g) || []).length : 0; });
+          await page.evaluate(() => { window.__st = []; }); const at = k => [{ x: b.x + b.width * (.12 + .76 * k / 24), y: b.y + b.height * .78 }]; let first = -1, k = 0; for (; k <= 24 && first < 0; k++) { await touch('touchStart', at(k)); await wait(60); if (await parts()) first = k; else await touch('touchEnd', []); }
+          if ((await count())[0]) no('the first part touched in a counting figure sounded: it is a tap'); let p = await parts(); for (; k <= 24; k++) { await touch('touchMove', at(k)); await wait(50); const q = await parts(), c = (await count())[0]; if (c !== q - 1) { no('a counting figure: ' + q + ' parts under the finger so far, ' + c + ' ticks'); break; } p = q; }
+          await touch('touchEnd', []); await wait(200); if (p < 2) no('a counting figure: the finger came over ' + p + ' part'); steps += p - 1; }
+        // the DP name's fonts: the wheel under the finger, a tick a font
+        await page.evaluate(() => { const S = __iopetQz.s(); S.exam = false; }); await page.goto(base + 'index.html'); await page.locator('.splash').waitFor({ state: 'detached', timeout: 15000 }); await wait(700); await tap('[data-act=tab][data-tab=profile]', 900); await tap('.prof-edit[data-act]', 900); await tap('.pe-pic', 700);
+        const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.locator('[data-act=photo-pick]').last().tap()]); await fc.setFiles(path.join(ROOT, 'icon-512-e.png')); await page.locator('.de-box').waitFor(); await wait(900); await tap('[data-act=de-next]'); await page.fill('#de-nm', 'Tuntun'); await tap('[data-act=de-next]', 900);
+        const wh = await page.locator('.de-wh').boundingBox(), cx = wh.x + wh.width / 2, cy = wh.y + 60, font = () => page.evaluate(() => document.querySelector('.de-fn').textContent); { const seen = new Set([await font()]); await page.evaluate(() => { window.__st = []; }); await touch('touchStart', [{ x: cx, y: cy }]); await wait(80); if ((await count())[0]) no('the touch on the wheel of fonts sounded');
+          for (let k = 1; k <= 24; k++) { await touch('touchMove', [{ x: cx - k * 9, y: cy }]); await wait(50); seen.add(await font()); const c = (await count())[0]; if (c !== seen.size - 1) { no('the wheel of fonts: ' + seen.size + ' fonts came by, ' + c + ' ticks'); break; } } await wait(150); await touch('touchEnd', []); await wait(700); if (seen.size < 3) no('the wheel of fonts turned over ' + (seen.size - 1) + ' steps'); steps += seen.size - 1; }
+        if (!await page.evaluate(() => window.__stTo)) no('the tick must go straight to the phone: the limiter cuts so short a sound'); const s = await page.evaluate(() => window.__stSnd);
+        // Sound effects off: silent
+        await page.evaluate(() => { __iopetProf.user().settings.sound = false; window.__st = []; }); await touch('touchStart', [{ x: cx, y: cy }]); for (let k = 1; k <= 12; k++) { await touch('touchMove', [{ x: cx + k * 9, y: cy }]); await wait(20); } await touch('touchEnd', []); await wait(300); if ((await count())[0]) no('with Sound effects off a drag is heard');
+        // the sound itself
+        const q = s.d, N = 8192, P = [], abs = q.map(Math.abs), top = Math.max(...abs), at = f => Math.round(f * s.r / 1000), peak = (f, t) => Math.max(0, ...abs.slice(at(f), at(t))) / top;
+        for (let k = 1; k < N / 2; k++) { const c = 2 * Math.cos(2 * Math.PI * k / N); let u = 0, v = 0; for (const x of q) { const t = x + c * u - v; v = u; u = t; } P.push([k * s.r / N, u * u + v * v - c * u * v]); }
+        const all = P.reduce((t, x) => t + x[1], 0), part = (f, t) => P.reduce((z, x) => z + (x[0] >= f && x[0] < t ? x[1] : 0), 0) / all, when = abs.indexOf(top) / s.r * 1000;
+        said = 'top ' + top.toFixed(3) + ' of full scale at ' + when.toFixed(1) + ' ms, 1 ms after it ' + peak(when + 1, when + 3).toFixed(3) + ' of that, from 60 ms on ' + peak(60, 99).toFixed(4) + '; 8-14 kHz ' + (100 * part(8000, 14000)).toFixed(1) + ' %, under 300 Hz ' + (100 * part(0, 300)).toFixed(1) + ' %';
+        if (!(top > .21 && top < .3 && when > 5.8 && when < 6.3 && peak(when + 1, when + 3) < .07 && peak(60, 99) < .006 && part(8000, 14000) > .75 && part(8000, 14000) < .87 && part(0, 300) > .06 && part(0, 300) < .13)) no('the sound: ' + said + '; it must stay the recording\'s own tick, nothing added and nothing left out (§7b)');
+      } catch (e) { no('at or after ' + now + ': ' + String(e.message).split('\n')[0]); }
+      await ctx.close();
+    }));
+    if (errs.length) bad(label + ' — ' + errs.slice(0, 6).join('; ') + (errs.length > 6 ? ' and ' + (errs.length - 6) + ' more' : '')); else ok(label + ': ' + steps + ' steps, a tick each, in both courses, with motion on and off; ' + said + ' (' + Math.round((Date.now() - T0) / 1000) + ' s)');
   }
   /* 3.313.0 (the owner, 24 Dec 2026: "its patch grew once, its arrow went once round, and then the solution came; now the solution comes at once")
      A TRAINING'S REPLAY, AS IT IS SEEN. Row 30 was FINAL, but only its code was read here: in 3.287.0 the panel was made to go down in the very
